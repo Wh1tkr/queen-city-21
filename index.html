@@ -440,7 +440,7 @@ function layout(){const iw=innerWidth,ih=innerHeight;ROT=!!P.set.rot&&ih>iw;cons
  const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
  const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb,sl]).map(v=>v/u);
- for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
+ const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
  DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=190;show($('#g-bet'));
  if(LAND){if(f.scrollHeight>f.clientHeight)DE.classList.add('tight')}else if(f.offsetHeight)fh=f.offsetHeight;show(on);
@@ -1507,6 +1507,8 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
 window.__bj={get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
 const relayout=()=>{layout();ui()};addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
+/* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
+for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 const firstVisit=!P.stats.hands;applyLook();layout();preload();loadSounds();newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();
 if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname);setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)}
