@@ -248,6 +248,7 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .join{display:flex;gap:8px;margin-top:10px}.join input{flex:1;min-width:0;font:700 18px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:10px;padding:8px 12px}
 .plist{list-style:none;padding:0;margin:12px 0 4px}.plist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}.plist i{width:14px;height:14px;border-radius:50%;background:var(--a);flex:none}.plist span{margin-left:auto;color:var(--mut);font-size:13px}
 .note.err{color:#ffc9bd;margin-top:10px}
+.steps{padding-left:22px;margin:8px 0 12px}.steps li{margin:8px 0;line-height:1.4}
 /* ---------- phone portrait ---------- */
 @media(max-width:600px){#table{padding:calc(8px + var(--it)) calc(4px + var(--ir)) calc(var(--fh,190px) + 12px + var(--ib)) calc(4px + var(--il));border-width:8px}footer{width:calc(100% - 30px - var(--il) - var(--ir));margin-bottom:calc(15px + var(--ib))}
  .p1{font-size:46px}.chip{font-size:12px}.rack .chip{width:46px;height:46px}.rack{gap:6px}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -343,7 +344,7 @@ html.land .tstage{grid-column:2;grid-row:1/3}html.land .bubble{font-size:14px;pa
 </div>
 <div id="toast"></div>
 <div class="modal" id="m-menu"><div class="sheet"><h2 id="menuName">Blackjack</h2><p class="note" id="tblName" style="margin:0">Cincinnati house rules</p>
- <div class="mlist"><button class="btn pri" id="bTrain">Training room</button><button class="btn" data-open="m-play">Players and friends</button><button class="btn" id="bBuyMenu">Buy more chips</button><button class="btn" data-open="m-look">Customize the table</button><button class="btn" data-open="m-rules">Rules and paytables</button><button class="btn" data-open="m-stats">Stats</button><button class="btn" data-open="m-set">Settings</button><button class="btn" data-close>Back to the table</button></div></div></div>
+ <div class="mlist"><button class="btn pri" id="bTrain">Training room</button><button class="btn" id="bFull">Full screen</button><button class="btn" data-open="m-play">Players and friends</button><button class="btn" id="bBuyMenu">Buy more chips</button><button class="btn" data-open="m-look">Customize the table</button><button class="btn" data-open="m-rules">Rules and paytables</button><button class="btn" data-open="m-stats">Stats</button><button class="btn" data-open="m-set">Settings</button><button class="btn" data-close>Back to the table</button></div></div></div>
 <div class="modal" id="m-look"><div class="sheet"><h2>Customize</h2>
  <label class="opt">Name on the felt<input type="text" id="oName" maxlength="24" autocomplete="off" spellcheck="false"></label>
  <div class="optc"><span>Felt</span><div class="sw" id="swFelt"></div></div>
@@ -358,6 +359,17 @@ html.land .tstage{grid-column:2;grid-row:1/3}html.land .bubble{font-size:14px;pa
  <h3>Play with friends</h3><p class="note">One phone hosts the table and deals. Up to 4 friends join with the table code, each on their own phone, all playing from the same shoe with their own chips.</p>
  <div id="mpBox"></div>
  <div class="row" style="margin-top:14px"><button class="btn pri" data-close>Back to the table</button></div>
+</div></div>
+<div class="modal" id="m-full"><div class="sheet"><h2>Full screen on iPhone</h2>
+ <p class="note">iPhone browsers keep their own bars on screen. Put the game on your Home Screen and it opens like an app, with the whole screen for the table.</p>
+ <ol class="steps"><li>Open this page in <b>Safari</b>: wh1tkr.github.io/queen-city-21</li>
+ <li>Tap the <b>Share</b> button at the bottom of the screen (the square with an arrow pointing up).</li>
+ <li>Scroll down the list and tap <b>Add to Home Screen</b>.</li>
+ <li>Tap <b>Add</b> at the top right.</li>
+ <li>Open <b>QC 21</b> from your Home Screen. It fills the screen and turns sideways with your phone.</li></ol>
+ <p class="note">In Edge or Chrome, the same option is under the menu → Share → Add to Home Screen. If you don't see it there, use Safari.</p>
+ <p class="note">The Home Screen app keeps its own chips and training progress, separate from the browser. To join a friend's table from it, type their table code in Players and friends.</p>
+ <div class="row" style="margin-top:12px"><button class="btn" id="bCopyURL">Copy the game link</button><button class="btn pri" data-close>Got it</button></div>
 </div></div>
 <div class="modal" id="m-cq"><div class="sheet" id="cqBody"></div></div>
 <div class="modal" id="m-stats"><div class="sheet"><h2>Session stats</h2><div class="grid" id="statGrid"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
@@ -1007,6 +1019,17 @@ addEventListener('pointerup',e=>endDrag(e,false));addEventListener('pointercance
 $('#rack').addEventListener('pointerdown',e=>{const b=e.target.closest('.chip');if(b&&!b.disabled)grab(e,'rack',+b.dataset.v,b)});
 $('#seats').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b||!b.closest('.seat')||b.closest('.seat')!==seat0())return;const k=b.dataset.k;if(bets[k]>0)grab(e,k,topChip(bets[k]),b)});
 $('#rack').addEventListener('contextmenu',e=>e.preventDefault());
+/* ---------- full screen: the browser's own on iPad, Android and computers; Home Screen steps on iPhone ---------- */
+const isStandalone=()=>navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
+const canFS=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const inFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function fullUI(){const b=$('#bFull');b.hidden=isStandalone();b.textContent=inFS()?'Exit full screen':'Full screen'}
+$('#bFull').onclick=async()=>{$('#m-menu').classList.remove('open');const el=document.documentElement;
+ if(canFS()){try{if(inFS())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'})}catch(e){openM('m-full')}}
+ else openM('m-full')};
+document.addEventListener('fullscreenchange',()=>{fullUI();layout();ui()});document.addEventListener('webkitfullscreenchange',()=>{fullUI();layout();ui()});
+$('#bCopyURL').onclick=()=>{const u='https://wh1tkr.github.io/queen-city-21/';if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copied. Paste it into Safari’s address bar.'),()=>toast(u));else toast(u)};
+fullUI();
 $$('[data-open]').forEach(b=>b.onclick=()=>{$('#m-menu').classList.remove('open');openM(b.dataset.open)});
 $('#bMenu').onclick=()=>{hideMsg();$('#bBuyMenu').textContent=`Buy ${fm(buyAmt())} more chips`;openM('m-menu')};
 $$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.classList.remove('open')});
