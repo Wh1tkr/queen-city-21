@@ -255,6 +255,10 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .join{display:flex;gap:8px;margin-top:10px}.join input{flex:1;min-width:0;font:700 18px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:10px;padding:8px 12px}
 .plist{list-style:none;padding:0;margin:12px 0 4px}.plist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}.plist i{width:14px;height:14px;border-radius:50%;background:var(--a);flex:none}.plist span{margin-left:auto;color:var(--mut);font-size:13px}
 .note.err{color:#ffc9bd;margin-top:10px}
+#shoeBody .pos{color:#c9f0b0}#shoeBody .neg{color:#ffc9bd}.perfect{background:linear-gradient(#ffe7a3,#d9a943);color:#2a1a04;font-weight:700;border-radius:10px;padding:8px 12px;text-align:center}
+.pt.split td+td{text-align:right}.pt.split tr.sum td{font-weight:800;border-top:1px solid #e3c06b66;border-bottom:0}
+.sheet .worst{list-style:none;padding:0;margin:4px 0 12px}.worst li{display:flex;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:14px}.worst span{color:#ffc9bd;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mem+.cost,.cost{display:block;margin-top:4px;color:#ffd2c8}
 .steps{padding-left:22px;margin:8px 0 12px}.steps li{margin:8px 0;line-height:1.4}
 /* ---------- phone portrait ---------- */
 @media(max-width:600px){#table{padding:calc(8px + var(--it)) calc(4px + var(--ir)) calc(var(--fh,190px) + 12px + var(--ib)) calc(4px + var(--il));border-width:8px}footer{width:calc(100% - 30px - var(--il) - var(--ir));margin-bottom:calc(15px + var(--ib))}
@@ -349,6 +353,11 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
 .sheet h2{letter-spacing:.02em;padding-bottom:10px;border-bottom:1px solid #e3c06b33}
 .mlist .btn{min-height:48px}
 #toast{border-radius:14px;box-shadow:0 10px 28px #000b;background:linear-gradient(#fbf6ea,#efe5cf)}
+#app{-webkit-user-select:none;user-select:none}html.sig #table{touch-action:none}
+.sigs,.sigh{display:none}html.sig #acts{display:none}html.sig .sigs{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font:500 12.5px/1.3 Inter,sans-serif;color:#efe4c4;text-shadow:0 1px 2px #000;width:min(100%,420px)}html.sig .sigs b{color:#ffe39a}
+html.sig .sigh{display:flex;width:auto}html.sig .sigh .btn{min-height:40px;padding:0 16px}html.land.sig .sigs{grid-template-columns:1fr;font-size:12px}
+.sigfx{position:fixed;z-index:40;pointer-events:none;transform:translate(-50%,-50%);font:800 15px Inter,sans-serif;color:#fff;background:#000b;border:1px solid #ffe39a88;border-radius:20px;padding:4px 12px;animation:sigfx .75s ease-out forwards}
+@keyframes sigfx{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-120%)}}
 .acc{background:linear-gradient(#17110ccc,#0b0806cc);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #tgtTxt{font-weight:500}
 /* other players' name tags match the HUD */
@@ -405,7 +414,7 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
  <div class="grp" id="g-play"><div class="acts" id="acts">
   <button class="btn" data-a="hit"><i class="ai"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Hit<kbd>H</kbd></button><button class="btn" data-a="stand"><i class="ai"><svg viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Stand<kbd>S</kbd></button><button class="btn" data-a="double"><i class="ai"><b style="font:800 11px Inter,sans-serif">2×</b></i>Double<kbd>D</kbd></button>
   <button class="btn" data-a="split"><i class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V9L3.5 4.5M8 9l4.5-4.5M3 7.5V4h3.5M13 7.5V4H9.5"/></svg></i>Split<kbd>P</kbd></button><button class="btn" id="bHint"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint<kbd>?</kbd></button>
- </div></div>
+ </div><div class="sigs" id="sigs"><span><b>Tap</b> the felt to hit</span><span><b>Wave</b> across it to stand</span><span><b>Tap</b> your bet to double</span><span><b>Hold</b> your bet to split</span></div><div class="acts sigh"><button class="btn" id="bHint2"><i class="ai" style="--ac:#6d6558"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint</button></div></div>
  <div class="grp" id="g-ins"><div class="row"><button class="btn pri" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
  <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div></div>
 </footer>
@@ -446,6 +455,7 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
  <p class="note">The Home Screen app keeps its own chips and training progress, separate from the browser. To join a friend's table from it, type their table code in Players and friends.</p>
  <div class="row" style="margin-top:12px"><button class="btn" id="bCopyURL">Copy the game link</button><button class="btn pri" data-close>Got it</button></div>
 </div></div>
+<div class="modal" id="m-shoe"><div class="sheet" id="shoeBody"></div></div>
 <div class="modal" id="m-cq"><div class="sheet" id="cqBody"></div></div>
 <div class="modal" id="m-stats"><div class="sheet"><h2>Session stats</h2><div class="grid" id="statGrid"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-rules"><div class="sheet"><h2>House rules</h2><div id="rulesBody"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
@@ -463,6 +473,7 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
  <label class="opt">Offer side bets (Lucky Lucky, Buster)<input type="checkbox" id="oSide"></label>
  <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach"></label>
+ <label class="opt">Casino hand signals instead of buttons: tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split<input type="checkbox" id="oSig"></label>
  <label class="opt">Show Hi-Lo card count<input type="checkbox" id="oCount"></label>
  <label class="opt">Dealer checks my count every few hands (hides the count display)<input type="checkbox" id="oQuiz"></label>
  <label class="opt">Show hand totals (a real table doesn't)<input type="checkbox" id="oTotals"></label>
@@ -485,8 +496,8 @@ const LL=[['Suited 7-7-7',200],['Suited 6-7-8',100],['7-7-7',50],['6-7-8',30],['
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0},
- set:{table:'floor',bots:0,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,rot:false,quiz:false,name:'Queen City 21',look:{felt:'#14764a',rail:'#1d1d20',back:'red',trim:'#ecd28e'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
- train:{done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
+ set:{table:'floor',bots:0,sig:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,rot:false,quiz:false,name:'Queen City 21',look:{felt:'#14764a',rail:'#1d1d20',back:'red',trim:'#ecd28e'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=null;try{P=JSON.parse(localStorage.getItem('bj-cincy'))}catch(e){}
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
 P.stats={...DEF.stats,...P.stats};P.set={...DEF.set,...P.set};P.train={...JSON.parse(JSON.stringify(DEF.train)),...P.train};
@@ -500,7 +511,8 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0};
+let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const newSH=()=>({hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 const sum=o=>o.main+o.ll+o.bu, cap=k=>k==='main'?TB.max:TB.smax;
 const save=()=>{try{localStorage.setItem('bj-cincy',JSON.stringify({bank:phase==='betting'?P.bank+sum(bets):roundStart,stats:P.stats,set:P.set,train:P.train}))}catch(e){}};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -632,7 +644,7 @@ function mkSeat(sides){const s=document.createElement('div');s.className='seat';
  const sb=(k,lab)=>sides?`<button class="sb" data-k="${k}" aria-label="${BK[k]} side bet circle"><span class="lab">${lab}</span><span class="chips"></span><span class="sa"></span></button>`:'';
  s.innerHTML=`<div class="hand"><div class="cards" style="--n:1"></div><div class="tot"></div><div class="res"></div></div><div class="bets">${sb('ll','Lucky<br>Lucky')}<button class="spot" data-k="main" aria-label="Main bet circle"><span class="chips b"></span><span class="chips p"></span></button>${sb('bu','Buster')}</div><div class="amt"></div>`;
  s.onclick=e=>{const b=e.target.closest('[data-k]');if(DRG.skip)return;if(b&&phase==='betting'&&!busy&&!NET.readyMe){target=b.dataset.k;markTarget();ui()}
- else if(b&&phase!=='betting'&&!s.classList.contains('mini')){const c=b.querySelector('.chips');if(c&&c.children.length){c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');snd('chip')}}};return s}
+ else if(b&&phase!=='betting'&&!P.set.sig&&!s.classList.contains('mini')){const c=b.querySelector('.chips');if(c&&c.children.length){c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');snd('chip')}}};return s}
 function spot(seat,v,pay=0){const sp=seat.querySelector('.spot');sp.querySelector('.b').innerHTML=stackHTML(v);sp.querySelector('.p').innerHTML=pay?stackHTML(pay):'';sp.classList.toggle('paid',!!pay&&!!v);
  seat.querySelector('.amt').textContent=v?fm(v+pay):(phase==='betting'&&!seat.classList.contains('mini')?'Place bet':'')}
 function sideSpot(s,k,v,tag,cls){const b=s&&s.querySelector(`.sb[data-k="${k}"]`);if(!b)return;b.querySelector('.chips').innerHTML=v?stackHTML(v):'';b.classList.toggle('has',!!v||!!tag);
@@ -682,6 +694,34 @@ function bestPlay(cs,up,o){const{t,soft}=hv(cs),pair=cs.length===2&&cv(cs[0])===
  if(t===11)return up<=10||o.h17?D('hit'):'hit';if(t===10)return up<=9?D('hit'):'hit';if(t===9)return up>=3&&up<=6?D('hit'):'hit';return'hit'}
 function advise(h){const av=avail(h),o={dbl:av.double,split:av.split,das:R.das,h17:R.h17},up=cv(dealer.cards[0]),basic=bestPlay(h.cards,up,o),tc=P.set.count?tcNow():null,b=tc==null?basic:bestPlay(h.cards,up,{...o,tc}),{t,soft}=hv(h.cards);
  return{b,text:`${b!==basic?'Count play':'Basic strategy'}: ${NAMES[b]} on ${soft?'soft ':''}${t} vs dealer ${up===11?'Ace':up}${b!==basic&&!P.set.quiz?` at true count ${sg(tc)}`:''}`}}
+/* ---------- what each play is worth ----------
+   Expected value per unit of the original bet for stand, hit, double and split, from an infinite-deck model of
+   this table's rules (the dealer has already checked for blackjack). It prices mistakes: the coach, the drills
+   and the shoe report all say what a wrong play gave away, not only that it was wrong. */
+const EV=(()=>{const CV=[1,2,3,4,5,6,7,8,9,10],CP=CV.map(v=>v===10?4/13:1/13);const DD={};
+ const tot=(h,a)=>a&&h<=11?h+10:h;
+ function dealer(up,h17){const k=up+'|'+h17;if(DD[k])return DD[k];const r={17:0,18:0,19:0,20:0,21:0,22:0};
+  const go=(h,a,p,n)=>{const t=tot(h,a),soft=a&&h<=11;if(t>21){r[22]+=p;return}if(t>17||(t===17&&!(soft&&h17))){r[t]+=p;return}
+   const nrm=n===1?(up===11?9/13:up===10?12/13:1):1;
+   for(let i=0;i<10;i++){const c=CV[i];if(n===1&&((up===11&&c===10)||(up===10&&c===1)))continue;go(h+c,a||c===1,p*CP[i]/nrm,n+1)}};
+  go(up===11?1:up,up===11,1,1);return DD[k]=r}
+ function make(up,R){const D=dealer(up,!!R.h17),M={};
+  const stand=t=>{if(t>21)return-1;let e=D[22];for(let d=17;d<=21;d++)e+=d<t?D[d]:d>t?-D[d]:0;return e};
+  const hit=(h,a)=>{const k=h+'|'+a;if(k in M)return M[k];let e=0;for(let i=0;i<10;i++){const c=CV[i],nh=h+c,na=a||c===1,t=tot(nh,na);e+=CP[i]*(t>21?-1:Math.max(stand(t),hit(nh,na)))}return M[k]=e};
+  const dbl=(h,a)=>{let e=0;for(let i=0;i<10;i++){const c=CV[i];e+=CP[i]*stand(tot(h+c,a||c===1))}return 2*e};
+  return{stand,hit,dbl}}
+ const C={};
+ function evs(cards,up,R){const k=up+'|'+(R.h17?1:0)+(R.das?1:0);const m=C[k]||(C[k]=make(up,R));
+  let h=0,a=false;for(const c of cards){const v=cv(c);h+=v===11?1:v;if(v===11)a=true}const t=tot(h,a),two=cards.length===2,out={stand:m.stand(t),hit:t>=21?-1:m.hit(h,a)};
+  if(two){out.double=m.dbl(h,a);const v=cv(cards[0]);if(v===cv(cards[1])){let e=0;
+   for(let i=0;i<10;i++){const c=CV[i];if(v===11)e+=CP[i]*m.stand(tot(1+c,true));else{const nh=v+c,na=c===1,tt=tot(nh,na);e+=CP[i]*Math.max(m.stand(tt),tt>=21?-1:m.hit(nh,na),R.das?m.dbl(nh,na):-9)}}
+   out.split=2*e}}
+  return out}
+ /* how much of the bet a play gives away compared with the book's play (0 when it's as good or a close call) */
+ function cost(cards,up,R,chosen,book){const e=evs(cards,up,R);if(!(chosen in e)||!(book in e))return 0;return Math.max(0,e[book]-e[chosen])}
+ return{evs,cost,dealer}})();
+const pctTxt=u=>u<.001?'under 0.1%':u<.1?(u*100).toFixed(1)+'%':Math.round(u*100)+'%';
+const edgeOf=s=>(parseFloat(String(s).replace(/[^0-9.]/g,''))||0)/100;
 /* ---------- betting ---------- */
 function addChip(v,from,kk){if(phase!=='betting'||busy||NET.readyMe)return;const k=kk||(P.set.side?target:'main');if(P.bank<v)return;
  if(bets[k]+v>cap(k)){toast(`${BK[k]} limit is ${fm(cap(k))}`);return}P.bank-=v;bets[k]+=v;hist.push({k,v});snd('chip');if(from)chipFly(from,seat0().querySelector(`[data-k="${k}"]`),v);showBets();ui();save()}
@@ -739,6 +779,7 @@ function availFor(pl,h){if(!h)return{};const two=h.cards.length===2;
 function avail(h){if(!h||phase!=='player')return{};return availFor(ME,h)}
 /* ---------- one round ---------- */
 async function deal(){if(busy||phase!=='betting'||NET.readyMe)return;
+ if(!sum(bets)&&last){rebet();if(!bets.main)return}
  if(bets.main<TB.min){msg(`This table's minimum bet is ${fm(TB.min)}`,bets.main?`Add ${fm(TB.min-bets.main)} more to your main bet`:sum(bets)?'Side bets need a main bet first':'Tap or drag chips onto the circle to bet',T(2600));snd('bad');return}
  if(SIDE.some(k=>bets[k]>bets.main)){msg('A side bet can’t be more than your main bet');return}
  if(NET.on)return netReady();
@@ -766,7 +807,7 @@ async function playRound(spec){
  phase='dealing';markTarget();ui('Dealing…');hideMsg();
  if(spec.shuffled){ui('Shuffling…');msg('Shuffling',`${TB.decks} decks`,0);snd('shuffle');$('#shoe').classList.add('shuf');await sleep(T(shufH?2900:1600));stopShuffle();$('#shoe').classList.remove('shuf');msg('Burn card','',T(700));await ghostCard($('#shoe .box'),$('#discard .box'));hideMsg();await sleep(T(200))}
  for(const pl of order){const b=pl.rb;pl.ins=0;pl.even=false;pl.side={ll:b.ll||0,bu:b.bu||0};
-  if(pl===ME){roundStart=P.bank+sum(bets);last={...bets};bets={main:0,ll:0,bu:0};hist=[];P.stats.hands++;const h=mkHand(b.main,seat0());hands=[h];ME.hands=hands;spot(h.seat,h.bet);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
+  if(pl===ME){roundStart=P.bank+sum(bets);last={...bets};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*.05-(b.bu||0)*edgeOf(TB.bu);bets={main:0,ll:0,bu:0};hist=[];P.stats.hands++;const h=mkHand(b.main,seat0());hands=[h];ME.hands=hands;spot(h.seat,h.bet);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
   else{pl.bets={main:0,ll:0,bu:0};const h=mkHand(b.main,pl.seat0);pl.hands=[h];spot(h.seat,h.bet);oppTag(pl);oppNote(pl,pl.side.ll+pl.side.bu?`Side bet ${fm(pl.side.ll+pl.side.bu)}`:'')}}
  if(!meIn){hands=[];ME.hands=hands}
  for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,bu:0};showOppBet(p);oppNote(p,'Sitting out')}
@@ -860,14 +901,27 @@ function settle(pl,h){if(h.settled)return;h.settled=true;const d=hv(dealer.cards
  if(pl===ME){const S=P.stats;if(res==='win'||res==='bj')S.won++;else if(res==='push')S.push++;else S.lost++;if(res==='bj')S.bj++}else oppTag(pl);
  if(pay===0)chipFly(sp,$('#tray'),topDen(h.bet));else if(pay>h.bet)chipFly($('#tray'),sp,topDen(pay-h.bet));updSeat(h)}
 async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.id+':'+p.hands.map(h=>h.cards.map(c=>c.r+c.s).join('')+'='+h.result+h.pay).join('|')).join(' ')+' D:'+dealer.cards.map(c=>c.r+c.s).join(''));phase='done';busy=true;for(const pl of order){pl.hands.forEach(updSeat);if(pl!==ME)oppTag(pl)}ui('');
- if(order.includes(ME)){const net=P.bank-roundStart,S=P.stats;S.net+=net;S.best=Math.max(S.best,net);S.worst=Math.min(S.worst,net);S.peak=Math.max(S.peak,P.bank);
+ if(order.includes(ME)){const net=P.bank-roundStart,S=P.stats;SH.net+=net;S.net+=net;S.best=Math.max(S.best,net);S.worst=Math.min(S.worst,net);S.peak=Math.max(S.peak,P.bank);
   await sleep(T(900));msg(net>0?`You win ${fm(net)}`:net<0?`You lose ${fm(-net)}`:'Push',`Bankroll ${fm(P.bank)}`,T(2200));
   ui(net>0?'Paying winners…':'Collecting…');await sleep(T(2300))}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
  await endRound()}
-async function endRound(){await clearTable();phase='betting';busy=false;ins=0;even=false;side={ll:0,bu:0};roundStart=P.bank;
+async function endRound(){if(reshuffle){if(SH.hands>=4&&!window.__noShoeReport)shoeReport();SH=newSH()}await clearTable();phase='betting';busy=false;ins=0;even=false;side={ll:0,bu:0};roundStart=P.bank;
  netAfterRound();showBets();ui();save();botsBetSoon();
  if(!NET.on&&P.set.quiz&&P.bank>=TB.min&&--TR.qIn<=0){TR.qIn=4+rnd(4);countCheck()}
  if(P.bank+sum(bets)<TB.min)msg('Out of chips for this table',`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Menu → Settings`,0)}
+/* ---------- the shoe report: how you played it, and how much was skill and how much was luck ---------- */
+function shoeReport(){const S=SH,perfect=S.dec>0&&S.ok===S.dec,luck=S.net-S.exp+S.cost,f=v=>(v<0?'−':'+')+fm(Math.abs(Math.round(v*100)/100)).replace('-','');
+ P.train.shoes++;if(perfect)P.train.ps++;save();
+ const worst=[...S.miss].sort((a,b)=>b.usd-a.usd).slice(0,3).map(m=>`<li>${m.ins?(m.bj?'Took even money':'Took insurance')+' without a true count of +3':`${rowLabel(m.r).replace(/^./,c=>c.toUpperCase())} against ${m.u===11?'an Ace':m.u}: you chose to ${NAMES[m.a].toLowerCase()}, the book says ${NAMES[m.b].toLowerCase()}`}<span>${f(-m.usd)}</span></li>`).join('');
+ $('#shoeBody').innerHTML=`<h2>Shoe complete</h2>
+ <div class="grid"><div><small>Hands played</small><b>${S.hands}</b></div><div><small>By the book</small><b>${S.dec?`${S.ok} of ${S.dec}`:'—'}</b></div><div><small>Result</small><b class="${S.net>=0?'pos':'neg'}">${f(S.net)}</b></div><div><small>Perfect shoes</small><b>${P.train.ps}</b></div></div>
+ ${perfect?'<p class="perfect">Perfect shoe. Every decision by the book.</p>':''}
+ <h3>Where the result came from</h3><table class="pt split"><tr><td>The house edge and your bet sizes</td><td>${f(S.exp)}</td></tr><tr><td>Your mistakes</td><td>${f(-S.cost)}</td></tr><tr><td>Luck of the cards</td><td>${f(luck)}</td></tr><tr class="sum"><td>Your result</td><td>${f(S.net)}</td></tr></table>
+ <p class="note">Luck swings both ways and evens out over thousands of hands. Mistakes don't even out, and the edge from counting only shows up if you raise your bets when the count is high.</p>
+ ${worst?`<h3>Your costliest plays this shoe</h3><ul class="worst">${worst}</ul>`:''}
+ <div class="row">${S.miss.some(m=>!m.ins)?'<button class="btn" id="shoeDrill">Drill these hands</button>':''}<button class="btn pri" data-close>Next shoe</button></div>`;
+ clearTimeout(toast.t);$('#toast').classList.remove('show');$('#m-shoe').classList.add('open')}
+$('#shoeBody').addEventListener('click',e=>{if(e.target.id==='shoeDrill'){$('#m-shoe').classList.remove('open');$('#bTrain').onclick();startStrat('weak')}});
 /* if the connection to the table breaks mid-hand, give back what was riding and clear the felt */
 async function recover(e){if(!(e&&(e.message==='desync'||e.message==='gone')))console.error(e);
  for(const h of hands)if(!h.settled)P.bank+=h.bet;P.bank+=side.ll+side.bu+ins;meWait=null;
@@ -875,12 +929,15 @@ async function recover(e){if(!(e&&(e.message==='desync'||e.message==='gone')))co
  dealer.hidden=false;await endRound()}
 /* ---------- your decisions ---------- */
 async function act(a){if(busy||phase!=='player')return;const h=hands[active],av=avail(h);if(!av[a])return;
- if(P.set.coach){const ad=advise(h);P.stats.dec++;if(ad.b===a)P.stats.ok++;else toast(ad.text)}
- {const u0=cv(dealer.cards[0]),pr=h.cards.length===2&&cv(h.cards[0])===cv(h.cards[1]),r0=rowOf(h.cards);if(r0&&(!pr||av.split)){const bb=bestPlay(h.cards,u0,{dbl:av.double,split:av.split,das:R.das,h17:R.h17});const okp=a===bb||(P.set.count&&a===advise(h).b);cellRec(r0,u0,okp);SESS.dec++;if(okp)SESS.ok++}}
+ const u0=cv(dealer.cards[0]),bb0=bestPlay(h.cards,u0,{dbl:av.double,split:av.split,das:R.das,h17:R.h17}),ad=advise(h),cu=a===ad.b?0:EV.cost(h.cards,u0,R,a,bb0),usd=cu*h.bet;
+ if(P.set.coach){P.stats.dec++;if(ad.b===a)P.stats.ok++;else toast(ad.text+(cu>=.001?`. Your play gives away about ${pctTxt(cu)} of your bet (${fm(Math.round(usd*100)/100)}).`:'. A close call, but the book play is a little better.'))}
+ {const pr=h.cards.length===2&&cv(h.cards[0])===cv(h.cards[1]),r0=rowOf(h.cards);if(r0&&(!pr||av.split)){const bb=bb0;const okp=a===bb||(P.set.count&&a===ad.b);cellRec(r0,u0,okp);SESS.dec++;SH.dec++;if(okp){SESS.ok++;SH.ok++}
+  else{const k=r0+'-'+u0;P.train.cost[k]=(P.train.cost[k]||0)+cu;SESS.cost+=usd;SH.cost+=usd;SH.miss.push({r:r0,u:u0,a,b:bb,usd})}}}
  busy=true;ui();hideMsg();
  if(NET.client){netSend({t:'act',a,hi:active,n:h.cards.length});return}
  meDone(a)}
 function insurance(take){if(phase!=='insurance'||busy)return;const h=hands[0],bj=pBJ&&R.bjp===1.5;if(take&&!bj&&P.bank<h.bet/2)return;
+ if(take&&tcNow()<3){const c=h.bet/2*.077;SESS.cost+=c;SH.cost+=c;SH.miss.push({ins:1,usd:c,bj})}
  if(P.set.coach){const tc=P.set.count?tcNow():null,good=tc!=null&&tc>=3;P.stats.dec++;if(take===good)P.stats.ok++;
   else toast(good?`Count play: take ${bj?'even money':'insurance'} at true count ${sg(tc)}`:`Basic strategy: never take ${bj?'even money':'insurance'}. The house edge on it is about 7.5%.`)}
  busy=true;phase='peek';hideMsg();ui(NET.on?'Waiting for the other players…':'Dealer checks for blackjack…');
@@ -892,7 +949,7 @@ function ui(wait){$('#bank').textContent=fm(P.bank);
  if(wait!==undefined)$('#waitTxt').textContent=wait||' ';
  $('#table').classList.toggle('noside',!P.set.side);
  if(g==='bet'){const k=P.set.side?target:'main';$$('#rack .chip').forEach(b=>{b.disabled=busy||NET.readyMe||P.bank<+b.dataset.v||bets[k]+ +b.dataset.v>cap(k);b.dataset.n=b.disabled?0:Math.min(4,Math.floor(P.bank/+b.dataset.v)-1)});
-  const t=sum(bets);$('#bDeal').disabled=busy||NET.readyMe;$('#bDeal').textContent=NET.on?(NET.readyMe?'Waiting…':NET.host?'Deal':'Ready'):'Deal';$('#bDeal').classList.toggle('soft',bets.main<TB.min);$('#bClear').disabled=$('#bUndo').disabled=!t||NET.readyMe;$('#bX2').disabled=!t||P.bank<t||bets.main*2>TB.max||SIDE.some(s=>bets[s]*2>TB.smax);
+  const t=sum(bets);$('#bDeal').disabled=busy||NET.readyMe;const rd=!t&&last&&last.main<=P.bank&&last.main>=TB.min&&last.main<=TB.max;$('#bDeal').textContent=NET.readyMe?'Waiting…':rd?(NET.client?`Ready, ${fm(last.main)} again`:`Deal ${fm(last.main)} again`):NET.client?'Ready':'Deal';$('#bDeal').classList.toggle('soft',bets.main<TB.min&&!rd);$('#bClear').disabled=$('#bUndo').disabled=!t||NET.readyMe;$('#bX2').disabled=!t||P.bank<t||bets.main*2>TB.max||SIDE.some(s=>bets[s]*2>TB.smax);
   $('#bRebet').disabled=NET.readyMe||!last||(bets.main===last.main&&bets.ll===last.ll&&bets.bu===last.bu);const broke=P.bank+t<TB.min;$('#bBuy').style.display=broke?'':'none';$('#bBuy').textContent=`Buy ${fm(buyAmt())} in chips`;$('#bDeal').style.display=broke?'none':''}
  if(g==='play'){const av=avail(hands[active]);$$('[data-a]').forEach(b=>b.disabled=busy||!av[b.dataset.a]);$('#bHint').disabled=busy}
  if(g==='ins'){const h=hands[0],bj=pBJ&&R.bjp===1.5;$('#bInsY').textContent=bj?'Take even money':`Insurance ${fm(h.bet/2)}`;$('#bInsN').textContent=bj?'No, play it':'No insurance';
@@ -926,14 +983,14 @@ function rulesHTML(){const t=TB;return`<h3>${t.name}</h3><ul>
  <p class="note">House rules modeled on the table game rules published by the casino in downtown Cincinnati. Posted limits and paytables can change, so check the placard at a real table. Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
 function openM(id){const m=$('#'+id);
  if(id==='m-set'){$('#oTable').innerHTML=Object.entries(TABLES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');$('#oTable').value=P.set.table;syncCustom();
-  for(const[i,k]of Object.entries({oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oRot:'rot',oQuiz:'quiz'}))$('#'+i).checked=!!P.set[k];$('#oSpeed').value=String(P.set.speed);
+  for(const[i,k]of Object.entries({oSig:'sig',oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oRot:'rot',oQuiz:'quiz'}))$('#'+i).checked=!!P.set[k];$('#oSpeed').value=String(P.set.speed);
   const lock=phase!=='betting'||NET.on;$('#oTable').disabled=$('#oSide').disabled=lock;$$('#customBox select').forEach(x=>x.disabled=lock);$('#setNote').textContent=NET.on?'At a shared table the host’s table rules apply. Leave the table to change them.':lock?'Table and side bet settings unlock when this hand is over.':'You can change tables between hands. Changing tables starts a fresh shoe.';$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
  if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches()}
  if(id==='m-stats'){const S=P.stats,D=P.train.sd,pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
   $('#statGrid').innerHTML=[['Hands dealt',S.hands],['Hands won',S.won],['Hands lost',S.lost],['Pushes',S.push],['Blackjacks',S.bj],['Win rate',pc(S.won,S.won+S.lost)],
-   ['Session net',fm(S.net)],['Biggest win',fm(S.best)],['Biggest loss',fm(S.worst)],['Peak bankroll',fm(S.peak)],['Side bets placed',S.sideBets],['Side bet net',fm(S.sideNet)],['Strategy accuracy at the table',pc(S.ok,S.dec)],['Buy-ins',S.buy],['Strategy drill accuracy',pc(D.ok,D.n)],['Best drill streak',D.best],['Chart squares mastered',`${masteredN()} of ${NCELLS}`],['Flashcards learned',`${fcLearned(null)} of ${fcN(null)}`],['Count checks at the table',P.train.tq.n?`${P.train.tq.ok} of ${P.train.tq.n}`:'—'],['Workout streak',`${P.train.wk.days} day${P.train.wk.days===1?'':'s'}`]]
+   ['Session net',fm(S.net)],['Biggest win',fm(S.best)],['Biggest loss',fm(S.worst)],['Peak bankroll',fm(S.peak)],['Side bets placed',S.sideBets],['Side bet net',fm(S.sideNet)],['Strategy accuracy at the table',pc(S.ok,S.dec)],['Buy-ins',S.buy],['Strategy drill accuracy',pc(D.ok,D.n)],['Best drill streak',D.best],['Chart squares mastered',`${masteredN()} of ${NCELLS}`],['Flashcards learned',`${fcLearned(null)} of ${fcN(null)}`],['Count checks at the table',P.train.tq.n?`${P.train.tq.ok} of ${P.train.tq.n}`:'—'],['Workout streak',`${P.train.wk.days} day${P.train.wk.days===1?'':'s'}`],['Mistakes cost this session',fm(Math.round(SESS.cost*100)/100)],['Perfect shoes',`${P.train.ps} of ${P.train.shoes}`]]
    .map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}
  m.classList.add('open')}
 /* ---------- play with friends: one phone hosts the table, everyone plays from the same shoe ----------
@@ -1114,7 +1171,7 @@ $$('#customBox select').forEach(x=>x.onchange=()=>{if(phase!=='betting')return;P
  TABLES.custom=customTable();$('#oTable').querySelector('[value=custom]').textContent=TABLES.custom.name;seatTable();toast(`Home game: ${TB.decks} decks, dealer ${TB.h17?'hits':'stands on'} soft 17, blackjack pays ${bjWords(TB)}. House edge ${TB.edge}.`)});
 $('#oTable').onchange=e=>{if(phase!=='betting')return;P.set.table=e.target.value;syncCustom();seatTable();toast(`Moved to the ${TB.name}. Fresh ${TB.decks}-deck shoe.`)};
 $('#oSide').onchange=e=>{if(phase!=='betting')return;P.set.side=e.target.checked;if(!P.set.side){for(const k of SIDE){P.bank+=bets[k];bets[k]=0}hist=hist.filter(h=>h.k==='main');target='main'}showBets();ui();save()};
-$('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oCount').onchange=e=>{P.set.count=e.target.checked;markTarget();ui();save()};
+$('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchange=e=>{P.set.sig=e.target.checked;DE.classList.toggle('sig',P.set.sig);layout();ui();save()};$('#oCount').onchange=e=>{P.set.count=e.target.checked;markTarget();ui();save()};
 $('#oQuiz').onchange=e=>{P.set.quiz=e.target.checked;markTarget();ui();save()};
 $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();save()};
 $('#oSound').onchange=e=>{P.set.sound=e.target.checked;if(!P.set.sound&&sil)sil.pause();save();if(P.set.sound){audioWake();snd('chips')}};
@@ -1358,7 +1415,7 @@ function flashItem(c){const opts=shuf([c.a,...shuf(c.w.filter(x=>x!==c.a)).slice
  return{kind:'fc',say:c.q,col:true,opts:opts.map(o=>[o,o]),a:c.a,auto:false,tag:GN[c.g],
   why:ok=>`${ok?'Right.':`The answer is: ${c.a}.`} ${c.why}`,
   rec:ok=>{fcGrade(c.id,ok);if(!ok&&QZ.items&&!QZ.req.has(c.id)){QZ.req.add(c.id);QZ.items.splice(QZ.i+3,0,()=>flashItem(c))}}}}
-function cellW(k){const c=P.train.cells[k];if(!c)return 3;return c[2]===0?(c[0]>c[1]?8:3):c[2]===1?2.5:c[2]===2?1:.3}
+function cellW(k){const c=P.train.cells[k],x=1+Math.min(4,(P.train.cost[k]||0)*8);if(!c)return 3;if(c[2]<2&&c[0]>c[1])return(c[2]===0?8:2.5)*x;return c[2]===0?(c[0]>c[1]?8:3):c[2]===1?2.5:c[2]===2?1:.3}
 function pickCell(mode){let keys=[];const rows=ROWS.filter(r=>mode==='all'||mode==='weak'||r[0]===mode);rows.forEach(r=>UPS.forEach(u=>keys.push(r+'-'+u)));
  if(mode==='weak'){const w=weakKeys();if(w.length)keys=w}
  const ws=keys.map(cellW),tot=ws.reduce((a,b)=>a+b,0);let x=Math.random()*tot;for(let i=0;i<keys.length;i++){x-=ws[i];if(x<=0)return keys[i]}return keys[keys.length-1]}
@@ -1368,7 +1425,7 @@ function handFor(r){const k=r[0],v=+r.slice(1);if(k==='S')return[anyRank(11),any
  for(;;){const a=2+rnd(9),b=t-a;if(b>=2&&b<=10&&a!==b)return[anyRank(a),anyRank(b)]}}
 function stratItem(mode){const key=pickCell(mode),[r,us]=key.split('-'),u=+us,cs=handFor(r),up=anyRank(u),o={dbl:cs.length===2,split:cs.length===2&&cv(cs[0])===cv(cs[1]),das:TB.das,h17:TB.h17},a=bestPlay(cs,u,o),{t,soft}=hv(cs);
  return{kind:'strat',say:'What is your play?',d:[up,'??'],p:cs,plabel:'You: '+totTxt(cs,true),opts:ACTS.map(([k,l])=>[k,l,(k==='double'&&!o.dbl)||(k==='split'&&!o.split)]),a,auto:900,
-  why:ok=>`${ok?'Correct.':'The book says '+NAMES[a].toLowerCase()+'.'} ${soft?'Soft':'Hard'} ${t} against ${u===11?'an Ace':u===8?'an 8':'a '+u}: ${why(cs,u,a)}${ok?'':`<b class="mem">Remember: ${sayFor(r)}</b>`}`,
+  why:(ok,k)=>{const c=ok?0:EV.cost(cs,u,{das:TB.das,h17:TB.h17},k,a);return`${ok?'Correct.':'The book says '+NAMES[a].toLowerCase()+'.'} ${soft?'Soft':'Hard'} ${t} against ${u===11?'an Ace':u===8?'an 8':'a '+u}: ${why(cs,u,a)}${ok?'':`<b class="mem">Remember: ${sayFor(r)}</b>${c>=.001?`<b class="cost">${NAMES[k]||k} here gives away about ${pctTxt(c)} of your bet.</b>`:''}`}`},
   rec:ok=>{cellRec(r,u,ok);const D=P.train.sd;D.n++;if(ok){D.ok++;D.streak++;D.best=Math.max(D.best,D.streak)}else D.streak=0}}}
 function cvItem(){const c={r:RANKS[rnd(13)],s:SUITS[rnd(4)]},a=sgI(hilo(c));
  return{kind:'cv',say:'Count value of this card?',p:[c],plabel:'Card',opts:[['+1','+1'],['0','0'],['−1','−1']],a,auto:600,why:ok=>`${ok?'Right.':'No.'} A ${RN(c.r)} counts ${a}.`}}
@@ -1414,7 +1471,7 @@ function rQuiz(){const B=$('#tBody');if(QZ.i>=qCount())return rQuizEnd();
   <div class="row"><button class="btn" id="qQuit">${QZ.items?'Stop':'Done'}</button><button class="btn pri" id="qNext"${A?'':' disabled'}>Next</button></div></div></div>`;
  if(q.d)putCards($('#tD'),q.d);if(q.p)putCards($('#tP'),q.p)}
 function qAnswer(k){if(QZ.ans||!QZ.q)return;const q=QZ.q,ok=k===q.a,ms=performance.now()-QZ.t0;QZ.ans=k;if(ok)QZ.ok++;QZ.times.push(ms);if(q.rec)q.rec(ok,ms);
- QZ.fb=q.why(ok)+(ms<60000?` <span class="tm">${(ms/1000).toFixed(1)}s</span>`:'');snd(ok?'good':'bad');save();rQuiz();
+ QZ.fb=q.why(ok,k)+(ms<60000?` <span class="tm">${(ms/1000).toFixed(1)}s</span>`:'');snd(ok?'good':'bad');save();rQuiz();
  if(ok&&q.auto){const i=QZ.i;clearTimeout(QZ.tm);QZ.tm=setTimeout(()=>{if(TR.view==='quiz'&&QZ.i===i&&QZ.ans&&!$('#train').hidden)qNext()},T(q.auto))}}
 function qNext(){clearTimeout(QZ.tm);QZ.i++;QZ.q=null;QZ.ans=null;QZ.fb='';renderTrain()}
 function rQuizEnd(){const n=qCount(),avg=QZ.times.length?QZ.times.reduce((a,b)=>a+b,0)/QZ.times.length/1000:0;if(QZ.endTxt==null)QZ.endTxt=QZ.end?QZ.end():'';
@@ -1566,9 +1623,23 @@ $('#bTrain').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='bett
 $('#tBack').onclick=()=>{clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout();ui()};
 /* ---------- the table keeps score of your play and sends misses to the drill ---------- */
 function accUI(){const e=$('#acc');if(!e)return;const was=!e.hidden;if(!SESS.dec){e.hidden=true}else{const m=SESS.dec-SESS.ok;e.hidden=false;e.classList.toggle('miss',m>0);
- e.innerHTML=`By the book this session: <b>${SESS.ok} of ${SESS.dec}</b>${m?' · <u>Drill my misses</u>':''}`}if(was!==!e.hidden)requestAnimationFrame(layout)}
+ e.innerHTML=`By the book: <b>${SESS.ok} of ${SESS.dec}</b>${SESS.cost>=.01?` · mistakes cost ${fm(Math.round(SESS.cost*100)/100)}`:''}${m?' · <u>Drill my misses</u>':''}`}if(was!==!e.hidden)requestAnimationFrame(layout)}
 $('#acc').onclick=()=>{if(phase!=='betting'||busy)return toast('Finish this hand first. Then I will drill the hands you missed.');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
 $('#bTrainQ').onclick=()=>$('#bTrain').onclick();
+/* ---------- casino hand signals: the same gestures a dealer reads at a real table ---------- */
+const SIG={};
+function sigFx(x,y,t){const e=document.createElement('div');e.className='sigfx';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),800)}
+function sigDo(a,x,y){const h=hands[active],av=avail(h);if(!av[a]){sigFx(x,y,a==='double'?'Can’t double this hand':a==='split'?'Can’t split this hand':'');return}sigFx(x,y,NAMES[a]);act(a)}
+$('#table').addEventListener('pointerdown',e=>{if(!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;
+ const h=hands[active],onBet=!!(h&&e.target.closest('.spot')&&e.target.closest('.seat')===h.seat);Object.assign(SIG,{on:true,x:e.clientX,y:e.clientY,onBet,fired:false});
+ clearTimeout(SIG.lp);if(onBet)SIG.lp=setTimeout(()=>{if(SIG.on&&!SIG.fired){SIG.fired=true;sigDo('split',SIG.x,SIG.y)}},480)});
+addEventListener('pointerup',e=>{if(!SIG.on)return;SIG.on=false;clearTimeout(SIG.lp);if(SIG.fired||!P.set.sig||phase!=='player'||busy)return;
+ const dx=e.clientX-SIG.x,dy=e.clientY-SIG.y;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)return sigDo('stand',e.clientX,e.clientY);
+ if(dx*dx+dy*dy<144)sigDo(SIG.onBet?'double':'hit',e.clientX,e.clientY)});
+addEventListener('pointercancel',()=>{SIG.on=false;clearTimeout(SIG.lp)});
+$('#bHint2').onclick=()=>$('#bHint').onclick();
+DE.classList.toggle('sig',!!P.set.sig);
 /* ---------- the dealer checks your count at the table ---------- */
 function countCheck(){clearTimeout(toast.t);$('#toast').classList.remove('show');TR.cq={g:0,done:false,ok:false};rCq();$('#m-cq').classList.add('open')}
 function rCq(){const q=TR.cq,B=$('#cqBody');
@@ -1579,7 +1650,7 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  if(b.dataset.cs){q.g+=+b.dataset.cs;$('#cqG').textContent=sgI(q.g)}
  else if(b.id==='cqCheck'){q.done=true;q.ok=q.g===rc;const T0=P.train.tq;T0.n++;if(q.ok){T0.ok++;T0.streak++;T0.best=Math.max(T0.best,T0.streak)}else T0.streak=0;snd(q.ok?'good':'bad');save();rCq()}
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
-window.__bj={msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
+window.__bj={get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
 const relayout=()=>{layout();ui()};addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
