@@ -368,6 +368,34 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
 @media(max-width:360px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.land .sheet.menu{max-width:min(94vw,780px);width:min(94vw,780px)}html.land .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}html.land .tile{padding:10px 4px 9px}html.land .tile small{display:none}html.land .tile i{width:40px;height:40px}html.land .mbank{margin:10px 0 8px}html.land .tile.hero{padding:9px 14px}html.land .mfull{margin-top:8px;padding:7px}
 .mfull{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:10px;border-radius:12px;border:1px dashed #ffffff2e;background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}.mfull .fi svg{width:18px;height:18px;display:block}.mfull[hidden]{display:none}
+.mfoot{display:flex;gap:8px;margin-top:12px}.mfoot .mfull{margin-top:0;flex:1}
+/* ---------- home screen ---------- */
+#home{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;overflow:auto;
+ padding:calc(var(--it) + 18px) calc(var(--ir) + 20px) calc(var(--ib) + 18px) calc(var(--il) + 20px);
+ background:radial-gradient(ellipse 70% 46% at 50% 30%,#fff2d436,#0000 66%),radial-gradient(ellipse 120% 100% at 50% 45%,#0000 40%,#000000c0),url(img/felt-n.webp),linear-gradient(var(--felt),var(--felt));background-blend-mode:normal,normal,overlay,normal}
+#home[hidden]{display:none}
+.hwrap{width:min(100%,400px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.hhead{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hart{position:relative;width:230px;height:158px;margin-bottom:4px}
+.hc{position:absolute;top:8px;width:98px;border-radius:7px;box-shadow:0 14px 28px #000b,0 0 0 1px #0003}
+.hc1{left:42px;transform:rotate(-13deg);animation:hdeal .7s cubic-bezier(.2,.8,.2,1) both}
+.hc2{left:96px;transform:rotate(9deg);animation:hdeal2 .7s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hdeal{from{opacity:0;transform:translate(60px,-90px) rotate(-40deg)}}@keyframes hdeal2{from{opacity:0;transform:translate(40px,-100px) rotate(40deg)}}
+.hst{position:absolute;right:-6px;bottom:2px;width:58px;height:70px;animation:hfade .6s .45s both}.hst img{position:absolute;left:0;width:58px;filter:drop-shadow(0 3px 3px #000c)}
+.hst img:nth-child(1){bottom:0}.hst img:nth-child(2){bottom:5px;left:1px}.hst img:nth-child(3){bottom:10px;left:-1px}.hst img:nth-child(4){bottom:15px}.hst img:nth-child(5){bottom:20px;left:1px}
+@keyframes hfade{from{opacity:0;transform:translateY(10px)}}
+#homeName{margin:0;font:700 clamp(34px,9.5vw,46px)/1.05 Cinzel,Georgia,serif;letter-spacing:.02em;background:linear-gradient(#fff4cf,#e7bd5a 55%,#b9852e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px #000c);animation:hfade .6s .2s both}
+.htag{margin:0;color:#efe4c4;font:500 15px/1.4 Inter,sans-serif;text-shadow:0 1px 3px #000;animation:hfade .6s .3s both}
+.hact{width:100%;display:flex;flex-direction:column;gap:10px;animation:hfade .6s .4s both}
+.hbig{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:20px;border-radius:16px;width:100%}.hbig small{font:600 12.5px Inter,sans-serif;opacity:.75}
+.hmid{min-height:60px;display:flex;align-items:center;gap:14px;text-align:left;padding:0 16px;border-radius:16px;position:relative;width:100%}
+.hmid i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a2a1c,#120c08);border:1px solid #e3c06b77;color:#f2d690}.hmid i svg{width:21px;height:21px}
+.hmid span{display:flex;flex-direction:column;font-size:16px}.hmid small{font:500 12.5px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.hmid em{display:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:#241503;background:linear-gradient(#ffe49e,#d9a943);padding:4px 8px;border-radius:20px}.hmid.new em{display:block}.hmid.new{padding-right:108px}
+.hinv{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:16px;background:#0008;border:1px solid #e3c06b66}.hinv small{color:#efe4c4;font:600 13px Inter,sans-serif}.hinv b{font:800 26px Inter,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.hbank{margin:4px 0 0;color:#efe4c4cc;font:500 13px Inter,sans-serif;text-shadow:0 1px 2px #000}.hbank b{color:#fff;margin:0 4px}.hbank span{display:block;font-size:12px;opacity:.85;margin-top:2px}
+html.land .hwrap{width:min(100%,820px);display:grid;grid-template-columns:1fr minmax(0,340px);gap:34px;align-items:center}html.land .hact{gap:8px}html.land .hbig{min-height:56px}html.land .hmid{min-height:52px}html.land .hart{height:130px}html.land .hc{width:84px}html.land .hwrap{gap:20px 40px}
+@media(max-height:620px){html:not(.land) .hart{height:118px;width:190px}html:not(.land) .hc{width:76px}html:not(.land) .hwrap{gap:14px}}
 .buys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.buys .btn{min-height:54px;font-size:18px}
 .seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0d;color:var(--ink);font:600 13.5px/1.25 Inter,sans-serif;cursor:pointer}.seg button.on{background:linear-gradient(#ffe49e,#d9a943);color:#241503;border-color:#fff0c0}
 .seg button small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
@@ -394,6 +422,17 @@ html.sig .sigh{display:flex;width:auto}html.sig .sigh .btn{min-height:40px;paddi
 </defs></svg>
 <div id="sa"></div>
 <div id="root">
+<div id="home" hidden><div class="hwrap">
+ <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span></div>
+  <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Learn to beat the house.</p></div>
+ <div class="hact">
+  <div class="hinv" id="homeInv" hidden><small>You’re invited to a table</small><b id="homeCode"></b><button class="btn pri hbig" id="hJoin"><span>Join the table</span></button></div>
+  <button class="btn pri hbig" id="hPlay"><span>Take a seat</span><small id="hTbl"></small></button>
+  <button class="btn hmid" id="hTrain"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><span>Training room<small id="hTrainSub"></small></span><em>Start here</em></button>
+  <button class="btn hmid" id="hFriends"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><span>Play with friends<small>Host a table or join one</small></span></button>
+  <p class="hbank">Bankroll <b id="hBank"></b><span id="hBuy"></span></p>
+ </div>
+</div></div>
 <div id="app">
 <main id="table">
  <div class="tray" id="discard"><div class="box"><div class="rot"><div class="pile"></div></div></div><span id="discTxt">Discard</span></div>
@@ -458,7 +497,7 @@ html.sig .sigh{display:flex;width:auto}html.sig .sigh .btn{min-height:40px;paddi
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
   <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Table, sound, coach</small></button>
  </div>
- <button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button>
+ <div class="mfoot"><button class="mfull" id="bHome"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="ft">Home screen</span></button><button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button></div>
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
 <div class="modal" id="m-look"><div class="sheet"><h2>Customize</h2>
@@ -1696,6 +1735,19 @@ function accUI(){const e=$('#acc');if(!e)return;const was=!e.hidden;if(!SESS.dec
  e.innerHTML=`By the book: <b>${SESS.ok} of ${SESS.dec}</b>${SESS.cost>=.01?` · mistakes cost ${fm(Math.round(SESS.cost*100)/100)}`:''}${m?' · <u>Drill my misses</u>':''}`}if(was!==!e.hidden)requestAnimationFrame(layout)}
 $('#acc').onclick=()=>{if(phase!=='betting'||busy)return toast('Finish this hand first. Then I will drill the hands you missed.');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
 $('#bTrainQ').onclick=()=>$('#bTrain').onclick();
+/* ---------- home screen: what everyone sees when they open the game ---------- */
+function showHome(){const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
+ $('#homeName').textContent=(P.set.name||'').trim().slice(0,24)||'Queen City 21';
+ $('#hTbl').textContent=`${TB.name}`;$('#hTrainSub').textContent=fresh?'New to blackjack? Learn it here':`${masteredN()} of 280 chart squares mastered`;$('#hTrain').classList.toggle('new',fresh);
+ $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=left?`${fm(left)} in chips available to buy today`:'Chip purchases reset at midnight';
+ const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
+ $('#home').hidden=false;DE.classList.add('athome')}
+function hideHome(){$('#home').hidden=true;DE.classList.remove('athome')}
+$('#hPlay').onclick=()=>{hideHome();msg('Place your bet',`${TB.name} · ${TB.decks} decks`,T(2600))};
+$('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
+$('#hFriends').onclick=()=>{hideHome();openM('m-play')};
+$('#hJoin').onclick=()=>{hideHome();openM('m-play');toast('Enter your name, then tap Join.')};
+$('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');showHome()};
 /* ---------- casino hand signals: the same gestures a dealer reads at a real table ---------- */
 const SIG={};
 function sigFx(x,y,t){const e=document.createElement('div');e.className='sigfx';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),800)}
@@ -1727,7 +1779,9 @@ const relayout=()=>{layout();ui()};addEventListener('resize',relayout);if(window
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 const firstVisit=!P.stats.hands;applyLook();layout();preload();loadSounds();newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();
-if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname);setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)}
+if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}
+if(!window.__noHome)showHome();
+else if(JOIN)setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)
 else if(firstVisit&&!Object.keys(P.train.done).length&&!P.train.sd.n)setTimeout(()=>$('#bTrain').onclick(),60);else msg('Place your bet',`${TB.name} · ${TB.decks} decks`,T(2600));
 }
 </script>
