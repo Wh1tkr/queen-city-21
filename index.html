@@ -26,12 +26,12 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#0c0604;color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none;font-family:inherit}
 img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
-#root{position:relative;min-height:100dvh;background:radial-gradient(120% 80% at 50% 0,#2b170c,#0c0604 70%)}
+#root{position:relative;min-height:var(--vh,100dvh);background:radial-gradient(120% 80% at 50% 0,#2b170c,#0c0604 70%)}
 html.land body,html.fit body{overflow:hidden}
 html.fit #app{height:100%}html.fit #train{height:100%;min-height:0}
-html.land #root{height:100dvh;min-height:0;overflow:hidden}
-html.rot #root{position:fixed;top:0;left:100vw;width:100dvh;height:100dvw;transform:rotate(90deg);transform-origin:0 0}
-#app{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);height:100dvh;overflow:hidden}
+html.land #root{height:var(--vh,100dvh);min-height:0;overflow:hidden}
+html.rot #root{position:fixed;top:0;left:var(--vw,100vw);width:var(--vh,100dvh);height:var(--vw,100dvw);transform:rotate(90deg);transform-origin:0 0}
+#app{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);height:var(--vh,100dvh);overflow:hidden}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .money{display:flex;gap:16px;text-shadow:0 1px 3px #000c}.money div{display:flex;flex-direction:column;line-height:1.15}
 .money small{color:#f4efe2cc;font-size:12px}.money b{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -148,7 +148,7 @@ html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look
 .grid div{background:#ffffff0c;border-radius:10px;padding:10px}.grid small{display:block;color:var(--mut);font-size:12px}.grid b{font-size:19px;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px}
 /* ---------- training room ---------- */
-#train{min-height:100dvh;display:flex;flex-direction:column;max-width:920px;margin:0 auto;padding:var(--it) var(--ir) var(--ib) var(--il);--cw:calc(var(--cwb)*.92)}
+#train{min-height:var(--vh,100dvh);display:flex;flex-direction:column;max-width:920px;margin:0 auto;padding:var(--it) var(--ir) var(--ib) var(--il);--cw:calc(var(--cwb)*.92)}
 .tbar{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}
 .tbar h1{font:700 20px/1 Cinzel,Georgia,serif;color:var(--gold);margin:0 auto 0 4px}
 .tabs{display:flex;gap:6px;overflow-x:auto;width:100%}.tabs button{flex:none}.tabs .on{background:var(--gold);color:#1b1206;border-color:var(--gold)}
@@ -522,7 +522,12 @@ const sg=x=>(x>0?'+':'')+x.toFixed(1);
 /* ---------- layout: portrait, landscape, and a sideways fallback ---------- */
 /* Sizing. The table is designed around a phone-sized canvas. On a tablet or a large window the whole canvas is
    scaled up (U) so cards, chips and buttons grow with the screen instead of staying phone-sized on a big table. */
-function layout(){const iw=innerWidth,ih=innerHeight;ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
+/* The real visible height. iOS 26 Home Screen apps can report a viewport taller than the screen, which pushes the
+   buttons off the bottom, so take the smallest honest measurement (and never more than the physical screen). */
+function viewH(iw,ih){const vv=window.visualViewport,c=[ih,document.documentElement.clientHeight];if(vv&&vv.height>200)c.push(vv.height*(vv.scale||1));
+ const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
+ if(sa&&screen.width&&screen.height)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
+function layout(){const iw=innerWidth,ih=viewH(iw,innerHeight);DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
  let u=Math.min(Wp,Hp)/520;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
  const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
@@ -1652,7 +1657,7 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
 window.__bj={get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
-const relayout=()=>{layout();ui()};addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
+const relayout=()=>{layout();ui()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 const firstVisit=!P.stats.hands;applyLook();layout();preload();loadSounds();newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
