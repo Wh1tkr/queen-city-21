@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Queen City 21</title>
 <meta name="description" content="Queen City 21: casino blackjack with side bets, computer players, a table you can share with friends, and a dealer-led training room.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Queen City 21"><meta property="og:title" content="Queen City 21: casino blackjack">
+<meta property="og:description" content="Casino blackjack, Cincinnati rules. Play on your phone, pull up a seat with friends, and learn to beat the house.">
+<meta property="og:url" content="https://wh1tkr.github.io/queen-city-21/"><meta property="og:image" content="https://wh1tkr.github.io/queen-city-21/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0604">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="QC 21">
@@ -87,6 +91,8 @@ html.land .dz,html.land #seats{position:relative;z-index:1}
 .card.side{left:calc(var(--cw)*(var(--i)*.3 + .22));transform:rotate(90deg)}
 .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
 .card.down .in{transform:rotateY(180deg)}
+/* the hole card is tucked under the dealer's upcard, as on a real table, so the upcard is always in full view */
+.cards:has(>.card.down)>.card:first-child{z-index:3}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 2px 3px #0008)}
 .face svg,.face img{width:100%;height:100%;display:block}.back{transform:rotateY(180deg)}
 .ix{font:700 46px Georgia,'Times New Roman',serif;text-anchor:middle}.ix.ten{font-size:40px;letter-spacing:-4px}
@@ -751,7 +757,9 @@ function trays(){const n=shoe.length||TB.decks*52,left=n-pos;$('#shoe .pile').st
  const cEl=$('#count');cEl.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();cEl.innerHTML=`RC ${rc>0?'+':''}${rc}${LAND?'<br>':' · '}TC ${sg(tc)}`;cEl.title='Running count and true count'}const hc=$('#hcount');hc.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();hc.innerHTML=`RC ${rc>0?'+':''}${rc}<br>TC ${sg(tc)}`}}
 function msg(t,sub,ms){const m=$('#msg');m.innerHTML='';const h=document.createElement('span');h.textContent=t;m.append(h);const ts=String(t);m.classList.toggle('good',/^(You win|Blackjack|Dealer busts|Even money|Lucky Lucky:|Buster:)/.test(ts));m.classList.toggle('bj',/^Blackjack!/.test(ts));m.classList.toggle('bad',/^(You lose|Dealer has blackjack|Too many)/.test(ts));if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}m.classList.add('show');clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(()=>m.classList.remove('show'),ms||T(1700))}
 const hideMsg=()=>$('#msg').classList.remove('show');
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3400)}
+/* tips sit just under the dealer's hand, never over it: the upcard is what the tip is about */
+function placeToast(e){e.style.top='';try{if(ROT||$('#home').hidden===false||!$('#train').hidden)return;const r=$('#dhand').getBoundingClientRect();if(r.height>0)e.style.top=(r.bottom/U+(P.set.totals?20:10)).toFixed(0)+'px'}catch(x){}}
+function toast(t){const e=$('#toast');e.textContent=t;placeToast(e);e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3400)}
 function stackHTML(v){const out=[];for(const d of[...DEN].reverse())while(v>=d&&out.length<40){out.push(d);v-=d}
  let cols;if(out.length<=12)cols=[out];else{const by=[];for(const d of out){let c=by.find(x=>x[0]===d);if(!c)by.push(c=[]);c.push(d)}cols=by.length>3?[by[0],by[1],by.slice(2).flat()]:by}
  const X=[0,.6,-.6],h=[];for(const ci of[2,1,0]){const col=cols[ci];if(!col)continue;const c=col.slice(0,12);
@@ -1385,7 +1393,7 @@ function lessons(){const h17=TB.h17;return[
  {say:"Two 5s are not a pair to split. They are a 10.",d:['6C','??'],p:['5H','5S'],q:{acts:1,a:'double',why:'Two 5s make 10 against a bust card. That is a doubling hand.'}},
  {say:TB.das?"At this table split Aces get one card each, you can split up to four hands, and you may double after a split. That last rule makes small pairs worth splitting against my weak cards.":"At this table split Aces get one card each and you can split up to four hands. Small pairs are still worth splitting against my weakest cards.",d:['5S','??'],p:['2D','2C'],q:{acts:1,a:'split',why:'With doubling after a split allowed, split 2s, 3s and 7s against a 2 through 7, and 6s against a 2 through 6.'}}]},
 {t:'Reading my upcard',s:'When to stand on a bad hand and when to hit it',steps:[
- {say:"My upcard tells you most of what you need. When I show 2 through 6 I have to draw to a weak hand, and I bust roughly 35 to 43 times in 100. When I show 7 through Ace, expect me to make a hand."},
+ {say:"My upcard tells you most of what you need. When I show 2 through 6 I have to draw to a weak hand, and I bust roughly 35 to 44 times in 100. When I show 7 through Ace, expect me to make a hand."},
  {say:"So with a stiff hand, a hard 12 through 16: stand when I show 2 through 6 and let me take the risk. Hit when I show 7 or better.",d:['5D','??'],p:['10C','3H'],q:{acts:1,a:'stand',why:"I'm showing a bust card. Don't risk busting first."}},
  {say:"Same idea from the other side.",d:['8S','??'],p:['9D','6C'],q:{acts:1,a:'hit',why:'With an 8 up I make 17 or better about three times in four. 15 has to improve.'}},
  {say:"There is one exception to remember.",d:['3C','??'],p:['10D','2S'],q:{acts:1,a:'hit',why:"Hit 12 against a 2 or 3. Only a ten-value card busts you, and I don't bust often enough from a 2 or 3 to justify standing."}},
@@ -1400,7 +1408,7 @@ function lessons(){const h17=TB.h17;return[
  {say:"Basic strategy gets you close to even. Counting is how players get past it. The idea: tens and Aces left in the shoe help you. You get more blackjacks at 3 to 2, your doubles land, and I bust more. Small cards left in the shoe help me."},
  {say:"The Hi-Lo count is the standard. 2 through 6 count +1. 7, 8 and 9 count 0. Tens, face cards and Aces count −1. Add them up as the cards come out. That total is the running count.",p:['KS','4D','9C','2H','AS'],q:{ask:'What is the running count for these five cards?',opts:['−1','0','+1'],a:'0',why:'King −1, 4 +1, 9 is 0, 2 +1, Ace −1. Total 0.'}},
  {say:"Try another.",p:['3C','6D','5S','QH','2D'],q:{ask:'Running count?',opts:['+2','+3','+4'],a:'+3',why:'3, 6, 5 and 2 are +1 each. The Queen is −1. Total +3.'}},
- {say:"A +6 means much more with one deck left than with six. So divide the running count by the decks left in the shoe. That is the true count, and it is the number you bet on. Read the decks left off the shoe.",q:{ask:'Running count +9 with 3 decks left. What is the true count?',opts:['+3','+6','+12'],a:'+3',why:'9 divided by 3 decks is +3.'}},
+ {say:"A +6 means much more with one deck left than with six. So divide the running count by the decks left in the shoe. That is the true count, and it is the number you bet on. Judge the decks left by eye, from how much is stacked in the discard tray.",q:{ask:'Running count +9 with 3 decks left. What is the true count?',opts:['+3','+6','+12'],a:'+3',why:'9 divided by 3 decks is +3.'}},
  {say:`Each point of true count moves the odds about half a percent your way. At this table you pull ahead at a true count of about +${beTC()}. So bet the minimum when the count is low, and raise your bet as it climbs: 2 units at +2, 4 units at +3, 8 units at +4 or more.`,q:{ask:'The true count is −2. What do you bet?',opts:['Table minimum','Double up to win it back','Maximum'],a:'Table minimum',why:'A negative count means the shoe favors the house. Bet as little as you can.'}},
  {say:"The count also changes a few plays. The big ones: take insurance at +3 or higher. Stand on 16 against a 10 when the count is above zero. Stand on 12 against a 3 at +2, and against a 2 at +3. Double 10 against a 10 at +4.",d:['10D','??'],p:['10C','6H'],tc:2,q:{ask:'The true count is +2. You have 16 against my 10.',acts:1,a:'stand',why:'With extra tens left in the shoe, hitting 16 busts more often. Above zero, stand.'}},
  {say:"To check yourself on the casino floor, turn on Dealer checks my count in Settings. Every few hands I'll ask you for the running count before I deal. The Counting tab in here has drills to build speed: you need to hold the count without moving your lips, and while chatting with me."}]},
@@ -1489,7 +1497,7 @@ function memRules(){const F=facts(),f=fmtUps,be=beTC(),same=(a,b)=>a.join()===b.
  {h:'Counting',g:'count',items:[
   {say:'Low cards plus, high cards minus.',why:'2 through 6 count +1. 10s, face cards and Aces count −1. 7, 8 and 9 count 0.'},
   {say:'A full deck counts back to zero.',why:'Twenty +1 cards, twenty −1 cards. Use it to check yourself.'},
-  {say:'True count = running count ÷ decks left.',why:'Read the decks left from the discard tray, and round to the nearest whole number.'},
+  {say:'True count = running count ÷ decks left.',why:'Judge the decks left by eye: see how much is in the discard tray and take it from the size of the shoe. Round to the nearest whole number.'},
   {say:'Bet small until +2, then double up each step.',why:'The minimum below +2. Then 2 units at +2, 4 units at +3, 8 units at +4 or higher.'},
   {say:`Each point of true count is worth about 0.5% to you. At this table you pull ahead around +${be}.`}]},
  {h:'Count plays',g:'dev',items:[
