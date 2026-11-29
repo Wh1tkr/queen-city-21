@@ -116,6 +116,9 @@ html.land .dz,html.land #seats{position:relative;z-index:1}
 footer{grid-area:1/1;align-self:end;justify-self:center;width:min(100% - 36px - var(--il) - var(--ir),720px);margin-bottom:calc(18px + var(--ib));z-index:8;display:flex;flex-direction:column;gap:8px;pointer-events:none}footer>*{pointer-events:auto}
 footer .btn:not(.pri){background:#0b0705d9;border-color:#ffffff38}
 .grp{display:none;flex-direction:column;gap:8px;align-items:center}.grp.on{display:flex}
+/* the controls float up when there's something to do, and get out of the way when there isn't */
+.grp.rise{animation:rise .3s cubic-bezier(.2,.8,.25,1)}@keyframes rise{from{opacity:0;transform:scale(.92)}}.grp{transform-origin:50% 100%}
+html[data-g=wait] #acc{display:none}
 #tgtTxt{color:#f4efe2dd;font-size:13px;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000c}#tgtTxt b{color:#fff}#tgtTxt .up{color:#c9f0b0}#tgtTxt .dn{color:#ffd2c8}
 .rack{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.rack .chip{width:50px;height:50px;cursor:pointer}.rack .chip:disabled{opacity:.3;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -632,17 +635,20 @@ const sg=x=>(x>0?'+':'')+x.toFixed(1);
 /* ---------- layout: portrait, landscape, and a sideways fallback ---------- */
 /* Sizing. The table is designed around a phone-sized canvas. On a tablet or a large window the whole canvas is
    scaled up (U) so cards, chips and buttons grow with the screen instead of staying phone-sized on a big table. */
-/* The real visible height. A Home Screen app has no browser bars, so it always fills the physical screen. iOS 26 can
-   report its viewport too tall (buttons pushed off the bottom) or a status bar too short (a black band at the bottom),
-   so a Home Screen app uses the screen size itself. In Safari, take the smallest honest measurement. */
+/* The real visible height. iOS 26 Home Screen apps can report a viewport taller than the screen, which pushes the
+   buttons off the bottom, so take the smallest honest measurement (and never more than the physical screen). */
 function viewH(iw,ih){const vv=window.visualViewport,c=[ih,document.documentElement.clientHeight];if(vv&&vv.height>200)c.push(vv.height*(vv.scale||1));
  const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
- if(sa&&screen.width&&screen.height)return Math.round(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
-function layout(){const iw=innerWidth,ih=viewH(iw,innerHeight);DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
+ if(sa&&screen.width&&screen.height)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
+/* iOS 26 Home Screen apps can measure the screen one status bar short. The felt still paints all the way down, and the
+   controls stay above the band that might not be reliable, so they can always be reached. */
+function extraB(iw,ih){const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;if(!sa||iw>ih||window.__ins)return 0;
+ const st=window.__stTest||parseFloat(getComputedStyle($('#sa')).paddingTop)||0,sm=Math.max(screen.width||0,screen.height||0);return sm?Math.max(0,Math.round(Math.min(sm,ih+st)-ih)):0}
+function layout(){const iw=innerWidth,ih0=viewH(iw,innerHeight),XB=P.set.rot?0:extraB(iw,ih0),ih=ih0+XB;DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
  let u=Math.min(Wp,Hp)/520;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
  const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
- const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb,sl]).map(v=>v/u);
+ const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb+XB,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
  DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=190;show($('#g-bet'));
@@ -1069,7 +1075,7 @@ function insurance(take){if(phase!=='insurance'||busy)return;const h=hands[0],bj
 /* ---------- controls ---------- */
 function ui(wait){$('#bank').textContent=fm(P.bank);
  $('#betv').textContent=fm(phase==='betting'?sum(bets):hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+ins+side.ll+side.bu);
- const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));
+ const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));if(DE.dataset.g!==g&&g!=='wait'){const e=$('#g-'+g);e.classList.remove('rise');void e.offsetWidth;e.classList.add('rise');e.addEventListener('animationend',()=>e.classList.remove('rise'),{once:true})}DE.dataset.g=g;
  if(wait!==undefined)$('#waitTxt').textContent=wait||' ';
  $('#table').classList.toggle('noside',!P.set.side);
  if(g==='bet'){const k=P.set.side?target:'main';$$('#rack .chip').forEach(b=>{b.disabled=busy||NET.readyMe||P.bank<+b.dataset.v||bets[k]+ +b.dataset.v>cap(k);b.dataset.n=b.disabled?0:Math.min(4,Math.floor(P.bank/+b.dataset.v)-1)});
