@@ -507,6 +507,7 @@ html.sig .sigh{display:flex;width:auto}html.sig .sigh .btn{min-height:40px;paddi
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
   <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Table, sound, coach</small></button>
  </div>
+ <p class="note" id="diag" style="margin:10px 0 0;font-size:11px;opacity:.55;text-align:center;cursor:pointer">Version 30 Nov · tap for screen info</p>
  <div class="mfoot"><button class="mfull" id="bHome"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="ft">Home screen</span></button><button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button></div>
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
@@ -595,7 +596,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
 const newSH=()=>({hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
 const TK='bj-cincy-table';let SNAP=null,RORD=[],RESUME=null,PEND=null,BACK_AT=false;
@@ -646,7 +647,7 @@ const sg=x=>(x>0?'+':'')+x.toFixed(1);
    buttons off the bottom, so take the smallest honest measurement (and never more than the physical screen). */
 function viewH(iw,ih){const vv=window.visualViewport,c=[ih,document.documentElement.clientHeight];if(vv&&vv.height>200)c.push(vv.height*(vv.scale||1));
  const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
- if(sa&&screen.width&&screen.height)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
+ if(screen.width&&screen.height)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
 /* iOS 26 Home Screen apps can measure the screen one status bar short. The felt still paints all the way down, and the
    controls stay above the band that might not be reliable, so they can always be reached. */
 function extraB(iw,ih){const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;if(!sa||iw>ih||window.__ins)return 0;
@@ -655,7 +656,7 @@ function layout(){const iw=innerWidth,ih0=viewH(iw,innerHeight),XB=P.set.rot?0:e
  let u=Math.min(Wp,Hp)/520;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
  const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
- const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb+XB,sl]).map(v=>v/u);
+ const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb+XB+FIXB,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
  DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=190;show($('#g-bet'));
@@ -663,7 +664,15 @@ function layout(){const iw=innerWidth,ih0=viewH(iw,innerHeight),XB=P.set.rot?0:e
  DE.style.setProperty('--fh',fh+'px');
  const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((H-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*.17,(H-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
  const m=$('.mid');if(LAND)DE.style.setProperty('--pw',Math.max(260,Math.min((W-il-ir-190)*.76,520)).toFixed(0)+'px');else if(m&&m.clientHeight<24)DE.style.setProperty('--pw','0px');else if(m)DE.style.setProperty('--pw',Math.max(110,Math.min(m.clientWidth*.94,m.clientHeight*(DE.classList.contains('opps')?3.3:3.7),560)).toFixed(0)+'px');
- requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
+ requestAnimationFrame(()=>{fitFooter();const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
+/* Belt and braces for iPhone: after laying out, measure where the controls actually landed. If the bottom row sits past
+   the felt, the screen, or the home bar, lift them by exactly that much and lay out again. */
+function fitFooter(){if(LAND||ROT||U!==1||window.__ins)return;const f=$('footer');if(!f||!f.offsetHeight)return;
+ const fb=f.getBoundingClientRect().bottom,tb=$('#table').getBoundingClientRect().bottom,vv=window.visualViewport,sm=Math.max(screen.width||0,screen.height||0)||1e5;
+ const vis=Math.min(tb,sm,innerHeight,vv&&vv.height>200?vv.height+vv.offsetTop:1e5),sb=parseFloat(getComputedStyle($('#sa')).paddingBottom)||0;
+ const over=fb-(vis-Math.max(sb,10)-12);if(over>1&&FIXB<240){FIXB=Math.ceil(FIXB+over);layout()}}
+function diag(){const vv=window.visualViewport,cs=getComputedStyle($('#sa')),f=$('footer').getBoundingClientRect(),t=$('#table').getBoundingClientRect();
+ return `screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight} · visible ${vv?Math.round(vv.width)+'×'+Math.round(vv.height):'?'} · safe ${parseFloat(cs.paddingTop)||0}/${parseFloat(cs.paddingBottom)||0} · home app ${navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'yes':'no'} · table ${Math.round(t.bottom)} · buttons ${Math.round(f.bottom)} · lift ${FIXB}`}
 /* centre of an element in the game's own coordinates (they differ from the screen's when the table is scaled or sideways) */
 function ctr(el){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return(ROT?[y,innerWidth-x]:[x,y]).map(v=>v/U)}
 /* ---------- shoe ---------- */
@@ -1803,6 +1812,7 @@ $('#hPlay').onclick=()=>{if(!hideHome())msg(BACK_AT?'Welcome back':'Place your b
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
 $('#hJoin').onclick=()=>{hideHome();openM('m-play');toast('Enter your name, then tap Join.')};
+$('#diag').onclick=()=>{$('#diag').textContent='Version 30 Nov · '+diag()};
 $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');showHome()};
 /* ---------- casino hand signals: the same gestures a dealer reads at a real table ---------- */
 const SIG={};
@@ -1830,7 +1840,7 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
 window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
-const relayout=()=>{layout();ui()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
+const relayout=()=>{FIXB=0;layout();ui()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 const firstVisit=!P.stats.hands;applyLook();layout();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
