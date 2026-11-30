@@ -664,7 +664,8 @@ const sg=x=>(x>0?'+':'')+x.toFixed(1);
    buttons off the bottom, so take the smallest honest measurement (and never more than the physical screen). */
 function viewH(iw,ih){const vv=window.visualViewport,c=[ih,document.documentElement.clientHeight];if(vv&&vv.height>200)c.push(vv.height*(vv.scale||1));
  const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
- if(screen.width&&screen.height)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
+ /* phones only: an iPad window can be resized (iPadOS 26), and screen size there no longer says how big the window is */
+ if(screen.width&&screen.height&&Math.min(screen.width,screen.height)<500)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
 /* iOS 26 Home Screen apps can measure the screen one status bar short. The felt still paints all the way down, and the
    controls stay above the band that might not be reliable, so they can always be reached. */
 function extraB(iw,ih){const sa=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;if(!sa||iw>ih||window.__ins)return 0;
