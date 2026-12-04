@@ -743,16 +743,15 @@ function fitFooter(){if(LAND||ROT||U!==1||window.__ins)return;const f=$('footer'
  const ae=document.activeElement;if((ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||(vv&&((vv.scale&&Math.abs(vv.scale-1)>.01)||innerHeight-vv.height>150)))return;
  const vis=Math.min(tb,sm,innerHeight,vv&&vv.height>200?vv.height+vv.offsetTop:1e5),sb=parseFloat(getComputedStyle($('#sa')).paddingBottom)||0;
  const over=fb-(vis-Math.max(sb,10)-12),sig=innerWidth+'x'+innerHeight+'/'+(vv?Math.round(vv.height):0);
- /* Only lift on a measurement that holds still: the same overshoot twice, a moment apart, with the screen reporting the same size.
-    One odd reading while the phone turns, the keyboard slides away or the app wakes up used to raise the buttons for good. */
- if(!(over>1&&FIXB<LIFTMAX)){fitFooter.p=null;return}const p=fitFooter.p;
- if(!p||p.sig!==sig||Math.abs(p.over-over)>3){fitFooter.p={over,sig};clearTimeout(fitFooter.t);fitFooter.t=setTimeout(fitFooter,350);return}
- fitFooter.p=null;FIXB=Math.min(LIFTMAX,Math.ceil(FIXB+over));try{localStorage.setItem(fixKey(),FIXB)}catch(x){}layout()}
+ if(!(over>1&&FIXB<LIFTMAX))return;
+ FIXB=Math.min(LIFTMAX,Math.ceil(FIXB+over));try{localStorage.setItem(fixKey(),FIXB)}catch(x){}layout()}
 /* iOS can re-measure the screen mid-session (a sound starting, the Dynamic Island changing) and report numbers that look fine
    while the screen is still drawn shifted. So a lift, once needed, is kept for this screen and orientation, even next launch. */
 const fixKey=()=>'qc21-lift2-'+Math.max(screen.width,screen.height)+(innerWidth>innerHeight?'L':'P')+(navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'H':'B');
 const LIFTMAX=96;
-function keepLift(){let k=0;try{k=+localStorage.getItem(fixKey())||0}catch(x){}return Math.min(LIFTMAX,Math.max(0,k))}
+/* a lift this phone learned under an earlier version still counts (capped): on some iPhones the screen is drawn lower than it
+   reports, and the moment that shows up in the measurements is brief, so what was learned once is kept */
+function keepLift(){let k=0,o=0;try{k=+localStorage.getItem(fixKey())||0;o=+localStorage.getItem(fixKey().replace('lift2-','lift-'))||0}catch(x){}return Math.min(LIFTMAX,Math.max(0,k,o))}
 function diag(){const vv=window.visualViewport,cs=getComputedStyle($('#sa')),f=$('footer').getBoundingClientRect(),t=$('#table').getBoundingClientRect();
  return `screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight} · visible ${vv?Math.round(vv.width)+'×'+Math.round(vv.height):'?'} · safe ${parseFloat(cs.paddingTop)||0}/${parseFloat(cs.paddingBottom)||0} · home app ${navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'yes':'no'} · table ${Math.round(t.bottom)} · buttons ${Math.round(f.bottom)} · lift ${FIXB}`}
 /* centre of an element in the game's own coordinates (they differ from the screen's when the table is scaled or sideways) */
@@ -847,7 +846,7 @@ function snd(k){if(!P.set.sound||!ac)return;try{if(ac.state!=='running'){const p
 function trays(){const n=shoe.length||TB.decks*52,left=n-pos;$('#shoe .pile').style.setProperty('--f',(left/n).toFixed(3));$('#discard .pile').style.setProperty('--f',(Math.min(discN,n)/n).toFixed(3));$('#discard').classList.toggle('empty',!discN);
  $('#shoeTxt').textContent=cutOut?'Cut card out':`${(left/52).toFixed(1)} decks`;$('#discTxt').textContent=`${discN} used`;
  const cEl=$('#count');cEl.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();cEl.innerHTML=`RC ${rc>0?'+':''}${rc}${LAND?'<br>':' · '}TC ${sg(tc)}`;cEl.title='Running count and true count'}const hc=$('#hcount');hc.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();hc.innerHTML=`RC ${rc>0?'+':''}${rc}<br>TC ${sg(tc)}`}}
-function msg(t,sub,ms){const m=$('#msg');m.innerHTML='';const h=document.createElement('span');h.textContent=t;m.append(h);const ts=String(t);m.classList.toggle('good',/^(You win|Blackjack|Dealer busts|Even money|Lucky Lucky:|Buster:)/.test(ts));m.classList.toggle('bj',/^Blackjack!/.test(ts));m.classList.toggle('bad',/^(You lose|Dealer has blackjack|Too many)/.test(ts));if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}m.classList.add('show');clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(()=>m.classList.remove('show'),ms||T(1700))}
+function msg(t,sub,ms){const m=$('#msg');m.innerHTML='';const h=document.createElement('span');h.textContent=t;m.append(h);const ts=String(t);m.classList.toggle('good',/^(You win|You won|Blackjack|Dealer busts|Even money|Lucky Lucky:|Buster:)/.test(ts));m.classList.toggle('bj',/^Blackjack!/.test(ts));m.classList.toggle('bad',/^(You lose|You lost|Dealer has blackjack|Too many)/.test(ts));if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}m.classList.add('show');clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(()=>m.classList.remove('show'),ms||T(1700))}
 const hideMsg=()=>$('#msg').classList.remove('show');
 /* tips sit just under the dealer's hand, never over it: the upcard is what the tip is about */
 function placeToast(e){e.style.top='';try{if(ROT||$('#home').hidden===false||!$('#train').hidden)return;const r=$('#dhand').getBoundingClientRect();if(r.height>0)e.style.top=(r.bottom/U+(P.set.totals?20:10)).toFixed(0)+'px'}catch(x){}}
@@ -1193,7 +1192,9 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
      doesn't make a $25 win read as $20 */
   const hn=ME.hands.reduce((a,h)=>a+(h.pay||0)-h.bet,0),insN=ins?(dBJ()?ins*2:-ins):0,sn=net-hn-insN,sg=v=>(v<0?'−':'+')+fm(Math.abs(v)),ex=[];
   if(Math.abs(sn)>.001)ex.push(`Side bets ${sg(sn)}`);if(insN)ex.push(`Insurance ${sg(insN)}`);
-  await sleep(T(900));msg(hn>0?`You win ${fm(hn)}`:hn<0?`You lose ${fm(-hn)}`:'Push',ex.length?`${ex.join(' · ')} · Round ${sg(net)} · Bankroll ${fm(P.bank)}`:`Bankroll ${fm(P.bank)}`,T(ex.length?3000:2200));
+  /* with side bets or insurance in play, lead with what the whole round actually won or lost, then show how it adds up */
+  await sleep(T(900));if(ex.length)msg(net>0?`You won ${fm(net)}`:net<0?`You lost ${fm(-net)}`:'You broke even',`Hand ${hn?sg(hn):'push'} · ${ex.join(' · ')} · Bankroll ${fm(P.bank)}`,T(3400));
+  else msg(hn>0?`You win ${fm(hn)}`:hn<0?`You lose ${fm(-hn)}`:'Push',`Bankroll ${fm(P.bank)}`,T(2200));
   ui(net>0?'Paying winners…':'Collecting…');await sleep(T(2300))}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
  await endRound()}
 async function endRound(){NET.abort=false;SNAP=null;if(reshuffle){if(SH.hands>=4&&!window.__noShoeReport)shoeReport();SH=newSH()}await clearTable();phase='betting';busy=false;ins=0;even=false;side={ll:0,bu:0};roundStart=P.bank;
@@ -2091,7 +2092,7 @@ $('#hPlay').onclick=()=>{if(!hideHome())msg(BACK_AT?'Welcome back':'Place your b
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
 $('#hJoin').onclick=()=>{hideHome();openM('m-play');toast('Enter your name, then tap Join.')};
-$('#diag').onclick=()=>{$('#diag').textContent='Version 30 Nov · '+diag()};
+$('#diag').onclick=()=>{$('#diag').textContent='Version 3 Dec d · '+diag()};
 $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');showHome()};
 /* ---------- casino hand signals: the same gestures a dealer reads at a real table ---------- */
 const SIG={};
