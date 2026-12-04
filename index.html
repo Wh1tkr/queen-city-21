@@ -738,12 +738,21 @@ function layout(){if(!layout.k){layout.k=1;FIXB=keepLift()}const iw=innerWidth,i
    the felt, the screen, or the home bar, lift them by exactly that much and lay out again. */
 function fitFooter(){if(LAND||ROT||U!==1||window.__ins)return;const f=$('footer');if(!f||!f.offsetHeight)return;
  const fb=f.getBoundingClientRect().bottom,tb=$('#table').getBoundingClientRect().bottom,vv=window.visualViewport,sm=Math.max(screen.width||0,screen.height||0)||1e5;
+ /* Never measure while the keyboard is up or the page is zoomed: the visible area is small then, and the buttons were being
+    lifted by the height of the keyboard and left there (a big empty band under them, kept even on the next launch). */
+ const ae=document.activeElement;if((ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||(vv&&((vv.scale&&Math.abs(vv.scale-1)>.01)||innerHeight-vv.height>150)))return;
  const vis=Math.min(tb,sm,innerHeight,vv&&vv.height>200?vv.height+vv.offsetTop:1e5),sb=parseFloat(getComputedStyle($('#sa')).paddingBottom)||0;
- const over=fb-(vis-Math.max(sb,10)-12);if(over>1&&FIXB<120){FIXB=Math.ceil(FIXB+over);try{localStorage.setItem(fixKey(),FIXB)}catch(x){}layout()}}
+ const over=fb-(vis-Math.max(sb,10)-12),sig=innerWidth+'x'+innerHeight+'/'+(vv?Math.round(vv.height):0);
+ /* Only lift on a measurement that holds still: the same overshoot twice, a moment apart, with the screen reporting the same size.
+    One odd reading while the phone turns, the keyboard slides away or the app wakes up used to raise the buttons for good. */
+ if(!(over>1&&FIXB<LIFTMAX)){fitFooter.p=null;return}const p=fitFooter.p;
+ if(!p||p.sig!==sig||Math.abs(p.over-over)>3){fitFooter.p={over,sig};clearTimeout(fitFooter.t);fitFooter.t=setTimeout(fitFooter,350);return}
+ fitFooter.p=null;FIXB=Math.min(LIFTMAX,Math.ceil(FIXB+over));try{localStorage.setItem(fixKey(),FIXB)}catch(x){}layout()}
 /* iOS can re-measure the screen mid-session (a sound starting, the Dynamic Island changing) and report numbers that look fine
    while the screen is still drawn shifted. So a lift, once needed, is kept for this screen and orientation, even next launch. */
-const fixKey=()=>'qc21-lift-'+Math.max(screen.width,screen.height)+(innerWidth>innerHeight?'L':'P')+(navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'H':'B');
-function keepLift(){let k=0;try{k=+localStorage.getItem(fixKey())||0}catch(x){}return Math.min(120,Math.max(0,k))}
+const fixKey=()=>'qc21-lift2-'+Math.max(screen.width,screen.height)+(innerWidth>innerHeight?'L':'P')+(navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'H':'B');
+const LIFTMAX=96;
+function keepLift(){let k=0;try{k=+localStorage.getItem(fixKey())||0}catch(x){}return Math.min(LIFTMAX,Math.max(0,k))}
 function diag(){const vv=window.visualViewport,cs=getComputedStyle($('#sa')),f=$('footer').getBoundingClientRect(),t=$('#table').getBoundingClientRect();
  return `screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight} · visible ${vv?Math.round(vv.width)+'×'+Math.round(vv.height):'?'} · safe ${parseFloat(cs.paddingTop)||0}/${parseFloat(cs.paddingBottom)||0} · home app ${navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'yes':'no'} · table ${Math.round(t.bottom)} · buttons ${Math.round(f.bottom)} · lift ${FIXB}`}
 /* centre of an element in the game's own coordinates (they differ from the screen's when the table is scaled or sideways) */
