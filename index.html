@@ -140,8 +140,12 @@ html[data-g=wait] #acc{display:none}
 .status{color:#f4efe2dd;min-height:46px;display:grid;place-items:center;text-shadow:0 1px 3px #000c}.note{text-shadow:none}#insNote{color:#f4efe2dd;text-shadow:0 1px 3px #000c;text-align:center}
 .pulse{animation:pl .45s 4}@keyframes pl{50%{box-shadow:0 0 0 4px #fff;transform:scale(1.05)}}
 .shuf .box{animation:sh .25s 12}@keyframes sh{50%{transform:translateY(-3px) rotate(-3deg)}}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:20;padding:calc(14px + var(--it)) calc(14px + var(--ir)) calc(14px + var(--ib)) calc(14px + var(--il))}.modal.open{display:flex}
-.sheet{background:#1d120b;border:1px solid #e3c06b55;border-radius:16px;padding:20px;width:min(100%,520px);max-height:100%;overflow:auto}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:20;padding:calc(10px + var(--it)) calc(12px + var(--ir)) calc(10px + var(--ib)) calc(12px + var(--il))}.modal.open{display:flex}
+.sheet{--st:20px;--sr:20px;--sb:20px;--sl:20px;background:#1d120b;border:1px solid #e3c06b55;border-radius:16px;padding:0 var(--sr) 0 var(--sl);width:min(100%,520px);max-height:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* a sheet taller than the screen scrolls in the middle: its title and its buttons never leave.
+   The sheet itself has no top or bottom padding (the title and the button row carry it), so they pin flush in every browser. */
+.sheet>h2:first-child{position:sticky;top:0;z-index:3;margin:0 calc(0px - var(--sr)) 12px calc(0px - var(--sl));padding:var(--st) var(--sr) 10px var(--sl);background:#24170f;border-radius:18px 18px 0 0}
+.sheet>.row:last-child{position:sticky;bottom:0;z-index:3;margin:14px calc(0px - var(--sr)) 0 calc(0px - var(--sl));padding:14px var(--sr) var(--sb) var(--sl);background:linear-gradient(#170f0a00,#170f0af2 14px,#170f0a);border-radius:0 0 18px 18px}
 .sheet h2{font:700 24px/1.1 Cinzel,Georgia,serif;color:var(--gold);margin:0 0 12px}.sheet h3{font:700 17px Inter,sans-serif;margin:16px 0 6px}
 .sheet ul{padding-left:18px;margin:0 0 10px}.sheet li{margin:4px 0}
 .pt{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:14px}.pt td{padding:5px 0;border-bottom:1px solid #ffffff14}.pt td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -153,8 +157,8 @@ html[data-g=wait] #acc{display:none}
 .swb{width:42px;height:42px;border-radius:50%;border:2px solid #ffffff44;background:var(--c);cursor:pointer;padding:0;flex:none;background-size:cover;background-position:center}.swb.cb{border-radius:6px;width:36px;height:50px}
 .swb.on{outline:3px solid #fff;outline-offset:2px}.swb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sw label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.sw input[type=color]{width:42px;height:42px;padding:0;border:2px solid #ffffff44;border-radius:50%;background:none;cursor:pointer}
-#m-look{background:#0005;align-items:flex-end;padding:0}#m-look .sheet{width:100%;max-width:560px;max-height:64%;border-radius:16px 16px 0 0;padding:16px 18px calc(16px + var(--ib))}
-html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look .sheet{width:calc(340px + var(--ir));max-height:100%;border-radius:16px 0 0 16px;padding:calc(16px + var(--it)) calc(18px + var(--ir)) calc(16px + var(--ib)) 18px}.opt select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:8px;padding:6px;max-width:60%}
+#m-look{background:#0005;align-items:flex-end;padding:0}#m-look .sheet{--st:16px;--sr:18px;--sl:18px;--sb:calc(16px + var(--ib));width:100%;max-width:560px;max-height:min(100% - var(--it) - 24px,58% + var(--ib));border-radius:16px 16px 0 0}#m-look .sheet>.row:last-child{border-radius:0}
+html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look .sheet{--st:calc(16px + var(--it));--sr:calc(18px + var(--ir));--sb:calc(16px + var(--ib));--sl:18px;width:calc(340px + var(--ir));max-height:100%;border-radius:16px 0 0 16px}html.land #m-look .sheet>h2:first-child{border-radius:16px 0 0 0}.opt select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:8px;padding:6px;max-width:60%}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .grid div{background:#ffffff0c;border-radius:10px;padding:10px}.grid small{display:block;color:var(--mut);font-size:12px}.grid b{font-size:19px;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px}
@@ -190,6 +194,8 @@ html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look
 .tctl select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff44;border-radius:8px;padding:8px}
 .tctl label{display:flex;gap:8px;align-items:center;font-weight:600}
 .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+/* on a phone all seven tabs show at once, in two rows, instead of running off the side */
+@media(max-width:600px){html:not(.land) .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}html:not(.land) .tabs button{min-width:0;padding-left:2px;padding-right:2px;font-size:13px;white-space:nowrap}}
 .opts.col{flex-direction:column;align-items:stretch;width:100%;max-width:580px}.opts.col .btn{text-align:left;height:auto;min-height:46px;padding:10px 14px;line-height:1.3;font-weight:600}
 .fb{line-height:1.45;max-width:62ch}.fb .tm{font-weight:500;opacity:.7;margin-left:4px;font-size:13px;white-space:nowrap}.fb .mem{display:block;margin-top:6px;color:#f2d690;font-weight:700}
 .wkc{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#000b;border:1px solid #e3c06b88;border-radius:14px;padding:14px;margin:14px 0}
@@ -270,6 +276,7 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .plist{list-style:none;padding:0;margin:12px 0 4px}.plist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}.plist i{width:14px;height:14px;border-radius:50%;background:var(--a);flex:none}.plist span{margin-left:auto;color:var(--mut);font-size:13px}
 .note.err{color:#ffc9bd;margin-top:10px}
 #mpBox .lbl{margin:14px 0 0;font:600 13px Inter,sans-serif;color:var(--mut)}.plist span{text-align:right}
+#shoeBody .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}#shoeBody .grid div{padding:7px 8px}#shoeBody .grid small{font-size:10.5px;line-height:1.2;min-height:2.4em}#shoeBody .grid b{font-size:16px}#shoeBody h3{margin:12px 0 4px;font-size:15.5px}#shoeBody .pt{margin:2px 0 8px;font-size:13.5px}#shoeBody .pt td{padding:4px 0}#shoeBody .note{margin:0 0 4px}#shoeBody .worst{margin:2px 0 4px}#shoeBody .worst li{padding:5px 0;font-size:13.5px}
 #shoeBody .pos{color:#c9f0b0}#shoeBody .neg{color:#ffc9bd}.perfect{background:linear-gradient(#ffe7a3,#d9a943);color:#2a1a04;font-weight:700;border-radius:10px;padding:8px 12px;text-align:center}
 .pt.split td+td{text-align:right}.pt.split tr.sum td{font-weight:800;border-top:1px solid #e3c06b66;border-bottom:0}
 .sheet .worst{list-style:none;padding:0;margin:4px 0 12px}.worst li{display:flex;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:14px}.worst span{color:#ffc9bd;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -277,7 +284,7 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .steps{padding-left:22px;margin:8px 0 12px}.steps li{margin:8px 0;line-height:1.4}
 /* ---------- phone portrait ---------- */
 @media(max-width:600px){#table{padding:calc(8px + var(--it)) calc(4px + var(--ir)) calc(var(--fh,190px) + 12px + var(--ib)) calc(4px + var(--il));border-width:8px}footer{width:calc(100% - 30px - var(--il) - var(--ir));margin-bottom:calc(15px + var(--ib))}
- .p1{font-size:46px}.chip{font-size:12px}.rack .chip{width:46px;height:46px}.rack{gap:6px}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .p1{font-size:46px}.chip{font-size:12px}.rack .chip{width:46px;height:46px}.rack{gap:6px}
  .row .btn{padding:0 14px}.troom{margin:0 8px 10px;padding:12px 10px;border-width:7px}.chart th:first-child{width:46px}}
 /* ---------- landscape: money left, table centre, controls right ---------- */
 html.land #app{height:100%}
@@ -352,22 +359,22 @@ footer .btn:not(.pri){background:linear-gradient(#2a211bdd,#130e0bdd);border-col
 .btn .bi{width:18px;height:18px;flex:none;display:block}
 #g-bet .row .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #bDeal{min-width:96px;font-size:16px;letter-spacing:.02em}
-/* the action buttons: colour-coded like a live-dealer table */
-footer .acts .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;position:relative;overflow:hidden;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:14px;color:#fff;font-weight:800;letter-spacing:.01em;text-shadow:0 1px 2px #000a;
- background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 78%,#fff) 0%,var(--ac) 42%,color-mix(in srgb,var(--ac) 58%,#000) 100%);
- box-shadow:inset 0 1px 0 #ffffff80,inset 0 -3px 0 #0000004d,0 0 0 1px color-mix(in srgb,var(--ac) 45%,#000),0 4px 0 color-mix(in srgb,var(--ac) 34%,#000),0 8px 14px #000b;
- transform:translateY(-2px);transition:transform .07s ease-out,box-shadow .07s ease-out,filter .2s}
-/* the shine across the top half */
-.acts .btn::before{content:'';position:absolute;left:5%;right:5%;top:2px;height:44%;border-radius:11px 11px 50% 50%/11px 11px 16px 16px;background:linear-gradient(#ffffff66,#ffffff0f);pointer-events:none}
-footer .acts .btn:active:not(.na):not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 5px #00000073,0 0 0 1px color-mix(in srgb,var(--ac) 45%,#000),0 0 0 color-mix(in srgb,var(--ac) 34%,#000),0 2px 5px #000a;filter:brightness(.94)}
-footer .acts .btn.na,footer .acts .btn:disabled{opacity:.42;filter:grayscale(.75) brightness(.8);transform:none;box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #0006,0 2px 4px #0008}
-.acts .ai{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:#00000038;color:#fff;box-shadow:inset 0 2px 4px #0009,0 1px 0 #ffffff59;position:relative}
-.acts [data-a=double]{color:#2b1a02;text-shadow:0 1px 0 #ffffff80}.acts [data-a=double] .ai{background:#3a25044d;color:#2b1a02;box-shadow:inset 0 2px 4px #0006,0 1px 0 #ffffff8c}.acts [data-a=double] kbd{color:#2b1a02}
-.acts .ai svg{width:15px;height:15px}
-.acts [data-a=hit]{--ac:#1f9d57}.acts [data-a=stand]{--ac:#d2382f}.acts [data-a=double]{--ac:#e0ae36}.acts [data-a=split]{--ac:#2f74d6}#bHint,#bHint2{--ac:#5d564c}
-.acts .btn kbd{position:absolute;right:7px;top:5px;font-size:10px}
-html.land .acts .btn{justify-content:flex-start;padding-left:10px;min-height:42px}html.land .acts .ai{width:24px;height:24px}
-html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20px}html.tight .acts .ai svg{width:12px;height:12px}
+/* the action buttons: jewel buttons with a gold rim (art made with Codex), colour-coded like a live-dealer table */
+footer .acts .btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;padding:0 6px;position:relative;isolation:isolate;overflow:visible;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;
+ color:#fff;font:800 13.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 0 #000a,0 2px 7px #000d;filter:drop-shadow(0 5px 5px #000a);transition:transform .07s ease-out,filter .12s}
+/* the art is cut in nine so the gold corners keep their shape at any button size */
+footer .acts .btn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border:solid transparent;border-width:21px 24px;border-image:var(--bi) 80 92 fill/21px 24px stretch}
+footer .acts .btn:active:not(.na):not(:disabled){transform:translateY(2px) scale(.97);filter:drop-shadow(0 1px 2px #000c) brightness(1.3) saturate(1.15)}
+footer .acts .btn.na,footer .acts .btn:disabled{opacity:.5;filter:grayscale(.9) brightness(.62);transform:none}
+.acts .ai{width:17px;height:17px;display:grid;place-items:center;flex:none;color:#ffe7a8;filter:drop-shadow(0 1px 1px #000c)}
+.acts .ai svg{width:17px;height:17px}.acts .ai b{letter-spacing:0;font-size:13px!important}
+.acts [data-a=hit]{--bi:url(img/btn-hit.webp)}.acts [data-a=stand]{--bi:url(img/btn-stand.webp)}.acts [data-a=double]{--bi:url(img/btn-double.webp)}.acts [data-a=split]{--bi:url(img/btn-split.webp)}#bHint,#bHint2{--bi:url(img/btn-hint.webp)}
+.acts .btn kbd{position:absolute;right:11px;top:8px;font-size:9px;letter-spacing:0;opacity:.5}
+/* on a phone (or any narrow table) the two plays you make most get the big buttons */
+html.narrow #acts{grid-template-columns:repeat(6,minmax(0,1fr))}html.narrow #acts .btn{grid-column:span 2}html.narrow #acts [data-a=hit],html.narrow #acts [data-a=stand]{grid-column:span 3;min-height:60px;font-size:17px;gap:9px}
+html.narrow #acts [data-a=hit] .ai,html.narrow #acts [data-a=stand] .ai{width:20px;height:20px}html.narrow #acts [data-a=hit] .ai svg,html.narrow #acts [data-a=stand] .ai svg{width:20px;height:20px}
+html.land .acts .btn{justify-content:flex-start;padding-left:16px;min-height:42px;font-size:12.5px}
+html.tight footer .acts .btn{min-height:36px;font-size:12px}html.tight footer .acts .btn::before{border-width:15px 17px;border-image-width:15px 17px}html.tight.narrow #acts [data-a=hit],html.tight.narrow #acts [data-a=stand]{min-height:40px;font-size:14px}
 #bInsY{--ac:#d4a03a}
 /* sheets */
 .modal{background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -375,7 +382,7 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
 .sheet h2{letter-spacing:.02em;padding-bottom:10px;border-bottom:1px solid #e3c06b33}
 .mlist .btn{min-height:48px}
 /* ---------- menu: one look, big tiles ---------- */
-.sheet.menu{position:relative;padding-top:18px}.sheet.menu h2{padding-right:44px;border:0;padding-bottom:0}
+.sheet.menu{position:relative;padding-top:18px;padding-bottom:20px}#cqBody{padding-top:20px}.sheet.menu h2{padding-right:44px;border:0;padding-bottom:0}
 .mx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff2a;background:#ffffff10;color:var(--ink);display:grid;place-items:center;cursor:pointer}.mx svg{width:18px;height:18px}
 .mbank{display:flex;margin:14px 0 12px;background:#0006;border:1px solid #ffffff1a;border-radius:14px;padding:8px 4px}.mbank div{flex:1;padding:0 12px}.mbank div+div{border-left:1px solid #ffffff1a}
 .mbank small{display:block;font:600 10px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cdbf9f}.mbank b{font:800 19px/1.2 Inter,sans-serif}#mLeft{color:#ffe39a}
@@ -386,6 +393,7 @@ html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20p
 .tile.hero{flex-direction:row;justify-content:flex-start;gap:14px;width:100%;padding:12px 16px;text-align:left;background:linear-gradient(#ffe49e,#e0ae4a 60%,#c38f34);color:#241503;border-color:#fff0c0;box-shadow:0 8px 22px #c9952f44,inset 0 1px #fff9}
 .tile.hero i{background:#241503;color:#ffe39a;border-color:#241503}.tile.hero span{display:flex;flex-direction:column}.tile.hero b{font-size:17px}.tile.hero small{color:#4a3210}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+html.shortm .tile small{display:none}html.shortm .tile{padding:10px 6px 9px}html.shortm .mbank{margin:10px 0 8px}html.shortm .tile.hero small{display:block}
 @media(max-width:360px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.land .sheet.menu{max-width:min(94vw,780px);width:min(94vw,780px)}html.land .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}html.land .tile{padding:10px 4px 9px}html.land .tile small{display:none}html.land .tile i{width:40px;height:40px}html.land .mbank{margin:10px 0 8px}html.land .tile.hero{padding:9px 14px}html.land .mfull{margin-top:8px;padding:7px}
 .mfull{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:10px;border-radius:12px;border:1px dashed #ffffff2e;background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}.mfull .fi svg{width:18px;height:18px;display:block}.mfull[hidden]{display:none}
@@ -573,7 +581,7 @@ html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not(
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
   <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Table, sound, coach</small></button>
  </div>
- <p class="note" id="diag" style="margin:10px 0 0;font-size:11px;opacity:.55;text-align:center;cursor:pointer">Version 30 Nov · tap for screen info</p>
+ <p class="note" id="diag" style="margin:10px 0 0;font-size:11px;opacity:.55;text-align:center;cursor:pointer">Version · tap for screen info</p>
  <div class="mfoot"><button class="mfull" id="bHome"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="ft">Home screen</span></button><button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button></div>
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
@@ -629,7 +637,7 @@ html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not(
  <label class="opt">Show hand totals (a real table doesn't)<input type="checkbox" id="oTotals"></label>
  <label class="opt">Deal speed<select id="oSpeed"><option value="0.7">Relaxed</option><option value="1">Casino</option><option value="1.8">Fast</option></select></label>
  <p class="note" id="setNote">You can change tables between hands.</p>
- <div class="row"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button><button class="btn pri" data-close>Done</button></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button></div><div class="row"><button class="btn pri" data-close>Done</button></div>
 </div></div>
 </div>
 <script>
@@ -664,7 +672,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
+const BUILD='4 Dec a';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
 const newSH=()=>({hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
 const TK='bj-cincy-table';let SNAP=null,RORD=[],RESUME=null,PEND=null,BACK_AT=false;
@@ -727,7 +735,7 @@ function layout(){if(!layout.k){layout.k=1;FIXB=keepLift()}const iw=innerWidth,i
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
  const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb+XB+FIXB,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
- DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
+ DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib<640);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=190;show($('#g-bet'));
  if(LAND){if(f.scrollHeight>f.clientHeight)DE.classList.add('tight')}else if(f.offsetHeight)fh=f.offsetHeight;show(on);
  DE.style.setProperty('--fh',fh+'px');
@@ -1200,13 +1208,14 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
 async function endRound(){NET.abort=false;SNAP=null;if(reshuffle){if(SH.hands>=4&&!window.__noShoeReport)shoeReport();SH=newSH()}await clearTable();phase='betting';busy=false;ins=0;even=false;side={ll:0,bu:0};roundStart=P.bank;
  netAfterRound();showBets();ui();save();botsBetSoon();
  if(!NET.on&&P.set.quiz&&P.bank>=TB.min&&--TR.qIn<=0){TR.qIn=4+rnd(4);countCheck()}
- if(P.bank+sum(bets)<TB.min)msg(P.stash!=null?'Out of table chips':'Out of chips for this table',P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Menu → Settings`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`,0)}
+ if(P.bank+sum(bets)<TB.min)msg(P.stash!=null?'Out of table chips':'Out of chips for this table',P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Menu → Settings`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`,0);
+ checkUpdate()}
 /* ---------- the shoe report: how you played it, and how much was skill and how much was luck ---------- */
 function shoeReport(){const S=SH,perfect=S.dec>0&&S.ok===S.dec,luck=S.net-S.exp+S.cost,f=v=>(v<0?'−':'+')+fm(Math.abs(Math.round(v*100)/100)).replace('-','');
  P.train.shoes++;if(perfect)P.train.ps++;save();
  const worst=[...S.miss].sort((a,b)=>b.usd-a.usd).slice(0,3).map(m=>`<li>${m.ins?(m.bj?'Took even money':'Took insurance')+' without a true count of +3':`${rowLabel(m.r).replace(/^./,c=>c.toUpperCase())} against ${m.u===11?'an Ace':m.u}: you chose to ${NAMES[m.a].toLowerCase()}, the book says ${NAMES[m.b].toLowerCase()}`}<span>${f(-m.usd)}</span></li>`).join('');
  $('#shoeBody').innerHTML=`<h2>Shoe complete</h2>
- <div class="grid"><div><small>Hands played</small><b>${S.hands}</b></div><div><small>By the book</small><b>${S.dec?`${S.ok} of ${S.dec}`:'—'}</b></div><div><small>Result</small><b class="${S.net>=0?'pos':'neg'}">${f(S.net)}</b></div><div><small>Perfect shoes</small><b>${P.train.ps}</b></div></div>
+ <div class="grid"><div><small>Hands played</small><b>${S.hands}</b></div><div><small>By the book</small><b>${S.dec?`${S.ok}/${S.dec}`:'—'}</b></div><div><small>Result</small><b class="${S.net>=0?'pos':'neg'}">${f(S.net)}</b></div><div><small>Perfect shoes</small><b>${P.train.ps}</b></div></div>
  ${perfect?'<p class="perfect">Perfect shoe. Every decision by the book.</p>':''}
  <h3>Where the result came from</h3><table class="pt split"><tr><td>The house edge and your bet sizes</td><td>${f(S.exp)}</td></tr><tr><td>Your mistakes</td><td>${f(-S.cost)}</td></tr><tr><td>Luck of the cards</td><td>${f(luck)}</td></tr><tr class="sum"><td>Your result</td><td>${f(S.net)}</td></tr></table>
  <p class="note">Luck swings both ways and evens out over thousands of hands. Mistakes don't even out, and the edge from counting only shows up if you raise your bets when the count is high.</p>
@@ -2092,7 +2101,20 @@ $('#hPlay').onclick=()=>{if(!hideHome())msg(BACK_AT?'Welcome back':'Place your b
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
 $('#hJoin').onclick=()=>{hideHome();openM('m-play');toast('Enter your name, then tap Join.')};
-$('#diag').onclick=()=>{$('#diag').textContent='Version 3 Dec d · '+diag()};
+$('#diag').textContent='Version '+BUILD+' · tap for screen info';$('#diag').onclick=()=>{$('#diag').textContent='Version '+BUILD+' · '+diag()};
+/* ---------- stay current ----------
+   A Home Screen app can sit in memory for days on an old copy of the game. Look for a newer one when the game opens,
+   when you come back to it, and every few minutes; load it between hands, never in the middle of one or at a shared table. */
+async function checkUpdate(force){if(UPD.ready)return tryUpdate();if(UPD.busy||!/^https?:$/.test(location.protocol)||(!force&&Date.now()-UPD.at<180000))return;UPD.busy=true;UPD.at=Date.now();
+ try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
+function tryUpdate(){if(!UPD.ready)return;let tried='',tried2='';try{tried=sessionStorage.getItem('qc21-upd')||'';tried2=sessionStorage.getItem('qc21-upd2')||''}catch(e){}if(tried===UPD.ready&&tried2===UPD.ready)return;
+ if(NET.on){if(!UPD.told){UPD.told=true;toast('A newer version of the game is ready. It loads when you leave this table.')}return}
+ if(phase!=='betting'||busy||!$('#train').hidden||$('.modal.open'))return;
+ /* first a plain reload; if that still brought back the old copy (a cached page), ask for it under a fresh address, once */
+ const again=tried===UPD.ready;try{sessionStorage.setItem(again?'qc21-upd2':'qc21-upd',UPD.ready)}catch(e){return}save();toast('Getting the latest version…');setTimeout(()=>again?location.replace(location.pathname+'?u='+Date.now()):location.reload(),700)}
+setTimeout(()=>checkUpdate(true),2500);setInterval(()=>{if(!document.hidden)checkUpdate()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(Date.now()-UPD.at>30000)});addEventListener('pageshow',e=>{if(e.persisted)checkUpdate(true)});
+for(const n of['hit','stand','double','split','hint'])new Image().src='img/btn-'+n+'.webp';
 $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');showHome()};
 /* ---------- casino hand signals: the same gestures a dealer reads at a real table ---------- */
 const SIG={};
@@ -2125,7 +2147,7 @@ const relayout=()=>{FIXB=keepLift();layout();ui();xmasFit()};addEventListener('r
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();prepResume();
-if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}
+if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}else if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname);
 if(!window.__noHome)showHome();
 else if(PEND)startResume();
 else if(JOIN)setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)
