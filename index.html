@@ -353,11 +353,18 @@ footer .btn:not(.pri){background:linear-gradient(#2a211bdd,#130e0bdd);border-col
 #g-bet .row .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #bDeal{min-width:96px;font-size:16px;letter-spacing:.02em}
 /* the action buttons: colour-coded like a live-dealer table */
-.acts .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;position:relative;overflow:hidden}
-.acts .btn::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--ac);opacity:.9}
-.acts .ai{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ac);color:#fff;box-shadow:0 2px 6px #0008,inset 0 1px #ffffff55}
+footer .acts .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;position:relative;overflow:hidden;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:14px;color:#fff;font-weight:800;letter-spacing:.01em;text-shadow:0 1px 2px #000a;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 78%,#fff) 0%,var(--ac) 42%,color-mix(in srgb,var(--ac) 58%,#000) 100%);
+ box-shadow:inset 0 1px 0 #ffffff80,inset 0 -3px 0 #0000004d,0 0 0 1px color-mix(in srgb,var(--ac) 45%,#000),0 4px 0 color-mix(in srgb,var(--ac) 34%,#000),0 8px 14px #000b;
+ transform:translateY(-2px);transition:transform .07s ease-out,box-shadow .07s ease-out,filter .2s}
+/* the shine across the top half */
+.acts .btn::before{content:'';position:absolute;left:5%;right:5%;top:2px;height:44%;border-radius:11px 11px 50% 50%/11px 11px 16px 16px;background:linear-gradient(#ffffff66,#ffffff0f);pointer-events:none}
+footer .acts .btn:active:not(.na):not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 5px #00000073,0 0 0 1px color-mix(in srgb,var(--ac) 45%,#000),0 0 0 color-mix(in srgb,var(--ac) 34%,#000),0 2px 5px #000a;filter:brightness(.94)}
+footer .acts .btn.na,footer .acts .btn:disabled{opacity:.42;filter:grayscale(.75) brightness(.8);transform:none;box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #0006,0 2px 4px #0008}
+.acts .ai{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:#00000038;color:#fff;box-shadow:inset 0 2px 4px #0009,0 1px 0 #ffffff59;position:relative}
+.acts [data-a=double]{color:#2b1a02;text-shadow:0 1px 0 #ffffff80}.acts [data-a=double] .ai{background:#3a25044d;color:#2b1a02;box-shadow:inset 0 2px 4px #0006,0 1px 0 #ffffff8c}.acts [data-a=double] kbd{color:#2b1a02}
 .acts .ai svg{width:15px;height:15px}
-.acts [data-a=hit]{--ac:#2f9e5b}.acts [data-a=stand]{--ac:#d0493b}.acts [data-a=double]{--ac:#d4a03a}.acts [data-a=split]{--ac:#3d7bd6}#bHint{--ac:#6d6558}
+.acts [data-a=hit]{--ac:#1f9d57}.acts [data-a=stand]{--ac:#d2382f}.acts [data-a=double]{--ac:#e0ae36}.acts [data-a=split]{--ac:#2f74d6}#bHint,#bHint2{--ac:#5d564c}
 .acts .btn kbd{position:absolute;right:7px;top:5px;font-size:10px}
 html.land .acts .btn{justify-content:flex-start;padding-left:10px;min-height:42px}html.land .acts .ai{width:24px;height:24px}
 html.tight .acts .btn{min-height:34px}html.tight .acts .ai{width:20px;height:20px}html.tight .acts .ai svg{width:12px;height:12px}
@@ -434,6 +441,17 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
 #bjfx .ban b{display:block;font:900 clamp(34px,min(11.5vw,12vh),78px)/1 Cinzel,Georgia,serif;letter-spacing:.03em;background:linear-gradient(100deg,#a8741a 0%,#fff2b8 28%,#e3b04b 42%,#fffbe8 50%,#c99232 58%,#fff0b0 76%,#a8741a 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a3a08) drop-shadow(0 10px 24px #000d);animation:bjshine 1.5s .35s ease-in-out forwards}
 #bjfx .ban small{display:inline-block;margin-top:10px;font:800 15px/1 Inter,sans-serif;color:#1b1206;background:linear-gradient(#fff6d6,#e7bd5a);padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px #000b,0 0 0 1px #8f6a25}
 .card.bjglow{animation:bjcard 1.6s ease-out}
+#bjfx .ban em{display:block;font:700 clamp(13px,3.6vw,20px)/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff3cf;text-shadow:0 2px 6px #000;margin-bottom:8px}#bjfx .ban em:empty{display:none}
+/* Christmas blackjack: red, green and gold, a Santa hat on the winning cards, snowflakes, and the lights flash */
+#bjfx.xm .flash{background:radial-gradient(circle at var(--x) var(--y),#ffffffdd,#ff5a5a66 14%,#2fbf7144 30%,#0000 56%);animation-duration:1.5s}
+#bjfx.xm .rays{background:repeating-conic-gradient(#ff3b3b55 0 6deg,#0000 6deg 12deg,#2fd07a55 12deg 18deg,#0000 18deg 24deg,#ffe39a55 24deg 30deg,#0000 30deg 36deg);animation-duration:3.3s}
+#bjfx.xm .ban{animation-duration:3.5s}
+#bjfx.xm .ban::before{background:radial-gradient(closest-side,#3a0508f2,#3a0508b8 55%,#3a050800)}
+#bjfx.xm .ban b{background-image:linear-gradient(100deg,#ff3b3b 0%,#fff 14%,#ff3b3b 28%,#fff 42%,#25c26e 50%,#fff 58%,#ff3b3b 72%,#fff 86%,#ff3b3b 100%);filter:drop-shadow(0 3px 0 #5c0a0f) drop-shadow(0 0 14px #ffd76a) drop-shadow(0 10px 24px #000d)}
+#bjfx.xm .ban em{color:#ffe9a6}
+#bjfx.xm .ban small{color:#fff;background:linear-gradient(#e0343b,#9d1218);box-shadow:0 8px 20px #000b,0 0 0 2px #ffe39a}
+.bjhat{position:absolute;left:calc(var(--cw)*-.3);top:calc(var(--cw)*-.46);width:calc(var(--cw)*.82);z-index:6;transform:rotate(-17deg);filter:drop-shadow(0 4px 5px #0009);animation:bjhat 3.6s cubic-bezier(.3,1.5,.5,1) forwards;pointer-events:none}.bjhat svg{display:block;width:100%}
+@keyframes bjhat{0%{opacity:0;transform:translateY(calc(var(--cw)*-1.2)) rotate(20deg)}14%{opacity:1;transform:translateY(0) rotate(-17deg)}86%{opacity:1;transform:translateY(0) rotate(-17deg)}100%{opacity:0;transform:translateY(-10px) rotate(-17deg)}}
 @keyframes bjflash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 @keyframes bjrays{0%{opacity:0;transform:scale(.4) rotate(0)}15%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:scale(1.1) rotate(40deg)}}
 @keyframes bjban{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}82%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}100%{opacity:0;transform:translate(-50%,-62%) scale(1.08)}}
@@ -445,12 +463,20 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
 #xsnow,#xlights,.xhat,.xgreet{display:none}#optXmas[hidden],#xRailNote[hidden]{display:none}
 html.xmas{--rail:#8c1b20!important}
 html.xmas #xsnow{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:16;contain:strict}
-#xsnow i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 3px #fff8;animation:xfall linear infinite;will-change:transform}
+/* each flake falls at its own speed (i), sways side to side as it goes (b), and the whole sky leans with a slow, changing wind (.sky) */
+#xsnow .sky{position:absolute;inset:0 -40px;animation:xwind 17s ease-in-out infinite alternate}
+#xsnow i{position:absolute;top:-16px;animation:xfall linear infinite;will-change:transform}
+#xsnow i b{display:block;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffffffb8 52%,#fff0 72%);animation:xsway ease-in-out infinite alternate;will-change:transform}
 @keyframes xfall{to{transform:translate3d(var(--dx,0),var(--fall,900px),0)}}
+@keyframes xsway{from{transform:translate3d(calc(var(--sw)*-1),0,0) rotate(0)}to{transform:translate3d(var(--sw),0,0) rotate(var(--tw,0deg))}}
+@keyframes xwind{0%{transform:translateX(-22px)}35%{transform:translateX(6px)}60%{transform:translateX(-8px)}100%{transform:translateX(26px)}}
 html.xmas #xlights{display:block;position:absolute;left:0;top:var(--it);width:100%;height:24px;pointer-events:none;z-index:16;overflow:visible}
-#xlights .w{fill:none;stroke:#0d2a17;stroke-width:1.6}#xlights .s{fill:#1c1c1c}#xlights .g{opacity:.38}
-#xlights g{animation:xtw 2.6s ease-in-out infinite}#xlights g:nth-of-type(4n+1){animation-delay:-.65s}#xlights g:nth-of-type(4n+2){animation-delay:-1.3s}#xlights g:nth-of-type(4n+3){animation-delay:-1.95s}
-@keyframes xtw{0%,100%{opacity:1}50%{opacity:.62}}
+#xlights .w{fill:none;stroke:#0d2a17;stroke-width:1.6}#xlights .s{fill:#1c1c1c}#xlights .g{opacity:.5}
+#xlights g{animation:xtw var(--d,2.4s) ease-in-out var(--dl,0s) infinite}
+@keyframes xtw{0%,22%{opacity:1}29%{opacity:.16}37%,58%{opacity:1}66%{opacity:.4}72%{opacity:1}80%{opacity:.22}90%,100%{opacity:1}}
+/* a blackjack sets the whole string flashing */
+#xlights.party g{animation:xflash .36s steps(1) infinite}#xlights.party g:nth-of-type(2n){animation-delay:-.18s}
+@keyframes xflash{0%{opacity:1}50%{opacity:.12}}
 html.xmas .xhat{display:block;position:absolute;left:70px;top:-38px;width:60px;transform:rotate(-16deg);filter:drop-shadow(0 4px 5px #0009);animation:hfade .5s .8s both}
 html.xmas .xgreet{display:flex;align-items:center;gap:9px;margin:0 0 -2px;font:700 14px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000c;animation:hfade .6s .15s both}
 .xgreet svg{width:15px;height:15px;stroke:#fff;stroke-width:1.7;stroke-linecap:round;fill:none;opacity:.9}
@@ -522,7 +548,7 @@ html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not(
  <div class="grp" id="g-play"><div class="acts" id="acts">
   <button class="btn" data-a="hit"><i class="ai"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Hit<kbd>H</kbd></button><button class="btn" data-a="stand"><i class="ai"><svg viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Stand<kbd>S</kbd></button><button class="btn" data-a="double"><i class="ai"><b style="font:800 11px Inter,sans-serif">2×</b></i>Double<kbd>D</kbd></button>
   <button class="btn" data-a="split"><i class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V9L3.5 4.5M8 9l4.5-4.5M3 7.5V4h3.5M13 7.5V4H9.5"/></svg></i>Split<kbd>P</kbd></button><button class="btn" id="bHint"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint<kbd>?</kbd></button>
- </div><div class="sigs" id="sigs"><span><b>Tap</b> the felt to hit</span><span><b>Wave</b> across it to stand</span><span><b>Tap</b> your bet to double</span><span><b>Hold</b> your bet to split</span></div><div class="acts sigh"><button class="btn" id="bHint2"><i class="ai" style="--ac:#6d6558"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint</button></div></div>
+ </div><div class="sigs" id="sigs"><span><b>Tap</b> the felt to hit</span><span><b>Wave</b> across it to stand</span><span><b>Tap</b> your bet to double</span><span><b>Hold</b> your bet to split</span></div><div class="acts sigh"><button class="btn" id="bHint2"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint</button></div></div>
  <div class="grp" id="g-ins"><div class="row"><button class="btn pri" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
  <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div></div>
 </footer>
@@ -1040,8 +1066,11 @@ async function peekAll(order){const up=dealer.cards[0];
    msg('Dealer has blackjack',sub,T(2200));await sleep(T(600));for(const pl of order)await resolveBusterFor(pl);settleAll(order);return true}
   msg('No blackjack',ME.ins?`Insurance loses ${fm(ME.ins)}`:'',T(1100));await sleep(T(650))}
  let any=false;
- for(const pl of order){const h=pl.hands[0];if(!h.settled&&isBJ(h)){settle(pl,h);h.done=true;any=true;if(pl===ME){snd('bj');hideMsg();bjParty(h,`Pays ${bjWords(R)} · +${fm(h.bet*R.bjp)}`)}}}
- if(any)await sleep(Math.max(T(700),ME.hands[0]&&isBJ(ME.hands[0])&&order.includes(ME)?1600:0));return false}
+ const bjs=[];
+ for(const pl of order){const h=pl.hands[0];if(!h.settled&&isBJ(h)){settle(pl,h);h.done=true;any=true;if(pl.kind!=='bot')bjs.push(pl)}}
+ if(bjs.length){const mine=bjs.includes(ME),oth=bjs.filter(p=>p!==ME).map(p=>p.name),h=(mine?ME:bjs[0]).hands[0];snd('bj');hideMsg();
+  bjParty(h,mine?(oth.length?`You and ${andJoin(oth)} · pays ${bjWords(R)}`:`Pays ${bjWords(R)} · +${fm(h.bet*R.bjp)}`):`${andJoin(oth)} · pays ${bjWords(R)}`,{who:mine?'':andJoin(oth),more:bjs.filter(p=>p.hands[0]!==h).map(p=>p.hands[0])})}
+ if(any)await sleep(Math.max(T(700),bjs.length?(DE.classList.contains('xmas')?2300:1600):0));return false}
 /* ---------- blackjack celebration: gold burst, banner, confetti and chips, a fanfare ---------- */
 const BJIMG=['c25','c100','c500','c5'].map(n=>{const i=new Image();i.src=`img/${n}.webp`;return i});
 function fanfare(){if(!P.set.sound||!ac)return;try{if(ac.state!=='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}
@@ -1050,27 +1079,40 @@ function fanfare(){if(!P.set.sound||!ac)return;try{if(ac.state!=='running'){cons
  [1046.5,1318.5,1567.98,2093].forEach(f=>tone(f,1.3,{g:.045,at:.42}));
  for(let i=0;i<10;i++)tone(2600+Math.random()*2600,.12,{g:.03,at:.45+i*.07+Math.random()*.03});
 }catch(e){}}
-function bjParty(h,sub){
- const cs=h&&h.seat&&h.seat.querySelector('.cards');if(cs)cs.querySelectorAll('.card').forEach(c=>{c.classList.remove('bjglow');void c.offsetWidth;c.classList.add('bjglow')});
- try{if(navigator.vibrate)navigator.vibrate([30,50,30,50,120])}catch(e){}
- fanfare();DE.classList.add('bjon');clearTimeout(bjParty.t);bjParty.t=setTimeout(()=>DE.classList.remove('bjon'),2700);
+const XHAT='<svg viewBox="0 0 66 54" aria-hidden="true"><path d="M9 41C10 22 21 6 34 6C46 6 55 14 58 27C53 20 49 18 45 19C47 27 47 34 45 41Z" fill="#d42a31"/><rect x="3" y="36" width="46" height="13" rx="6.5" fill="#fff"/><rect x="3" y="43" width="46" height="6" rx="3" fill="#dfe6ec" opacity=".7"/><circle cx="58" cy="30" r="7" fill="#fff"/></svg>';
+/* sleigh bells, made from short bright bursts */
+function jingle(){if(!P.set.sound||!ac)return;try{for(let i=0;i<11;i++){const at=.1+i*.105+(i%2?.018:0),g=i<8?.2:.2*(11-i)/4;noise(.045,{f:7600+Math.random()*900,q:7,g,at});tone(3050,.1,{g:g*.22,at});tone(4580,.08,{g:g*.16,at});tone(6100,.06,{g:g*.1,at})}}catch(e){}}
+function bjParty(h,sub,o){o=o||{};const X=DE.classList.contains('xmas');
+ const cs=h&&h.seat&&h.seat.querySelector('.cards');for(const hh of[h].concat(o.more||[])){const c=hh&&hh.seat&&hh.seat.querySelector('.cards');if(!c)continue;
+  c.querySelectorAll('.card').forEach(x=>{x.classList.remove('bjglow');void x.offsetWidth;x.classList.add('bjglow')});
+  if(X){const hat=document.createElement('span');hat.className='bjhat';hat.innerHTML=XHAT;c.append(hat);setTimeout(()=>hat.remove(),3600)}}
+ try{if(!o.who&&navigator.vibrate)navigator.vibrate([30,50,30,50,120])}catch(e){}
+ fanfare();if(X){jingle();const xl=$('#xlights');xl.classList.add('party');clearTimeout(bjParty.xl);bjParty.xl=setTimeout(()=>xl.classList.remove('party'),3200)}DE.classList.add('bjon');clearTimeout(bjParty.t);bjParty.t=setTimeout(()=>DE.classList.remove('bjon'),2700);
  const te=$('#toast');if(te.classList.contains('show')){const tt=te.textContent;te.classList.remove('show');clearTimeout(toast.t);setTimeout(()=>toast(tt),2800)}
  const old=$('#bjfx');if(old)old.remove();
  const W=ROOT.clientWidth||innerWidth,H=ROOT.clientHeight||innerHeight,[x,y]=cs?ctr(cs):[W/2,H*.62];
- const fx=document.createElement('div');fx.id='bjfx';fx.style.setProperty('--x',x+'px');fx.style.setProperty('--y',y+'px');
+ const fx=document.createElement('div');fx.id='bjfx';if(X)fx.className='xm';fx.style.setProperty('--x',x+'px');fx.style.setProperty('--y',y+'px');
  fx.style.setProperty('--by',Math.max(H*.2,Math.min(y-(LAND?95:130),H*.5))+'px');if(LAND)fx.style.setProperty('--bx',x+'px');
- fx.innerHTML='<div class="flash"></div><div class="rays"></div><canvas></canvas><div class="ban"><b>Blackjack!</b></div>';
+ fx.innerHTML='<div class="flash"></div><div class="rays"></div><canvas></canvas><div class="ban"><em></em><b>Blackjack!</b></div>';
+ fx.querySelector('em').textContent=X?`${$('#xgreetT').textContent||'Merry Christmas'}${o.who?', '+o.who:''}!`:o.who?`${o.who}!`:'';
  if(sub){const s=document.createElement('small');s.textContent=sub;fx.querySelector('.ban').append(s)}
- ROOT.append(fx);setTimeout(()=>fx.remove(),3000);if(reduced)return;
+ ROOT.append(fx);setTimeout(()=>fx.remove(),X?3600:3000);if(reduced)return;
  const cv=fx.querySelector('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
- const COL=['#ffe08a','#f5c95a','#fff6d0','#d9a33a','#c8102e','#ffffff'],ps=[],sz=Math.max(W,H)/90;
+ const COL=X?['#e0262f','#1fa35c','#ffd54a','#ffffff','#b3121f','#0e7a41']:['#ffe08a','#f5c95a','#fff6d0','#d9a33a','#c8102e','#ffffff'],ps=[],sz=Math.max(W,H)/90,LIFE=X?3.4:2.8;
  for(let i=0;i<230;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3,v=(4+Math.random()*10)*sz/5,late=i>=150;
-  ps.push({x,y,dl:late?.45:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:sz*(.6+Math.random()*.7),h:sz*(.3+Math.random()*.4),c:COL[i%COL.length],k:i%5===0?'s':'c',ph:Math.random()*6.28})}
+  ps.push({x,y,dl:late?.45:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:sz*(.6+Math.random()*.7),h:sz*(.3+Math.random()*.4),c:COL[i%COL.length],k:i%5===0?'s':X&&i%7===3?'o':'c',ph:Math.random()*6.28})}
+ /* Christmas: a flurry of big snowflakes drifts down across the whole table behind the burst */
+ if(X)for(let i=0;i<34;i++)ps.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*1.2,vy:1.2+Math.random()*2.2,r:Math.random()*6.28,vr:(Math.random()-.5)*.06,w:sz*(1.1+Math.random()*1.6),k:'f',ph:Math.random()*6.28})
  for(let i=0;i<9;i++){const a=-Math.PI/2+(Math.random()-.5)*1.4,v=(7+Math.random()*6)*sz/5;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:0,vr:(Math.random()-.5)*.15,w:sz*3.2,k:'chip',im:BJIMG[i%BJIMG.length],ph:Math.random()*6.28})}
  const t0=performance.now(),G=.26*sz/5;
- (function fr(now){const t=(now-t0)/1000;if(t>2.8||!fx.isConnected)return;g.clearRect(0,0,W,H);const fade=t<2.1?1:1-(t-2.1)/.7;
-  for(const p of ps){if(p.dl&&t<p.dl)continue;p.vy+=G;p.vx*=.982;p.vy*=.982;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=fade;g.translate(p.x,p.y);g.rotate(p.r);
+ const flake=(s,lw)=>{g.strokeStyle='#fff';g.lineWidth=lw;g.lineCap='round';g.beginPath();for(let j=0;j<3;j++){const a=j*Math.PI/3,cx=Math.cos(a)*s,cy=Math.sin(a)*s;g.moveTo(-cx,-cy);g.lineTo(cx,cy);
+   for(const e of[-1,1]){const bx=cx*.62*e,by=cy*.62*e;for(const d of[-1,1]){const aa=a+(e<0?Math.PI:0)+d*.7;g.moveTo(bx,by);g.lineTo(bx+Math.cos(aa)*s*.3,by+Math.sin(aa)*s*.3)}}}g.stroke()};
+ (function fr(now){const t=(now-t0)/1000;if(t>LIFE||!fx.isConnected)return;g.clearRect(0,0,W,H);const fade=t<LIFE-.7?1:1-(t-(LIFE-.7))/.7;
+  for(const p of ps){if(p.dl&&t<p.dl)continue;if(p.k==='f'){p.x+=p.vx+Math.sin(t*2.2+p.ph)*.9;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=fade*.85;g.translate(p.x,p.y);g.rotate(p.r);flake(p.w,Math.max(1,p.w*.14));g.restore();continue}
+   p.vy+=G;p.vx*=.982;p.vy*=.982;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=fade;g.translate(p.x,p.y);g.rotate(p.r);
    if(p.k==='chip'){const sy=Math.abs(Math.cos(t*5+p.ph))*.75+.25;g.scale(1,sy);if(p.im.complete&&p.im.naturalWidth)g.drawImage(p.im,-p.w/2,-p.w/2,p.w,p.w)}
+   else if(p.k==='o'){const r=p.w*.5;g.fillStyle=p.c;g.beginPath();g.arc(0,0,r,0,6.29);g.fill();g.fillStyle='#ffffffb0';g.beginPath();g.arc(-r*.3,-r*.3,r*.28,0,6.29);g.fill();g.fillStyle='#e9c46a';g.fillRect(-r*.22,-r*1.3,r*.44,r*.4)}
+   else if(p.k==='s'&&X){flake(p.w*.75*(.7+.3*Math.sin(t*10+p.ph)),Math.max(1,p.w*.16))}
    else if(p.k==='s'){const s=p.w*.7*(.6+.4*Math.sin(t*14+p.ph));g.fillStyle='#fff8dc';g.beginPath();for(let j=0;j<8;j++){const rr=j%2?s*.28:s;g.lineTo(Math.cos(j*Math.PI/4)*rr,Math.sin(j*Math.PI/4)*rr)}g.fill()}
    else{g.scale(1,Math.cos(t*9+p.ph));g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
    g.restore()}
@@ -1427,7 +1469,9 @@ function relinked(d){clearTimeout(NET.rlT);NET.lost=0;NET.heard=Date.now();NET.h
  for(const t in NET.Q)NET.Q[t]=[];ME.id=d.you;ME.seat=+d.seat;
  if(phase==='betting'&&!busy&&!roundP){TB=d.tb;R={...TB};syncRoster(d.players);if(d.bank!=null&&P.stash!=null)P.bank=Math.max(0,+d.bank-sum(bets));NET.status=NET.readyMe?waitMsg(NET.who):'';if(NET.readyMe)netSend({t:'ready',bets,bank:P.bank});markTarget();ui()}else NET.pendRoster=d.players;
  toast('Back at the table.');renderPlay()}
-function clientRecv(d){if(!d||typeof d!=='object')return;NET.heard=Date.now();
+function clientRecv(d){if(!d||typeof d!=='object')return;
+ /* the old connection stays open for a moment after leaving a table: nothing it still delivers belongs to the next table */
+ if(!NET.client&&d.t!=='welcome'&&d.t!=='full')return;NET.heard=Date.now();
  switch(d.t){
  case'welcome':if(NET.client)relinked(d);else enterClient(d);break;
  case'back':if(NET.client&&NET.readyMe&&phase==='betting'&&!busy)netSend({t:'ready',bets,bank:P.bank});break;
@@ -1441,11 +1485,14 @@ function clientRecv(d){if(!d||typeof d!=='object')return;NET.heard=Date.now();
  case'act':netPush('act',d);break;
  case'ins':netPush('ins',d);break;
  case'end':leaveNet(true);break}}
-function enterClient(d){NET.busy=false;Object.assign(NET,{on:true,client:true,host:false,code:d.code,err:'',sid:-1,rn:-1,dead:null,lost:0,tick:Date.now(),who:[],hostBusy:!!d.mid,readyMe:false,hostName:cleanName(d.host)||'Host'});
+function enterClient(d){NET.busy=false;for(const t in NET.Q){NET.Q[t]=[];NET.W[t]=[]}
+ Object.assign(NET,{on:true,client:true,host:false,code:d.code,err:'',sid:-1,rn:-1,dead:null,lost:0,rounds:[],pendRoster:null,pendTb:null,meIn:null,abort:false,tick:Date.now(),who:[],hostBusy:!!d.mid,readyMe:false,hostName:cleanName(d.host)||'Host'});
  clearBet();last=null;NET.stake=STAKES.includes(+d.stake)?+d.stake:2500;if(!P.set.mpOwn)useTableChips(d.bank!=null?Math.max(0,+d.bank||0):NET.stake);wakeOn();ME.id=d.you;ME.seat=+d.seat;TB=d.tb;R={...TB};PLS=[ME];shoe=[];pos=0;rc=0;discN=0;cutOut=false;$('#shoe').classList.remove('cutout');
  syncRoster(d.players);showBets();ui();renderPlay();$('#m-play').classList.remove('open');clearTimeout(toast.t);$('#toast').classList.remove('show');$('#m-menu').classList.remove('open');
  msg(`You're at ${NET.hostName}'s table`,d.mid?'You will be dealt in on the next hand':'Place your bet, then tap Ready',T(3200))}
-function pumpRounds(){if(!NET.client||roundP||busy||phase!=='betting'||!NET.rounds.length)return;const spec=NET.rounds.shift();runRound(spec)}
+function pumpRounds(){if(!NET.client||roundP||busy||phase!=='betting'||!NET.rounds.length)return;const spec=NET.rounds.shift();
+ if(spec.rn!=null&&NET.rn>=0&&spec.rn<=NET.rn)return pumpRounds();/* a hand this phone has already seen */
+ runRound(spec)}
 /* Deal at a shared table means: these are my bets and I'm ready */
 function netReady(){NET.readyMe=true;if(NET.client){netSend({t:'ready',bets,bank:P.bank});NET.status=waitMsg(NET.who)}else{bcastWait();checkReady()}markTarget();ui()}
 function waitMsg(who){if(NET.hostBusy)return'Ready. You will be dealt in when this hand finishes';const o=(who||[]).filter(x=>x.id!==ME.id).map(x=>x.id==='host'?`${cleanName(x.name)||'the host'} (the host)`:cleanName(x.name)||'Player');
@@ -1574,15 +1621,18 @@ function xmasApply(){const ssn=xmasSeason(),on=ssn&&P.set.xmas!==false,sn=$('#xs
  $('#optXmas').hidden=!ssn;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!on;
  if(!on){sn.innerHTML='';$('#xlights').innerHTML='';delete $('#xlights').dataset.w;return}
  const d=new Date();$('#xgreetT').textContent=d.getMonth()===0?'Happy New Year':d.getDate()>25?'Happy Holidays':'Merry Christmas';
- if(!sn.children.length&&!reduced)for(let i=0;i<34;i++){const f=document.createElement('i'),z=(1.8+Math.random()*3.2).toFixed(1);
-  f.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.3+Math.random()*.5).toFixed(2)};--dx:${Math.round(Math.random()*70-35)}px;animation-duration:${(10+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s`;sn.append(f)}
+ if(!sn.children.length&&!reduced){const sky=document.createElement('div'),R=Math.random;sky.className='sky';
+  for(let i=0;i<46;i++){const f=document.createElement('i'),b=document.createElement('b'),z=R()*R()*.6+R()*.4,/* depth: 0 far, 1 near */sz=(2+z*5.2).toFixed(1),fall=(19-z*10+R()*4).toFixed(1);
+   f.style.cssText=`left:${(R()*100).toFixed(1)}%;opacity:${(.28+z*.62).toFixed(2)};--dx:${Math.round((R()<.75?1:-1)*(12+R()*70)*(.5+z))}px;animation-duration:${fall}s;animation-delay:-${(R()*fall).toFixed(1)}s`;
+   b.style.cssText=`width:${sz}px;height:${sz}px;--sw:${(5+R()*16+z*10).toFixed(0)}px;--tw:${Math.round(R()*90-45)}deg;animation-duration:${(1.9+R()*2.6).toFixed(2)}s;animation-delay:-${(R()*4).toFixed(1)}s`;f.append(b);sky.append(f)}
+  sn.append(sky)}
  xmasFit()}
 /* the string of lights is drawn to the width of the screen, and the snow falls the height of it */
 function xmasFit(){if(!DE.classList.contains('xmas'))return;const el=$('#xlights'),w=ROOT.clientWidth,h=ROOT.clientHeight;if(!w)return;$('#xsnow').style.setProperty('--fall',(h+24)+'px');
  const k=LAND?.75:1,key=w+'x'+k;if(el.dataset.w===key)return;el.dataset.w=key;
  const W=w/k,n=Math.max(6,Math.round(W/40)),st=W/n,C=['#ff4b4b','#ffd84d','#3df07c','#58b6ff'];let wire='M0 2',b='';
  for(let i=0;i<n;i++){const x=(i+.5)*st;wire+=`Q${x.toFixed(1)} 11 ${((i+1)*st).toFixed(1)} 2`;
-  b+=`<g><ellipse class="g" cx="${x.toFixed(1)}" cy="13.4" rx="7" ry="7.6" fill="${C[i%4]}"/><rect class="s" x="${(x-1.8).toFixed(1)}" y="5.9" width="3.6" height="3.2" rx=".8"/><ellipse cx="${x.toFixed(1)}" cy="13.2" rx="3.2" ry="4.5" fill="${C[i%4]}"/><ellipse cx="${(x-1).toFixed(1)}" cy="11.6" rx="1" ry="1.6" fill="#fff" opacity=".8"/></g>`}
+  b+=`<g style="--d:${(1.5+Math.random()*2.6).toFixed(2)}s;--dl:-${(Math.random()*4).toFixed(2)}s"><ellipse class="g" cx="${x.toFixed(1)}" cy="13.4" rx="7" ry="7.6" fill="${C[i%4]}"/><rect class="s" x="${(x-1.8).toFixed(1)}" y="5.9" width="3.6" height="3.2" rx=".8"/><ellipse cx="${x.toFixed(1)}" cy="13.2" rx="3.2" ry="4.5" fill="${C[i%4]}"/><ellipse cx="${(x-1).toFixed(1)}" cy="11.6" rx="1" ry="1.6" fill="#fff" opacity=".8"/></g>`}
  el.setAttribute('viewBox',`0 0 ${W.toFixed(1)} 24`);el.innerHTML=`<path class="w" d="${wire}"/>${b}`}
 $('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
