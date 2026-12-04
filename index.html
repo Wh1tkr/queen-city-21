@@ -437,6 +437,23 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
 @keyframes bjcard{0%{translate:0 0;filter:none}22%{translate:0 -12px;filter:drop-shadow(0 0 16px #ffd76a) brightness(1.1)}60%{translate:0 -6px;filter:drop-shadow(0 0 10px #ffd76a99)}100%{translate:0 0;filter:none}}
 @media(prefers-reduced-motion:reduce){#bjfx .rays,#bjfx canvas{display:none}#bjfx .ban{animation:bjfade 2.4s forwards}@keyframes bjfade{0%,100%{opacity:0}15%,85%{opacity:1}}}
 @media(prefers-reduced-motion:reduce){.in,.pile,#msg,#toast,.chips{transition:none}.pulse,.shuf .box{animation:none}}
+/* ---------- Christmas: snow, a string of lights, a red armrest and a hat on the home screen, December 1 through January 1 ---------- */
+#xsnow,#xlights,.xhat,.xgreet{display:none}#optXmas[hidden],#xRailNote[hidden]{display:none}
+html.xmas{--rail:#8c1b20!important}
+html.xmas #xsnow{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:16;contain:strict}
+#xsnow i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 3px #fff8;animation:xfall linear infinite;will-change:transform}
+@keyframes xfall{to{transform:translate3d(var(--dx,0),var(--fall,900px),0)}}
+html.xmas #xlights{display:block;position:absolute;left:0;top:var(--it);width:100%;height:24px;pointer-events:none;z-index:16;overflow:visible}
+#xlights .w{fill:none;stroke:#0d2a17;stroke-width:1.6}#xlights .s{fill:#1c1c1c}#xlights .g{opacity:.38}
+#xlights g{animation:xtw 2.6s ease-in-out infinite}#xlights g:nth-of-type(4n+1){animation-delay:-.65s}#xlights g:nth-of-type(4n+2){animation-delay:-1.3s}#xlights g:nth-of-type(4n+3){animation-delay:-1.95s}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.62}}
+html.xmas .xhat{display:block;position:absolute;left:70px;top:-38px;width:60px;transform:rotate(-16deg);filter:drop-shadow(0 4px 5px #0009);animation:hfade .5s .8s both}
+html.xmas .xgreet{display:flex;align-items:center;gap:9px;margin:0 0 -2px;font:700 14px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000c;animation:hfade .6s .15s both}
+.xgreet svg{width:15px;height:15px;stroke:#fff;stroke-width:1.7;stroke-linecap:round;fill:none;opacity:.9}
+html.xmas.land .xhat{left:68px;top:-33px;width:52px}html.xmas.land #xlights{height:18px}
+/* the training room is for studying: no snow or lights over the lessons */
+html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not([hidden])) #xlights{display:none}
+@media(prefers-reduced-motion:reduce){html.xmas #xsnow{display:none}#xlights g{animation:none}}
 </style>
 </head>
 <body>
@@ -449,8 +466,10 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
 </defs></svg>
 <div id="sa"></div>
 <div id="root">
+<div id="xsnow" aria-hidden="true"></div><svg id="xlights" aria-hidden="true"></svg>
 <div id="home" hidden><div class="hwrap">
- <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span></div>
+ <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span><svg class="xhat" viewBox="0 0 66 54" aria-hidden="true"><defs><linearGradient id="xhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5343b"/><stop offset="1" stop-color="#9d1218"/></linearGradient></defs><path d="M9 41C10 22 21 6 34 6C46 6 55 14 58 27C53 20 49 18 45 19C47 27 47 34 45 41Z" fill="url(#xhg)"/><rect x="3" y="36" width="46" height="13" rx="6.5" fill="#fff"/><rect x="3" y="43" width="46" height="6" rx="3" fill="#dfe6ec" opacity=".7"/><circle cx="58" cy="30" r="7" fill="#fff"/></svg></div>
+  <p class="xgreet"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6.2L9.4 3.6M12 6.2l2.6-2.6M12 17.8l-2.6 2.6M12 17.8l2.6 2.6"/></svg><span id="xgreetT"></span><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6.2L9.4 3.6M12 6.2l2.6-2.6M12 17.8l-2.6 2.6M12 17.8l2.6 2.6"/></svg></p>
   <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Learn to beat the house.</p></div>
  <div class="hact">
   <div class="hinv" id="homeInv" hidden><small>You’re invited to a table</small><b id="homeCode"></b><button class="btn pri hbig" id="hJoin"><span>Join the table</span></button></div>
@@ -532,6 +551,7 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
  <label class="opt">Name on the felt<input type="text" id="oName" maxlength="24" autocomplete="off" spellcheck="false"></label>
  <div class="optc"><span>Felt</span><div class="sw" id="swFelt"></div></div>
  <div class="optc"><span>Armrest</span><div class="sw" id="swRail"></div></div>
+ <p class="note" id="xRailNote" hidden>The armrest is Christmas red through January 1. To use your own color now, turn off Christmas decorations in Settings.</p>
  <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div>
  <div class="optc"><span>Lettering</span><div class="sw" id="swTrim"></div></div>
  <div class="row" style="margin-top:14px"><button class="btn" id="bSurprise">Surprise me</button><button class="btn" id="bClassic">Classic look</button><button class="btn pri" data-close>Done</button></div>
@@ -569,6 +589,7 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
  </div>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
+ <label class="opt" id="optXmas" hidden>Christmas decorations (through January 1)<input type="checkbox" id="oXmas"></label>
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
  <label class="opt">Offer side bets (Lucky Lucky, Buster)<input type="checkbox" id="oSide"></label>
  <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach"></label>
@@ -595,7 +616,7 @@ const LL=[['Suited 7-7-7',200],['Suited 6-7-8',100],['7-7-7',50],['6-7-8',30],['
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0},
- set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,rot:false,quiz:false,name:'Queen City 21',look:{felt:'#14764a',rail:'#1d1d20',back:'red',trim:'#ecd28e'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,rot:false,quiz:false,xmas:true,name:'Queen City 21',look:{felt:'#14764a',rail:'#1d1d20',back:'red',trim:'#ecd28e'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=null;try{P=JSON.parse(localStorage.getItem('bj-cincy'))}catch(e){}
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
@@ -1471,6 +1492,24 @@ const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#
  RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
  TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Red','red'],['Blue','blue'],['Black','black'],['Green','green']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
+/* ---------- Christmas decorations: on by themselves from December 1 through January 1, every year; a switch in Settings turns them off ---------- */
+function xmasSeason(){const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()===1)}
+function xmasApply(){const ssn=xmasSeason(),on=ssn&&P.set.xmas!==false,sn=$('#xsnow');DE.classList.toggle('xmas',on);
+ $('#optXmas').hidden=!ssn;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!on;
+ if(!on){sn.innerHTML='';$('#xlights').innerHTML='';delete $('#xlights').dataset.w;return}
+ const d=new Date();$('#xgreetT').textContent=d.getMonth()===0?'Happy New Year':d.getDate()>25?'Happy Holidays':'Merry Christmas';
+ if(!sn.children.length&&!reduced)for(let i=0;i<34;i++){const f=document.createElement('i'),z=(1.8+Math.random()*3.2).toFixed(1);
+  f.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.3+Math.random()*.5).toFixed(2)};--dx:${Math.round(Math.random()*70-35)}px;animation-duration:${(10+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s`;sn.append(f)}
+ xmasFit()}
+/* the string of lights is drawn to the width of the screen, and the snow falls the height of it */
+function xmasFit(){if(!DE.classList.contains('xmas'))return;const el=$('#xlights'),w=ROOT.clientWidth,h=ROOT.clientHeight;if(!w)return;$('#xsnow').style.setProperty('--fall',(h+24)+'px');
+ const k=LAND?.75:1,key=w+'x'+k;if(el.dataset.w===key)return;el.dataset.w=key;
+ const W=w/k,n=Math.max(6,Math.round(W/40)),st=W/n,C=['#ff4b4b','#ffd84d','#3df07c','#58b6ff'];let wire='M0 2',b='';
+ for(let i=0;i<n;i++){const x=(i+.5)*st;wire+=`Q${x.toFixed(1)} 11 ${((i+1)*st).toFixed(1)} 2`;
+  b+=`<g><ellipse class="g" cx="${x.toFixed(1)}" cy="13.4" rx="7" ry="7.6" fill="${C[i%4]}"/><rect class="s" x="${(x-1.8).toFixed(1)}" y="5.9" width="3.6" height="3.2" rx=".8"/><ellipse cx="${x.toFixed(1)}" cy="13.2" rx="3.2" ry="4.5" fill="${C[i%4]}"/><ellipse cx="${(x-1).toFixed(1)}" cy="11.6" rx="1" ry="1.6" fill="#fff" opacity=".8"/></g>`}
+ el.setAttribute('viewBox',`0 0 ${W.toFixed(1)} 24`);el.innerHTML=`<path class="w" d="${wire}"/>${b}`}
+$('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
 function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
  const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?30:Math.max(15,30*14/nm.length))+'px';$('#menuName').textContent=nm||'Blackjack';const tn=$('.t-name');tn.textContent=nm.toUpperCase();tn.parentNode.style.fontSize=(nm.length<=13?26:Math.max(13,26*13/nm.length))+'px';
@@ -1945,10 +1984,10 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
 window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
-const relayout=()=>{FIXB=keepLift();layout();ui()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
+const relayout=()=>{FIXB=keepLift();layout();ui();xmasFit()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
-const firstVisit=!P.stats.hands;applyLook();layout();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
+const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();prepResume();
 if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}
 if(!window.__noHome)showHome();
