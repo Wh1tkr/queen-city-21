@@ -1,4 +1,4 @@
-# Queen City 21
+# Queen City 21 
 
 A casino blackjack game that runs in any phone or desktop browser. No install, no account, no real money.
 
