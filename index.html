@@ -599,6 +599,38 @@ html.xmas.shortm:not(.land) .hwrap{gap:12px}
 html.xmas.shortm:not(.land) .hart{max-width:250px;margin-bottom:2px}
 @media(max-width:360px){html.xmas .hmid.new{padding-right:16px}html.xmas .hmid.new em{display:none}}
 @media(prefers-reduced-motion:reduce){html.xmas .hact,html.xmas #homeName,html.xmas .htag{animation:none}html.xmas #msg.bj{transition:none}}
+/* The light strand has its own row so the sockets and glass never hang over the rules. */
+.holiday-lights{display:none}
+html.xmas{--strand-height:40px}
+html.xmas.shortm{--strand-height:29px}
+html.xmas.land{--strand-height:30px}
+html.xmas.land.tight{--strand-height:25px}
+html.xmas #app{grid-template-rows:var(--strand-height) minmax(0,1fr)}
+html.xmas #app>#table,html.xmas #app>footer{grid-area:2/1}
+html.xmas .holiday-lights{
+ display:block;overflow:hidden;pointer-events:none;position:relative;height:var(--strand-height);
+ background:linear-gradient(180deg,#21332a,#111e19 56%,#17241c);
+ --glass:url(img/christmas-string.webp) center/auto 100% repeat-x}
+html.xmas .holiday-lights::before,html.xmas .holiday-lights::after{
+ content:"";position:absolute;inset:0;background:var(--glass)}
+html.xmas .holiday-lights::after{
+ filter:brightness(1.65);opacity:.45;
+ -webkit-mask-image:linear-gradient(100deg,transparent 15%,#000 40%,transparent 66%,#000 88%,transparent);
+ mask-image:linear-gradient(100deg,transparent 15%,#000 40%,transparent 66%,#000 88%,transparent);
+ -webkit-mask-size:257px 100%;mask-size:257px 100%;
+ animation:incandescent-glow 9s ease-in-out infinite alternate}
+@keyframes incandescent-glow{
+ from{-webkit-mask-position:0 0;mask-position:0 0;opacity:.24}
+ to{-webkit-mask-position:148px 0;mask-position:148px 0;opacity:.78}}
+html.xmas #app>.holiday-lights{grid-area:1/1;top:var(--it);z-index:8}
+html.xmas #tableNav{top:calc(var(--it) + var(--strand-height))}
+html.xmas.land #tableNav :is(#bTrainQ,#bMenu){height:100%;min-height:0}
+html.xmas #home{padding-top:calc(var(--it) + var(--strand-height) + 18px)}
+html.xmas #home>.holiday-lights{position:absolute;top:var(--it);inset-inline:0}
+html.xmas #app:has(#msg.bj.show)>.holiday-lights::after{animation:winning-lights 1.7s ease-in-out both}
+@keyframes winning-lights{0%,100%{opacity:.4}55%{opacity:1;-webkit-mask-position:257px 0;mask-position:257px 0}}
+@media(prefers-reduced-motion:reduce){
+ html.xmas .holiday-lights::after,html.xmas #app:has(#msg.bj.show)>.holiday-lights::after{animation:none;opacity:.42}}
 </style>
 </head>
 <body>
@@ -611,7 +643,7 @@ html.xmas.shortm:not(.land) .hart{max-width:250px;margin-bottom:2px}
 </defs></svg>
 <div id="sa"></div>
 <div id="root">
-<div id="home" hidden><div class="hwrap">
+<div id="home" hidden><div class="holiday-lights" aria-hidden="true"></div><div class="hwrap">
  <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span></div>
   <p class="xgreet" id="xgreetT"></p>
   <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Play solo or with friends.</p></div>
@@ -624,6 +656,7 @@ html.xmas.shortm:not(.land) .hart{max-width:250px;margin-bottom:2px}
  </div>
 </div></div>
 <div id="app">
+ <div class="holiday-lights" aria-hidden="true"></div>
 <main id="table">
  <div class="tray" id="discard"><div class="box"><div class="rot"><div class="pile"></div></div></div><span id="discTxt">Discard</span><b id="tcode" hidden></b></div>
  <div class="tray" id="shoe"><div class="box"><div class="rot"><i class="mc"></i><b class="sbody"></b><div class="pile"></div><div class="cut"></div></div></div><span id="shoeTxt">Shoe</span></div>
@@ -782,7 +815,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City holiday lodge 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City Christmas lights 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -850,7 +883,8 @@ function layout(){if(!layout.k){layout.k=1;FIXB=keepLift()}const iw=innerWidth,i
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=190;show($('#g-bet'));
  if(LAND){if(f.scrollHeight>f.clientHeight)DE.classList.add('tight')}else if(f.offsetHeight)fh=f.offsetHeight;show(on);
  DE.style.setProperty('--fh',fh+'px');
- const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((H-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(H-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
+ const tableH=H-(parseFloat(getComputedStyle(DE).getPropertyValue('--strand-height'))||0);
+ const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((tableH-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(tableH-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
  requestAnimationFrame(()=>{fitFooter();const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
 /* Belt and braces for iPhone: after laying out, measure where the controls actually landed. If the bottom row sits past
    the felt, the screen, or the home bar, lift them by exactly that much and lay out again. */
@@ -1850,7 +1884,7 @@ function xmasApply(){
  $('#optXmas').hidden=!inSeason;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!active;
  const d=new Date();$('#xgreetT').textContent=d.getMonth()===0?'Happy New Year':d.getDate()>25?'Happy Holidays':'Merry Christmas';
 }
-$('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply()};
+$('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply();layout()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
 function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
