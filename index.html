@@ -607,12 +607,12 @@ html.xmas .holiday-lights{
  background-image:url(img/christmas-string.webp);background-size:1000% 100%;background-repeat:no-repeat}
 .holiday-bulb::before,.holiday-bulb::after{content:"";position:absolute;inset:0;pointer-events:none}
 .holiday-bulb::before{background:radial-gradient(ellipse 32% 32% at var(--glass),var(--glow),transparent);opacity:.14}
-.holiday-bulb::after{background:inherit;filter:brightness(1.85);
- -webkit-mask-image:radial-gradient(ellipse 18% 25% at var(--glass),#000 20%,transparent 100%);
- mask-image:radial-gradient(ellipse 18% 25% at var(--glass),#000 20%,transparent 100%);
+.holiday-bulb::after{background:inherit;filter:brightness(.24);
+ -webkit-mask-image:radial-gradient(ellipse 31% 44% at var(--glass),#000 45%,transparent 100%);
+ mask-image:radial-gradient(ellipse 31% 44% at var(--glass),#000 45%,transparent 100%);
  animation:bulb-twinkle var(--period) ease-in-out var(--phase) infinite}
 @keyframes bulb-twinkle{
- 0%,30%,73%,100%{opacity:.06}44%{opacity:.9}53%{opacity:.28}61%{opacity:.43}}
+ 0%,18%,86%,100%{opacity:.12}40%{opacity:.86}60%{opacity:0}72%{opacity:.22}}
 html.athome #app .holiday-bulb::after{animation-play-state:paused}
 html.xmas #app>.holiday-lights{grid-area:1/1;top:var(--it);z-index:8}
 html.xmas #tableNav{top:calc(var(--it) + var(--strand-height))}
@@ -1098,7 +1098,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · Wood finishes, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · Twinkling lights, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2899,7 +2899,7 @@ function fitBulbs(strand){
   bulb.style.setProperty('--glass',glass);
   bulb.style.setProperty('--glow',glow);
   bulb.style.setProperty('--cue-delay',(i*.055)+'s');
-  bulb.style.setProperty('--period',(5.3+(i*11%17)*.23)+'s');
+  bulb.style.setProperty('--period',(2.8+(i*11%17)*.09)+'s');
   bulb.style.setProperty('--phase',(-.47-(i*37%89)/10)+'s');
   strand.append(bulb);
  }
