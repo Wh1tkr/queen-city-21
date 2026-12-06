@@ -1098,7 +1098,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · Twinkling lights, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · Full-height table, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1168,6 +1168,7 @@ const sg=x=>(x>0?'+':'')+x.toFixed(1);
 /* Sizing. The table is designed around a phone-sized canvas. On a tablet or a large window the whole canvas is
    scaled up (U) so cards, chips and buttons grow with the screen instead of staying phone-sized on a big table. */
 let embeddedHeight=0;
+function isStandaloneWindow(){return !!window.webkit?.messageHandlers?.queenCityTable||navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches}
 function tableViewport(width,innerH,topInset){
  const vv=window.visualViewport,atNormalScale=vv&&Math.abs(vv.scale-1)<.02&&vv.height>0;
  const top=atNormalScale?Math.max(0,vv.offsetTop):0;
@@ -1175,13 +1176,17 @@ function tableViewport(width,innerH,topInset){
  const fullPhone=width<500&&Math.abs(screen.width-width)<=1&&screen.height>width&&self===window.top;
  let paintTail=false;
  if(fullPhone){
-  const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
-  // Some edge-to-edge Home Screen windows omit the status-bar height from visualViewport.
-  // Require the CSS viewport to reach the physical bottom before reclaiming that exact inset.
+  const standalone=isStandaloneWindow();
   const cssHeight=$('#sa').offsetHeight;
-  const insetGap=atNormalScale&&top===0&&topInset>0&&Math.abs(cssHeight-screen.height)<=2&&
-     Math.abs(cssHeight-bottom-topInset)<=4&&!document.activeElement?.matches('input,textarea,[contenteditable="true"]');
-  if(insetGap){if(standalone)bottom=cssHeight;else paintTail=true}
+  const editing=document.activeElement?.matches('input,textarea,[contenteditable="true"]');
+  // On an edge-to-edge iPhone the CSS and visual viewports can BOTH omit the
+  // status bar. Measuring one against the other misses that case after resume.
+  const gap=screen.height-bottom;
+  const statusGap=topInset>0&&Math.abs(gap-topInset)<=5;
+  if(atNormalScale&&top===0&&!editing&&statusGap){
+   if(standalone)bottom=screen.height;
+   else if(Math.abs(cssHeight-screen.height)<=2)paintTail=true
+  }
   bottom=Math.min(bottom,screen.height);
  }
  if(embeddedHeight>200)bottom=Math.min(bottom,embeddedHeight);
@@ -2778,7 +2783,7 @@ $('#rack').addEventListener('pointerdown',e=>{const b=e.target.closest('.chip');
 $('#seats').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b||!b.closest('.seat')||b.closest('.seat')!==seat0())return;const k=b.dataset.k;if(bets[k]>0){const lastChip=hist.filter(h=>h.k===k).at(-1);grab(e,k,topChip(lastChip?.v||bets[k]),b)}});
 $('#rack').addEventListener('contextmenu',e=>e.preventDefault());
 /* ---------- full screen: the browser's own on iPad, Android and computers; Home Screen steps on iPhone ---------- */
-const isStandalone=()=>!!nativeTable||navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
+const isStandalone=isStandaloneWindow;
 const canFS=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const inFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function fullUI(){const b=$('#bFull');b.hidden=isStandalone();b.querySelector('.ft').textContent=inFS()?'Exit full screen':'Full screen'}

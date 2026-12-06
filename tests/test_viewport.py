@@ -94,6 +94,30 @@ class PortraitViewportTests(unittest.TestCase):
         self.set_view(894)
         self.assert_fits(956, "#bDeal")
 
+    def test_home_screen_with_both_viewports_short_after_a_round(self):
+        self.page.evaluate("""() => {
+            Object.defineProperty(navigator, 'standalone', {get: () => true});
+            document.querySelector('#sa').style.height = '894px';
+            const season = document.querySelector('#oXmas');
+            season.checked = true;
+            season.dispatchEvent(new Event('change'));
+        }""")
+        self.set_view(894)
+        self.assert_fits(956, "#bDeal")
+        self.page.locator('#rack [data-v="25"]').tap()
+        self.page.locator('#bDeal').tap()
+        # A natural may settle immediately. Take each offered decision until bets reopen.
+        for _ in range(3):
+            choice = self.page.locator('#bInsN:visible, [data-a="stand"]:visible, #bDeal:visible').first
+            choice.wait_for(state="visible")
+            if choice.get_attribute("id") == "bDeal":
+                break
+            choice.tap()
+        expect(self.page.locator('#roundResult')).to_be_visible(timeout=20000)
+        self.assert_fits(956, "#bDeal")
+        self.set_view(612)
+        self.assert_fits(612, "#bDeal")
+
     def test_browser_resize_uses_the_real_window(self):
         page = self.browser.new_page(
             viewport={"width": 440, "height": 956}, is_mobile=True, has_touch=True
