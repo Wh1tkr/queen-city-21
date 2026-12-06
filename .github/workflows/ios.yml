@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Choose an installed iPhone simulator
+      - name: Choose and start an installed iPhone simulator
         run: |
           xcodebuild -version
           xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
@@ -39,11 +39,13 @@ jobs:
                       continue
                   for device in group:
                       if device["isAvailable"] and device["name"].startswith("iPhone"):
-                          candidates.append((version, "Pro" in device["name"], device["name"], device["udid"]))
+                          candidates.append((version, "Pro" in device["name"], device["name"], device["udid"], device["state"]))
           if not candidates:
               raise SystemExit("No available iPhone simulator on this runner")
-          version, _, name, udid = max(candidates)
+          version, _, name, udid, state = max(candidates)
           print(f"Using {name} with iOS {'.'.join(map(str, version))}")
+          if state == "Shutdown":
+              subprocess.run(["xcrun", "simctl", "boot", udid], check=True)
           with open(os.environ["GITHUB_ENV"], "a") as env:
               env.write(f"SIMULATOR_ID={udid}\n")
           PY
@@ -105,12 +107,20 @@ jobs:
           let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
               .joined(separator: " ").lowercased()
           print(text)
+          if text.contains("local game server is unavailable") || text.contains("game files could not be loaded") {
+              exit(2)
+          }
           exit(text.contains("take a seat") ? 0 : 1)
           SWIFT
           xcrun --sdk macosx swiftc "$RUNNER_TEMP/ReadHome.swift" -o "$RUNNER_TEMP/read-home"
           for attempt in {1..12}; do
             xcrun simctl io "$SIMULATOR_ID" screenshot "$RUNNER_TEMP/game-screen.png"
-            if "$RUNNER_TEMP/read-home" "$RUNNER_TEMP/game-screen.png"; then exit 0; fi
+            if "$RUNNER_TEMP/read-home" "$RUNNER_TEMP/game-screen.png"; then
+              exit 0
+            elif [[ $? -eq 2 ]]; then
+              echo "The native app reported a game startup error."
+              exit 1
+            fi
             sleep 2
           done
           echo "The native app did not show the game's Take a seat button."
@@ -137,6 +147,15 @@ jobs:
                END { if (!started) { print "No native ActivityKit start after muted re-entry"; exit 1 } }' \
               "$RUNNER_TEMP/live-activity.log"
 
+      - name: Collect simulator app logs on failure
+        if: failure() && env.SIMULATOR_ID != ''
+        continue-on-error: true
+        run: |
+          xcrun simctl spawn "$SIMULATOR_ID" log show --last 15m --info --style compact \
+            --predicate 'process == "QueenCity21" OR subsystem == "com.wh1tkr.queencity21"' \
+            > "$RUNNER_TEMP/native-startup.log"
+          tail -n 60 "$RUNNER_TEMP/native-startup.log"
+
       - name: Export native test screenshots
         if: always()
         run: |
@@ -154,5 +173,6 @@ jobs:
             ${{ runner.temp }}/game-screen.png
             ${{ runner.temp }}/native-screens/
             ${{ runner.temp }}/live-activity.log
+            ${{ runner.temp }}/native-startup.log
             ${{ runner.temp }}/QueenCityUITests.xcresult/
           if-no-files-found: ignore

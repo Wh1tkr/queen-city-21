@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 import Network
+import OSLog
 
 @MainActor
 final class GameServer: ObservableObject {
@@ -8,10 +9,15 @@ final class GameServer: ObservableObject {
     @Published private(set) var errorMessage: String?
 
     private let launchPath = "/" + UUID().uuidString + "/"
+    private let log = Logger(subsystem: "com.wh1tkr.queencity21", category: "GameServer")
     private var listener: NWListener?
 
     func start() {
-        guard listener == nil else { return }
+        if let current = listener {
+            guard case .waiting = current.state else { return }
+            current.cancel()
+            listener = nil
+        }
         errorMessage = nil
         guard let game = Bundle.main.resourceURL?.appendingPathComponent("Game", isDirectory: true),
               let files = GameFiles(directory: game, prefix: launchPath) else {
@@ -21,7 +27,8 @@ final class GameServer: ObservableObject {
         do {
             let parameters = NWParameters.tcp
             parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: GameFiles.port)
-            let server = try NWListener(using: parameters, on: GameFiles.port)
+            // The required endpoint already specifies both the local address and port.
+            let server = try NWListener(using: parameters)
             listener = server
             server.newConnectionHandler = { connection in files.accept(connection) }
             server.stateUpdateHandler = { [weak self, weak server] state in
@@ -29,8 +36,13 @@ final class GameServer: ObservableObject {
                     guard let self = self, let server = server, self.listener === server else { return }
                     switch state {
                     case .ready:
+                        self.errorMessage = nil
                         self.url = URL(string: "http://" + GameFiles.authority + self.launchPath)
-                    case .waiting, .failed:
+                    case .waiting(let error):
+                        self.log.notice("Game listener waiting: \(String(describing: error), privacy: .public)")
+                        if self.url == nil { self.errorMessage = "Waiting for the local game server." }
+                    case .failed(let error):
+                        self.log.error("Game listener failed: \(String(describing: error), privacy: .public)")
                         self.url = nil
                         self.errorMessage = "The local game server is unavailable."
                         self.listener = nil
@@ -41,6 +53,7 @@ final class GameServer: ObservableObject {
             }
             server.start(queue: files.queue)
         } catch {
+            log.error("Could not create game listener: \(String(describing: error), privacy: .public)")
             errorMessage = "The local game server is unavailable."
         }
     }
