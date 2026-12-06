@@ -2,7 +2,7 @@
 
 A casino blackjack game that runs in any phone or desktop browser. No install, no account, no real money.
 
-- Shoe-dealt blackjack with Cincinnati-style house rules (main floor and high limit tables) plus a "home game" table with your own rules
+- Shoe-dealt blackjack with house rules (main floor and high limit tables) plus a "home game" table with your own rules
 - Lucky Lucky, Buster Blackjack and TriLux opening wagers, with an optional post-deal EZ Bust offer in Settings
 - Play with friends: one phone hosts a table and friends join with a six-character code or an invite link
 - Training room: dealer-led lessons, a basic strategy drill, a Hi-Lo card counting drill and a strategy chart
