@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 348">
+<title>Queen City suspension bridge playing card back</title>
+<defs>
+ <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="m-2 6 8-8m-4 12 8-8" fill="none" stroke="#d7a275" stroke-opacity=".17" stroke-width=".7"/></pattern>
+ <g id="bridge" fill="none" stroke="#f1dcb1" stroke-linejoin="round">
+  <path d="M22 34h196v75l-98 38-98-38Z" fill="#661d35" stroke="#c5996c"/>
+  <path d="M28 39h184v66l-92 35-92-35Z" fill="url(#grain)" stroke="#bd956d" stroke-width=".8"/>
+  <circle cx="120" cy="64" r="13" fill="#edd4a5" stroke="none"/>
+  <path d="M29 103Q56 87 68 53Q120 111 172 53Q185 86 211 103M30 107Q55 93 68 59Q120 116 172 59Q186 92 210 107" stroke-width="1.7"/>
+  <path d="M39 97v10m9-16v16m9-26v26m24-41v41m10-33v33m10-27v27m10-23v23m9-21v21m9-23v23m10-27v27m10-33v33m10-41v41m24-26v26m9-16v16m9-10v10" stroke-width=".9"/>
+  <path d="M61 110V54h-2v-5h3v-5h4v5h4v-5h4v5h3v5h-2v56h-4V72q-3-7-6 0v38Zm104 0V54h-2v-5h3v-5h4v5h4v-5h4v5h3v5h-2v56h-4V72q-3-7-6 0v38Z" fill="#ebd2a2" stroke="#5a1e30" stroke-width=".7"/>
+  <path d="M30 106h180m-168 5h156m-146 4h136m-122 4h108m-94 4h80m-64 4h48" stroke="#dfb986"/>
+ </g>
+</defs>
+<rect x="1" y="1" width="238" height="346" rx="13" fill="#efe3c8" stroke="#45382d"/>
+<rect x="7" y="7" width="226" height="334" rx="9" fill="#59192e"/>
+<rect x="11" y="11" width="218" height="326" rx="7" fill="url(#grain)" stroke="#e1bf90"/>
+<rect x="16" y="16" width="208" height="316" rx="5" fill="none" stroke="#c5996c"/>
+<use href="#bridge"/><use href="#bridge" transform="rotate(180 120 174)"/>
+<path d="m22 174 98-37 98 37-98 37Z" fill="#461426" stroke="#d5ab78"/>
+<path d="m32 174 88-32 88 32-88 32Z" fill="none" stroke="#b18b63"/>
+<g fill="#e9ce9d" text-anchor="middle"><text x="121" y="184" font-family="Georgia,serif" font-size="33" letter-spacing="1">QC</text><path d="m48 174 4-3 4 3-4 3zm136 0 4-3 4 3-4 3z"/></g>
+</svg>
