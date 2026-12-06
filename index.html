@@ -753,6 +753,8 @@ html:not(.land) #bj-call{min-width:min(68%,265px)}
 #home .hmid{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;padding-inline:4px}
 #home .hmid i,.sheet.menu .tile i{background:none;box-shadow:none;border:none;color:var(--brass)}
 #home .hmid span,#home .hbig span{font-weight:650}
+#home .hshare{text-align:left;gap:12px}#home .hshare small{display:block;margin-top:2px;font:400 12px/1.3 system-ui;color:#d2caba}
+#home .hshare input{width:19px;height:19px;flex:0 0 auto;accent-color:#d8bd82}
 #home .hbank{font-variant-numeric:tabular-nums}
 #home .hbank b{color:var(--cream)}
 #app footer .money b{font-family:Georgia,serif;font-weight:600;font-variant-numeric:lining-nums tabular-nums;color:var(--cream)}
@@ -842,6 +844,7 @@ html.shortm .sheet.menu .tiles .tile,html.land .sheet.menu .tiles .tile{min-heig
   <p class="xgreet" id="xgreetT"></p>
   <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Play solo or with friends.</p></div>
  <div class="hact"><label>Table mode <select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
+  <label class="hshare"><span>Share anonymous hand data<small>Cards, wagers, decisions and results go privately to the game owner with a random player ID.</small></span><input type="checkbox" id="hShareHands" checked></label>
   <div class="hinv" id="homeInv" hidden><small>You’re invited to a table</small><b id="homeCode"></b><button class="btn pri hbig" id="hJoin"><span>Join the table</span></button></div>
   <button class="btn pri hbig" id="hPlay"><span>Take a seat</span><small id="hTbl"></small></button>
   <button class="btn hmid" id="hTrain"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><span>Training room<small id="hTrainSub"></small></span></button>
@@ -971,6 +974,8 @@ html.shortm .sheet.menu .tiles .tile,html.land .sheet.menu .tiles .tile{min-heig
   <label class="opt">Double after split<select id="cDas"><option value="1">Allowed</option><option value="0">Not allowed</option></select></label>
   <label class="opt">Minimum bet<select id="cMin"><option>5</option><option>10</option><option>15</option><option>25</option><option>50</option><option>100</option></select></label>
  </div>
+ <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote" checked></label>
+ <p class="note" id="shareHandNote">The game owner receives completed hands with a random player ID. Turning this off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
@@ -1021,7 +1026,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City full-height iPhone table 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City private hand collection 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1063,6 +1068,7 @@ function prepResume(){const sn=RESUME;RESUME=null;if(!sn)return;
   if(!order.includes(ME)){hands=[];ME.hands=hands}
   for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,bu:0};showOppBet(p);oppNote(p,'Sitting out')}
   R={...TB};ledger=sn.ledger||null;roundStart=sn.roundStart;pBJ=!!sn.pBJ;active=0;phase='others';busy=true;SNAP=sn;RORD=order;bets={main:0,ll:0,bu:0};trays();ui('Your hand is waiting');
+  roundSharing.resume(ledger,sn.stage,hands);
   PEND=()=>{msg('Welcome back','Your hand is right where you left it',T(1900));busy=true;roundP=roundTail(order,sn.stage).catch(e=>recover(e)).then(()=>{roundP=null})}}
  catch(e){window.__resumeErr=String(e&&e.stack||e);$('#dhand').innerHTML='';dealer={cards:[]};updDealer();$('#seats').innerHTML='';$('#seats').append(mkSeat(true));seatsClass();hands=[];ME.hands=hands;others().forEach(resetOpp);
   P.bank=sn.roundStart;phase='betting';busy=false;SNAP=null;showBets();ui();save()}}
@@ -1644,7 +1650,189 @@ function buildSpec(ready){NET.early.clear();let shuffled=false;if(reshuffle||!sh
   else if(pl.kind==='bot'){if(!pl.bets.main)botBet(pl);b={...pl.bets}}
   else{const r=ready&&ready.get(pl.id);if(r&&!pl.gone&&!pl.away){b={...r.bets};pl.bank=r.bank}}
   if(b&&b.main)players.push({id:pl.id,bets:b,bank:pl.bank,chips:wallet(pl).slice(),stake:pl===ME?wagerBag('main',b.main):pl.betStack})}
- return{float:dealerFloat.slice(),sid:SID,rn:NET.host?++NET.rn:0,shoe:NET.host?encShoe():'',pos,cut,cutOut,discN,shuffled,tb:TB,roster:NET.host?roster():null,players}}
+ return{dealId:journalId(),float:dealerFloat.slice(),sid:SID,rn:NET.host?++NET.rn:0,shoe:NET.host?encShoe():'',pos,cut,cutOut,discN,shuffled,tb:TB,roster:NET.host?roster():null,players}}
+/* Only newly settled local hands enter this outbox. History, bankroll and table/seat names stay on this device. */
+const roundSharing=(()=>{
+ const origin='https://queen-city-21-hand-collection.division-10-2923.chatgpt.site';
+ const preference='qc21-share-rounds',draftPrefix='qc21-round-draft-',validId=/^[a-f0-9]{32}$/;
+ const validCards=/^(?:[A2-9TJQK][SHDC])+$/;
+ const actions=new Map([['hit','hit'],['stand','stand'],['split','split'],['double','double'],['Even money','even-money'],['Insurance','insurance'],['Decline','decline']]);
+ let database,token=null,controller=null,running=false,repeat=false,timer,backoff=1000,notBefore=0,retryAfter=0,storageFailed=false;
+ function consent(){
+  if(storageFailed)return null;
+  try{const value=localStorage.getItem(preference);return value==='off'?null:value||'initial'}catch{return null}
+ }
+ function controls(){
+  const enabled=!!consent();
+  for(const id of ['hShareHands','oShareHands'])document.getElementById(id).checked=enabled;
+ }
+ function open(){
+  if(!database)database=new Promise((resolve,reject)=>{
+   const request=indexedDB.open('qc21-private-hand-outbox',1);
+   request.onupgradeneeded=()=>{const db=request.result;db.createObjectStore('rounds',{keyPath:'id'});db.createObjectStore('meta')};
+   request.onerror=()=>reject(request.error);
+   request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();database=null};resolve(db)};
+  }).catch(error=>{database=null;throw error});
+  return database;
+ }
+ async function transact(stores,mode,work){
+  const db=await open();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(stores,mode);let result;
+   tx.oncomplete=()=>resolve(result);tx.onabort=tx.onerror=()=>reject(tx.error||new Error('Outbox transaction failed'));
+   try{work(tx,value=>{result=value})}catch(error){tx.abort();reject(error)}
+  });
+ }
+ function draftKeys(){
+  const keys=[];
+  for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(draftPrefix))keys.push(key)}
+  return keys;
+ }
+ // A synchronous settlement receipt covers a tab closing before the IndexedDB commit.
+ // Remove the receipt only after both its player ID and event are durable in one transaction.
+ async function adopt(generation,extra){
+  const rows=[];
+  for(const key of draftKeys()){
+   let draft;try{draft=JSON.parse(localStorage.getItem(key))}catch{}
+   if(draft?.generation===generation&&validId.test(draft?.event?.id)&&key===draftPrefix+draft.event.id)rows.push(draft);
+   else localStorage.removeItem(key);
+  }
+  if(extra&&extra.generation===generation&&!rows.some(row=>row.event.id===extra.event.id))rows.push(extra);
+  if(!rows.length)return;
+  await transact(['meta','rounds'],'readwrite',tx=>{
+   const meta=tx.objectStore('meta'),queue=tx.objectStore('rounds'),request=meta.get('installation');
+   request.onsuccess=()=>{
+    if(consent()!==generation)return;
+    const stored=request.result,player=stored?.generation===generation&&validId.test(stored.player)?stored.player:journalId();
+    meta.put({generation,player},'installation');
+    for(const row of rows)queue.put({id:row.event.id,generation,event:{...row.event,player}});
+   };
+  });
+  for(const row of rows)localStorage.removeItem(draftPrefix+row.event.id);
+ }
+ async function purge(){
+  // Consult the live preference inside each transaction so a late storage event cannot erase a newly enabled hand.
+  for(const key of draftKeys()){
+   let draft;try{draft=JSON.parse(localStorage.getItem(key))}catch{}
+   if(!consent()||draft?.generation!==consent())localStorage.removeItem(key);
+  }
+  await transact(['meta','rounds'],'readwrite',tx=>{
+   const enabled=consent(),meta=tx.objectStore('meta'),rounds=tx.objectStore('rounds');
+   if(!enabled){rounds.clear();meta.clear();return}
+   const req=rounds.openCursor();req.onsuccess=()=>{const cursor=req.result;if(cursor){if(cursor.value.generation!==enabled)cursor.delete();cursor.continue()}};
+  });
+ }
+ function changed(){
+  controller?.abort();token=null;backoff=1000;notBefore=retryAfter=0;clearTimeout(timer);controls();
+  purge().then(()=>{if(consent())kick()}).catch(()=>{});
+ }
+ function set(enabled){
+  if(enabled===!!consent())return;
+  try{localStorage.setItem(preference,enabled?journalId():'off')}catch{storageFailed=true}
+  changed();
+ }
+ async function post(path,payload,generation){
+  if(consent()!==generation)throw new Error('Preference changed');
+  const abort=new AbortController();controller=abort;const timeout=setTimeout(()=>abort.abort(),15000);
+  const headers={};if(payload){headers['Content-Type']='application/json';headers.Authorization='Bearer '+token.value}
+  try{
+   const response=await fetch(origin+path,{method:'POST',headers,body:payload?JSON.stringify(payload):undefined,signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'});
+   if(response.status===429){
+    const header=response.headers.get('Retry-After');
+    if(header){const seconds=Number(header);const until=Number.isFinite(seconds)?Date.now()+seconds*1000:Date.parse(header);if(Number.isFinite(until)){retryAfter=Math.max(retryAfter,until);notBefore=Math.max(notBefore,retryAfter)}}
+   }
+   let body=null;if(response.ok)body=await response.json();
+   return {status:response.status,body};
+  }finally{clearTimeout(timeout);if(controller===abort)controller=null}
+ }
+ async function send(rows,generation){
+  for(let attempt=0;attempt<2;attempt++){
+   if(!token||token.until<=Date.now()){
+    const response=await post('/session',null,generation);
+    if(response.status!==200||typeof response.body?.token!=='string'||!response.body.token)throw new Error('Session unavailable');
+    token={value:response.body.token,until:Math.min(Number(response.body.expiresAt)||Infinity,Date.now()+840000)};
+   }
+   const {status,body}=await post('/rounds',{rounds:rows.map(row=>row.event)},generation);
+   if(status===401){token=null;continue}
+   const invalid=status===422||status===413;
+   if(invalid&&rows.length>1){const half=Math.ceil(rows.length/2);await send(rows.slice(0,half),generation);await send(rows.slice(half),generation);return}
+   if(!(status===200&&body?.accepted===true)&&!invalid)throw new Error('Upload deferred');
+   await transact(['rounds'],'readwrite',tx=>{const store=tx.objectStore('rounds');for(const row of rows)store.delete(row.id)});
+   return;
+  }
+  throw new Error('Session expired');
+ }
+ async function drain(generation){
+  while(consent()===generation&&navigator.onLine!==false){
+   const rows=await transact(['rounds'],'readonly',(tx,done)=>{const req=tx.objectStore('rounds').getAll(undefined,16);req.onsuccess=()=>done(req.result)});
+   if(!rows.length)return;
+   if(rows.some(row=>row.generation!==generation)){await purge();continue}
+   await send(rows,generation);
+  }
+ }
+ async function flush(){
+  if(running){repeat=true;return}
+  const generation=consent();if(!generation)return;
+  running=true;repeat=false;
+  try{
+   await adopt(generation);
+   if(navigator.onLine!==false){
+    if(navigator.locks?.request)await navigator.locks.request('qc21-hand-upload',()=>drain(generation));
+    else await drain(generation);
+   }
+   backoff=1000;
+  }catch{
+   if(consent()===generation){notBefore=Math.max(notBefore,Date.now()+backoff+Math.random()*300);backoff=Math.min(300000,backoff*2);repeat=true}
+  }finally{running=false;if(repeat&&consent())kick()}
+ }
+ function kick(){clearTimeout(timer);timer=setTimeout(flush,Math.min(2147483647,Math.max(0,notBefore-Date.now())))}
+ function enroll(spec){
+  const generation=consent();if(!generation)return null;
+  const table=spec.tb.name===TABLES.floor.name?'floor':spec.tb.name===TABLES.high.name?'high':'custom';
+  return {generation,deal:validId.test(spec.dealId)?spec.dealId:null,table,mode:!NET.on?'solo':P.stash==null?'shared-own':'shared-chips',
+   decks:R.decks,h17:R.h17,das:R.das,bjRatio:R.bjp};
+ }
+ function resume(entry,stage,localHands){
+  if(!entry||Object.hasOwn(entry,'contribution')||stage==='settled'||!localHands.length||consent()!=='initial')return;
+  // Older in-flight snapshots have no common deal ID. A split decision preserves the original pair.
+  const member=enroll({tb:TB});
+  if(member&&stage!=='deal')member.opening=localHands.length===1?encC(localHands[0].cards.slice(0,2)):entry.decisions?.find(d=>d.action==='split')?.cards;
+  entry.contribution=member;
+ }
+ function settled(entry,localHands,insurance){
+  try{
+   const info=entry.contribution;if(!info||info.generation!==consent()||!validId.test(entry.id))return;
+   const {generation,deal,table,mode,decks,h17,das,bjRatio}=info;
+   if(![4,5,6,8].includes(decks)||![1.2,1.5].includes(bjRatio)||typeof h17!=='boolean'||typeof das!=='boolean'||
+      !['floor','high','custom'].includes(table)||!['solo','shared-own','shared-chips'].includes(mode)||deal!==null&&!validId.test(deal))return;
+   const money=v=>{const cents=Math.round(v*100);if(!Number.isSafeInteger(cents))throw new Error('Invalid amount');return cents};
+   const cards=(value,n)=>{if(typeof value!=='string'||!validCards.test(value)||n&&value.length!==n*2)throw new Error('Invalid cards');return value};
+   const action=v=>{if(!actions.has(v))throw new Error('Invalid decision');return actions.get(v)};
+   const outcomes=['win','lose','bust','push','bj','even'];
+   const hands=localHands.map(h=>{if(!outcomes.includes(h.result))throw new Error('Incomplete hand');return {cards:cards(encC(h.cards)),stake:money(h.bet),net:money(h.pay-h.bet),result:h.result,doubled:!!h.doubled}});
+   const decisions=entry.decisions.map(d=>{
+    if(!Number.isInteger(d.hand)||d.hand<1||d.hand>hands.length)throw new Error('Invalid hand number');
+    return {cards:cards(d.cards),up:cards(d.up,1),hand:d.hand,action:action(d.action),best:action(d.best),options:d.options.map(action)};
+   });
+   const event={version:1,id:entry.id,deal,day:new Date().toISOString().slice(0,10),table,mode,decks,h17,das,bjRatio,
+    opening:cards(info.opening,2),dealer:cards(entry.dealer),dealerStopped:!!entry.dealerStopped,mainStake:money(entry.initial-entry.ll-entry.bu),
+    luckyStake:money(entry.ll),busterStake:money(entry.bu),insuranceStake:money(insurance),mainNet:money(entry.main),
+    luckyNet:money(entry.lucky||0),busterNet:money(entry.buster||0),insuranceNet:money(entry.insurance),net:money(entry.net),risk:money(entry.risk),hands,decisions};
+   const draft={generation,event};
+   try{localStorage.setItem(draftPrefix+event.id,JSON.stringify(draft));kick()}
+   catch{adopt(generation,draft).then(kick).catch(()=>{})}
+  }catch{/* Collection failures never affect settlement. */}
+ }
+ function init(){
+  controls();for(const id of ['hShareHands','oShareHands'])document.getElementById(id).onchange=e=>set(e.target.checked);
+  addEventListener('storage',e=>{if(e.key===preference||e.key===null)changed()});
+  addEventListener('online',()=>{notBefore=retryAfter;kick()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  if(consent())kick();else purge().catch(()=>{});
+ }
+ return {init,enroll,resume,settled};
+})();
+
 const journalKey='qc21-history-v1';
 let journal=[];
 function readJournal(){try{const a=JSON.parse(localStorage.getItem(journalKey));return Array.isArray(a)?a:journal}catch{return journal}}
@@ -1700,7 +1888,7 @@ async function playRound(spec){
  lastResultId=null;$('#roundResult').hidden=true;phase='dealing';markTarget();ui('Dealing…');hideMsg();
  if(spec.shuffled){ui('Shuffling…');msg('Shuffling',`${TB.decks} decks`,0);snd('shuffle');$('#shoe').classList.add('shuf');await sleep(T(shufH?2900:1600));stopShuffle();$('#shoe').classList.remove('shuf');msg('Burn card','',T(700));await ghostCard($('#shoe .box'),$('#discard .box'));hideMsg();await sleep(T(200))}
  for(const pl of order){const b=pl.rb;pl.ins=0;pl.even=false;pl.side={ll:b.ll||0,bu:b.bu||0};
-  if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),shoe:SH.journalId,when:Date.now(),table:TB.name,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,bu:b.bu||0,decisions:[]};last={main:b.main,ll:b.ll||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*.05-(b.bu||0)*edgeOf(TB.bu);bets={main:0,ll:0,bu:0};hist=[];P.stats.hands++;const h=mkHand(b.main,seat0());h.stake=pl.betStack;hands=[h];ME.hands=hands;spot(h.seat,h.bet,0,h.stake);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
+  if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),contribution:roundSharing.enroll(spec),shoe:SH.journalId,when:Date.now(),table:TB.name,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,bu:b.bu||0,decisions:[]};last={main:b.main,ll:b.ll||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*.05-(b.bu||0)*edgeOf(TB.bu);bets={main:0,ll:0,bu:0};hist=[];P.stats.hands++;const h=mkHand(b.main,seat0());h.stake=pl.betStack;hands=[h];ME.hands=hands;spot(h.seat,h.bet,0,h.stake);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
   else{pl.bets={main:0,ll:0,bu:0};const h=mkHand(b.main,pl.seat0);h.stake=pl.betStack;pl.hands=[h];spot(h.seat,h.bet,0,h.stake);oppTag(pl);oppNote(pl,pl.side.ll+pl.side.bu?`Side bet ${fm(pl.side.ll+pl.side.bu)}`:'')}}
  if(!meIn){hands=[];ME.hands=hands}
  for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,bu:0};showOppBet(p);oppNote(p,'Sitting out')}
@@ -1709,7 +1897,7 @@ async function playRound(spec){
 /* the hand from a given point on. Each step saves a snapshot first, so closing the app never loses a hand. */
 async function roundTail(order,st){RORD=order;const meIn=order.includes(ME);
  if(st==='settled'){hideMsg();if(meIn)showRoundResult(P.bank-roundStart,ledger,pBJ);return endRound()}
- if(st==='deal'){for(let r=0;r<2;r++){for(const pl of order)await dealTo(pl.hands[0]);await dealDealer(r===1)}pBJ=meIn&&isBJ(hands[0]);st='lucky';snapRound(st)}
+ if(st==='deal'){for(let r=0;r<2;r++){for(const pl of order)await dealTo(pl.hands[0]);await dealDealer(r===1)}pBJ=meIn&&isBJ(hands[0]);if(meIn&&ledger?.contribution)ledger.contribution.opening=encC(hands[0].cards);st='lucky';snapRound(st)}
  if(st==='lucky'){stillHere();for(const pl of order)await resolveLuckyFor(pl);st='pre';snapRound(st)}
  if(st==='pre'){if(dealer.cards[0].r==='A'){const d=await collectIns(order);applyIns(order,d);phase='peek';busy=true;hideMsg();ui('Dealer checks for blackjack…')}st='peek';snapRound(st)}
  if(st==='peek'){phase='peek';if(await peekAll(order))return finish(order);st='turns'}
@@ -1916,6 +2104,7 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
   const hn=cash(ME.hands.reduce((a,h)=>a+(h.pay||0)-h.bet,0)),insN=ins?(dBJ()?ins*2:-ins):0;
   if(ledger){
    Object.assign(ledger,{net,main:hn,insurance:insN,dealer:encC(dealer.cards),hands:ME.hands.map(h=>({cards:encC(h.cards),result:h.result,bet:h.bet,doubled:h.doubled})),risk:ME.hands.reduce((n,h)=>n+h.bet,0)+ledger.ll+ledger.bu+ins});
+   roundSharing.settled(ledger,ME.hands,ins);
    journal=[ledger,...readJournal().filter(x=>x.id!==ledger.id)].slice(0,150);
    try{localStorage.setItem(journalKey,JSON.stringify(journal))}catch{}
   }
@@ -3108,6 +3297,7 @@ if(!window.__noHome)showHome();
 else if(PEND)startResume();
 else if(JOIN)setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)
 else if(firstVisit&&!nativeTable&&!Object.keys(P.train.done).length&&!P.train.sd.n)setTimeout(()=>$('#bTrain').onclick(),60);else msg('Place your bet',`${TB.name} · ${TB.decks} decks`,T(2600));
+roundSharing.init();
 nativeReady=true;syncNativeTable();
 }
 </script>
