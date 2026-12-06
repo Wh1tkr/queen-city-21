@@ -672,8 +672,8 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='4 Dec a';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
-const newSH=()=>({hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
+const BUILD='5 Dec shoe stats';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
+const newSH=()=>({scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
 const TK='bj-cincy-table';let SNAP=null,RORD=[],RESUME=null,PEND=null,BACK_AT=false;
 const encC=cs=>cs.map(c=>(c.r==='10'?'T':c.r)+c.s).join(''),decC=s=>(s.match(/../g)||[]).map(x=>({r:x[0]==='T'?'10':x[0],s:x[1]}));
@@ -687,7 +687,7 @@ function saveTable(){try{if(!canTbl()||!shoe.length)return;const bet=phase==='be
 function restoreTable(){let t=null;try{t=JSON.parse(localStorage.getItem(TK))}catch(e){}
  try{if(!t||t.v!==1||t.table!==P.set.table||t.decks!==TB.decks||!t.shoe)return false;const sh=decC(t.shoe);if(sh.length!==TB.decks*52||!(t.pos>0&&t.pos<=sh.length))return false;
   shoe=sh;pos=t.pos;cut=t.cut;cutOut=!!t.cutOut;discN=t.discN||0;rc=t.rc||0;reshuffle=!!t.reshuffle;
-  if(t.SH)SH={...newSH(),...t.SH};last=t.last||null;if(t.target)target=t.target;
+  if(t.SH)SH={...newSH(),scoringVersion:1,...t.SH};last=t.last||null;if(t.target)target=t.target;
   const r=t.round;if(r&&r.order&&r.pl){pos=r.pos;rc=r.rc;discN=r.discN;cutOut=!!r.cutOut;reshuffle=!!r.reshuffle;RESUME=r}
   else if(t.bets&&sum(t.bets)>0&&sum(t.bets)<=P.bank){bets={main:+t.bets.main||0,ll:+t.bets.ll||0,bu:+t.bets.bu||0};P.bank-=sum(bets)}
   for(const b of t.bots||[])if(!PLS.some(p=>p.seat===b.seat||p.id===b.id))PLS.push(newPl({id:b.id,name:b.name,color:b.color,kind:'bot',seat:b.seat,bank:b.bank,st:STYLES[b.st]||STYLES[0]}));
@@ -767,7 +767,7 @@ function ctr(el){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r
 /* ---------- shoe ---------- */
 let SID=0;/* counts shoes: goes up every time a new shoe is shuffled */
 function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
-function newShoe(){SID++;shoe=[];for(let d=0;d<TB.decks;d++)for(const s of SUITS)for(const r of RANKS)shoe.push({r,s});
+function newShoe(){SH=newSH();SID++;shoe=[];for(let d=0;d<TB.decks;d++)for(const s of SUITS)for(const r of RANKS)shoe.push({r,s});
  for(let i=shoe.length-1;i>0;i--){const j=rnd(i+1);[shoe[i],shoe[j]]=[shoe[j],shoe[i]]}
  pos=1;discN=1;cut=Math.round(shoe.length*(.72+rnd(9)/100));reshuffle=false;cutOut=false;rc=0;$('#shoe').classList.remove('cutout');trays()}
 function draw(){if(pos>=shoe.length)newShoe();const c=shoe[pos++];
@@ -923,8 +923,8 @@ function bestPlay(cs,up,o){const{t,soft}=hv(cs),pair=cs.length===2&&cv(cs[0])===
   if(t===10&&up===10&&tc>=4)return D('hit');if(t===9&&up===2&&tc>=1)return D('hit');if(t===11&&up===11&&!o.h17&&tc>=1)return D('hit')}
  if(t>=17)return'stand';if(t>=13)return up<=6?'stand':'hit';if(t===12)return up>=4&&up<=6?'stand':'hit';
  if(t===11)return up<=10||o.h17?D('hit'):'hit';if(t===10)return up<=9?D('hit'):'hit';if(t===9)return up>=3&&up<=6?D('hit'):'hit';return'hit'}
-function advise(h){const av=avail(h),o={dbl:av.double,split:av.split,das:R.das,h17:R.h17},up=cv(dealer.cards[0]),basic=bestPlay(h.cards,up,o),tc=P.set.count?tcNow():null,b=tc==null?basic:bestPlay(h.cards,up,{...o,tc}),{t,soft}=hv(h.cards);
- return{b,text:`${b!==basic?'Count play':'Basic strategy'}: ${NAMES[b]} on ${soft?'soft ':''}${t} vs dealer ${up===11?'Ace':up}${b!==basic&&!P.set.quiz?` at true count ${sg(tc)}`:''}`}}
+function advise(h){const av=availFor(ME,h),o={dbl:av.double,split:av.split,das:R.das,h17:R.h17},up=cv(dealer.cards[0]),basic=bestPlay(h.cards,up,o),tc=P.set.count?tcNow():null,b=tc==null?basic:bestPlay(h.cards,up,{...o,tc}),{t,soft}=hv(h.cards);
+ return{b,basic,text:`${b!==basic?'Count play':'Basic strategy'}: ${NAMES[b]} on ${soft?'soft ':''}${t} vs dealer ${up===11?'Ace':up}${b!==basic&&!P.set.quiz?` at true count ${sg(tc)}`:''}`}}
 /* ---------- what each play is worth ----------
    Expected value per unit of the original bet for stand, hit, double and split, from an infinite-deck model of
    this table's rules (the dealer has already checked for blackjack). It prices mistakes: the coach, the drills
@@ -1035,7 +1035,7 @@ async function runRound(spec){busy=true;roundP=playRound(spec).catch(e=>recover(
 async function playRound(spec){
  if(NET.client){TB=spec.tb;if(spec.roster)syncRoster(spec.roster);
   /* always deal from the host's own shoe, and drop any decisions left over from a hand this phone was not part of */
-  if(spec.shoe)shoe=decShoe(spec.shoe);if(spec.sid!==NET.sid){NET.sid=spec.sid;rc=0}
+  if(spec.shoe)shoe=decShoe(spec.shoe);if(spec.sid!==NET.sid){NET.sid=spec.sid;SH=newSH();rc=0}
   NET.rn=spec.rn;for(const t of['act','ins'])NET.Q[t]=NET.Q[t].filter(m=>m.rn==null||spec.rn==null||m.rn>=spec.rn);/* older hands only: a phone that is running behind already holds the next hand's decisions */
   pos=spec.pos;cut=spec.cut;cutOut=spec.cutOut;discN=spec.discN;reshuffle=false;$('#shoe').classList.toggle('cutout',cutOut);trays()}
  R={...TB};const order=[];
@@ -1069,7 +1069,9 @@ async function collectIns(order){stillHere();const mine=order.includes(ME)?askMe
   if(pl===ME)v=await mine;else if(pl.kind==='bot'){await sleep(T(300+rnd(500)));v=Math.random()<pl.st.insP&&pl.bank>=h.bet/2}else{const m=await netWait(pl,'ins',30000);v=!!(m&&m.take)}
   return[pl.id,v]});
  const d=Object.fromEntries(await Promise.all(jobs));if(NET.host)bcast({t:'ins',d,rn:NET.rn});return d}
-function applyIns(order,d){for(const pl of order){if(!d[pl.id])continue;const h=pl.hands[0],bj=isBJ(h)&&R.bjp===1.5;
+function applyIns(order,d){for(const pl of order){const h=pl.hands[0],bj=isBJ(h)&&R.bjp===1.5;
+  if(pl===ME&&(bj||pl.bank>=h.bet/2))gradeInsurance(!!d[pl.id],h,bj);
+  if(!d[pl.id])continue;
   if(bj)pl.even=true;else if(pl.bank>=h.bet/2){pl.ins=h.bet/2;pl.bank-=pl.ins;if(pl===ME)snd('chip')}
   if(pl!==ME){oppNote(pl,bj?'Even money':'Insured');oppTag(pl)}}ui()}
 async function peekAnim(){msg(dealer.cards[0].r==='A'?'Insurance is closed':'Checking for blackjack','',0);if(REAL.flip&&ac&&P.set.sound)try{smp('flip',{g:.3,rate:1.15})}catch(e){}if(!reduced&&dealer.hole)dealer.hole.animate([{transform:'none'},{transform:'translateY(-10%) rotate(-4deg)'},{transform:'none'}],{duration:T(900),easing:'ease-in-out'});await sleep(T(1050))}
@@ -1160,6 +1162,7 @@ async function getAction(pl,h){snapRound('turns');const hi=pl.hands.indexOf(h),n
 async function relayAct(pl,h){const m=await netNext('act');if(m.rn!==NET.rn||m.pid!==pl.id||m.hi!==pl.hands.indexOf(h)||m.n!==h.cards.length)throw new Error('desync');return m.a}
 function bustNow(pl,h){h.result='bust';h.done=true;h.settled=true;h.pay=0;if(pl===ME){P.stats.lost++;msg('Too many',''+hv(h.cards).t,T(900))}chipFly(h.seat.querySelector('.spot'),$('#tray'),topDen(h.bet));snd('take');updSeat(h)}
 async function applyAction(pl,h,a){
+ if(pl===ME)gradeAction(h,a);
  if(a==='hit'){await dealTo(h);const t=hv(h.cards).t;if(t>21)bustNow(pl,h);else if(t===21)h.done=true}
  else if(a==='stand')h.done=true;
  else if(a==='double'){pl.bank-=h.bet;h.bet*=2;h.doubled=true;snd('chip');updSeat(h);if(pl===ME)ui();else oppTag(pl);await dealTo(h,{side:true});if(hv(h.cards).t>21)bustNow(pl,h);h.done=true}
@@ -1205,22 +1208,33 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
   else msg(hn>0?`You win ${fm(hn)}`:hn<0?`You lose ${fm(-hn)}`:'Push',`Bankroll ${fm(P.bank)}`,T(2200));
   ui(net>0?'Paying winners…':'Collecting…');await sleep(T(2300))}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
  await endRound()}
-async function endRound(){NET.abort=false;SNAP=null;if(reshuffle){if(SH.hands>=4&&!window.__noShoeReport)shoeReport();SH=newSH()}await clearTable();phase='betting';busy=false;ins=0;even=false;side={ll:0,bu:0};roundStart=P.bank;
+async function endRound(){NET.abort=false;SNAP=null;if(reshuffle){if(SH.hands>0&&!window.__noShoeReport)shoeReport();SH=newSH()}await clearTable();phase='betting';busy=false;ins=0;even=false;side={ll:0,bu:0};roundStart=P.bank;
  netAfterRound();showBets();ui();save();botsBetSoon();
  if(!NET.on&&P.set.quiz&&P.bank>=TB.min&&--TR.qIn<=0){TR.qIn=4+rnd(4);countCheck()}
  if(P.bank+sum(bets)<TB.min)msg(P.stash!=null?'Out of table chips':'Out of chips for this table',P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Menu → Settings`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`,0);
  checkUpdate()}
-/* ---------- the shoe report: how you played it, and how much was skill and how much was luck ---------- */
-function shoeReport(){const S=SH,perfect=S.dec>0&&S.ok===S.dec,luck=S.net-S.exp+S.cost,f=v=>(v<0?'−':'+')+fm(Math.abs(Math.round(v*100)/100)).replace('-','');
- P.train.shoes++;if(perfect)P.train.ps++;save();
- const worst=[...S.miss].sort((a,b)=>b.usd-a.usd).slice(0,3).map(m=>`<li>${m.ins?(m.bj?'Took even money':'Took insurance')+' without a true count of +3':`${rowLabel(m.r).replace(/^./,c=>c.toUpperCase())} against ${m.u===11?'an Ace':m.u}: you chose to ${NAMES[m.a].toLowerCase()}, the book says ${NAMES[m.b].toLowerCase()}`}<span>${f(-m.usd)}</span></li>`).join('');
+/* ---------- completed shoe and estimated decision costs ---------- */
+function shoeReport(){
+ const S=SH,legacy=S.scoringVersion!==2,perfect=!legacy&&S.dec>0&&S.ok===S.dec&&!S.miss.length;
+ // Round the displayed components first so the displayed breakdown reconciles to the cent.
+ const cents=v=>Math.sign(v)*Math.round(Math.abs(v)*100);
+ const difference=(cents(S.net)-cents(S.exp)+cents(S.cost))/100;
+ const f=v=>(cents(v)<0?'−':'+')+fm(Math.round(Math.abs(v)*100)/100);
+ P.train.shoes++;if(perfect)P.train.ps++;
+ const ranked=S.miss.filter(m=>Number.isFinite(m.usd)).sort((a,b)=>b.usd-a.usd).slice(0,3);
+ const unpriced=S.miss.filter(m=>m.usd==null);
+ const plays=[...ranked,...unpriced.slice(0,3)].map(m=>{
+  const label=m.ins?(m.take===false?'Declined ':'Took ')+(m.bj?'even money':'insurance'):
+   `${rowLabel(m.r)} against ${m.u===11?'an Ace':m.u}: ${NAMES[m.a]} (recommended: ${NAMES[m.b]})`;
+  return `<li>${label}<span>${m.usd==null?'Unpriced':f(-m.usd)}</span></li>`}).join('');
  $('#shoeBody').innerHTML=`<h2>Shoe complete</h2>
- <div class="grid"><div><small>Hands played</small><b>${S.hands}</b></div><div><small>By the book</small><b>${S.dec?`${S.ok}/${S.dec}`:'—'}</b></div><div><small>Result</small><b class="${S.net>=0?'pos':'neg'}">${f(S.net)}</b></div><div><small>Perfect shoes</small><b>${P.train.ps}</b></div></div>
- ${perfect?'<p class="perfect">Perfect shoe. Every decision by the book.</p>':''}
- <h3>Where the result came from</h3><table class="pt split"><tr><td>The house edge and your bet sizes</td><td>${f(S.exp)}</td></tr><tr><td>Your mistakes</td><td>${f(-S.cost)}</td></tr><tr><td>Luck of the cards</td><td>${f(luck)}</td></tr><tr class="sum"><td>Your result</td><td>${f(S.net)}</td></tr></table>
- <p class="note">Luck swings both ways and evens out over thousands of hands. Mistakes don't even out, and the edge from counting only shows up if you raise your bets when the count is high.</p>
- ${worst?`<h3>Your costliest plays this shoe</h3><ul class="worst">${worst}</ul>`:''}
- <div class="row">${S.miss.some(m=>!m.ins)?'<button class="btn" id="shoeDrill">Drill these hands</button>':''}<button class="btn pri" data-close>Next shoe</button></div>`;
+ <div class="grid"><div><small>Rounds played</small><b>${S.hands}</b></div><div><small>Decisions correct</small><b>${S.dec?`${S.ok}/${S.dec}`:'—'}</b></div><div><small>Actual win/loss</small><b class="${S.net>=0?'pos':'neg'}">${f(S.net)}</b></div><div><small>Lifetime perfect shoes</small><b>${P.train.ps}</b></div></div>
+ ${perfect?'<p class="perfect">Perfect shoe. Every graded decision matched the recommended play.</p>':''}
+ ${legacy?'<p class="note">This shoe began under the previous scoring rules and is excluded from perfect-shoe awards.</p>':''}
+ <h3>Result breakdown</h3><table class="pt split"><tr><td>Estimated result with recommended play</td><td>${f(S.exp)}</td></tr><tr><td>Estimated cost of priced mistakes</td><td>${f(-S.cost)}</td></tr><tr><td>Difference from estimate</td><td>${f(difference)}</td></tr><tr class="sum"><td>Actual win/loss</td><td>${f(S.net)}</td></tr></table>
+ <p class="note">Actual win/loss includes every settled wager. Estimates use approximate table and side-bet edges and a true-count adjustment. The difference includes card variance and model error.${unpriced.length?` ${unpriced.length} count-based ${unpriced.length===1?'mistake has':'mistakes have'} no dollar estimate.`:''}</p>
+ ${plays?`<h3>Decision review</h3><ul class="worst">${plays}</ul>`:''}
+ <div class="row">${S.miss.some(m=>!m.ins)?'<button class="btn" id="shoeDrill">Practice weak hands</button>':''}<button class="btn pri" data-close>Next shoe</button></div>`;
  clearTimeout(toast.t);$('#toast').classList.remove('show');$('#m-shoe').classList.add('open')}
 $('#shoeBody').addEventListener('click',e=>{if(e.target.id==='shoeDrill'){$('#m-shoe').classList.remove('open');$('#bTrain').onclick();startStrat('weak')}});
 /* if the connection to the table breaks mid-hand, give back what was riding and clear the felt */
@@ -1230,18 +1244,41 @@ async function recover(e){if(!(e&&(e.message==='desync'||e.message==='gone')))co
  toast(NET.on?'Lost step with the dealer. You will be dealt in again next hand.':'The table closed. Your bet on that hand was returned.');
  dealer.hidden=false;await endRound()}
 /* ---------- your decisions ---------- */
+function recordDecision(correct,miss){
+ for(const stats of [SH,SESS,P.stats]){stats.dec++;if(correct)stats.ok++}
+ if(correct)return;
+ SH.miss.push(miss);
+ if(miss.usd!=null){SH.cost+=miss.usd;SESS.cost+=miss.usd}
+}
+function gradeAction(h,action){
+ const up=cv(dealer.cards[0]),ad=advise(h),correct=action===ad.b;
+ const pairLocked=h.cards.length===2&&cv(h.cards[0])===cv(h.cards[1])&&!availFor(ME,h).split;
+ const row=rowOf(h.cards);
+ const countPlay=ad.basic!==ad.b;
+ const usd=correct||countPlay?null:h.bet*EV.cost(h.cards,up,R,action,ad.b);
+ recordDecision(correct,{r:row,u:up,a:action,b:ad.b,usd});
+ // Chart practice assumes splitting is available and grades basic strategy.
+ if(row&&!pairLocked&&!countPlay){
+  cellRec(row,up,correct);
+  if(!correct){const key=row+'-'+up;P.train.cost[key]=(P.train.cost[key]||0)+usd}
+ }
+ if(!correct&&P.set.coach)toast(ad.text+(usd==null?'':` · estimated cost ${fm(usd)}`));
+}
+function gradeInsurance(take,h,bj){
+ const recommended=P.set.count&&tcNow()>=3,correct=take===recommended;
+ // All cards dealt since the burn are exposed except the current hole card, dealt last.
+ // Count only exposed tens. Never inspect the hole, burn, or undealt cards.
+ let seenTens=0;for(let i=1;i<pos-1;i++)if(cv(shoe[i])===10)seenTens++;
+ const unseen=shoe.length-pos+2,pTen=(TB.decks*16-seenTens)/unseen;
+ const takeValue=h.bet/2*(3*pTen-1);
+ recordDecision(correct,{ins:1,take,bj,usd:Math.max(0,recommended?takeValue:-takeValue)});
+ if(!correct&&P.set.coach)toast(`${P.set.count?'Count play':'Basic strategy'}: ${recommended?'take':'decline'} ${bj?'even money':'insurance'}.`);
+}
 async function act(a){if(busy||phase!=='player')return;const h=hands[active],av=avail(h);if(!av[a]){const w=whyNot(a,h);if(w)toast(w);return}
- const u0=cv(dealer.cards[0]),bb0=bestPlay(h.cards,u0,{dbl:av.double,split:av.split,das:R.das,h17:R.h17}),ad=advise(h),cu=a===ad.b?0:EV.cost(h.cards,u0,R,a,bb0),usd=cu*h.bet;
- if(P.set.coach){P.stats.dec++;if(ad.b===a)P.stats.ok++;else toast(ad.text+(cu>=.001?`. Your play gives away about ${pctTxt(cu)} of your bet (${fm(Math.round(usd*100)/100)}).`:'. A close call, but the book play is a little better.'))}
- {const pr=h.cards.length===2&&cv(h.cards[0])===cv(h.cards[1]),r0=rowOf(h.cards);if(r0&&(!pr||av.split)){const bb=bb0;const okp=a===bb||(P.set.count&&a===ad.b);cellRec(r0,u0,okp);SESS.dec++;SH.dec++;if(okp){SESS.ok++;SH.ok++}
-  else{const k=r0+'-'+u0;P.train.cost[k]=(P.train.cost[k]||0)+cu;SESS.cost+=usd;SH.cost+=usd;SH.miss.push({r:r0,u:u0,a,b:bb,usd})}}}
  busy=true;ui();hideMsg();
  if(NET.client){NET.sent=true;netSend({t:'act',a,hi:active,n:h.cards.length,rn:NET.rn});return}
  meDone(a)}
 function insurance(take){if(phase!=='insurance'||busy)return;const h=hands[0],bj=pBJ&&R.bjp===1.5;if(take&&!bj&&P.bank<h.bet/2)return;
- if(take&&tcNow()<3){const c=h.bet/2*.077;SESS.cost+=c;SH.cost+=c;SH.miss.push({ins:1,usd:c,bj})}
- if(P.set.coach){const tc=P.set.count?tcNow():null,good=tc!=null&&tc>=3;P.stats.dec++;if(take===good)P.stats.ok++;
-  else toast(good?`Count play: take ${bj?'even money':'insurance'} at true count ${sg(tc)}`:`Basic strategy: never take ${bj?'even money':'insurance'}. The house edge on it is about 7.5%.`)}
  busy=true;phase='peek';hideMsg();ui(NET.on?'Waiting for the other players…':'Dealer checks for blackjack…');
  if(NET.client)netSend({t:'ins',take,rn:NET.rn});meDone(take)}
 /* ---------- controls ---------- */
@@ -1309,7 +1346,7 @@ function openM(id){const m=$('#'+id);
  if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches()}
  if(id==='m-stats'){const S=P.stats,D=P.train.sd,pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
   $('#statGrid').innerHTML=[['Hands dealt',S.hands],['Hands won',S.won],['Hands lost',S.lost],['Pushes',S.push],['Blackjacks',S.bj],['Win rate',pc(S.won,S.won+S.lost)],
-   ['Session net',fm(S.net)],['Biggest win',fm(S.best)],['Biggest loss',fm(S.worst)],['Peak bankroll',fm(S.peak)],['Side bets placed',S.sideBets],['Side bet net',fm(S.sideNet)],['Strategy accuracy at the table',pc(S.ok,S.dec)],['Buy-ins',S.buy],['Strategy drill accuracy',pc(D.ok,D.n)],['Best drill streak',D.best],['Chart squares mastered',`${masteredN()} of ${NCELLS}`],['Flashcards learned',`${fcLearned(null)} of ${fcN(null)}`],['Count checks at the table',P.train.tq.n?`${P.train.tq.ok} of ${P.train.tq.n}`:'—'],['Workout streak',`${P.train.wk.days} day${P.train.wk.days===1?'':'s'}`],['Mistakes cost this session',fm(Math.round(SESS.cost*100)/100)],['Perfect shoes',`${P.train.ps} of ${P.train.shoes}`]]
+   ['Session net',fm(S.net)],['Biggest win',fm(S.best)],['Biggest loss',fm(S.worst)],['Peak bankroll',fm(S.peak)],['Side bets placed',S.sideBets],['Side bet net',fm(S.sideNet)],['Strategy accuracy at the table',pc(S.ok,S.dec)],['Buy-ins',S.buy],['Strategy drill accuracy',pc(D.ok,D.n)],['Best drill streak',D.best],['Chart squares mastered',`${masteredN()} of ${NCELLS}`],['Flashcards learned',`${fcLearned(null)} of ${fcN(null)}`],['Count checks at the table',P.train.tq.n?`${P.train.tq.ok} of ${P.train.tq.n}`:'—'],['Workout streak',`${P.train.wk.days} day${P.train.wk.days===1?'':'s'}`],['Estimated cost of priced mistakes this session',fm(Math.round(SESS.cost*100)/100)],['Perfect shoes',`${P.train.ps} of ${P.train.shoes}`]]
    .map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}
  m.classList.add('open')}
 /* ---------- play with friends: one phone hosts the table, everyone plays from the same shoe ----------
@@ -1609,7 +1646,7 @@ function seatTable(){clearBet();TB=TABLES[P.set.table];R={...TB};last=null;newSh
  if(NET.host){for(const p of PLS)if(p.kind==='net'){p.bets={main:0,ll:0,bu:0};showOppBet(p);oppNote(p,'')}NET.ready.clear();bcastSeats();bcast({t:'nope',why:`The host moved to the ${TB.name}. Place your bet again.`})}}
 $$('#customBox select').forEach(x=>x.onchange=()=>{if(phase!=='betting'||NET.client||NET.readyMe){syncCustom();if(NET.client)toast('At a shared table the host picks the rules.');return}P.set.custom={decks:+$('#cDecks').value,h17:$('#cH17').value==='1',bj65:$('#cBj').value==='1',das:$('#cDas').value==='1',min:+$('#cMin').value};
  TABLES.custom=customTable();$('#oTable').querySelector('[value=custom]').textContent=TABLES.custom.name;seatTable();toast(`Home game: ${TB.decks} decks, dealer ${TB.h17?'hits':'stands on'} soft 17, blackjack pays ${bjWords(TB)}. House edge ${TB.edge}.`)});
-$('#bShuf').onclick=()=>{if(NET.on)return toast('At a shared table the host runs the shoe.');if(phase!=='betting'||busy)return toast('Finish this hand first.');newShoe();SH=newSH();snd('shuffle');save();$('#m-set').classList.remove('open');msg('Fresh shoe',`${TB.decks} decks shuffled · the count starts again at 0`,T(2400))};
+$('#bShuf').onclick=()=>{if(NET.on)return toast('At a shared table the host runs the shoe.');if(phase!=='betting'||busy)return toast('Finish this hand first.');newShoe();snd('shuffle');save();$('#m-set').classList.remove('open');msg('Fresh shoe',`${TB.decks} decks shuffled · the count starts again at 0`,T(2400))};
 $('#oTable').onchange=e=>{if(phase!=='betting'||NET.client||NET.readyMe){e.target.value=P.set.table;if(NET.client)toast('At a shared table the host picks the table.');else if(NET.readyMe)toast('Change tables before you tap Deal.');return}P.set.table=e.target.value;syncCustom();seatTable();toast(`Moved to the ${TB.name}. Fresh ${TB.decks}-deck shoe.`)};
 $('#oSide').onchange=e=>{if(phase!=='betting')return;P.set.side=e.target.checked;if(!P.set.side){for(const k of SIDE){P.bank+=bets[k];bets[k]=0}hist=hist.filter(h=>h.k==='main');target='main'}showBets();ui();save()};
 $('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchange=e=>{P.set.sig=e.target.checked;DE.classList.toggle('sig',P.set.sig);layout();ui();save()};$('#oCount').onchange=e=>{P.set.count=e.target.checked;markTarget();ui();save()};
@@ -2086,7 +2123,7 @@ $('#bTrain').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='bett
 $('#tBack').onclick=()=>{clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout();ui()};
 /* ---------- the table keeps score of your play and sends misses to the drill ---------- */
 function accUI(){const e=$('#acc');if(!e)return;const was=!e.hidden;if(!SESS.dec){e.hidden=true}else{const m=SESS.dec-SESS.ok;e.hidden=false;e.classList.toggle('miss',m>0);
- e.innerHTML=`By the book: <b>${SESS.ok} of ${SESS.dec}</b>${SESS.cost>=.01?` · mistakes cost ${fm(Math.round(SESS.cost*100)/100)}`:''}${m?' · <u>Drill my misses</u>':''}`}if(was!==!e.hidden)requestAnimationFrame(layout)}
+ e.innerHTML=`By the book: <b>${SESS.ok} of ${SESS.dec}</b>${SESS.cost>=.01?` · estimated mistake cost ${fm(Math.round(SESS.cost*100)/100)}`:''}${m?' · <u>Drill my misses</u>':''}`}if(was!==!e.hidden)requestAnimationFrame(layout)}
 $('#acc').onclick=()=>{if(phase!=='betting'||busy)return toast('Finish this hand first. Then I will drill the hands you missed.');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
 $('#bTrainQ').onclick=()=>$('#bTrain').onclick();
 /* ---------- home screen: what everyone sees when they open the game ---------- */
