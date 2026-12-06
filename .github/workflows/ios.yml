@@ -116,10 +116,43 @@ jobs:
           echo "The native app did not show the game's Take a seat button."
           exit 1
 
+      - name: Test a quiet wager and capture the Home Screen
+        run: |
+          date '+%Y-%m-%d %H:%M:%S' > "$RUNNER_TEMP/ui-test-start"
+          xcodebuild -project ios/QueenCity21.xcodeproj -scheme QueenCity21 \
+            -configuration Debug -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -derivedDataPath "$RUNNER_TEMP/qc-build" -parallel-testing-enabled NO \
+            -resultBundlePath "$RUNNER_TEMP/QueenCityUITests.xcresult" \
+            -only-testing:QueenCity21UITests/QueenCity21UITests/testQuietWagerAndLiveActivity test
+
+      - name: Verify the app started a Live Activity
+        run: |
+          xcrun simctl spawn "$SIMULATOR_ID" log show --style compact \
+            --start "$(cat "$RUNNER_TEMP/ui-test-start")" \
+            --predicate 'subsystem == "com.wh1tkr.queencity21" AND (category == "LiveActivity" OR category == "UITest")' \
+            > "$RUNNER_TEMP/live-activity.log"
+          cat "$RUNNER_TEMP/live-activity.log"
+          awk '/Muted table re-entry/ { muted = 1 }
+               muted && /Table Live Activity started/ { started = 1 }
+               END { if (!started) { print "No native ActivityKit start after muted re-entry"; exit 1 } }' \
+              "$RUNNER_TEMP/live-activity.log"
+
+      - name: Export native test screenshots
+        if: always()
+        run: |
+          if [[ -d "$RUNNER_TEMP/QueenCityUITests.xcresult" ]]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/QueenCityUITests.xcresult" \
+              --output-path "$RUNNER_TEMP/native-screens"
+          fi
+
       - name: Save simulator screen
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: queen-city-simulator-screen
-          path: ${{ runner.temp }}/game-screen.png
+          path: |
+            ${{ runner.temp }}/game-screen.png
+            ${{ runner.temp }}/native-screens/
+            ${{ runner.temp }}/live-activity.log
+            ${{ runner.temp }}/QueenCityUITests.xcresult/
           if-no-files-found: ignore

@@ -42,6 +42,7 @@
 		02F4E4C250235572AF2DF759 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F8DFCF386A761F97CB8D378 /* ActivityKit.framework */; };
 		5BD9C0996ACD76244E724714 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33FA5B7DF9F603A358F776C8 /* SwiftUI.framework */; };
 		5CB8F6AACACF713F976DFAAC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3495AD83A58CB025A455518D /* WidgetKit.framework */; };
+		1A52712CE9353F175EB4487D /* QueenCity21UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83907A5CBEF630B2D5CBD29C /* QueenCity21UITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,6 +52,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = D66ED11DA7948C90DA40EB72;
 			remoteInfo = QueenCityActivity;
+		};
+		3567C096C28023188668B001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F14D82D84E1BD004E6F7ED1D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E07ACFEB3650FB4A79405DCD;
+			remoteInfo = QueenCity21;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -94,6 +102,8 @@
 		AA30303FD59332DD248A1E6F /* GameWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameWebView.swift; sourceTree = "<group>"; };
 		13CDDF1DF0C2B35C87769C8A /* GameServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameServer.swift; sourceTree = "<group>"; };
 		4E49DFE20B2690D2C5CD2907 /* TableActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableActivityController.swift; sourceTree = "<group>"; };
+		83907A5CBEF630B2D5CBD29C /* QueenCity21UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueenCity21UITests.swift; sourceTree = "<group>"; };
+		5B5F6A5D8E02E0385173A64B /* QueenCity21UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QueenCity21UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CDAB3A4FEBBE51197A764739 /* QueenCityActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueenCityActivity.swift; sourceTree = "<group>"; };
 		8E39E313137EC675A2C3FAEB /* TableActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableActivityAttributes.swift; sourceTree = "<group>"; };
 		6CF04BCA0BECDE4283DC12BB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -143,6 +153,12 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8CAF4F56B3810CB7288CFFEE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -174,6 +190,14 @@
 				8E39E313137EC675A2C3FAEB /* TableActivityAttributes.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		7D293B1207AF05BC050CF9EB /* QueenCity21UITests */ = {
+			isa = PBXGroup;
+			children = (
+				83907A5CBEF630B2D5CBD29C /* QueenCity21UITests.swift */,
+			);
+			path = QueenCity21UITests;
 			sourceTree = "<group>";
 		};
 		C856FBDC0E1842FC3562FEAF /* Web game */ = {
@@ -213,6 +237,7 @@
 			children = (
 				2206551A687D90A3F9D1822E /* QueenCity21.app */,
 				FC05BF7B69FA4FCA772AB8D1 /* QueenCityActivity.appex */,
+				5B5F6A5D8E02E0385173A64B /* QueenCity21UITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -223,6 +248,7 @@
 				4F1CD937DD84A621D262DB17 /* QueenCity21 */,
 				B33A59837D783AFFA59E3DAB /* QueenCityActivity */,
 				A8CE01336041C38367DB4BB9 /* Shared */,
+				7D293B1207AF05BC050CF9EB /* QueenCity21UITests */,
 				C856FBDC0E1842FC3562FEAF /* Web game */,
 				354A70A32B166B94AF8B43AB /* Frameworks */,
 				58D88B13AD458104F477DCEA /* Products */,
@@ -265,6 +291,22 @@
 			productReference = 2206551A687D90A3F9D1822E /* QueenCity21.app */;
 			productType = com.apple.product-type.application;
 		};
+		B383DF8936FC1ED3A8BA1200 /* QueenCity21UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 051B04EE4DB1D0891EA8BD3D /* Build configuration list for PBXNativeTarget "QueenCity21UITests" */;
+			buildPhases = (
+				1CCCBC324AFF00614DF9D5DC /* Sources */,
+				8CAF4F56B3810CB7288CFFEE /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = (
+				A31360B4F86C106E95FADABE /* PBXTargetDependency */,
+			);
+			name = QueenCity21UITests;
+			productName = QueenCity21UITests;
+			productReference = 5B5F6A5D8E02E0385173A64B /* QueenCity21UITests.xctest */;
+			productType = com.apple.product-type.bundle.ui-testing;
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -283,6 +325,11 @@
 						CreatedOnToolsVersion = 16.0;
 						ProvisioningStyle = Automatic;
 					};
+					B383DF8936FC1ED3A8BA1200 = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+						TestTargetID = E07ACFEB3650FB4A79405DCD /* QueenCity21 */;
+					};
 				};
 			};
 			buildConfigurationList = AEC4178E81EC0364B592CF62 /* Build configuration list for PBXProject "QueenCity21" */;
@@ -300,6 +347,7 @@
 			targets = (
 				E07ACFEB3650FB4A79405DCD /* QueenCity21 */,
 				D66ED11DA7948C90DA40EB72 /* QueenCityActivity */,
+				B383DF8936FC1ED3A8BA1200 /* QueenCity21UITests */,
 			);
 		};
 /* End PBXProject section */
@@ -337,6 +385,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1CCCBC324AFF00614DF9D5DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A52712CE9353F175EB4487D /* QueenCity21UITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -344,6 +400,11 @@
 			isa = PBXTargetDependency;
 			target = D66ED11DA7948C90DA40EB72 /* QueenCityActivity */;
 			targetProxy = 81B06CFB91D1C9E796AC8A13 /* PBXContainerItemProxy */;
+		};
+		A31360B4F86C106E95FADABE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E07ACFEB3650FB4A79405DCD /* QueenCity21 */;
+			targetProxy = 3567C096C28023188668B001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -466,6 +527,44 @@
 			};
 			name = Release;
 		};
+		18899C40F145DB03FF31F5EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.wh1tkr.queencity21.UITests;
+				GENERATE_INFOPLIST_FILE = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SKIP_INSTALL = YES;
+				TEST_TARGET_NAME = QueenCity21;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		FF69191BD646E083245ADB1B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.wh1tkr.queencity21.UITests;
+				GENERATE_INFOPLIST_FILE = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SKIP_INSTALL = YES;
+				TEST_TARGET_NAME = QueenCity21;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -492,6 +591,15 @@
 			buildConfigurations = (
 				72024BA90C4BB936F293F074 /* Debug */,
 				D88B856C7459975FB7656D52 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		051B04EE4DB1D0891EA8BD3D /* Build configuration list for PBXNativeTarget "QueenCity21UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18899C40F145DB03FF31F5EA /* Debug */,
+				FF69191BD646E083245ADB1B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

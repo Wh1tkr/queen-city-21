@@ -5,10 +5,20 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="E07ACFEB3650FB4A79405DCD" BuildableName="QueenCity21.app" BlueprintName="QueenCity21" ReferencedContainer="container:QueenCity21.xcodeproj" />
          </BuildActionEntry>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B383DF8936FC1ED3A8BA1200" BuildableName="QueenCity21UITests.xctest" BlueprintName="QueenCity21UITests" ReferencedContainer="container:QueenCity21.xcodeproj" />
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
-      <Testables />
+      <Testables>
+         <TestableReference skipped="NO" parallelizable="NO">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B383DF8936FC1ED3A8BA1200" BuildableName="QueenCity21UITests.xctest" BlueprintName="QueenCity21UITests" ReferencedContainer="container:QueenCity21.xcodeproj" />
+         </TestableReference>
+      </Testables>
+      <MacroExpansion>
+         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="E07ACFEB3650FB4A79405DCD" BuildableName="QueenCity21.app" BlueprintName="QueenCity21" ReferencedContainer="container:QueenCity21.xcodeproj" />
+      </MacroExpansion>
    </TestAction>
    <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
       <BuildableProductRunnable runnableDebuggingMode="0">

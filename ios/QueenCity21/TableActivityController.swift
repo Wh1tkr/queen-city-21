@@ -1,6 +1,7 @@
 import ActivityKit
 import Combine
 import Foundation
+import OSLog
 
 @MainActor
 final class TableActivityController: ObservableObject {
@@ -90,6 +91,7 @@ final class TableActivityController: ObservableObject {
         } else if foreground && dismissedSession != session {
             do {
                 current = try Table.request(attributes: TableActivityAttributes(), content: content, pushType: nil)
+                Logger(subsystem: "com.wh1tkr.queencity21", category: "LiveActivity").notice("Table Live Activity started")
                 currentSession = session
             } catch {
                 // The game remains playable; foregrounding or a newer hand snapshot can retry.

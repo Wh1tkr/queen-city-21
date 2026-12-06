@@ -11,6 +11,10 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 
 Each player's bankroll, stats and settings are saved in their own browser.
 
+## iPhone app
+
+The iPhone app bundles the table for offline solo play and can show your hand in the Dynamic Island with sound turned off. It keeps its own bankroll and history. [Build and install the iPhone app](ios/README.md).
+
 ## Credits
 
 - Card faces: Vector Playing Cards by Byron Knoll (public domain)

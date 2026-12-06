@@ -1,0 +1,89 @@
+import OSLog
+import XCTest
+
+final class QueenCity21UITests: XCTestCase {
+    @MainActor
+    func testQuietWagerAndLiveActivity() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        let app = XCUIApplication()
+        app.launch()
+        let web = app.webViews.firstMatch
+        XCTAssertTrue(web.waitForExistence(timeout: 20))
+
+        func button(startingWith text: String) -> XCUIElement {
+            web.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", text)).firstMatch
+        }
+
+        func checkbox(_ label: String) -> XCUIElement {
+            web.descendants(matching: .any).matching(NSPredicate(
+                format: "label ==[c] %@ AND (elementType == %d OR elementType == %d)",
+                label, XCUIElement.ElementType.checkBox.rawValue, XCUIElement.ElementType.switch.rawValue
+            )).firstMatch
+        }
+
+        let seat = button(startingWith: "Take a seat")
+        XCTAssertTrue(seat.waitForExistence(timeout: 20))
+        seat.tap()
+        let menu = button(startingWith: "Menu")
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        menu.tap()
+        button(startingWith: "Settings").tap()
+
+        let sound = checkbox("Sound")
+        let ambience = checkbox("Table ambience")
+        XCTAssertTrue(sound.waitForExistence(timeout: 5))
+        XCTAssertTrue(ambience.exists)
+        // The game enables this dependent control exactly when the master sound switch is on.
+        if ambience.isEnabled { sound.tap() }
+        XCTAssertFalse(ambience.isEnabled, "The wager should be placed with game sound disabled.")
+        button(startingWith: "Done").tap()
+
+        menu.tap()
+        button(startingWith: "Home screen").tap()
+        XCTAssertTrue(seat.waitForExistence(timeout: 5))
+        Logger(subsystem: "com.wh1tkr.queencity21", category: "UITest").notice("Muted table re-entry")
+        seat.tap()
+
+        let chip = button(startingWith: "Add $25 chip")
+        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        chip.tap()
+        let deal = button(startingWith: "Deal $25")
+        XCTAssertTrue(deal.waitForExistence(timeout: 5), "The selected chip must become a $25 wager.")
+
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let statusBarBottom = [app.statusBars.firstMatch, springboard.statusBars.firstMatch]
+            .filter { $0.exists }.map { $0.frame.maxY }.max() ?? 0
+        // The table menu gives a conservative lower bound if iOS omits its status bar from accessibility.
+        let controlsTop = max(statusBarBottom, menu.frame.maxY)
+        let window = app.windows.firstMatch.frame
+        XCTAssertFalse(window.isEmpty)
+        var controls = [button(startingWith: "Clear bets"), button(startingWith: "Undo last chip"),
+                        button(startingWith: "2×"), deal]
+        let chips = web.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Add $"))
+        controls += chips.allElementsBoundByIndex.filter { $0.isEnabled }
+        XCTAssertTrue(controls.contains { $0.label == chip.label })
+        for control in controls {
+            XCTAssertTrue(control.exists && control.isHittable, "Unreachable wagering control: \(control)")
+            let frame = control.frame
+            XCTAssertFalse(frame.isEmpty)
+            XCTAssertGreaterThanOrEqual(frame.minY, controlsTop, control.label)
+            XCTAssertTrue(window.insetBy(dx: -1, dy: -1).contains(frame), "Partly hidden: \(control.label) \(frame)")
+        }
+        attachScreen("Table with a $25 wager and sound off")
+
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5) || app.state == .runningBackgroundSuspended)
+        // SpringBoard chooses the Island's prominence. Capture the full system screen, including any permission UI.
+        _ = springboard.icons.firstMatch.waitForExistence(timeout: 5)
+        attachScreen("SpringBoard with Queen City 21 in the background")
+    }
+
+    @MainActor
+    private func attachScreen(_ name: String) {
+        let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+}
