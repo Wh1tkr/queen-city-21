@@ -376,32 +376,6 @@ html.land .sheet.menu{max-width:min(94vw,780px);width:min(94vw,780px)}html.land 
 .mfull{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:10px;border-radius:12px;border:1px dashed #ffffff2e;background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}.mfull .fi svg{width:18px;height:18px;display:block}.mfull[hidden]{display:none}
 .mfoot{display:flex;gap:8px;margin-top:12px}.mfoot .mfull{margin-top:0;flex:1}
 /* ---------- home screen ---------- */
-#home{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;overflow:auto;
- padding:calc(var(--it) + 18px) calc(var(--ir) + 20px) calc(var(--ib) + 18px) calc(var(--il) + 20px);
- background:radial-gradient(ellipse 70% 46% at 50% 30%,#fff2d436,#0000 66%),radial-gradient(ellipse 120% 100% at 50% 45%,#0000 40%,#000000c0),url(img/felt-n.webp),linear-gradient(var(--felt),var(--felt));background-blend-mode:normal,normal,overlay,normal}
-#home[hidden]{display:none}
-.hwrap{width:min(100%,400px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-.hhead{display:flex;flex-direction:column;align-items:center;gap:8px}
-.hart{position:relative;width:230px;height:158px;margin-bottom:4px}
-.hc{position:absolute;top:8px;width:98px;border-radius:7px;box-shadow:0 14px 28px #000b,0 0 0 1px #0003}
-.hc1{left:42px;transform:rotate(-13deg);animation:hdeal .7s cubic-bezier(.2,.8,.2,1) both}
-.hc2{left:96px;transform:rotate(9deg);animation:hdeal2 .7s .15s cubic-bezier(.2,.8,.2,1) both}
-@keyframes hdeal{from{opacity:0;transform:translate(60px,-90px) rotate(-40deg)}}@keyframes hdeal2{from{opacity:0;transform:translate(40px,-100px) rotate(40deg)}}
-.hst{position:absolute;right:-6px;bottom:2px;width:58px;height:70px;animation:hfade .6s .45s both}.hst img{position:absolute;left:0;width:58px;filter:drop-shadow(0 3px 3px #000c)}
-.hst img:nth-child(1){bottom:0}.hst img:nth-child(2){bottom:5px;left:1px}.hst img:nth-child(3){bottom:10px;left:-1px}.hst img:nth-child(4){bottom:15px}.hst img:nth-child(5){bottom:20px;left:1px}
-@keyframes hfade{from{opacity:0;transform:translateY(10px)}}
-#homeName{margin:0;font:700 clamp(34px,9.5vw,46px)/1.05 Cinzel,Georgia,serif;letter-spacing:.02em;background:linear-gradient(#fff4cf,#e7bd5a 55%,#b9852e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px #000c);animation:hfade .6s .2s both}
-.htag{margin:0;color:#efe4c4;font:500 15px/1.4 Inter,sans-serif;text-shadow:0 1px 3px #000;animation:hfade .6s .3s both}
-.hact{width:100%;display:flex;flex-direction:column;gap:10px;animation:hfade .6s .4s both}
-.hbig{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:20px;border-radius:16px;width:100%}.hbig small{font:600 12.5px Inter,sans-serif;opacity:.75}
-.hmid{min-height:60px;display:flex;align-items:center;gap:14px;text-align:left;padding:0 16px;border-radius:16px;position:relative;width:100%}
-.hmid i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a2a1c,#120c08);border:1px solid #e3c06b77;color:#f2d690}.hmid i svg{width:21px;height:21px}
-.hmid span{display:flex;flex-direction:column;font-size:16px}.hmid small{font:500 12.5px Inter,sans-serif;color:var(--mut);margin-top:2px}
-.hmid em{display:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:#241503;background:linear-gradient(#ffe49e,#d9a943);padding:4px 8px;border-radius:20px}.hmid.new em{display:block}.hmid.new{padding-right:108px}
-.hinv{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:16px;background:#0008;border:1px solid #e3c06b66}.hinv small{color:#efe4c4;font:600 13px Inter,sans-serif}.hinv b{font:800 26px Inter,sans-serif;letter-spacing:.14em;color:var(--gold)}
-.hbank{margin:4px 0 0;color:#efe4c4cc;font:500 13px Inter,sans-serif;text-shadow:0 1px 2px #000}.hbank b{color:#fff;margin:0 4px}.hbank span{display:block;font-size:12px;opacity:.85;margin-top:2px}
-html.land .hwrap{width:min(100%,820px);display:grid;grid-template-columns:1fr minmax(0,340px);gap:34px;align-items:center}html.land .hact{gap:8px}html.land .hbig{min-height:56px}html.land .hmid{min-height:52px}html.land .hart{height:130px}html.land .hc{width:84px}html.land .hwrap{gap:20px 40px}
-@media(max-height:620px){html:not(.land) .hart{height:118px;width:190px}html:not(.land) .hc{width:76px}html:not(.land) .hwrap{gap:14px}}
 .buys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.buys .btn{min-height:54px;font-size:18px}
 .seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0d;color:var(--ink);font:600 13.5px/1.25 Inter,sans-serif;cursor:pointer}.seg button.on{background:linear-gradient(#ffe49e,#d9a943);color:#241503;border-color:#fff0c0}
 .seg button small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
@@ -548,22 +522,6 @@ html.land .hud{padding-bottom:5px}
 @media(max-height:490px){html.land #tableNav{height:24px}html.land #tableNav button{min-height:22px;height:22px}html.land .table-imprint{max-height:65px}}
 /* Christmas table. All photographic artwork is clipped to dedicated, text-free boxes. */
 html.xmas{--holiday-art:url(img/christmas-evergreen.webp)}
-html.xmas #home{
- background:radial-gradient(ellipse at 24% 16%,#3753456b,transparent 58%),linear-gradient(148deg,#142d25,#0b1915 72%);
- align-items:safe center;justify-content:safe center}
-html.xmas .hwrap{margin:auto}
-html.xmas .hhead{width:100%;gap:8px}
-html.xmas .hart{
- width:100%;height:auto;aspect-ratio:3/1;margin:0 0 8px;overflow:hidden;border:1px solid #ccb07880;border-radius:4px;
- background:var(--holiday-art) center/cover no-repeat #15251a;box-shadow:0 7px 20px #07110d70}
-html.xmas .hart>*{display:none}
-html.xmas .xgreet{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;color:#e1c596;font:650 11px/1.3 system-ui;letter-spacing:.16em;text-transform:uppercase}
-html.xmas .xgreet::before,html.xmas .xgreet::after{content:'';width:25px;height:1px;background:#ab8b58}
-html.xmas #homeName{background:none;color:#fff1d8;filter:none;font-family:Georgia,serif;font-weight:500}
-html.xmas .htag,html.xmas .hbank{color:#d1d6c9;text-shadow:none}
-html.xmas .hact .hbig{color:#fff2db;background:linear-gradient(115deg,#783442,#542432);border-color:#ccaf7c;box-shadow:inset 0 1px #f6d5b520,0 3px 9px #08120d90;text-shadow:none}
-html.xmas .hact .hmid{background:#1a3028;border-color:#61715a;box-shadow:none}
-html.xmas .hact .hmid i{color:#ebd3a4;background:#15251e;border-color:#9a855e}
 html.xmas #app{--rail:#642d32;--cloth:color-mix(in srgb,var(--felt) 72%,#173c30)}
 /* The two sprigs tuck under the ends of the tray, outside the six chip channels. */
 html.xmas #tray{position:relative;isolation:isolate;width:min(100%,calc(var(--cw)*4.5));height:auto;aspect-ratio:3.4;opacity:1}
@@ -584,12 +542,7 @@ html.xmas .tile.hero small{color:#e6d9c6}
 html.xmas #msg.bj{background:#46232d;color:#fff1d6;border:1px solid #d9be8e;border-radius:7px;padding:7px 15px;box-shadow:0 3px 12px #0c191580}
 html.xmas #msg.bj>span{background:none;color:#ffedc6;font:600 clamp(18px,4vw,26px)/1.1 Georgia,serif}
 html.xmas #msg.bj small{margin-top:3px;color:#fff0d9}
-html.xmas.land .hwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-html.xmas.land .hart{aspect-ratio:2.6/1}
-html.xmas.shortm:not(.land) .hwrap{gap:12px}
-html.xmas.shortm:not(.land) .hart{max-width:250px;margin-bottom:2px}
-@media(max-width:360px){html.xmas .hmid.new{padding-right:16px}html.xmas .hmid.new em{display:none}}
-@media(prefers-reduced-motion:reduce){html.xmas .hact,html.xmas #homeName,html.xmas .htag{animation:none}html.xmas #msg.bj{transition:none}}
+@media(prefers-reduced-motion:reduce){html.xmas #msg.bj{transition:none}}
 /* The light strand has its own row so the sockets and glass never hang over the rules. */
 .holiday-lights{display:none}
 html.xmas{--strand-height:40px}
@@ -617,7 +570,6 @@ html.athome #app .holiday-bulb::after{animation-play-state:paused}
 html.xmas #app>.holiday-lights{grid-area:1/1;top:var(--it);z-index:8}
 html.xmas #tableNav{top:calc(var(--it) + var(--strand-height))}
 html.xmas.land #tableNav #bMenu{height:100%;min-height:0}
-html.xmas #home{padding-top:calc(var(--it) + var(--strand-height) + 18px)}
 html.xmas #home>.holiday-lights{position:absolute;top:var(--it);inset-inline:0}
 
 @media(prefers-reduced-motion:reduce){
@@ -745,20 +697,8 @@ html:not(.land) #bj-call{min-width:min(68%,265px)}
 }
 /* Brass, cream and ink repeat from the entry screen to the table ledger. */
 :root{--brass:#cfb784;--cream:#f7f0de;--rule:rgba(205,182,136,.30);--panel:#182622}
-#home #homeName,.sheet h2,.tbar h1{font-family:Georgia,serif;font-weight:500;color:var(--cream);letter-spacing:.012em}
-#home #homeName{background:none;filter:none;font-size:clamp(36px,8vw,50px)}
-#home .htag{font:400 14px/1.5 system-ui;color:#dddaca;text-shadow:none}
-#home .hact>label{display:flex;align-items:center;justify-content:space-between;padding:0 3px;color:#e0d7c5;font:550 13px system-ui}
-#modePick{margin:0;min-height:36px;background:#162c24;border:1px solid var(--rule);color:var(--cream)}
-#home .hbig.pri{border:1px solid #dfc495;border-radius:9px;background:linear-gradient(120deg,#ead6ad,#d1b37c);color:#2b241a;box-shadow:0 3px 9px #0003;text-shadow:none}
-#home .hbig small{font-weight:500}
-#home .hmid{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;padding-inline:4px}
-#home .hmid i,.sheet.menu .tile i{background:none;box-shadow:none;border:none;color:var(--brass)}
-#home .hmid span,#home .hbig span{font-weight:650}
-#home .hshare{text-align:left;gap:12px}#home .hshare small{display:block;margin-top:2px;font:400 12px/1.3 system-ui;color:#d2caba}
-#home .hshare input{width:19px;height:19px;flex:0 0 auto;accent-color:#d8bd82}
-#home .hbank{font-variant-numeric:tabular-nums}
-#home .hbank b{color:var(--cream)}
+.sheet h2,.tbar h1{font-family:Georgia,serif;font-weight:500;color:var(--cream);letter-spacing:.012em}
+.sheet.menu .tile i{background:none;box-shadow:none;border:none;color:var(--brass)}
 #app footer .money b{font-family:Georgia,serif;font-weight:600;font-variant-numeric:lining-nums tabular-nums;color:var(--cream)}
 #app footer .money #betv{color:#f0d69a}
 #app footer .rail-tools button{border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cdbd975e}
@@ -897,6 +837,64 @@ html.narrow[data-g=bet] #table:has(#roundResult:not([hidden])) #seats .hand:has(
  height:0;margin:0}
 html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
  outline:2px solid #edd698;outline-offset:1px;border-color:#ddc789;box-shadow:none}
+
+/* Game lobby */
+#home{
+ position:absolute;inset:0;z-index:15;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;
+ padding:calc(var(--it) + var(--strand-height,0px) + 20px) calc(var(--ir) + 16px) calc(var(--ib) + 20px) calc(var(--il) + 16px);
+ background:radial-gradient(ellipse at 65% 0%,#224137 0%,transparent 63%),#0a1815;color:#faf1dc;
+}
+.lobby{width:min(100%,476px);margin:auto;display:grid;gap:12px}
+.lobby button,.lobby select{cursor:pointer}
+.lobby button:focus-visible,.lobby select:focus-visible,.lobby input:focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
+.lobby button:active{filter:brightness(.94)}
+.lobby-hero{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;border-radius:18px;
+ border:1px solid #ab99667a;background:#112b22 url(img/lobby-riverfront.webp) center/cover no-repeat;box-shadow:0 8px 24px #020e0a66}
+.lobby-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061911a6,#07191030 51%,transparent 63%)}
+.lobby-title{position:relative;width:55%;min-height:210px;min-height:clamp(195px,58cqw,270px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:28px 0 22px clamp(15px,5cqw,26px)}
+.lobby-kicker,.lobby-bank small,.lobby-invite small{margin:0;text-transform:uppercase;font:700 10px/1.45 Inter,system-ui,sans-serif;letter-spacing:.13em;color:#e6cb92}
+#homeName{margin:12px 0 0;color:#fff3d8;font:normal 56px/.91 Georgia,serif;font-size:clamp(45px,15.5cqw,78px);letter-spacing:-.055em;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 7px #00180f69}
+#homeName.custom-name{font-size:clamp(28px,10cqw,51px);line-height:1.03}
+.lobby-title .xgreet{display:none}
+html.xmas .lobby-title .xgreet{display:block;margin:16px 0 0;color:#f2d395;font:italic 15px/1.2 Georgia,serif}
+.lobby-actions{display:grid;align-content:start;gap:10px}
+.lobby-play,.lobby-invite button{font-family:inherit;color:#231e15;border-radius:13px;border:1px solid #e5cb91;background:linear-gradient(110deg,#f8e5b4,#d3ac68);box-shadow:inset 0 1px #fff6d6,0 3px 10px #04100c70}
+.lobby-play{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:4px 10px;text-align:left;padding:14px 18px;min-height:76px}
+.lobby-play span{font:700 23px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.04em}
+.lobby-play small{font:500 12px/1.35 Inter,system-ui,sans-serif;color:#51442e;grid-column:1}
+.lobby-play i{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border:1px solid #80664065;border-radius:50%;font:normal 21px/1 system-ui}
+.lobby-play:not(.pri){background:#22392f;border-color:#526b56;color:#f4ebd9;box-shadow:none}
+.lobby-play:not(.pri) small{color:#d1cbba}
+.lobby-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lobby-paths button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:116px;padding:14px;border:1px solid #657d6b70;border-radius:13px;color:#f7efde;background:linear-gradient(130deg,#27493b,#1a332a)}
+.lobby-paths button::after{content:"";position:absolute;right:15px;top:19px;width:7px;height:7px;border:solid #a8b6a3;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.lobby-paths button+button{background:linear-gradient(130deg,#323b32,#222d26);border-color:#99916761}
+.lobby-paths i{display:flex;align-items:center;color:#e4c587;margin-bottom:11px}.lobby-paths svg{width:22px;height:22px}
+.lobby-paths b{font:650 16px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.025em}
+.lobby-paths small{color:#d1d6c9;font:400 12px/1.4 Inter,system-ui,sans-serif;margin-top:3px}
+.lobby-paths progress{appearance:none;-webkit-appearance:none;width:100%;height:3px;margin-top:8px;border:0;border-radius:10px;background:#69746477;color:#e1be7c;overflow:hidden}
+.lobby-paths progress::-webkit-progress-bar{background:#69746477}.lobby-paths progress::-webkit-progress-value{background:#e1be7c}.lobby-paths progress::-moz-progress-bar{background:#e1be7c}
+.lobby-invite{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 16px;border:1px solid #d8b56e;border-radius:13px;background:#1d392b}
+.lobby-invite b{grid-row:2;letter-spacing:.13em;font-size:21px}.lobby-invite button{grid-area:1/2/3/3;font-weight:700;padding:0 13px;min-height:44px}
+.lobby-account{border-block:1px solid #c4b38750;padding:0 3px}
+.lobby-bank,.lobby-mode,.lobby-sharing{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lobby-bank{padding:15px 1px;border-bottom:1px solid #b4c0a72f;font-variant-numeric:tabular-nums}
+.lobby-bank>div{display:grid;gap:2px}.lobby-bank>div+div{text-align:right}
+.lobby-bank small{color:#bfcabe;font-size:9px}
+.lobby-bank b{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.035em}
+.lobby-bank strong{font:600 16px/1.35 Inter,system-ui,sans-serif;color:#e2decf}
+.lobby-mode,.lobby-sharing{font:600 13px/1.3 Inter,system-ui,sans-serif;color:#efe9d8}
+.lobby-mode{min-height:48px}
+.lobby-mode #modePick{margin:0;padding:6px 10px;min-height:36px;background:#1b3229;border:1px solid #73846e70;color:#f2e8cf;border-radius:8px;font:600 12px system-ui}
+.lobby-sharing{padding:7px 0 12px;min-height:44px;cursor:pointer}
+.lobby-sharing small{display:block;color:#b6c4b9;font:400 11.5px/1.4 Inter,system-ui,sans-serif;margin-top:3px}
+.lobby-sharing input{width:21px;height:21px;flex:none;accent-color:#dfc084}
+html.land .lobby{width:min(100%,900px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:13px 18px}
+html.land .lobby-hero{align-self:stretch}html.land .lobby-title{min-height:100%}
+html.land .lobby-account{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+html.land .lobby-bank{grid-row:span 2;border:0}html.land .lobby-sharing{padding-top:0}
+@media(max-width:360px){.lobby-paths button{padding:12px}.lobby-paths b{font-size:15px}.lobby-kicker{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -909,19 +907,30 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
 </defs></svg>
 <div id="sa"></div>
 <div id="root">
-<div id="home" hidden><div class="holiday-lights" aria-hidden="true"></div><div class="hwrap">
- <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span></div>
-  <p class="xgreet" id="xgreetT"></p>
-  <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Play solo or with friends.</p></div>
- <div class="hact"><label>Table mode <select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
-  <label class="hshare"><span>Share anonymous hand data<small>Cards, wagers, decisions and results go privately to the game owner with a random player ID.</small></span><input type="checkbox" id="hShareHands" checked></label>
-  <div class="hinv" id="homeInv" hidden><small>You’re invited to a table</small><b id="homeCode"></b><button class="btn pri hbig" id="hJoin"><span>Join the table</span></button></div>
-  <button class="btn pri hbig" id="hPlay"><span>Take a seat</span><small id="hTbl"></small></button>
-  <button class="btn hmid" id="hTrain"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><span>Training room<small id="hTrainSub"></small></span></button>
-  <button class="btn hmid" id="hFriends"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><span>Play with friends<small>Host a table or join one</small></span></button>
-  <p class="hbank">Bankroll <b id="hBank"></b><span id="hBuy"></span></p>
+<div id="home" hidden><div class="holiday-lights" aria-hidden="true"></div>
+ <div class="lobby">
+  <header class="lobby-hero">
+   <div class="lobby-title">
+    <p class="lobby-kicker">Cincinnati blackjack</p>
+    <h1 id="homeName">Queen City 21</h1>
+    <p class="xgreet" id="xgreetT"></p>
+   </div>
+  </header>
+  <div class="lobby-actions">
+   <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
+   <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
+   <div class="lobby-paths">
+    <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b><small>Host or join a table</small></button>
+    <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small id="hTrainSub"></small><progress id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
+   </div>
+  </div>
+  <div class="lobby-account">
+   <div class="lobby-bank"><div><small>Bankroll</small><b id="hBank"></b></div><div><small>Available to buy today</small><strong id="hBuy"></strong></div></div>
+   <label class="lobby-mode">Table mode<select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
+   <label class="lobby-sharing"><span>Share anonymous hand data<small>Cards, wagers, decisions and results go privately to the game owner with a random player ID.</small></span><input type="checkbox" id="hShareHands" checked></label>
+  </div>
  </div>
-</div></div>
+</div>
 <main id="app" aria-label="Blackjack table">
  <div class="holiday-lights" aria-hidden="true"></div>
 <div id="table">
@@ -1111,7 +1120,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · 09f594ce0656';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 38992395bc7d';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3315,7 +3324,7 @@ function lessons(){const h17=TB.h17;return[
  {say:"Basic strategy gets you close to even. Counting is how players get past it. The idea: tens and Aces left in the shoe help you. You get more blackjacks at 3 to 2, your doubles land, and I bust more. Small cards left in the shoe help me."},
  {say:"The Hi-Lo count is the standard. 2 through 6 count +1. 7, 8 and 9 count 0. Tens, face cards and Aces count −1. Add them up as the cards come out. That total is the running count.",p:['KS','4D','9C','2H','AS'],q:{ask:'What is the running count for these five cards?',opts:['−1','0','+1'],a:'0',why:'King −1, 4 +1, 9 is 0, 2 +1, Ace −1. Total 0.'}},
  {say:"Try another.",p:['3C','6D','5S','QH','2D'],q:{ask:'Running count?',opts:['+2','+3','+4'],a:'+3',why:'3, 6, 5 and 2 are +1 each. The Queen is −1. Total +3.'}},
- {say:"A +6 means much more with one deck left than with six. So divide the running count by the decks left in the shoe. That is the true count, and it is the number you bet on. Judge the decks left by eye, from how much is stacked in the discard tray.",q:{ask:'Running count +9 with 3 decks left. What is the true count?',opts:['+3','+6','+12'],a:'+3',why:'9 divided by 3 decks is +3.'}},
+ {say:"A +6 means much more with one deck left than with six. So divide the running count by the decks left. That is the true count, and it is the number you bet on. Judge the decks left by eye, from how much is stacked in the discard tray.",q:{ask:'Running count +9 with 3 decks left. What is the true count?',opts:['+3','+6','+12'],a:'+3',why:'9 divided by 3 decks is +3.'}},
  {say:`Each point of true count moves the odds about half a percent your way. At this table you pull ahead at a true count of about +${beTC()}. So bet the minimum when the count is low, and raise your bet as it climbs: 2 units at +2, 4 units at +3, 8 units at +4 or more.`,q:{ask:'The true count is −2. What do you bet?',opts:['Table minimum','Double up to win it back','Maximum'],a:'Table minimum',why:'A negative count means the shoe favors the house. Bet as little as you can.'}},
  {say:"The count also changes a few plays. The big ones: take insurance at +3 or higher. Stand on 16 against a 10 when the count is above zero. Stand on 12 against a 3 at +2, and against a 2 at +3. Double 10 against a 10 at +4.",d:['10D','??'],p:['10C','6H'],tc:2,q:{ask:'The true count is +2. You have 16 against my 10.',acts:1,a:'stand',why:'With extra tens left in the shoe, hitting 16 busts more often. Above zero, stand.'}},
  {say:"To check yourself on the casino floor, turn on Dealer checks my count in Settings. Every few hands I'll ask you for the running count before I deal. The Counting tab in here has drills to build speed: you need to hold the count without moving your lips, and while chatting with me."}]},
@@ -3714,9 +3723,13 @@ function accUI(){
 $('#drillMisses').onclick=()=>{if(phase!=='betting'||busy)return;$('#m-glance').classList.remove('open');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
 /* ---------- home screen: what everyone sees when they open the game ---------- */
 function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
- $('#homeName').textContent=(P.set.name||'').trim().slice(0,24)||'Queen City 21';
- $('#hPlay span').textContent=PEND?'Finish your hand':BACK_AT?'Back to your table':'Take a seat';$('#hTbl').textContent=PEND?`${TB.name} · your hand is waiting`:BACK_AT?`${TB.name} · ${(Math.max(0,shoe.length-pos)/52).toFixed(1)} decks left in the shoe`:`${TB.name}`;$('#hTrainSub').textContent=fresh?'New to blackjack? Learn it here':`${masteredN()} of 280 chart squares mastered`;
- $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=left?`${fm(left)} in chips available to buy today`:'Chip purchases reset at midnight';
+ const name=(P.set.name||'').trim().slice(0,24)||'Queen City 21';$('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
+ const returning=BACK_AT||NET.on||pos>1||sum(bets)>0;
+ $('#hPlay span').textContent=PEND?'Finish your hand':returning?'Back to your table':'Take a seat';
+ $('#hTbl').textContent=PEND?`${TB.name} · your hand is waiting`:returning?`${TB.name} · ${(Math.max(0,shoeSize()-pos)/52).toFixed(1)} decks left`:TB.name;
+ const mastered=masteredN();$('#hMastery').value=mastered;$('#hMastery').hidden=fresh;
+ $('#hTrainSub').textContent=fresh?'Learn basic strategy':`${mastered} of 280 squares mastered`;
+ $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=fm(left);
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
  $('#home').hidden=false;DE.classList.add('athome');if(DE.classList.contains('xmas'))fitBulbs($('#home>.holiday-lights'))}
 function hideHome(){$('#home').hidden=true;DE.classList.remove('athome');return startResume()}
