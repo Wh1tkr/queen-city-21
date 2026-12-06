@@ -1022,7 +1022,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City gameplay review 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City live hand audio 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1155,7 +1155,25 @@ function cardEl(c,down){const d=document.createElement('div');d.className='card'
  const back=d.querySelector('.back img');back.onerror=()=>{back.parentNode.innerHTML=BACK};return d}
 function preload(){for(const s of SUITS)for(const r of RANKS)new Image().src=`cards/${r+s}.webp`;new Image().src=backSrc();DEN.forEach(d=>new Image().src=`img/c${d}.webp`)}
 /* ---------- sound ---------- */
-let ac=null,mg=null,woke=false;
+let ac=null,mg=null,effectBus=null,woke=false;
+const SFX_GAIN=.69;
+const effectsEnabled=()=>P.set.sound&&!document.hidden;
+function silenceEffects(){
+ if(mg)mg.gain.value=0;
+ // Old voices keep their original bus, including any notes scheduled to start later.
+ if(effectBus){effectBus.gain.value=0;effectBus.disconnect();effectBus=null}
+}
+function syncEffects(){
+ if(!mg)return;
+ if(!effectsEnabled()||ac.state==='interrupted')return silenceEffects();
+ if(!effectBus){effectBus=ac.createGain();effectBus.connect(mg)}
+ mg.gain.value=SFX_GAIN;
+}
+function delayedSound(kind,delay){
+ const bus=effectBus;if(bus)setTimeout(()=>{if(effectBus===bus)snd(kind)},delay);
+}
+document.addEventListener('visibilitychange',syncEffects);
+addEventListener('pagehide',silenceEffects);addEventListener('pageshow',syncEffects);
 /* An optional recording supplies real table ambience. iOS chooses where to show Now Playing. */
 let tableTrack=null,trackStarting=false,trackHeld=false,trackFailed=false,soundUnlocked=false;
 let mediaOwned=false,mediaKey='',artKey='',artwork=null;
@@ -1164,8 +1182,27 @@ const wantsAmbience=()=>P.set.sound&&P.set.ambience&&atTable();
 function audioCategory(type){
  try{if(navigator.audioSession&&navigator.audioSession.type!==type)navigator.audioSession.type=type}catch{}
 }
-function tableArtwork(badge,tone){
- const key=tone+'|'+badge;if(artwork&&key===artKey)return artwork;
+function nowPlayingHand(glance){
+ const hand=hands[active],up=dealer.cards[0];
+ if(phase==='player'&&glance.tone==='play'&&hand?.cards.length&&up){
+  const cards=faceText(encC(hand.cards)),total=hv(hand.cards);
+  const label=P.set.totals?(total.soft?'Soft ':'')+total.t:cards;
+  const detail=['Dealer '+faceText(encC([up])),fm(hand.bet)+(hands.length>1?' this hand':' main')];
+  if(side.ll)detail.push(fm(side.ll)+' Lucky Lucky');
+  if(side.bu)detail.push(fm(side.bu)+' Buster');
+  // Each rank stays legible in the small Now Playing artwork. After a hit, show the newest card.
+  const faces=P.set.totals?[]:hand.cards.length<=2?hand.cards:hand.cards.slice(-1);
+  return {...glance,title:glance.title+' · '+label,detail:detail.join(' · '),faces}
+ }
+ if(phase==='betting'&&sum(bets)>0)return {...glance,badge:fm(sum(bets))};
+ if(['win','loss','even'].includes(glance.tone)&&lastResultId){
+  const result=journal.find(x=>x.id===lastResultId);
+  if(result)return {...glance,badge:moneyChange(result.net)}
+ }
+ return glance
+}
+function tableArtwork(badge,tone,faces=[]){
+ const key=tone+'|'+badge+'|'+encC(faces);if(artwork&&key===artKey)return artwork;
  const colors={bet:['#164e42','#ffedbb'],play:['#fff2cc','#152a25'],wait:['#29364a','#fff2d1'],
   win:['#ffe096','#32210d'],blackjack:['#ffc952','#311e11'],loss:['#802740','#fff2d6'],even:['#304c59','#fff4d6']};
  const [felt,ink]=colors[tone]||colors.bet;
@@ -1173,17 +1210,31 @@ function tableArtwork(badge,tone){
  const pen=tile.getContext('2d');if(!pen)return [{src:'icon-192.png',sizes:'192x192',type:'image/png'}];
  pen.fillStyle=felt;pen.fillRect(0,0,256,256);pen.strokeStyle=ink;pen.globalAlpha=.55;
  pen.lineWidth=4;pen.strokeRect(10,10,236,236);pen.globalAlpha=1;
- pen.fillStyle=ink;pen.font='bold 164px system-ui, sans-serif';pen.textAlign='center';pen.textBaseline='alphabetic';
- const glyph=String(badge||'♠'),metrics=pen.measureText(glyph);
- pen.fillText(glyph,128,128+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2,214);
+ pen.textAlign='center';
+ if(faces.length){
+  const width=256/faces.length;
+  for(const [i,card] of faces.entries()){
+   const left=i*width,cx=left+width/2;
+   pen.fillStyle='#fcf1d8';pen.fillRect(left+3,3,width-6,250);
+   pen.fillStyle=['H','D'].includes(card.s)?'#a21b2b':'#111b18';
+   pen.textBaseline='middle';pen.font='bold 145px system-ui, sans-serif';pen.fillText(card.r,cx,89,width-12);
+   const suit={S:'♠',H:'♥',D:'♦',C:'♣'}[card.s];
+   pen.font='bold 78px Georgia,serif';pen.fillText(suit+'\uFE0E',cx,198,width-12)
+  }
+ }else{
+  pen.fillStyle=ink;pen.font='bold 164px system-ui, sans-serif';pen.textBaseline='alphabetic';
+  const glyph=String(badge||'♠'),metrics=pen.measureText(glyph);
+  pen.fillText(glyph,128,128+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2,214)
+ }
  artKey=key;artwork=[{src:tile.toDataURL('image/png'),sizes:'256x256',type:'image/png'}];return artwork;
 }
 function syncTableMedia(glance){
  if(!mediaOwned||!navigator.mediaSession||!window.MediaMetadata)return;
  try{
-  const key=JSON.stringify([glance.title,glance.detail,glance.badge,glance.tone]);
+  const {title,detail,badge,tone,faces}=nowPlayingHand(glance);
+  const key=JSON.stringify([title,detail,badge,tone,faces&&encC(faces)]);
   if(key===mediaKey)return;
-  navigator.mediaSession.metadata=new MediaMetadata({title:glance.title,artist:glance.detail,album:'Queen City 21 · Table ambience',artwork:tableArtwork(glance.badge,glance.tone)});
+  navigator.mediaSession.metadata=new MediaMetadata({title,artist:detail,album:'Queen City 21 · Table ambience',artwork:tableArtwork(badge,tone,faces)});
   mediaKey=key;
  }catch{}
 }
@@ -1235,11 +1286,12 @@ document.addEventListener('visibilitychange',updateAmbience);
 addEventListener('pagehide',()=>{if(tableTrack)tableTrack.pause();releaseTableMedia()});
 
 /* Unlock short effects on a real user gesture. The ambient recording has its own playback control. */
-function audioWake(){if(!P.set.sound)return;try{
+function audioWake(){if(!effectsEnabled())return;try{
  soundUnlocked=true;updateAmbience();
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- if(!ac){ac=new AC();mg=ac.createGain();mg.gain.value=1.15;try{const cp=ac.createDynamicsCompressor();cp.threshold.value=-8;cp.ratio.value=10;cp.attack.value=.002;cp.release.value=.12;mg.connect(cp);cp.connect(ac.destination)}catch(e){mg.connect(ac.destination)}}
+ if(!ac){ac=new AC();mg=ac.createGain();ac.addEventListener('statechange',()=>{if(ac.state==='running')syncEffects();else silenceEffects()});try{const cp=ac.createDynamicsCompressor();cp.threshold.value=-8;cp.ratio.value=10;cp.attack.value=.002;cp.release.value=.12;mg.connect(cp);cp.connect(ac.destination)}catch(e){mg.connect(ac.destination)}}
  if(ac.state!=='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}
+ syncEffects();
  if(!woke){const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);woke=true}
 }catch(e){}}
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,audioWake,{capture:true,passive:true}));
@@ -1250,9 +1302,9 @@ let shufH=null;
 function loadSounds(){let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}
  for(const[base,n]of Object.values(TAKES))for(let i=1;i<=Math.max(n,1);i++){const name=n?base+i:base;
   fetch(`snd/${name}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{})}}
-function smp(kind,{g=1,at=0,rate=1,vary=.05}={}){const[base,n]=TAKES[kind];let i=n?1+Math.floor(Math.random()*n):0;if(n>1&&i===lastTake[kind])i=i%n+1;lastTake[kind]=i;
- const bf=BUF[n?base+i:base];if(!bf)return null;const src=ac.createBufferSource(),gn=ac.createGain();src.buffer=bf;src.playbackRate.value=rate*(1+(Math.random()*2-1)*vary);gn.gain.value=g;src.connect(gn).connect(mg);src.start(ac.currentTime+at+.005);return{src,gn}}
-const REAL={deal:()=>smp('deal'),flip:()=>smp('flip',{g:.9}),collect:()=>smp('collect',{g:.8}),chip:()=>smp('chip',{g:.9}),
+function smp(kind,{g=1,at=0,rate=1,vary=.05}={}){if(!effectBus||!effectsEnabled())return null;const[base,n]=TAKES[kind];let i=n?1+Math.floor(Math.random()*n):0;if(n>1&&i===lastTake[kind])i=i%n+1;lastTake[kind]=i;
+ const bf=BUF[n?base+i:base];if(!bf)return null;const src=ac.createBufferSource(),gn=ac.createGain();src.buffer=bf;src.playbackRate.value=rate*(1+(Math.random()*2-1)*vary);gn.gain.value=g;src.connect(gn).connect(effectBus);src.start(ac.currentTime+at+.005);return{src,gn}}
+const REAL={deal:()=>smp('deal'),flip:()=>smp('flip',{g:.9}),peek:()=>smp('flip',{g:.3,rate:1.15}),collect:()=>smp('collect',{g:.8}),chip:()=>smp('chip',{g:.9}),
  chips:()=>{const h=smp('stack',{g:.9});if(h)smp('stack',{g:.8,at:.13});return h},
  pay:()=>{const h=smp('handle',{g:.85});if(h){smp('stack',{g:.85,at:.3});smp('stack',{g:.7,at:.46})}return h},
  bj:()=>{const h=smp('handle',{g:.9});if(h){smp('stack',{g:.9,at:.3});smp('stack',{g:.8,at:.45});smp('chip',{g:.8,at:.62})}return h},
@@ -1261,14 +1313,14 @@ const REAL={deal:()=>smp('deal'),flip:()=>smp('flip',{g:.9}),collect:()=>smp('co
 function stopShuffle(){const h=shufH;shufH=null;if(!h)return;try{h.gn.gain.setTargetAtTime(0,ac.currentTime,.06);h.src.stop(ac.currentTime+.35)}catch(e){}}
 function noise(dur,{f=2500,f2,q=1,g=.5,at=0}={}){const t=ac.currentTime+at+.012,n=Math.max(1,ac.sampleRate*dur|0),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();
- s.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;gn.gain.value=g;s.connect(fl).connect(gn).connect(mg);s.start(t)}
+ s.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;gn.gain.value=g;s.connect(fl).connect(gn).connect(effectBus);s.start(t)}
 function tone(fq,dur,{g=.12,type='sine',at=0,f2}={}){const t=ac.currentTime+at+.012,o=ac.createOscillator(),gn=ac.createGain();o.type=type;o.frequency.setValueAtTime(fq,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
- gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(gn).connect(mg);o.start(t);o.stop(t+dur+.03)}
+ gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(gn).connect(effectBus);o.start(t);o.stop(t+dur+.03)}
 const clack=(at=0,g=.24)=>{const p=1+Math.random()*.14;tone(2100*p,.05,{g,type:'triangle',at});tone(3900*p,.035,{g:g*.6,at});noise(.02,{f:5200,q:2,g:g*.6,at})};
-function snd(k){if(!P.set.sound||!ac)return;try{if(ac.state!=='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}
+function snd(k){if(!effectBus||!effectsEnabled())return;try{if(ac.state!=='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}
  if(REAL[k]&&REAL[k]())return;
  if(k==='deal'||k==='collect'){noise(.11,{f:5200,f2:1400,q:.7,g:.6});noise(.03,{f:900,q:.8,g:.35,at:.08})}
- else if(k==='flip'){noise(.05,{f:3000,q:.9,g:.5});noise(.06,{f:1900,q:.9,g:.42,at:.07})}
+ else if(k==='flip'||k==='peek'){const gain=k==='peek'?.32:1;noise(.05,{f:3000,q:.9,g:.5*gain});noise(.06,{f:1900,q:.9,g:.42*gain,at:.07})}
  else if(k==='chip'||k==='take'||k==='push')clack();
  else if(k==='chips'||k==='pay'||k==='bj')for(let i=0;i<4;i++)clack(i*.055+Math.random()*.02,.2);
  else if(k==='good'){tone(880,.12,{g:.09});tone(1320,.22,{g:.08,at:.09})}
@@ -1390,7 +1442,7 @@ function wagerTransfer(spot,net,stake){
  }
  setTimeout(()=>badge.remove(),quick?500:1150)
 }
-async function ghostCard(from,to){if(reduced)return;const a=ctr(from),b=ctr(to),g=document.createElement('img');g.src=backSrc();g.className='gcard';g.style.width=CWB*.6+'px';ROOT.append(g);snd('deal');
+async function ghostCard(from,to){snd('deal');if(reduced)return;const a=ctr(from),b=ctr(to),g=document.createElement('img');g.src=backSrc();g.className='gcard';g.style.width=CWB*.6+'px';ROOT.append(g);
  try{await g.animate([{transform:`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`},{transform:`translate(${b[0]}px,${b[1]}px) translate(-50%,-50%) rotate(25deg)`,opacity:.4}],{duration:T(450),easing:'ease-out'}).finished}catch(e){}g.remove()}
 function mkSeat(sides){const s=document.createElement('div');s.className='seat';
  const sb=(k,lab)=>sides?`<button class="sb" data-k="${k}" aria-label="${BK[k]} side bet circle"><span class="lab">${lab}</span><span class="chips"></span><span class="sa"></span></button>`:'';
@@ -1647,24 +1699,29 @@ function applyIns(order,d){for(const pl of order){const h=pl.hands[0],bj=isBJ(h)
   if(!d[pl.id])continue;
   if(bj)pl.even=true;else if(pl.bank>=h.bet/2){pl.ins=h.bet/2;pl.bank-=pl.ins;if(pl===ME)snd('chip')}
   if(pl!==ME){oppNote(pl,bj?'Even money':'Insured');oppTag(pl)}}ui()}
-async function peekAnim(){msg(dealer.cards[0].r==='A'?'Insurance is closed':'Checking for blackjack','',0);if(REAL.flip&&ac&&P.set.sound)try{smp('flip',{g:.3,rate:1.15})}catch(e){}if(!reduced&&dealer.hole)dealer.hole.animate([{transform:'none'},{transform:'translateY(-10%) rotate(-4deg)'},{transform:'none'}],{duration:T(900),easing:'ease-in-out'});await sleep(T(1050))}
+async function peekAnim(){msg(dealer.cards[0].r==='A'?'Insurance is closed':'Checking for blackjack','',0);snd('peek');if(!reduced&&dealer.hole)dealer.hole.animate([{transform:'none'},{transform:'translateY(-10%) rotate(-4deg)'},{transform:'none'}],{duration:T(900),easing:'ease-in-out'});await sleep(T(1050))}
 async function peekAll(order){
  const naturals=order.filter(pl=>isBJ(pl.hands[0]));
- for(const pl of order)if(pl.even){
+ const evenMoney=order.filter(pl=>pl.even);
+ const insured=order.filter(pl=>pl.ins>0);
+ for(const pl of evenMoney){
   const h=pl.hands[0];h.result='even';h.pay=h.bet*2;h.settled=h.done=true;pl.bank+=h.pay;
-  wagerTransfer(h.seat.querySelector('.spot'),h.bet);snd('pay');updSeat(h);
+  wagerTransfer(h.seat.querySelector('.spot'),h.bet);updSeat(h);
   if(pl===ME){P.stats.won++;P.stats.bj++}else oppTag(pl);
  }
+ if(evenMoney.length)snd('pay');
  if(['A','10','J','Q','K'].includes(dealer.cards[0].r)){
   ui('Dealer checks for blackjack…');await peekAnim();
   if(dBJ()){
    await revealHole();
-   for(const pl of order)if(pl.ins){pl.bank+=pl.ins*3;houseExchange(-2*pl.ins);if(pl!==ME)oppTag(pl)}
+   for(const pl of insured){pl.bank+=pl.ins*3;houseExchange(-2*pl.ins);if(pl!==ME)oppTag(pl)}
+   if(insured.length)snd('pay');
    await announceNatural(naturals,true);
    for(const pl of order)await resolveBusterFor(pl);
    settleAll(order);return true;
   }
-  for(const pl of order)if(pl.ins)houseExchange(pl.ins);
+  for(const pl of insured)houseExchange(pl.ins);
+  if(insured.length)snd('take');
   msg('No blackjack',ME.ins?`Insurance loses ${fm(ME.ins)}`:'',T(1100));await sleep(T(650));
  }
  for(const pl of naturals){const h=pl.hands[0];if(!h.settled){settle(pl,h);h.done=true}}
@@ -1725,14 +1782,15 @@ async function announceNatural(players,house){
  const hands=players.map(pl=>pl.hands[0].seat.querySelector('.hand'));
  if(house)hands.push($('#dhand').parentElement);
  hands.forEach(hand=>highlightNatural(hand,players.length>0));
- if(house)snd('push');else blackjackChime();
+ if(!house)blackjackChime(players.some(pl=>!pl.even));
+ else if(players.some(pl=>pl.even))blackjackChime(false);
  await sleep(players.length?3600:2100);
  scene.hidden=true;call.hidden=true;shower.replaceChildren();$('#bj-live').textContent='';DE.classList.remove('bjon','house-bj');
  for(const hand of hands){hand.classList.remove('bj-hand');hand.querySelector('.bj-sparks')?.remove()}
 }
-function blackjackChime(){
- if(!P.set.sound||!ac)return;
- snd('bj');
+function blackjackChime(payingNatural=true){
+ if(!effectBus||!effectsEnabled())return;
+ if(payingNatural)snd('bj');
  try{[523.25,659.25,783.99,1046.5].forEach((note,i)=>{
   tone(note,i===3?.65:.27,{g:.082,type:'triangle',at:i*.105});
   tone(note*2,.22,{g:.018,at:i*.105});
@@ -1794,7 +1852,7 @@ async function resolveBusterFor(pl){if(!pl.side.bu)return;const amt=pl.side.bu,m
  if(me)ui()}
 /* settling */
 function settleAll(order){const open=[];for(const pl of order)for(const h of pl.hands)if(!h.settled){settle(pl,h);open.push(h)}
- const won=open.some(h=>h.pay>h.bet),lost=open.some(h=>h.pay===0);if(lost)snd('take');if(won)setTimeout(()=>snd('pay'),lost?T(380):0);else if(!lost&&open.length)snd('push')}
+ const won=open.some(h=>h.pay>h.bet),lost=open.some(h=>h.pay===0);if(lost)snd('take');if(won)delayedSound('pay',lost?T(380):0);else if(!lost&&open.length)snd('push')}
 function settle(pl,h){if(h.settled)return;h.settled=true;const d=hv(dealer.cards).t,p=hv(h.cards).t,db=dBJ(),sp=h.seat.querySelector('.spot');let pay=0,res;
  if(p>21)res='bust';else if(isBJ(h)&&!db){res='bj';pay=cash(h.bet*(1+R.bjp))}
  else if(db){if(isBJ(h)){res='push';pay=h.bet}else res='lose'}else if(d>21||p>d){res='win';pay=h.bet*2}else if(p===d){res='push';pay=h.bet}else res='lose';
@@ -1989,7 +2047,7 @@ const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(P.bank);
  accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;trays();renderTableGlance()}
 $('#rack').innerHTML=DEN.map(d=>`<button class="chip c${d}" data-v="${d}" aria-label="Add $${d} chip">${d>=1000?'1K':d}</button>`).join('');
 $('#rack').onclick=e=>{if(DRG.skip)return;const b=e.target.closest('.chip');if(b)addChip(+b.dataset.v,b)};
-$('#bDeal').onclick=deal;$('#bClear').onclick=clearBet;$('#bUndo').onclick=undo;$('#bRebet').onclick=rebet;$('#bX2').onclick=x2;
+$('#bDeal').onclick=deal;$('#bClear').onclick=()=>{if(!NET.readyMe&&sum(bets)>0){clearBet();snd('chips')}};$('#bUndo').onclick=undo;$('#bRebet').onclick=rebet;$('#bX2').onclick=x2;
 /* chips: up to $5,000 can be bought each calendar day; the bankroll itself never resets */
 const DAYCAP=5000,dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function buyLeft(){if(!P.buy||P.buy.day!==dayKey())P.buy={day:dayKey(),amt:0};return Math.max(0,DAYCAP-P.buy.amt)}
@@ -2035,7 +2093,7 @@ function rulesHTML(){const t=TB;return`<h3>${t.name}</h3><ul>
  <p class="note">Hard Rock Casino Cincinnati lists Lucky Lucky and Buster Blackjack. This game sets its own deck count, limits, dealer rules and payouts. Check the placard at the casino for the rules at your table. Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
 function openM(id){const m=$('#'+id);
  if(id==='m-set'){$('#oTable').innerHTML=Object.entries(TABLES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');$('#oTable').value=P.set.table;syncCustom();
-  for(const[i,k]of Object.entries({oSig:'sig',oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz'}))$('#'+i).checked=!!P.set[k];$('#oAmbience').disabled=!P.set.sound;$('#oSpeed').value=String(P.set.speed);
+  for(const[i,k]of Object.entries({oSig:'sig',oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
   const lock=phase!=='betting'||NET.on;$('#oTable').disabled=$('#oSide').disabled=lock;$$('#customBox select').forEach(x=>x.disabled=lock);$('#setNote').textContent=NET.on?'At a shared table the host’s table rules apply. Leave the table to change them.':lock?'Table and side bet settings unlock when this hand is over.':'Your table is saved when you leave, shoe and count included. It starts fresh only when you shuffle a new shoe, change tables, or reset.';$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
@@ -2336,7 +2394,7 @@ const chipsFree=()=>phase==='betting'&&!busy&&!NET.readyMe&&!$('#app').inert&&!$
 function topChip(v){let d=1;for(const x of[...DEN].reverse())while(v>=x){v-=x;d=x}return d}
 function grab(e,from,d,el){if(!chipsFree()||DRG.on||DRG.lpf||!e.isPrimary||e.button>0)return;Object.assign(DRG,{pointer:e.pointerId,on:true,moved:false,from,d,el,x:e.clientX,y:e.clientY,g:null,hov:null});
  clearTimeout(DRG.lp);DRG.lp=setTimeout(()=>{if(DRG.on&&!DRG.moved&&from==='rack'){DRG.on=false;DRG.skip=DRG.lpf=true;flipChip(el)}},480)}
-function flipChip(el){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');snd('chip');setTimeout(()=>snd('chip'),760)}
+function flipChip(el){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');snd('chip');delayedSound('chip',760)}
 function dropAt(x,y){const g=DRG.g;if(g)g.style.display='none';const t=document.elementFromPoint(x,y);if(g)g.style.display='';
  const b=t&&t.closest('#seats [data-k]');return b&&b.closest('.seat')===seat0()&&(b.dataset.k==='main'||P.set.side)?b:null}
 addEventListener('pointermove',e=>{if(!DRG.on||e.pointerId!==DRG.pointer)return;const dx=e.clientX-DRG.x,dy=e.clientY-DRG.y;
@@ -2420,10 +2478,13 @@ $('#oSide').onchange=e=>{if(phase!=='betting')return;P.set.side=e.target.checked
 $('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchange=e=>{P.set.sig=e.target.checked;DE.classList.toggle('sig',P.set.sig);layout();ui();save()};$('#oCount').onchange=e=>{P.set.count=e.target.checked;markTarget();ui();save()};
 $('#oQuiz').onchange=e=>{P.set.quiz=e.target.checked;markTarget();ui();save()};
 $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGlance();save()};
+function syncSoundSettings(){
+ $('#oAmbience').disabled=!P.set.sound;
+ $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
+}
 $('#oSound').onchange=e=>{
- P.set.sound=e.target.checked;$('#oAmbience').disabled=!P.set.sound;
- if(mg)mg.gain.value=P.set.sound?1.15:0;
- updateAmbience();save();if(P.set.sound){audioWake();snd('chips')}
+ P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
+ if(P.set.sound){audioWake();snd('chips')}
 };
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
@@ -2431,8 +2492,11 @@ $('#oAmbience').onchange=e=>{
  save();updateAmbience();
 };
 $('#oRot').onchange=e=>{P.set.rot=e.target.checked;layout();ui();save()};
-$('#bSndTest').onclick=()=>{P.set.sound=true;$('#oSound').checked=true;$('#oAmbience').disabled=false;if(mg)mg.gain.value=1.15;save();audioWake();setTimeout(()=>{snd('chips');setTimeout(()=>snd('deal'),350);
- toast(!ac?'This browser has no audio engine for the game.':ac.state==='running'?'Playing chips and a card now. If you hear nothing, turn up the media volume.':'The phone is holding sound back ('+ac.state+'). Tap Test sound once more.')},60)};
+$('#bSndTest').onclick=()=>{
+ P.set.sound=true;$('#oSound').checked=true;syncSoundSettings();save();audioWake();
+ delayedSound('chips',60);delayedSound('deal',410);
+ setTimeout(()=>{if(effectsEnabled())toast(!ac?'This browser has no audio engine for the game.':ac.state==='running'?'Playing chips and a card now. If you hear nothing, turn up the media volume.':'The phone is holding sound back ('+ac.state+'). Tap Test sound once more.')},60)
+};
 $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
  if(P.stash!=null)return toast('Leave the shared table first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
