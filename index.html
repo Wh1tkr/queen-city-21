@@ -21,7 +21,7 @@
    PICTURE: the table itself, textured felt with gold print, traditional card faces dealt from the shoe
    COLOUR and TYPE: casino green felt, walnut rail, gold print; Cinzel for the felt, Inter for play
    LAYOUT: the felt fills the screen; chips and buttons sit on it (bottom in portrait, right in landscape); the rest is in a menu */
-:root{color-scheme:dark;--gold:#e3c06b;--ink:#f4efe2;--mut:#cbbfa6;--cwb:60px;--felt:#14764a;--rail:#6b3a1a;--trim:#ecd28e;--trimline:#ecd28e99;;--it:0px;--ir:0px;--ib:0px;--il:0px;--rad:26px;--pw:300px}
+:root{color-scheme:dark;--gold:#e3c06b;--ink:#f4efe2;--mut:#cbbfa6;--cwb:60px;--felt:#14764a;--rail:#6b3a1a;--trim:#ecd28e;--trimline:#ecd28e99;;--it:0px;--ir:0px;--ib:0px;--il:0px;--rad:26px}
 #sa{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -68,12 +68,7 @@ html.rot #root{position:fixed;top:0;left:var(--vw,100vw);width:var(--vh,100dvh);
 #discard.empty .pile{display:none}
 #shoe{right:calc(10px + var(--ir))}#discard{left:calc(10px + var(--il))}
 .mid{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
-.print{display:block;flex:none;width:var(--pw);height:calc(var(--pw)/4);pointer-events:none}
-.print text{font-family:Cinzel,Georgia,serif;font-weight:700;fill:var(--trim)}.print path{stroke:var(--trim)}
-.pl{display:none}html.land .pp{display:none}html.land .pl{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-66%)}
 html.land .dz,html.land #seats{position:relative;z-index:1}
-.l1{font-size:46px}.l2{font-size:26px;letter-spacing:2px}.l3{font-size:22px;opacity:.85}
-.p0{font-size:30px;letter-spacing:3px}.p1{font-size:42px}.p2{font-size:19px;opacity:.85}.p3{font-size:16px;fill:#0b0705dd!important}
 #msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.95);background:#0b0705f0;border:1px solid #e3c06b77;padding:10px 18px;border-radius:12px;font:700 clamp(15px,3.6vw,21px) Inter,sans-serif;opacity:0;transition:.22s;pointer-events:none;text-align:center;z-index:7;width:max-content;max-width:94%}
 #msg.show{opacity:1;transform:translate(-50%,-50%) scale(1)}#msg small{display:block;font:500 13px Inter,sans-serif;color:var(--mut);margin-top:2px}
 #seats{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,22px);align-self:end}
@@ -501,7 +496,7 @@ html.land footer{background:linear-gradient(135deg,#122e27f7,#091d19f7);border:1
 #journalRows details{border-top:1px solid #bdab84;padding:10px 0}#journalRows summary{cursor:pointer;font-weight:700}#journalRows p{margin:6px 0}
 #journalRows button,#replayBox button{margin:4px}#replayBox{padding:12px;background:#17372e;color:#fff;border-radius:10px;margin:10px 0}
 #splitLabel{color:#fff4cd;font-weight:700;text-align:center}#modePick{margin:6px auto}
-html:not(.land) .print{opacity:.76}
+
 html.narrow #acts .btn{grid-column:span 3}
 #table{background-image:radial-gradient(ellipse at 50% 38%,#e6c68c10,transparent 55%),radial-gradient(ellipse at center,transparent 30%,#03181088),linear-gradient(#07281f42,#07281f42),url(img/felt-n.webp),linear-gradient(var(--felt),var(--felt)),linear-gradient(var(--rail),var(--rail));background-blend-mode:normal,normal,normal,soft-light,normal,normal;background-clip:padding-box,padding-box,padding-box,padding-box,padding-box,border-box}
 html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transform:none;margin-left:3px}
@@ -524,6 +519,77 @@ html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transf
 .wager-settlement{pointer-events:none;position:absolute;z-index:7;top:0;left:50%;transform:translate(-50%,-80%);border:1px solid #b99c65;border-radius:8px;padding:3px 6px;color:#fff9ec;font:700 12px system-ui;white-space:nowrap}
 .wager-settlement.credit{background:#164b3b}.wager-settlement.debit{background:#5b2934}
 @media(prefers-reduced-motion:reduce){#seats::after{transition:none}}
+/* Baize, printed table mark and player rail */
+#table{--cloth:color-mix(in srgb,var(--felt) 83%,#36a486);background:
+ url(img/baize.webp) 0 0/150px 150px repeat padding-box,
+ radial-gradient(ellipse at 46% 29%,#c8edd51f 0%,transparent 54%,#0318128c 100%) padding-box,
+ linear-gradient(118deg,var(--cloth),color-mix(in srgb,var(--cloth) 78%,#032b23)) padding-box,var(--rail) border-box;
+ background-blend-mode:soft-light,normal,normal,normal;
+ box-shadow:inset 0 2px 13px #00130ee0,inset 0 0 0 1px #cdb58a68}
+#table::after{inset:4px;border-color:#c9ba8b55;pointer-events:none}
+#tableNav{position:absolute;top:var(--it);left:var(--il);right:var(--ir);height:40px;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:linear-gradient(180deg,#18241ffd,#101d18fa);border-bottom:1px solid #b9a57a69}
+#tableNav #bTrainQ,#tableNav #bMenu{position:static;width:auto;height:34px;min-height:34px;padding:0 6px;display:flex;gap:7px;align-items:center;justify-content:center;background:none;box-shadow:none;border:0;border-radius:5px;color:#d8c596}
+#tableNav #bTrainQ{order:0}#tableInfo{order:1;font:600 11px/1.2 system-ui;letter-spacing:.08em;color:#d9dccb}
+#tableNav #bMenu{order:2}#tableNav button span{display:inline;position:static;transform:none;margin:0;font:600 12px system-ui;color:#f1ebd9;text-shadow:none}
+#tableNav svg{width:17px;height:16px}#tableNav #bTrainQ svg{width:21px}
+html:not(.land) #table{padding-top:calc(42px + var(--it))}
+html:not(.land) .tray{top:calc(43px + var(--it));scale:.79;transform-origin:top center}
+#tray{width:min(90%,calc(var(--cw)*2.55));margin:2px 0 7px;opacity:.94}
+html.land #tableNav{right:calc(175px + var(--ir));height:30px}
+html.land #table{padding-top:calc(32px + var(--it))}
+html.land .tray{top:calc(32px + var(--it));scale:.72;transform-origin:top center}
+html.land #tray{width:calc(var(--cw)*2.5)}
+.table-imprint{width:min(88%,500px);height:100%;max-height:114px;position:absolute;inset:0;margin:auto;color:color-mix(in srgb,var(--trim) 74%,#e6debd);opacity:.95;pointer-events:none;overflow:visible}
+.table-imprint .press-lines{stroke-width:1.35;opacity:.95}
+#feltName{font:normal 57px Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:2px;fill:currentColor}
+#bjTxt{font:650 19px system-ui;letter-spacing:3.5px;fill:currentColor}
+html.bjon .table-imprint,.mid:has(#msg.show) .table-imprint{opacity:.12}
+#srow .spot{background:#063a291c;border:2px solid #e2d4a8aa;box-shadow:inset 0 0 0 3px #193a2c66,inset 0 0 0 4px #d9c99a55}
+#srow .sb{border:1px solid #d8cda482;background:#0d42352e;color:#f2e9c8}
+#srow .tgt{box-shadow:0 0 0 2px #fff1c4,inset 0 0 0 3px #203f30}
+footer,html.land footer{border-radius:14px;background:linear-gradient(155deg,#28352eff,#15241fff 55%,#101c19ff);border:1px solid #a18c645e;box-shadow:inset 0 1px 0 #e4d5af27,0 6px 20px #04181080;padding:9px;gap:5px}
+footer .money,html.land footer .money{box-shadow:none;border:0;border-radius:0;background:none;backdrop-filter:none;padding:0}
+footer .money div{padding:0 8px}.money small{color:#c0c6b3}.money b{font-weight:650}
+footer .rail-tools{gap:7px;margin:0;justify-content:flex-end}
+.rail-tools button{font:600 11px system-ui;border:none;border-bottom:1px solid #cdbd974b;border-radius:0;padding:3px 2px;background:transparent;color:#ddd2b3}
+.wager-strip{flex-wrap:nowrap;gap:2px;padding:2px;border-radius:8px;background:#0b1916;border:1px solid #c6b89130}
+.wager-strip button{flex:1;border:0;min-height:28px;border-radius:6px;padding:2px 4px;font:600 11px system-ui;color:#dddaca;background:none;white-space:nowrap}
+.wager-strip button[aria-pressed=true]{background:#e5d5ad;color:#26342b}
+#tgtTxt:empty{display:none}
+#acts .btn{border-color:#afb59966;border-radius:8px;box-shadow:inset 0 1px #ffffff1a,0 2px 4px #0005}
+#acts .btn kbd{display:none}html.land #acts .btn kbd{display:block}
+#acts [data-a=hit]{background:linear-gradient(180deg,#41896c,#26694f)}#acts [data-a=stand]{background:linear-gradient(180deg,#844555,#693044)}
+#bDeal{background:linear-gradient(#f4e2b9,#dbc08a);color:#28251a;box-shadow:0 2px 4px #0006}
+html:not(.land) footer{width:calc(100% - 20px - var(--il) - var(--ir));margin-bottom:calc(8px + var(--ib))}
+html.land footer{margin:calc(6px + var(--it)) calc(6px + var(--ir)) calc(6px + var(--ib)) 0;gap:8px}
+/* Keep the bridge readable while cards and wagers occupy their own rows. */
+html[data-g="bet"] #table .hand:has(>.cards:empty){visibility:hidden;height:calc(var(--cw)*.35);margin:0}
+html[data-g="bet"] #table .dz{min-height:calc(var(--cw)*1.1)}
+html.land #table{--cw:calc(var(--cwb)*.83)}
+html.land #table #seats.n1{--cw:calc(var(--cwb)*.83)}
+#tableInfo{display:flex;flex-direction:column;align-items:center;gap:1px}
+#dealerPolicy{font-weight:450;letter-spacing:.025em;color:#c7cbbb}
+html.land #tableInfo{flex-direction:row;gap:9px}
+html.land #dealerPolicy{padding-left:9px;border-left:1px solid #b5a58266}
+html.land #tableNav button span{display:inline}
+html.land #tableNav button{gap:5px}
+#srow::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto 0 0;height:clamp(45px,13vw,78px);border-bottom:1px solid color-mix(in srgb,var(--trim) 32%,transparent);border-radius:0 0 50% 50%;transform:translateY(5px)}
+#srow::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto 1% 0;height:clamp(45px,13vw,78px);border-bottom:1px solid color-mix(in srgb,var(--trim) 19%,transparent);border-radius:0 0 50% 50%;transform:translateY(8px)}
+html:not(.land) .wager-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
+html:not(.land) .wager-strip button{white-space:normal;line-height:1.15}
+html:not(.land) #g-bet .row{width:100%;display:grid;grid-template-columns:.6fr .6fr 1fr .62fr 1.65fr;gap:5px}
+html:not(.land) #g-bet .row .btn{padding:0 4px;gap:3px;min-width:0;border-radius:8px;line-height:1.1}
+html:not(.land) footer:not(:has(.hcount.on)){display:grid;grid-template-columns:max-content 1fr;align-items:center}
+html:not(.land) footer>.grp,html:not(.land) footer>#splitLabel,html:not(.land) footer>#acc{grid-column:1/-1}
+html:not(.land) footer .rail-tools{flex-wrap:wrap;gap:2px 8px}
+html:not(.land) footer .rail-tools button{min-height:28px}
+footer #journalLast:disabled{display:none}
+html.land .rail-tools{justify-content:center;flex-wrap:wrap}
+html.land .wager-strip{display:grid;grid-template-columns:1fr;width:100%}
+html.land .wager-strip button{min-height:21px;text-align:left;padding:3px 8px}
+html.land .hud{padding-bottom:8px;border-bottom:1px solid #b6ad8a4a}
+html:not(.land) #table:has(~footer #g-play.on){padding-bottom:calc(var(--active-footer,var(--fh)) + 12px + var(--ib))}
+@media(max-height:490px){html.land #tableNav{height:24px}html.land #tableNav button{min-height:22px;height:22px}html.land .table-imprint{max-height:65px}}
 </style>
 </head>
 <body>
@@ -556,21 +622,19 @@ html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transf
  <div class="dz"><div id="tray" aria-hidden="true"></div>
   <div class="hand"><div class="cards" id="dhand" style="--n:1"></div><div class="tot" id="dtot"></div></div></div>
  <div class="mid">
-  <svg class="print pl" viewBox="0 0 1000 250" aria-hidden="true">
-   <defs><path id="lo" d="M40 30Q500 230 960 30"/><path id="lm" d="M40 86Q500 286 960 86"/><path id="li" d="M40 138Q500 338 960 138"/></defs>
-   <text class="l2"><textPath href="#lo" startOffset="1%" class="t-name"></textPath></text>
-   <text class="l2"><textPath href="#lo" startOffset="99%" text-anchor="end" class="t-lim"></textPath></text>
-   <text class="l1"><textPath href="#lm" startOffset="50%" text-anchor="middle" class="t-bj">BLACKJACK PAYS 3 TO 2</textPath></text>
-   <text class="l3"><textPath href="#li" startOffset="1%" class="t-rule">DEALER MUST HIT SOFT 17</textPath></text>
-   <text class="l3"><textPath href="#li" startOffset="99%" text-anchor="end">INSURANCE PAYS 2 TO 1</textPath></text>
-  </svg>
-  <svg class="print pp" viewBox="0 0 800 200" aria-hidden="true">
-   <defs><path id="a1" d="M60 36Q400 196 740 36"/><path id="a2" d="M150 80Q400 214 650 80"/><path id="a3" d="M215 128Q400 232 585 128"/></defs>
-   <text class="p0" id="feltName" x="400" y="54" text-anchor="middle"></text>
-   <text class="p1"><textPath href="#a1" startOffset="50%" text-anchor="middle" id="bjTxt">BLACKJACK PAYS 3 TO 2</textPath></text>
-   <text class="p2"><textPath href="#a2" startOffset="50%" text-anchor="middle" id="ruleTxt">DEALER MUST HIT SOFT 17</textPath></text>
-   <path d="M215 128Q400 232 585 128" fill="none" stroke-width="26" stroke-linecap="round" opacity=".9"/>
-   <text class="p3"><textPath href="#a3" startOffset="50%" text-anchor="middle" dominant-baseline="middle">INSURANCE PAYS 2 TO 1</textPath></text>
+  <svg class="table-imprint" viewBox="0 0 620 170" aria-hidden="true">
+   <g fill="none" stroke="currentColor" class="press-lines">
+    <!-- Suspension bridge engraved above the table name. -->
+    <path d="M43 45H181l20-4h218l20 4h138M93 50h75m284 0h75"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+     <path stroke-width="2.6" d="M195 40q31-4 62-25m0 0q54 45 106 0m0 0q31 21 62 25M255 41V10h6v31m98 0V10h6v31M252 10h12m92 0h12"/>
+     <path d="M208 38v3m11-7v7m11-12v12m12-19v19m30-16v16m12-10v10m12-6v6m14-5v5m14-6v6m12-10v10m12-16v16m29-19v19m12-12v12m11-7v7m11-3v3"/>
+    </g>
+    <path d="M44 119q91 11 165 12m202 0q75-1 165-12"/>
+    <path fill="currentColor" stroke="none" d="m26 45 5-3 5 3-5 3zm558 0 5-3 5 3-5 3z"/>
+   </g>
+   <text id="feltName" x="310" y="108" text-anchor="middle"></text>
+   <text id="bjTxt" x="310" y="154" text-anchor="middle"></text>
   </svg>
   <div id="msg" role="status" aria-live="polite"></div>
  </div>
@@ -593,8 +657,8 @@ html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transf
  <div class="grp" id="g-ins"><div class="row"><button class="btn" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
  <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div></div>
 </footer>
-<button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
-<button class="icon" id="bTrainQ" aria-label="Training room"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M12 1L1 6l11 5 11-5z" fill="currentColor"/><path d="M5.5 8.5v4.2c0 1.6 3 3.3 6.5 3.3s6.5-1.7 6.5-3.3V8.5M22 6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Train</span></button>
+<nav id="tableNav" aria-label="Table navigation"><button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
+<button class="icon" id="bTrainQ" aria-label="Training room"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M12 1L1 6l11 5 11-5z" fill="currentColor"/><path d="M5.5 8.5v4.2c0 1.6 3 3.3 6.5 3.3s6.5-1.7 6.5-3.3V8.5M22 6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Train</span></button><span id="tableInfo"><span id="tableLimits"></span><span id="dealerPolicy"></span></span></nav>
 </div>
 <div id="train" hidden>
  <div class="tbar"><button class="icon" id="tBack">Back to the casino</button><h1>Training room</h1>
@@ -706,7 +770,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City engraved deck 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City bridge table 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -775,7 +839,6 @@ function layout(){if(!layout.k){layout.k=1;FIXB=keepLift()}const iw=innerWidth,i
  if(LAND){if(f.scrollHeight>f.clientHeight)DE.classList.add('tight')}else if(f.offsetHeight)fh=f.offsetHeight;show(on);
  DE.style.setProperty('--fh',fh+'px');
  const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((H-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(H-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
- const m=$('.mid');if(LAND)DE.style.setProperty('--pw',Math.max(260,Math.min((W-il-ir-190)*.76,520)).toFixed(0)+'px');else if(m&&m.clientHeight<24)DE.style.setProperty('--pw','0px');else if(m)DE.style.setProperty('--pw',Math.max(110,Math.min(m.clientWidth*.94,m.clientHeight*(DE.classList.contains('opps')?3.3:3.7),560)).toFixed(0)+'px');
  requestAnimationFrame(()=>{fitFooter();const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
 /* Belt and braces for iPhone: after laying out, measure where the controls actually landed. If the bottom row sits past
    the felt, the screen, or the home bar, lift them by exactly that much and lay out again. */
@@ -930,12 +993,11 @@ const seat0=()=>$('#seats .seat');
 function showBets(){const s=seat0();spot(s,bets.main);SIDE.forEach(k=>sideSpot(s,k,bets[k]));markTarget();netBets()}
 function betTip(){if(!P.set.count||P.set.quiz)return'';const tc=tcNow();return tc>=2?` · <b class="up">TC ${sg(tc)}: raise your bet</b>`:tc<=-1?` · <b class="dn">TC ${sg(tc)}: bet the minimum</b>`:''}
 function markTarget(){if(!P.set.side)target='main';$$('#seats [data-k]').forEach(b=>b.classList.toggle('tgt',phase==='betting'&&b.dataset.k===target));
- const lim=target==='main'?`${fm(TB.min)}–${fm(TB.max)}`:`up to ${fm(TB.smax)}`;
  if(phase==='betting'&&P.bank+sum(bets)<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?'Buy chips to keep playing':`You need ${fm(TB.min)} to play here. Buy more chips.`}</span>`;return}
  if(phase==='betting'&&bets.main>0&&bets.main<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?`Min ${fm(TB.min)}: add ${fm(TB.min-bets.main)} more`:`Minimum bet is ${fm(TB.min)}. Add ${fm(TB.min-bets.main)} more to deal.`}</span>`;return}
  if(phase==='betting'&&NET.readyMe){$('#tgtTxt').innerHTML=`<b>${esc(NET.status||'Waiting for the other players')}${/…$/.test(NET.status||'')?'':'…'}</b>`;return}
  if(phase==='betting'&&NET.host&&NET.ready.size){const r=PLS.filter(p=>p.kind==='net'&&!p.gone&&NET.ready.has(p.id)).map(p=>p.name);if(r.length){$('#tgtTxt').innerHTML=`<b>${esc(andJoin(r))} ${r.length>1?'are':'is'} ready.</b> Your turn: bet and tap Deal.`;return}}
- $('#tgtTxt').innerHTML=`Selected: <b>${target==='bu'?'Buster':BK[target]}</b><span class="more"> ${lim}</span>${betTip()}`}
+ $('#tgtTxt').innerHTML=[target==='main'?'':`Side bet limit ${fm(TB.smax)}`,betTip().replace(/^ · /,'')].filter(Boolean).join(' · ')}
 function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length)}
 const RES={win:['Win','win'],bj:['Blackjack','win'],even:['Even money','win'],push:['Push','push'],lose:['Lose','lose'],bust:['Bust','lose']};
 function updSeat(h){const s=h.seat,t=s.querySelector('.tot');t.textContent=h.cards.length?totTxt(h.cards,!h.fromSplit):'';t.classList.toggle('v',!!h.cards.length);
@@ -1396,7 +1458,7 @@ $('#bank').textContent=fm(P.bank);
  if(g==='play'){markActive();const av=avail(hands[active]);const none=!Object.keys(av).length;$$('[data-a]').forEach(b=>{const na=!av[b.dataset.a];b.disabled=busy||none;b.classList.toggle('na',na&&!none);b.setAttribute('aria-disabled',na)});$('#bHint').disabled=busy}
  if(g==='ins'){const h=hands[0],bj=pBJ&&R.bjp===1.5;$('#bInsY').textContent=bj?'Take even money':`Insurance ${fm(h.bet/2)}`;$('#bInsN').textContent=bj?'No, play it':'No insurance';
   $('#bInsY').disabled=!bj&&P.bank<h.bet/2;$('#insNote').textContent=bj?`Even money pays ${fm(h.bet)} now, win or lose.`:(P.bank<h.bet/2?'Not enough chips for insurance.':'Insurance costs half your bet and pays 2 to 1 if the dealer has blackjack.')}
- accUI();$('#ruleTxt').textContent=TB.h17?'DEALER MUST HIT SOFT 17':'DEALER MUST STAND ON ALL 17s';$('#bjTxt').textContent=$('.t-bj').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('.t-rule').textContent=$('#ruleTxt').textContent;$('.t-lim').textContent=`${fm(TB.min)} TO ${fm(TB.max)}`;$('#tblName').textContent=TB.name;trays()}
+ accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;trays()}
 $('#rack').innerHTML=DEN.map(d=>`<button class="chip c${d}" data-v="${d}" aria-label="Add $${d} chip">${d>=1000?'1K':d}</button>`).join('');
 $('#rack').onclick=e=>{if(DRG.skip)return;const b=e.target.closest('.chip');if(b)addChip(+b.dataset.v,b)};
 $('#bDeal').onclick=deal;$('#bClear').onclick=clearBet;$('#bUndo').onclick=undo;$('#bRebet').onclick=rebet;$('#bX2').onclick=x2;
@@ -1797,7 +1859,7 @@ $('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
 function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
- const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?30:Math.max(15,30*14/nm.length))+'px';$('#menuName').textContent=nm||'Blackjack';const tn=$('.t-name');tn.textContent=nm.toUpperCase();tn.parentNode.style.fontSize=(nm.length<=13?26:Math.max(13,26*13/nm.length))+'px';
+ const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?57:57*14/nm.length)+'px';$('#menuName').textContent=nm||'Blackjack';
  $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`)}
 function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
  $('#swFelt').innerHTML=mk(FELTS,'felt')+`<label><input type="color" id="oFeltC" value="${L.felt}" aria-label="Any felt color">Any color</label>`;
@@ -2285,6 +2347,7 @@ window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){ret
 const relayout=()=>{FIXB=keepLift();layout();ui();xmasFit()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
+if(window.ResizeObserver)new ResizeObserver(()=>{DE.style.setProperty('--active-footer',$('footer').offsetHeight+'px')}).observe($('footer'));
 const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();prepResume();
 if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}else if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname);
