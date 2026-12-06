@@ -565,7 +565,7 @@ html.xmas .hact .hmid{background:#1a3028;border-color:#61715a;box-shadow:none}
 html.xmas .hact .hmid i{color:#ebd3a4;background:#15251e;border-color:#9a855e}
 html.xmas #app{--rail:#642d32;--cloth:color-mix(in srgb,var(--felt) 72%,#173c30)}
 /* Crop the foliage at the edges so the actual chip stacks fill the space between the shoe and discard pile. */
-html.xmas #tray{width:min(100%,calc(var(--cw)*4.5));height:auto;aspect-ratio:3.7;overflow:hidden;opacity:1;
+html.xmas #tray{width:min(100%,calc(var(--cw)*4.5));height:auto;aspect-ratio:3.4;overflow:hidden;opacity:1;
  mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent)}
 html.xmas .table-imprint{color:#e8cf9e}
 .holiday-engraving,html.xmas .imprint-rule{display:none}
@@ -695,19 +695,25 @@ html:not(.land) #app>.holiday-lights{grid-area:1/1}
 #tray,html.xmas #tray{display:flex;align-items:center;justify-content:center;background:none}
 .tray-photo{width:100%;aspect-ratio:1000/281;position:relative;background:url(img/rack.webp) center/100% 100%}
 html.xmas .tray-photo{flex:none;width:132%;height:auto;aspect-ratio:3;background-image:url(img/christmas-float.webp)}
-.tray-lanes{position:absolute;inset:4% 1.5% 6%;display:flex}
-html.xmas .tray-lanes{inset:26% 22.2% 25%}
-.tray-lanes i{flex:1;position:relative;height:100%}
-.tray-lanes i::before{content:"";position:absolute;inset:0 3% auto;height:var(--empty);max-height:100%;border-radius:2px 2px 30% 30% / 2px 2px 2px 2px;background:linear-gradient(90deg,#392c23,#18140f 20%,#090c0a 49%,#292019 90%,#504132);transition:height .24s ease-out}
+/* Each roll sits in a dark recessed channel. Its end chip shows the same face as a wager. */
+.tray-lanes{position:absolute;inset:3% 1.1% 4%;display:flex;gap:1px;padding:1px;background:#211b15;border-radius:3px;overflow:hidden}
+html.xmas .tray-lanes{inset:25% 21.3% 23.5%}
+.tray-lanes>i{flex:1;position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(90deg,#59493a,#201b17 14%,#100f0e 45%,#23201b 78%,#66523e);box-shadow:inset 0 2px 3px #000a}
+.tray-lanes>i::before,.tray-lanes>i::after{content:"";position:absolute;left:3%;width:94%}
+.tray-lanes>i::before{inset-block:0;background:url(img/rack.webp) var(--sample) center/1150% 114% no-repeat;clip-path:inset(var(--empty) 0 12% round 30% 30% 2px 2px / 5px 5px 2px 2px)}
+.tray-lanes>i::after{bottom:2%;height:32%;border-radius:50%;background:var(--im) center/100% 100% no-repeat,var(--c);box-shadow:0 1px 0 #3d3228,0 2px 2px #0008}
+.tray-lanes>i[data-count="0"]::before,.tray-lanes>i[data-count="0"]::after{display:none}
+.tray-lanes .c1{--sample:98.5%}.tray-lanes .c5{--sample:76.8%}.tray-lanes .c25{--sample:55%}
+.tray-lanes .c100{--sample:33.6%}.tray-lanes .c500{--sample:12.4%}.tray-lanes .c1000{--sample:1.5%}
 .bank-stack{display:flex;align-items:flex-end;gap:2px;height:13px;max-width:100%;pointer-events:auto}
 .bank-stack:empty{display:none}
-.bank-stack i{display:block;width:13px;height:calc(4px + var(--height));position:relative;border-radius:36% / 3px;
+.bank-stack i{display:block;width:clamp(13px,3.8vw,18px);height:calc(4px + var(--height));position:relative;border-radius:36% / 3px;
  background:repeating-linear-gradient(0deg,#0006 0 1px,transparent 1px 2.7px),linear-gradient(90deg,var(--c) 0 20%,#ddd3b9 20% 29%,var(--c) 29% 70%,#cebea4 70% 79%,var(--c) 79%)}
 .bank-stack i::after{content:"";position:absolute;inset:0 0 auto;height:5px;border-radius:50%;background:var(--im) center/100% 100%}
 .opp-stack{height:8px;gap:1px;justify-content:center}
 .opp-stack i{width:9px;height:calc(2px + var(--height)*.55)}
 .opp-stack i::after{height:3px}
-@media(prefers-reduced-motion:reduce){.tray-lanes i::before{transition:none}}
+
 .cchange{--im:none;--c:#d7afa1;--t:#2d2420}
 html.bjon .bj-hand .res{visibility:hidden}
 html:not(.land) #bj-call{min-width:min(68%,265px)}
@@ -971,7 +977,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City larger dealer tray 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City clay chip rolls 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1197,23 +1203,20 @@ function houseExchange(amount,received){
  }
  renderFloat();
 }
-const trayLanes={regular:[7,6,5,5,4,4,3,3,2,2],holiday:[3,3,4,4,2,2,5,5,2,2,4,4,3,3]};
 function renderFloat(){
- const tray=$('#tray'),theme=DE.classList.contains('xmas')?'holiday':'regular';
- const lanes=trayLanes[theme];
- if(tray.dataset.theme!==theme){
-  tray.dataset.theme=theme;
-  tray.querySelector('.tray-lanes').replaceChildren(...lanes.map(()=>document.createElement('i')));
+ const tray=$('#tray'),rack=tray.querySelector('.tray-lanes');
+ if(!rack.children.length){
+  for(const value of DEN){const lane=document.createElement('i');lane.className='c'+value;rack.append(lane)}
  }
- const counts={};
- for(let i=0;i<lanes.length;i++){
-  const d=lanes[i],lane=tray.querySelector('.tray-lanes').children[i],n=lanes.filter(v=>v===d).length;
-  const capacity=n>2?10:20,stock=dealerFloat[d],onRack=Math.min(capacity*n,stock);
-  const slot=counts[d]||0;counts[d]=slot+1;
-  const inLane=Math.max(0,Math.min(capacity,onRack-slot*capacity));
-  lane.style.setProperty('--empty',(100*(capacity-inLane)/capacity)+'%');
- }
- tray.title='Dealer chip tray · '+fm(chipValue(dealerFloat)/100);tray.setAttribute('aria-label',tray.title);
+ // Show up to forty chips per denomination. The dealer's balance includes reserves and loose change.
+ DEN.forEach((value,i)=>{
+  const lane=rack.children[i],count=Math.min(40,dealerFloat[i+2]);
+  if(lane.dataset.count===String(count))return;
+  lane.dataset.count=count;
+  lane.style.setProperty('--empty',(66-(Math.max(1,count)-1)*1.64)+'%');
+ });
+ tray.title='Dealer chip tray · '+fm(chipValue(dealerFloat)/100);
+ tray.setAttribute('aria-label',tray.title+' · '+DEN.map((v,i)=>dealerFloat[i+2]+' × '+fm(v)).join(', '));
 }
 function renderWallet(el,pl){
  const bag=wallet(pl),key=bag.join(',');if(el.dataset.chips===key)return bag;
