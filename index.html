@@ -570,7 +570,6 @@ html.athome #app .holiday-bulb::after{animation-play-state:paused}
 html.xmas #app>.holiday-lights{grid-area:1/1;top:var(--it);z-index:8}
 html.xmas #tableNav{top:calc(var(--it) + var(--strand-height))}
 html.xmas.land #tableNav #bMenu{height:100%;min-height:0}
-html.xmas #home>.holiday-lights{position:absolute;top:var(--it);inset-inline:0}
 
 @media(prefers-reduced-motion:reduce){
  .holiday-bulb::before,.holiday-bulb::after{display:none;animation:none}}
@@ -841,10 +840,11 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
 /* Game lobby */
 #home{
  position:absolute;inset:0;z-index:15;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;
- padding:calc(var(--it) + var(--strand-height,0px) + 20px) calc(var(--ir) + 16px) calc(var(--ib) + 20px) calc(var(--il) + 16px);
+ padding:calc(var(--it) + 20px) calc(var(--ir) + 16px) calc(var(--ib) + 20px) calc(var(--il) + 16px);
  background:radial-gradient(ellipse at 65% 0%,#224137 0%,transparent 63%),#0a1815;color:#faf1dc;
 }
 .lobby{width:min(100%,476px);margin:auto;display:grid;gap:12px}
+html:not(.land) .lobby{margin-block:clamp(0px,2vh,16px) auto}
 .lobby button,.lobby select{cursor:pointer}
 .lobby button:focus-visible,.lobby select:focus-visible,.lobby input:focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
 .lobby button:active{filter:brightness(.94)}
@@ -877,22 +877,19 @@ html.xmas .lobby-title .xgreet{display:block;margin:16px 0 0;color:#f2d395;font:
 .lobby-invite{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 16px;border:1px solid #d8b56e;border-radius:13px;background:#1d392b}
 .lobby-invite b{grid-row:2;letter-spacing:.13em;font-size:21px}.lobby-invite button{grid-area:1/2/3/3;font-weight:700;padding:0 13px;min-height:44px}
 .lobby-account{border-block:1px solid #c4b38750;padding:0 3px}
-.lobby-bank,.lobby-mode,.lobby-sharing{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lobby-bank,.lobby-mode{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .lobby-bank{padding:15px 1px;border-bottom:1px solid #b4c0a72f;font-variant-numeric:tabular-nums}
 .lobby-bank>div{display:grid;gap:2px}.lobby-bank>div+div{text-align:right}
 .lobby-bank small{color:#bfcabe;font-size:9px}
 .lobby-bank b{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.035em}
 .lobby-bank strong{font:600 16px/1.35 Inter,system-ui,sans-serif;color:#e2decf}
-.lobby-mode,.lobby-sharing{font:600 13px/1.3 Inter,system-ui,sans-serif;color:#efe9d8}
+.lobby-mode{font:600 13px/1.3 Inter,system-ui,sans-serif;color:#efe9d8}
 .lobby-mode{min-height:48px}
 .lobby-mode #modePick{margin:0;padding:6px 10px;min-height:36px;background:#1b3229;border:1px solid #73846e70;color:#f2e8cf;border-radius:8px;font:600 12px system-ui}
-.lobby-sharing{padding:7px 0 12px;min-height:44px;cursor:pointer}
-.lobby-sharing small{display:block;color:#b6c4b9;font:400 11.5px/1.4 Inter,system-ui,sans-serif;margin-top:3px}
-.lobby-sharing input{width:21px;height:21px;flex:none;accent-color:#dfc084}
 html.land .lobby{width:min(100%,900px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:13px 18px}
 html.land .lobby-hero{align-self:stretch}html.land .lobby-title{min-height:100%}
 html.land .lobby-account{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-html.land .lobby-bank{grid-row:span 2;border:0}html.land .lobby-sharing{padding-top:0}
+html.land .lobby-bank{border:0}
 @media(max-width:360px){.lobby-paths button{padding:12px}.lobby-paths b{font-size:15px}.lobby-kicker{font-size:9px}}
 
 </style>
@@ -907,7 +904,7 @@ html.land .lobby-bank{grid-row:span 2;border:0}html.land .lobby-sharing{padding-
 </defs></svg>
 <div id="sa"></div>
 <div id="root">
-<div id="home" hidden><div class="holiday-lights" aria-hidden="true"></div>
+<div id="home" hidden>
  <div class="lobby">
   <header class="lobby-hero">
    <div class="lobby-title">
@@ -927,7 +924,6 @@ html.land .lobby-bank{grid-row:span 2;border:0}html.land .lobby-sharing{padding-
   <div class="lobby-account">
    <div class="lobby-bank"><div><small>Bankroll</small><b id="hBank"></b></div><div><small>Available to buy today</small><strong id="hBuy"></strong></div></div>
    <label class="lobby-mode">Table mode<select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
-   <label class="lobby-sharing"><span>Share anonymous hand data<small>Cards, wagers, decisions and results go privately to the game owner with a random player ID.</small></span><input type="checkbox" id="hShareHands" checked></label>
   </div>
  </div>
 </div>
@@ -1057,7 +1053,7 @@ html.land .lobby-bank{grid-row:span 2;border:0}html.land .lobby-sharing{padding-
   <label class="opt">Minimum bet<select id="cMin"><option>5</option><option>10</option><option>15</option><option>25</option><option>50</option><option>100</option></select></label>
  </div>
  <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote" checked></label>
- <p class="note" id="shareHandNote">The game owner receives completed hands with a random player ID. Turning this off clears pending uploads.</p>
+ <p class="note" id="shareHandNote">Cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning this off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
@@ -1120,7 +1116,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · 38992395bc7d';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b1c8f51b6800';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1821,8 +1817,7 @@ const roundSharing=(()=>{
   try{const value=localStorage.getItem(preference);return value==='off'?null:value||'initial'}catch{return null}
  }
  function controls(){
-  const enabled=!!consent();
-  for(const id of ['hShareHands','oShareHands'])document.getElementById(id).checked=enabled;
+  $('#oShareHands').checked=!!consent();
  }
  function open(){
   if(!database)database=new Promise((resolve,reject)=>{
@@ -1983,7 +1978,7 @@ const roundSharing=(()=>{
   }catch{/* Collection failures never affect settlement. */}
  }
  function init(){
-  controls();for(const id of ['hShareHands','oShareHands'])document.getElementById(id).onchange=e=>set(e.target.checked);
+  controls();$('#oShareHands').onchange=e=>set(e.target.checked);
   addEventListener('storage',e=>{if(e.key===preference||e.key===null)changed()});
   addEventListener('online',()=>{notBefore=retryAfter;kick()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
@@ -3731,7 +3726,7 @@ function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';const f
  $('#hTrainSub').textContent=fresh?'Learn basic strategy':`${mastered} of 280 squares mastered`;
  $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=fm(left);
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
- $('#home').hidden=false;DE.classList.add('athome');if(DE.classList.contains('xmas'))fitBulbs($('#home>.holiday-lights'))}
+ $('#home').hidden=false;DE.classList.add('athome')}
 function hideHome(){$('#home').hidden=true;DE.classList.remove('athome');return startResume()}
 $('#hPlay').onclick=hideHome;
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
