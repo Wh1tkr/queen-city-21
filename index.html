@@ -22,7 +22,7 @@
    COLOUR and TYPE: casino green felt, walnut rail, gold print; Cinzel for the felt, Inter for play
    LAYOUT: the felt fills the screen; chips and buttons sit on it (bottom in portrait, right in landscape); the rest is in a menu */
 :root{color-scheme:dark;--gold:#e3c06b;--ink:#f4efe2;--mut:#cbbfa6;--cwb:60px;--felt:#14764a;--rail:#6b3a1a;--trim:#ecd28e;--trimline:#ecd28e99;;--it:0px;--ir:0px;--ib:0px;--il:0px;--rad:26px}
-#sa{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#sa{position:fixed;left:0;top:0;height:100dvh;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -664,7 +664,6 @@ html.land.tight .hud{padding-bottom:4px}
 /* The controls keep their full height as play changes. Only the card area can shrink or scroll. */
 html:not(.land) #app{display:flex;flex-direction:column;overflow:hidden}
 html:not(.land) #app>.holiday-lights{flex:none}
-html:not(.land):not(.fit) #app{max-height:min(100dvh,100svh,var(--vh,100dvh))}
 html:not(.land) #app>#table{flex:1 1 0px;min-height:0;overflow-y:auto;padding-bottom:1px;border-bottom-width:0}
 html:not(.land):not([data-g=bet]) #table{--cw:calc(var(--cwb)*.86)}
 html:not(.land):not([data-g=bet]) #table .mid{min-height:16px}
@@ -1022,7 +1021,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City live hand audio 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City full-height iPhone table 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1089,20 +1088,31 @@ const sg=x=>(x>0?'+':'')+x.toFixed(1);
 /* ---------- layout: portrait, landscape, and a sideways fallback ---------- */
 /* Sizing. The table is designed around a phone-sized canvas. On a tablet or a large window the whole canvas is
    scaled up (U) so cards, chips and buttons grow with the screen instead of staying phone-sized on a big table. */
-/* The real visible height. iOS 26 Home Screen apps can report a viewport taller than the screen, which pushes the
-   buttons off the bottom, so take the smallest honest measurement (and never more than the physical screen). */
 let embeddedHeight=0;
-function viewH(iw,ih){const vv=window.visualViewport,c=[ih,document.documentElement.clientHeight];if(vv&&vv.height>200&&Math.abs((vv.scale||1)-1)<.02)c.push(vv.height);
- if(embeddedHeight>200)c.push(embeddedHeight);
- if(iw<=ih&&screen.availHeight>200&&screen.availHeight<=screen.height)c.push(screen.availHeight);
- /* phones only: an iPad window can be resized (iPadOS 26), and screen size there no longer says how big the window is */
- if(screen.width&&screen.height&&Math.min(screen.width,screen.height)<500)c.push(iw<=ih?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));return Math.round(Math.min(...c.filter(v=>v>0)))}
+function tableViewport(width,innerH,topInset){
+ const vv=window.visualViewport,atNormalScale=vv&&Math.abs(vv.scale-1)<.02&&vv.height>0;
+ const top=atNormalScale?Math.max(0,vv.offsetTop):0;
+ let bottom=atNormalScale?top+vv.height:innerH||DE.clientHeight;
+ const fullPhone=width<500&&Math.abs(screen.width-width)<=1&&screen.height>width&&self===window.top;
+ if(fullPhone){
+  const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
+  // Some edge-to-edge Home Screen windows omit the status-bar height from visualViewport.
+  // Require the CSS viewport to reach the physical bottom before reclaiming that exact inset.
+  const cssHeight=$('#sa').offsetHeight;
+  if(standalone&&atNormalScale&&top===0&&topInset>0&&Math.abs(cssHeight-screen.height)<=2&&
+     Math.abs(cssHeight-bottom-topInset)<=4&&!document.activeElement?.matches('input,textarea,[contenteditable="true"]'))bottom=cssHeight;
+  bottom=Math.min(bottom,screen.height);
+ }
+ if(embeddedHeight>200)bottom=Math.min(bottom,embeddedHeight);
+ return {height:Math.round(bottom),top}
+}
 /* Size the table to the visible viewport. Its controls reserve the current safe inset once. */
-function layout(){const iw=innerWidth,ih=viewH(iw,innerHeight);DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
+function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0);
+ const iw=innerWidth,view=tableViewport(iw,innerHeight,st),ih=view.height;DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
  let u=Math.min(Wp,Hp)/520;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
  const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
- const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0),[it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[st,sr,sb,sl]).map(v=>v/u);
+ const [it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[Math.max(st,view.top),sr,sb,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
  DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib<640);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=f.offsetHeight||190;
@@ -1177,7 +1187,21 @@ addEventListener('pagehide',silenceEffects);addEventListener('pageshow',syncEffe
 /* An optional recording supplies real table ambience. iOS chooses where to show Now Playing. */
 let tableTrack=null,trackStarting=false,trackHeld=false,trackFailed=false,soundUnlocked=false;
 let mediaOwned=false,mediaKey='',artKey='',artwork=null;
-const atTable=()=>!document.hidden&&$('#home').hidden&&$('#train').hidden&&!$('#app').hidden;
+const nativeTable=window.webkit?.messageHandlers?.queenCityTable;
+const nativeAmbience=window.webkit?.messageHandlers?.queenCityAmbience;
+let nativeReady=false,lastNativeTable='',lastNativeAmbience=null;
+const tableOpen=()=>$('#home').hidden&&$('#train').hidden&&!$('#app').hidden;
+const atTable=()=>!document.hidden&&tableOpen();
+function syncNativeTable(glance){
+ if(!nativeTable||!nativeReady)return;
+ let state={active:false,title:'',detail:'',badge:'',tone:'wait'};
+ if(tableOpen()){
+  const {title,detail,badge,tone,faces}=nowPlayingHand(glance||getTableGlance());
+  state={active:true,title,detail,badge:faces?.length?faceText(encC(faces)):badge,tone}
+ }
+ const key=JSON.stringify(state);
+ if(key!==lastNativeTable){nativeTable.postMessage(state);lastNativeTable=key}
+}
 const wantsAmbience=()=>P.set.sound&&P.set.ambience&&atTable();
 function audioCategory(type){
  try{if(navigator.audioSession&&navigator.audioSession.type!==type)navigator.audioSession.type=type}catch{}
@@ -1255,6 +1279,13 @@ function captureTableMedia(){
  syncTableMedia(getTableGlance());
 }
 function updateAmbience(){
+ if(nativeTable){
+  const playing=!!(soundUnlocked&&wantsAmbience());
+  if(nativeAmbience&&playing!==lastNativeAmbience){
+   nativeAmbience.postMessage(playing);lastNativeAmbience=playing
+  }
+  return
+ }
  if(!wantsAmbience()){
   if(tableTrack&&!tableTrack.paused)tableTrack.pause();
   releaseTableMedia();audioCategory('ambient');return;
@@ -1280,7 +1311,7 @@ function updateAmbience(){
  audioCategory('playback');trackStarting=true;
  tableTrack.play().catch(()=>{if(tableTrack.paused){releaseTableMedia();audioCategory('ambient')}}).finally(()=>{trackStarting=false});
 }
-const tableAudioView=new MutationObserver(updateAmbience);
+const tableAudioView=new MutationObserver(()=>{updateAmbience();syncNativeTable()});
 for(const surface of ['#home','#app','#train'])tableAudioView.observe($(surface),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('visibilitychange',updateAmbience);
 addEventListener('pagehide',()=>{if(tableTrack)tableTrack.pause();releaseTableMedia()});
@@ -2023,7 +2054,7 @@ function renderTableGlance(){
   $('#glanceCountLabel').hidden=$('#glanceCount').hidden=!showCount;
   $('#glanceCount').textContent=showCount?'Running '+rc+' · True '+tcNow().toFixed(1):''
  }
- if(typeof syncTableMedia==='function')syncTableMedia(glance)
+ if(nativeTable)syncNativeTable(glance);else syncTableMedia(glance)
 }
 $('#tableGlance').onclick=()=>{openM('m-glance');renderTableGlance()};
 $('#glanceSettings').onclick=()=>{$('#m-glance').classList.remove('open');openM('m-set')};
@@ -2362,7 +2393,7 @@ function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=N
 /* ---------- the Players sheet ---------- */
 const LOADERR='Playing with friends needs the web version of the game. Open wh1tkr.github.io/queen-city-21 in Safari or Chrome and try again from there.';
 function setPlay(t){NET.err=t;renderPlay()}
-function inviteURL(){const h=location.hostname,base=/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code}
+function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code}
 function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';const box=$('#mpBox');if(!box)return;const lock=phase!=='betting'||busy;
  const who=p=>p.kind==='bot'?'computer':p===ME?(NET.host?'host':'you'):(NET.client&&p.id==='host'?'host':'friend'),src=p=>p.kind==='bot'?'':(p===ME?P.stash==null:p.own)?' · own bankroll':' · table chips';
  const list=()=>`<ul class="plist">${[...PLS].sort(bySeat).map(p=>`<li><i style="--a:${esc(p===ME?'#b8860b':p.color)}"></i>${esc(p===ME?myName()+' (you)':p.name)}<span>${fm(p===ME?P.bank+sum(bets):p.bank)}${who(p)==='computer'?' · computer':src(p)}</span></li>`).join('')}${NET.pend.map(p=>`<li><i style="--a:${esc(p.color)}"></i>${esc(p.name)}<span>sits down next hand</span></li>`).join('')}</ul>`;
@@ -2424,7 +2455,7 @@ $('#rack').addEventListener('pointerdown',e=>{const b=e.target.closest('.chip');
 $('#seats').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b||!b.closest('.seat')||b.closest('.seat')!==seat0())return;const k=b.dataset.k;if(bets[k]>0){const lastChip=hist.filter(h=>h.k===k).at(-1);grab(e,k,topChip(lastChip?.v||bets[k]),b)}});
 $('#rack').addEventListener('contextmenu',e=>e.preventDefault());
 /* ---------- full screen: the browser's own on iPad, Android and computers; Home Screen steps on iPhone ---------- */
-const isStandalone=()=>navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
+const isStandalone=()=>!!nativeTable||navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
 const canFS=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const inFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function fullUI(){const b=$('#bFull');b.hidden=isStandalone();b.querySelector('.ft').textContent=inFS()?'Exit full screen':'Full screen'}
@@ -2481,6 +2512,7 @@ $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGla
 function syncSoundSettings(){
  $('#oAmbience').disabled=!P.set.sound;
  $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
+ if(nativeTable)$('#ambienceNote').textContent='Quiet cards and chips from nearby tables. The Dynamic Island follows your hand even with sound off.';
 }
 $('#oSound').onchange=e=>{
  P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
@@ -3011,7 +3043,7 @@ $('#diag').textContent='Version '+BUILD+' · tap for screen info';$('#diag').onc
 /* ---------- stay current ----------
    A Home Screen app can sit in memory for days on an old copy of the game. Look for a newer one when the game opens,
    when you come back to it, and every few minutes; load it between hands, never in the middle of one or at a shared table. */
-async function checkUpdate(force){if(UPD.ready)return tryUpdate();if(UPD.busy||!/^https?:$/.test(location.protocol)||(!force&&Date.now()-UPD.at<180000))return;UPD.busy=true;UPD.at=Date.now();
+async function checkUpdate(force){if(nativeTable)return;if(UPD.ready)return tryUpdate();if(UPD.busy||!/^https?:$/.test(location.protocol)||(!force&&Date.now()-UPD.at<180000))return;UPD.busy=true;UPD.at=Date.now();
  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
 function tryUpdate(){if(!UPD.ready)return;let tried='',tried2='';try{tried=sessionStorage.getItem('qc21-upd')||'';tried2=sessionStorage.getItem('qc21-upd2')||''}catch(e){}if(tried===UPD.ready&&tried2===UPD.ready)return;
  if(NET.on){if(!UPD.told){UPD.told=true;toast('A newer version of the game is ready. It loads when you leave this table.')}return}
@@ -3047,7 +3079,8 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
 window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
-const relayout=()=>{layout();ui();if(!window.ResizeObserver&&DE.classList.contains('xmas'))lightStrands.forEach(fitBulbs)};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);
+const relayout=()=>{layout();ui();if(!window.ResizeObserver&&DE.classList.contains('xmas'))lightStrands.forEach(fitBulbs)};addEventListener('resize',relayout);
+if(window.visualViewport){visualViewport.addEventListener('resize',relayout);visualViewport.addEventListener('scroll',relayout)}
 // Wrapping coach text and phase changes alter the space available for cards.
 if(window.ResizeObserver)new ResizeObserver(()=>{
  const height=$('footer').offsetHeight;
@@ -3074,7 +3107,8 @@ if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}else 
 if(!window.__noHome)showHome();
 else if(PEND)startResume();
 else if(JOIN)setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)
-else if(firstVisit&&!Object.keys(P.train.done).length&&!P.train.sd.n)setTimeout(()=>$('#bTrain').onclick(),60);else msg('Place your bet',`${TB.name} · ${TB.decks} decks`,T(2600));
+else if(firstVisit&&!nativeTable&&!Object.keys(P.train.done).length&&!P.train.sd.n)setTimeout(()=>$('#bTrain').onclick(),60);else msg('Place your bet',`${TB.name} · ${TB.decks} decks`,T(2600));
+nativeReady=true;syncNativeTable();
 }
 </script>
 </body>
