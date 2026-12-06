@@ -6,35 +6,9 @@ from playwright.sync_api import sync_playwright
 from test_table import serve_checkout
 
 
-# Deliver signaling offers to a second page, but never open a WebRTC data channel.
-SIGNAL_ONLY = """
-class Signals {
-    constructor() { this.handlers = new Map(); }
-    on(name, fn) { this.handlers.set(name, [...this.handlers.get(name) || [], fn]); }
-    emit(name, arg) { for (const fn of this.handlers.get(name) || []) fn(arg); }
-}
-class Connection extends Signals {
-    constructor(peer, metadata) { super(); this.peer = peer; this.metadata = metadata; }
-    close() {}
-}
-window.Peer = class extends Signals {
-    constructor(id) {
-        super();
-        this.id = typeof id === 'string' ? id : crypto.randomUUID();
-        this.bus = new BroadcastChannel('test-signaling');
-        this.bus.onmessage = ({data}) => {
-            if (data.to === this.id) this.emit('connection', new Connection(data.from, data.metadata));
-        };
-        setTimeout(() => { this.open = true; this.emit('open', this.id); }, 0);
-    }
-    connect(to, {metadata}) {
-        this.bus.postMessage({from: this.id, to, metadata});
-        const c = new Connection(to, metadata);
-        c.peerConnection = {remoteDescription: {type: 'answer'}};
-        return c;
-    }
-    destroy() { this.destroyed = true; this.bus.close(); }
-};
+BLOCK_PEER = """
+Object.defineProperty(window, 'Peer', {get() { throw Error('PeerJS is unavailable'); }});
+Object.defineProperty(window, 'RTCPeerConnection', {value: undefined});
 localStorage.setItem('qc21-share-rounds', 'off');
 """
 
@@ -44,14 +18,31 @@ class SharedTableRelayTests(unittest.TestCase):
         with sync_playwright() as playwright:
             browser = playwright.webkit.launch()
             context = browser.new_context()
-            context.add_init_script(SIGNAL_ONLY)
+            context.add_init_script(BLOCK_PEER)
             token = 'table1.1999999999.' + 'a' * 32 + '.' + 'b' * 64
             packets = [{}, {}]
+            room = {}
+            offers = {}
 
             def route(request):
                 path = urlsplit(request.request.url).path
-                if path == '/table/open':
-                    request.fulfill(json={'token': token})
+                if path == '/table/host':
+                    room['key'] = request.request.post_data_json['key']
+                    request.fulfill(json={'code': 'ABC234', 'owner': 'test-host'})
+                elif path == '/table/join':
+                    offer = request.request.post_data_json
+                    self.assertEqual(offer['code'], 'ABC234')
+                    channel = 'a' * 32
+                    offers[channel] = {'key': offer['key'], 'channel': channel, 'token': token}
+                    request.fulfill(json={'key': room['key'], 'token': token})
+                elif path == '/table/poll':
+                    self.assertEqual(request.request.headers['authorization'], 'Bearer test-host')
+                    for channel in request.request.post_data_json['ack']:
+                        offers.pop(channel, None)
+                    request.fulfill(json={'offers': list(offers.values())})
+                elif path == '/table/close':
+                    room.clear()
+                    request.fulfill(json={})
                 elif path == '/table/exchange':
                     self.assertEqual(request.request.headers['authorization'], 'Bearer ' + token)
                     data = request.request.post_data_json

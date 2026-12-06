@@ -2560,7 +2560,7 @@ function openM(id){const m=$('#'+id);
 const NET={on:false,host:false,client:false,code:'',peer:null,hc:null,conns:new Map(),Q:{act:[],ins:[],ez:[]},W:{act:[],ins:[],ez:[]},waits:new Map(),
  ready:new Map(),left:new Map(),early:new Map(),readyMe:false,sid:-1,rn:0,dead:null,lost:0,pend:[],rounds:[],pendRoster:null,timer:0,status:'',err:'',bt:0,leaveAfter:false};
 // Version the room namespace so older clients cannot settle new side wagers with different rules.
-const PEER_JS=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'],PFX='qc21-v3-',OLD_PFX='qc21-',CODEAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const PEER_JS=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'],PFX='qc21-v3-',OLD_PFX='qc21-';
 // PeerJS introduces the phones. If direct ICE fails, tableConnection uses the game's HTTPS relay.
 function peerOpts(){return window.__peerOpts||{debug:0,config:{iceServers:[
  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}
@@ -2569,7 +2569,6 @@ function loadPeer(){if(window.Peer)return Promise.resolve();
  const one=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('load'))};document.head.append(s)});
  return one(PEER_JS[0]).catch(()=>one(PEER_JS[1]))}
 const CID=(()=>{try{let v=localStorage.getItem('qc21-cid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('qc21-cid',v)}return v}catch(e){return''}})();
-const mkCode=()=>Array.from({length:5},()=>CODEAB[rnd(CODEAB.length)]).join('');
 const myName=()=>cleanName(P.set.pname)||'Player';
 /* table chips: at a shared table everyone gets the host's amount, unless they chose to play from their own bankroll.
    The player's own bankroll is set aside (and saved) while they play table chips, then put back when they leave. */
@@ -2638,7 +2637,7 @@ async function relayRequest(path,token,body){
   const headers={};if(token)headers.Authorization='Bearer '+token;
   if(body)headers['Content-Type']='application/json';
   const r=await fetch(relayOrigin+path,{method:'POST',headers,body:body&&JSON.stringify(body),signal:controller.signal,credentials:'omit',cache:'no-store'});
-  if(!r.ok)throw Error('Relay HTTP '+r.status);
+  if(!r.ok){const error=new Error('Relay HTTP '+r.status);error.status=r.status;throw error}
   return await r.json()
  }finally{clearTimeout(timer)}
 }
@@ -2651,13 +2650,12 @@ function relayEvents(peerId){
  return {peer:peerId,open:false,on(name,fn){if(!events.has(name))events.set(name,[]);events.get(name).push(fn)},
   emit(name,value){for(const fn of events.get(name)||[])fn(value)}}
 }
-function isRelayOffer(m){return m?.kind==='qc21-https-1'&&/^table1\.\d{10}\.[a-f0-9]{32}\.[a-f0-9]{64}$/.test(m.token)&&/^[A-Za-z0-9+/]{43}=$/.test(m.key)}
 function mailbox(peerId,meta,side){
  const link=relayEvents(peerId),encoder=new TextEncoder(),decoder=new TextDecoder();
  link.viaRelay=true;
  const unpack=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
- const key=crypto.subtle.importKey('raw',unpack(meta.key),'AES-GCM',false,['encrypt','decrypt']);
- const params=(iv,from,seq)=>({name:'AES-GCM',iv,additionalData:encoder.encode(from+'/'+seq)});
+ const key=meta.cryptoKey||crypto.subtle.importKey('raw',unpack(meta.key),'AES-GCM',false,['encrypt','decrypt']);
+ const params=(iv,from,seq)=>({name:'AES-GCM',iv,additionalData:encoder.encode((meta.cryptoKey?meta.token.split('.')[2]+'/':'')+from+'/'+seq)});
  let closed=false,draining=false,running=false,timer,drainTimer,after=0,next=1,pending=null,lastPacket=Date.now(),backoff=0;
  const queue=[];
  function schedule(delay){clearTimeout(timer);if(!closed&&!running)timer=setTimeout(pump,delay)}
@@ -2732,37 +2730,134 @@ function tableConnection(peer,id,legacy=false,fastRelay=false){
  wire(direct);timeout=setTimeout(fallback,fastRelay?100:3500);
  return link
 }
-/* ---------- hosting ---------- */
-async function startHost(){if(NET.on||NET.busy)return;if(phase!=='betting'||busy)return setPlay('Finish this hand first.');NET.busy=true;setPlay('Opening your table…');
- let opts;try{await loadPeer();opts=await peerOpts()}catch(e){NET.busy=false;return setPlay(LOADERR)}
- const go=tries=>{const code=mkCode(),peer=new Peer(PFX+code,opts);
-  peer.on('open',()=>{if(NET.on){NET.sigTries=0;renderPlay();return}/* back on the server after a reconnect: same code */
-   NET.busy=false;lastResultId=null;$('#roundResult').hidden=true;soloFloat=dealerFloat;dealerFloat=openingFloat();renderFloat();NET.left=new Map();dealerRounds.clear();wakeOn();Object.assign(NET,{on:true,host:true,client:false,peer,code,err:'',sigTries:0,tick:Date.now(),stake:STAKES.includes(+P.set.stake)?+P.set.stake:2500});ME.id='host';NET.readyMe=false;if(!P.set.mpOwn){clearBet();useTableChips(NET.stake)}renderPlay();markTarget();ui();toast(`Your table is open. Table code ${code}.`)});
-  peer.on('error',e=>{if(NET.on)return;/* once the table is open, the reconnect below handles server trouble; the code never changes */
-   if(e.type==='unavailable-id'&&tries<4){peer.destroy();go(tries+1);return}
-   NET.busy=false;setPlay(`Couldn't open a table (${e.type}). Check your connection and try again.`);try{peer.destroy()}catch(x){}});
-  peer.on('connection',incoming=>{
-   let c=incoming;
-   if(incoming.metadata?.kind==='qc21-https-1'){
-    if(!NET.host||NET.peer!==peer||!isRelayOffer(incoming.metadata)||relayLinks.size>=12){incoming.close();return}
-    c=mailbox(incoming.peer,incoming.metadata,1);
-    setTimeout(()=>incoming.close(),1500)
+// The directory introduces the phones over HTTPS. Each phone keeps its ECDH private key.
+async function roomIdentity(){
+ const keys=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);
+ return {privateKey:keys.privateKey,key:relayBytes64(new Uint8Array(await crypto.subtle.exportKey('raw',keys.publicKey)))}
+}
+async function roomMailbox(room,otherKey,token,hosting){
+ const raw=Uint8Array.from(atob(otherKey),ch=>ch.charCodeAt(0));
+ const publicKey=await crypto.subtle.importKey('raw',raw,{name:'ECDH',namedCurve:'P-256'},false,[]);
+ const cryptoKey=await crypto.subtle.deriveKey({name:'ECDH',public:publicKey},room.privateKey,
+  {name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const id=hosting?relayBytes64(new Uint8Array(await crypto.subtle.digest('SHA-256',raw))):'host';
+ return mailbox(id,{token,cryptoKey},hosting?1:0)
+}
+function describeRoomError(error){
+ switch(error.status){
+ case 404:return 'No table has that code. Check the six characters on the host’s screen.';
+ case 410:return 'The host is offline. Ask them to bring their table back on screen, then tap Join.';
+ case 429:return 'Too many connection attempts. Wait a moment, then try again.';
+ default:return error.message==='welcome-timeout'?'The table was found, but the host did not seat you in time. Keep the host’s table on screen and tap Join again.':'Could not reach the table service. Check your internet connection and try again.'
+ }
+}
+function listenForGuests(room){
+ const accepted=new Set();let polling=false,timer;
+ async function poll(){
+  if(polling||NET.peer!==room)return;
+  clearTimeout(timer);polling=true;
+  try{
+   const ack=[...accepted];
+   const {offers}=await relayRequest('poll',room.owner,{code:room.code,ack});
+   if(NET.peer!==room)return;
+   for(const channel of ack)accepted.delete(channel);
+   room.lastPoll=Date.now();
+   if(room.disconnected){room.disconnected=false;renderPlay()}
+   for(const offer of offers){
+    if(accepted.has(offer.channel))continue;
+    accepted.add(offer.channel);
+    if(relayLinks.size>=16)continue;
+    let conn;
+    try{conn=await roomMailbox(room,offer.key,offer.token,true)}catch{continue}
+    if(NET.peer!==room){conn.close();return}
+    conn.on('data',d=>{if(NET.peer===room)hostRecv(conn,d)});
+    conn.on('close',()=>{
+     if(NET.conns.get(conn.peer)!==conn)return;
+     const pl=PLS.concat(NET.pend).find(p=>p.id===conn.peer);
+     if(pl)awayNow(pl)
+    })
    }
-   const gone=()=>{if(NET.conns.get(c.peer)!==c)return;/* a friend's earlier try that never got through is not a goodbye */
-    const p=PLS.find(x=>x.id===c.peer)||NET.pend.find(x=>x.id===c.peer);if(p)awayNow(p)};
-   c.on('data',d=>{if(NET.peer===peer)hostRecv(c,d)});c.on('close',gone);c.on('error',gone)});
-  peer.on('disconnected',()=>{if(NET.host&&NET.peer===peer){renderPlay();sigRetry(peer)}})};
- go(0)}
-/* The host's table code only works while the host's phone is signed in to the PeerJS server, which is how friends
-   find the table. Phones drop that link whenever the game goes to the background (to text the code, say),
-   so the host keeps signing back in with the same code, and refreshes the link on coming back to the game. */
-function sigRetry(peer,now){if(!NET.host||NET.peer!==peer||peer.destroyed||!peer.disconnected)return;clearTimeout(NET.sigT);
- NET.sigT=setTimeout(()=>{NET.sigT=0;if(NET.host&&NET.peer===peer&&!peer.destroyed&&peer.disconnected){NET.sigTries=(NET.sigTries||0)+1;try{peer.reconnect()}catch(e){}}},now?0:Math.min(10000,600*2**Math.min(NET.sigTries||0,5)))}
-function sigRefresh(){const p=NET.peer;if(!NET.host||!p||p.destroyed)return;NET.sigTries=0;if(p.disconnected)sigRetry(p,true)}
-let hidAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(Date.now()-hidAt>2000)sigRefresh()});
-addEventListener('online',sigRefresh);addEventListener('pageshow',e=>{if(e.persisted)sigRefresh()});
-setInterval(()=>{const p=NET.peer;if(NET.host&&p&&!p.destroyed&&p.disconnected&&!NET.sigT)sigRetry(p,true)},5000);
+  }catch{
+   if(NET.peer===room&&Date.now()-room.lastPoll>15000&&!room.disconnected){room.disconnected=true;renderPlay()}
+  }finally{
+   polling=false;if(NET.peer===room)timer=setTimeout(poll,room.disconnected?3500:1800)
+  }
+ }
+ room.refresh=poll;
+ room.destroy=()=>{clearTimeout(timer);relayRequest('close',room.owner,{code:room.code}).catch(()=>{})};
+ poll()
+}
+function refreshRoom(){if(!document.hidden&&NET.host)NET.peer?.refresh?.()}
+document.addEventListener('visibilitychange',refreshRoom);
+addEventListener('online',refreshRoom);addEventListener('pageshow',refreshRoom);
+
+async function startHost(){
+ if(NET.on||NET.busy)return;
+ if(phase!=='betting'||busy)return setPlay('Finish this hand first.');
+ NET.busy=true;setPlay('Opening your table…');
+ let room;
+ try{
+  const identity=await roomIdentity();
+  const {code,owner}=await relayRequest('host',null,{key:identity.key});
+  room={...identity,code,owner,directory:true,lastPoll:Date.now()}
+ }catch(e){NET.busy=false;return setPlay(describeRoomError(e))}
+ NET.busy=false;lastResultId=null;$('#roundResult').hidden=true;
+ soloFloat=dealerFloat;dealerFloat=openingFloat();renderFloat();NET.left=new Map();dealerRounds.clear();
+ Object.assign(NET,{on:true,host:true,client:false,peer:room,code:room.code,err:'',tick:Date.now(),
+  stake:STAKES.includes(+P.set.stake)?+P.set.stake:2500});
+ ME.id='host';NET.readyMe=false;
+ if(!P.set.mpOwn){clearBet();useTableChips(NET.stake)}
+ listenForGuests(room);wakeOn();renderPlay();markTarget();ui();toast('Your table is open. Table code '+room.code+'.')
+}
+async function connectRoomGuest(room,rejoining){
+ const offer=await relayRequest('join',null,{code:room.code,key:room.key});
+ if(NET.peer!==room)return;
+ const conn=await roomMailbox(room,offer.key,offer.token,false);
+ if(NET.peer!==room){conn.close();return}
+ const previous=NET.hc;NET.hc=conn;previous?.close();
+ return new Promise((resolve,reject)=>{
+  let waiting=true;
+  const timeout=setTimeout(()=>finish(new Error('welcome-timeout')),45000);
+  function finish(error){
+   if(!waiting)return;waiting=false;clearTimeout(timeout);
+   if(error){if(NET.hc===conn)NET.hc=null;conn.close();reject(error)}else resolve()
+  }
+  conn.on('data',message=>{
+   if(NET.peer!==room||NET.hc!==conn)return;
+   if(waiting){
+    if(message?.t!=='welcome'&&message?.t!=='full')return;
+    finish()
+   }
+   clientRecv(message)
+  });
+  conn.on('close',()=>{
+   if(waiting)finish(new Error('closed'));
+   else if(NET.hc===conn&&NET.client&&!NET.lost)linkLost()
+  });
+  // A queued hello can reach the host on its first poll.
+  conn.send({t:'hello',re:rejoining?1:0,cid:CID,name:myName(),own:rejoining?P.stash==null:!!P.set.mpOwn,
+   bank:P.bank+sum(bets),v:3,activeRn:rejoining&&(roundP||phase!=='betting')?NET.rn:null,lastRn:NET.rn,ready:rejoining&&NET.readyMe})
+ })
+}
+async function joinDirectory(code){
+ let room;
+ try{
+  const identity=await roomIdentity();
+  room={...identity,code,directory:true,destroy(){}};
+  NET.peer=room;await connectRoomGuest(room,false)
+ }catch(e){
+  if(room&&NET.peer!==room)return;
+  NET.peer=NET.hc=null;NET.busy=false;setPlay(describeRoomError(e))
+ }
+}
+async function reconnectDirectory(room){
+ try{await connectRoomGuest(room,true)}
+ catch{
+  if(!NET.lost||NET.peer!==room)return;
+  if(Date.now()-NET.lost>=GIVEUP_MS)return leaveNet(true,'Lost the connection to the table. Join again with the same code.');
+  NET.rlT=setTimeout(relink,1500)
+ }
+}
 function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.peer;const pl=PLS.find(p=>p.id===id)||NET.pend.find(p=>p.id===id);
  if(pl&&!pl.gone&&d.t!=='hello'){if(NET.conns.get(id)!==c)return;/* an old connection of the same phone */pl.seen=Date.now();if(pl.away&&d.t!=='away'&&d.t!=='bye')backNow(pl)}
  switch(d.t){
@@ -2820,8 +2915,9 @@ function checkReady(force){if(!NET.host||phase!=='betting'||busy||!NET.readyMe)r
  clearTimeout(NET.timer);NET.status='';for(const b of PLS)if(b.kind==='bot')botBet(b);
  const spec=buildSpec(NET.ready);NET.ready.clear();NET.readyMe=false;bcast({t:'round',spec});runRound(spec)}
 /* ---------- joining ---------- */
-async function joinTable(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return setPlay('A table code is 5 letters and numbers.');
+async function joinTable(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z0-9]{5,6}$/.test(code))return setPlay('Enter the table code shown on the host’s phone.');
  if(NET.on||NET.busy)return;if(phase!=='betting'||busy)return setPlay('Finish this hand first.');NET.busy=true;setPlay('Finding the table…');
+ if(code.length===6)return joinDirectory(code);
  let opts;try{await loadPeer();opts=await peerOpts()}catch(e){NET.busy=false;return setPlay(LOADERR)}
  // A bare code can belong to either rules version. Probe both without waiting for a
  // missing address to expire on the signaling server. An invite pins its own version.
@@ -2867,12 +2963,13 @@ async function joinTable(code){code=String(code||'').toUpperCase().replace(/[^A-
    if(k&&!k.open){closeProbe(k);later(startProbes,1500)}return}
   if(e.type==='server-error'||e.type==='socket-error')fail('Could not reach the table service. Try joining again.')});
  later(()=>{if(!finished)fail(answered||[...probes.values()].some(k=>k.hostAnswered||k.peerConnection?.remoteDescription)
-  ?'The host answered, but joining timed out. Reload the game on both phones, then host a new table and use its code.'
+  ?'This five-character table timed out. Have the host open the updated web game and create a six-character table.'
   :peer.open?'No open table answered to '+code+'. Ask the host for their current invite link.':'Could not reach the table service. Try joining again.')},42000)}
 /* The link to the host dropped. Keep the seat, keep the chips, and keep trying on a fresh connection. */
 function linkLost(){if(!NET.client||NET.lost)return;NET.lost=Date.now();NET.status='Reconnecting to the table';markTarget();toast('Lost the connection to the table. Reconnecting…');relink()}
 function relink(){clearTimeout(NET.rlT);if(!NET.client||!NET.lost)return;const peer=NET.peer;
  if(!peer||peer.destroyed||Date.now()-NET.lost>GIVEUP_MS){NET.lost=0;return leaveNet(true,'Lost the connection to the table. Your chips are safe: join again with the same code.')}
+ if(peer.directory)return reconnectDirectory(peer);
  NET.rlT=setTimeout(relink,peer.open&&!NET.legacy?40000:5000);if(peer.disconnected){try{peer.reconnect()}catch(e){}return}if(!peer.open)return;
  const old=NET.hc,k=tableConnection(peer,(NET.legacy?OLD_PFX:PFX)+NET.code,NET.legacy,old?.viaRelay);if(!k)return;NET.hc=k;try{old&&old.close()}catch(e){}
  k.on('open',()=>{if(NET.hc===k)try{k.send({t:'hello',re:1,activeRn:roundP||phase!=='betting'?NET.rn:null,lastRn:NET.rn,ready:NET.readyMe,cid:CID,name:myName(),own:P.stash==null,bank:P.bank+sum(bets),v:NET.legacy?2:3})}catch(e){}});
@@ -2944,7 +3041,7 @@ function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=N
 /* ---------- the Players sheet ---------- */
 const LOADERR='Playing with friends needs the web version of the game. Open wh1tkr.github.io/queen-city-21 in Safari or Chrome and try again from there.';
 function setPlay(t){NET.err=t;renderPlay()}
-function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code+'&room=3'}
+function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code+'&room=4'}
 function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';const box=$('#mpBox');if(!box)return;const lock=phase!=='betting'||busy;
  const who=p=>p.kind==='bot'?'computer':p===ME?(NET.host?'host':'you'):(NET.client&&p.id==='host'?'host':'friend'),src=p=>p.kind==='bot'?'':(p===ME?P.stash==null:p.own)?' · own bankroll':' · table chips';
  const list=()=>`<ul class="plist">${[...PLS].sort(bySeat).map(p=>`<li><i style="--a:${esc(p===ME?'#b8860b':p.color)}"></i>${esc(p===ME?myName()+' (you)':p.name)}<span>${fm(p===ME?P.bank+sum(bets):p.bank)}${who(p)==='computer'?' · computer':src(p)}</span></li>`).join('')}${NET.pend.map(p=>`<li><i style="--a:${esc(p.color)}"></i>${esc(p.name)}<span>sits down next hand</span></li>`).join('')}</ul>`;
@@ -3673,7 +3770,7 @@ addEventListener('orientationchange',()=>setTimeout(relayout,120));
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 
 const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
-const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();prepResume();
+const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);seatBots();placeOpps();layout();prepResume();
 if(JOIN){NET.joinCode=JOIN;if(new URLSearchParams(location.search).get('room')==='3')NET.inviteCode=JOIN;history.replaceState(null,'',location.pathname)}else if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname);
 if(!window.__noHome)showHome();
 else if(PEND)startResume();
