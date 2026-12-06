@@ -6,8 +6,8 @@
 <title>Queen City 21</title>
 <meta name="description" content="Queen City 21: casino blackjack with side bets, computer players, a table you can share with friends, and a dealer-led training room.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Queen City 21"><meta property="og:title" content="Queen City 21: casino blackjack">
-<meta property="og:description" content="Casino blackjack, Cincinnati rules. Play on your phone, pull up a seat with friends, and learn to beat the house.">
-<meta property="og:url" content="https://wh1tkr.github.io/queen-city-21/"><meta property="og:image" content="https://wh1tkr.github.io/queen-city-21/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:description" content="Play blackjack solo or with friends. Practice basic strategy and card counting in the training room.">
+<meta property="og:url" content="https://wh1tkr.github.io/queen-city-21/"><meta property="og:image" content="https://wh1tkr.github.io/queen-city-21/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0604">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -908,7 +908,7 @@ html.land .lobby-bank{border:0}
  <div class="lobby">
   <header class="lobby-hero">
    <div class="lobby-title">
-    <p class="lobby-kicker">Cincinnati blackjack</p>
+    <p class="lobby-kicker">Casino blackjack</p>
     <h1 id="homeName">Queen City 21</h1>
     <p class="xgreet" id="xgreetT"></p>
    </div>
@@ -991,7 +991,7 @@ html.land .lobby-bank{border:0}
 </div>
 <div id="toast"></div>
 <div class="modal" id="m-menu"><div class="sheet menu"><button class="mx" data-close aria-label="Back to the table"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button>
- <h2 id="menuName">Blackjack</h2><p class="note" id="tblName" style="margin:0">Cincinnati house rules</p>
+ <h2 id="menuName">Blackjack</h2><p class="note" id="tblName" style="margin:0">Table rules</p>
  <div class="mbank"><div><small>Bankroll</small><b id="mBank">$0</b></div><div><small id="mBuyLbl">Left to buy today</small><b id="mLeft">$5,000</b></div></div>
  <button class="tile hero" id="bTrain"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><span><b>Training room</b><small>Lessons, drills and your plan</small></span></button>
  <div class="tiles">
@@ -1079,13 +1079,13 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ROOT=$('#root'),DE=document.documentElement;
 const SUITS=['S','H','D','C'],RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SN={S:'spades',H:'hearts',D:'diamonds',C:'clubs'};
 const DEN=[1,5,25,100,500,1000],START=1000,SIDE=['ll','tri','bu'],SMIN=1;
-/* Table rule sets, from the Cincinnati casino's published game rules and Ohio table surveys */
+/* Rules for the main floor and high limit tables. */
 const TABLES={
  floor:{name:'Main floor · $15 shoe game',decks:8,h17:true,das:true,bjp:1.5,min:15,max:1000,smax:100,edge:'about 0.65%',bu:'about 5.5%'},
  high:{name:'High limit room · $50 shoe game',decks:6,h17:false,das:true,bjp:1.5,min:50,max:5000,smax:500,edge:'about 0.4%',bu:'about 7.5%'}};
 const LL=[['Suited 7-7-7',200],['Suited 6-7-8',100],['7-7-7',50],['6-7-8',30],['Suited 21',10],['Any 21',3],['Any 20',2],['Any 19',2]];
 const TRI=[['Straight flush',25,10],['Three of a kind',15,5],['Straight',10,2],['Flush',5,1]];
-// Exact fresh-shoe edges for the supported deck counts and Cincinnati's 25/15/10/5 schedule.
+// Exact fresh-shoe edges for the supported deck counts and the 25/15/10/5 TriLux schedule.
 const triEdge=decks=>({4:.17879447,5:.17381424,6:.17047864,8:.16629192})[decks];
 // Dealer draws without replacement to the configured stopping total.
 const openingEdges={
@@ -1116,7 +1116,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · b1c8f51b6800';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 3ff51dad4e40';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2558,7 +2558,7 @@ function rulesHTML(){const t=TB;return`<h3>${t.name}</h3><ul>
  <h3>Lucky Lucky</h3><p class="note">Your first two cards plus the dealer's upcard. Aces count 1 or 11. Settled right after the deal. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*openingEdges[t.decks].lucky).toFixed(2)}%.</p>${pt(LL)}
  <h3>TriLux Bonus</h3><p class="note">Your opening cards and the dealer’s upcard form a three-card poker hand. Only the highest award pays. Ace can be high or low. Lucky George pays the dealer tip pool $10, $5, $2 or $1 respectively. Fresh-shoe house edge ${(100*triEdge(t.decks)).toFixed(2)}%.</p>${pt(TRI)}
  <h3>Buster Blackjack</h3><p class="note">Wins if the dealer busts, paid on the number of cards in the dealer's busted hand. The dealer always plays out the hand while a Buster bet is up, even if every player has busted or has blackjack. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*busterEdge(t)).toFixed(2)}%.</p>${pt(BU)}
- <p class="note">Hard Rock Casino Cincinnati lists Lucky Lucky and Buster Blackjack. Their exact Cincinnati payouts and limits are unconfirmed. TriLux and EZ Bust follow the <a href="https://casino.hardrock.com/cincinnati/-/media/project/shrss/hri/casinos/hard-rock/cincinnati/casino/table-games/rules/ez-bust-2022.pdf" target="_blank" rel="noopener">Cincinnati rules brochure</a>. This simulator combines wagers for practice; availability varies by table. Blackjack Match Progressive uses a separate posted paytable and live jackpot display. Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
+ <p class="note">Blackjack Match Progressive uses a separate posted paytable and live jackpot display. Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
 function openM(id){const m=$('#'+id);
  if(id==='m-set'){$('#oTable').innerHTML=Object.entries(TABLES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');$('#oTable').value=P.set.table;syncCustom();
   for(const[i,k]of Object.entries({oEz:'ezBust',oSig:'sig',oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
@@ -3226,7 +3226,7 @@ document.addEventListener('keydown',e=>{const dialog=$$('.modal.open').at(-1);
 /* ---------- customize: name, felt, rail, card backs, lettering ---------- */
 const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#7d1f2e'],['Purple','#4b2a7a'],['Teal','#0f6f73'],['Charcoal','#2e3136']],
  RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
- TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Queen City bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green']];
+ TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
 /* Seasonal appearance follows the saved Christmas setting, December 1 through January 1. */
 function xmasSeason(){const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()===1)}
