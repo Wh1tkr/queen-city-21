@@ -81,10 +81,10 @@ class TableTests(unittest.TestCase):
         self.page.locator("#oTotals").uncheck()
         self.page.locator("#m-set [data-close]").tap()
         expect(glance.locator("small")).to_have_text("$25 wager · Dealer 9")
-        expect(glance.locator(".glanceBadge")).to_have_text("♠")
+        expect(glance.locator(".glanceBadge use")).to_have_attribute("href", "#sS")
         self.page.locator('#acts [data-a="stand"]').click()
         expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
-        expect(glance.locator("b")).to_have_text("Won $25")
+        expect(glance.locator("b")).to_have_text("Round complete")
 
         # A settings change saves during the result banner, before the cards clear.
         self.page.locator("#oTotals").dispatch_event("change")
@@ -104,7 +104,9 @@ class TableTests(unittest.TestCase):
         self.page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
         expect(self.page.locator("#bank")).to_have_text("$1,025")
         expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
-        expect(glance.locator("b")).to_have_text("Won $25")
+        expect(glance.locator("b")).to_have_text("Bets open")
+        expect(self.page.locator("#bDeal")).to_have_text("Deal $25 again")
+        expect(self.page.locator("#journalLast")).to_have_text("Round history")
         self.assertEqual(self.saved("bj-cincy")["stats"], stats)
         self.assertEqual(self.saved("qc21-history-v1"), journal)
         restored = self.saved("bj-cincy-table")
@@ -113,6 +115,85 @@ class TableTests(unittest.TestCase):
         self.page.locator("#journalLast").click()
         expect(self.page.locator("#journalRows summary")).to_have_count(1)
         expect(self.page.locator("#journalRows summary strong")).to_have_text("+$25")
+        self.page.locator("#m-journal [data-close]").tap()
+        self.page.locator('#seats [data-k="ll"]').tap()
+        expect(self.page.locator("#roundResult")).to_be_visible()
+        self.page.locator('#rack [data-v="5"]').tap()
+        expect(self.page.locator("#roundResult")).to_be_hidden()
+        expect(self.page.locator("#seats .amt")).to_have_text("Lucky Lucky · $5")
+        self.page.locator("#bUndo").tap()
+        self.page.reload()
+        self.page.locator("#hPlay").tap()
+        expect(self.page.locator("#roundResult")).to_be_hidden()
+
+    def test_repeat_can_be_edited_or_dealt_immediately(self):
+        self.deal(["TS", "9D", "KH", "9C"])
+        self.page.locator('#acts [data-a="stand"]').click()
+        self.page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
+        receipt = self.page.locator("#roundResult")
+        expect(receipt).to_be_visible()
+        self.page.locator("#tableGlance").tap()
+        expect(self.page.locator("#acc")).to_have_text("Session strategy · 1 by the book out of 1 decision")
+        self.page.locator("#m-glance [data-close]").tap()
+        expect(self.page.locator("#bClear")).to_be_hidden()
+        self.page.locator("#bRebet").tap()
+        expect(receipt).to_be_hidden()
+        expect(self.page.locator("#bDeal")).to_have_text("Deal $25")
+        expect(self.page.locator("#bUndo")).to_be_enabled()
+        self.assertEqual(self.page.evaluate("__bj.pos"), 5)
+        self.page.locator("#bClear").tap()
+        expect(receipt).to_be_hidden()
+        expect(self.page.locator("#bDeal")).to_have_text("Deal $25 again")
+        self.page.locator("#bDeal").tap()
+        self.page.wait_for_function("__bj.pos > 5")
+        expect(receipt).to_be_hidden()
+        self.assertEqual(self.saved("bj-cincy-table")["last"]["main"], 25)
+
+    def test_only_valid_wagers_enable_deal_and_ready(self):
+        deal = self.page.locator("#bDeal")
+        expect(deal).to_be_disabled()
+        self.page.locator('#seats [data-k="ll"]').tap()
+        expect(self.page.locator("#seats .amt")).to_have_text("Tap chips for Lucky Lucky")
+        self.page.locator('#rack [data-v="5"]').tap()
+        expect(deal).to_be_disabled()
+        expect(self.page.locator("#tgtTxt")).to_contain_text("Add a main bet")
+        self.page.locator('#seats [data-k="main"]').tap()
+        self.page.locator('#rack [data-v="5"]').tap()
+        expect(deal).to_be_disabled()
+        expect(self.page.locator("#tgtTxt")).to_contain_text("Add $10")
+        self.page.evaluate("Object.assign(__bj.NET, {on:true, client:true})")
+        self.page.locator('#rack [data-v="25"]').tap()
+        expect(deal).to_have_text("Ready $35")
+        deal.tap()
+        expect(deal).to_have_text("Waiting…")
+        expect(self.page.locator("#bUndo")).to_be_hidden()
+        self.assertEqual(self.page.evaluate("__bj.pos"), 1)
+        self.assertEqual(self.page.evaluate("__bj.NET.readyMe"), True)
+
+    def test_main_only_repeat_and_buy_in_match_the_available_bankroll(self):
+        self.page.locator('#rack [data-v="25"]').tap()
+        self.page.locator("#bClear").tap()
+        for bank in (25, 5):
+            self.page.evaluate("""amount => {
+                const player = JSON.parse(localStorage.getItem('bj-cincy'));
+                const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+                player.bank = amount;
+                table.last = {main: 25, ll: 5, bu: 0};
+                localStorage.setItem('bj-cincy', JSON.stringify(player));
+                localStorage.setItem('bj-cincy-table', JSON.stringify(table));
+            }""", bank)
+            self.page.reload()
+            self.page.locator("#hPlay").tap()
+            if bank == 25:
+                expect(self.page.locator("#bDeal")).to_have_text("Deal $25 main only")
+                self.page.locator("#bRebet").tap()
+                self.assertEqual(self.page.evaluate("__bj.bets"), {"main":25,"ll":0,"bu":0})
+                self.page.locator("#bClear").tap()
+            else:
+                expect(self.page.locator("#bDeal")).to_be_hidden()
+                expect(self.page.locator("#bRebet")).to_be_hidden()
+                expect(self.page.locator("#bBuy")).to_be_visible()
+                expect(self.page.locator('#rack [data-v="1"]')).to_be_disabled()
 
     def test_natural_announces_player_and_pays_three_to_two(self):
         self.deal(["AS", "9D", "KH", "8C"])

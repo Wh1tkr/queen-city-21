@@ -109,6 +109,72 @@ class PortraitViewportTests(unittest.TestCase):
             page.wait_for_function("h => document.querySelector('#app').offsetHeight === h", arg=height)
             self.assert_fits(height, "#bDeal")
 
+    def test_dealer_tray_and_sprigs_clear_shoe_labels(self):
+        for width, height in [(320, 568), (440, 956)]:
+            page = self.browser.new_page(
+                viewport={"width": width, "height": height}, is_mobile=True, has_touch=True
+            )
+            self.addCleanup(page.close)
+            page.route("**/*", serve_checkout)
+            insets = [20, 0, 0, 0] if width == 320 else [62, 0, 34, 0]
+            page.add_init_script(f"window.__ins = {insets}")
+            page.goto(ORIGIN)
+            page.locator("#hPlay").tap()
+            page.locator('#rack [data-v="25"]').tap()
+            page.evaluate("""() => {
+                const key = 'bj-cincy-table', table = JSON.parse(localStorage.getItem(key));
+                table.discN = table.pos = 133;
+                const cards = table.shoe.match(/../g);
+                ['5H', '6D', 'JS', '2C'].forEach((card, offset) => {
+                    const pos = table.pos + offset, from = cards.indexOf(card, pos);
+                    [cards[pos], cards[from]] = [cards[from], cards[pos]];
+                });
+                table.shoe = cards.join('');
+                localStorage.setItem(key, JSON.stringify(table));
+            }""")
+            page.reload()
+            page.locator("#hPlay").tap()
+            expect(page.locator("#discTxt")).to_contain_text("133")
+            for phase in ['betting', 'player']:
+                if phase == 'player':
+                    page.locator("#bDeal").tap()
+                    expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
+                for holiday in [False, True]:
+                    with self.subTest(width=width, phase=phase, holiday=holiday):
+                        conflicts = page.evaluate("""holiday => {
+                            document.documentElement.classList.toggle('xmas', holiday);
+                            const tray = document.querySelector('#tray');
+                            const pieces = [tray.querySelector('.tray-photo').getBoundingClientRect()];
+                            for (const pseudo of ['::before', '::after']) {
+                                const style = getComputedStyle(tray, pseudo);
+                                if (style.content === 'none' || style.display === 'none') continue;
+                                // Measure each absolutely positioned decorative sprite in its
+                                // actual containing block, including any scaling on the table.
+                                const probe = document.createElement('i');
+                                for (const key of ['position', 'top', 'right', 'bottom', 'left', 'width', 'height'])
+                                    probe.style[key] = style[key];
+                                tray.append(probe);
+                                pieces.push(probe.getBoundingClientRect());
+                                probe.remove();
+                            }
+                            const conflicts = [];
+                            for (const id of ['discTxt', 'shoeTxt']) {
+                                const label = document.getElementById(id);
+                                const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+                                for (let node; (node = walker.nextNode());) {
+                                    const range = document.createRange();
+                                    range.selectNodeContents(node);
+                                    for (const line of range.getClientRects()) {
+                                        if (pieces.some(piece => line.left < piece.right &&
+                                            line.right > piece.left && line.top < piece.bottom &&
+                                            line.bottom > piece.top)) conflicts.push(label.textContent);
+                                    }
+                                }
+                            }
+                            return conflicts;
+                        }""", holiday)
+                        self.assertEqual(conflicts, [])
+
     def test_panned_visual_viewport_tracks_both_edges(self):
         self.set_view(815, top=79)
         self.assert_fits(894, "#bDeal")
