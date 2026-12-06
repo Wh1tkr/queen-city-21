@@ -73,10 +73,15 @@ final class QueenCity21UITests: XCTestCase {
         attachScreen("Table with a $25 wager and sound off")
 
         XCUIDevice.shared.press(.home)
-        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5) || app.state == .runningBackgroundSuspended)
-        // SpringBoard chooses the Island's prominence. Capture the full system screen, including any permission UI.
-        _ = springboard.icons.firstMatch.waitForExistence(timeout: 5)
+        // SpringBoard can finish the Home transition before XCTest reports the app's new process state.
+        let homeIcon = springboard.icons["Queen City 21"].firstMatch
+        let homeVisible = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == YES AND hittable == YES"),
+            object: homeIcon
+        )
+        let homeResult = XCTWaiter.wait(for: [homeVisible], timeout: 30)
         attachScreen("SpringBoard with Queen City 21 in the background")
+        XCTAssertEqual(homeResult, .completed, "The game icon should be reachable on the Home Screen.")
     }
 
     @MainActor
