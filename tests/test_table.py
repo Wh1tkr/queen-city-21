@@ -1,0 +1,174 @@
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit
+import unittest
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "http://table.test"
+
+
+def serve_checkout(route):
+    url = urlsplit(route.request.url)
+    if url.netloc != "table.test":
+        route.abort()
+        return
+    path = ROOT / (url.path.lstrip("/") or "index.html")
+    if path.is_file():
+        route.fulfill(path=path)
+    else:
+        route.fulfill(status=404)
+
+
+class TableTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        cls.browser = playwright.webkit.launch()
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        context = self.browser.new_context(viewport={"width": 440, "height": 956},
+                                           is_mobile=True, has_touch=True)
+        self.addCleanup(context.close)
+        context.route("**/*", serve_checkout)
+        self.page = context.new_page()
+        self.page.goto(ORIGIN)
+        self.page.locator("#hPlay").click()
+
+    def saved(self, key):
+        return self.page.evaluate("key => JSON.parse(localStorage.getItem(key))", key)
+
+    def deal(self, sequence):
+        self.page.locator('#rack [data-v="25"]').click()
+        table = self.saved("bj-cincy-table")
+        pos = table["pos"]
+        encoded = table["shoe"]
+        cards = [encoded[i:i + 2] for i in range(0, len(encoded), 2)]
+        self.assertEqual(pos, 1, "The first card is burned")
+        self.assertEqual(Counter(cards), {
+            rank + suit: 8 for rank in "A23456789TJQK" for suit in "SHDC"
+        })
+
+        # Swap only the upcoming cards of the game's own shuffled shoe.
+        for offset, card in enumerate(sequence, start=pos):
+            source = cards.index(card, offset)
+            cards[offset], cards[source] = cards[source], cards[offset]
+        table["shoe"] = "".join(cards)
+        self.page.evaluate(
+            "table => localStorage.setItem('bj-cincy-table', JSON.stringify(table))", table
+        )
+        self.page.reload()
+        self.page.locator("#hPlay").click()
+        self.page.locator("#bDeal").click()
+        return table["shoe"]
+
+    def test_settled_round_survives_reload_exactly_once(self):
+        shoe = self.deal(["TS", "9D", "KH", "9C"])
+        glance = self.page.locator("#tableGlance")
+        expect(glance).to_be_visible()
+        expect(glance.locator("b")).to_have_text("Your turn")
+        expect(glance.locator(".glanceBadge")).to_have_text("20")
+        expect(glance.locator("small")).to_have_text("20 · Dealer 9")
+        glance.tap()
+        expect(self.page.locator("#glanceDetail")).to_have_text("20 · Dealer 9")
+        expect(self.page.locator("#glanceShoe")).to_have_text("411 of 416 cards left")
+        expect(self.page.locator("#glanceCount")).to_be_hidden()
+        self.page.locator("#glanceSettings").tap()
+        self.page.locator("#oTotals").uncheck()
+        self.page.locator("#m-set [data-close]").tap()
+        expect(glance.locator("small")).to_have_text("$25 wager · Dealer 9")
+        expect(glance.locator(".glanceBadge")).to_have_text("♠")
+        self.page.locator('#acts [data-a="stand"]').click()
+        expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
+        expect(glance.locator("b")).to_have_text("Won $25")
+
+        # A settings change saves during the result banner, before the cards clear.
+        self.page.locator("#oTotals").dispatch_event("change")
+        self.assertEqual(self.page.evaluate("__bj.phase"), "done")
+        stats = self.saved("bj-cincy")["stats"]
+        self.assertEqual((stats["hands"], stats["won"], stats["net"]), (1, 1, 25))
+        journal = self.saved("qc21-history-v1")
+        self.assertEqual(len(journal), 1)
+        entry = journal[0]
+        self.assertEqual((entry["net"], entry["risk"], entry["dealer"]), (25, 25, "9D9C"))
+        self.assertEqual(len(entry["hands"]), 1)
+        hand = entry["hands"][0]
+        self.assertEqual((hand["cards"], hand["bet"], hand["result"]), ("TSKH", 25, "win"))
+
+        self.page.reload()
+        self.page.locator("#hPlay").click()
+        self.page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
+        expect(self.page.locator("#bank")).to_have_text("$1,025")
+        expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
+        expect(glance.locator("b")).to_have_text("Won $25")
+        self.assertEqual(self.saved("bj-cincy")["stats"], stats)
+        self.assertEqual(self.saved("qc21-history-v1"), journal)
+        restored = self.saved("bj-cincy-table")
+        self.assertEqual(restored["shoe"], shoe)
+        self.assertEqual(restored["pos"], 5)
+        self.page.locator("#journalLast").click()
+        expect(self.page.locator("#journalRows summary")).to_have_count(1)
+        expect(self.page.locator("#journalRows summary strong")).to_have_text("+$25")
+
+    def test_natural_announces_player_and_pays_three_to_two(self):
+        self.deal(["AS", "9D", "KH", "8C"])
+        expect(self.page.locator("#bj-call")).to_be_visible()
+        expect(self.page.locator("#bj-call strong")).to_have_text("You")
+        expect(self.page.locator("#bj-call small")).to_have_text("Pays 3 to 2 · +$37.50")
+        expect(self.page.locator("#bj-live")).to_contain_text("Blackjack")
+        expect(self.page.locator("#roundResult strong")).to_have_text("You won $37.50", timeout=12000)
+        expect(self.page.locator("#bank")).to_have_text("$1,037.50")
+        entry, = self.saved("qc21-history-v1")
+        self.assertEqual((entry["main"], entry["net"], entry["hands"][0]["result"]), (37.5, 37.5, "bj"))
+
+    def test_insurance_cost_uses_only_exposed_cards(self):
+        self.deal(["TS", "AD", "KH", "QC"])
+        self.page.locator("#bInsY").click()
+        expect(self.page.locator("#roundResult strong")).to_have_text("Broke even · $0", timeout=12000)
+
+        # The player can see two tens and one ace. Burn and hole are both unknown.
+        p_ten = (8 * 16 - 2) / (8 * 52 - 3)
+        expected_cost = 12.50 * (1 - 3 * p_ten)
+        report = self.saved("bj-cincy-table")["SH"]
+        self.assertEqual((report["dec"], report["ok"]), (1, 0))
+        self.assertAlmostEqual(report["cost"], expected_cost)
+        entry, = self.saved("qc21-history-v1")
+        self.assertEqual((entry["main"], entry["insurance"], entry["net"]), (-25, 25, 0))
+
+    def touch_drag(self, source, destination, cancel=False):
+        def touch_event(locator, event):
+            box = locator.bounding_box()
+            locator.dispatch_event(event, {
+                "pointerId": 7, "pointerType": "touch", "isPrimary": True,
+                "clientX": box["x"] + box["width"] / 2,
+                "clientY": box["y"] + box["height"] / 2,
+            })
+
+        touch_event(source, "pointerdown")
+        touch_event(destination, "pointermove")
+        expect(self.page.locator(".chip.drag")).to_be_visible()
+        touch_event(destination, "pointercancel" if cancel else "pointerup")
+
+    def test_canceled_chip_drag_preserves_wager_and_refund_survives_reload(self):
+        main = self.page.locator('#seats [data-k="main"]')
+        rack_chip = self.page.locator('#rack [data-v="25"]')
+        rack_chip.tap()
+        expect(self.page.locator("#tableGlance b")).to_have_text("Bet $25")
+        self.page.locator('#rack [data-v="5"]').tap()
+        self.touch_drag(main, rack_chip, cancel=True)
+        expect(self.page.locator("#betv")).to_have_text("$30")
+        expect(self.page.locator("#bank")).to_have_text("$970")
+
+        self.touch_drag(main, rack_chip)
+        expect(self.page.locator("#betv")).to_have_text("$25")
+        self.page.reload()
+        self.page.locator("#hPlay").tap()
+        expect(self.page.locator("#betv")).to_have_text("$25")
+        expect(self.page.locator("#bank")).to_have_text("$975")
+        self.page.locator("#bUndo").tap()
+        expect(self.page.locator("#betv")).to_have_text("$0")
+        expect(self.page.locator("#bank")).to_have_text("$1,000")
