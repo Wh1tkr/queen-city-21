@@ -132,7 +132,6 @@ html[data-g=wait] #acc{display:none}
 .acts .btn{padding:0 4px;line-height:1.1}.btn kbd{display:block;font:500 11px Inter,sans-serif;opacity:.6}
 @media(hover:none){.btn kbd{display:none}}
 .status{color:#f4efe2dd;min-height:46px;display:grid;place-items:center;text-shadow:0 1px 3px #000c}.note{text-shadow:none}#insNote{color:#f4efe2dd;text-shadow:0 1px 3px #000c;text-align:center}
-.pulse{animation:pl .45s 4}@keyframes pl{50%{box-shadow:0 0 0 4px #fff;transform:scale(1.05)}}
 .shuf .box{animation:sh .25s 12}@keyframes sh{50%{transform:translateY(-3px) rotate(-3deg)}}
 .modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:20;padding:calc(10px + var(--it)) calc(12px + var(--ir)) calc(10px + var(--ib)) calc(12px + var(--il))}.modal.open{display:flex}
 .sheet{--st:20px;--sr:20px;--sb:20px;--sl:20px;background:#1d120b;border:1px solid #e3c06b55;border-radius:16px;padding:0 var(--sr) 0 var(--sl);width:min(100%,520px);max-height:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -448,7 +447,7 @@ html.land #bj-call b{font-size:24px}
 html.land #bj-call small{margin-top:2px}
 html.shortm #bj-call{padding:6px 16px}
 html.shortm #bj-call b{font-size:24px}
-@media(prefers-reduced-motion:reduce){.in,.pile,#msg,#toast,.chips{transition:none}.pulse,.shuf .box{animation:none}}
+@media(prefers-reduced-motion:reduce){.in,.pile,#msg,#toast,.chips{transition:none}.shuf .box{animation:none}}
 .xgreet{display:none}
 /* Table rail and round journal */
 .rail-tools{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -624,34 +623,38 @@ html.xmas #home>.holiday-lights{position:absolute;top:var(--it);inset-inline:0}
 @media(prefers-reduced-motion:reduce){
  .holiday-bulb::before,.holiday-bulb::after{display:none;animation:none}}
 /* The controls sample different areas of the same walnut grain. */
-#app footer{--key-shade:rgba(53,26,15,.32);--grain-x:16%;--grain-y:26%;--enamel:#614526}
+#app footer{--wood:#674630;--ink:#fff5df;--grain-x:16%;--grain-y:26%;--enamel:#614526}
 #app footer .grp .btn{
  position:relative;isolation:isolate;box-sizing:border-box;border:1px solid #a17d52;border-radius:10px;
- color:#fff5df;background-color:#59351f;
+ color:var(--ink);background-color:var(--wood);opacity:1;-webkit-tap-highlight-color:transparent;
  background-image:linear-gradient(180deg,#fff2ca28 0%,#fff2ca04 30%,#170b052b 78%,#13090394 100%),
-  linear-gradient(var(--key-shade),var(--key-shade)),url(img/walnut-keys.webp);
- background-size:100% 100%,100% 100%,max(260px,145%) auto;background-position:center,center,var(--grain-x) var(--grain-y);
+  url(img/walnut-keys.webp);background-blend-mode:normal,soft-light;
+ background-size:100% 100%,max(260px,145%) auto;background-position:center,var(--grain-x) var(--grain-y);
  box-shadow:inset 0 1px 0 #ffdda191,inset 0 -2px 1px #2a160f,0 2px 0 #29190f,0 3px 5px #060a08a1;
  text-shadow:0 1px 2px #281406;backdrop-filter:none;-webkit-backdrop-filter:none;
- transition:transform 90ms ease-out,box-shadow 90ms ease-out}
+ transition:none}
 #app footer .grp .btn::before{
  content:"";position:absolute;pointer-events:none;inset:3px;border:1px solid #f3ca8b52;border-bottom-color:#a5815266;
  border-radius:6px}
-#app footer [data-a=hit]{--key-shade:#70401c25;--enamel:#205243;--grain-y:22%}
-#app footer [data-a=stand]{--key-shade:#581d2270;--enamel:#793346;--grain-x:76%;--grain-y:69%}
-#app footer [data-a=double]{--key-shade:#382c2775;--enamel:#74532c;--grain-y:91%}
-#app footer [data-a=split]{--key-shade:#3125236e;--enamel:#414b4a;--grain-x:92%;--grain-y:46%}
-#app footer .grp .btn.pri{--key-shade:#80532036;border-color:#dfb879;--grain-y:62%}
+/* Stable wood finishes identify actions as the table changes phase. */
+#app footer :where([data-a=hit],#bInsN){--wood:#e0af72;--ink:#251709;--enamel:#205243;--grain-y:22%;text-shadow:none}
+#app footer :where([data-a=stand],#bInsY){--wood:#813c35;--enamel:#692535;--grain-x:76%;--grain-y:69%}
+#app footer :where([data-a=double],#bX2){--wood:#694731;--enamel:#6c4c25;--grain-y:91%}
+#app footer :where([data-a=split]){--wood:#454146;--enamel:#414b4a;--grain-x:92%;--grain-y:46%}
+#app footer .grp .btn.pri{--wood:#b8783c;--ink:#1e1109;border-color:#dfb879;--grain-y:62%;text-shadow:none}
+#app footer :where(#bRebet){--wood:#834e34}
+#app footer :where(#bUndo){--wood:#585047}
+#app footer :where(#bClear){--wood:#543831}
 #app footer .grp .btn .ai{
  width:25px;height:25px;border-radius:50%;border:1px solid #e0bb80;color:#ffedc8;
  background:linear-gradient(#ffffff18,transparent 48%,#0003),var(--enamel);
  box-shadow:inset 0 0 0 2px #291e1a66,0 1px 1px #27150bc9;filter:none;text-shadow:none}
 #app footer .grp .btn .ai svg{width:14px;height:14px}
-#app footer .grp .btn kbd{color:#f5e3c6;opacity:.8}
-#app footer .grp .btn:is(:disabled,.na){
- --key-shade:#222622c9;color:#c2bfb4;border-color:#67685b;opacity:1;filter:saturate(.22);box-shadow:inset 0 1px 2px #161911}
-#app footer .grp .btn:is(:disabled,.na)::before{border-color:#a19c8626}
-#app footer .grp .btn:is(:disabled,.na) .ai{background:#343831;color:#b9bcaf;border-color:#737769;box-shadow:none}
+#app footer .grp .btn kbd{color:inherit;opacity:.8}
+#app footer .grp .btn:is(:disabled:not([data-a]),.na){
+ background-color:#363634;color:#c2bfb4;border-color:#67685b;opacity:1;filter:saturate(.22);box-shadow:inset 0 1px 2px #161911}
+#app footer .grp .btn:is(:disabled:not([data-a]),.na)::before{border-color:#a19c8626}
+#app footer .grp .btn:is(:disabled:not([data-a]),.na) .ai{background:#343831;color:#b9bcaf;border-color:#737769;box-shadow:none}
 #app footer .grp .btn:active:not(:disabled):not(.na){
  transform:translateY(2px);box-shadow:inset 0 2px 4px #291609a6,0 1px 0 #21140c;filter:none}
 #app footer .grp .btn:focus-visible{outline:2px solid #fff2c7;outline-offset:2px}
@@ -761,7 +764,7 @@ html:not(.land) #bj-call{min-width:min(68%,265px)}
 #app footer .rail-tools button{border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cdbd975e}
 #app footer .grp .btn{border-radius:8px;letter-spacing:.025em;box-shadow:inset 0 1px #f7deb35c,inset 0 -2px #2e1f13,0 2px 3px #0717118c}
 #app footer .grp .btn::before{border-radius:5px;border-color:#edcf9538}
-#app footer .grp .btn:is(:disabled,.na){box-shadow:inset 0 1px #bcb19f33}
+#app footer .grp .btn:is(:disabled:not([data-a]),.na){box-shadow:inset 0 1px #bcb19f33}
 #app #roundResult{border-width:1px 0;border-radius:0;background:linear-gradient(90deg,transparent,#102d24ed 14% 86%,transparent);box-shadow:none;padding-inline:22px}
 .modal .sheet{background:var(--panel);border-color:var(--rule);box-shadow:0 16px 46px #0007}
 .modal .sheet>h2:first-child{background:var(--panel)}
@@ -833,10 +836,6 @@ html:not(.land) #app #g-bet[data-state=repeat] .row{grid-template-columns:minmax
 html:not(.land) #app #g-bet[data-state=short] .row{grid-template-columns:repeat(2,minmax(44px,.62fr)) minmax(0,1.85fr)}
 html:not(.land) #app #g-bet[data-state=staged] .row{grid-template-columns:repeat(3,minmax(44px,.62fr)) minmax(0,1.85fr)}
 #app #g-bet .row .btn{min-width:0;min-height:44px;font-size:clamp(13px,3.65vw,16px)}
-#app #g-bet .row .btn:not(.pri){color:#eadfc8;background:linear-gradient(180deg,#294138,#163228);border-color:#bba77780;
- box-shadow:inset 0 1px #ece2c12e,0 1px 2px #0a211680;text-shadow:none}
-#app #g-bet .row .btn:not(.pri)::before{display:none}
-#app #g-bet .row .btn:not(.pri):disabled{color:#b6b4a3;opacity:.65}
 html.land #app #g-bet .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 html.land #app #g-bet .row .btn{min-height:44px}
 html.land #app #g-bet .row #bDeal{min-height:44px!important}
@@ -1099,7 +1098,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · Casino table, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · Wood finishes, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2427,7 +2426,7 @@ function openBuy(){const left=buyLeft();$('#m-menu').classList.remove('open');
 $('#buyBtns').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b)return;$('#m-buy').classList.remove('open');buyChips(+b.dataset.buy)};
 $('#bBuy').onclick=()=>buyChips();$('#bBuyMenu').onclick=openBuy;
 $$('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
-$('#bHint').onclick=()=>{const h=hands[active];if(phase!=='player'||!h)return;const ad=advise(h);toast(ad.text);const el=$(`[data-a="${ad.b}"]`);el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
+$('#bHint').onclick=()=>{const h=hands[active];if(phase!=='player'||!h)return;toast(advise(h).text)};
 $('#bInsY').onclick=()=>insurance(true);$('#bInsN').onclick=()=>insurance(false);
 const pt=rows=>`<table class="pt">${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b} to 1</td></tr>`).join('')}</table>`;
 function rulesHTML(){const t=TB;return`<h3>${t.name}</h3><ul>
