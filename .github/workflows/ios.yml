@@ -1,0 +1,125 @@
+name: iPhone simulator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-launch:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Choose an installed iPhone simulator
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          devices = json.loads((Path(os.environ["RUNNER_TEMP"]) / "devices.json").read_text())["devices"]
+          sdk = subprocess.check_output(["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], text=True)
+          sdk_major = int(sdk.split(".")[0])
+          candidates = []
+          for runtime, group in devices.items():
+              match = re.fullmatch(r"com\.apple\.CoreSimulator\.SimRuntime\.iOS-([\d-]+)", runtime)
+              if match:
+                  version = tuple(map(int, match[1].split("-")))
+                  if version[0] > sdk_major:
+                      continue
+                  for device in group:
+                      if device["isAvailable"] and device["name"].startswith("iPhone"):
+                          candidates.append((version, "Pro" in device["name"], device["name"], device["udid"]))
+          if not candidates:
+              raise SystemExit("No available iPhone simulator on this runner")
+          version, _, name, udid = max(candidates)
+          print(f"Using {name} with iOS {'.'.join(map(str, version))}")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"SIMULATOR_ID={udid}\n")
+          PY
+
+      - name: Build the app and Live Activity extension
+        run: |
+          xcodebuild -project ios/QueenCity21.xcodeproj -scheme QueenCity21 \
+            -configuration Debug -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -derivedDataPath "$RUNNER_TEMP/qc-build" build
+
+      - name: Verify the installed game resources and embedded widget
+        run: |
+          python3 - <<'PY'
+          import filecmp
+          import os
+          import plistlib
+          from pathlib import Path
+
+          app = Path(os.environ["RUNNER_TEMP"]) / "qc-build/Build/Products/Debug-iphonesimulator/QueenCity21.app"
+          widget = app / "PlugIns/QueenCityActivity.appex"
+          info = plistlib.loads((app / "Info.plist").read_bytes())
+          extension = plistlib.loads((widget / "Info.plist").read_bytes())
+          assert (app / info["CFBundleExecutable"]).is_file(), "Missing app executable"
+          assert (widget / extension["CFBundleExecutable"]).is_file(), "Missing widget executable"
+          assert extension["CFBundleIdentifier"].startswith(info["CFBundleIdentifier"] + ".")
+          assert info.get("NSSupportsLiveActivities") is True, "Live Activities disabled in app plist"
+          assert extension["NSExtension"]["NSExtensionPointIdentifier"] == "com.apple.widgetkit-extension"
+          # Xcode may optimize the bundle's individual PNG resources.
+          support = [Path("favicon-32.png"), Path("og.jpg"), *Path(".").glob("icon-*.png")]
+          for file in support:
+              assert (app / "Game" / file).stat().st_size > 0, f"Missing game artwork: {file}"
+          assets = [Path("index.html"), Path("manifest.json")]
+          for directory in ["cards", "img", "snd"]:
+              assets.extend(file for file in Path(directory).rglob("*") if file.is_file())
+          for file in assets:
+              copied = app / "Game" / file
+              assert copied.is_file() and filecmp.cmp(file, copied, shallow=False), f"Missing or stale game asset: {file}"
+          print(f"Verified {len(assets)} game assets and the embedded extension")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"APP_BUNDLE={app}\nAPP_ID={info['CFBundleIdentifier']}\n")
+          PY
+
+      - name: Launch the app and verify its game screen
+        run: |
+          xcrun simctl bootstatus "$SIMULATOR_ID" -b
+          xcrun simctl install "$SIMULATOR_ID" "$APP_BUNDLE"
+          xcrun simctl launch "$SIMULATOR_ID" "$APP_ID"
+
+          # Verify that the embedded web game actually rendered inside the native app.
+          cat > "$RUNNER_TEMP/ReadHome.swift" <<'SWIFT'
+          import Foundation
+          import Vision
+
+          let request = VNRecognizeTextRequest()
+          request.recognitionLevel = .accurate
+          request.recognitionLanguages = ["en-US"]
+          let handler = VNImageRequestHandler(url: URL(fileURLWithPath: CommandLine.arguments[1]))
+          try handler.perform([request])
+          let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
+              .joined(separator: " ").lowercased()
+          print(text)
+          exit(text.contains("take a seat") ? 0 : 1)
+          SWIFT
+          xcrun --sdk macosx swiftc "$RUNNER_TEMP/ReadHome.swift" -o "$RUNNER_TEMP/read-home"
+          for attempt in {1..12}; do
+            xcrun simctl io "$SIMULATOR_ID" screenshot "$RUNNER_TEMP/game-screen.png"
+            if "$RUNNER_TEMP/read-home" "$RUNNER_TEMP/game-screen.png"; then exit 0; fi
+            sleep 2
+          done
+          echo "The native app did not show the game's Take a seat button."
+          exit 1
+
+      - name: Save simulator screen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: queen-city-simulator-screen
+          path: ${{ runner.temp }}/game-screen.png
+          if-no-files-found: ignore

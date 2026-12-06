@@ -1,0 +1,502 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B31DE3F88531F3EA728EDBC /* QueenCity21App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB84DE18011BE27E96B868A /* QueenCity21App.swift */; };
+		8B1F1C8E90A696E6EBE85DD6 /* GameWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA30303FD59332DD248A1E6F /* GameWebView.swift */; };
+		F55AE6E4110E9CB016EE0D7D /* GameServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13CDDF1DF0C2B35C87769C8A /* GameServer.swift */; };
+		7833A92F5101533BBBAFC997 /* TableActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E49DFE20B2690D2C5CD2907 /* TableActivityController.swift */; };
+		56011ACD41D402F0F99F4DC9 /* TableActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E39E313137EC675A2C3FAEB /* TableActivityAttributes.swift */; };
+		92570208DC991C5032F65985 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F8DFCF386A761F97CB8D378 /* ActivityKit.framework */; };
+		2891BB040E84B27374B84F18 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9295FA6175414CBA32F44DBF /* AVFoundation.framework */; };
+		18FE71CB9A1FA697E6247B88 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7F54413764689AC8B44176BB /* Network.framework */; };
+		4CC8A1C1FF62795A023114EB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33FA5B7DF9F603A358F776C8 /* SwiftUI.framework */; };
+		A52DB88CA278BE571C73884B /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0614A46E4C52ABB7AE1D8D32 /* WebKit.framework */; };
+		A1C8D5816B085E80FA26291D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CF04BCA0BECDE4283DC12BB /* Assets.xcassets */; };
+		BFBB862BCAD65A13D1C1C55A /* index.html in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 62D4E5E5592AEDAAC4F1C5F4 /* index.html */; };
+		F44AA1B8FE68B66A28963FDB /* cards in Copy Web Game */ = {isa = PBXBuildFile; fileRef = CCD670E7AA61E4EE091D714A /* cards */; };
+		A06B25A9D5AC9FE83FDA18E9 /* img in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 6DAACFEC7EE9FC5195463710 /* img */; };
+		A9BB8CD45DED8E13E2245AE4 /* snd in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 7F57513D52F42BAA5BFEB83B /* snd */; };
+		67BA22A117A379FE3C32C30D /* manifest.json in Copy Web Game */ = {isa = PBXBuildFile; fileRef = CF61DA828E74F093366AD3DA /* manifest.json */; };
+		2574A13E15E2251686AB4C9B /* favicon-32.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 2C0E1881EBED5D557CC32D97 /* favicon-32.png */; };
+		E847B8CDF803ECA424989AA6 /* icon-180.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 418C27AB276EDDE6C8CA85A2 /* icon-180.png */; };
+		E1C71E1A67FA6C7E3AA758AA /* icon-192.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 66B822537BA094FE1365F158 /* icon-192.png */; };
+		E1BA9CCBF0AB89BE86D4E837 /* icon-512.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 5186FC06481EEB4C4F1A363C /* icon-512.png */; };
+		F3EA7C2D21037C6C1E585BD6 /* icon-maskable-512.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 63384EA3B8B95F548842DFCC /* icon-maskable-512.png */; };
+		2B887537917A7D6E82E37D9C /* og.jpg in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 38B85F941A9C8323323003CF /* og.jpg */; };
+		F91DAB6045944B09BB50F123 /* QueenCityActivity.appex in Embed App Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = FC05BF7B69FA4FCA772AB8D1 /* QueenCityActivity.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		9892AFA2FDA74AD09D93BF1B /* QueenCityActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDAB3A4FEBBE51197A764739 /* QueenCityActivity.swift */; };
+		CC58C1FBB505C1453C981AA9 /* TableActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E39E313137EC675A2C3FAEB /* TableActivityAttributes.swift */; };
+		02F4E4C250235572AF2DF759 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F8DFCF386A761F97CB8D378 /* ActivityKit.framework */; };
+		5BD9C0996ACD76244E724714 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33FA5B7DF9F603A358F776C8 /* SwiftUI.framework */; };
+		5CB8F6AACACF713F976DFAAC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3495AD83A58CB025A455518D /* WidgetKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		81B06CFB91D1C9E796AC8A13 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F14D82D84E1BD004E6F7ED1D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D66ED11DA7948C90DA40EB72;
+			remoteInfo = QueenCityActivity;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		363AE5599ABD664062FE62F4 /* Copy Web Game */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFBB862BCAD65A13D1C1C55A /* index.html in Copy Web Game */,
+				F44AA1B8FE68B66A28963FDB /* cards in Copy Web Game */,
+				A06B25A9D5AC9FE83FDA18E9 /* img in Copy Web Game */,
+				A9BB8CD45DED8E13E2245AE4 /* snd in Copy Web Game */,
+				67BA22A117A379FE3C32C30D /* manifest.json in Copy Web Game */,
+				2574A13E15E2251686AB4C9B /* favicon-32.png in Copy Web Game */,
+				E847B8CDF803ECA424989AA6 /* icon-180.png in Copy Web Game */,
+				E1C71E1A67FA6C7E3AA758AA /* icon-192.png in Copy Web Game */,
+				E1BA9CCBF0AB89BE86D4E837 /* icon-512.png in Copy Web Game */,
+				F3EA7C2D21037C6C1E585BD6 /* icon-maskable-512.png in Copy Web Game */,
+				2B887537917A7D6E82E37D9C /* og.jpg in Copy Web Game */,
+			);
+			dstPath = Game;
+			dstSubfolderSpec = 7;
+			name = "Copy Web Game";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		867675160DC5D875EA192772 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F91DAB6045944B09BB50F123 /* QueenCityActivity.appex in Embed App Extensions */,
+			);
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9BB84DE18011BE27E96B868A /* QueenCity21App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueenCity21App.swift; sourceTree = "<group>"; };
+		AA30303FD59332DD248A1E6F /* GameWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameWebView.swift; sourceTree = "<group>"; };
+		13CDDF1DF0C2B35C87769C8A /* GameServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameServer.swift; sourceTree = "<group>"; };
+		4E49DFE20B2690D2C5CD2907 /* TableActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableActivityController.swift; sourceTree = "<group>"; };
+		CDAB3A4FEBBE51197A764739 /* QueenCityActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueenCityActivity.swift; sourceTree = "<group>"; };
+		8E39E313137EC675A2C3FAEB /* TableActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableActivityAttributes.swift; sourceTree = "<group>"; };
+		6CF04BCA0BECDE4283DC12BB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		755F3A06BE1D21659CE86DE0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		52D90F172B9C6466B77FB138 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		62D4E5E5592AEDAAC4F1C5F4 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		CCD670E7AA61E4EE091D714A /* cards */ = {isa = PBXFileReference; lastKnownFileType = folder; path = cards; sourceTree = "<group>"; };
+		6DAACFEC7EE9FC5195463710 /* img */ = {isa = PBXFileReference; lastKnownFileType = folder; path = img; sourceTree = "<group>"; };
+		7F57513D52F42BAA5BFEB83B /* snd */ = {isa = PBXFileReference; lastKnownFileType = folder; path = snd; sourceTree = "<group>"; };
+		CF61DA828E74F093366AD3DA /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		2C0E1881EBED5D557CC32D97 /* favicon-32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = favicon-32.png; sourceTree = "<group>"; };
+		418C27AB276EDDE6C8CA85A2 /* icon-180.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon-180.png; sourceTree = "<group>"; };
+		66B822537BA094FE1365F158 /* icon-192.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon-192.png; sourceTree = "<group>"; };
+		5186FC06481EEB4C4F1A363C /* icon-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon-512.png; sourceTree = "<group>"; };
+		63384EA3B8B95F548842DFCC /* icon-maskable-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon-maskable-512.png; sourceTree = "<group>"; };
+		38B85F941A9C8323323003CF /* og.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = og.jpg; sourceTree = "<group>"; };
+		6F8DFCF386A761F97CB8D378 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/ActivityKit.framework"; sourceTree = SDKROOT; name = ActivityKit.framework; };
+		9295FA6175414CBA32F44DBF /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/AVFoundation.framework"; sourceTree = SDKROOT; name = AVFoundation.framework; };
+		7F54413764689AC8B44176BB /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/Network.framework"; sourceTree = SDKROOT; name = Network.framework; };
+		33FA5B7DF9F603A358F776C8 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/SwiftUI.framework"; sourceTree = SDKROOT; name = SwiftUI.framework; };
+		0614A46E4C52ABB7AE1D8D32 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/WebKit.framework"; sourceTree = SDKROOT; name = WebKit.framework; };
+		3495AD83A58CB025A455518D /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/WidgetKit.framework"; sourceTree = SDKROOT; name = WidgetKit.framework; };
+		2206551A687D90A3F9D1822E /* QueenCity21.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QueenCity21.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC05BF7B69FA4FCA772AB8D1 /* QueenCityActivity.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = QueenCityActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4092C17509E1A8E5A5B88B67 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92570208DC991C5032F65985 /* ActivityKit.framework in Frameworks */,
+				2891BB040E84B27374B84F18 /* AVFoundation.framework in Frameworks */,
+				18FE71CB9A1FA697E6247B88 /* Network.framework in Frameworks */,
+				4CC8A1C1FF62795A023114EB /* SwiftUI.framework in Frameworks */,
+				A52DB88CA278BE571C73884B /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5FED197673A136CE19DC239 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02F4E4C250235572AF2DF759 /* ActivityKit.framework in Frameworks */,
+				5BD9C0996ACD76244E724714 /* SwiftUI.framework in Frameworks */,
+				5CB8F6AACACF713F976DFAAC /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4F1CD937DD84A621D262DB17 /* QueenCity21 */ = {
+			isa = PBXGroup;
+			children = (
+				9BB84DE18011BE27E96B868A /* QueenCity21App.swift */,
+				AA30303FD59332DD248A1E6F /* GameWebView.swift */,
+				13CDDF1DF0C2B35C87769C8A /* GameServer.swift */,
+				4E49DFE20B2690D2C5CD2907 /* TableActivityController.swift */,
+				755F3A06BE1D21659CE86DE0 /* Info.plist */,
+				6CF04BCA0BECDE4283DC12BB /* Assets.xcassets */,
+			);
+			path = QueenCity21;
+			sourceTree = "<group>";
+		};
+		B33A59837D783AFFA59E3DAB /* QueenCityActivity */ = {
+			isa = PBXGroup;
+			children = (
+				CDAB3A4FEBBE51197A764739 /* QueenCityActivity.swift */,
+				52D90F172B9C6466B77FB138 /* Info.plist */,
+			);
+			path = QueenCityActivity;
+			sourceTree = "<group>";
+		};
+		A8CE01336041C38367DB4BB9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				8E39E313137EC675A2C3FAEB /* TableActivityAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C856FBDC0E1842FC3562FEAF /* Web game */ = {
+			isa = PBXGroup;
+			children = (
+				62D4E5E5592AEDAAC4F1C5F4 /* index.html */,
+				CCD670E7AA61E4EE091D714A /* cards */,
+				6DAACFEC7EE9FC5195463710 /* img */,
+				7F57513D52F42BAA5BFEB83B /* snd */,
+				CF61DA828E74F093366AD3DA /* manifest.json */,
+				2C0E1881EBED5D557CC32D97 /* favicon-32.png */,
+				418C27AB276EDDE6C8CA85A2 /* icon-180.png */,
+				66B822537BA094FE1365F158 /* icon-192.png */,
+				5186FC06481EEB4C4F1A363C /* icon-512.png */,
+				63384EA3B8B95F548842DFCC /* icon-maskable-512.png */,
+				38B85F941A9C8323323003CF /* og.jpg */,
+			);
+			name = "Web game";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		354A70A32B166B94AF8B43AB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6F8DFCF386A761F97CB8D378 /* ActivityKit.framework */,
+				9295FA6175414CBA32F44DBF /* AVFoundation.framework */,
+				7F54413764689AC8B44176BB /* Network.framework */,
+				33FA5B7DF9F603A358F776C8 /* SwiftUI.framework */,
+				0614A46E4C52ABB7AE1D8D32 /* WebKit.framework */,
+				3495AD83A58CB025A455518D /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		58D88B13AD458104F477DCEA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2206551A687D90A3F9D1822E /* QueenCity21.app */,
+				FC05BF7B69FA4FCA772AB8D1 /* QueenCityActivity.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A240119F212C76B935DE8C4E /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				4F1CD937DD84A621D262DB17 /* QueenCity21 */,
+				B33A59837D783AFFA59E3DAB /* QueenCityActivity */,
+				A8CE01336041C38367DB4BB9 /* Shared */,
+				C856FBDC0E1842FC3562FEAF /* Web game */,
+				354A70A32B166B94AF8B43AB /* Frameworks */,
+				58D88B13AD458104F477DCEA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D66ED11DA7948C90DA40EB72 /* QueenCityActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 99C116A50D0E1AC29130CBF6 /* Build configuration list for PBXNativeTarget "QueenCityActivity" */;
+			buildPhases = (
+				9EF42F29CAAB56A954DD4870 /* Sources */,
+				B5FED197673A136CE19DC239 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = QueenCityActivity;
+			productName = QueenCityActivity;
+			productReference = FC05BF7B69FA4FCA772AB8D1 /* QueenCityActivity.appex */;
+			productType = com.apple.product-type.app-extension;
+		};
+		E07ACFEB3650FB4A79405DCD /* QueenCity21 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 314B80764191A5408B04DD6A /* Build configuration list for PBXNativeTarget "QueenCity21" */;
+			buildPhases = (
+				B12E351BB35EE66014A63D23 /* Sources */,
+				4092C17509E1A8E5A5B88B67 /* Frameworks */,
+				1E5525E6DE3C8F3D0617132F /* Resources */,
+				363AE5599ABD664062FE62F4 /* Copy Web Game */,
+				867675160DC5D875EA192772 /* Embed App Extensions */,
+			);
+			buildRules = ();
+			dependencies = (
+				F0140BC34748C163A1ABCF07 /* PBXTargetDependency */,
+			);
+			name = QueenCity21;
+			productName = QueenCity21;
+			productReference = 2206551A687D90A3F9D1822E /* QueenCity21.app */;
+			productType = com.apple.product-type.application;
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F14D82D84E1BD004E6F7ED1D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E07ACFEB3650FB4A79405DCD = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
+					D66ED11DA7948C90DA40EB72 = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = AEC4178E81EC0364B592CF62 /* Build configuration list for PBXProject "QueenCity21" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A240119F212C76B935DE8C4E /* Main */;
+			productRefGroup = 58D88B13AD458104F477DCEA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E07ACFEB3650FB4A79405DCD /* QueenCity21 */,
+				D66ED11DA7948C90DA40EB72 /* QueenCityActivity */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1E5525E6DE3C8F3D0617132F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1C8D5816B085E80FA26291D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B12E351BB35EE66014A63D23 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B31DE3F88531F3EA728EDBC /* QueenCity21App.swift in Sources */,
+				8B1F1C8E90A696E6EBE85DD6 /* GameWebView.swift in Sources */,
+				F55AE6E4110E9CB016EE0D7D /* GameServer.swift in Sources */,
+				7833A92F5101533BBBAFC997 /* TableActivityController.swift in Sources */,
+				56011ACD41D402F0F99F4DC9 /* TableActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EF42F29CAAB56A954DD4870 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9892AFA2FDA74AD09D93BF1B /* QueenCityActivity.swift in Sources */,
+				CC58C1FBB505C1453C981AA9 /* TableActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F0140BC34748C163A1ABCF07 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D66ED11DA7948C90DA40EB72 /* QueenCityActivity */;
+			targetProxy = 81B06CFB91D1C9E796AC8A13 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A8C99F45703E8EFF7D937634 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+			};
+			name = Debug;
+		};
+		6DAE130FF38A5EE2278FFF1C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		417E169CBBFCFAA3664C222E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "QueenCityActivity/Info.plist";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wh1tkr.queencity21.TableActivity;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C7AB6F09A5C1F27E335625FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "QueenCityActivity/Info.plist";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wh1tkr.queencity21.TableActivity;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		72024BA90C4BB936F293F074 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "QueenCity21/Info.plist";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wh1tkr.queencity21;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			};
+			name = Debug;
+		};
+		D88B856C7459975FB7656D52 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "QueenCity21/Info.plist";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wh1tkr.queencity21;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AEC4178E81EC0364B592CF62 /* Build configuration list for PBXProject "QueenCity21" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8C99F45703E8EFF7D937634 /* Debug */,
+				6DAE130FF38A5EE2278FFF1C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		99C116A50D0E1AC29130CBF6 /* Build configuration list for PBXNativeTarget "QueenCityActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				417E169CBBFCFAA3664C222E /* Debug */,
+				C7AB6F09A5C1F27E335625FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		314B80764191A5408B04DD6A /* Build configuration list for PBXNativeTarget "QueenCity21" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				72024BA90C4BB936F293F074 /* Debug */,
+				D88B856C7459975FB7656D52 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F14D82D84E1BD004E6F7ED1D /* Project object */;
+}
