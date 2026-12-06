@@ -498,11 +498,11 @@ html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transf
 #tableNav svg{width:17px;height:16px}
 html:not(.land) #table{padding-top:calc(42px + var(--it))}
 html:not(.land) .tray{top:calc(43px + var(--it));scale:.79;transform-origin:top center}
-#tray{width:min(90%,calc(var(--cw)*2.55));margin:2px 0 7px;opacity:.94}
+#tray{width:min(100%,calc(var(--cw)*3.55));margin:2px 0 7px;opacity:.94}
 html.land #tableNav{right:calc(175px + var(--ir));height:30px}
 html.land #table{padding-top:calc(32px + var(--it))}
 html.land .tray{top:calc(32px + var(--it));scale:.72;transform-origin:top center}
-html.land #tray{width:calc(var(--cw)*2.5)}
+html.land #tray{width:min(100%,calc(var(--cw)*3.55))}
 .table-imprint{width:min(88%,500px);height:100%;max-height:114px;position:absolute;inset:0;margin:auto;color:color-mix(in srgb,var(--trim) 74%,#e6debd);opacity:.95;pointer-events:none;overflow:visible}
 .table-imprint .press-lines{stroke-width:1.35;opacity:.95}
 #feltName{font:normal 57px Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:2px;fill:currentColor}
@@ -564,9 +564,9 @@ html.xmas .hact .hbig{color:#fff2db;background:linear-gradient(115deg,#783442,#5
 html.xmas .hact .hmid{background:#1a3028;border-color:#61715a;box-shadow:none}
 html.xmas .hact .hmid i{color:#ebd3a4;background:#15251e;border-color:#9a855e}
 html.xmas #app{--rail:#642d32;--cloth:color-mix(in srgb,var(--felt) 72%,#173c30)}
-html.xmas #tray{width:min(100%,calc(var(--cw)*3.6));height:calc(var(--cw)*.85);aspect-ratio:auto;opacity:1;
- background:url(img/christmas-float.webp) center/contain no-repeat;filter:drop-shadow(0 2px 2px #0b1813b0)}
-html.xmas.shortm #tray,html.xmas.land #tray{height:calc(var(--cw)*.72)}
+/* Crop the foliage at the edges so the actual chip stacks fill the space between the shoe and discard pile. */
+html.xmas #tray{width:min(100%,calc(var(--cw)*4.5));height:auto;aspect-ratio:3.7;overflow:hidden;opacity:1;
+ mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent)}
 html.xmas .table-imprint{color:#e8cf9e}
 .holiday-engraving,html.xmas .imprint-rule{display:none}
 html.xmas .holiday-engraving{display:inline}
@@ -692,9 +692,9 @@ html:not(.land):not(.xmas) #tableNav,html.land:not(.xmas) #tableNav{top:calc(var
 html:not(.land) #app>.holiday-lights{grid-area:1/1}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Empty troughs reveal the actual level of the photographed chip stacks. */
-#tray,html.xmas #tray{display:grid;place-items:center;background:none}
+#tray,html.xmas #tray{display:flex;align-items:center;justify-content:center;background:none}
 .tray-photo{width:100%;aspect-ratio:1000/281;position:relative;background:url(img/rack.webp) center/100% 100%}
-html.xmas .tray-photo{width:auto;height:100%;max-width:100%;aspect-ratio:3;background-image:url(img/christmas-float.webp)}
+html.xmas .tray-photo{flex:none;width:132%;height:auto;aspect-ratio:3;background-image:url(img/christmas-float.webp)}
 .tray-lanes{position:absolute;inset:4% 1.5% 6%;display:flex}
 html.xmas .tray-lanes{inset:26% 22.2% 25%}
 .tray-lanes i{flex:1;position:relative;height:100%}
@@ -971,7 +971,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City clubhouse 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City larger dealer tray 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
