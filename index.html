@@ -445,16 +445,6 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
 #bjfx .ban small{display:inline-block;margin-top:10px;font:800 15px/1 Inter,sans-serif;color:#1b1206;background:linear-gradient(#fff6d6,#e7bd5a);padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px #000b,0 0 0 1px #8f6a25}
 .card.bjglow{animation:bjcard 1.6s ease-out}
 #bjfx .ban em{display:block;font:700 clamp(13px,3.6vw,20px)/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff3cf;text-shadow:0 2px 6px #000;margin-bottom:8px}#bjfx .ban em:empty{display:none}
-/* Christmas blackjack: red, green and gold, a Santa hat on the winning cards, snowflakes, and the lights flash */
-#bjfx.xm .flash{background:radial-gradient(circle at var(--x) var(--y),#ffffffdd,#ff5a5a66 14%,#2fbf7144 30%,#0000 56%);animation-duration:1.5s}
-#bjfx.xm .rays{background:repeating-conic-gradient(#ff3b3b55 0 6deg,#0000 6deg 12deg,#2fd07a55 12deg 18deg,#0000 18deg 24deg,#ffe39a55 24deg 30deg,#0000 30deg 36deg);animation-duration:3.3s}
-#bjfx.xm .ban{animation-duration:3.5s}
-#bjfx.xm .ban::before{background:radial-gradient(closest-side,#3a0508f2,#3a0508b8 55%,#3a050800)}
-#bjfx.xm .ban b{background-image:linear-gradient(100deg,#ff3b3b 0%,#fff 14%,#ff3b3b 28%,#fff 42%,#25c26e 50%,#fff 58%,#ff3b3b 72%,#fff 86%,#ff3b3b 100%);filter:drop-shadow(0 3px 0 #5c0a0f) drop-shadow(0 0 14px #ffd76a) drop-shadow(0 10px 24px #000d)}
-#bjfx.xm .ban em{color:#ffe9a6}
-#bjfx.xm .ban small{color:#fff;background:linear-gradient(#e0343b,#9d1218);box-shadow:0 8px 20px #000b,0 0 0 2px #ffe39a}
-.bjhat{position:absolute;left:calc(var(--cw)*-.3);top:calc(var(--cw)*-.46);width:calc(var(--cw)*.82);z-index:6;transform:rotate(-17deg);filter:drop-shadow(0 4px 5px #0009);animation:bjhat 3.6s cubic-bezier(.3,1.5,.5,1) forwards;pointer-events:none}.bjhat svg{display:block;width:100%}
-@keyframes bjhat{0%{opacity:0;transform:translateY(calc(var(--cw)*-1.2)) rotate(20deg)}14%{opacity:1;transform:translateY(0) rotate(-17deg)}86%{opacity:1;transform:translateY(0) rotate(-17deg)}100%{opacity:0;transform:translateY(-10px) rotate(-17deg)}}
 @keyframes bjflash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 @keyframes bjrays{0%{opacity:0;transform:scale(.4) rotate(0)}15%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:scale(1.1) rotate(40deg)}}
 @keyframes bjban{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}82%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}100%{opacity:0;transform:translate(-50%,-62%) scale(1.08)}}
@@ -462,31 +452,7 @@ html.bjon .print{opacity:.12;transition:opacity .25s}.print{transition:opacity .
 @keyframes bjcard{0%{translate:0 0;filter:none}22%{translate:0 -12px;filter:drop-shadow(0 0 16px #ffd76a) brightness(1.1)}60%{translate:0 -6px;filter:drop-shadow(0 0 10px #ffd76a99)}100%{translate:0 0;filter:none}}
 @media(prefers-reduced-motion:reduce){#bjfx .rays,#bjfx canvas{display:none}#bjfx .ban{animation:bjfade 2.4s forwards}@keyframes bjfade{0%,100%{opacity:0}15%,85%{opacity:1}}}
 @media(prefers-reduced-motion:reduce){.in,.pile,#msg,#toast,.chips{transition:none}.pulse,.shuf .box{animation:none}}
-/* ---------- Christmas: snow, a string of lights, a red armrest and a hat on the home screen, December 1 through January 1 ---------- */
-#xsnow,#xlights,.xhat,.xgreet{display:none}#optXmas[hidden],#xRailNote[hidden]{display:none}
-html.xmas{--rail:#8c1b20!important}
-html.xmas #xsnow{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:16;contain:strict}
-/* each flake falls at its own speed (i), sways side to side as it goes (b), and the whole sky leans with a slow, changing wind (.sky) */
-#xsnow .sky{position:absolute;inset:0 -40px;animation:xwind 17s ease-in-out infinite alternate}
-#xsnow i{position:absolute;top:-16px;animation:xfall linear infinite;will-change:transform}
-#xsnow i b{display:block;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffffffb8 52%,#fff0 72%);animation:xsway ease-in-out infinite alternate;will-change:transform}
-@keyframes xfall{to{transform:translate3d(var(--dx,0),var(--fall,900px),0)}}
-@keyframes xsway{from{transform:translate3d(calc(var(--sw)*-1),0,0) rotate(0)}to{transform:translate3d(var(--sw),0,0) rotate(var(--tw,0deg))}}
-@keyframes xwind{0%{transform:translateX(-22px)}35%{transform:translateX(6px)}60%{transform:translateX(-8px)}100%{transform:translateX(26px)}}
-html.xmas #xlights{display:block;position:absolute;left:0;top:var(--it);width:100%;height:24px;pointer-events:none;z-index:16;overflow:visible}
-#xlights .w{fill:none;stroke:#0d2a17;stroke-width:1.6}#xlights .s{fill:#1c1c1c}#xlights .g{opacity:.5}
-#xlights g{animation:xtw var(--d,2.4s) ease-in-out var(--dl,0s) infinite}
-@keyframes xtw{0%,22%{opacity:1}29%{opacity:.16}37%,58%{opacity:1}66%{opacity:.4}72%{opacity:1}80%{opacity:.22}90%,100%{opacity:1}}
-/* a blackjack sets the whole string flashing */
-#xlights.party g{animation:xflash .36s steps(1) infinite}#xlights.party g:nth-of-type(2n){animation-delay:-.18s}
-@keyframes xflash{0%{opacity:1}50%{opacity:.12}}
-html.xmas .xhat{display:block;position:absolute;left:70px;top:-38px;width:60px;transform:rotate(-16deg);filter:drop-shadow(0 4px 5px #0009);animation:hfade .5s .8s both}
-html.xmas .xgreet{display:flex;align-items:center;gap:9px;margin:0 0 -2px;font:700 14px/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000c;animation:hfade .6s .15s both}
-.xgreet svg{width:15px;height:15px;stroke:#fff;stroke-width:1.7;stroke-linecap:round;fill:none;opacity:.9}
-html.xmas.land .xhat{left:68px;top:-33px;width:52px}html.xmas.land #xlights{height:18px}
-/* the training room is for studying: no snow or lights over the lessons */
-html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not([hidden])) #xlights{display:none}
-@media(prefers-reduced-motion:reduce){html.xmas #xsnow{display:none}#xlights g{animation:none}}
+.xgreet{display:none}
 /* Table rail and round journal */
 .rail-tools,.wager-strip{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
 .rail-tools button,.wager-strip button,#modePick{color:#fff3d4;background:#112b24;border:1px solid #a98851;border-radius:8px;padding:5px 8px;font:600 12px system-ui}
@@ -590,6 +556,49 @@ html.land .wager-strip button{min-height:21px;text-align:left;padding:3px 8px}
 html.land .hud{padding-bottom:8px;border-bottom:1px solid #b6ad8a4a}
 html:not(.land) #table:has(~footer #g-play.on){padding-bottom:calc(var(--active-footer,var(--fh)) + 12px + var(--ib))}
 @media(max-height:490px){html.land #tableNav{height:24px}html.land #tableNav button{min-height:22px;height:22px}html.land .table-imprint{max-height:65px}}
+/* Christmas table. All photographic artwork is clipped to dedicated, text-free boxes. */
+html.xmas{--holiday-art:url(img/christmas-evergreen.webp)}
+html.xmas #home{
+ background:radial-gradient(ellipse at 24% 16%,#3753456b,transparent 58%),linear-gradient(148deg,#142d25,#0b1915 72%);
+ align-items:safe center;justify-content:safe center}
+html.xmas .hwrap{margin:auto}
+html.xmas .hhead{width:100%;gap:8px}
+html.xmas .hart{
+ width:100%;height:auto;aspect-ratio:3/1;margin:0 0 8px;overflow:hidden;border:1px solid #ccb07880;border-radius:4px;
+ background:var(--holiday-art) center/cover no-repeat #15251a;box-shadow:0 7px 20px #07110d70}
+html.xmas .hart>*{display:none}
+html.xmas .xgreet{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;color:#e1c596;font:650 11px/1.3 system-ui;letter-spacing:.16em;text-transform:uppercase}
+html.xmas .xgreet::before,html.xmas .xgreet::after{content:'';width:25px;height:1px;background:#ab8b58}
+html.xmas #homeName{background:none;color:#fff1d8;filter:none;font-family:Georgia,serif;font-weight:500}
+html.xmas .htag,html.xmas .hbank{color:#d1d6c9;text-shadow:none}
+html.xmas .hact .hbig{color:#fff2db;background:linear-gradient(115deg,#783442,#542432);border-color:#ccaf7c;box-shadow:inset 0 1px #f6d5b520,0 3px 9px #08120d90;text-shadow:none}
+html.xmas .hact .hmid{background:#1a3028;border-color:#61715a;box-shadow:none}
+html.xmas .hact .hmid i{color:#ebd3a4;background:#15251e;border-color:#9a855e}
+html.xmas #table{--rail:#642d32;--cloth:color-mix(in srgb,var(--felt) 72%,#173c30)}
+html.xmas #tray{width:min(100%,calc(var(--cw)*3.6));height:calc(var(--cw)*.85);aspect-ratio:auto;opacity:1;
+ background:url(img/christmas-float.webp) center/contain no-repeat;filter:drop-shadow(0 2px 2px #0b1813b0)}
+html.xmas.shortm #tray,html.xmas.land #tray{height:calc(var(--cw)*.72)}
+html.xmas #tableNav{background:linear-gradient(#43212a,#311a21);border-bottom-color:#aa8c60}
+html.xmas footer{background:linear-gradient(150deg,#253b31,#162b23 70%);border-color:#ad916567}
+html.xmas .table-imprint{color:#e8cf9e}
+.holiday-engraving,html.xmas .imprint-rule{display:none}
+html.xmas .holiday-engraving{display:inline}
+html.xmas .sheet{background:linear-gradient(#1c3027,#12241c);border-color:#aa8c696e}
+html.xmas .sheet>h2:first-child{background:#1c3027}
+html.xmas .sheet>.row:last-child{background:linear-gradient(transparent,#14261ff7 12px,#14261f)}
+html.xmas .tile{background:#24392e;border-color:#71806b88}
+html.xmas .tile i{background:#40252a;color:#ecd5ac;border-color:#937b56}
+html.xmas .tile.hero{background:#45212b;color:#fff2d9;border-color:#a38c67;box-shadow:inset 0 1px #ffffff12}
+html.xmas .tile.hero small{color:#e6d9c6}
+html.xmas #msg.bj{background:#46232d;color:#fff1d6;border:1px solid #d9be8e;border-radius:7px;padding:7px 15px;box-shadow:0 3px 12px #0c191580}
+html.xmas #msg.bj>span{background:none;color:#ffedc6;font:600 clamp(18px,4vw,26px)/1.1 Georgia,serif}
+html.xmas #msg.bj small{margin-top:3px;color:#fff0d9}
+html.xmas.land .hwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+html.xmas.land .hart{aspect-ratio:2.6/1}
+html.xmas.shortm:not(.land) .hwrap{gap:12px}
+html.xmas.shortm:not(.land) .hart{max-width:250px;margin-bottom:2px}
+@media(max-width:360px){html.xmas .hmid.new{padding-right:16px}html.xmas .hmid.new em{display:none}}
+@media(prefers-reduced-motion:reduce){html.xmas .hact,html.xmas #homeName,html.xmas .htag{animation:none}html.xmas #msg.bj{transition:none}}
 </style>
 </head>
 <body>
@@ -602,10 +611,9 @@ html:not(.land) #table:has(~footer #g-play.on){padding-bottom:calc(var(--active-
 </defs></svg>
 <div id="sa"></div>
 <div id="root">
-<div id="xsnow" aria-hidden="true"></div><svg id="xlights" aria-hidden="true"></svg>
 <div id="home" hidden><div class="hwrap">
- <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span><svg class="xhat" viewBox="0 0 66 54" aria-hidden="true"><defs><linearGradient id="xhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5343b"/><stop offset="1" stop-color="#9d1218"/></linearGradient></defs><path d="M9 41C10 22 21 6 34 6C46 6 55 14 58 27C53 20 49 18 45 19C47 27 47 34 45 41Z" fill="url(#xhg)"/><rect x="3" y="36" width="46" height="13" rx="6.5" fill="#fff"/><rect x="3" y="43" width="46" height="6" rx="3" fill="#dfe6ec" opacity=".7"/><circle cx="58" cy="30" r="7" fill="#fff"/></svg></div>
-  <p class="xgreet"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6.2L9.4 3.6M12 6.2l2.6-2.6M12 17.8l-2.6 2.6M12 17.8l2.6 2.6"/></svg><span id="xgreetT"></span><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6.2L9.4 3.6M12 6.2l2.6-2.6M12 17.8l-2.6 2.6M12 17.8l2.6 2.6"/></svg></p>
+ <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span></div>
+  <p class="xgreet" id="xgreetT"></p>
   <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Play solo or with friends.</p></div>
  <div class="hact"><label>Table mode <select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
   <div class="hinv" id="homeInv" hidden><small>You’re invited to a table</small><b id="homeCode"></b><button class="btn pri hbig" id="hJoin"><span>Join the table</span></button></div>
@@ -625,7 +633,11 @@ html:not(.land) #table:has(~footer #g-play.on){padding-bottom:calc(var(--active-
   <svg class="table-imprint" viewBox="0 0 620 170" aria-hidden="true">
    <g fill="none" stroke="currentColor" class="press-lines">
     <!-- Suspension bridge engraved above the table name. -->
-    <path d="M43 45H181l20-4h218l20 4h138M93 50h75m284 0h75"/>
+    <path class="imprint-rule" d="M43 45H181l20-4h218l20 4h138M93 50h75m284 0h75"/>
+    <g class="holiday-engraving" stroke-linecap="round"><path d="M197 41h226"/>
+     <g id="engraved-fir"><path d="M55 43q65-4 139 0M77 42l-12-7m15 7-8 6m17-7-14-10m19 10-12 8m18-8-9-8m16 8-12 9m26-9-16-11m23 11-12 9m22-8-12-9m19 9-11 7m22-6-11-8m19 9-10 6"/></g>
+     <use href="#engraved-fir" transform="translate(620 0) scale(-1 1)"/>
+    </g>
     <g stroke-linecap="round" stroke-linejoin="round">
      <path stroke-width="2.6" d="M195 40q31-4 62-25m0 0q54 45 106 0m0 0q31 21 62 25M255 41V10h6v31m98 0V10h6v31M252 10h12m92 0h12"/>
      <path d="M208 38v3m11-7v7m11-12v12m12-19v19m30-16v16m12-10v10m12-6v6m14-5v5m14-6v6m12-10v10m12-16v16m29-19v19m12-12v12m11-7v7m11-3v3"/>
@@ -686,7 +698,7 @@ html:not(.land) #table:has(~footer #g-play.on){padding-bottom:calc(var(--active-
  <label class="opt">Name on the felt<input type="text" id="oName" maxlength="24" autocomplete="off" spellcheck="false"></label>
  <div class="optc"><span>Felt</span><div class="sw" id="swFelt"></div></div>
  <div class="optc"><span>Armrest</span><div class="sw" id="swRail"></div></div>
- <p class="note" id="xRailNote" hidden>The armrest is Christmas red through January 1. To use your own color now, turn off Christmas decorations in Settings.</p>
+ <p class="note" id="xRailNote" hidden>The Christmas table uses an oxblood armrest. Turn off Christmas decorations in Settings to see your selected color.</p>
  <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div>
  <div class="optc"><span>Lettering</span><div class="sw" id="swTrim"></div></div>
  <div class="row" style="margin-top:14px"><button class="btn" id="bSurprise">Surprise me</button><button class="btn" id="bClassic">Classic look</button><button class="btn pri" data-close>Done</button></div>
@@ -770,7 +782,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City bridge table 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City holiday lodge 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1248,40 +1260,34 @@ function fanfare(){if(!P.set.sound||!ac)return;try{if(ac.state!=='running'){cons
  [1046.5,1318.5,1567.98,2093].forEach(f=>tone(f,1.3,{g:.045,at:.42}));
  for(let i=0;i<10;i++)tone(2600+Math.random()*2600,.12,{g:.03,at:.45+i*.07+Math.random()*.03});
 }catch(e){}}
-const XHAT='<svg viewBox="0 0 66 54" aria-hidden="true"><path d="M9 41C10 22 21 6 34 6C46 6 55 14 58 27C53 20 49 18 45 19C47 27 47 34 45 41Z" fill="#d42a31"/><rect x="3" y="36" width="46" height="13" rx="6.5" fill="#fff"/><rect x="3" y="43" width="46" height="6" rx="3" fill="#dfe6ec" opacity=".7"/><circle cx="58" cy="30" r="7" fill="#fff"/></svg>';
-/* sleigh bells, made from short bright bursts */
-function jingle(){if(!P.set.sound||!ac)return;try{for(let i=0;i<11;i++){const at=.1+i*.105+(i%2?.018:0),g=i<8?.2:.2*(11-i)/4;noise(.045,{f:7600+Math.random()*900,q:7,g,at});tone(3050,.1,{g:g*.22,at});tone(4580,.08,{g:g*.16,at});tone(6100,.06,{g:g*.1,at})}}catch(e){}}
-function bjParty(h,sub,o){o=o||{};const X=DE.classList.contains('xmas');
+function bjParty(h,sub,o){o=o||{};
+ if(DE.classList.contains('xmas')){
+  msg('Blackjack!',sub,2300);
+  return;
+ }
  const cs=h&&h.seat&&h.seat.querySelector('.cards');for(const hh of[h].concat(o.more||[])){const c=hh&&hh.seat&&hh.seat.querySelector('.cards');if(!c)continue;
-  c.querySelectorAll('.card').forEach(x=>{x.classList.remove('bjglow');void x.offsetWidth;x.classList.add('bjglow')});
-  if(X){const hat=document.createElement('span');hat.className='bjhat';hat.innerHTML=XHAT;c.append(hat);setTimeout(()=>hat.remove(),3600)}}
+  c.querySelectorAll('.card').forEach(x=>{x.classList.remove('bjglow');void x.offsetWidth;x.classList.add('bjglow')})}
  try{if(!o.who&&navigator.vibrate)navigator.vibrate([30,50,30,50,120])}catch(e){}
- fanfare();if(X){jingle();const xl=$('#xlights');xl.classList.add('party');clearTimeout(bjParty.xl);bjParty.xl=setTimeout(()=>xl.classList.remove('party'),3200)}DE.classList.add('bjon');clearTimeout(bjParty.t);bjParty.t=setTimeout(()=>DE.classList.remove('bjon'),2700);
+ fanfare();DE.classList.add('bjon');clearTimeout(bjParty.t);bjParty.t=setTimeout(()=>DE.classList.remove('bjon'),2700);
  const te=$('#toast');if(te.classList.contains('show')){const tt=te.textContent;te.classList.remove('show');clearTimeout(toast.t);setTimeout(()=>toast(tt),2800)}
  const old=$('#bjfx');if(old)old.remove();
  const W=ROOT.clientWidth||innerWidth,H=ROOT.clientHeight||innerHeight,[x,y]=cs?ctr(cs):[W/2,H*.62];
- const fx=document.createElement('div');fx.id='bjfx';if(X)fx.className='xm';fx.style.setProperty('--x',x+'px');fx.style.setProperty('--y',y+'px');
+ const fx=document.createElement('div');fx.id='bjfx';fx.style.setProperty('--x',x+'px');fx.style.setProperty('--y',y+'px');
  fx.style.setProperty('--by',Math.max(H*.2,Math.min(y-(LAND?95:130),H*.5))+'px');if(LAND)fx.style.setProperty('--bx',x+'px');
  fx.innerHTML='<div class="flash"></div><div class="rays"></div><canvas></canvas><div class="ban"><em></em><b>Blackjack!</b></div>';
- fx.querySelector('em').textContent=X?`${$('#xgreetT').textContent||'Merry Christmas'}${o.who?', '+o.who:''}!`:o.who?`${o.who}!`:'';
+ fx.querySelector('em').textContent=o.who?`${o.who}!`:'';
  if(sub){const s=document.createElement('small');s.textContent=sub;fx.querySelector('.ban').append(s)}
- ROOT.append(fx);setTimeout(()=>fx.remove(),X?3600:3000);if(reduced)return;
+ ROOT.append(fx);setTimeout(()=>fx.remove(),3000);if(reduced)return;
  const cv=fx.querySelector('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
- const COL=X?['#e0262f','#1fa35c','#ffd54a','#ffffff','#b3121f','#0e7a41']:['#ffe08a','#f5c95a','#fff6d0','#d9a33a','#c8102e','#ffffff'],ps=[],sz=Math.max(W,H)/90,LIFE=X?3.4:2.8;
+ const COL=['#ffe08a','#f5c95a','#fff6d0','#d9a33a','#c8102e','#ffffff'],ps=[],sz=Math.max(W,H)/90,LIFE=2.8;
  for(let i=0;i<230;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3,v=(4+Math.random()*10)*sz/5,late=i>=150;
-  ps.push({x,y,dl:late?.45:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:sz*(.6+Math.random()*.7),h:sz*(.3+Math.random()*.4),c:COL[i%COL.length],k:i%5===0?'s':X&&i%7===3?'o':'c',ph:Math.random()*6.28})}
- /* Christmas: a flurry of big snowflakes drifts down across the whole table behind the burst */
- if(X)for(let i=0;i<34;i++)ps.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*1.2,vy:1.2+Math.random()*2.2,r:Math.random()*6.28,vr:(Math.random()-.5)*.06,w:sz*(1.1+Math.random()*1.6),k:'f',ph:Math.random()*6.28})
+  ps.push({x,y,dl:late?.45:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:sz*(.6+Math.random()*.7),h:sz*(.3+Math.random()*.4),c:COL[i%COL.length],k:i%5===0?'s':'c',ph:Math.random()*6.28})}
  for(let i=0;i<9;i++){const a=-Math.PI/2+(Math.random()-.5)*1.4,v=(7+Math.random()*6)*sz/5;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:0,vr:(Math.random()-.5)*.15,w:sz*3.2,k:'chip',im:BJIMG[i%BJIMG.length],ph:Math.random()*6.28})}
  const t0=performance.now(),G=.26*sz/5;
- const flake=(s,lw)=>{g.strokeStyle='#fff';g.lineWidth=lw;g.lineCap='round';g.beginPath();for(let j=0;j<3;j++){const a=j*Math.PI/3,cx=Math.cos(a)*s,cy=Math.sin(a)*s;g.moveTo(-cx,-cy);g.lineTo(cx,cy);
-   for(const e of[-1,1]){const bx=cx*.62*e,by=cy*.62*e;for(const d of[-1,1]){const aa=a+(e<0?Math.PI:0)+d*.7;g.moveTo(bx,by);g.lineTo(bx+Math.cos(aa)*s*.3,by+Math.sin(aa)*s*.3)}}}g.stroke()};
  (function fr(now){const t=(now-t0)/1000;if(t>LIFE||!fx.isConnected)return;g.clearRect(0,0,W,H);const fade=t<LIFE-.7?1:1-(t-(LIFE-.7))/.7;
-  for(const p of ps){if(p.dl&&t<p.dl)continue;if(p.k==='f'){p.x+=p.vx+Math.sin(t*2.2+p.ph)*.9;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=fade*.85;g.translate(p.x,p.y);g.rotate(p.r);flake(p.w,Math.max(1,p.w*.14));g.restore();continue}
+  for(const p of ps){if(p.dl&&t<p.dl)continue;
    p.vy+=G;p.vx*=.982;p.vy*=.982;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=fade;g.translate(p.x,p.y);g.rotate(p.r);
    if(p.k==='chip'){const sy=Math.abs(Math.cos(t*5+p.ph))*.75+.25;g.scale(1,sy);if(p.im.complete&&p.im.naturalWidth)g.drawImage(p.im,-p.w/2,-p.w/2,p.w,p.w)}
-   else if(p.k==='o'){const r=p.w*.5;g.fillStyle=p.c;g.beginPath();g.arc(0,0,r,0,6.29);g.fill();g.fillStyle='#ffffffb0';g.beginPath();g.arc(-r*.3,-r*.3,r*.28,0,6.29);g.fill();g.fillStyle='#e9c46a';g.fillRect(-r*.22,-r*1.3,r*.44,r*.4)}
-   else if(p.k==='s'&&X){flake(p.w*.75*(.7+.3*Math.sin(t*10+p.ph)),Math.max(1,p.w*.16))}
    else if(p.k==='s'){const s=p.w*.7*(.6+.4*Math.sin(t*14+p.ph));g.fillStyle='#fff8dc';g.beginPath();for(let j=0;j<8;j++){const rr=j%2?s*.28:s;g.lineTo(Math.cos(j*Math.PI/4)*rr,Math.sin(j*Math.PI/4)*rr)}g.fill()}
    else{g.scale(1,Math.cos(t*9+p.ph));g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
    g.restore()}
@@ -1804,7 +1810,7 @@ fullUI();
 $$('[data-open]').forEach(b=>b.onclick=()=>{$('#m-menu').classList.remove('open');openM(b.dataset.open)});
 function menuUI(){const left=buyLeft(),tc=P.stash!=null;$('#mBank').textContent=fm(P.bank+sum(bets));$('#mBuyLbl').textContent=tc?'Your own bankroll':'Left to buy today';$('#mLeft').textContent=fm(tc?P.stash:left);$('#mBuySub').textContent=tc?'Not with table chips':left?`${fm(left)} left today`:`More at midnight`}
 $('#bMenu').onclick=()=>{hideMsg();menuUI();openM('m-menu')};
-$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.classList.remove('open')});
+$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('open')});
 function syncCustom(){const c=P.set.custom;$('#customBox').hidden=P.set.table!=='custom';$('#cDecks').value=c.decks;$('#cH17').value=c.h17?1:0;$('#cBj').value=c.bj65?1:0;$('#cDas').value=c.das?1:0;$('#cMin').value=c.min}
 function seatTable(){clearBet();TB=TABLES[P.set.table];R={...TB};last=null;newShoe();showBets();ui();save();
  /* the host moved the table: everyone's bets have to fit the new limits, so everyone bets again */
@@ -1836,25 +1842,14 @@ const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#
  RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
  TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Queen City bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
-/* ---------- Christmas decorations: on by themselves from December 1 through January 1, every year; a switch in Settings turns them off ---------- */
+/* Seasonal appearance follows the saved Christmas setting, December 1 through January 1. */
 function xmasSeason(){const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()===1)}
-function xmasApply(){const ssn=xmasSeason(),on=ssn&&P.set.xmas!==false,sn=$('#xsnow');DE.classList.toggle('xmas',on);
- $('#optXmas').hidden=!ssn;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!on;
- if(!on){sn.innerHTML='';$('#xlights').innerHTML='';delete $('#xlights').dataset.w;return}
+function xmasApply(){
+ const inSeason=xmasSeason(),active=inSeason&&P.set.xmas!==false;
+ DE.classList.toggle('xmas',active);
+ $('#optXmas').hidden=!inSeason;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!active;
  const d=new Date();$('#xgreetT').textContent=d.getMonth()===0?'Happy New Year':d.getDate()>25?'Happy Holidays':'Merry Christmas';
- if(!sn.children.length&&!reduced){const sky=document.createElement('div'),R=Math.random;sky.className='sky';
-  for(let i=0;i<46;i++){const f=document.createElement('i'),b=document.createElement('b'),z=R()*R()*.6+R()*.4,/* depth: 0 far, 1 near */sz=(2+z*5.2).toFixed(1),fall=(19-z*10+R()*4).toFixed(1);
-   f.style.cssText=`left:${(R()*100).toFixed(1)}%;opacity:${(.28+z*.62).toFixed(2)};--dx:${Math.round((R()<.75?1:-1)*(12+R()*70)*(.5+z))}px;animation-duration:${fall}s;animation-delay:-${(R()*fall).toFixed(1)}s`;
-   b.style.cssText=`width:${sz}px;height:${sz}px;--sw:${(5+R()*16+z*10).toFixed(0)}px;--tw:${Math.round(R()*90-45)}deg;animation-duration:${(1.9+R()*2.6).toFixed(2)}s;animation-delay:-${(R()*4).toFixed(1)}s`;f.append(b);sky.append(f)}
-  sn.append(sky)}
- xmasFit()}
-/* the string of lights is drawn to the width of the screen, and the snow falls the height of it */
-function xmasFit(){if(!DE.classList.contains('xmas'))return;const el=$('#xlights'),w=ROOT.clientWidth,h=ROOT.clientHeight;if(!w)return;$('#xsnow').style.setProperty('--fall',(h+24)+'px');
- const k=LAND?.75:1,key=w+'x'+k;if(el.dataset.w===key)return;el.dataset.w=key;
- const W=w/k,n=Math.max(6,Math.round(W/40)),st=W/n,C=['#ff4b4b','#ffd84d','#3df07c','#58b6ff'];let wire='M0 2',b='';
- for(let i=0;i<n;i++){const x=(i+.5)*st;wire+=`Q${x.toFixed(1)} 11 ${((i+1)*st).toFixed(1)} 2`;
-  b+=`<g style="--d:${(1.5+Math.random()*2.6).toFixed(2)}s;--dl:-${(Math.random()*4).toFixed(2)}s"><ellipse class="g" cx="${x.toFixed(1)}" cy="13.4" rx="7" ry="7.6" fill="${C[i%4]}"/><rect class="s" x="${(x-1.8).toFixed(1)}" y="5.9" width="3.6" height="3.2" rx=".8"/><ellipse cx="${x.toFixed(1)}" cy="13.2" rx="3.2" ry="4.5" fill="${C[i%4]}"/><ellipse cx="${(x-1).toFixed(1)}" cy="11.6" rx="1" ry="1.6" fill="#fff" opacity=".8"/></g>`}
- el.setAttribute('viewBox',`0 0 ${W.toFixed(1)} 24`);el.innerHTML=`<path class="w" d="${wire}"/>${b}`}
+}
 $('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
 function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';
@@ -2344,7 +2339,7 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
 window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
-const relayout=()=>{FIXB=keepLift();layout();ui();xmasFit()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
+const relayout=()=>{FIXB=keepLift();layout();ui()};addEventListener('resize',relayout);if(window.visualViewport)visualViewport.addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 if(window.ResizeObserver)new ResizeObserver(()=>{DE.style.setProperty('--active-footer',$('footer').offsetHeight+'px')}).observe($('footer'));
