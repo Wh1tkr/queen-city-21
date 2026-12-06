@@ -39,7 +39,9 @@ class RoundCollectionTests(unittest.TestCase):
         context.route("**/*", self.route)
         self.page = context.new_page()
         self.page.goto(ORIGIN)
-        expect(self.page.locator("#hShareHands")).to_be_checked()
+        expect(self.page.locator("#home .holiday-lights")).to_have_count(0)
+        expect(self.page.locator("#home").get_by_text("Share anonymous hand data")).to_have_count(0)
+        expect(self.page.locator("#oShareHands")).to_be_checked()
         self.page.locator("#hPlay").tap()
 
     def route(self, route):
@@ -228,10 +230,10 @@ class RoundCollectionTests(unittest.TestCase):
         page.locator("#m-set [data-close]").tap()
         page.locator("#bMenu").tap()
         page.locator("#bHome").tap()
-        expect(page.locator("#hShareHands")).not_to_be_checked()
+        expect(page.locator("#oShareHands")).not_to_be_checked()
         self.unavailable = False
         page.reload()
-        expect(page.locator("#hShareHands")).not_to_be_checked()
+        expect(page.locator("#oShareHands")).not_to_be_checked()
         page.locator("#hPlay").tap()
         self.deal(["KS", "9D", "QH", "8C"])
         page.locator('#acts [data-a="stand"]').tap()
@@ -239,9 +241,9 @@ class RoundCollectionTests(unittest.TestCase):
         self.assertEqual(self.deliveries, [])
 
         page.locator("#bMenu").tap()
-        page.locator("#bHome").tap()
-        page.locator("#hShareHands").check()
-        page.locator("#hPlay").tap()
+        page.locator('[data-open="m-set"]').tap()
+        page.locator("#oShareHands").check()
+        page.locator("#m-set [data-close]").tap()
         self.deal(["JS", "9D", "QH", "8C"])
         page.locator('#acts [data-a="stand"]').tap()
         self.wait_until(lambda: bool(self.deliveries), "Expected a newly shared hand after opting in")
