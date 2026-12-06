@@ -126,6 +126,56 @@ class TableTests(unittest.TestCase):
         self.page.locator("#hPlay").tap()
         expect(self.page.locator("#roundResult")).to_be_hidden()
 
+    def enable_ez(self):
+        self.page.evaluate("""() => {
+            const opt = document.querySelector('#oEz');
+            opt.checked = true;
+            opt.dispatchEvent(new Event('change'));
+            __bj.P.set.speed = 4;
+        }""")
+
+    def test_ez_bust_wins_and_restores_after_acceptance(self):
+        self.enable_ez()
+        self.deal(["TS", "6D", "9H", "QC", "TH"])
+        self.page.locator("#ezAmount").fill("5")
+        self.page.locator("#ezYes").tap()
+        expect(self.page.locator('#acts [data-a="stand"]')).to_be_visible()
+        self.page.reload()
+        self.page.locator("#hPlay").tap()
+        self.page.locator('#acts [data-a="stand"]').tap()
+        self.page.wait_for_function("__bj.phase === 'betting'")
+        entry = self.saved("qc21-history-v1")[0]
+        self.assertEqual((entry["ezStake"], entry["ezNet"], entry["risk"], entry["net"]), (5, 5, 30, 30))
+        self.assertEqual(self.saved("bj-cincy")["stats"]["sideNet"], 5)
+
+    def test_ez_bust_rejects_oversize_and_loses_on_standing_dealer(self):
+        self.enable_ez()
+        self.deal(["TS", "6D", "9H", "QC", "5H"])
+        amount = self.page.locator("#ezAmount")
+        amount.fill("26")
+        self.page.locator("#ezYes").tap()
+        expect(self.page.locator("#toast")).to_contain_text("$25")
+        expect(amount).to_be_visible()
+        amount.fill("5")
+        self.page.locator("#ezYes").tap()
+        self.page.locator('#acts [data-a="stand"]').tap()
+        self.page.wait_for_function("__bj.phase === 'betting'")
+        entry = self.saved("qc21-history-v1")[0]
+        self.assertEqual((entry["ezStake"], entry["ezNet"], entry["risk"], entry["net"]), (5, -5, 30, -30))
+
+    def test_ez_bust_returns_stake_with_natural_even_when_buster_wins(self):
+        self.enable_ez()
+        self.page.locator('#seats [data-k="bu"]').tap()
+        self.page.locator('#rack [data-v="5"]').tap()
+        self.page.locator('#seats [data-k="main"]').tap()
+        self.deal(["AS", "6D", "KH", "QC", "TH"])
+        self.page.locator("#ezAmount").fill("3")
+        self.page.locator("#ezYes").tap()
+        self.page.wait_for_function("__bj.phase === 'betting'")
+        entry = self.saved("qc21-history-v1")[0]
+        self.assertEqual((entry["ezStake"], entry["ezNet"], entry["buster"], entry["risk"], entry["net"]),
+                         (3, 0, 10, 33, 47.5))
+
     def test_repeat_can_be_edited_or_dealt_immediately(self):
         self.deal(["TS", "9D", "KH", "9C"])
         self.page.locator('#acts [data-a="stand"]').click()
@@ -187,7 +237,7 @@ class TableTests(unittest.TestCase):
             if bank == 25:
                 expect(self.page.locator("#bDeal")).to_have_text("Deal $25 main only")
                 self.page.locator("#bRebet").tap()
-                self.assertEqual(self.page.evaluate("__bj.bets"), {"main":25,"ll":0,"bu":0})
+                self.assertEqual(self.page.evaluate("__bj.bets"), {"main":25,"ll":0,"bu":0,"tri":0})
                 self.page.locator("#bClear").tap()
             else:
                 expect(self.page.locator("#bDeal")).to_be_hidden()
