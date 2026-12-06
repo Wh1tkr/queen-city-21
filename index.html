@@ -104,7 +104,7 @@ html.land .dz,html.land #seats{position:relative;z-index:1}
 .sa{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 11px Inter,sans-serif;white-space:nowrap;color:var(--ink)}
 .sa.w{color:#1b1206;background:#e3c06b;border-radius:4px;padding:0 4px}.sa.l{color:#f2b5abaa}
 .tgt{box-shadow:0 0 0 3px #ffffffaa,0 0 16px #e3c06b;border-style:solid}
-.noside .sb{display:none}
+.noside .sb,.legacy-table .sb[data-k=tri]{display:none}
 .chip{--c:#c62828;--t:#fff;border-radius:50%;border:0;padding:0;display:inline-grid;place-items:center;font:700 13px Inter,sans-serif;color:var(--t);text-shadow:0 1px 1px #0009;
  background:var(--im) center/100% 100% no-repeat,radial-gradient(circle,var(--c) 0 54%,#ffffff55 55% 60%,var(--c) 61%);box-shadow:0 2px 3px #0009}
 .chip[class*=' c']{color:transparent;text-shadow:none}
@@ -1111,7 +1111,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · Cincinnati side bets, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · Shared table discovery, December 6';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1159,7 +1159,7 @@ function prepResume(){const sn=RESUME;RESUME=null;if(!sn)return;
  catch(e){window.__resumeErr=String(e&&e.stack||e);$('#dhand').innerHTML='';dealer={cards:[]};updDealer();$('#seats').innerHTML='';$('#seats').append(mkSeat(true));seatsClass();hands=[];ME.hands=hands;others().forEach(resetOpp);
   P.bank=sn.roundStart;phase='betting';busy=false;SNAP=null;showBets();ui();save()}}
 function startResume(){if(!PEND)return false;const f=PEND;PEND=null;f();return true}
-const sum=o=>o.main+o.ll+o.bu+(o.tri||0), cap=k=>k==='main'?TB.max:TB.smax;
+const sum=o=>o.main+o.ll+o.bu+(o.tri||0), cap=k=>k==='main'?TB.max:k==='tri'&&NET.legacy?0:TB.smax;
 const save=(roundCheckpoint=false)=>{
  try{
   if(canTbl()&&phase!=='betting'&&!roundCheckpoint){
@@ -1614,7 +1614,7 @@ function sideSpot(s,k,v,tag,cls){const b=s&&s.querySelector(`.sb[data-k="${k}"]`
 const seat0=()=>$('#seats .seat');
 function showBets(){const s=seat0();spot(s,bets.main,0,wagerBag('main',bets.main));SIDE.forEach(k=>sideSpot(s,k,bets[k]));markTarget();netBets()}
 function betTip(){if(!P.set.count||P.set.quiz)return'';const tc=tcNow();return tc>=2?` · <b class="up">TC ${sg(tc)}: raise your bet</b>`:tc<=-1?` · <b class="dn">TC ${sg(tc)}: bet the minimum</b>`:''}
-function markTarget(){if(!P.set.side)target='main';$$('#seats [data-k]').forEach(b=>{
+function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main';$$('#seats [data-k]').forEach(b=>{
   const k=b.dataset.k,selected=phase==='betting'&&k===target;
   b.classList.toggle('tgt',selected);
   if(phase==='betting'){b.setAttribute('aria-pressed',String(selected));b.setAttribute('aria-label',BK[k]+', '+fm(bets[k]))}
@@ -2560,12 +2560,12 @@ function openM(id){const m=$('#'+id);
 const NET={on:false,host:false,client:false,code:'',peer:null,hc:null,conns:new Map(),Q:{act:[],ins:[],ez:[]},W:{act:[],ins:[],ez:[]},waits:new Map(),
  ready:new Map(),left:new Map(),early:new Map(),readyMe:false,sid:-1,rn:0,dead:null,lost:0,pend:[],rounds:[],pendRoster:null,timer:0,status:'',err:'',bt:0,leaveAfter:false};
 // Version the room namespace so older clients cannot settle new side wagers with different rules.
-const PEER_JS=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'],PFX='qc21-v3-',CODEAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const PEER_JS=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'],PFX='qc21-v3-',OLD_PFX='qc21-',CODEAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 /* Relay (TURN) servers. Most cell networks won't let two phones talk to each other directly, so the connection has
    to be relayed. Paste a free Metered.ca app name and API key here to use their relay; otherwise PeerJS's own
    free relay is used, which is often busy or down. */
 const TURN={app:'',key:''};
-const ICE_BASE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];
+const ICE_BASE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478','turn:eu-0.turn.peerjs.com:3478?transport=tcp','turn:us-0.turn.peerjs.com:3478?transport=tcp'],username:'peerjs',credential:'peerjsp'}];
 let iceP=null;
 function iceServers(){if(iceP)return iceP;if(!TURN.app||!TURN.key)return iceP=Promise.resolve(ICE_BASE);
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
@@ -2639,7 +2639,7 @@ function syncRoster(list){
 async function startHost(){if(NET.on||NET.busy)return;if(phase!=='betting'||busy)return setPlay('Finish this hand first.');NET.busy=true;setPlay('Opening your table…');
  let opts;try{await loadPeer();opts=await peerOpts()}catch(e){NET.busy=false;return setPlay(LOADERR)}
  const go=tries=>{const code=mkCode(),peer=new Peer(PFX+code,opts);
-  peer.on('open',()=>{if(NET.on){NET.sigTries=0;return}/* back on the server after a reconnect: same code */
+  peer.on('open',()=>{if(NET.on){NET.sigTries=0;renderPlay();return}/* back on the server after a reconnect: same code */
    NET.busy=false;lastResultId=null;$('#roundResult').hidden=true;soloFloat=dealerFloat;dealerFloat=openingFloat();renderFloat();NET.left=new Map();dealerRounds.clear();wakeOn();Object.assign(NET,{on:true,host:true,client:false,peer,code,err:'',sigTries:0,tick:Date.now(),stake:STAKES.includes(+P.set.stake)?+P.set.stake:2500});ME.id='host';NET.readyMe=false;if(!P.set.mpOwn){clearBet();useTableChips(NET.stake)}renderPlay();markTarget();ui();toast(`Your table is open. Table code ${code}.`)});
   peer.on('error',e=>{if(NET.on)return;/* once the table is open, the reconnect below handles server trouble; the code never changes */
    if(e.type==='unavailable-id'&&tries<4){peer.destroy();go(tries+1);return}
@@ -2647,14 +2647,14 @@ async function startHost(){if(NET.on||NET.busy)return;if(phase!=='betting'||busy
   peer.on('connection',c=>{const gone=()=>{if(NET.conns.get(c.peer)!==c)return;/* a friend's earlier try that never got through is not a goodbye */
     const p=PLS.find(x=>x.id===c.peer)||NET.pend.find(x=>x.id===c.peer);if(p)awayNow(p)};
    c.on('data',d=>hostRecv(c,d));c.on('close',gone);c.on('error',gone)});
-  peer.on('disconnected',()=>sigRetry(peer))};
+  peer.on('disconnected',()=>{if(NET.host&&NET.peer===peer){renderPlay();sigRetry(peer)}})};
  go(0)}
 /* The host's table code only works while the host's phone is signed in to the PeerJS server, which is how friends
    find the table. Phones drop that link whenever the game goes to the background (to text the code, say),
    so the host keeps signing back in with the same code, and refreshes the link on coming back to the game. */
 function sigRetry(peer,now){if(!NET.host||NET.peer!==peer||peer.destroyed||!peer.disconnected)return;clearTimeout(NET.sigT);
  NET.sigT=setTimeout(()=>{NET.sigT=0;if(NET.host&&NET.peer===peer&&!peer.destroyed&&peer.disconnected){NET.sigTries=(NET.sigTries||0)+1;try{peer.reconnect()}catch(e){}}},now?0:Math.min(10000,600*2**Math.min(NET.sigTries||0,5)))}
-function sigRefresh(){const p=NET.peer;if(!NET.host||!p||p.destroyed)return;NET.sigTries=0;if(p.disconnected)sigRetry(p,true);else try{p.disconnect()}catch(e){}}
+function sigRefresh(){const p=NET.peer;if(!NET.host||!p||p.destroyed)return;NET.sigTries=0;if(p.disconnected)sigRetry(p,true)}
 let hidAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(Date.now()-hidAt>2000)sigRefresh()});
 addEventListener('online',sigRefresh);addEventListener('pageshow',e=>{if(e.persisted)sigRefresh()});
@@ -2719,35 +2719,58 @@ function checkReady(force){if(!NET.host||phase!=='betting'||busy||!NET.readyMe)r
 async function joinTable(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return setPlay('A table code is 5 letters and numbers.');
  if(NET.on||NET.busy)return;if(phase!=='betting'||busy)return setPlay('Finish this hand first.');NET.busy=true;setPlay('Finding the table…');
  let opts;try{await loadPeer();opts=await peerOpts()}catch(e){NET.busy=false;return setPlay(LOADERR)}
- /* Keep looking for about 40 seconds: the host's phone may be away from the game for a moment (texting the code),
-    and the first try through a relay can be slow. */
- const peer=new Peer(opts),until=Date.now()+40000;let to=0,rt=0,c=null,seen=false,done=false;NET.peer=peer;
- const live=()=>!done&&!NET.on&&!peer.destroyed&&NET.peer===peer;
- const fail=t=>{if(done)return;done=true;clearTimeout(to);clearTimeout(rt);NET.busy=false;if(!NET.on){setPlay(t);if(NET.peer===peer)NET.peer=NET.hc=null;try{peer.destroy()}catch(e){}}};
- const giveUp=()=>fail(seen?`Found table ${code}, but couldn't connect to it. Some cell networks block this: try again, or put both phones on Wi-Fi.`
-  :`No table found with code ${code}. Check the code and make sure both phones have the current game open.`);
- const retry=()=>{if(!live())return;clearTimeout(to);clearTimeout(rt);if(Date.now()>until)return giveUp();
-  setPlay(seen?`Connecting to table ${code}…`:`Looking for table ${code}… Make sure your friend has the game open on their screen.`);rt=setTimeout(attempt,2000)};
- const attempt=()=>{if(!live())return;if(peer.disconnected){try{peer.reconnect()}catch(e){}return}
-  if(c){const o=c;c=null;try{o.close()}catch(e){}}
-  const k=c=peer.connect(PFX+code,{reliable:true});NET.hc=k;clearTimeout(to);to=setTimeout(()=>{if(c===k&&!k.open)retry();else if(c===k)fail(`Table ${code} didn't answer. Try again.`)},12000);
-  k.on('open',()=>{if(c!==k)return;seen=true;k.send({t:'hello',cid:CID,name:myName(),own:!!P.set.mpOwn,bank:P.bank+sum(bets),v:3})});
-  k.on('data',d=>{if(c!==k)return;clearTimeout(to);clientRecv(d)});
-  k.on('error',()=>{if(c===k&&!NET.client){seen=true;retry()}});
-  k.on('close',()=>{if(c!==k)return;if(NET.client){if(NET.hc===k)linkLost()}else if(live())retry()})};
- peer.on('open',()=>{if(live())attempt()});setTimeout(()=>{if(live())giveUp()},54000);
- peer.on('disconnected',()=>{if(live())setTimeout(()=>{if(live()&&peer.disconnected)try{peer.reconnect()}catch(e){}},1000)});
- peer.on('error',e=>{if(NET.client){if(NET.peer!==peer||NET.lost||e.type==='network'||e.type==='disconnected'||e.type==='peer-unavailable')return;toast('Connection problem: '+e.type);return}
-  if(done)return;if(e.type==='peer-unavailable')return retry();
-  if(peer.destroyed)return fail(`Couldn't reach the game server (${e.type}). Check your connection and try again.`);
-  if(Date.now()>until)giveUp()})}
+ // A bare code can belong to either rules version. Probe both without waiting for a
+ // missing address to expire on the signaling server. An invite pins its own version.
+ const peer=new Peer(opts),probes=new Map(),timers=new Set();NET.peer=peer;
+ const prefixes=NET.inviteCode===code?[PFX]:[PFX,OLD_PFX];
+ let selected=null,finished=false,answered=false;
+ const live=()=>!finished&&NET.peer===peer&&!peer.destroyed&&!NET.on;
+ const later=(fn,ms)=>{const t=setTimeout(()=>{timers.delete(t);fn()},ms);timers.add(t);return t};
+ const closeProbe=k=>{if(probes.get(k.peer)===k)probes.delete(k.peer);try{k.close()}catch(e){}};
+ const finish=()=>{finished=true;for(const t of timers)clearTimeout(t);timers.clear()};
+ const fail=message=>{if(finished||NET.peer!==peer)return;finish();NET.peer=NET.hc=null;NET.busy=false;peer.destroy();setPlay(message)};
+ const probe=prefix=>{
+  if(!live()||selected||!peer.open||probes.has(prefix+code))return;
+  const k=peer.connect(prefix+code,{reliable:true});if(!k)return;
+  probes.set(k.peer,k);
+  const retry=()=>{if(!live()||probes.get(k.peer)!==k)return;
+   answered=answered||!!k.peerConnection?.remoteDescription;
+   if(selected===k){selected=null;NET.hc=null}
+   closeProbe(k);later(startProbes,1200)};
+  k.on('open',()=>{if(!live()||probes.get(k.peer)!==k||selected)return;
+   selected=k;answered=true;NET.hc=k;
+   for(const other of probes.values())if(other!==k)closeProbe(other);
+   setPlay('Table found. Joining…');
+   k.send({t:'hello',cid:CID,name:myName(),own:!!P.set.mpOwn,bank:P.bank+sum(bets),v:prefix===PFX?3:2})});
+  k.on('data',d=>{if(NET.hc!==k||NET.peer!==peer)return;
+   if(!finished){if(d?.t!=='welcome'&&d?.t!=='full')return;
+    finish();if(d.t==='welcome'){NET.legacy=prefix===OLD_PFX;DE.classList.toggle('legacy-table',NET.legacy)}}
+   clientRecv(d)});
+  k.on('error',retry);
+  k.on('close',()=>{if(NET.client&&NET.hc===k)linkLost();else retry()});
+  // Give a host that answered the full join window for ICE to establish its route.
+  later(()=>{if(probes.get(k.peer)!==k||!live())return;
+   if(k.peerConnection?.remoteDescription){answered=true;setPlay('Table found. Connecting the two devices…')}
+   else retry()},14500)
+ };
+ const startProbes=()=>{if(!live())return;
+  probe(prefixes[0]);if(prefixes.length>1)later(()=>probe(OLD_PFX),1000)};
+ peer.on('open',startProbes);
+ peer.on('disconnected',()=>{if(live())later(()=>{if(live()&&peer.disconnected)try{peer.reconnect()}catch(e){}},500)});
+ peer.on('error',e=>{if(!live()){if(!finished&&NET.peer===peer&&peer.destroyed)fail('Could not reach the table service. Try joining again.');return}
+  if(e.type==='peer-unavailable'){const id=String(e.message).split(' ').pop(),k=probes.get(id);
+   if(k&&!k.open){closeProbe(k);later(startProbes,1500)}return}
+  if(e.type==='server-error'||e.type==='socket-error')fail('Could not reach the table service. Try joining again.')});
+ later(()=>{if(!finished)fail(answered||[...probes.values()].some(k=>k.peerConnection?.remoteDescription)
+  ?'The host was found, but the connection between the two devices did not finish.'
+  :peer.open?'No open table answered to '+code+'. Ask the host for their current invite link.':'Could not reach the table service. Try joining again.')},42000)}
 /* The link to the host dropped. Keep the seat, keep the chips, and keep trying on a fresh connection. */
 function linkLost(){if(!NET.client||NET.lost)return;NET.lost=Date.now();NET.status='Reconnecting to the table';markTarget();toast('Lost the connection to the table. Reconnecting…');relink()}
 function relink(){clearTimeout(NET.rlT);if(!NET.client||!NET.lost)return;const peer=NET.peer;
  if(!peer||peer.destroyed||Date.now()-NET.lost>GIVEUP_MS){NET.lost=0;return leaveNet(true,'Lost the connection to the table. Your chips are safe: join again with the same code.')}
  NET.rlT=setTimeout(relink,5000);if(peer.disconnected){try{peer.reconnect()}catch(e){}return}if(!peer.open)return;
- const old=NET.hc,k=peer.connect(PFX+NET.code,{reliable:true});NET.hc=k;try{old&&old.close()}catch(e){}
- k.on('open',()=>{if(NET.hc===k)try{k.send({t:'hello',re:1,activeRn:roundP||phase!=='betting'?NET.rn:null,lastRn:NET.rn,ready:NET.readyMe,cid:CID,name:myName(),own:P.stash==null,bank:P.bank+sum(bets),v:3})}catch(e){}});
+ const old=NET.hc,k=peer.connect((NET.legacy?OLD_PFX:PFX)+NET.code,{reliable:true});NET.hc=k;try{old&&old.close()}catch(e){}
+ k.on('open',()=>{if(NET.hc===k)try{k.send({t:'hello',re:1,activeRn:roundP||phase!=='betting'?NET.rn:null,lastRn:NET.rn,ready:NET.readyMe,cid:CID,name:myName(),own:P.stash==null,bank:P.bank+sum(bets),v:NET.legacy?2:3})}catch(e){}});
  k.on('data',d=>{if(NET.hc===k)clientRecv(d)});k.on('error',()=>{});
  k.on('close',()=>{if(NET.hc===k&&NET.client&&!NET.lost)linkLost()})}
 function relinked(d){clearTimeout(NET.rlT);NET.lost=0;NET.heard=Date.now();NET.hostBusy=!!d.mid;
@@ -2806,7 +2829,7 @@ function netAfterRound(){/* ready, but the hand was dealt without this phone: st
 function leaveNet(fromHost,why){if(!NET.on&&!NET.peer)return;clearTimeout(NET.bt);const wasClient=NET.client;clearTimeout(NET.rlT);wakeOff();if(wasClient&&(roundP||phase!=='betting'))NET.abort=true;
  try{if(NET.client&&!fromHost)netSend({t:'bye'});if(NET.host)bcast({t:'end'})}catch(e){}
  const pr=NET.peer;setTimeout(()=>{try{pr&&pr.destroy()}catch(e){}},400);clearTimeout(NET.timer);
- Object.assign(NET,{on:false,host:false,client:false,peer:null,hc:null,code:'',readyMe:false,status:'',busy:false,lost:0,dead:null,rounds:[],pendRoster:null,wasClient});NET.conns.clear();NET.ready.clear();NET.pend=[];netAbort();
+ DE.classList.remove('legacy-table');Object.assign(NET,{on:false,host:false,client:false,legacy:false,peer:null,hc:null,code:'',readyMe:false,status:'',busy:false,lost:0,dead:null,rounds:[],pendRoster:null,wasClient});NET.conns.clear();NET.ready.clear();NET.pend=[];netAbort();
  NET.why=fromHost?(why||'The host closed the table.'):'';if(fromHost)toast(NET.why);
  if(busy||phase!=='betting'||roundP){NET.leaveAfter=true;return}backToSolo()}
 function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=NET.wasClient;NET.wasClient=false;if(soloFloat){dealerFloat=soloFloat;soloFloat=null;renderFloat()}ME.id='me';ME.seat=2;PLS=[ME];restoreOwn();
@@ -2815,13 +2838,13 @@ function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=N
 /* ---------- the Players sheet ---------- */
 const LOADERR='Playing with friends needs the web version of the game. Open wh1tkr.github.io/queen-city-21 in Safari or Chrome and try again from there.';
 function setPlay(t){NET.err=t;renderPlay()}
-function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code}
+function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code+'&room=3'}
 function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';const box=$('#mpBox');if(!box)return;const lock=phase!=='betting'||busy;
  const who=p=>p.kind==='bot'?'computer':p===ME?(NET.host?'host':'you'):(NET.client&&p.id==='host'?'host':'friend'),src=p=>p.kind==='bot'?'':(p===ME?P.stash==null:p.own)?' · own bankroll':' · table chips';
  const list=()=>`<ul class="plist">${[...PLS].sort(bySeat).map(p=>`<li><i style="--a:${esc(p===ME?'#b8860b':p.color)}"></i>${esc(p===ME?myName()+' (you)':p.name)}<span>${fm(p===ME?P.bank+sum(bets):p.bank)}${who(p)==='computer'?' · computer':src(p)}</span></li>`).join('')}${NET.pend.map(p=>`<li><i style="--a:${esc(p.color)}"></i>${esc(p.name)}<span>sits down next hand</span></li>`).join('')}</ul>`;
  let h='';
- if(NET.host)h=`<p class="code">Table code <b>${NET.code}</b></p><p class="note">Everyone who takes table chips starts with <b>${fm(NET.stake)}</b>. Friends open the game, tap Menu → Players, and enter this code, or use the invite link.</p>
-  <div class="row"><button class="btn pri" id="bInvite">Send invite link</button><button class="btn" id="bCloseT"${lock?' disabled':''}>Close table</button></div>${list()}`;
+ if(NET.host)h=`<p class="code">Table code <b>${NET.code}</b></p><p class="note">${NET.peer?.disconnected?'Reconnecting. Friends can join again when this message clears. ':''}Everyone who takes table chips starts with <b>${fm(NET.stake)}</b>. Friends open the game, tap Menu → Players, and enter this code, or use the invite link.</p>
+  <div class="row"><button class="btn pri" id="bInvite"${NET.peer?.disconnected?' disabled':''}>Send invite link</button><button class="btn" id="bCloseT"${lock?' disabled':''}>Close table</button></div>${list()}`;
  else if(NET.client)h=`<p class="code">At ${esc(NET.hostName)}'s table · <b>${NET.code}</b></p><p class="note">${P.stash!=null?`Playing ${fm(NET.stake)} in table chips. Your own bankroll of ${fm(P.stash)} is set aside until you leave.`:'Playing from your own bankroll.'}</p>${list()}<div class="row"><button class="btn" id="bLeaveT"${lock?' disabled':''}>Leave table</button></div>`;
  else h=`<label class="opt">Your name at the table<input type="text" id="oPName" maxlength="14" autocomplete="nickname" spellcheck="false" value="${esc(P.set.pname||'')}" placeholder="Player"></label>
   <p class="lbl">Chips at a shared table</p><div class="seg" id="segOwn"><button data-own="0" class="${P.set.mpOwn?'':'on'}">Table chips<small>Same for everyone</small></button><button data-own="1" class="${P.set.mpOwn?'on':''}">My bankroll<small>${fm(P.bank+sum(bets))}</small></button></div>
@@ -3487,9 +3510,11 @@ async function checkUpdate(force){if(nativeTable)return;if(UPD.ready)return tryU
  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
 function tryUpdate(){if(!UPD.ready)return;let tried='',tried2='';try{tried=sessionStorage.getItem('qc21-upd')||'';tried2=sessionStorage.getItem('qc21-upd2')||''}catch(e){}if(tried===UPD.ready&&tried2===UPD.ready)return;
  if(NET.on){if(!UPD.told){UPD.told=true;toast('A newer version of the game is ready. It loads when you leave this table.')}return}
- if(phase!=='betting'||busy||!$('#train').hidden||$('.modal.open'))return;
+ if(phase!=='betting'||busy||NET.busy||!$('#train').hidden||$('.modal.open'))return;
  /* first a plain reload; if that still brought back the old copy (a cached page), ask for it under a fresh address, once */
- const again=tried===UPD.ready;try{sessionStorage.setItem(again?'qc21-upd2':'qc21-upd',UPD.ready)}catch(e){return}save();toast('Getting the latest version…');setTimeout(()=>again?location.replace(location.pathname+'?u='+Date.now()):location.reload(),700)}
+ const again=tried===UPD.ready;try{sessionStorage.setItem(again?'qc21-upd2':'qc21-upd',UPD.ready)}catch(e){return}save();toast('Getting the latest version…');setTimeout(()=>{if(NET.on||NET.busy||busy||phase!=='betting')return;
+  if(NET.joinCode){const q=new URLSearchParams({join:NET.joinCode,u:String(Date.now())});if(NET.inviteCode===NET.joinCode)q.set('room','3');location.replace(location.pathname+'?'+q)}
+  else if(again)location.replace(location.pathname+'?u='+Date.now());else location.reload()},700)}
 setTimeout(()=>checkUpdate(true),2500);setInterval(()=>{if(!document.hidden)checkUpdate()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(Date.now()-UPD.at>30000)});addEventListener('pageshow',e=>{if(e.persisted)checkUpdate(true)});
 $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');showHome()};
@@ -3543,7 +3568,7 @@ for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListene
 
 const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);seatBots();placeOpps();layout();prepResume();
-if(JOIN){NET.joinCode=JOIN;history.replaceState(null,'',location.pathname)}else if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname);
+if(JOIN){NET.joinCode=JOIN;if(new URLSearchParams(location.search).get('room')==='3')NET.inviteCode=JOIN;history.replaceState(null,'',location.pathname)}else if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname);
 if(!window.__noHome)showHome();
 else if(PEND)startResume();
 else if(JOIN)setTimeout(()=>{openM('m-play');toast('Enter your name, then tap Join.')},80)
