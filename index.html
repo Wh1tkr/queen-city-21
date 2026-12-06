@@ -492,6 +492,22 @@ html.xmas.land .xhat{left:68px;top:-33px;width:52px}html.xmas.land #xlights{heig
 /* the training room is for studying: no snow or lights over the lessons */
 html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not([hidden])) #xlights{display:none}
 @media(prefers-reduced-motion:reduce){html.xmas #xsnow{display:none}#xlights g{animation:none}}
+/* Table rail and round journal */
+.rail-tools,.wager-strip{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
+.rail-tools button,.wager-strip button,#modePick{color:#fff3d4;background:#112b24;border:1px solid #a98851;border-radius:8px;padding:5px 8px;font:600 12px system-ui}
+.wager-strip button[aria-pressed=true]{background:#f4d99d;color:#18251c}
+.rail-tools button:disabled{opacity:.45}.rail-tools{margin:3px 0}
+html.land footer{background:linear-gradient(135deg,#122e27f7,#091d19f7);border:1px solid #927548;border-radius:16px;padding:8px;box-sizing:border-box}
+#journalRows details{border-top:1px solid #bdab84;padding:10px 0}#journalRows summary{cursor:pointer;font-weight:700}#journalRows p{margin:6px 0}
+#journalRows button,#replayBox button{margin:4px}#replayBox{padding:12px;background:#17372e;color:#fff;border-radius:10px;margin:10px 0}
+#splitLabel{color:#fff4cd;font-weight:700;text-align:center}#modePick{margin:6px auto}
+html:not(.land) .print{opacity:.76}
+html.narrow #acts .btn{grid-column:span 3}
+#table{background-image:radial-gradient(ellipse at 50% 38%,#e6c68c10,transparent 55%),radial-gradient(ellipse at center,transparent 30%,#03181088),linear-gradient(#07281f42,#07281f42),url(img/felt-n.webp),linear-gradient(var(--felt),var(--felt)),linear-gradient(var(--rail),var(--rail));background-blend-mode:normal,normal,normal,soft-light,normal,normal;background-clip:padding-box,padding-box,padding-box,padding-box,padding-box,border-box}
+html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transform:none;margin-left:3px}
+.rail-tools [hidden]{display:none!important}
+#bInsY,#bInsN{--ac:#b5a373}
+@media(max-height:570px){.rail-tools button,.wager-strip button{padding:3px 5px}}
 </style>
 </head>
 <body>
@@ -508,8 +524,8 @@ html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not(
 <div id="home" hidden><div class="hwrap">
  <div class="hhead"><div class="hart" aria-hidden="true"><img class="hc hc1" src="cards/AS.webp" alt=""><img class="hc hc2" src="cards/KH.webp" alt=""><span class="hst"><img src="img/c25.webp" alt=""><img src="img/c25.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c100.webp" alt=""><img src="img/c500.webp" alt=""></span><svg class="xhat" viewBox="0 0 66 54" aria-hidden="true"><defs><linearGradient id="xhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5343b"/><stop offset="1" stop-color="#9d1218"/></linearGradient></defs><path d="M9 41C10 22 21 6 34 6C46 6 55 14 58 27C53 20 49 18 45 19C47 27 47 34 45 41Z" fill="url(#xhg)"/><rect x="3" y="36" width="46" height="13" rx="6.5" fill="#fff"/><rect x="3" y="43" width="46" height="6" rx="3" fill="#dfe6ec" opacity=".7"/><circle cx="58" cy="30" r="7" fill="#fff"/></svg></div>
   <p class="xgreet"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6.2L9.4 3.6M12 6.2l2.6-2.6M12 17.8l-2.6 2.6M12 17.8l2.6 2.6"/></svg><span id="xgreetT"></span><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6.2L9.4 3.6M12 6.2l2.6-2.6M12 17.8l-2.6 2.6M12 17.8l2.6 2.6"/></svg></p>
-  <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Learn to beat the house.</p></div>
- <div class="hact">
+  <h1 id="homeName">Queen City 21</h1><p class="htag">Casino blackjack, Cincinnati rules.<br>Play solo or with friends.</p></div>
+ <div class="hact"><label>Table mode <select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
   <div class="hinv" id="homeInv" hidden><small>You’re invited to a table</small><b id="homeCode"></b><button class="btn pri hbig" id="hJoin"><span>Join the table</span></button></div>
   <button class="btn pri hbig" id="hPlay"><span>Take a seat</span><small id="hTbl"></small></button>
   <button class="btn hmid" id="hTrain"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><span>Training room<small id="hTrainSub"></small></span><em>Start here</em></button>
@@ -547,17 +563,18 @@ html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not(
 </main>
 <footer>
  <div class="hud"><div class="money"><div><small>Bankroll</small><b id="bank">$0</b></div><div><small>Bet</small><b id="betv">$0</b></div></div><div class="hcount" id="hcount"></div></div>
- <button class="acc" id="acc" hidden></button>
+ <div class="rail-tools"><button id="journalLast">Last hand</button><button id="bHint" hidden>Coach hint</button><button id="placard">Table rules</button></div>
+ <div id="splitLabel" hidden></div><button class="acc" id="acc" hidden></button>
  <div class="grp" id="g-bet">
-  <div id="tgtTxt"></div>
+  <div class="wager-strip" id="wagerStrip"></div><div id="tgtTxt"></div>
   <div class="rack" id="rack"></div>
   <div class="row"><button class="btn" id="bClear" aria-label="Clear bets" title="Clear bets"><svg class="bi" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button><button class="btn" id="bUndo" aria-label="Undo last chip" title="Undo last chip"><svg class="bi" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4L3 7.5 6.5 11"/><path d="M3.5 7.5H11a4 4 0 010 8H8"/></svg></button><button class="btn" id="bRebet"><svg class="bi" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 9A5.5 5.5 0 114 5.6"/><path d="M3.5 2v4h4"/></svg>Rebet</button><button class="btn" id="bX2">2×</button><button class="btn pri" id="bDeal">Deal</button><button class="btn pri" id="bBuy">Buy more chips</button></div>
  </div>
  <div class="grp" id="g-play"><div class="acts" id="acts">
   <button class="btn" data-a="hit"><i class="ai"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Hit<kbd>H</kbd></button><button class="btn" data-a="stand"><i class="ai"><svg viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Stand<kbd>S</kbd></button><button class="btn" data-a="double"><i class="ai"><b style="font:800 11px Inter,sans-serif">2×</b></i>Double<kbd>D</kbd></button>
-  <button class="btn" data-a="split"><i class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V9L3.5 4.5M8 9l4.5-4.5M3 7.5V4h3.5M13 7.5V4H9.5"/></svg></i>Split<kbd>P</kbd></button><button class="btn" id="bHint"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint<kbd>?</kbd></button>
+  <button class="btn" data-a="split"><i class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V9L3.5 4.5M8 9l4.5-4.5M3 7.5V4h3.5M13 7.5V4H9.5"/></svg></i>Split<kbd>P</kbd></button>
  </div><div class="sigs" id="sigs"><span><b>Tap</b> the felt to hit</span><span><b>Wave</b> across it to stand</span><span><b>Tap</b> your bet to double</span><span><b>Hold</b> your bet to split</span></div><div class="acts sigh"><button class="btn" id="bHint2"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint</button></div></div>
- <div class="grp" id="g-ins"><div class="row"><button class="btn pri" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
+ <div class="grp" id="g-ins"><div class="row"><button class="btn" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
  <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div></div>
 </footer>
 <button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
@@ -614,7 +631,8 @@ html.xmas #root:has(#train:not([hidden])) #xsnow,html.xmas #root:has(#train:not(
 </div></div>
 <div class="modal" id="m-shoe"><div class="sheet" id="shoeBody"></div></div>
 <div class="modal" id="m-cq"><div class="sheet" id="cqBody"></div></div>
-<div class="modal" id="m-stats"><div class="sheet"><h2>Session stats</h2><div class="grid" id="statGrid"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
+<div class="modal" id="m-journal"><div class="sheet"><h2>Hand history</h2><label>Show <select id="journalFilter"><option>All rounds</option><option>Splits</option><option>Doubles</option><option>Blackjacks</option><option>Side bets</option><option>Practice misses</option></select></label><div id="replayBox" hidden></div><div id="journalRows"></div><button class="btn" data-close>Back to table</button></div></div>
+<div class="modal" id="m-stats"><div class="sheet"><h2>Session stats</h2><button class="btn" id="journalAll">Hand history</button><div class="grid" id="statGrid"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-rules"><div class="sheet"><h2>House rules</h2><div id="rulesBody"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-set"><div class="sheet"><h2>Settings</h2>
  <label class="opt">Table<select id="oTable"></select></label>
@@ -672,14 +690,15 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='5 Dec shoe stats';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
-const newSH=()=>({scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
+const BUILD='5 Dec table journal';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1,FIXB=0;const SESS={dec:0,ok:0,cost:0};
+const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
+const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
-const TK='bj-cincy-table';let SNAP=null,RORD=[],RESUME=null,PEND=null,BACK_AT=false;
+const TK='bj-cincy-table';let ledger=null;let SNAP=null,RORD=[],RESUME=null,PEND=null,BACK_AT=false;
 const encC=cs=>cs.map(c=>(c.r==='10'?'T':c.r)+c.s).join(''),decC=s=>(s.match(/../g)||[]).map(x=>({r:x[0]==='T'?'10':x[0],s:x[1]}));
 const canTbl=()=>!NET.on&&!NET.client;
 /* a snapshot at each safe point of a hand, so a hand in play picks up where it stopped */
-function snapRound(stage){try{if(canTbl())SNAP={stage,order:RORD.map(p=>p.id),dealer:encC(dealer.cards),hid:!!dealer.hidden,pBJ,roundStart,bank:P.bank,pos,rc,discN,cutOut,reshuffle,
+function snapRound(stage){try{if(canTbl())SNAP={stage,ledger,order:RORD.map(p=>p.id),dealer:encC(dealer.cards),hid:!!dealer.hidden,pBJ,roundStart,bank:P.bank,pos,rc,discN,cutOut,reshuffle,
  pl:RORD.map(p=>({id:p.id,bank:p.bank,side:{...p.side},ins:p.ins,even:p.even,h:p.hands.map(h=>({c:encC(h.cards),b:h.bet,d:h.done,fs:h.fromSplit,sa:h.splitAces,db:h.doubled,r:h.result,st:h.settled,p:h.pay}))}))}}catch(e){SNAP=null}save()}
 function saveTable(){try{if(!canTbl()||!shoe.length)return;const bet=phase==='betting';
  const bots=PLS.filter(p=>p.kind==='bot').map(b=>({id:b.id,name:b.name,color:b.color,seat:b.seat,bank:Math.round(b.bank+(bet?sum(b.bets):0)),st:Math.max(0,STYLES.indexOf(b.st))}));
@@ -705,7 +724,7 @@ function prepResume(){const sn=RESUME;RESUME=null;if(!sn)return;
    if(pl===ME)for(const kk of SIDE)sideSpot(seat0(),kk,pl.side[kk]);else{pl.bets={main:0,ll:0,bu:0};oppTag(pl);oppNote(pl,pl.ins?'Insured':pl.side.bu?`Side bet ${fm(pl.side.bu)}`:'')}});
   if(!order.includes(ME)){hands=[];ME.hands=hands}
   for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,bu:0};showOppBet(p);oppNote(p,'Sitting out')}
-  R={...TB};roundStart=sn.roundStart;pBJ=!!sn.pBJ;active=0;phase='others';busy=true;SNAP=sn;RORD=order;bets={main:0,ll:0,bu:0};trays();ui('Your hand is waiting');
+  R={...TB};ledger=sn.ledger||null;roundStart=sn.roundStart;pBJ=!!sn.pBJ;active=0;phase='others';busy=true;SNAP=sn;RORD=order;bets={main:0,ll:0,bu:0};trays();ui('Your hand is waiting');
   PEND=()=>{msg('Welcome back','Your hand is right where you left it',T(1900));busy=true;roundP=roundTail(order,sn.stage).catch(e=>recover(e)).then(()=>{roundP=null})}}
  catch(e){window.__resumeErr=String(e&&e.stack||e);$('#dhand').innerHTML='';dealer={cards:[]};updDealer();$('#seats').innerHTML='';$('#seats').append(mkSeat(true));seatsClass();hands=[];ME.hands=hands;others().forEach(resetOpp);
   P.bank=sn.roundStart;phase='betting';busy=false;SNAP=null;showBets();ui();save()}}
@@ -739,7 +758,7 @@ function layout(){if(!layout.k){layout.k=1;FIXB=keepLift()}const iw=innerWidth,i
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=190;show($('#g-bet'));
  if(LAND){if(f.scrollHeight>f.clientHeight)DE.classList.add('tight')}else if(f.offsetHeight)fh=f.offsetHeight;show(on);
  DE.style.setProperty('--fh',fh+'px');
- const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((H-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*.17,(H-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
+ const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((H-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(H-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
  const m=$('.mid');if(LAND)DE.style.setProperty('--pw',Math.max(260,Math.min((W-il-ir-190)*.76,520)).toFixed(0)+'px');else if(m&&m.clientHeight<24)DE.style.setProperty('--pw','0px');else if(m)DE.style.setProperty('--pw',Math.max(110,Math.min(m.clientWidth*.94,m.clientHeight*(DE.classList.contains('opps')?3.3:3.7),560)).toFixed(0)+'px');
  requestAnimationFrame(()=>{fitFooter();const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
 /* Belt and braces for iPhone: after laying out, measure where the controls actually landed. If the bottom row sits past
@@ -888,7 +907,7 @@ function markTarget(){if(!P.set.side)target='main';$$('#seats [data-k]').forEach
  if(phase==='betting'&&bets.main>0&&bets.main<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?`Min ${fm(TB.min)}: add ${fm(TB.min-bets.main)} more`:`Minimum bet is ${fm(TB.min)}. Add ${fm(TB.min-bets.main)} more to deal.`}</span>`;return}
  if(phase==='betting'&&NET.readyMe){$('#tgtTxt').innerHTML=`<b>${esc(NET.status||'Waiting for the other players')}${/…$/.test(NET.status||'')?'':'…'}</b>`;return}
  if(phase==='betting'&&NET.host&&NET.ready.size){const r=PLS.filter(p=>p.kind==='net'&&!p.gone&&NET.ready.has(p.id)).map(p=>p.name);if(r.length){$('#tgtTxt').innerHTML=`<b>${esc(andJoin(r))} ${r.length>1?'are':'is'} ready.</b> Your turn: bet and tap Deal.`;return}}
- $('#tgtTxt').innerHTML=`Chips go on: <b>${target==='bu'?'Buster':BK[target]}</b><span class="more"> ${lim}</span>${betTip()}`}
+ $('#tgtTxt').innerHTML=`Selected: <b>${target==='bu'?'Buster':BK[target]}</b><span class="more"> ${lim}</span>${betTip()}`}
 function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length)}
 const RES={win:['Win','win'],bj:['Blackjack','win'],even:['Even money','win'],push:['Push','push'],lose:['Lose','lose'],bust:['Bust','lose']};
 function updSeat(h){const s=h.seat,t=s.querySelector('.tot');t.textContent=h.cards.length?totTxt(h.cards,!h.fromSplit):'';t.classList.toggle('v',!!h.cards.length);
@@ -1030,6 +1049,44 @@ function buildSpec(ready){NET.early.clear();let shuffled=false;if(reshuffle||!sh
   else{const r=ready&&ready.get(pl.id);if(r&&!pl.gone&&!pl.away){b={...r.bets};pl.bank=r.bank}}
   if(b&&b.main)players.push({id:pl.id,bets:b,bank:pl.bank})}
  return{sid:SID,rn:NET.host?++NET.rn:0,shoe:NET.host?encShoe():'',pos,cut,cutOut,discN,shuffled,tb:TB,roster:NET.host?roster():null,players}}
+const journalKey='qc21-history-v1';
+let journal=[];
+function readJournal(){try{const a=JSON.parse(localStorage.getItem(journalKey));return Array.isArray(a)?a:journal}catch{return journal}}
+journal=readJournal();
+const moneyChange=n=>(n<0?'−':n>0?'+':'')+fm(Math.abs(n));
+const faceText=encoded=>decC(encoded).map(c=>c.r+({H:'♥',D:'♦',C:'♣',S:'♠'})[c.s]).join(' ');
+function handOutcome(x){if(x.hands.length>1)return 'Split hands · '+x.hands.map(h=>RES[h.result][0]).join(' / ');return ({win:'You win the hand',lose:'Dealer wins the hand',bust:'You busted',push:'Main hand pushes',bj:'Blackjack',even:'Even money'})[x.hands[0].result]}
+function receipt(x){return [['Main',x.main],['Lucky Lucky',x.lucky],['Buster',x.buster],['Insurance',x.insurance]].filter(([,v],i)=>i===0||v).map(([k,v])=>k+' '+moneyChange(v)).join(' · ')}
+let reviewShoe=null;
+function openJournal(filter='All rounds',shoeId=null){
+ reviewShoe=shoeId;
+ $('#journalFilter').value=filter;$('#replayBox').hidden=true;renderJournal();openM('m-journal')
+}
+function renderJournal(){
+ const f=$('#journalFilter').value,rows=$('#journalRows');rows.replaceChildren();
+ for(const x of journal){
+  if(reviewShoe&&x.shoe!==reviewShoe)continue;
+  const misses=x.decisions.filter(d=>d.action!==d.best);
+  if((f==='Splits'&&x.hands.length===1)||(f==='Doubles'&&!x.hands.some(h=>h.doubled))||(f==='Blackjacks'&&!x.hands.some(h=>h.result==='bj'||h.result==='even'||(x.hands.length===1&&isBJ({cards:decC(h.cards)}))))||(f==='Side bets'&&!x.ll&&!x.bu)||(f==='Practice misses'&&!misses.length))continue;
+  const detail=document.createElement('details'),title=document.createElement('summary');
+  title.textContent=handOutcome(x)+' · '+moneyChange(x.net);detail.append(title);
+  const line=t=>{const p=document.createElement('p');p.textContent=t;detail.append(p)};
+  line(new Date(x.when).toLocaleString()+' · '+x.table+' · '+x.rules);
+  line('Total risked '+fm(x.risk)+' · '+receipt(x));line('Dealer '+faceText(x.dealer)+(x.dealerStopped?' · dealer did not draw (all wagers settled)':decC(x.dealer).length===2?' · no additional draw':''));
+  x.hands.forEach((h,i)=>line('Hand '+(i+1)+' · '+faceText(h.cards)+' · '+fm(h.bet)+' · '+RES[h.result][0]));
+  x.decisions.forEach(d=>line('Hand '+d.hand+' · '+faceText(d.cards)+' → '+(NAMES[d.action]||d.action)));
+  misses.forEach(d=>{const btn=document.createElement('button');btn.className='btn';btn.textContent='Practice '+faceText(d.cards)+' vs '+faceText(d.up);btn.onclick=()=>replayDecision(x,d);detail.append(btn)});
+  detail.open=!rows.children.length;rows.append(detail)
+ }
+ if(!rows.children.length)rows.textContent=journal.length?'No matching rounds.':'Completed rounds will appear here on this device.'
+}
+function replayDecision(x,d){const box=$('#replayBox');box.hidden=false;box.replaceChildren();const prompt=document.createElement('p');prompt.textContent=x.rules+' · '+faceText(d.cards)+' vs '+faceText(d.up)+(d.count?' · true count '+d.count:'');box.append(prompt);
+ const answer=document.createElement('p');answer.setAttribute('role','status');
+ for(const k of d.options){const btn=document.createElement('button');btn.className='btn';btn.textContent=NAMES[k]||k;btn.onclick=()=>{answer.textContent=k===d.best?'Correct.':'Recommended play: '+(NAMES[d.best]||d.best)};box.append(btn)}box.append(answer);box.scrollIntoView({block:'nearest'})}
+$('#journalLast').onclick=()=>openJournal();$('#journalAll').onclick=()=>{$('#m-stats').classList.remove('open');openJournal()};$('#journalFilter').onchange=()=>{reviewShoe=null;$('#replayBox').hidden=true;renderJournal()};
+$('#placard').onclick=()=>openM('m-rules');
+$('#modePick').value=P.set.coach?'practice':'casino';$('#modePick').onchange=e=>{P.set.coach=e.target.value==='practice';save()};
+$('#wagerStrip').onclick=e=>{const k=e.target.dataset.wager;if(k&&phase==='betting'&&!NET.readyMe){target=k;markTarget();ui()}};
 let roundP=null;
 async function runRound(spec){busy=true;roundP=playRound(spec).catch(e=>recover(e));await roundP;roundP=null;if(NET.client)pumpRounds()}
 async function playRound(spec){
@@ -1045,7 +1102,7 @@ async function playRound(spec){
  phase='dealing';markTarget();ui('Dealing…');hideMsg();
  if(spec.shuffled){ui('Shuffling…');msg('Shuffling',`${TB.decks} decks`,0);snd('shuffle');$('#shoe').classList.add('shuf');await sleep(T(shufH?2900:1600));stopShuffle();$('#shoe').classList.remove('shuf');msg('Burn card','',T(700));await ghostCard($('#shoe .box'),$('#discard .box'));hideMsg();await sleep(T(200))}
  for(const pl of order){const b=pl.rb;pl.ins=0;pl.even=false;pl.side={ll:b.ll||0,bu:b.bu||0};
-  if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;last={main:b.main,ll:b.ll||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*.05-(b.bu||0)*edgeOf(TB.bu);bets={main:0,ll:0,bu:0};hist=[];P.stats.hands++;const h=mkHand(b.main,seat0());hands=[h];ME.hands=hands;spot(h.seat,h.bet);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
+  if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),shoe:SH.journalId,when:Date.now(),table:TB.name,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,bu:b.bu||0,decisions:[]};last={main:b.main,ll:b.ll||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*.05-(b.bu||0)*edgeOf(TB.bu);bets={main:0,ll:0,bu:0};hist=[];P.stats.hands++;const h=mkHand(b.main,seat0());hands=[h];ME.hands=hands;spot(h.seat,h.bet);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
   else{pl.bets={main:0,ll:0,bu:0};const h=mkHand(b.main,pl.seat0);pl.hands=[h];spot(h.seat,h.bet);oppTag(pl);oppNote(pl,pl.side.ll+pl.side.bu?`Side bet ${fm(pl.side.ll+pl.side.bu)}`:'')}}
  if(!meIn){hands=[];ME.hands=hands}
  for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,bu:0};showOppBet(p);oppNote(p,'Sitting out')}
@@ -1177,14 +1234,15 @@ async function dealerDraw(){for(;;){const{t,soft}=hv(dealer.cards);if(t<17||(t==
  const d=hv(dealer.cards).t;if(d>21){msg('Dealer busts',`${d} on ${dealer.cards.length} cards`,T(1400));await sleep(T(500))}else{msg(`Dealer has ${d}`,'',T(1100));await sleep(T(400))}}
 async function dealerPlay(order){stillHere();phase='dealer';busy=true;markActive();$$('.opp').forEach(e=>e.classList.remove('turn'));ui('Dealer plays…');await sleep(T(300));await revealHole();
  const live=order.some(pl=>pl.hands.some(h=>!h.settled)),bu=order.some(pl=>pl.side.bu);
+ if(ledger)ledger.dealerStopped=!live&&!bu;
  if(live||bu){if(!live)ui('Dealer plays out the hand for Buster…');await dealerDraw()}
  for(const pl of order)await resolveBusterFor(pl);settleAll(order)}
 /* side bets, for whoever made them */
-async function resolveLuckyFor(pl){if(!pl.side.ll)return;const amt=pl.side.ll,me=pl===ME,s=me?seat0():null,el=s&&s.querySelector('.sb[data-k="ll"]'),ev=llEval([...pl.hands[0].cards,dealer.cards[0]]);pl.side.ll=0;if(me)P.stats.sideBets++;
+async function resolveLuckyFor(pl){if(!pl.side.ll)return;const amt=pl.side.ll,me=pl===ME,s=me?seat0():null,el=s&&s.querySelector('.sb[data-k="ll"]'),ev=llEval([...pl.hands[0].cards,dealer.cards[0]]);if(me&&ledger)ledger.lucky=amt*(ev?ev[1]:-1);pl.side.ll=0;if(me)P.stats.sideBets++;
  if(ev){const win=amt*ev[1];pl.bank+=amt+win;if(me){P.stats.sideNet+=win;chipFly($('#tray'),el,topDen(win));sideSpot(s,'ll',amt,'+'+fm(win),'w');snd('pay');msg('Lucky Lucky: '+ev[0],`Pays ${ev[1]} to 1 · +${fm(win)}`,T(1900));await sleep(T(1700));sideSpot(s,'ll',0,'+'+fm(win),'w')}else{oppNote(pl,`Lucky Lucky +${fm(win)}`,'w');oppTag(pl)}}
  else if(me){P.stats.sideNet-=amt;chipFly(el,$('#tray'),topDen(amt));snd('take');sideSpot(s,'ll',0,'Lost','l');await sleep(T(350))}else oppNote(pl,'')
  if(me)ui()}
-async function resolveBusterFor(pl){if(!pl.side.bu)return;const amt=pl.side.bu,me=pl===ME,s=me?pl.hands[0]&&pl.hands[0].seat:null,el=s&&s.querySelector('.sb[data-k="bu"]'),ev=buEval();pl.side.bu=0;if(me)P.stats.sideBets++;
+async function resolveBusterFor(pl){if(!pl.side.bu)return;const amt=pl.side.bu,me=pl===ME,s=me?pl.hands[0]&&pl.hands[0].seat:null,el=s&&s.querySelector('.sb[data-k="bu"]'),ev=buEval();if(me&&ledger)ledger.buster=amt*(ev?ev[1]:-1);pl.side.bu=0;if(me)P.stats.sideBets++;
  if(ev){const win=amt*ev[1];pl.bank+=amt+win;if(me){P.stats.sideNet+=win;await sleep(T(600));chipFly($('#tray'),el,topDen(win));sideSpot(s,'bu',amt,'+'+fm(win),'w');snd('pay');msg('Buster: dealer busts with '+ev[0],`Pays ${ev[1]} to 1 · +${fm(win)}`,T(2000));await sleep(T(1800));sideSpot(s,'bu',0,'+'+fm(win),'w')}else{oppNote(pl,`Buster +${fm(win)}`,'w');oppTag(pl)}}
  else if(me){P.stats.sideNet-=amt;chipFly(el,$('#tray'),topDen(amt));snd('take');sideSpot(s,'bu',0,'Lost','l');await sleep(T(350))}
  if(me)ui()}
@@ -1203,8 +1261,13 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
      doesn't make a $25 win read as $20 */
   const hn=ME.hands.reduce((a,h)=>a+(h.pay||0)-h.bet,0),insN=ins?(dBJ()?ins*2:-ins):0,sn=net-hn-insN,sg=v=>(v<0?'−':'+')+fm(Math.abs(v)),ex=[];
   if(Math.abs(sn)>.001)ex.push(`Side bets ${sg(sn)}`);if(insN)ex.push(`Insurance ${sg(insN)}`);
+  if(ledger){
+   Object.assign(ledger,{net,main:hn,insurance:insN,dealer:encC(dealer.cards),hands:ME.hands.map(h=>({cards:encC(h.cards),result:h.result,bet:h.bet,doubled:h.doubled})),risk:ME.hands.reduce((n,h)=>n+h.bet,0)+ledger.ll+ledger.bu+ins});
+   journal=[ledger,...readJournal().filter(x=>x.id!==ledger.id)].slice(0,150);
+   try{localStorage.setItem(journalKey,JSON.stringify(journal))}catch{}
+  }
   /* with side bets or insurance in play, lead with what the whole round actually won or lost, then show how it adds up */
-  await sleep(T(900));if(ex.length)msg(net>0?`You won ${fm(net)}`:net<0?`You lost ${fm(-net)}`:'You broke even',`Hand ${hn?sg(hn):'push'} · ${ex.join(' · ')} · Bankroll ${fm(P.bank)}`,T(3400));
+  await sleep(T(900));if(ledger)msg(handOutcome(ledger),'Round net '+moneyChange(net)+' · '+receipt(ledger),T(3400));else if(ex.length)msg(net>0?`You won ${fm(net)}`:net<0?`You lost ${fm(-net)}`:'You broke even',`Hand ${hn?sg(hn):'push'} · ${ex.join(' · ')} · Bankroll ${fm(P.bank)}`,T(3400));
   else msg(hn>0?`You win ${fm(hn)}`:hn<0?`You lose ${fm(-hn)}`:'Push',`Bankroll ${fm(P.bank)}`,T(2200));
   ui(net>0?'Paying winners…':'Collecting…');await sleep(T(2300))}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
  await endRound()}
@@ -1234,9 +1297,9 @@ function shoeReport(){
  <h3>Result breakdown</h3><table class="pt split"><tr><td>Estimated result with recommended play</td><td>${f(S.exp)}</td></tr><tr><td>Estimated cost of priced mistakes</td><td>${f(-S.cost)}</td></tr><tr><td>Difference from estimate</td><td>${f(difference)}</td></tr><tr class="sum"><td>Actual win/loss</td><td>${f(S.net)}</td></tr></table>
  <p class="note">Actual win/loss includes every settled wager. Estimates use approximate table and side-bet edges and a true-count adjustment. The difference includes card variance and model error.${unpriced.length?` ${unpriced.length} count-based ${unpriced.length===1?'mistake has':'mistakes have'} no dollar estimate.`:''}</p>
  ${plays?`<h3>Decision review</h3><ul class="worst">${plays}</ul>`:''}
- <div class="row">${S.miss.some(m=>!m.ins)?'<button class="btn" id="shoeDrill">Practice weak hands</button>':''}<button class="btn pri" data-close>Next shoe</button></div>`;
+ <div class="row">${journal.some(x=>x.shoe===S.journalId&&x.decisions.some(d=>d.best!==d.action))?`<button class="btn" id="shoeDrill" data-shoe="${esc(S.journalId)}">Review missed decisions</button>`:''}<button class="btn pri" data-close>Next shoe</button></div>`;
  clearTimeout(toast.t);$('#toast').classList.remove('show');$('#m-shoe').classList.add('open')}
-$('#shoeBody').addEventListener('click',e=>{if(e.target.id==='shoeDrill'){$('#m-shoe').classList.remove('open');$('#bTrain').onclick();startStrat('weak')}});
+$('#shoeBody').addEventListener('click',e=>{if(e.target.id==='shoeDrill'){$('#m-shoe').classList.remove('open');openJournal('Practice misses',e.target.dataset.shoe)}});
 /* if the connection to the table breaks mid-hand, give back what was riding and clear the felt */
 async function recover(e){if(!(e&&(e.message==='desync'||e.message==='gone')))console.error(e);
  if(NET.client)netSend({t:'out',rn:NET.rn});NET.abort=false;
@@ -1252,6 +1315,7 @@ function recordDecision(correct,miss){
 }
 function gradeAction(h,action){
  const up=cv(dealer.cards[0]),ad=advise(h),correct=action===ad.b;
+ if(ledger)ledger.decisions.push({cards:encC(h.cards),up:encC([dealer.cards[0]]),action,best:ad.b,options:Object.keys(availFor(ME,h)).filter(k=>availFor(ME,h)[k]),hand:ME.hands.indexOf(h)+1,count:P.set.count?sg(tcNow()):null});
  const pairLocked=h.cards.length===2&&cv(h.cards[0])===cv(h.cards[1])&&!availFor(ME,h).split;
  const row=rowOf(h.cards);
  const countPlay=ad.basic!==ad.b;
@@ -1266,6 +1330,7 @@ function gradeAction(h,action){
 }
 function gradeInsurance(take,h,bj){
  const recommended=P.set.count&&tcNow()>=3,correct=take===recommended;
+ if(ledger){const yes=bj?'Even money':'Insurance';ledger.decisions.push({cards:encC(h.cards),up:encC([dealer.cards[0]]),action:take?yes:'Decline',best:recommended?yes:'Decline',options:[yes,'Decline'],hand:1,count:P.set.count?sg(tcNow()):null})}
  // All cards dealt since the burn are exposed except the current hole card, dealt last.
  // Count only exposed tens. Never inspect the hole, burn, or undealt cards.
  let seenTens=0;for(let i=1;i<pos-1;i++)if(cv(shoe[i])===10)seenTens++;
@@ -1282,13 +1347,19 @@ function insurance(take){if(phase!=='insurance'||busy)return;const h=hands[0],bj
  busy=true;phase='peek';hideMsg();ui(NET.on?'Waiting for the other players…':'Dealer checks for blackjack…');
  if(NET.client)netSend({t:'ins',take,rn:NET.rn});meDone(take)}
 /* ---------- controls ---------- */
-function ui(wait){$('#bank').textContent=fm(P.bank);
+function ui(wait){
+ $('#splitLabel').hidden=phase!=='player'||hands.length<2;
+ if(!$('#splitLabel').hidden)$('#splitLabel').textContent='Hand '+(active+1)+' of '+hands.length+' · '+fm(hands[active].bet);
+ $('#bHint').hidden=phase!=='player'||P.set.sig;$('#journalLast').disabled=!journal.length;
+ $('#journalLast').textContent=journal.length?'Last hand '+moneyChange(journal[0].net):'Last hand';
+ $('#wagerStrip').innerHTML=(P.set.side?['main','ll','bu']:['main']).map(k=>`<button data-wager="${k}" aria-pressed="${k===target}">${k==='main'?'Main':k==='ll'?'Lucky Lucky':'Buster'} ${fm(bets[k])}</button>`).join('');
+$('#bank').textContent=fm(P.bank);
  $('#betv').textContent=fm(phase==='betting'?sum(bets):hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+ins+side.ll+side.bu);
  const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));if(DE.dataset.g!==g&&g!=='wait'){const e=$('#g-'+g);e.classList.remove('rise');void e.offsetWidth;e.classList.add('rise');e.addEventListener('animationend',()=>e.classList.remove('rise'),{once:true})}DE.dataset.g=g;
  if(wait!==undefined)$('#waitTxt').textContent=wait||' ';
  $('#table').classList.toggle('noside',!P.set.side);
  if(g==='bet'){const k=P.set.side?target:'main';$$('#rack .chip').forEach(b=>{b.disabled=busy||NET.readyMe||P.bank<+b.dataset.v||bets[k]+ +b.dataset.v>cap(k);b.dataset.n=b.disabled?0:Math.min(4,Math.floor(P.bank/+b.dataset.v)-1)});
-  const t=sum(bets);$('#bDeal').disabled=busy||NET.readyMe;const rd=!t&&last&&last.main<=P.bank&&last.main>=TB.min&&last.main<=TB.max;$('#bDeal').textContent=NET.readyMe?'Waiting…':rd?(NET.client?`Ready, ${fm(last.main)} again`:`Deal ${fm(last.main)} again`):NET.client?'Ready':'Deal';$('#bDeal').classList.toggle('soft',bets.main<TB.min&&!rd);$('#bClear').disabled=$('#bUndo').disabled=!t||NET.readyMe;$('#bX2').disabled=!t||P.bank<t||bets.main*2>TB.max||SIDE.some(s=>bets[s]*2>TB.smax);
+  const t=sum(bets);$('#bDeal').disabled=busy||NET.readyMe;const rd=!t&&last&&last.main<=P.bank&&last.main>=TB.min&&last.main<=TB.max;$('#bDeal').textContent=NET.readyMe?'Waiting…':rd?(NET.client?'Ready ':'Repeat ')+fm(P.set.side&&sum(last)<=P.bank?sum(last):last.main):(NET.client?'Ready':'Deal')+(t?' '+fm(t):'');$('#bDeal').classList.toggle('soft',bets.main<TB.min&&!rd);$('#bClear').disabled=$('#bUndo').disabled=!t||NET.readyMe;$('#bX2').disabled=!t||P.bank<t||bets.main*2>TB.max||SIDE.some(s=>bets[s]*2>TB.smax);
   $('#bRebet').disabled=NET.readyMe||!last||(bets.main===last.main&&bets.ll===last.ll&&bets.bu===last.bu);const broke=P.bank+t<TB.min;$('#bBuy').style.display=broke?'':'none';$('#bBuy').textContent=P.stash!=null?`Take ${fm(NET.stake||2500)} more table chips`:buyAmt()?`Buy ${fm(buyAmt())} in chips`:'No more chips today';$('#bBuy').disabled=P.stash!=null?!NET.on:!buyAmt();$('#bDeal').style.display=broke?'none':''}
  if(g==='play'){const av=avail(hands[active]);const none=!Object.keys(av).length;$$('[data-a]').forEach(b=>{const na=!av[b.dataset.a];b.disabled=busy||none;b.classList.toggle('na',na&&!none);b.setAttribute('aria-disabled',na)});$('#bHint').disabled=busy}
  if(g==='ins'){const h=hands[0],bj=pBJ&&R.bjp===1.5;$('#bInsY').textContent=bj?'Take even money':`Insurance ${fm(h.bet/2)}`;$('#bInsN').textContent=bj?'No, play it':'No insurance';
@@ -2127,7 +2198,7 @@ function accUI(){const e=$('#acc');if(!e)return;const was=!e.hidden;if(!SESS.dec
 $('#acc').onclick=()=>{if(phase!=='betting'||busy)return toast('Finish this hand first. Then I will drill the hands you missed.');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
 $('#bTrainQ').onclick=()=>$('#bTrain').onclick();
 /* ---------- home screen: what everyone sees when they open the game ---------- */
-function showHome(){const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
+function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
  $('#homeName').textContent=(P.set.name||'').trim().slice(0,24)||'Queen City 21';
  $('#hPlay span').textContent=PEND?'Finish your hand':BACK_AT?'Back to your table':'Take a seat';$('#hTbl').textContent=PEND?`${TB.name} · your hand is waiting`:BACK_AT?`${TB.name} · ${(Math.max(0,shoe.length-pos)/52).toFixed(1)} decks left in the shoe`:`${TB.name}`;$('#hTrainSub').textContent=fresh?'New to blackjack? Learn it here':`${masteredN()} of 280 chart squares mastered`;$('#hTrain').classList.toggle('new',fresh);
  $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=left?`${fm(left)} in chips available to buy today`:'Chip purchases reset at midnight';
