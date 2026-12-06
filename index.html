@@ -39,8 +39,8 @@ html.rot #root{position:fixed;top:0;left:var(--vw,100vw);width:var(--vh,100dvh);
 .hud{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .money{display:flex;gap:16px;text-shadow:0 1px 3px #000c}.money div{display:flex;flex-direction:column;line-height:1.15}
 .money small{color:#f4efe2cc;font-size:12px}.money b{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#bMenu,#bTrainQ{position:absolute;z-index:9;top:calc(var(--it) + var(--cwb)*.95 + 54px);right:calc(var(--ir) + 18px + (var(--cwb)*.95 - 46px)/2);width:46px;min-height:46px;padding:0;display:grid;place-items:center;background:#0b0705d9;border-color:#ffffff38;border-radius:12px}
-#bMenu svg,#bTrainQ svg{width:20px;height:15px}#bMenu span,#bTrainQ span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:400 11px Inter,sans-serif;color:#e9dcb9cc}
+#bMenu{position:absolute;z-index:9;top:calc(var(--it) + var(--cwb)*.95 + 54px);right:calc(var(--ir) + 18px + (var(--cwb)*.95 - 46px)/2);width:46px;min-height:46px;padding:0;display:grid;place-items:center;background:#0b0705d9;border-color:#ffffff38;border-radius:12px}
+#bMenu svg{width:20px;height:15px}#bMenu span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:400 11px Inter,sans-serif;color:#e9dcb9cc}
 #bDeal.soft{opacity:.55}#tgtTxt .warn{color:#ffd9a8;font-weight:700}
 .mlist{display:grid;gap:8px;margin-top:14px}
 .icon{background:#ffffff10;border:1px solid #ffffff24;color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
@@ -227,8 +227,8 @@ html:not(.land) #srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-tem
 html:not(.land) #oL{grid-area:l}html:not(.land) #oR{grid-area:r}html:not(.land) #srow>#seats{grid-area:s}
 html:not(.land).opps #oL,html:not(.land).opps #oR{margin-bottom:6px}
 /* with other players at the table the Train and Menu buttons move up beside the chip rack, and the rack narrows to leave them room */
-html.btnup:not(.land) #bMenu,html.btnup:not(.land) #bTrainQ{width:40px;min-height:40px}
-html.btnup:not(.land) #bMenu{top:calc(var(--it) + 26px);right:calc(var(--ir) + 24px + var(--cwb)*.95)}html.btnup:not(.land) #bTrainQ{top:calc(var(--it) + 26px);left:calc(var(--il) + 24px + var(--cwb)*.95)}
+html.btnup:not(.land) #bMenu{width:40px;min-height:40px}
+html.btnup:not(.land) #bMenu{top:calc(var(--it) + 26px);right:calc(var(--ir) + 24px + var(--cwb)*.95)}
 html.btnup:not(.land) .dz{padding:0 calc(var(--cw)*.95 + 49px)}
 html:not(.land) .opp[data-slot=L2],html:not(.land) .opp[data-slot=R2]{margin-bottom:18px}
 html.land .opp[data-slot=L2],html.land .opp[data-slot=R2]{margin-bottom:calc(var(--cwb)*1.05)}
@@ -290,8 +290,8 @@ html.land .seat{padding:4px}html.land .hand{margin-bottom:10px}
 html.land #count{left:calc(8px + var(--il));top:auto;bottom:calc(8px + var(--ib));border-radius:9px;line-height:1.3;padding:3px 8px}
 html.land footer{align-self:stretch;justify-self:end;width:170px;margin:calc(10px + var(--it)) calc(14px + var(--ir)) calc(10px + var(--ib)) 0;justify-content:flex-start;gap:6px;overflow:auto}
 html.land footer>.hud{margin-top:auto}html.land footer>.grp.on{margin-bottom:auto}
-html.land .hud{align-items:center}html.land .money{gap:10px}html.land .money small{font-size:11px}html.land .money b{font-size:15px}html.land #bMenu{top:calc(var(--it) + 16px);right:calc(var(--ir) + 198px + var(--cwb)*.95);width:42px;min-height:42px}html.land #bTrainQ{min-height:42px}html.land #bMenu span,html.land #bTrainQ span{display:none}
-#bTrainQ{right:auto;left:calc(var(--il) + 18px + (var(--cwb)*.95 - 46px)/2);border-color:#e3c06b99;color:#f2d690}html.land #bTrainQ{right:auto;left:calc(var(--il) + 30px + var(--cwb)*.95);top:calc(var(--it) + 16px);width:42px;min-height:40px}
+html.land .hud{align-items:center}html.land .money{gap:10px}html.land .money small{font-size:11px}html.land .money b{font-size:15px}html.land #bMenu{top:calc(var(--it) + 16px);right:calc(var(--ir) + 198px + var(--cwb)*.95);width:42px;min-height:42px}html.land #bMenu span{display:none}
+
 .hcount{display:none;font:600 12px Inter,sans-serif;color:#f4efe2;background:#0009;padding:3px 9px;border-radius:9px;white-space:nowrap;text-align:right;line-height:1.3}html:not(.land) .hcount.on{display:block}html:not(.land) #count{display:none!important}
 .acc{align-self:center;background:#0b0705c9;border:1px solid #ffffff33;color:#f4efe2;border-radius:20px;padding:4px 12px;font:600 12px/1.3 Inter,sans-serif;cursor:pointer;min-height:30px}.acc b{color:#c9f0b0}.acc.miss b{color:#ffd2c8}.acc u{text-decoration:none;color:#f2d690}html.tight .acc{display:none}
 html.land .grp{width:100%;gap:6px}
@@ -342,9 +342,9 @@ html.land .tstage{grid-column:2;grid-row:1/3}html.land .bubble{font-size:14px;pa
 html.land .money{width:100%;justify-content:space-between;padding:3px 2px;border-radius:12px}html.land .money div{padding:0 8px}html.land .money small{font-size:9px}html.land .money b{font-size:15px;line-height:1.1}
 html.land #g-bet .row .btn{min-height:34px}html.land #bDeal{min-height:38px!important}html.land .rack{gap:4px}
 .hcount,#count{background:linear-gradient(#17110ccc,#0b0806cc)!important;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-/* round glass buttons for Train and Menu */
-#bMenu,#bTrainQ{border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a1f17,#0b0705);border:1px solid #e3c06b66;color:#f2d690;box-shadow:0 6px 14px #000a,inset 0 1px #ffffff1a}
-#bMenu span,#bTrainQ span{font:600 10.5px Inter,sans-serif;letter-spacing:.03em;color:#ead9adcc;text-shadow:0 1px 2px #000}
+/* Table menu button */
+#bMenu{border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a1f17,#0b0705);border:1px solid #e3c06b66;color:#f2d690;box-shadow:0 6px 14px #000a,inset 0 1px #ffffff1a}
+#bMenu span{font:600 10.5px Inter,sans-serif;letter-spacing:.03em;color:#ead9adcc;text-shadow:0 1px 2px #000}
 /* buttons everywhere */
 .btn{border-radius:13px;border:1px solid #ffffff26;background:linear-gradient(#2a211bdd,#130e0bdd);box-shadow:0 4px 12px #0007,inset 0 1px #ffffff14;font:700 15px Inter,sans-serif;letter-spacing:.01em;transition:transform .08s,filter .15s,opacity .2s}
 .btn:active:not(:disabled):not(.na){transform:translateY(1px) scale(.98);filter:brightness(1.15)}
@@ -354,22 +354,15 @@ footer .btn:not(.pri){background:linear-gradient(#2a211bdd,#130e0bdd);border-col
 .btn .bi{width:18px;height:18px;flex:none;display:block}
 #g-bet .row .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #bDeal{min-width:96px;font-size:16px;letter-spacing:.02em}
-/* the action buttons: jewel buttons with a gold rim (art made with Codex), colour-coded like a live-dealer table */
-footer .acts .btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;padding:0 6px;position:relative;isolation:isolate;overflow:visible;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;
- color:#fff;font:800 13.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 0 #000a,0 2px 7px #000d;filter:drop-shadow(0 5px 5px #000a);transition:transform .07s ease-out,filter .12s}
-/* the art is cut in nine so the gold corners keep their shape at any button size */
-footer .acts .btn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border:solid transparent;border-width:21px 24px;border-image:var(--bi) 80 92 fill/21px 24px stretch}
-footer .acts .btn:active:not(.na):not(:disabled){transform:translateY(2px) scale(.97);filter:drop-shadow(0 1px 2px #000c) brightness(1.3) saturate(1.15)}
-footer .acts .btn.na,footer .acts .btn:disabled{opacity:.5;filter:grayscale(.9) brightness(.62);transform:none}
-.acts .ai{width:17px;height:17px;display:grid;place-items:center;flex:none;color:#ffe7a8;filter:drop-shadow(0 1px 1px #000c)}
-.acts .ai svg{width:17px;height:17px}.acts .ai b{letter-spacing:0;font-size:13px!important}
-.acts [data-a=hit]{--bi:url(img/btn-hit.webp)}.acts [data-a=stand]{--bi:url(img/btn-stand.webp)}.acts [data-a=double]{--bi:url(img/btn-double.webp)}.acts [data-a=split]{--bi:url(img/btn-split.webp)}#bHint,#bHint2{--bi:url(img/btn-hint.webp)}
+footer .acts .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 6px;font:750 14px/1 Inter,system-ui,sans-serif;letter-spacing:.045em;text-transform:uppercase}
+.acts .ai{display:inline-grid;place-items:center;flex:none;font-style:normal}
+.acts .ai svg{width:15px;height:15px}.acts .ai b{letter-spacing:0}
 .acts .btn kbd{position:absolute;right:11px;top:8px;font-size:9px;letter-spacing:0;opacity:.5}
 /* on a phone (or any narrow table) the two plays you make most get the big buttons */
 html.narrow #acts{grid-template-columns:repeat(6,minmax(0,1fr))}html.narrow #acts .btn{grid-column:span 2}html.narrow #acts [data-a=hit],html.narrow #acts [data-a=stand]{grid-column:span 3;min-height:60px;font-size:17px;gap:9px}
 html.narrow #acts [data-a=hit] .ai,html.narrow #acts [data-a=stand] .ai{width:20px;height:20px}html.narrow #acts [data-a=hit] .ai svg,html.narrow #acts [data-a=stand] .ai svg{width:20px;height:20px}
 html.land .acts .btn{justify-content:flex-start;padding-left:16px;min-height:42px;font-size:12.5px}
-html.tight footer .acts .btn{min-height:36px;font-size:12px}html.tight footer .acts .btn::before{border-width:15px 17px;border-image-width:15px 17px}html.tight.narrow #acts [data-a=hit],html.tight.narrow #acts [data-a=stand]{min-height:40px;font-size:14px}
+html.tight footer .acts .btn{min-height:36px;font-size:12px}html.tight.narrow #acts [data-a=hit],html.tight.narrow #acts [data-a=stand]{min-height:40px;font-size:14px}
 #bInsY{--ac:#d4a03a}
 /* sheets */
 .modal{background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -476,9 +469,6 @@ html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transf
 #table::before{border:var(--bw) solid transparent;background:linear-gradient(110deg,#503722aa,#23170fd9),url(img/wood-n.webp) center/235px 180px,var(--rail);background-blend-mode:multiply,soft-light,normal;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;box-sizing:border-box}
 #table::after{inset:0;border:1px solid color-mix(in srgb,var(--trim),transparent 25%);border-radius:inherit;opacity:.75}
 .print .p2,.print .p3,.print .l3,.print .l2:last-child,.print .t-lim,.print.pp>path{display:none}
-#acts .btn{border:1px solid #b99c65;border-radius:11px;box-shadow:inset 0 1px #ffffff26,0 3px 5px #0006;letter-spacing:.045em;background:linear-gradient(#363d3a,#202925)}
-#acts .btn::before{display:none}#acts [data-a=hit]{background:linear-gradient(#247056,#174b3b)}#acts [data-a=stand]{background:linear-gradient(#743449,#502437)}
-#acts .btn:active:not(.na):not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 4px #0006}
 #seats{position:relative}#seats .seat.on{background:transparent;box-shadow:none}
 #seats::after{content:'';position:absolute;pointer-events:none;left:0;top:0;width:var(--seat-w,0);height:var(--seat-h,0);transform:translate(var(--seat-x,0),var(--seat-y,0));border:1.5px solid var(--trim);border-radius:12px;box-sizing:border-box;opacity:0;transition:transform .2s ease,width .2s,height .2s,opacity .15s}
 #seats:has(.seat.on)::after{opacity:1}
@@ -493,11 +483,11 @@ html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transf
  background-blend-mode:soft-light,normal,normal,normal;
  box-shadow:inset 0 2px 13px #00130ee0,inset 0 0 0 1px #cdb58a68}
 #table::after{inset:4px;border-color:#c9ba8b55;pointer-events:none}
-#tableNav{position:absolute;top:var(--it);left:var(--il);right:var(--ir);height:40px;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:linear-gradient(180deg,#18241ffd,#101d18fa);border-bottom:1px solid #b9a57a69}
-#tableNav #bTrainQ,#tableNav #bMenu{position:static;width:auto;height:34px;min-height:34px;padding:0 6px;display:flex;gap:7px;align-items:center;justify-content:center;background:none;box-shadow:none;border:0;border-radius:5px;color:#d8c596}
-#tableNav #bTrainQ{order:0}#tableInfo{order:1;font:600 11px/1.2 system-ui;letter-spacing:.08em;color:#d9dccb}
-#tableNav #bMenu{order:2}#tableNav button span{display:inline;position:static;transform:none;margin:0;font:600 12px system-ui;color:#f1ebd9;text-shadow:none}
-#tableNav svg{width:17px;height:16px}#tableNav #bTrainQ svg{width:21px}
+#tableNav{position:absolute;top:var(--it);left:var(--il);right:var(--ir);height:40px;z-index:9;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 13px;background:linear-gradient(180deg,#18241ffd,#101d18fa);border-bottom:1px solid #b9a57a69}
+#tableNav #bMenu{position:static;width:auto;height:34px;min-height:34px;padding:0 6px;display:flex;gap:7px;align-items:center;justify-content:center;background:none;box-shadow:none;border:0;border-radius:5px;color:#d8c596}
+#tableInfo{grid-area:1/2;font:600 11px/1.2 system-ui;letter-spacing:.08em;color:#d9dccb}
+#tableNav #bMenu{grid-area:1/3;justify-self:end}#tableNav button span{display:inline;position:static;transform:none;margin:0;font:600 12px system-ui;color:#f1ebd9;text-shadow:none}
+#tableNav svg{width:17px;height:16px}
 html:not(.land) #table{padding-top:calc(42px + var(--it))}
 html:not(.land) .tray{top:calc(43px + var(--it));scale:.79;transform-origin:top center}
 #tray{width:min(90%,calc(var(--cw)*2.55));margin:2px 0 7px;opacity:.94}
@@ -522,9 +512,7 @@ footer .rail-tools{gap:7px;margin:0;justify-content:flex-end}
 .wager-strip button{flex:1;border:0;min-height:28px;border-radius:6px;padding:2px 4px;font:600 11px system-ui;color:#dddaca;background:none;white-space:nowrap}
 .wager-strip button[aria-pressed=true]{background:#e5d5ad;color:#26342b}
 #tgtTxt:empty{display:none}
-#acts .btn{border-color:#afb59966;border-radius:8px;box-shadow:inset 0 1px #ffffff1a,0 2px 4px #0005}
 #acts .btn kbd{display:none}html.land #acts .btn kbd{display:block}
-#acts [data-a=hit]{background:linear-gradient(180deg,#41896c,#26694f)}#acts [data-a=stand]{background:linear-gradient(180deg,#844555,#693044)}
 #bDeal{background:linear-gradient(#f4e2b9,#dbc08a);color:#28251a;box-shadow:0 2px 4px #0006}
 html:not(.land) footer{width:calc(100% - 20px - var(--il) - var(--ir));margin-bottom:calc(8px + var(--ib))}
 html.land footer{margin:calc(6px + var(--it)) calc(6px + var(--ir)) calc(6px + var(--ib)) 0;gap:8px}
@@ -625,12 +613,48 @@ html.xmas .holiday-lights{
 html.athome #app .holiday-bulb::after{animation-play-state:paused}
 html.xmas #app>.holiday-lights{grid-area:1/1;top:var(--it);z-index:8}
 html.xmas #tableNav{top:calc(var(--it) + var(--strand-height))}
-html.xmas.land #tableNav :is(#bTrainQ,#bMenu){height:100%;min-height:0}
+html.xmas.land #tableNav #bMenu{height:100%;min-height:0}
 html.xmas #home{padding-top:calc(var(--it) + var(--strand-height) + 18px)}
 html.xmas #home>.holiday-lights{position:absolute;top:var(--it);inset-inline:0}
 html.xmas #app:has(#msg.bj.show) .holiday-bulb::after{filter:brightness(2)}
 @media(prefers-reduced-motion:reduce){
  .holiday-bulb::before,.holiday-bulb::after{display:none;animation:none}}
+/* The controls sample different areas of the same walnut grain. */
+#app footer{--key-shade:rgba(53,26,15,.32);--grain-x:16%;--grain-y:26%;--enamel:#614526}
+#app footer .grp .btn{
+ position:relative;isolation:isolate;box-sizing:border-box;border:1px solid #a17d52;border-radius:10px;
+ color:#fff5df;background-color:#59351f;
+ background-image:linear-gradient(180deg,#fff2ca28 0%,#fff2ca04 30%,#170b052b 78%,#13090394 100%),
+  linear-gradient(var(--key-shade),var(--key-shade)),url(img/walnut-keys.webp);
+ background-size:100% 100%,100% 100%,max(260px,145%) auto;background-position:center,center,var(--grain-x) var(--grain-y);
+ box-shadow:inset 0 1px 0 #ffdda191,inset 0 -2px 1px #2a160f,0 2px 0 #29190f,0 3px 5px #060a08a1;
+ text-shadow:0 1px 2px #281406;backdrop-filter:none;-webkit-backdrop-filter:none;
+ transition:transform 90ms ease-out,box-shadow 90ms ease-out}
+#app footer .grp .btn::before{
+ content:"";position:absolute;pointer-events:none;inset:3px;border:1px solid #f3ca8b52;border-bottom-color:#a5815266;
+ border-radius:6px}
+#app footer [data-a=hit]{--key-shade:#70401c25;--enamel:#205243;--grain-y:22%}
+#app footer [data-a=stand]{--key-shade:#581d2270;--enamel:#793346;--grain-x:76%;--grain-y:69%}
+#app footer [data-a=double]{--key-shade:#382c2775;--enamel:#74532c;--grain-y:91%}
+#app footer [data-a=split]{--key-shade:#3125236e;--enamel:#414b4a;--grain-x:92%;--grain-y:46%}
+#app footer .grp .btn.pri{--key-shade:#80532036;border-color:#dfb879;--grain-y:62%}
+#app footer .grp .btn .ai{
+ width:25px;height:25px;border-radius:50%;border:1px solid #e0bb80;color:#ffedc8;
+ background:linear-gradient(#ffffff18,transparent 48%,#0003),var(--enamel);
+ box-shadow:inset 0 0 0 2px #291e1a66,0 1px 1px #27150bc9;filter:none;text-shadow:none}
+#app footer .grp .btn .ai svg{width:14px;height:14px}
+#app footer .grp .btn kbd{color:#f5e3c6;opacity:.8}
+#app footer .grp .btn:is(:disabled,.na){
+ --key-shade:#222622c9;color:#c2bfb4;border-color:#67685b;opacity:1;filter:saturate(.22);box-shadow:inset 0 1px 2px #161911}
+#app footer .grp .btn:is(:disabled,.na)::before{border-color:#a19c8626}
+#app footer .grp .btn:is(:disabled,.na) .ai{background:#343831;color:#b9bcaf;border-color:#737769;box-shadow:none}
+#app footer .grp .btn:active:not(:disabled):not(.na){
+ transform:translateY(2px);box-shadow:inset 0 2px 4px #291609a6,0 1px 0 #21140c;filter:none}
+#app footer .grp .btn:focus-visible{outline:2px solid #fff2c7;outline-offset:2px}
+html.land #acts .btn{min-height:44px}
+html.land.tight #app footer{gap:4px;padding:6px}
+html.land.tight .hud{padding-bottom:4px}
+@media(prefers-reduced-motion:reduce){#app footer .grp .btn{transition:none}}
 </style>
 </head>
 <body>
@@ -696,14 +720,14 @@ html.xmas #app:has(#msg.bj.show) .holiday-bulb::after{filter:brightness(2)}
   <div class="row"><button class="btn" id="bClear" aria-label="Clear bets" title="Clear bets"><svg class="bi" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button><button class="btn" id="bUndo" aria-label="Undo last chip" title="Undo last chip"><svg class="bi" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4L3 7.5 6.5 11"/><path d="M3.5 7.5H11a4 4 0 010 8H8"/></svg></button><button class="btn" id="bRebet"><svg class="bi" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 9A5.5 5.5 0 114 5.6"/><path d="M3.5 2v4h4"/></svg>Rebet</button><button class="btn" id="bX2">2×</button><button class="btn pri" id="bDeal">Deal</button><button class="btn pri" id="bBuy">Buy more chips</button></div>
  </div>
  <div class="grp" id="g-play"><div class="acts" id="acts">
-  <button class="btn" data-a="hit"><i class="ai"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Hit<kbd>H</kbd></button><button class="btn" data-a="stand"><i class="ai"><svg viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Stand<kbd>S</kbd></button><button class="btn" data-a="double"><i class="ai"><b style="font:800 11px Inter,sans-serif">2×</b></i>Double<kbd>D</kbd></button>
-  <button class="btn" data-a="split"><i class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V9L3.5 4.5M8 9l4.5-4.5M3 7.5V4h3.5M13 7.5V4H9.5"/></svg></i>Split<kbd>P</kbd></button>
+  <button class="btn" data-a="hit"><i class="ai" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Hit<kbd>H</kbd></button><button class="btn" data-a="stand"><i class="ai" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>Stand<kbd>S</kbd></button><button class="btn" data-a="double"><i class="ai" aria-hidden="true"><b style="font:800 11px Inter,sans-serif">2×</b></i>Double<kbd>D</kbd></button>
+  <button class="btn" data-a="split"><i class="ai" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V9L3.5 4.5M8 9l4.5-4.5M3 7.5V4h3.5M13 7.5V4H9.5"/></svg></i>Split<kbd>P</kbd></button>
  </div><div class="sigs" id="sigs"><span><b>Tap</b> the felt to hit</span><span><b>Wave</b> across it to stand</span><span><b>Tap</b> your bet to double</span><span><b>Hold</b> your bet to split</span></div><div class="acts sigh"><button class="btn" id="bHint2"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint</button></div></div>
  <div class="grp" id="g-ins"><div class="row"><button class="btn" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
  <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div></div>
 </footer>
 <nav id="tableNav" aria-label="Table navigation"><button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
-<button class="icon" id="bTrainQ" aria-label="Training room"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M12 1L1 6l11 5 11-5z" fill="currentColor"/><path d="M5.5 8.5v4.2c0 1.6 3 3.3 6.5 3.3s6.5-1.7 6.5-3.3V8.5M22 6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Train</span></button><span id="tableInfo"><span id="tableLimits"></span><span id="dealerPolicy"></span></span></nav>
+<span id="tableInfo"><span id="tableLimits"></span><span id="dealerPolicy"></span></span></nav>
 </div>
 <div id="train" hidden>
  <div class="tbar"><button class="icon" id="tBack">Back to the casino</button><h1>Training room</h1>
@@ -815,7 +839,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,bu:0},hist=[],last=null,target='main',side={ll:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City twinkling lights 2';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City walnut controls 1';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2318,7 +2342,6 @@ $('#tBack').onclick=()=>{clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.s
 function accUI(){const e=$('#acc');if(!e)return;const was=!e.hidden;if(!SESS.dec){e.hidden=true}else{const m=SESS.dec-SESS.ok;e.hidden=false;e.classList.toggle('miss',m>0);
  e.innerHTML=`By the book: <b>${SESS.ok} of ${SESS.dec}</b>${SESS.cost>=.01?` · estimated mistake cost ${fm(Math.round(SESS.cost*100)/100)}`:''}${m?' · <u>Drill my misses</u>':''}`}if(was!==!e.hidden)requestAnimationFrame(layout)}
 $('#acc').onclick=()=>{if(phase!=='betting'||busy)return toast('Finish this hand first. Then I will drill the hands you missed.');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
-$('#bTrainQ').onclick=()=>$('#bTrain').onclick();
 /* ---------- home screen: what everyone sees when they open the game ---------- */
 function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
  $('#homeName').textContent=(P.set.name||'').trim().slice(0,24)||'Queen City 21';
@@ -2344,7 +2367,6 @@ function tryUpdate(){if(!UPD.ready)return;let tried='',tried2='';try{tried=sessi
  const again=tried===UPD.ready;try{sessionStorage.setItem(again?'qc21-upd2':'qc21-upd',UPD.ready)}catch(e){return}save();toast('Getting the latest version…');setTimeout(()=>again?location.replace(location.pathname+'?u='+Date.now()):location.reload(),700)}
 setTimeout(()=>checkUpdate(true),2500);setInterval(()=>{if(!document.hidden)checkUpdate()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(Date.now()-UPD.at>30000)});addEventListener('pageshow',e=>{if(e.persisted)checkUpdate(true)});
-for(const n of['hit','stand','double','split','hint'])new Image().src='img/btn-'+n+'.webp';
 $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');showHome()};
 /* ---------- casino hand signals: the same gestures a dealer reads at a real table ---------- */
 const SIG={};
