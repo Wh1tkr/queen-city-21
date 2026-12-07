@@ -11,7 +11,9 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 
 Each player's bankroll, stats and settings are saved in their own browser.
 
-The **Share anonymous hand data** switch in **Menu → Settings** controls contributions to the owner's private strategy dataset. Sharing is on by default for new rounds. A completed player round includes the table rules, cards, decisions, wagers, settled hands and results, linked by a random installation ID. After a connection loss the game retries queued rounds. Turning the switch off clears unsent rounds. The collector stores accepted records in a private database and Git archive.
+The **Share anonymous hand data** switch in **Menu → Settings** is off until a player turns it on. When on, each completed round (table rules, cards, decisions, wagers and results, linked by a random installation ID) goes to the game's own table service. After a connection loss the game retries queued rounds. Turning the switch off clears unsent rounds.
+
+Shared tables and hand sharing both run on the game's own table service in [worker/](worker/README.md), a Cloudflare Worker on the owner's account.
 
 ## iPhone app
 

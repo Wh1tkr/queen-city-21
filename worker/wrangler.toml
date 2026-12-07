@@ -1,0 +1,25 @@
+# Queen City 21 table service. Deploy with:  npx wrangler deploy
+name = "queen-city-21"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Browsers on these sites may call the service. "*" allows any site (every request still needs a token).
+ALLOWED_ORIGINS = "*"
+
+[[durable_objects.bindings]]
+name = "TABLES"
+class_name = "Table"
+
+[[durable_objects.bindings]]
+name = "MAILBOXES"
+class_name = "Mailbox"
+
+[[durable_objects.bindings]]
+name = "HANDS"
+class_name = "Hands"
+
+# SQLite-backed Durable Objects are included in Cloudflare's free Workers plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Table", "Mailbox", "Hands"]
