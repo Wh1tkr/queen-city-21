@@ -21,6 +21,7 @@ class TriLuxTests(unittest.TestCase):
         context.route("**/*", serve_checkout)
         # Capture the serialized payload locally after the actual outbox flush.
         context.add_init_script("""
+            if (!localStorage.getItem('qc21-share-rounds')) localStorage.setItem('qc21-share-rounds', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
             const originalFetch = window.fetch.bind(window);
             window.sentRounds = [];
             window.fetch = (url, init) => {

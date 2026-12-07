@@ -36,6 +36,8 @@ class RoundCollectionTests(unittest.TestCase):
         context = self.browser.new_context(viewport={"width": 440, "height": 956},
                                            is_mobile=True, has_touch=True, reduced_motion="reduce")
         self.addCleanup(context.close)
+        # Sharing is off until a player turns it on; these tests play as a player who did.
+        context.add_init_script("if (!localStorage.getItem('qc21-share-rounds')) localStorage.setItem('qc21-share-rounds', '%s')" % ("a" * 32))
         context.route("**/*", self.route)
         self.page = context.new_page()
         self.page.goto(ORIGIN)

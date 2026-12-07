@@ -1,0 +1,357 @@
+// Queen City 21 table service, run on your own Cloudflare account.
+//
+// It does two jobs for the game:
+//   1. Shared tables: hands out six-character table codes and passes encrypted
+//      messages between the host's phone and each guest's phone.
+//   2. Hand sharing (opt-in): stores completed hands that players chose to share.
+//
+// The phones encrypt every table message end to end (ECDH + AES-GCM), so this
+// service only ever sees opaque packets.
+
+import {DurableObject} from 'cloudflare:workers';
+
+const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const HEX32 = /^[a-f0-9]{32}$/;
+const KEY64 = /^[A-Za-z0-9+/]{86,90}={0,2}$/;          // raw P-256 public key, base64
+const MAILBOX_TTL = 12 * 3600;                        // seconds a mailbox token lasts
+const HOST_SILENT_MS = 20_000;                        // host counts as offline after this
+const TABLE_IDLE_MS = 6 * 3600_000;                   // forget a table after this
+const OFFER_TTL_MS = 120_000;
+const MAX_OFFERS = 16;
+const LONG_POLL_MS = 20_000;
+const MAX_PACKET = 300_000;                           // base64 characters
+const MAX_QUEUED = 512;
+const MAILBOX_IDLE_MS = 3600_000;
+const SESSION_TTL = 900;                              // hand-sharing session, seconds
+const MAX_ROUNDS = 16;
+const MAX_ROUND_BYTES = 24_000;
+
+// ---------- small helpers ----------
+
+const enc = new TextEncoder();
+const hex = bytes => [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+const randomHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+const now = () => Math.floor(Date.now() / 1000);
+
+function cors(request, env) {
+  const allowed = (env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim()).filter(Boolean);
+  const origin = request.headers.get('Origin');
+  let allow = '*';
+  if (!allowed.includes('*')) allow = origin && allowed.includes(origin) ? origin : allowed[0];
+  return {
+    'Access-Control-Allow-Origin': allow,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin',
+  };
+}
+
+function json(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extra},
+  });
+}
+
+const fail = (status, message, extra) => json({error: message}, status, extra);
+
+async function readJson(request, limit = MAX_PACKET + 2000) {
+  const text = await request.text();
+  if (text.length > limit) throw Object.assign(new Error('too large'), {status: 413});
+  if (!text) return {};
+  try {
+    const value = JSON.parse(text);
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error();
+    return value;
+  } catch {
+    throw Object.assign(new Error('bad json'), {status: 400});
+  }
+}
+
+function bearer(request) {
+  const header = request.headers.get('Authorization') || '';
+  return header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+}
+
+async function hmac(secret, text) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+  return hex(new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(text))));
+}
+
+function sameText(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+// Tokens look like  <kind>.<expiry>.<id>.<signature>  so they need no lookup.
+async function mint(env, kind, id, ttl) {
+  const body = `${kind}.${now() + ttl}.${id}`;
+  return `${body}.${await hmac(env.SIGNING_SECRET, body)}`;
+}
+
+async function verify(env, kind, token) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 4 || parts[0] !== kind || !/^\d{10}$/.test(parts[1]) || !HEX32.test(parts[2]) || !/^[a-f0-9]{64}$/.test(parts[3])) return null;
+  if (Number(parts[1]) < now()) return null;
+  const expected = await hmac(env.SIGNING_SECRET, parts.slice(0, 3).join('.'));
+  return sameText(expected, parts[3]) ? parts[2] : null;
+}
+
+function newCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  return [...bytes].map(b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+}
+
+const validCode = code => typeof code === 'string' && code.length === 6 && [...code].every(ch => CODE_ALPHABET.includes(ch));
+
+// ---------- the Worker ----------
+
+export default {
+  async fetch(request, env) {
+    const headers = cors(request, env);
+    if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers});
+    let response;
+    try {
+      response = await route(request, env);
+    } catch (error) {
+      response = fail(error.status || 500, error.status ? error.message : 'server error');
+    }
+    const out = new Response(response.body, response);
+    for (const [k, v] of Object.entries(headers)) out.headers.set(k, v);
+    return out;
+  },
+};
+
+async function route(request, env) {
+  if (!env.SIGNING_SECRET) return fail(500, 'SIGNING_SECRET is not set');
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, '') || '/';
+
+  if (request.method === 'GET' && path === '/') return json({ok: true, service: 'queen-city-21'});
+  if (request.method === 'GET' && path === '/rounds/export') return exportRounds(request, env, url);
+  if (request.method !== 'POST') return fail(405, 'method not allowed');
+
+  switch (path) {
+    case '/table/host': return hostTable(request, env);
+    case '/table/join': return joinTable(request, env);
+    case '/table/poll': return tableCall(request, env, 'poll');
+    case '/table/close': return tableCall(request, env, 'close');
+    case '/table/open': return json({token: await mint(env, 'table1', randomHex(16), MAILBOX_TTL)});
+    case '/table/exchange': return exchange(request, env);
+    case '/session': return session(env);
+    case '/rounds': return storeRounds(request, env);
+    default: return fail(404, 'not found');
+  }
+}
+
+const tableStub = (env, code) => env.TABLES.get(env.TABLES.idFromName(code));
+
+async function hostTable(request, env) {
+  const {key} = await readJson(request, 4000);
+  if (typeof key !== 'string' || !KEY64.test(key)) return fail(400, 'bad key');
+  const owner = randomHex(24);
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const code = newCode();
+    const answer = await tableStub(env, code).claim(key, owner);
+    if (answer.ok) return json({code, owner});
+  }
+  return fail(503, 'no free table code');
+}
+
+async function joinTable(request, env) {
+  const {code, key} = await readJson(request, 4000);
+  if (!validCode(code)) return fail(404, 'no such table');
+  if (typeof key !== 'string' || !KEY64.test(key)) return fail(400, 'bad key');
+  const channel = randomHex(16);
+  const token = await mint(env, 'table1', channel, MAILBOX_TTL);
+  const answer = await tableStub(env, code).join(key, channel, token);
+  if (answer.status !== 200) return fail(answer.status, answer.error);
+  return json({key: answer.hostKey, token});
+}
+
+async function tableCall(request, env, what) {
+  const body = await readJson(request, 8000);
+  if (!validCode(body.code)) return fail(404, 'no such table');
+  const owner = bearer(request);
+  if (!owner) return fail(401, 'missing token');
+  const stub = tableStub(env, body.code);
+  const answer = what === 'poll'
+    ? await stub.poll(owner, Array.isArray(body.ack) ? body.ack.filter(c => typeof c === 'string' && HEX32.test(c)).slice(0, 64) : [])
+    : await stub.close(owner);
+  if (answer.status !== 200) return fail(answer.status, answer.error);
+  return json(answer.body);
+}
+
+async function exchange(request, env) {
+  const channel = await verify(env, 'table1', bearer(request));
+  if (!channel) return fail(401, 'bad token');
+  const body = await readJson(request);
+  const side = body.side;
+  if (side !== 0 && side !== 1) return fail(400, 'bad side');
+  const after = Number.isSafeInteger(body.after) && body.after >= 0 ? body.after : 0;
+  let packet = null;
+  if (body.payload !== undefined) {
+    if (!Number.isSafeInteger(body.seq) || body.seq < 1 || typeof body.payload !== 'string' || body.payload.length > MAX_PACKET) return fail(400, 'bad packet');
+    packet = {seq: body.seq, payload: body.payload};
+  }
+  const wait = body.wait === true ? LONG_POLL_MS : 0;
+  const stub = env.MAILBOXES.get(env.MAILBOXES.idFromName(channel));
+  const answer = await stub.exchange(side, after, packet, wait);
+  if (answer.status !== 200) return fail(answer.status, answer.error);
+  return json({packets: answer.packets});
+}
+
+// ---------- hand sharing ----------
+
+async function session(env) {
+  return json({token: await mint(env, 'hands1', randomHex(16), SESSION_TTL), expiresAt: (now() + SESSION_TTL) * 1000});
+}
+
+async function storeRounds(request, env) {
+  if (!await verify(env, 'hands1', bearer(request))) return fail(401, 'bad token');
+  const body = await readJson(request, MAX_ROUNDS * MAX_ROUND_BYTES + 1000);
+  const rounds = body.rounds;
+  if (!Array.isArray(rounds) || !rounds.length) return fail(422, 'no rounds');
+  if (rounds.length > MAX_ROUNDS) return fail(413, 'too many rounds');
+  const rows = [];
+  for (const round of rounds) {
+    if (!round || typeof round !== 'object' || !HEX32.test(round.id) || !HEX32.test(round.player)) return fail(422, 'bad round');
+    const text = JSON.stringify(round);
+    if (text.length > MAX_ROUND_BYTES) return fail(413, 'round too large');
+    rows.push({id: round.id, player: round.player, day: typeof round.day === 'string' ? round.day.slice(0, 10) : '', body: text});
+  }
+  const answer = await env.HANDS.get(env.HANDS.idFromName('hands')).store(rows);
+  if (!answer.ok) return fail(429, 'storage full', {'Retry-After': '3600'});
+  return json({accepted: true});
+}
+
+async function exportRounds(request, env, url) {
+  if (!env.ADMIN_TOKEN || !sameText(bearer(request), env.ADMIN_TOKEN)) return fail(401, 'admin token required');
+  const since = Number(url.searchParams.get('since')) || 0;
+  const limit = Math.min(5000, Number(url.searchParams.get('limit')) || 1000);
+  const rows = await env.HANDS.get(env.HANDS.idFromName('hands')).list(since, limit);
+  return json({rounds: rows.map(r => ({received: r.received, ...JSON.parse(r.body)})), next: rows.length ? rows[rows.length - 1].received : since});
+}
+
+// ---------- Durable Objects ----------
+
+// One per table code. Remembers the host's public key and the guests waiting to be seated.
+export class Table extends DurableObject {
+  async load() {
+    if (!this.state) this.state = (await this.ctx.storage.get('table')) || null;
+    return this.state;
+  }
+  async save() {
+    await this.ctx.storage.put('table', this.state);
+    await this.ctx.storage.setAlarm(Date.now() + TABLE_IDLE_MS);
+  }
+  async claim(hostKey, owner) {
+    const table = await this.load();
+    if (table && Date.now() - table.seen < TABLE_IDLE_MS) return {ok: false};
+    this.state = {hostKey, owner, seen: Date.now(), offers: [], joins: []};
+    await this.save();
+    return {ok: true};
+  }
+  async join(guestKey, channel, token) {
+    const table = await this.load();
+    if (!table) return {status: 404, error: 'no such table'};
+    if (Date.now() - table.seen > HOST_SILENT_MS) return {status: 410, error: 'host offline'};
+    const minuteAgo = Date.now() - 60_000;
+    table.joins = table.joins.filter(t => t > minuteAgo);
+    table.offers = table.offers.filter(o => o.at > Date.now() - OFFER_TTL_MS);
+    if (table.joins.length >= 30 || table.offers.length >= MAX_OFFERS) return {status: 429, error: 'too many attempts'};
+    table.joins.push(Date.now());
+    table.offers.push({channel, key: guestKey, token, at: Date.now()});
+    await this.save();
+    return {status: 200, hostKey: table.hostKey};
+  }
+  async poll(owner, ack) {
+    const table = await this.load();
+    if (!table) return {status: 404, error: 'no such table'};
+    if (!sameText(owner, table.owner)) return {status: 403, error: 'not the host'};
+    table.seen = Date.now();
+    table.offers = table.offers.filter(o => !ack.includes(o.channel) && o.at > Date.now() - OFFER_TTL_MS);
+    await this.save();
+    return {status: 200, body: {offers: table.offers.map(({channel, key, token}) => ({channel, key, token}))}};
+  }
+  async close(owner) {
+    const table = await this.load();
+    if (!table) return {status: 200, body: {}};
+    if (!sameText(owner, table.owner)) return {status: 403, error: 'not the host'};
+    this.state = null;
+    await this.ctx.storage.deleteAll();
+    return {status: 200, body: {}};
+  }
+  async alarm() {
+    const table = await this.load();
+    if (table && Date.now() - table.seen < TABLE_IDLE_MS) return this.ctx.storage.setAlarm(table.seen + TABLE_IDLE_MS);
+    this.state = null;
+    await this.ctx.storage.deleteAll();
+  }
+}
+
+// One per connection between two phones. Holds each side's packets until the other side reads them.
+// Packets live in memory only: if Cloudflare restarts the object, both phones reconnect by themselves.
+export class Mailbox extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sides = [{last: 0, packets: []}, {last: 0, packets: []}];
+    this.waiters = [new Set(), new Set()];
+    this.touched = Date.now();
+  }
+  async exchange(side, after, packet, wait) {
+    this.touched = Date.now();
+    const mine = this.sides[side], theirs = this.sides[1 - side];
+    if (packet) {
+      if (packet.seq === mine.last + 1) {
+        if (mine.packets.length >= MAX_QUEUED) return {status: 429, error: 'mailbox full'};
+        mine.packets.push(packet);
+        mine.last = packet.seq;
+        for (const wake of this.waiters[1 - side]) wake();
+      } else if (packet.seq > mine.last + 1) {
+        return {status: 409, error: 'out of order'};
+      } // an older seq is a retry of a packet already stored
+    }
+    // Everything up to `after` has been read by this side, so the other side's copies can go.
+    theirs.packets = theirs.packets.filter(p => p.seq > after);
+    if (!theirs.packets.length && wait && !packet) {
+      await new Promise(resolve => {
+        const done = () => { clearTimeout(timer); this.waiters[side].delete(done); resolve(); };
+        const timer = setTimeout(done, wait);
+        this.waiters[side].add(done);
+      });
+    }
+    await this.ctx.storage.setAlarm(Date.now() + MAILBOX_IDLE_MS);
+    return {status: 200, packets: theirs.packets.filter(p => p.seq > after).slice(0, 64)};
+  }
+  async alarm() {
+    if (Date.now() - this.touched < MAILBOX_IDLE_MS) return this.ctx.storage.setAlarm(this.touched + MAILBOX_IDLE_MS);
+    this.sides = [{last: 0, packets: []}, {last: 0, packets: []}];
+    await this.ctx.storage.deleteAll();
+  }
+}
+
+// A single object that keeps shared hands in its own SQLite database.
+export class Hands extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS rounds (
+      id TEXT PRIMARY KEY, player TEXT NOT NULL, day TEXT NOT NULL, received INTEGER NOT NULL, body TEXT NOT NULL)`);
+  }
+  async store(rows) {
+    const count = this.ctx.storage.sql.exec('SELECT COUNT(*) AS n FROM rounds').one().n;
+    if (count + rows.length > 2_000_000) return {ok: false};
+    let received = Date.now();
+    for (const row of rows) {
+      this.ctx.storage.sql.exec('INSERT OR IGNORE INTO rounds (id, player, day, received, body) VALUES (?, ?, ?, ?, ?)',
+        row.id, row.player, row.day, received++, row.body);
+    }
+    return {ok: true};
+  }
+  async list(since, limit) {
+    return this.ctx.storage.sql.exec('SELECT received, body FROM rounds WHERE received > ? ORDER BY received LIMIT ?', since, limit).toArray();
+  }
+}
