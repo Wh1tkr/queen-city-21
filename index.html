@@ -1116,7 +1116,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · 2067372d61e7';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 37ebc15ca0c3';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1806,7 +1806,7 @@ function buildSpec(ready){NET.early.clear();let shuffled=false;if(reshuffle||!sh
   if(b&&b.main)players.push({id:pl.id,ezOffer:pl===ME?!!(P.set.side&&P.set.ezBust):!!ready?.get(pl.id)?.ezOffer,bets:b,bank:pl.bank,chips:wallet(pl).slice(),stake:pl===ME?wagerBag('main',b.main):pl.betStack})}
  return{dealId:journalId(),float:dealerFloat.slice(),...shoeProgress(),rn:NET.host?++NET.rn:0,shoe:NET.host?encShoe():'',shuffled,tb:TB,roster:NET.host?roster():null,players}}
 /* The game's own table service (worker/ in this repo, deployed to the owner's Cloudflare account). */
-const SERVICE='https://queen-city-21.REPLACE-ME.workers.dev';
+const SERVICE='https://queen-city-21.queen-city-21-worker.workers.dev';
 /* Only newly settled local hands enter this outbox. History, bankroll and table/seat names stay on this device. */
 const roundSharing=(()=>{
  const origin=SERVICE;

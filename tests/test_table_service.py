@@ -30,7 +30,7 @@ def route(request):
         return request.abort()
     path = ROOT / (url.path.lstrip("/") or "index.html")
     if path.name == "index.html":
-        html = path.read_text().replace("https://queen-city-21.REPLACE-ME.workers.dev", "https://service.test", 1)
+        html = path.read_text().replace("https://queen-city-21.queen-city-21-worker.workers.dev", "https://service.test", 1)
         return request.fulfill(body=html, content_type="text/html")
     if path.is_file():
         return request.fulfill(path=path)
