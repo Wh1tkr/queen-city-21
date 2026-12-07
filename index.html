@@ -1052,8 +1052,8 @@ html.land .lobby-bank{border:0}
   <label class="opt">Double after split<select id="cDas"><option value="1">Allowed</option><option value="0">Not allowed</option></select></label>
   <label class="opt">Minimum bet<select id="cMin"><option>5</option><option>10</option><option>15</option><option>25</option><option>50</option><option>100</option></select></label>
  </div>
- <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote" checked></label>
- <p class="note" id="shareHandNote">Cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning this off clears pending uploads.</p>
+ <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote"></label>
+ <p class="note" id="shareHandNote">Off unless you turn it on. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
@@ -1116,7 +1116,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · 3ff51dad4e40';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 37ebc15ca0c3';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1805,16 +1805,18 @@ function buildSpec(ready){NET.early.clear();let shuffled=false;if(reshuffle||!sh
   else{const r=ready&&ready.get(pl.id);if(r&&!pl.gone&&!pl.away){b={...r.bets};pl.bank=r.bank}}
   if(b&&b.main)players.push({id:pl.id,ezOffer:pl===ME?!!(P.set.side&&P.set.ezBust):!!ready?.get(pl.id)?.ezOffer,bets:b,bank:pl.bank,chips:wallet(pl).slice(),stake:pl===ME?wagerBag('main',b.main):pl.betStack})}
  return{dealId:journalId(),float:dealerFloat.slice(),...shoeProgress(),rn:NET.host?++NET.rn:0,shoe:NET.host?encShoe():'',shuffled,tb:TB,roster:NET.host?roster():null,players}}
+/* The game's own table service (worker/ in this repo, deployed to the owner's Cloudflare account). */
+const SERVICE='https://queen-city-21.queen-city-21-worker.workers.dev';
 /* Only newly settled local hands enter this outbox. History, bankroll and table/seat names stay on this device. */
 const roundSharing=(()=>{
- const origin='https://queen-city-21-hand-collection.division-10-2923.chatgpt.site';
+ const origin=SERVICE;
  const preference='qc21-share-rounds',draftPrefix='qc21-round-draft-',validId=/^[a-f0-9]{32}$/;
  const validCards=/^(?:[A2-9TJQK][SHDC])+$/;
  const actions=new Map([['hit','hit'],['stand','stand'],['split','split'],['double','double'],['Even money','even-money'],['Insurance','insurance'],['Decline','decline']]);
  let database,token=null,controller=null,running=false,repeat=false,timer,backoff=1000,notBefore=0,retryAfter=0,storageFailed=false;
  function consent(){
   if(storageFailed)return null;
-  try{const value=localStorage.getItem(preference);return value==='off'?null:value||'initial'}catch{return null}
+  try{const value=localStorage.getItem(preference);return value&&value!=='off'?value:null}catch{return null}
  }
  function controls(){
   $('#oShareHands').checked=!!consent();
@@ -2647,17 +2649,18 @@ function syncRoster(list){
  PLS=keep;placeOpps();renderPlay()}
 // PeerJS delivers connection metadata over signaling even if ICE cannot open
 // the data channel. Use it to exchange a private mailbox and an encryption key.
-const relayOrigin='https://queen-city-21-hand-collection.division-10-2923.chatgpt.site/table/';
+const relayOrigin=SERVICE+'/table/';
 const relayLinks=new Set();
-async function relayRequest(path,token,body){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+async function relayRequest(path,token,body,{signal,timeout=12000}={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ const stop=()=>controller.abort();signal?.addEventListener('abort',stop);
  try{
   const headers={};if(token)headers.Authorization='Bearer '+token;
   if(body)headers['Content-Type']='application/json';
   const r=await fetch(relayOrigin+path,{method:'POST',headers,body:body&&JSON.stringify(body),signal:controller.signal,credentials:'omit',cache:'no-store'});
   if(!r.ok){const error=new Error('Relay HTTP '+r.status);error.status=r.status;throw error}
   return await r.json()
- }finally{clearTimeout(timer)}
+ }finally{clearTimeout(timer);signal?.removeEventListener('abort',stop)}
 }
 function relayBytes64(bytes){
  let str='';for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));
@@ -2674,15 +2677,15 @@ function mailbox(peerId,meta,side){
  const unpack=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
  const key=meta.cryptoKey||crypto.subtle.importKey('raw',unpack(meta.key),'AES-GCM',false,['encrypt','decrypt']);
  const params=(iv,from,seq)=>({name:'AES-GCM',iv,additionalData:encoder.encode((meta.cryptoKey?meta.token.split('.')[2]+'/':'')+from+'/'+seq)});
- let closed=false,draining=false,running=false,timer,drainTimer,after=0,next=1,pending=null,lastPacket=Date.now(),backoff=0;
+ let closed=false,draining=false,running=false,timer,drainTimer,after=0,next=1,pending=null,lastPacket=Date.now(),backoff=0,waiting=null;
  const queue=[];
  function schedule(delay){clearTimeout(timer);if(!closed&&!running)timer=setTimeout(pump,delay)}
- link.close=()=>{if(closed)return;closed=true;link.open=false;clearTimeout(timer);clearTimeout(drainTimer);relayLinks.delete(link);link.emit('close')};
+ link.close=()=>{if(closed)return;closed=true;link.open=false;clearTimeout(timer);clearTimeout(drainTimer);waiting?.abort();relayLinks.delete(link);link.emit('close')};
  // Give the last bye/end/full packet time to leave, even if a poll was in flight.
  link.finishSending=()=>{if(closed||draining)return;draining=true;
   if(!pending&&!queue.length&&!running)return link.close();
-  drainTimer=setTimeout(link.close,15000);schedule(0)};
- link.send=m=>{if(closed||draining)return;if(queue.length>=256){link.close();return}queue.push(JSON.stringify(m));schedule(0)};
+  drainTimer=setTimeout(link.close,15000);waiting?.abort();schedule(0)};
+ link.send=m=>{if(closed||draining)return;if(queue.length>=256){link.close();return}queue.push(JSON.stringify(m));if(waiting)waiting.abort();else schedule(0)};
  async function pump(){
   if(closed||running)return;running=true;
   try{
@@ -2694,7 +2697,15 @@ function mailbox(peerId,meta,side){
     const cipher=new Uint8Array(await crypto.subtle.encrypt(params(iv,side,next),await key,data)),packet=new Uint8Array(12+cipher.length);
     packet.set(iv);packet.set(cipher,12);pending={seq:next++,payload:relayBytes64(packet)}
    }
-   const result=await relayRequest('exchange',meta.token,{side,after,...pending});
+   // With nothing to send, the service holds the request until the other phone sends (or 20 seconds pass).
+   let result;
+   if(pending||draining)result=await relayRequest('exchange',meta.token,{side,after,...pending});
+   else{
+    waiting=new AbortController();
+    try{result=await relayRequest('exchange',meta.token,{side,after,wait:true},{signal:waiting.signal,timeout:26000})}
+    catch(e){if(waiting.signal.aborted&&!closed){waiting=null;return}throw e}
+    finally{waiting=null}
+   }
    if(closed)return;pending=null;backoff=0;
    if(draining){if(!queue.length)link.close();return}
    for(const row of result.packets){
@@ -2708,7 +2719,7 @@ function mailbox(peerId,meta,side){
     }
    }
   }catch{backoff=Math.min(2500,(backoff||300)*2)}
-  finally{running=false;if(Date.now()-lastPacket>30000)link.close();else schedule(backoff||(queue.length?0:650))}
+  finally{running=false;if(Date.now()-lastPacket>30000)link.close();else schedule(backoff||(queue.length?0:50))}
  }
  relayLinks.add(link);
  if(side===1){link.open=true;link.send({relayReady:1})}else schedule(0);
