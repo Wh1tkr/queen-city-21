@@ -34,10 +34,6 @@ class OfflineAndLoadingTests(unittest.TestCase):
 
         def record(route):
             seen.append((route.request.method, route.request.url))
-            if update_probe(route.request.url):  # GitHub Pages sends an ETag with the page
-                body = "" if route.request.method == "HEAD" else (ROOT / "index.html").read_text()
-                route.fulfill(content_type="text/html", body=body, headers={"ETag": '"same"'})
-                return
             serve_checkout(route)
 
         context.route("**/*", record)
@@ -70,16 +66,36 @@ class OfflineAndLoadingTests(unittest.TestCase):
         self.assertFalse(note.is_visible())
 
     def test_the_update_check_asks_for_headers_after_its_first_look(self):
-        page, seen = self.open()
+        # A real web server, like GitHub Pages, sends Last-Modified with the page and answers HEAD.
+        probes = []
+
+        class Recording(QuietServer):
+            def do_GET(self):
+                if update_probe("http://x" + self.path):
+                    probes.append("GET")
+                super().do_GET()
+
+            def do_HEAD(self):
+                if update_probe("http://x" + self.path):
+                    probes.append("HEAD")
+                super().do_HEAD()
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Recording, directory=str(ROOT)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        context = self.browser.new_context()
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
         # The first check runs 2.5 s after launch; wait until it has finished, however slow the browser.
         for _ in range(100):
-            if any(update_probe(u) for _, u in seen) and not page.evaluate("__bj.UPD.busy"):
+            if probes and not page.evaluate("__bj.UPD.busy"):
                 break
             page.wait_for_timeout(100)
+        self.assertTrue(page.evaluate("__bj.UPD.tag"), "the page's validator was not read")
         page.evaluate("__bj.UPD.at = 0; __bj.checkUpdate(true)")
         page.wait_for_function("!__bj.UPD.busy")
-        looks = [m for m, u in seen if update_probe(u)]
-        self.assertEqual(looks, ["GET", "HEAD"])  # unchanged headers: no second download
+        self.assertEqual(probes, ["GET", "HEAD"])  # unchanged headers: no second download
 
     def test_the_game_opens_again_with_no_signal(self):
         handler = functools.partial(QuietServer, directory=str(ROOT))
