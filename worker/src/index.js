@@ -200,8 +200,9 @@ async function hostTable(request, env) {
 const sideTokens = async (env, channel) => [await mint(env, 'tside0', channel, MAILBOX_TTL), await mint(env, 'tside1', channel, MAILBOX_TTL)];
 
 async function openMailbox(env) {
-  const [token0, token1] = await sideTokens(env, randomHex(16));
-  return json({token: token0, token0, token1});
+  const channel = randomHex(16), [token0, token1] = await sideTokens(env, channel);
+  // `token` serves both ends, for games that loaded before per-side tokens existed.
+  return json({token: await mint(env, 'table1', channel, MAILBOX_TTL), token0, token1});
 }
 
 async function joinTable(request, env) {

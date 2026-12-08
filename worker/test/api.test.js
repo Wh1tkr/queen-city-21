@@ -56,7 +56,7 @@ test('unknown codes and bad tokens are refused', async () => {
   const open = await call('/table/open');
   assert.match(open.body.token0, /^tside0\.\d{10}\.[a-f0-9]{32}\.[a-f0-9]{64}$/);
   assert.match(open.body.token1, /^tside1\.\d{10}\.[a-f0-9]{32}\.[a-f0-9]{64}$/);
-  assert.equal(open.body.token, open.body.token0, 'older games read token');
+  assert.match(open.body.token, /^table1\./, 'older games read token, which serves both ends');
   assert.equal((await call('/table/exchange', {side: 1, after: 0}, open.body.token0)).status, 403);
   assert.equal((await call('/table/exchange', {after: 0}, open.body.token1)).status, 200);
 });

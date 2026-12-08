@@ -2864,7 +2864,7 @@ function listenForGuests(room){
  const accepted=new Set();let polling=false,timer;
  async function poll(){
   if(polling||NET.peer!==room)return;
-  clearTimeout(timer);polling=true;
+  clearTimeout(timer);polling=true;const started=Date.now();
   try{
    const ack=[...accepted];
    /* the service holds the request until a guest knocks (or 20 seconds pass), so an idle table makes few requests */
@@ -2892,7 +2892,8 @@ function listenForGuests(room){
    if(NET.peer===room&&(e?.status===404||e?.status===403)){try{await rehost(room)}catch{}}
    else if(NET.peer===room&&Date.now()-room.lastPoll>15000&&!room.disconnected){room.disconnected=true;renderPlay()}
   }finally{
-   polling=false;if(NET.peer===room)timer=setTimeout(poll,room.disconnected?3500:250)
+   /* a service without long polls answers at once: then fall back to a poll every 1.8 seconds */
+   polling=false;if(NET.peer===room)timer=setTimeout(poll,room.disconnected?3500:Date.now()-started<1500?1800:250)
   }
  }
  room.refresh=()=>{if(polling)room.abort?.abort();room.abort=new AbortController();poll()};
