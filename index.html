@@ -1034,7 +1034,7 @@ html.land .lobby-bank{border:0}
 </div></div>
 <div class="modal" id="m-shoe"><div class="sheet" id="shoeBody"></div></div>
 <div class="modal" id="m-cq" aria-label="Running count check"><div class="sheet" id="cqBody"></div></div>
-<div class="modal" id="m-journal"><div class="sheet"><h2>Hand history</h2><label>Show <select id="journalFilter"><option>All rounds</option><option>Splits</option><option>Doubles</option><option>Blackjacks</option><option>Side bets</option><option>Practice misses</option></select></label><div id="replayBox" hidden></div><div id="journalRows"></div><button class="btn" data-close>Back to table</button></div></div>
+<div class="modal" id="m-journal"><div class="sheet"><h2>Hand history</h2><label>Show <select id="journalFilter"><option>All rounds</option><option>Splits</option><option>Doubles</option><option>Blackjacks</option><option>Side bets</option><option>Practice misses</option></select></label><div id="replayBox" hidden></div><div id="journalRows"></div><div class="row"><button class="btn" id="journalExport">Export hand history</button><button class="btn" data-close>Back to table</button></div></div></div>
 <div class="modal" id="m-stats"><div class="sheet"><h2>Session stats</h2><div class="row"><button class="btn" id="journalAll">Hand history</button><button class="btn" id="lastShoe" hidden>Last shoe report</button></div><div class="grid" id="statGrid"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-glance"><div class="sheet">
  <h2 id="glanceTitle">Table status</h2><p id="glanceDetail"></p>
@@ -1116,7 +1116,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · 37ebc15ca0c3';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 869b35985b79';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2026,6 +2026,10 @@ function renderJournal(){
 function replayDecision(x,d){const box=$('#replayBox');box.hidden=false;box.replaceChildren();const prompt=document.createElement('p');prompt.textContent=x.rules+' · '+faceText(d.cards)+' vs '+faceText(d.up)+(d.count?' · true count '+d.count:'');box.append(prompt);
  const answer=document.createElement('p');answer.setAttribute('role','status');
  for(const k of d.options){const btn=document.createElement('button');btn.className='btn';btn.textContent=NAMES[k]||k;btn.onclick=()=>{answer.textContent=k===d.best?'Correct.':'Recommended play: '+(NAMES[d.best]||d.best)};box.append(btn)}box.append(answer);box.scrollIntoView({block:'nearest'})}
+$('#journalExport').onclick=async()=>{const btn=$('#journalExport'),data=JSON.stringify({exported:new Date().toISOString(),build:BUILD,bank:P.bank,stats:P.stats,rounds:readJournal()}),name='queen-city-21-hands-'+new Date().toLocaleDateString('en-CA')+'.json';
+ try{const file=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Queen City 21 hand history'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);btn.textContent='Hand history saved'}catch{try{await navigator.clipboard.writeText(data);btn.textContent='Copied to clipboard'}catch{btn.textContent='Export unavailable'}}
+ setTimeout(()=>btn.textContent='Export hand history',3000)};
 $('#journalLast').onclick=()=>openJournal();$('#journalAll').onclick=()=>{$('#m-stats').classList.remove('open');openJournal()};$('#journalFilter').onchange=()=>{reviewShoe=null;$('#replayBox').hidden=true;renderJournal()};
 $('#placard').onclick=()=>openM('m-rules');
 $('#modePick').value=P.set.coach?'practice':'casino';$('#modePick').onchange=e=>{P.set.coach=e.target.value==='practice';save()};
