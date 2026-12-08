@@ -1117,7 +1117,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · 6f7c1d0ed1d3';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · de2eb0dd2326';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1606,9 +1606,11 @@ function wagerTransfer(spot,net,stake){
  const quick=+P.set.speed>=3;
  if(!quick&&!reduced){
   const from=net>0?$('#tray'):spot,to=net>0?spot:$('#tray');
-  let left=Math.abs(net),i=0;while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,T(i*68));left-=den;i++}
+  let left=Math.abs(net),i=0;
+  if(net>0){const{flight,gap}=payPace();while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,gap*i,flight);left-=den;i++}payBusyUntil=Math.max(payBusyUntil,performance.now()+gap*Math.max(0,i-1)+flight)}
+  else while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,T(i*68));left-=den;i++}
  }
- setTimeout(()=>badge.remove(),quick?500:1150)
+ setTimeout(()=>badge.remove(),quick?500:net>0&&!reduced?T(1900):1150)
 }
 async function ghostCard(from,to){snd('deal');if(reduced)return;const a=ctr(from),b=ctr(to),g=document.createElement('img');g.src=backSrc();g.className='gcard';g.style.width=CWB*.6+'px';ROOT.append(g);
  try{await g.animate([{transform:`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`},{transform:`translate(${b[0]}px,${b[1]}px) translate(-50%,-50%) rotate(25deg)`,opacity:.4}],{duration:T(450),easing:'ease-out'}).finished}catch(e){}g.remove()}
@@ -2113,7 +2115,7 @@ function settleEzBust(order){
  for(const pl of order){
   const stake=pl.ezStake;if(!stake)continue;
   const net=stake*multiplier;
-  pl.bank+=stake+net;pl.ezStake=0;houseExchange(-net);
+  pl.bank+=stake+net;pl.ezStake=0;houseExchange(-net);if(pl===ME)holdBank(stake+net);
   if(pl===ME){
    ledger.ezNet=net;P.stats.sideBets++;P.stats.sideNet+=net;
    toast(push?'EZ Bust pushes. Your '+fm(stake)+' is returned.':'EZ Bust '+moneyChange(net))
@@ -2141,7 +2143,7 @@ async function peekAll(order){
  const evenMoney=order.filter(pl=>pl.even);
  const insured=order.filter(pl=>pl.ins>0);
  for(const pl of evenMoney){
-  const h=pl.hands[0];h.result='even';h.pay=h.bet*2;h.settled=h.done=true;pl.bank+=h.pay;
+  const h=pl.hands[0];h.result='even';h.pay=h.bet*2;h.settled=h.done=true;pl.bank+=h.pay;if(pl===ME)holdBank(h.pay);
   wagerTransfer(h.seat.querySelector('.spot'),h.bet);updSeat(h);
   if(pl===ME){P.stats.won++;P.stats.bj++}else oppTag(pl);
  }
@@ -2150,7 +2152,7 @@ async function peekAll(order){
   ui('Dealer checks for blackjack…');await peekAnim();
   if(dBJ()){
    await revealHole();
-   for(const pl of insured){pl.bank+=pl.ins*3;houseExchange(-2*pl.ins);if(pl!==ME)oppTag(pl)}
+   for(const pl of insured){pl.bank+=pl.ins*3;if(pl===ME)holdBank(pl.ins*3);houseExchange(-2*pl.ins);if(pl!==ME)oppTag(pl)}
    if(insured.length)snd('pay');
    await announceNatural(naturals,true);
    for(const pl of order)await resolveBusterFor(pl);
@@ -2285,49 +2287,59 @@ async function resolveOpeningSide(pl,key){
  const cards=[...pl.hands[0].cards,dealer.cards[0]];
  const ev=key==='tri'?triEval(cards):llEval(cards),net=ev?amt*ev[1]:-amt;
  pl.side[key]=0;
- if(ev)pl.bank+=amt+net;
+ if(ev){pl.bank+=amt+net;if(me)holdBank(amt+net)}
  if(!me){houseExchange(-net);if(ev){oppNote(pl,BK[key]+' +'+fm(net),'w');oppTag(pl)}return}
  if(ledger){ledger[key==='tri'?'trilux':'lucky']=net;if(key==='tri'&&ev)ledger.dealerTip=ev[2]}
  P.stats.sideBets++;P.stats.sideNet+=net;wagerTransfer(el,net);
- if(ev){sideSpot(s,key,amt,'+'+fm(net),'w');snd('pay');msg(BK[key]+': '+ev[0],`Pays ${ev[1]} to 1 · +${fm(net)}`+(key==='tri'?' · Dealer tip '+fm(ev[2]):''),T(1900));await sleep(T(1700));sideSpot(s,key,0,'+'+fm(net),'w')}
+ if(ev){sideSpot(s,key,amt,'+'+fm(net),'w');snd('pay');msg(BK[key]+': '+ev[0],`Pays ${ev[1]} to 1 · +${fm(net)}`+(key==='tri'?' · Dealer tip '+fm(ev[2]):''),T(3600));await sleep(T(400));await waitForPayFlights();await sleep(T(300));sideSpot(s,key,0,'+'+fm(net),'w');await payToBank(el,amt+net,fm(amt+net)+' to you')}
  else{snd('take');sideSpot(s,key,0,'Lost','l');await sleep(T(350))}
  ui()
 }
 async function resolveBusterFor(pl){if(!pl.side.bu)return;const amt=pl.side.bu,me=pl===ME,s=me?pl.hands[0]&&pl.hands[0].seat:null,el=s&&s.querySelector('.sb[data-k="bu"]'),ev=buEval();if(me&&ledger)ledger.buster=amt*(ev?ev[1]:-1);pl.side.bu=0;if(!me)houseExchange(ev?-amt*ev[1]:amt);if(me)P.stats.sideBets++;
- if(ev){const win=amt*ev[1];pl.bank+=amt+win;if(me){P.stats.sideNet+=win;await sleep(T(600));wagerTransfer(el,win);sideSpot(s,'bu',amt,'+'+fm(win),'w');snd('pay');msg('Buster: dealer busts with '+ev[0],`Pays ${ev[1]} to 1 · +${fm(win)}`,T(2000));await sleep(T(1800));sideSpot(s,'bu',0,'+'+fm(win),'w')}else{oppNote(pl,`Buster +${fm(win)}`,'w');oppTag(pl)}}
+ if(ev){const win=amt*ev[1];pl.bank+=amt+win;if(me){holdBank(amt+win);P.stats.sideNet+=win;await sleep(T(600));wagerTransfer(el,win);sideSpot(s,'bu',amt,'+'+fm(win),'w');snd('pay');msg('Buster: dealer busts with '+ev[0],`Pays ${ev[1]} to 1 · +${fm(win)}`,T(3600));await sleep(T(400));await waitForPayFlights();await sleep(T(300));sideSpot(s,'bu',0,'+'+fm(win),'w');await payToBank(el,amt+win,fm(amt+win)+' to you')}else{oppNote(pl,`Buster +${fm(win)}`,'w');oppTag(pl)}}
  else if(me){P.stats.sideNet-=amt;wagerTransfer(el,-amt);snd('take');sideSpot(s,'bu',0,'Lost','l');await sleep(T(350))}
  if(me)ui()}
 /* settling */
 function settleAll(order){const open=[];for(const pl of order)for(const h of pl.hands)if(!h.settled){settle(pl,h);open.push(h)}
- const back=ME.hands.filter(h=>open.includes(h)&&h.result==='push').reduce((a,h)=>a+h.pay,0);if(back)bankHold=cash(P.bank-back);
  const won=open.some(h=>h.pay>h.bet),lost=open.some(h=>h.pay===0);if(lost)snd('take');if(won)delayedSound('pay',lost?T(380):0);else if(!lost&&open.length)snd('push')}
-/* A push hands the main bet back: walk the chips from the spot to the bankroll slowly enough to follow, and count the bankroll up as they land. */
-async function payBackPushes(){
- const hs=ME.hands.filter(h=>h.result==='push'&&h.pay>0&&h.seat?.isConnected);
- if(!hs.length||bankHold==null){bankHold=null;return}
- const bankEl=$('#bank'),quick=+P.set.speed>=3,start=bankHold;
- const flight=T(quick?420:900),gap=T(quick?110:260);
- ui('Push · returning your bet…');
- let shown=start;
+/* Payouts: every credit to your bankroll travels as chips at one slow, followable pace, and the bankroll counts up as they land. */
+const payPace=()=>{const quick=+P.set.speed>=3;return{flight:T(quick?420:900),gap:T(quick?110:260),rest:T(quick?120:260)}};
+let payBusyUntil=0;
+// Money already added to P.bank but not yet shown arriving.
+function holdBank(amount){if(amount>0&&bankHold==null)bankHold=cash(P.bank-amount)}
+async function waitForPayFlights(){const ms=payBusyUntil-performance.now();if(ms>0)await sleep(ms)}
+async function payToBank(from,amount,label){
+ if(!(amount>0)||bankHold==null)return;
+ const bankEl=$('#bank'),{flight,gap,rest}=payPace();
+ let badge=null;if(from&&label){badge=document.createElement('span');badge.className='wager-settlement credit';badge.textContent=label;from.append(badge)}
+ const chips=[];let left=amount;while(left>=1&&chips.length<8){const den=topDen(left);chips.push(den);left-=den}
+ if(!chips.length)chips.push(1);
+ chips.forEach((den,i)=>{chipFly(from,bankEl,den,gap*i,flight);setTimeout(()=>snd('chip'),gap*i+flight*.85)});
+ const dur=gap*(chips.length-1)+flight,start=bankHold,end=cash(Math.min(P.bank,start+amount)),t0=performance.now();
+ for(let k=0;k<1;){await sleep(16);k=Math.min(1,(performance.now()-t0-flight*.6)/Math.max(1,dur-flight*.6));bankHold=k<=0?start:k>=1?end:cash(start+Math.round((end-start)*k));bankEl.textContent=fm(bankHold)}
+ bankEl.classList.add('bump');setTimeout(()=>{bankEl.classList.remove('bump');badge?.remove()},T(600));
+ if(bankHold>=P.bank){bankHold=null;ui()}
+ await sleep(rest);
+}
+// End of round: each paid hand's chips (stake plus winnings) leave the spot for the bankroll, then anything else owed (insurance, EZ Bust).
+async function payOutRound(){
+ if(bankHold==null)return;
+ await waitForPayFlights();
+ const hs=ME.hands.filter(h=>h.pay>0&&h.seat?.isConnected);
+ if(hs.length)ui(hs.every(h=>h.result==='push')?'Push · returning your bet…':'Paying you…');
  for(const h of hs){
-  const sp=h.seat.querySelector('.spot'),badge=document.createElement('span');
-  badge.className='wager-settlement credit';badge.textContent=fm(h.pay)+' back';sp.append(badge);
-  const chips=[];let left=h.pay;while(left>=1&&chips.length<8){const den=topDen(left);chips.push(den);left-=den}
-  if(!chips.length)chips.push(1);
-  chips.forEach((den,i)=>{chipFly(sp,bankEl,den,gap*i,flight);setTimeout(()=>snd('chip'),gap*i+flight*.85)});
-  // Lift the stake off the spot as the first chip leaves, so the money visibly moves.
+  if(bankHold==null)break;
+  const sp=h.seat.querySelector('.spot');
   setTimeout(()=>{if(h.seat.isConnected){spot(h.seat,0,0);h.seat.querySelector('.amt').textContent=''}},T(120));
-  const dur=gap*(chips.length-1)+flight,from=shown,to=cash(shown+h.pay),t0=performance.now();
-  for(let k=0;k<1;){await sleep(16);k=Math.min(1,(performance.now()-t0-flight*.6)/Math.max(1,dur-flight*.6));bankHold=k<=0?from:k>=1?to:cash(from+Math.round((to-from)*k));bankEl.textContent=fm(bankHold)}
-  shown=to;bankEl.classList.add('bump');setTimeout(()=>{bankEl.classList.remove('bump');badge.remove()},T(600));
-  await sleep(T(quick?120:260));
+  await payToBank(sp,h.pay,fm(h.pay)+(h.result==='push'?' back':' to you'));
  }
+ if(bankHold!=null){const rest=cash(P.bank-bankHold),sp=seat0()?.querySelector('.spot');await payToBank(sp,rest,fm(rest)+' to you')}
  bankHold=null;ui();
 }
 function settle(pl,h){if(h.settled)return;h.settled=true;const d=hv(dealer.cards).t,p=hv(h.cards).t,db=dBJ(),sp=h.seat.querySelector('.spot');let pay=0,res;
  if(p>21)res='bust';else if(isBJ(h)&&!db){res='bj';pay=cash(h.bet*(1+R.bjp))}
  else if(db){if(isBJ(h)){res='push';pay=h.bet}else res='lose'}else if(d>21||p>d){res='win';pay=h.bet*2}else if(p===d){res='push';pay=h.bet}else res='lose';
- h.result=res;h.pay=pay;pl.bank=cash(pl.bank+pay);
+ h.result=res;h.pay=pay;pl.bank=cash(pl.bank+pay);if(pl===ME)holdBank(pay);
  if(pl===ME){const S=P.stats;if(res==='win'||res==='bj')S.won++;else if(res==='push')S.push++;else S.lost++;if(isBJ(h))S.bj++}else oppTag(pl);
  wagerTransfer(sp,pay-h.bet,h.stake);updSeat(h)}
 function roundVerdict(entry,blackjack){
@@ -2363,7 +2375,7 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
   }
   hideMsg();
   if($('#toast').dataset.kind==='coach')$('#toast').classList.remove('show');
-  await payBackPushes();
+  await payOutRound();
   lastResultId=ledger?.id||null;
   snapRound('settled');
   showRoundResult(net,ledger,pBJ);
