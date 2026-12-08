@@ -65,9 +65,13 @@ class OfflineAndLoadingTests(unittest.TestCase):
 
     def test_the_update_check_asks_for_headers_after_its_first_look(self):
         page, seen = self.open()
-        page.wait_for_timeout(3200)  # the first check runs 2.5 s after launch
+        # The first check runs 2.5 s after launch; wait until it has finished, however slow the browser.
+        for _ in range(100):
+            if any("?v=" in u for _, u in seen) and not page.evaluate("__bj.UPD.busy"):
+                break
+            page.wait_for_timeout(100)
         page.evaluate("__bj.UPD.at = 0; __bj.checkUpdate(true)")
-        page.wait_for_timeout(500)
+        page.wait_for_function("!__bj.UPD.busy")
         looks = [m for m, u in seen if "?v=" in u]
         self.assertEqual(looks, ["GET", "HEAD"])  # unchanged headers: no second download
 
