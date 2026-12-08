@@ -195,3 +195,71 @@ class SharedRoundTests(unittest.TestCase):
         self.assertEqual([d['action'] for d in entry['decisions']], ['double'])
         self.assertEqual(entry['risk'], 2000)
         self.assertTrue(entry['hands'][0]['doubled'])
+
+
+def stand_all(*pages):
+    """Stand every hand, on whichever phone has the turn, until the round is over everywhere."""
+    for _ in range(200):
+        if all(p.evaluate("__bj.phase==='betting'") for p in pages):
+            return
+        for p in pages:
+            if p.evaluate("__bj.phase==='player'&&!__bj.busy"):
+                p.locator('#acts [data-a="stand"]').click()
+        pages[0].wait_for_timeout(150)
+    raise AssertionError('round did not finish')
+
+
+class SharedTableSafetyTests(unittest.TestCase):
+    """Cards, chips and table text at a shared table: what a guest's phone may know and what the dealer trusts."""
+    setUpClass = classmethod(SharedRoundTests.setUpClass.__func__)
+    setUp = SharedRoundTests.setUp
+    phone = SharedRoundTests.phone
+    host = SharedRoundTests.host
+    join = SharedRoundTests.join
+
+    def test_guest_learns_each_card_only_when_it_is_dealt(self):
+        host, guest = self.phone(), self.phone()
+        stage_hand(host, ['TS', '9D', 'KH', '7C', '8C', '2H'])
+        code = self.host(host)
+        self.join(guest, code)
+        guest.locator('#rack [data-v="25"]').click()
+        guest.locator('#bDeal').click()
+        host.wait_for_function('__bj.NET.ready.size===1')
+        host.locator('#bDeal').click()
+        guest.wait_for_function("__bj.dealer.cards.length===2&&__bj.hands.length&&__bj.hands[0].cards.length===2")
+        self.assertEqual(guest.evaluate('__bj.shoeLen'), 0)
+        self.assertTrue(guest.evaluate('__bj.dealer.cards[1].unknown===true'))
+        stand_all(host, guest)
+        journal = "JSON.parse(localStorage.getItem('qc21-history-v1'))[0].dealer"
+        self.assertEqual(guest.evaluate(journal), host.evaluate(journal))
+        self.assertEqual(guest.evaluate('[__bj.rc,__bj.pos,__bj.tensSeen]'), host.evaluate('[__bj.rc,__bj.pos,__bj.tensSeen]'))
+
+    def test_shared_win_is_saved_before_the_chips_finish_flying(self):
+        host = self.phone()
+        stage_hand(host, ['TS', '9D', 'KH', '9C'])
+        self.host(host)
+        host.locator('#bDeal').click()
+        host.locator('#acts [data-a="stand"]').click()
+        host.wait_for_function("""document.querySelector('.wager-settlement.credit') &&
+            JSON.parse(localStorage.getItem('bj-cincy')).bank===1025""")
+
+    def test_dealer_keeps_its_own_count_of_a_guests_chips(self):
+        host, guest = self.phone(), self.phone()
+        code = self.host(host)
+        self.join(guest, code)
+        guest.evaluate("__bj.NET.hc.send({t:'ready',bets:{main:25,ll:0,tri:0,bu:0},bank:999999})")
+        host.wait_for_function('__bj.NET.ready.size===1')
+        funds = host.evaluate('__bj.PLS.find(p=>p.kind==="net").funds')
+        self.assertEqual(host.evaluate('[...__bj.NET.ready.values()][0].bank'), funds - 25)
+        guest.evaluate("__bj.NET.hc.send({t:'bets',bets:{main:100000,ll:0,tri:0,bu:0},bank:999999})")
+        guest.wait_for_timeout(1500)
+        self.assertEqual(host.evaluate('[...__bj.NET.ready.values()][0].bets.main'), 25)
+
+    def test_table_rules_from_a_host_are_checked_before_use(self):
+        page = self.phone()
+        clean = page.evaluate("""__bj.sanTb({name:'<img src=x onerror=alert(1)>',decks:8,h17:true,das:true,bjp:1.5,
+            min:15,max:1000,smax:100,edge:'<b>x</b>',bu:'about 5.5%'})""")
+        self.assertNotIn('<', clean['name'])
+        self.assertEqual(clean['edge'], '')
+        self.assertEqual(clean['bu'], 'about 5.5%')
+        self.assertIsNone(page.evaluate("__bj.sanTb({name:'x',decks:7,min:15,max:1000,smax:100})"))
