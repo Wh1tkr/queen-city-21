@@ -36,7 +36,8 @@ def stage_hand(page, sequence):
 
 class BuildTests(unittest.TestCase):
     def test_update_marker_matches_game_contents(self):
-        source = (Path(__file__).resolve().parents[1] / 'index.html').read_bytes()
+        # The marker is hashed with LF line endings, so a Windows checkout with CRLF still matches.
+        source = (Path(__file__).resolve().parents[1] / 'index.html').read_bytes().replace(b'\r\n', b'\n')
         marker = re.search(rb"const BUILD='([^']+)'", source)
         start, end = marker.span(1)
         digest = hashlib.sha256(source[:start] + source[end:]).hexdigest()[:12]

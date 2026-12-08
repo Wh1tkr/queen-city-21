@@ -54,6 +54,15 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page.wait_for_timeout(800)
         self.assertTrue([u for _, u in seen if "/snd/" in u])
 
+    def test_first_launch_says_hand_sharing_is_on_once(self):
+        page, _ = self.open()
+        note = page.locator("#homeShare")
+        self.assertTrue(note.is_visible())
+        page.locator("#hPlay").click()
+        page.reload()
+        self.assertTrue(page.locator("#hPlay").is_visible())
+        self.assertFalse(note.is_visible())
+
     def test_the_update_check_asks_for_headers_after_its_first_look(self):
         page, seen = self.open()
         page.wait_for_timeout(3200)  # the first check runs 2.5 s after launch

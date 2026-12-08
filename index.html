@@ -450,12 +450,13 @@ html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;mar
 .deck-engraved .face .engraving{display:block}.deck-engraved .face .underprint{visibility:hidden}
 .print .p2,.print .p3,.print .l3,.print .l2:last-child,.print .t-lim,.print.pp>path{display:none}
 #seats{position:relative}#seats .seat.on{background:transparent;box-shadow:none}
-#seats::after{content:'';position:absolute;pointer-events:none;left:0;top:0;width:var(--seat-w,0);height:var(--seat-h,0);transform:translate(var(--seat-x,0),var(--seat-y,0));border:1.5px solid var(--trim);border-radius:12px;box-sizing:border-box;opacity:0;transition:transform .2s ease,width .2s,height .2s,opacity .15s}
+#seats::after{content:'';position:absolute;pointer-events:none;left:0;top:0;width:var(--seat-w,0);height:var(--seat-h,0);transform:translate(var(--seat-x,0),var(--seat-y,0));border:1.5px solid var(--trim);border-radius:12px;box-sizing:border-box;box-shadow:0 0 16px 2px color-mix(in srgb,var(--trim) 40%,transparent),inset 0 0 12px color-mix(in srgb,var(--trim) 22%,transparent);opacity:0;transition:transform .2s ease,width .2s,height .2s,opacity .15s}
 #seats:has(.seat.on)::after{opacity:1}
 .wager-settlement{pointer-events:none;position:absolute;z-index:7;top:0;left:50%;transform:translate(-50%,-80%);border:1px solid #b99c65;border-radius:8px;padding:3px 6px;color:#fff9ec;font:700 12px system-ui;white-space:nowrap}
 .wager-settlement.credit{background:#164b3b}
-#bank{transition:transform .25s,color .25s}#bank.bump{transform:scale(1.18);color:#e3c06b}.wager-settlement.debit{background:#5b2934}
-@media(prefers-reduced-motion:reduce){#seats::after{transition:none}}
+#bank{transition:color .25s;transform-origin:left center}#bank.bump{color:#e3c06b;animation:bankSettle .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bankSettle{0%{transform:scale(1)}35%{transform:scale(1.2) translateY(-2px)}65%{transform:scale(.96)}100%{transform:scale(1)}}.wager-settlement.debit{background:#5b2934}
+@media(prefers-reduced-motion:reduce){#seats::after{transition:none}#bank.bump{animation:none}}
 /* Personal result stays on the felt through betting, without taking space from the controls. */
 #roundResult{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:94%;padding:7px 14px;border:1px solid #ab9968;border-radius:8px;background:#14271ff5;text-align:center;pointer-events:none;box-shadow:0 3px 12px #03171080}
 #roundResult strong{display:block;color:#f5e9cb;font:700 clamp(18px,4.6vw,28px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
@@ -789,7 +790,7 @@ html.land #app #g-bet .row #bDeal{min-height:44px!important}
 html.land #app #g-bet .row :is(#bDeal,#bBuy,#bRebet){grid-column:1/-1}
 #m-glance #glanceTraining{padding:10px 0;border-bottom:1px solid #f2dbad38}
 #m-glance #acc{display:block;margin:0}
-#m-glance #drillMisses{border:0;background:none;color:#f2d69e;font:600 13px/1.2 system-ui;padding:7px 0 0;text-decoration:underline;cursor:pointer}
+#m-glance #drillMisses{border:0;background:none;color:#f2d69e;font:600 13px/1.2 system-ui;padding:7px 0 0;text-decoration:underline;cursor:pointer;display:inline-block;margin:-12px 0;vertical-align:baseline}
 /* The rail can paint to the drawable edge while the controls follow the visible viewport. */
 html.rail-tail #app::before{position:fixed;inset:0 0 auto;height:100dvh}
 html.rail-tail #app::after{position:fixed;inset:var(--bw) var(--bw) auto;height:calc(100dvh - 2 * var(--bw))}
@@ -874,6 +875,7 @@ html.xmas .lobby-title .xgreet{display:block;margin:16px 0 0;color:#f2d395;font:
 .lobby-play:not(.pri){background:#22392f;border-color:#526b56;color:#f4ebd9;box-shadow:none}
 .lobby-play:not(.pri) small{color:#d1cbba}
 .lobby-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lobby-share{margin:10px 0 0;font:500 12px/1.4 Inter,sans-serif;color:#d9e2d3cc}.lobby-share button{font:600 12px Inter,sans-serif;color:#e8c98c;background:none;border:0;padding:12px 4px;text-decoration:underline;cursor:pointer;display:inline-block;margin:-12px 0;vertical-align:baseline}
 .lobby-paths button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:116px;padding:14px;border:1px solid #657d6b70;border-radius:13px;color:#f7efde;background:linear-gradient(130deg,#27493b,#1a332a)}
 .lobby-paths button::after{content:"";position:absolute;right:15px;top:19px;width:7px;height:7px;border:solid #a8b6a3;border-width:1px 1px 0 0;transform:rotate(45deg)}
 .lobby-paths button+button{background:linear-gradient(130deg,#323b32,#222d26);border-color:#99916761}
@@ -931,6 +933,7 @@ html.land .lobby-bank{border:0}
   </div>
   <div class="lobby-account">
    <div class="lobby-bank"><div><small>Bankroll</small><b id="hBank"></b></div><div><small>Available to buy today</small><strong id="hBuy"></strong></div></div>
+   <p class="lobby-share" id="homeShare" hidden>Completed hands are shared anonymously with the game’s owner. <button id="hShareSet">Change in Settings</button></p>
    <label class="lobby-mode">Table mode<select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
   </div>
  </div>
@@ -1124,7 +1127,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 8c33ed97b659';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 162d8f00ecdd';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2410,21 +2413,25 @@ function showRoundResult(net,entry,blackjack){
  result.querySelector('small').textContent=entry&&(entry.ll||entry.bu||entry.tri||entry.ezStake||entry.insurance)?verdict+' · '+receipt(entry):verdict;
  result.hidden=false;
 }
+/* Book the settled round in one step, with no animation: stats, the shoe report, hand history, hand sharing and the saved
+   table all record the result here, before a single chip moves. The payout animation that follows only shows money that
+   is already saved, so closing the app at any point can never lose or repeat a payout. */
+function recordRound(){const net=cash(P.bank-roundStart),S=P.stats;SH.net=cash(SH.net+net);if(P.stash==null){S.net=cash(S.net+net);S.best=Math.max(S.best,net);S.worst=Math.min(S.worst,net);S.peak=Math.max(S.peak,P.bank)}
+ if(ledger?.ezStake){SH.ezRisk=(SH.ezRisk||0)+ledger.ezStake;SH.ezNet=(SH.ezNet||0)+(ledger.ezNet||0)}
+ const hn=cash(ME.hands.reduce((a,h)=>a+(h.pay||0)-h.bet,0)),insN=ins?(dBJ()?ins*2:-ins):0;
+ if(ledger){
+  Object.assign(ledger,{net,main:hn,insurance:insN,dealer:encC(dealer.cards),hands:ME.hands.map(h=>({cards:encC(h.cards),result:h.result,bet:h.bet,doubled:h.doubled})),risk:ME.hands.reduce((n,h)=>n+h.bet,0)+ledger.ll+ledger.bu+(ledger.tri||0)+(ledger.ezStake||0)+ins});
+  roundSharing.settled(ledger,ME.hands,ins);
+  journal=[ledger,...readJournal().filter(x=>x.id!==ledger.id)].slice(0,150);
+  try{localStorage.setItem(journalKey,JSON.stringify(journal))}catch{}
+ }
+ lastResultId=ledger?.id||null;
+ snapRound('settled');
+ return net}
 async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.id+':'+p.hands.map(h=>h.cards.map(c=>c.r+c.s).join('')+'='+h.result+h.pay).join('|')).join(' ')+' D:'+dealer.cards.map(c=>c.r+c.s).join(''));phase='done';busy=true;for(const pl of order){pl.hands.forEach(updSeat);if(pl!==ME)oppTag(pl)}ui('');
- if(order.includes(ME)){const net=cash(P.bank-roundStart),S=P.stats;SH.net=cash(SH.net+net);if(P.stash==null){S.net=cash(S.net+net);S.best=Math.max(S.best,net);S.worst=Math.min(S.worst,net);S.peak=Math.max(S.peak,P.bank)}
-  if(ledger?.ezStake){SH.ezRisk=(SH.ezRisk||0)+ledger.ezStake;SH.ezNet=(SH.ezNet||0)+(ledger.ezNet||0)}
-  const hn=cash(ME.hands.reduce((a,h)=>a+(h.pay||0)-h.bet,0)),insN=ins?(dBJ()?ins*2:-ins):0;
-  if(ledger){
-   Object.assign(ledger,{net,main:hn,insurance:insN,dealer:encC(dealer.cards),hands:ME.hands.map(h=>({cards:encC(h.cards),result:h.result,bet:h.bet,doubled:h.doubled})),risk:ME.hands.reduce((n,h)=>n+h.bet,0)+ledger.ll+ledger.bu+(ledger.tri||0)+(ledger.ezStake||0)+ins});
-   roundSharing.settled(ledger,ME.hands,ins);
-   journal=[ledger,...readJournal().filter(x=>x.id!==ledger.id)].slice(0,150);
-   try{localStorage.setItem(journalKey,JSON.stringify(journal))}catch{}
-  }
+ if(order.includes(ME)){const net=recordRound();
   hideMsg();
   if($('#toast').dataset.kind==='coach')$('#toast').classList.remove('show');
-  // Save the settled bankroll before the payout animation: iOS can close the app while chips are still flying.
-  lastResultId=ledger?.id||null;
-  snapRound('settled');
   await payOutRound();
   showRoundResult(net,ledger,pBJ);
   ui('Clearing cards…');await sleep(T(3200))}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
@@ -3884,9 +3891,12 @@ function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';const f
  $('#hTrainSub').textContent=fresh?'Learn basic strategy':`${mastered} of 280 squares mastered`;
  $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=fm(left);
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
+ /* hand sharing is on by default: say so on the first visits to the lobby, until the player has seen it once at the table */
+ let told=true,on=false;try{told=!!localStorage.getItem('qc21-share-told');const v=localStorage.getItem('qc21-share-rounds');on=v===null||v!=='off'}catch(e){}$('#homeShare').hidden=told||!on;
  $('#home').hidden=false;DE.classList.add('athome')}
-function hideHome(){$('#home').hidden=true;DE.classList.remove('athome');return startResume()}
+function hideHome(){if(!$('#homeShare').hidden)try{localStorage.setItem('qc21-share-told','1')}catch(e){}$('#home').hidden=true;DE.classList.remove('athome');return startResume()}
 $('#hPlay').onclick=hideHome;
+$('#hShareSet').onclick=()=>{hideHome();openM('m-set');setTimeout(()=>$('#oShareHands').scrollIntoView({block:'center'}),50)};
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
 $('#hJoin').onclick=()=>{hideHome();openM('m-play');toast('Enter your name, then tap Join.')};
