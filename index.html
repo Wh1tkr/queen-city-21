@@ -2754,7 +2754,7 @@ function mailbox(peerId,meta,side){
  const unpack=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
  const key=meta.cryptoKey||crypto.subtle.importKey('raw',unpack(meta.key),'AES-GCM',false,['encrypt','decrypt']);
  const params=(iv,from,seq)=>({name:'AES-GCM',iv,additionalData:encoder.encode((meta.cryptoKey?meta.token.split('.')[2]+'/':'')+from+'/'+seq)});
- let closed=false,draining=false,running=false,timer,drainTimer,after=0,next=1,pending=null,lastPacket=Date.now(),backoff=0,waiting=null;
+ let closed=false,draining=false,running=false,timer,drainTimer,after=0,next=1,pending=null,lastPacket=Date.now(),backoff=0,waiting=null,epoch=null;
  const queue=[];
  function schedule(delay){clearTimeout(timer);if(!closed&&!running)timer=setTimeout(pump,delay)}
  link.close=()=>{if(closed)return;closed=true;link.open=false;clearTimeout(timer);clearTimeout(drainTimer);waiting?.abort();relayLinks.delete(link);link.emit('close')};
@@ -2784,6 +2784,8 @@ function mailbox(peerId,meta,side){
     finally{waiting=null}
    }
    if(closed)return;pending=null;backoff=0;
+   /* the service restarted this mailbox and lost its packets: reconnect now rather than wait out the silence */
+   if(result.epoch){if(epoch&&result.epoch!==epoch){link.close();return}epoch=result.epoch}
    if(draining){if(!queue.length)link.close();return}
    for(const row of result.packets){
     if(row.seq!==after+1){link.close();return}
@@ -2795,8 +2797,8 @@ function mailbox(peerId,meta,side){
      else link.emit('data',m)
     }
    }
-  }catch{backoff=Math.min(2500,(backoff||300)*2)}
-  finally{running=false;if(Date.now()-lastPacket>30000)link.close();else schedule(backoff||(queue.length?0:50))}
+  }catch(e){if(e?.status===409||e?.status===401||e?.status===403){link.close();return}backoff=Math.min(2500,(backoff||300)*2)}
+  finally{running=false;if(closed)return;if(Date.now()-lastPacket>30000)link.close();else schedule(backoff||(queue.length?0:50))}
  }
  relayLinks.add(link);
  if(side===1){link.open=true;link.send({relayReady:1})}else schedule(0);
@@ -2825,10 +2827,11 @@ function tableConnection(peer,id,legacy=false,fastRelay=false){
   if(!direct.peerConnection?.remoteDescription&&!fastRelay){timeout=setTimeout(fallback,800);return}
   starting=true;link.hostAnswered=true;
   try{
-   const {token}=await relayRequest('open');
+   /* one token for each end: this phone keeps side 0's and hands side 1's to the other phone */
+   const {token,token0,token1}=await relayRequest('open');
    if(closed||chosen)return;
-   const meta={kind:'qc21-https-1',token,key:relayBytes64(crypto.getRandomValues(new Uint8Array(32)))};
-   relay=mailbox(id,meta,0);wire(relay);
+   const meta={kind:'qc21-https-1',token:token1||token,key:relayBytes64(crypto.getRandomValues(new Uint8Array(32)))};
+   relay=mailbox(id,{...meta,token:token0||token},0);wire(relay);
    offer=peer.connect(id,{reliable:true,metadata:meta});offer?.on('error',()=>{});
   }catch{if(!closed&&!chosen)timeout=setTimeout(fallback,1800)}
   finally{starting=false}
@@ -2864,7 +2867,8 @@ function listenForGuests(room){
   clearTimeout(timer);polling=true;
   try{
    const ack=[...accepted];
-   const {offers}=await relayRequest('poll',room.owner,{code:room.code,ack});
+   /* the service holds the request until a guest knocks (or 20 seconds pass), so an idle table makes few requests */
+   const {offers}=await relayRequest('poll',room.owner,{code:room.code,ack,wait:!ack.length},{timeout:26000,signal:room.abort?.signal});
    if(NET.peer!==room)return;
    for(const channel of ack)accepted.delete(channel);
    room.lastPoll=Date.now();
@@ -2883,16 +2887,23 @@ function listenForGuests(room){
      if(pl)awayNow(pl)
     })
    }
-  }catch{
-   if(NET.peer===room&&Date.now()-room.lastPoll>15000&&!room.disconnected){room.disconnected=true;renderPlay()}
+  }catch(e){
+   /* the service forgot this table (idle for hours) or the code went to someone else: keep the guests, take a new code */
+   if(NET.peer===room&&(e?.status===404||e?.status===403)){try{await rehost(room)}catch{}}
+   else if(NET.peer===room&&Date.now()-room.lastPoll>15000&&!room.disconnected){room.disconnected=true;renderPlay()}
   }finally{
-   polling=false;if(NET.peer===room)timer=setTimeout(poll,room.disconnected?3500:1800)
+   polling=false;if(NET.peer===room)timer=setTimeout(poll,room.disconnected?3500:250)
   }
  }
- room.refresh=poll;
- room.destroy=()=>{clearTimeout(timer);relayRequest('close',room.owner,{code:room.code}).catch(()=>{})};
+ room.refresh=()=>{if(polling)room.abort?.abort();room.abort=new AbortController();poll()};
+ room.abort=new AbortController();
+ room.destroy=()=>{clearTimeout(timer);room.abort?.abort();relayRequest('close',room.owner,{code:room.code}).catch(()=>{})};
  poll()
 }
+async function rehost(room){
+ const {code,owner}=await relayRequest('host',null,{key:room.key});if(NET.peer!==room)return;
+ Object.assign(room,{code,owner,lastPoll:Date.now(),disconnected:false});NET.code=code;
+ toast('Your table has a new code: '+code+'. Friends already seated stay at the table.');renderPlay()}
 function refreshRoom(){if(!document.hidden&&NET.host)NET.peer?.refresh?.()}
 document.addEventListener('visibilitychange',refreshRoom);
 addEventListener('online',refreshRoom);addEventListener('pageshow',refreshRoom);

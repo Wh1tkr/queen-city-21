@@ -4,8 +4,10 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Browsers on these sites may call the service. "*" allows any site (every request still needs a token).
-ALLOWED_ORIGINS = "*"
+# Browsers on these sites may call the service: the published game and the iPhone app's built-in server.
+# "*" allows any site. CORS is a courtesy here, not the lock: every call still needs a token, and the
+# rate limits below apply to every caller.
+ALLOWED_ORIGINS = "https://wh1tkr.github.io,http://127.0.0.1:53921"
 
 [[durable_objects.bindings]]
 name = "TABLES"
@@ -18,6 +20,36 @@ class_name = "Mailbox"
 [[durable_objects.bindings]]
 name = "HANDS"
 class_name = "Hands"
+
+# Per-address limits on calls that create tables, mailboxes, hand-sharing sessions and stored hands.
+# namespace_id is any number unique to your Cloudflare account. Needs Wrangler 4.36 or later.
+[[ratelimits]]
+name = "RATE_OPEN"
+namespace_id = "2101"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "RATE_JOIN"
+namespace_id = "2102"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "RATE_SESSION"
+namespace_id = "2103"
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+[[ratelimits]]
+name = "RATE_ROUNDS"
+namespace_id = "2104"
+  [ratelimits.simple]
+  limit = 120
+  period = 60
 
 # SQLite-backed Durable Objects are included in Cloudflare's free Workers plan.
 [[migrations]]
