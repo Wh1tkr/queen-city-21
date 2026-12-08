@@ -97,7 +97,8 @@ test('export pages by cursor without skipping and drops unknown round fields', a
   const s = await call('/session');
   const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
   const ids = [hex(), hex(), hex()];
-  for (const id of ids) await call('/rounds', {rounds: [{version: 1, id, player: 'd'.repeat(32), day: '2026-12-08', net: 1, junk: 'x'.repeat(100)}]}, s.body.token);
+  for (const id of ids) await call('/rounds', {rounds: [{version: 1, id, player: 'd'.repeat(32), day: '2026-12-08', net: 1, junk: 'x'.repeat(100),
+    hands: [{cards: 'TSKH', result: 'win', secret: 'x'}], decisions: [{hand: 1, action: 'stand', extra: {a: 1}}]}]}, s.body.token);
   const admin = {headers: {Authorization: 'Bearer ' + (process.env.QC21_ADMIN || 'dev-admin')}};
   const seen = [];
   let cursor = 0;
@@ -111,4 +112,23 @@ test('export pages by cursor without skipping and drops unknown round fields', a
   const mine = seen.filter(r => ids.includes(r.id));
   assert.equal(mine.length, 3);
   assert.ok(mine.every(r => !('junk' in r)));
+  assert.ok(mine.every(r => r.hands[0].result === 'win' && !('secret' in r.hands[0]) && !('extra' in r.decisions[0])));
+});
+
+test('older scripts page by received time without skipping hands stored together', async () => {
+  const s = await call('/session');
+  const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const ids = [hex(), hex(), hex()];
+  await call('/rounds', {rounds: ids.map(id => ({version: 1, id, player: 'e'.repeat(32), day: '2026-12-08', net: 1}))}, s.body.token);
+  const admin = {headers: {Authorization: 'Bearer ' + (process.env.QC21_ADMIN || 'dev-admin')}};
+  const seen = [];
+  let since = 0;
+  for (let i = 0; i < 1000; i++) {
+    const page = await (await fetch(`${BASE}/rounds/export?limit=1${since ? '&since=' + since : ''}`, admin)).json();
+    if (!page.rounds.length) break;
+    seen.push(...page.rounds);
+    assert.equal(page.next, page.rounds[0].received);
+    since = page.next;
+  }
+  assert.equal(seen.filter(r => ids.includes(r.id)).length, 3);
 });

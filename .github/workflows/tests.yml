@@ -39,9 +39,10 @@ jobs:
           printf 'SIGNING_SECRET="dev"\nADMIN_TOKEN="dev-admin"\nALLOWED_ORIGINS="*"\n' > .dev.vars
           npx wrangler dev --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
           for i in $(seq 1 60); do
-            curl -s -o /dev/null http://127.0.0.1:8787/ && break
+            if curl -sf -o /dev/null http://127.0.0.1:8787/; then echo "Table service is up"; exit 0; fi
             sleep 1
           done
+          echo "The table service did not start"; cat "$RUNNER_TEMP/wrangler.log"; exit 1
 
       - name: Table service API tests
         working-directory: worker

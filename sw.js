@@ -12,7 +12,9 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+  // The game page must be cached for the helper to be any use offline; the pictures and sounds are best effort.
+  e.waitUntil(caches.open(CACHE).then(c => c.add('./').then(() => Promise.all(SHELL.slice(1).map(u => c.add(u).catch(() => {})))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -21,26 +23,36 @@ self.addEventListener('activate', e => {
 });
 
 const scope = () => new URL(self.registration.scope);
-const isPage = (req, url) => req.mode === 'navigate' || url.pathname === scope().pathname || url.pathname.endsWith('/index.html');
+const isGame = url => url.pathname === scope().pathname || url.pathname === scope().pathname + 'index.html';
+// Icons and the manifest are linked as name?v=2; the version only defeats old browser caches, so store them by plain name.
+const assetKey = url => [...url.searchParams.keys()].every(k => k === 'v') ? url.origin + url.pathname : null;
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin || !url.pathname.startsWith(scope().pathname)) return;
-  if (isPage(req, url)) {
+  if (req.mode === 'navigate' || isGame(url)) {
     // The update check asks for the page with ?v=…; let it go straight to the network.
     if (req.mode !== 'navigate' && url.search) return;
+    const game = isGame(url);
     e.respondWith(fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)); }
+      if (game && res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
+        const copy = res.clone();
+        e.waitUntil(caches.open(CACHE).then(c => c.put('./', copy)));
+      }
       return res;
-    }).catch(() => caches.match('./').then(hit => hit || Response.error())));
+    }).catch(() => (game ? caches.match('./') : caches.match(req)).then(hit => hit || Response.error())));
     return;
   }
-  if (url.search) return;
+  const key = assetKey(url);
+  if (!key) return;
   e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(req);
-    const fresh = fetch(req).then(res => { if (res.ok && res.status === 200) c.put(req, res.clone()); return res; });
+    const hit = await c.match(key);
+    const fresh = fetch(req).then(async res => {
+      if (res.ok && res.status === 200) await c.put(key, res.clone());
+      return res;
+    });
     if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
     return fresh;
   }));

@@ -2,10 +2,16 @@ import functools
 import http.server
 import threading
 import unittest
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
 from test_table import ORIGIN, ROOT, serve_checkout
+
+
+def update_probe(url):
+    parts = urlsplit(url)
+    return parts.path in ("/", "/index.html") and parts.query.startswith("v=")
 
 
 class QuietServer(http.server.SimpleHTTPRequestHandler):
@@ -28,7 +34,7 @@ class OfflineAndLoadingTests(unittest.TestCase):
 
         def record(route):
             seen.append((route.request.method, route.request.url))
-            if "?v=" in route.request.url:  # GitHub Pages sends an ETag with the page
+            if update_probe(route.request.url):  # GitHub Pages sends an ETag with the page
                 body = "" if route.request.method == "HEAD" else (ROOT / "index.html").read_text()
                 route.fulfill(content_type="text/html", body=body, headers={"ETag": '"same"'})
                 return
@@ -67,12 +73,12 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page, seen = self.open()
         # The first check runs 2.5 s after launch; wait until it has finished, however slow the browser.
         for _ in range(100):
-            if any("?v=" in u for _, u in seen) and not page.evaluate("__bj.UPD.busy"):
+            if any(update_probe(u) for _, u in seen) and not page.evaluate("__bj.UPD.busy"):
                 break
             page.wait_for_timeout(100)
         page.evaluate("__bj.UPD.at = 0; __bj.checkUpdate(true)")
         page.wait_for_function("!__bj.UPD.busy")
-        looks = [m for m, u in seen if "?v=" in u]
+        looks = [m for m, u in seen if update_probe(u)]
         self.assertEqual(looks, ["GET", "HEAD"])  # unchanged headers: no second download
 
     def test_the_game_opens_again_with_no_signal(self):

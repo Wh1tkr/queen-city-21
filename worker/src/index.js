@@ -37,6 +37,21 @@ const ROUND_FIELDS = new Set(['version', 'id', 'player', 'deal', 'day', 'table',
   'opening', 'dealer', 'dealerStopped', 'mainStake', 'luckyStake', 'busterStake', 'insuranceStake', 'mainNet', 'luckyNet',
   'busterNet', 'insuranceNet', 'net', 'risk', 'hands', 'decisions', 'triluxStake', 'triluxNet', 'ezBustStake', 'ezBustNet']);
 
+// Hands and decisions inside a round keep only these fields, each with a plain value.
+const HAND_FIELDS = new Set(['cards', 'stake', 'net', 'result', 'doubled']);
+const DECISION_FIELDS = new Set(['cards', 'up', 'hand', 'action', 'best', 'options']);
+const plain = v => v === null || ['string', 'number', 'boolean'].includes(typeof v) && (typeof v !== 'string' || v.length <= 200);
+const pick = (item, fields) => item && typeof item === 'object' && !Array.isArray(item)
+  ? Object.fromEntries(Object.entries(item).filter(([k, v]) => fields.has(k) &&
+      (plain(v) || (Array.isArray(v) && v.length <= 32 && v.every(plain))))) : null;
+function cleanRound(round) {
+  const out = Object.fromEntries(Object.entries(round).filter(([k, v]) => ROUND_FIELDS.has(k) && k !== 'hands' && k !== 'decisions' &&
+    (plain(v) || (Array.isArray(v) && v.length <= 32 && v.every(plain)))));
+  if (Array.isArray(round.hands)) out.hands = round.hands.slice(0, 8).map(h => pick(h, HAND_FIELDS)).filter(Boolean);
+  if (Array.isArray(round.decisions)) out.decisions = round.decisions.slice(0, 64).map(d => pick(d, DECISION_FIELDS)).filter(Boolean);
+  return out;
+}
+
 // ---------- small helpers ----------
 
 const enc = new TextEncoder();
@@ -267,7 +282,7 @@ async function storeRounds(request, env) {
   const rows = [];
   for (const round of rounds) {
     if (!round || typeof round !== 'object' || !HEX32.test(round.id) || !HEX32.test(round.player)) return fail(422, 'bad round');
-    const text = JSON.stringify(Object.fromEntries(Object.entries(round).filter(([k]) => ROUND_FIELDS.has(k))));
+    const text = JSON.stringify(cleanRound(round));
     if (text.length > MAX_ROUND_BYTES) return fail(413, 'round too large');
     rows.push({id: round.id, player: round.player, day: typeof round.day === 'string' ? round.day.slice(0, 10) : '', body: text});
   }
@@ -278,13 +293,17 @@ async function storeRounds(request, env) {
 
 async function exportRounds(request, env, url) {
   if (!env.ADMIN_TOKEN || !sameText(bearer(request), env.ADMIN_TOKEN)) return fail(401, 'admin token required');
-  // Page with `cursor` (the `next` of the previous page). `since` (a received time) still works for older scripts.
+  // Page with `cursor=<cursor of the previous page>` (start at cursor=0); `next` is then the same row cursor.
+  // Without `cursor`, older scripts page with `since=<next>`, and `next` stays a received time as it always was.
   const whole = (v, d) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : d; };
+  const byCursor = url.searchParams.has('cursor');
   const cursor = whole(url.searchParams.get('cursor'), 0), since = whole(url.searchParams.get('since'), 0);
   const limit = Math.min(5000, whole(url.searchParams.get('limit'), 1000));
-  const rows = await env.HANDS.get(env.HANDS.idFromName('hands')).list(cursor, since, limit);
-  return json({rounds: rows.map(r => ({received: r.received, ...JSON.parse(r.body)})), next: rows.length ? (cursor || !since ? rows[rows.length - 1].cursor : rows[rows.length - 1].received) : (cursor || since),
-    cursor: rows.length ? rows[rows.length - 1].cursor : cursor});
+  const rows = await env.HANDS.get(env.HANDS.idFromName('hands')).list(byCursor, cursor, since, limit);
+  const last = rows[rows.length - 1];
+  return json({rounds: rows.map(r => ({received: r.received, ...JSON.parse(r.body)})),
+    next: byCursor ? (last ? last.cursor : cursor) : (last ? last.received : since),
+    cursor: last ? last.cursor : cursor});
 }
 
 // ---------- Durable Objects ----------
@@ -442,17 +461,19 @@ export class Hands extends DurableObject {
     // The largest rowid is at least the row count and needs no table scan.
     const top = this.ctx.storage.sql.exec('SELECT COALESCE(MAX(rowid), 0) AS n FROM rounds').one().n;
     if (top + rows.length > 2_000_000) return {ok: false};
-    const received = Date.now();
+    // Every row gets its own, strictly later received time, so older scripts paging by `since` never skip a row.
+    let received = Math.max(Date.now(), this.ctx.storage.sql.exec('SELECT COALESCE(MAX(received), 0) AS t FROM rounds').one().t + 1);
     for (const row of rows) {
-      this.ctx.storage.sql.exec('INSERT OR IGNORE INTO rounds (id, player, day, received, body) VALUES (?, ?, ?, ?, ?)',
-        row.id, row.player, row.day, received, row.body);
+      const added = this.ctx.storage.sql.exec('INSERT OR IGNORE INTO rounds (id, player, day, received, body) VALUES (?, ?, ?, ?, ?)',
+        row.id, row.player, row.day, received, row.body).rowsWritten;
+      if (added) received++;
     }
     return {ok: true};
   }
-  async list(cursor, since, limit) {
-    if (cursor || !since) {
+  async list(byCursor, cursor, since, limit) {
+    if (byCursor) {
       return this.ctx.storage.sql.exec('SELECT rowid AS cursor, received, body FROM rounds WHERE rowid > ? ORDER BY rowid LIMIT ?', cursor, limit).toArray();
     }
-    return this.ctx.storage.sql.exec('SELECT rowid AS cursor, received, body FROM rounds WHERE received > ? ORDER BY rowid LIMIT ?', since, limit).toArray();
+    return this.ctx.storage.sql.exec('SELECT rowid AS cursor, received, body FROM rounds WHERE received > ? ORDER BY received LIMIT ?', since, limit).toArray();
   }
 }

@@ -29,10 +29,10 @@ Check it is up: open the address in a browser. It answers `{"ok":true,"service":
 ## Downloading shared hands
 
 ```sh
-curl -H "Authorization: Bearer $ADMIN_TOKEN" "https://queen-city-21.<your-subdomain>.workers.dev/rounds/export?limit=5000"
+curl -H "Authorization: Bearer $ADMIN_TOKEN" "https://queen-city-21.<your-subdomain>.workers.dev/rounds/export?limit=5000&cursor=0"
 ```
 
-The answer has `rounds` and `next`. Pass `cursor=<next>` to get the following page; stop when `rounds` is empty. Paging by cursor never skips or repeats a hand. (Older scripts that pass `since=<received time>` still work.)
+The answer has `rounds`, `next` and `cursor`. Start with `cursor=0`, then pass `cursor=<cursor>` from each answer to get the following page; stop when `rounds` is empty. Paging by cursor never skips or repeats a hand. (Older scripts that leave out `cursor` and pass `since=<next>` still work: without `cursor`, `next` is a received time, and every stored hand has its own received time.)
 
 ## Abuse limits
 
