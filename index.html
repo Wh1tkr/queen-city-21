@@ -13,9 +13,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="QC 21">
 <link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="manifest" href="manifest.json?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* The two typefaces ship with the game (SIL Open Font License), so the Home Screen app looks right offline. */
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/cinzel-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* VOICE: a real casino pit at night, quiet, confident, tactile
    IDEA: a shoe-dealt blackjack table: felt, wood rail, dealer chip tray, shoe, discard holder, and a training table next door
    PICTURE: the table itself, textured felt with gold print, traditional card faces dealt from the shoe
@@ -99,7 +101,7 @@ html.land .dz,html.land #seats{position:relative;z-index:1}
 .chips{position:absolute;left:50%;top:50%;width:var(--cs);height:var(--cs);margin:calc(var(--cs)/-2) 0 0 calc(var(--cs)/-2);transition:transform .25s;pointer-events:none}
 .chips .chip{position:absolute;left:0;bottom:calc(var(--k)*3px);width:100%;height:100%;font-size:calc(var(--cs)*.27)}
 .spot.paid .b{transform:translateX(-44%)}.spot.paid .p{transform:translateX(44%)}
-.sb{--cs:clamp(22px,calc(var(--cw)*.44),30px);position:relative;width:calc(var(--cw)*.62);height:calc(var(--cw)*.62);min-width:40px;min-height:40px;border-radius:50%;border:1.5px dashed var(--trim);background:#0002;color:var(--trim);padding:0;display:grid;place-items:center;cursor:pointer}
+.sb{--cs:clamp(22px,calc(var(--cw)*.44),30px);position:relative;width:calc(var(--cw)*.62);height:calc(var(--cw)*.62);min-width:44px;min-height:44px;border-radius:50%;border:1.5px dashed var(--trim);background:#0002;color:var(--trim);padding:0;display:grid;place-items:center;cursor:pointer}
 .sb .lab{font:700 10px/1.05 Cinzel,Georgia,serif;text-align:center;pointer-events:none}.sb.has .lab{display:none}
 .sa{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 11px Inter,sans-serif;white-space:nowrap;color:var(--ink)}
 .sa.w{color:#1b1206;background:#e3c06b;border-radius:4px;padding:0 4px}.sa.l{color:#f2b5abaa}
@@ -207,7 +209,10 @@ html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look
 .chart td{position:relative}
 .chart td.m::after,.chart td.x::after{content:'';position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%}
 .chart td.m::after{background:#1b5e20;box-shadow:0 0 0 1px #fff9}.chart td.x::after{background:#c62828;box-shadow:0 0 0 1px #fff}
-.chart td.hid{background:#3b3b3b!important;color:transparent;cursor:pointer}.chart td.hid::after{display:none}
+.chart td.hid{background:#3b3b3b!important;color:transparent;cursor:pointer;padding:0}.chart td.hid::after{display:none}
+.chart td.hid .rev{display:block;width:100%;height:100%;min-height:44px;border:0;background:none;padding:0;cursor:pointer}
+/* in reveal mode every square is a 44-point tap target; the chart scrolls sideways on a narrow phone */
+.chartwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.chartwrap.quiz .chart{min-width:calc(12 * 46px)}
 .legend i.dm,.legend i.dx{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px #fff9}.legend i.dm{background:#1b5e20}.legend i.dx{background:#c62828}
 .fill{max-width:620px}.fill td{padding:0;vertical-align:top}
 .fill td button{width:100%;min-height:42px;border:0;border-radius:4px;font:700 14px Inter,sans-serif;color:#141414;background:#e9e4d6;cursor:pointer;padding:0}
@@ -433,6 +438,8 @@ html.shortm #bj-call b{font-size:24px}
 
 html.narrow #acts .btn{grid-column:span 3}
 html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transform:none;margin-left:3px}
+/* landscape: the total sits beside the cards, never on top of them */
+html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;margin-left:8px}
 .rail-tools [hidden]{display:none!important}
 #bInsY,#bInsN{--ac:#b5a373}
 @media(max-height:570px){.rail-tools button{padding:3px 5px}}
@@ -1117,7 +1124,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · ff62f86c8434';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b0b33802c8d0';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1463,7 +1470,7 @@ document.addEventListener('visibilitychange',updateAmbience);
 addEventListener('pagehide',()=>{if(tableTrack)tableTrack.pause();releaseTableMedia()});
 
 /* Unlock short effects on a real user gesture. The ambient recording has its own playback control. */
-function audioWake(){if(!effectsEnabled())return;try{
+function audioWake(){if(!effectsEnabled())return;loadSounds();try{
  soundUnlocked=true;updateAmbience();
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
  if(!ac){ac=new AC();mg=ac.createGain();ac.addEventListener('statechange',()=>{if(ac.state==='running')syncEffects();else silenceEffects()});try{const cp=ac.createDynamicsCompressor();cp.threshold.value=-8;cp.ratio.value=10;cp.attack.value=.002;cp.release.value=.12;mg.connect(cp);cp.connect(ac.destination)}catch(e){mg.connect(ac.destination)}}
@@ -1476,11 +1483,15 @@ function audioWake(){if(!effectsEnabled())return;try{
    They load as the page opens. If a recording can't load, a synthesized stand-in plays instead. */
 const TAKES={deal:['slide',8],flip:['place',4],collect:['shove',4],chip:['lay',3],stack:['stack',6],take:['collide',4],handle:['handle',6],shuffle:['shuffle',0]},BUF={},lastTake={};
 let shufH=null;
-function loadSounds(){let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}
- for(const[base,n]of Object.values(TAKES))for(let i=1;i<=Math.max(n,1);i++){const name=n?base+i:base;
-  fetch(`snd/${name}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{})}}
+/* With sound off nothing is fetched. With sound on, one take of each sound loads first and the rest follow when the phone is idle. */
+let soundsLoading=false;
+function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}soundsLoading=true;
+ const one=name=>fetch(`snd/${name}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{});
+ const first=[],rest=[];for(const[base,n]of Object.values(TAKES))for(let i=1;i<=Math.max(n,1);i++)(i===1?first:rest).push(n?base+i:base);
+ const idle=window.requestIdleCallback||(f=>setTimeout(f,1500));
+ Promise.all(first.map(one)).then(()=>idle(()=>{(async()=>{for(const name of rest)await one(name)})()}))}
 function smp(kind,{g=1,at=0,rate=1,vary=.05}={}){if(!effectBus||!effectsEnabled())return null;const[base,n]=TAKES[kind];let i=n?1+Math.floor(Math.random()*n):0;if(n>1&&i===lastTake[kind])i=i%n+1;lastTake[kind]=i;
- const bf=BUF[n?base+i:base];if(!bf)return null;const src=ac.createBufferSource(),gn=ac.createGain();src.buffer=bf;src.playbackRate.value=rate*(1+(Math.random()*2-1)*vary);gn.gain.value=g;src.connect(gn).connect(effectBus);src.start(ac.currentTime+at+.005);return{src,gn}}
+ const bf=BUF[n?base+i:base]||BUF[n?base+1:base];if(!bf)return null;const src=ac.createBufferSource(),gn=ac.createGain();src.buffer=bf;src.playbackRate.value=rate*(1+(Math.random()*2-1)*vary);gn.gain.value=g;src.connect(gn).connect(effectBus);src.start(ac.currentTime+at+.005);return{src,gn}}
 const REAL={deal:()=>smp('deal'),flip:()=>smp('flip',{g:.9}),peek:()=>smp('flip',{g:.3,rate:1.15}),collect:()=>smp('collect',{g:.8}),chip:()=>smp('chip',{g:.9}),
  chips:()=>{const h=smp('stack',{g:.9});if(h)smp('stack',{g:.8,at:.13});return h},
  pay:()=>{const h=smp('handle',{g:.85});if(h){smp('stack',{g:.85,at:.3});smp('stack',{g:.7,at:.46})}return h},
@@ -1667,7 +1678,8 @@ function markActive(){
 }
 async function fly(box,c,{down=false,side:sd=false}={}){const n=box.children.length,el=cardEl(c,down),rr=+(Math.random()*2.6-1.3).toFixed(2);el.dataset.r=rr;el.style.setProperty('--i',n);if(sd)el.classList.add('side');el.style.transform=`rotate(${(sd?90:0)+rr}deg)`;
  box.style.setProperty('--n',n+1);box.append(el);const a=ctr($('#shoe .box')),b=ctr(el);
- el.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px) rotate(-28deg) scale(.6)`,opacity:.7},{transform:`rotate(${(sd?90:0)+rr}deg)`,opacity:1}],{duration:T(430),easing:'cubic-bezier(.2,.8,.25,1)'});
+ /* Reduce Motion: the card appears in place with a short fade instead of flying from the shoe */
+ if(reduced)el.animate([{opacity:0},{opacity:1}],{duration:T(160)});else el.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px) rotate(-28deg) scale(.6)`,opacity:.7},{transform:`rotate(${(sd?90:0)+rr}deg)`,opacity:1}],{duration:T(430),easing:'cubic-bezier(.2,.8,.25,1)'});
  snd('deal');if(!down){rc+=hilo(c);if(cv(c)===10)tensSeen++}trays();await sleep(T(470));return el}
 /* At a shared table only the dealer's phone holds the shoe. It sends each card to the other phones as it is dealt,
    and the dealer's hole card only once it is turned over, so no phone ever knows a card before it is public. */
@@ -1690,6 +1702,7 @@ async function revealHole(){if(!dealer.hidden)return;
  dealer.hidden=false;dealer.hole.classList.remove('down');if(!reduced)dealer.hole.querySelector('.in').animate([{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:T(280),easing:'ease-out'});dealer.hole.setAttribute('aria-label',dealer.cards[1].r+' of '+SN[dealer.cards[1].s]);rc+=hilo(dealer.cards[1]);if(cv(dealer.cards[1])===10)tensSeen++;snd('flip');trays();await sleep(T(480));updDealer()}
 async function clearTable(){const cs=$$('#table .card');if(cs.length){const t=ctr($('#discard .box'));snd('collect');
   cs.forEach((el,i)=>{const b=ctr(el),r=(el.classList.contains('side')?90:0)+(+el.dataset.r||0);
+   if(reduced){el.animate([{opacity:1},{opacity:0}],{duration:T(260),fill:'forwards'});return}
    el.animate([{transform:`translate(0,0) rotate(${r}deg)`},{transform:`translate(${t[0]-b[0]}px,${t[1]-b[1]}px) rotate(${r+18}deg) scale(.5)`,opacity:0}],{duration:T(420),delay:i*25,fill:'forwards'})});
   await sleep(T(440)+cs.length*25);discN+=cs.length}
  $('#dhand').innerHTML='';$('#dhand').style.setProperty('--n',1);dealer={cards:[]};updDealer();$('#seats').innerHTML='';$('#seats').append(mkSeat(true));seatsClass();hands=[];ME.hands=hands;others().forEach(resetOpp);trays()}
@@ -2297,7 +2310,7 @@ async function applyAction(pl,h,{a,automatic}){
   const ns=mkSeat(false);if(pl!==ME)ns.classList.add('mini');const nh=mkHand(h.bet,ns);nh.cards=[moved];h.fromSplit=nh.fromSplit=true;if(moved.r==='A')h.splitAces=nh.splitAces=true;
   h.seat.after(nh.seat);pl.hands.splice(pl.hands.indexOf(h)+1,0,nh);if(pl===ME)seatsClass();const nEl=nh.seat.querySelector('.cards');mEl.style.setProperty('--i',0);nEl.append(mEl);
   hEl.style.setProperty('--n',1);nEl.style.setProperty('--n',1);updSeat(h);updSeat(nh);turnOn(pl,h);if(pl===ME)ui();
-  const to=ctr(mEl);mEl.animate([{transform:`translate(${from[0]-to[0]}px,${from[1]-to[1]}px)`},{transform:'none'}],{duration:T(320),easing:'ease-out'});
+  const to=ctr(mEl);if(!reduced)mEl.animate([{transform:`translate(${from[0]-to[0]}px,${from[1]-to[1]}px)`},{transform:'none'}],{duration:T(320),easing:'ease-out'});
   await sleep(T(380));await dealTo(h);if(h.splitAces||hv(h.cards).t===21)h.done=true}
  updSeat(h)}
 async function dealerDraw(){for(;;){const{t,soft}=hv(dealer.cards);if(t<17||(t===17&&soft&&R.h17)){await sleep(T(320));await dealDealer(false)}else break}
@@ -3713,8 +3726,9 @@ function rStrat(){const D=P.train.sd,m=masteredN(),w=weakKeys().length;
  `<div class="wkc"><div><b>${m} of ${NCELLS} squares mastered</b><div class="meter"><i style="width:${Math.round(m/NCELLS*100)}%"></i></div><span>${D.n?`${D.ok} of ${D.n} right (${Math.round(D.ok/D.n*100)}%) · best streak ${D.best}`:'No hands yet'}</span></div></div>
  <div class="llist">${[['all','All hands','Every kind of hand, weighted toward your misses'],['H','Hard totals','No Ace counted as 11, no pair'],['S','Soft totals','An Ace counted as 11'],['P','Pairs','Split or not'],['weak','My weak squares',w?`${w} square${w>1?'s':''} you've missed`:'Nothing missed yet']].map(([k,t,s])=>`<button class="lcard" data-sm="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`}
 function rChart(){const hide=!!TR.hideChart,M=P.train.cells,head=`<tr><th></th>${UPS.map(u=>`<th>${u===11?'A':u}</th>`).join('')}</tr>`;
- const row=r=>`<tr><th>${rowShort(r)}</th>${UPS.map(u=>{const k=chartCode(r,u),c=M[r+'-'+u],m=c?(c[2]>=2?' m':c[0]>c[1]&&c[2]===0?' x':''):'';return`<td class="k${k}${m}${hide?' hid':''}">${k}</td>`}).join('')}</tr>`;
- const tbl=(cap,k)=>`<table class="chart"><caption>${cap}</caption>${head}${ROWS.filter(r=>r[0]===k).map(row).join('')}</table>`;
+ const row=r=>`<tr><th>${rowShort(r)}</th>${UPS.map(u=>{const k=chartCode(r,u),c=M[r+'-'+u],m=c?(c[2]>=2?' m':c[0]>c[1]&&c[2]===0?' x':''):'';/* hidden squares hold no answer at all (so VoiceOver can't read it early), only a labeled button that reveals it */
+  return hide?`<td class="k${k}${m} hid"><button type="button" class="rev" data-k="${k}" aria-label="${rowShort(r)} against ${u===11?'Ace':u}: reveal the play"></button></td>`:`<td class="k${k}${m}">${k}</td>`}).join('')}</tr>`;
+ const tbl=(cap,k)=>`<div class="chartwrap${hide?' quiz':''}"><table class="chart"><caption>${cap}</caption>${head}${ROWS.filter(r=>r[0]===k).map(row).join('')}</table></div>`;
  $('#tBody').innerHTML=says(`The book for the ${TB.name.split(' · ')[0].toLowerCase()} game: ${TB.decks} decks, dealer ${TB.h17?'hits':'stands on'} soft 17, double after split ${TB.das?'allowed':'not allowed'}, no surrender. Your hand is down the side, my upcard across the top. ${hide?'Say each play to yourself, then tap the square to check.':'A green dot marks a square you have mastered. A red dot marks one you missed last time.'}`)+
  `<div class="row" style="margin:12px 0"><button class="btn" id="hideC">${hide?'Show the answers':'Hide the answers'}</button><button class="btn pri" id="fillGo">Fill in a row from memory</button><button class="btn" data-sm="weak">Drill my weak squares</button></div>
  <div class="legend"><span><i class="kH"></i>H hit</span><span><i class="kS"></i>S stand</span><span><i class="kD"></i>D double, or hit if you can't</span><span><i class="kD"></i>Ds double, or stand if you can't</span><span><i class="kP"></i>P split</span><span><i class="dm"></i>mastered</span><span><i class="dx"></i>missed last time</span></div>`+
@@ -3785,7 +3799,7 @@ function trainKey(e,k){
   const m={h:'hit',s:'stand',d:'double',p:'split'}[k],bs=$$('#tBody [data-qo]');let b=m?bs.find(x=>x.dataset.qo===m):null;if(!b&&/^[1-9]$/.test(k))b=bs[+k-1];if(b&&!b.disabled){e.preventDefault();b.click()}}
  else if(TR.view==='cvd'&&TR.cvd.state==='run'){const v={'+':1,'=':1,'0':0,'-':-1}[k];if(v!=null&&TR.cvd.per===1){e.preventDefault();cvTap(v)}}
  else if(TR.view==='dk'&&TR.dk.state==='run'&&(k===' '||k==='enter'||k==='arrowright')){e.preventDefault();dkFlip()}}
-$('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){td.classList.remove('hid');return}
+$('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.querySelector('.rev');td.classList.remove('hid');if(b){td.textContent=b.dataset.k;td.setAttribute('aria-live','polite')}return}
  if(TR.view==='dk'&&TR.dk.state==='run'&&e.target.closest('.tstage'))return dkFlip();
  const b=e.target.closest('button');if(!b||b.disabled)return;const c=TR.cnt,ds=b.dataset;
  if(ds.qo!=null)return qAnswer(ds.qo);
@@ -3852,7 +3866,13 @@ $('#diag').textContent='Version '+BUILD+' · tap for screen info';$('#diag').onc
    A Home Screen app can sit in memory for days on an old copy of the game. Look for a newer one when the game opens,
    when you come back to it, and every few minutes; load it between hands, never in the middle of one or at a shared table. */
 async function checkUpdate(force){if(nativeTable)return;if(UPD.ready)return tryUpdate();if(UPD.busy||!/^https?:$/.test(location.protocol)||(!force&&Date.now()-UPD.at<180000))return;UPD.busy=true;UPD.at=Date.now();
- try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
+ /* after the first full look, ask only for the page's headers; download it again only when they say it changed */
+ const tag=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
+ try{const u=location.pathname+'?v='+Date.now();if(UPD.tag){const h=await fetch(u,{method:'HEAD',cache:'no-store'});if(h.ok&&tag(h)===UPD.tag){UPD.busy=false;return}}
+  const r=await fetch(u,{cache:'no-store'});if(r.ok){UPD.tag=tag(r);const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
+/* the offline helper keeps a copy of the game for when there is no signal; the Home Screen app also asks to keep its saved chips */
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!nativeTable&&!navigator.webdriver)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(isStandaloneWindow()&&!nativeTable)try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 function tryUpdate(){if(!UPD.ready)return;let tried='',tried2='';try{tried=sessionStorage.getItem('qc21-upd')||'';tried2=sessionStorage.getItem('qc21-upd2')||''}catch(e){}if(tried===UPD.ready&&tried2===UPD.ready)return;
  if(NET.on){if(!UPD.told){UPD.told=true;toast('A newer version of the game is ready. It loads when you leave this table.')}return}
  if(phase!=='betting'||busy||NET.busy||!$('#train').hidden||$('.modal.open'))return;
@@ -3867,27 +3887,29 @@ $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betti
 const SIG={};
 function sigFx(x,y,t){const e=document.createElement('div');e.className='sigfx';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),800)}
 function sigDo(a,x,y){const h=hands[active],av=avail(h);if(!av[a]){sigFx(x,y,a==='double'?'Can’t double this hand':a==='split'?'Can’t split this hand':'');return}sigFx(x,y,NAMES[a]);act(a)}
-$('#table').addEventListener('pointerdown',e=>{if(!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;
- const h=hands[active],onBet=!!(h&&e.target.closest('.spot')&&e.target.closest('.seat')===h.seat);Object.assign(SIG,{on:true,x:e.clientX,y:e.clientY,onBet,fired:false});
+/* swipes are read in the table's own directions, so a sideways (rotated) table reads them the way the player sees it */
+const sigPt=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+$('#table').addEventListener('pointerdown',e=>{if(!e.isPrimary||SIG.on||!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;
+ const h=hands[active],onBet=!!(h&&e.target.closest('.spot')&&e.target.closest('.seat')===h.seat),[tx,ty]=sigPt(e);Object.assign(SIG,{on:true,id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,onBet,fired:false});
  clearTimeout(SIG.lp);if(onBet)SIG.lp=setTimeout(()=>{if(SIG.on&&!SIG.fired){SIG.fired=true;sigDo('split',SIG.x,SIG.y)}},480)});
-addEventListener('pointerup',e=>{if(!SIG.on)return;SIG.on=false;clearTimeout(SIG.lp);if(SIG.fired||!P.set.sig||phase!=='player'||busy)return;
- const dx=e.clientX-SIG.x,dy=e.clientY-SIG.y;
+addEventListener('pointerup',e=>{if(!SIG.on||e.pointerId!==SIG.id)return;SIG.on=false;clearTimeout(SIG.lp);if(SIG.fired||!P.set.sig||phase!=='player'||busy)return;
+ const [tx,ty]=sigPt(e),dx=tx-SIG.tx,dy=ty-SIG.ty;
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)return sigDo('stand',e.clientX,e.clientY);
  if(dx*dx+dy*dy<144)sigDo(SIG.onBet?'double':'hit',e.clientX,e.clientY)});
-addEventListener('pointercancel',()=>{SIG.on=false;clearTimeout(SIG.lp)});
+addEventListener('pointercancel',e=>{if(e.pointerId!==SIG.id)return;SIG.on=false;clearTimeout(SIG.lp)});
 $('#bHint2').onclick=()=>$('#bHint').onclick();
 DE.classList.toggle('sig',!!P.set.sig);
 /* ---------- the dealer checks your count at the table ---------- */
 function countCheck(){clearTimeout(toast.t);$('#toast').classList.remove('show');TR.cq={g:0,done:false,ok:false};rCq();$('#m-cq').classList.add('open')}
 function rCq(){const q=TR.cq,B=$('#cqBody');
  if(!q.done)B.innerHTML=`${says("Quick check before the next hand. What's the running count?")}<div class="step" style="justify-content:center;margin:16px 0"><button class="btn" data-cs="-1" aria-label="Lower">−</button><b id="cqG">${sgI(q.g)}</b><button class="btn" data-cs="1" aria-label="Higher">+</button></div><div class="row"><button class="btn pri" id="cqCheck">Check</button></div>`;
- else{const left=(shoe.length-pos)/52,tc=Math.round(tcNow()),u=units(tc),T0=P.train.tq;
+ else{const left=(shoeSize()-pos)/52,tc=Math.round(tcNow()),u=units(tc),T0=P.train.tq;
   B.innerHTML=`${says(`${q.ok?'Right on.':`It's ${sgI(rc)}. You said ${sgI(q.g)}.`} With about ${fmtD(Math.round(left*2)/2)} decks left the true count is ${sgI(tc)}, so bet ${u===1?'the minimum':u+' units'}, ${fm(Math.min(TB.max,u*TB.min))}.${T0.streak>1?` That's ${T0.streak} in a row.`:''}`)}<div class="row" style="margin-top:14px"><button class="btn pri" id="cqDone">Back to the table</button></div>`}}
 $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=TR.cq;
  if(b.dataset.cs){q.g+=+b.dataset.cs;$('#cqG').textContent=sgI(q.g)}
  else if(b.id==='cqCheck'){q.done=true;q.ok=q.g===rc;const T0=P.train.tq;T0.n++;if(q.ok){T0.ok++;T0.streak++;T0.best=Math.max(T0.best,T0.streak)}else T0.streak=0;snd(q.ok?'good':'bad');save();rCq()}
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
-window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,sanTb,get shoeLen(){return shoe.length},get tensSeen(){return tensSeen},setTable:k=>{TB=TABLES[k]}};
+window.__bj={get hands(){return hands},get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,TABLES,customTable,P,sanTb,get shoeLen(){return shoe.length},get tensSeen(){return tensSeen},UPD,checkUpdate,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
 const relayout=()=>{layout();ui();if(!window.ResizeObserver&&DE.classList.contains('xmas'))lightStrands.forEach(fitBulbs)};addEventListener('resize',relayout);
 if(window.visualViewport){visualViewport.addEventListener('resize',relayout);visualViewport.addEventListener('scroll',relayout)}

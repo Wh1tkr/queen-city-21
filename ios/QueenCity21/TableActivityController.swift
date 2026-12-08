@@ -85,9 +85,11 @@ final class TableActivityController: ObservableObject {
             }
         }
         guard let state = desired, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        let content = ActivityContent(state: state, staleDate: nil)
+        // A table left alone goes stale after 15 minutes, so the Lock Screen never shows an old hand as if it were live.
+        let content = ActivityContent(state: state, staleDate: Date().addingTimeInterval(15 * 60))
         if let activity = current {
-            if activity.content.state != state { await activity.update(content) }
+            let staleSoon = (activity.content.staleDate ?? .distantFuture) < Date().addingTimeInterval(5 * 60)
+            if activity.content.state != state || staleSoon { await activity.update(content) }
         } else if foreground && dismissedSession != session {
             do {
                 current = try Table.request(attributes: TableActivityAttributes(), content: content, pushType: nil)

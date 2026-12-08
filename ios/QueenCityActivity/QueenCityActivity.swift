@@ -145,6 +145,12 @@ struct QueenCityActivity: Widget {
             VStack(alignment: .leading, spacing: 6) {
                 TableName()
                 HandDetails(state: context.state)
+                    .opacity(context.isStale ? 0.6 : 1)
+                if context.isStale {
+                    Text("Open the game to catch up")
+                        .font(.caption)
+                        .foregroundStyle(ivory.opacity(0.7))
+                }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)

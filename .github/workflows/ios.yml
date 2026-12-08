@@ -78,7 +78,7 @@ jobs:
           for file in support:
               assert (app / "Game" / file).stat().st_size > 0, f"Missing game artwork: {file}"
           assets = [Path("index.html"), Path("manifest.json")]
-          for directory in ["cards", "img", "snd"]:
+          for directory in ["cards", "img", "snd", "fonts"]:
               assets.extend(file for file in Path(directory).rglob("*") if file.is_file())
           for file in assets:
               copied = app / "Game" / file

@@ -1,0 +1,47 @@
+/* Queen City 21 offline helper.
+   The game page always comes from the network when there is one, so a new version shows up right away;
+   the cached copy is only used offline. Pictures, sounds and fonts come from the cache at once and are
+   refreshed in the background. Requests to the table service and other sites are left alone. */
+const CACHE = 'qc21-shell-v1';
+const SHELL = [
+  './', 'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',
+  'cards/court-engraving.webp', 'cards/linen-stock.webp', 'cards/linen-back-classic.webp',
+  'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp',
+  'img/c1.webp', 'img/c5.webp', 'img/c25.webp', 'img/c100.webp', 'img/c500.webp', 'img/c1000.webp', 'img/chip-inlays.webp'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('qc21-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+const scope = () => new URL(self.registration.scope);
+const isPage = (req, url) => req.mode === 'navigate' || url.pathname === scope().pathname || url.pathname.endsWith('/index.html');
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin || !url.pathname.startsWith(scope().pathname)) return;
+  if (isPage(req, url)) {
+    // The update check asks for the page with ?v=…; let it go straight to the network.
+    if (req.mode !== 'navigate' && url.search) return;
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)); }
+      return res;
+    }).catch(() => caches.match('./').then(hit => hit || Response.error())));
+    return;
+  }
+  if (url.search) return;
+  e.respondWith(caches.open(CACHE).then(async c => {
+    const hit = await c.match(req);
+    const fresh = fetch(req).then(res => { if (res.ok && res.status === 200) c.put(req, res.clone()); return res; });
+    if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
+    return fresh;
+  }));
+});
