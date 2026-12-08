@@ -1124,7 +1124,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · b0b33802c8d0';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 8c33ed97b659';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1263,6 +1263,8 @@ function hv(cs){let t=0,a=0;for(const c of cs){t+=cv(c);if(c.r==='A')a++}while(t
 const hilo=c=>{const v=cv(c);return v<=6?1:v>=10?-1:0};
 const shoeSize=()=>shoe.length||TB.decks*52;
 const tcNow=()=>rc/Math.max((shoeSize()-pos)/52,.5);
+/* every count decision (coach, insurance, bet tips, drills) uses this one whole-number true count, rounded to the nearest */
+const tcInt=()=>{const t=Math.round(tcNow());return t||0};
 const isBJ=h=>h.cards.length===2&&!h.fromSplit&&hv(h.cards).t===21;
 const dBJ=()=>dealer.cards.length===2&&!dealer.cards[1].unknown&&hv(dealer.cards).t===21;
 function totTxt(cs,bjOk){const{t,soft}=hv(cs);if(t>21)return'Bust '+t;if(bjOk&&cs.length===2&&t===21)return'Blackjack';return soft&&t<21?`${t-10} / ${t}`:''+t}
@@ -1518,7 +1520,7 @@ function snd(k){if(!effectBus||!effectsEnabled())return;try{if(ac.state!=='runni
 /* ---------- table rendering ---------- */
 function trays(){const n=shoeSize(),left=n-pos;$('#shoe .pile').style.setProperty('--f',(left/n).toFixed(3));$('#shoe').classList.toggle('empty',left<=0);$('#discard .pile').style.setProperty('--f',(Math.min(discN,n)/n).toFixed(3));$('#discard').classList.toggle('empty',!discN);
  $('#shoeTxt').textContent=cutOut?'Cut card out':`${(left/52).toFixed(1)} decks left`;$('#discTxt').textContent=`${discN} discarded`;
- const cEl=$('#count');cEl.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();cEl.innerHTML=`RC ${rc>0?'+':''}${rc}${LAND?'<br>':' · '}TC ${sg(tc)}`;cEl.title='Running count and true count'}const hc=$('#hcount');hc.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();hc.innerHTML=`RC ${rc>0?'+':''}${rc}<br>TC ${sg(tc)}`}}
+ const cEl=$('#count');cEl.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcInt();cEl.innerHTML=`RC ${rc>0?'+':''}${rc}${LAND?'<br>':' · '}TC ${sgI(tc)}`;cEl.title='Running count and true count'}const hc=$('#hcount');hc.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();hc.innerHTML=`RC ${rc>0?'+':''}${rc}<br>TC ${sg(tc)}`}}
 function msg(t,sub,ms){const m=$('#msg');m.innerHTML='';const h=document.createElement('span');h.textContent=t;m.append(h);const ts=String(t);m.classList.toggle('good',/^(You win|You won|Blackjack|Dealer busts|Even money|Lucky Lucky:|Buster:)/.test(ts));m.classList.toggle('bj',/^Blackjack!/.test(ts));m.classList.toggle('bad',/^(You lose|You lost|Dealer has blackjack|Too many)/.test(ts));if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}m.classList.add('show');clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(()=>m.classList.remove('show'),ms||T(1700))}
 const hideMsg=()=>$('#msg').classList.remove('show');
 /* tips sit just under the dealer's hand, never over it: the upcard is what the tip is about */
@@ -1645,7 +1647,7 @@ function sideSpot(s,k,v,tag,cls){const b=s&&s.querySelector(`.sb[data-k="${k}"]`
  const a=b.querySelector('.sa');a.className='sa'+(cls?' '+cls:'');a.textContent=tag||(v?fm(v):'')}
 const seat0=()=>$('#seats .seat');
 function showBets(){const s=seat0();spot(s,bets.main,0,wagerBag('main',bets.main));SIDE.forEach(k=>sideSpot(s,k,bets[k]));markTarget();netBets()}
-function betTip(){if(!P.set.count||P.set.quiz)return'';const tc=tcNow();return tc>=2?` · <b class="up">TC ${sg(tc)}: raise your bet</b>`:tc<=-1?` · <b class="dn">TC ${sg(tc)}: bet the minimum</b>`:''}
+function betTip(){if(!P.set.count||P.set.quiz)return'';const tc=tcInt();return tc>=2?` · <b class="up">TC ${sgI(tc)}: raise your bet</b>`:tc<=-1?` · <b class="dn">TC ${sgI(tc)}: bet the minimum</b>`:''}
 function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main';$$('#seats [data-k]').forEach(b=>{
   const k=b.dataset.k,selected=phase==='betting'&&k===target;
   b.classList.toggle('tgt',selected);
@@ -1711,16 +1713,21 @@ const NAMES={hit:'Hit',stand:'Stand',double:'Double down',split:'Split'};
 function bestPlay(cs,up,o){const{t,soft}=hv(cs),pair=cs.length===2&&cv(cs[0])===cv(cs[1]),D=f=>o.dbl?'double':f,tc=o.tc;
  if(pair&&o.split){const v=cv(cs[0]),das=o.das;
   const sp=v===11||v===8?true:v===10||v===5?false:v===9?![7,10,11].includes(up):v===7?up<=7:v===6?(das?up<=6:up>=3&&up<=6):v===4?das&&(up===5||up===6):(das?up<=7:up>=4&&up<=7);
-  if(sp)return'split'}
+  if(sp)return'split';
+  if(v===10&&tc!=null&&((up===5&&tc>=5)||(up===6&&tc>=4)))return'split'}
  if(soft){if(t>=20)return'stand';if(t===19)return o.h17&&up===6?D('stand'):'stand';
   if(t===18){if(up<=6&&(o.h17||up>=3))return D('stand');return up<=8?'stand':'hit'}
   if(t===17)return up>=3&&up<=6?D('hit'):'hit';if(t>=15)return up>=4&&up<=6?D('hit'):'hit';if(t>=13)return up>=5&&up<=6?D('hit'):'hit';return'hit'}
- if(tc!=null){if(t===16&&up===10&&tc>0)return'stand';if(t===15&&up===10&&tc>=4)return'stand';if(t===12&&up===3&&tc>=2)return'stand';if(t===12&&up===2&&tc>=3)return'stand';if(t===12&&up===4&&tc<0)return'hit';
-  if(t===10&&up===10&&tc>=4)return D('hit');if(t===9&&up===2&&tc>=1)return D('hit');if(t===11&&up===11&&!o.h17&&tc>=1)return D('hit')}
+ /* the Illustrious 18 (Hi-Lo, indexes as listed by the Wizard of Odds): play the other way at or past each index */
+ if(tc!=null){if(t===16&&up===10)return tc>=0?'stand':'hit';if(t===16&&up===9&&tc>=5)return'stand';if(t===15&&up===10&&tc>=4)return'stand';
+  if(t===13&&up===2&&tc<-1)return'hit';if(t===13&&up===3&&tc<-2)return'hit';
+  if(t===12&&up===2&&tc>=3)return'stand';if(t===12&&up===3&&tc>=2)return'stand';if(t===12&&up===4&&tc<0)return'hit';if(t===12&&up===5&&tc<-2)return'hit';if(t===12&&up===6&&tc<-1)return'hit';
+  if(t===11&&up===11&&!o.h17&&tc>=1)return D('hit');if(t===10&&up===10&&tc>=4)return D('hit');if(t===10&&up===11&&tc>=4)return D('hit');
+  if(t===9&&up===2&&tc>=1)return D('hit');if(t===9&&up===7&&tc>=3)return D('hit')}
  if(t>=17)return'stand';if(t>=13)return up<=6?'stand':'hit';if(t===12)return up>=4&&up<=6?'stand':'hit';
  if(t===11)return up<=10||o.h17?D('hit'):'hit';if(t===10)return up<=9?D('hit'):'hit';if(t===9)return up>=3&&up<=6?D('hit'):'hit';return'hit'}
-function advise(h){const av=availFor(ME,h),o={dbl:av.double,split:av.split,das:R.das,h17:R.h17},up=cv(dealer.cards[0]),basic=bestPlay(h.cards,up,o),tc=P.set.count?tcNow():null,b=tc==null?basic:bestPlay(h.cards,up,{...o,tc}),{t,soft}=hv(h.cards);
- return{b,basic,text:`${b!==basic?'Count play':'Basic strategy'}: ${NAMES[b]} on ${soft?'soft ':''}${t} vs dealer ${up===11?'Ace':up}${b!==basic&&!P.set.quiz?` at true count ${sg(tc)}`:''}`}}
+function advise(h){const av=availFor(ME,h),o={dbl:av.double,split:av.split,das:R.das,h17:R.h17},up=cv(dealer.cards[0]),basic=bestPlay(h.cards,up,o),tc=P.set.count?tcInt():null,b=tc==null?basic:bestPlay(h.cards,up,{...o,tc}),{t,soft}=hv(h.cards);
+ return{b,basic,text:`${b!==basic?'Count play':'Basic strategy'}: ${NAMES[b]} on ${soft?'soft ':''}${t} vs dealer ${up===11?'Ace':up}${b!==basic&&!P.set.quiz?` at true count ${sgI(tc)}`:''}`}}
 /* ---------- what each play is worth ----------
    Expected value per unit of the original bet for stand, hit, double and split, from an infinite-deck model of
    this table's rules (the dealer has already checked for blackjack). It prices mistakes: the coach, the drills
@@ -2488,7 +2495,7 @@ function gradeAction(h,action){
  if(!correct&&P.set.coach)toast(ad.text+(usd==null?'':` · estimated cost ${fm(usd)}`),'coach');
 }
 function gradeInsurance(take,h,bj){
- const recommended=P.set.count&&tcNow()>=3,correct=take===recommended;
+ const recommended=!!P.set.count&&tcInt()>=3,correct=take===recommended;
  if(ledger){const yes=bj?'Even money':'Insurance';ledger.decisions.push({cards:encC(h.cards),up:encC([dealer.cards[0]]),action:take?yes:'Decline',best:recommended?yes:'Decline',options:[yes,'Decline'],hand:1,count:P.set.count?sg(tcNow()):null})}
  // All cards dealt since the burn are exposed except the current hole card, dealt last.
  // Count only exposed tens. Never inspect the hole, burn, or undealt cards.
@@ -2558,7 +2565,7 @@ function renderTableGlance(){
   $('#glanceShoe').textContent=(cutOut?'Cut card out · ':'')+(shoeSize()-pos)+' of '+shoeSize()+' cards left';
   const showCount=P.set.count&&!P.set.quiz;
   $('#glanceCountLabel').hidden=$('#glanceCount').hidden=!showCount;
-  $('#glanceCount').textContent=showCount?'Running '+rc+' · True '+tcNow().toFixed(1):''
+  $('#glanceCount').textContent=showCount?'Running '+rc+' · True '+sgI(tcInt()):''
  }
  const background=getTableGlance();
  if(nativeTable)syncNativeTable(background);else syncTableMedia(background)
@@ -3415,14 +3422,15 @@ const says=t=>`<div class="tdealer">${AV}<div class="bubble">${t}</div></div>`;
 const ACTS=[['hit','Hit'],['stand','Stand'],['double','Double'],['split','Split']];
 const pc=s=>s==='??'?null:{r:s.slice(0,-1),s:s.slice(-1)};
 function putCards(box,list){if(!box)return;box.innerHTML='';box.style.setProperty('--n',list.length);list.forEach((s,i)=>{const c=typeof s==='string'?pc(s):s,el=cardEl(c||{r:'A',s:'S'},!c);el.style.setProperty('--i',i);box.append(el)})}
-function lessons(){const h17=TB.h17;return[
+function lessons(){const h17=TB.h17,b32=TB.bjp>=1.5;return[
 {t:'How the game works',s:'Card values, hitting, standing and how the dealer plays',steps:[
  {say:"Welcome to the training table. I'm your dealer, and no money moves in here, so take your time. The game is simple: finish with a hand closer to 21 than mine, without going over."},
  {say:"Cards 2 through 10 count as their number. Jacks, Queens and Kings count as 10. An Ace counts as 1 or 11, whichever helps you more.",p:['KS','7H'],q:{ask:'What is this hand worth?',opts:['7','17','18'],a:'17',why:'The King is 10, plus 7 makes 17.'}},
  {say:"A hand where the Ace counts as 11 is called soft. Ace-6 is a soft 17. One more card can't bust a soft hand, because the Ace can drop back to 1.",p:['AD','6C','9S'],q:{ask:'Ace-6 draws a 9. What is the hand worth now?',opts:['26','16','6'],a:'16',why:'26 would bust, so the Ace drops to 1: 1 + 6 + 9 = 16. It is now a hard 16.'}},
  {say:"You get two cards face up. I get one up and one face down, my hole card. You act first. Hit to take a card, stand to stop. If you go over 21 you bust and lose right away, even if I bust afterwards. That one rule is where the house gets its edge.",d:['9C','??'],p:['10H','5D']},
  {say:`I get no choices. I must hit until I reach 17 or more. ${h17?'At this table I also hit a soft 17.':'At this table I stand on every 17, soft ones included.'}`,d:['6S','10D'],q:{ask:'I have 16. What must I do?',opts:['Hit','Stand','Dealer chooses'],a:'Hit',why:'The dealer always hits 16 or less. A 6 showing is good news for you: I bust more than 4 times in 10 from there.'}},
- {say:"An Ace with any ten-value card on your first two cards is a blackjack. It beats everything except another blackjack and pays 3 to 2. Walk past any table that pays 6 to 5.",p:['AS','QH'],q:{ask:'You bet $50 and get a blackjack at 3 to 2. What do you win?',opts:['$50','$60','$75'],a:'$75',why:'3 to 2 pays one and a half times your bet: $75. At 6 to 5 the same hand would pay only $60.'}},
+ b32?{say:"An Ace with any ten-value card on your first two cards is a blackjack. It beats everything except another blackjack and pays 3 to 2. Walk past any table that pays 6 to 5.",p:['AS','QH'],q:{ask:'You bet $50 and get a blackjack at 3 to 2. What do you win?',opts:['$50','$60','$75'],a:'$75',why:'3 to 2 pays one and a half times your bet: $75. At 6 to 5 the same hand would pay only $60.'}}
+ :{say:"An Ace with any ten-value card on your first two cards is a blackjack. It beats everything except another blackjack. This table pays blackjack 6 to 5, which costs you about 1.4% compared with the usual 3 to 2.",p:['AS','QH'],q:{ask:'You bet $50 and get a blackjack at 6 to 5. What do you win?',opts:['$50','$60','$75'],a:'$60',why:'6 to 5 pays one and a fifth times your bet: $60. At a 3 to 2 table the same hand would pay $75.'}},
  {say:"Now you play one. You have 16 and I show a 10. It is the worst spot in the game, but one choice loses less.",d:['10C','??'],p:['10S','6D'],q:{acts:1,a:'hit',why:'Against a 10 I probably have a made hand. Standing on 16 loses about 77 times in 100. Hitting loses a little less.'}}]},
 {t:'Doubling and splitting',s:'The two moves that put more money out when you have the advantage',steps:[
  {say:"Doubling down: you double your bet and take exactly one more card. You do it when you are the favorite and one card is likely to finish the job.",d:['6H','??'],p:['6C','5S'],q:{acts:1,a:'double',why:"11 against a 6 is as good as it gets. Any ten-value card gives you 21, and I'm showing a bust card."}},
@@ -3430,7 +3438,7 @@ function lessons(){const h17=TB.h17;return[
  {say:"Splitting: when your two cards match, you can put up a second bet and play them as two hands. Always split Aces and 8s.",d:['10H','??'],p:['8C','8D'],q:{acts:1,a:'split',why:'16 is the worst hand in the game. Two hands that each start with 8 lose less than one 16, even against a 10.'}},
  {say:"Never split tens, and never split 5s.",d:['6D','??'],p:['KS','QC'],q:{acts:1,a:'stand',why:"20 wins most of the time. Don't break up a winner to chase two maybes."}},
  {say:"Two 5s are not a pair to split. They are a 10.",d:['6C','??'],p:['5H','5S'],q:{acts:1,a:'double',why:'Two 5s make 10 against a bust card. That is a doubling hand.'}},
- {say:TB.das?"At this table split Aces get one card each, you can split up to four hands, and you may double after a split. That last rule makes small pairs worth splitting against my weak cards.":"At this table split Aces get one card each and you can split up to four hands. Small pairs are still worth splitting against my weakest cards.",d:['5S','??'],p:['2D','2C'],q:{acts:1,a:'split',why:'With doubling after a split allowed, split 2s, 3s and 7s against a 2 through 7, and 6s against a 2 through 6.'}}]},
+ {say:TB.das?"At this table split Aces get one card each, you can split up to four hands, and you may double after a split. That last rule makes small pairs worth splitting against my weak cards.":"At this table split Aces get one card each and you can split up to four hands. Small pairs are still worth splitting against my weakest cards.",d:['5S','??'],p:['2D','2C'],q:{acts:1,a:'split',why:TB.das?'With doubling after a split allowed, split 2s, 3s and 7s against a 2 through 7, and 6s against a 2 through 6.':'Without doubling after a split, split 2s and 3s against a 4 through 7, 7s against a 2 through 7, and 6s against a 3 through 6.'}}]},
 {t:'Reading my upcard',s:'When to stand on a bad hand and when to hit it',steps:[
  {say:"My upcard tells you most of what you need. When I show 2 through 6 I have to draw to a weak hand, and I bust roughly 35 to 44 times in 100. When I show 7 through Ace, expect me to make a hand."},
  {say:"So with a stiff hand, a hard 12 through 16: stand when I show 2 through 6 and let me take the risk. Hit when I show 7 or better.",d:['5D','??'],p:['10C','3H'],q:{acts:1,a:'stand',why:"I'm showing a bust card. Don't risk busting first."}},
@@ -3441,7 +3449,8 @@ function lessons(){const h17=TB.h17;return[
 {t:'Bets that cost you',s:'Insurance, even money and the side bets, with their real price',steps:[
  {say:`Every bet on this table has a price, called the house edge: what the house keeps on average from each dollar you bet. If you play every hand by the book, the main bet here costs you ${TB.edge}. That is the best deal in the building.`},
  {say:"When I show an Ace I'll offer insurance. It is a side bet of half your wager that my hole card is a ten. It pays 2 to 1, but fewer than a third of the cards are tens. The house edge is about 7.5%.",d:['AH','??'],p:['KC','10D'],q:{ask:'You have 20 and I show an Ace.',opts:['Take insurance','No insurance'],a:'No insurance',why:'Even with a 20. Insurance is a separate bet on my hole card, and it loses money over time. The one exception is a card counter at a true count of +3 or more.'}},
- {say:"Even money is the same insurance bet wearing a nicer suit.",d:['AD','??'],p:['AS','JH'],q:{ask:'You have a blackjack and I show an Ace. Take even money?',opts:['Yes, lock it in','No, play for 3 to 2'],a:'No, play for 3 to 2',why:'I have the ten less than a third of the time. Turning down even money earns you about 4% more in the long run.'}},
+ b32?{say:"Even money is the same insurance bet wearing a nicer suit.",d:['AD','??'],p:['AS','JH'],q:{ask:'You have a blackjack and I show an Ace. Take even money?',opts:['Yes, lock it in','No, play for 3 to 2'],a:'No, play for 3 to 2',why:'I have the ten less than a third of the time. Turning down even money earns you about 4% more in the long run.'}}
+ :{say:"At a 6 to 5 table there is no even money. With a blackjack against my Ace you are offered plain insurance, and it is still a losing bet.",d:['AD','??'],p:['AS','JH'],q:{ask:'You have a blackjack and I show an Ace. Insure it?',opts:['Yes, insure it','No insurance'],a:'No insurance',why:'I have the ten less than a third of the time, so insurance loses money here too. The exception is a counter at a true count of +3 or more.'}},
  {say:`Lucky Lucky costs about 5% per dollar, Buster ${TB.bu}, and TriLux about ${(100*triEdge(TB.decks)).toFixed(1)}%. They pay big now and then, and that is the appeal. But each dollar on them costs you around ten times what a dollar on the main bet costs.`,q:{ask:'Which bet gives the house the smallest edge?',opts:['Lucky Lucky','Buster','Insurance','The main bet'],a:'The main bet',why:`The main bet costs ${TB.edge} with correct play. Everything else on the layout costs 5% or more.`}}]},
 {t:'Counting cards',s:'The Hi-Lo count: how players get past even',steps:[
  {say:"Basic strategy gets you close to even. Counting is how players get past it. The idea: tens and Aces left in the shoe help you. You get more blackjacks at 3 to 2, your doubles land, and I bust more. Small cards left in the shoe help me."},
@@ -3449,7 +3458,7 @@ function lessons(){const h17=TB.h17;return[
  {say:"Try another.",p:['3C','6D','5S','QH','2D'],q:{ask:'Running count?',opts:['+2','+3','+4'],a:'+3',why:'3, 6, 5 and 2 are +1 each. The Queen is −1. Total +3.'}},
  {say:"A +6 means much more with one deck left than with six. So divide the running count by the decks left. That is the true count, and it is the number you bet on. Judge the decks left by eye, from how much is stacked in the discard tray.",q:{ask:'Running count +9 with 3 decks left. What is the true count?',opts:['+3','+6','+12'],a:'+3',why:'9 divided by 3 decks is +3.'}},
  {say:`Each point of true count moves the odds about half a percent your way. At this table you pull ahead at a true count of about +${beTC()}. So bet the minimum when the count is low, and raise your bet as it climbs: 2 units at +2, 4 units at +3, 8 units at +4 or more.`,q:{ask:'The true count is −2. What do you bet?',opts:['Table minimum','Double up to win it back','Maximum'],a:'Table minimum',why:'A negative count means the shoe favors the house. Bet as little as you can.'}},
- {say:"The count also changes a few plays. The big ones: take insurance at +3 or higher. Stand on 16 against a 10 when the count is above zero. Stand on 12 against a 3 at +2, and against a 2 at +3. Double 10 against a 10 at +4.",d:['10D','??'],p:['10C','6H'],tc:2,q:{ask:'The true count is +2. You have 16 against my 10.',acts:1,a:'stand',why:'With extra tens left in the shoe, hitting 16 busts more often. Above zero, stand.'}},
+ {say:"The count also changes a few plays. The big ones: take insurance at +3 or higher. Stand on 16 against a 10 at 0 or higher. Stand on 12 against a 3 at +2, and against a 2 at +3. Double 10 against a 10 at +4.",d:['10D','??'],p:['10C','6H'],tc:2,q:{ask:'The true count is +2. You have 16 against my 10.',acts:1,a:'stand',why:'With extra tens left in the shoe, hitting 16 busts more often. At 0 or higher, stand.'}},
  {say:"To check yourself on the casino floor, turn on Dealer checks my count in Settings. Every few hands I'll ask you for the running count before I deal. The Counting tab in here has drills to build speed: you need to hold the count without moving your lips, and while chatting with me."}]},
 {t:'Your game plan',s:'What it really takes to beat the house, and what to expect',steps:[
  {say:"Here is the honest picture. Nobody beats this game with a betting system or a hunch. The only edge comes from perfect basic strategy plus counting. It is small, around half a percent to one percent of the money you bet, and the swings along the way are large."},
@@ -3540,10 +3549,12 @@ function memRules(){const F=facts(),f=fmtUps,be=beTC(),same=(a,b)=>a.join()===b.
   {say:'Bet small until +2, then double up each step.',why:'The minimum below +2. Then 2 units at +2, 4 units at +3, 8 units at +4 or higher.'},
   {say:`Each point of true count is worth about 0.5% to you. At this table you pull ahead around +${be}.`}]},
  {h:'Count plays',g:'dev',items:[
-  {say:'16 vs 10: stand when the true count is above 0.'},
+  {say:'16 vs 10: stand at 0 or higher. 16 vs 9: stand at +5.'},
   {say:'15 vs 10: stand at +4 or higher.'},
-  {say:'12 vs 3: stand at +2. 12 vs 2: stand at +3. 12 vs 4: hit when the count drops below 0.'},
-  {say:`10 vs 10: double at +4. 9 vs 2: double at +1.${TB.h17?'':' 11 vs Ace: double at +1.'}`},
+  {say:'12 vs 3: stand at +2. 12 vs 2: stand at +3. 12 vs 4: hit below 0. 12 vs 5: hit below −2. 12 vs 6: hit below −1.'},
+  {say:'13 vs 2: hit below −1. 13 vs 3: hit below −2.'},
+  {say:`10 vs 10: double at +4. 10 vs Ace: double at +4. 9 vs 2: double at +1. 9 vs 7: double at +3.${TB.h17?'':' 11 vs Ace: double at +1.'}`},
+  {say:'Split tens against a 5 at +5, and against a 6 at +4.'},
   {say:'Insurance: take it at +3 or higher.'}]}]}
 function sayFor(r){for(const s of memRules())for(const i of s.items)if(i.rows&&i.rows.includes(r))return i.say;return''}
 /* ---------- mastery records ---------- */
@@ -3556,7 +3567,7 @@ const GN={pairs:'Pairs',hard:'Hard totals',soft:'Soft totals',money:'Bets that c
 const IV=[0,6e5,864e5,2592e5,6048e5,18144e5];
 function cards(){const F=facts(),f=fmtUps,be=beTC();
  const POOL=['2 through 6','3 through 6','4 through 6','5 and 6','2 through 7','4 through 7','2 through 8','2 through 9','2 through 10','every dealer card','7 through Ace','never','6'];
- const DV=['Above 0','Below 0','+1 or higher','+2 or higher','+3 or higher','+4 or higher'];
+ const DV=['0 or higher','Below 0','Below −1','Below −2','+1 or higher','+2 or higher','+3 or higher','+4 or higher','+5 or higher'];
  const C=(id,g,q,a,w,why='')=>({id,g,q,a,w,why}),RG=(id,g,q,L,why='')=>C(id,g,q,f(L),POOL,why);
  return[
   C('aa88','pairs','Which pairs do you always split?','Aces and 8s',['5s and 10s','9s and 7s','Every pair','Only Aces'],'Two Aces are two shots at 21. Two 8s get you out of 16.'),
@@ -3596,7 +3607,16 @@ function cards(){const F=facts(),f=fmtUps,be=beTC();
   C('be','count','At this table you pull ahead at a true count of about…','+'+be,['0','+1','+2','+3','+4','+5'].filter(x=>x!=='+'+be)),
   C('ramp','count','The true count is +3. How many betting units?','4 units',['1 unit','2 units','8 units'],'The minimum until +2, then 2, 4 and 8 units at +2, +3 and +4.'),
   C('neg','count','The true count is negative. What do you bet?','The table minimum',['Double your last bet','Twice the minimum','The maximum'],'The shoe favors the house. Bet as little as you can.'),
-  C('dv16','dev','16 vs 10: stand when the true count is…','Above 0',DV),
+  C('dv16','dev','16 vs 10: stand when the true count is…','0 or higher',DV),
+  C('dv169','dev','16 vs 9: stand at a true count of…','+5 or higher',DV),
+  C('dv132','dev','13 vs 2: hit when the true count is…','Below −1',DV),
+  C('dv133','dev','13 vs 3: hit when the true count is…','Below −2',DV),
+  C('dv125','dev','12 vs 5: hit when the true count is…','Below −2',DV),
+  C('dv126','dev','12 vs 6: hit when the true count is…','Below −1',DV),
+  C('dv10a','dev','10 vs Ace: double at a true count of…','+4 or higher',DV),
+  C('dv97','dev','9 vs 7: double at a true count of…','+3 or higher',DV),
+  C('dvt5','dev','Split tens against a 5 at a true count of…','+5 or higher',DV),
+  C('dvt6','dev','Split tens against a 6 at a true count of…','+4 or higher',DV),
   C('dv15','dev','15 vs 10: stand at a true count of…','+4 or higher',DV),
   C('dv123','dev','12 vs 3: stand at a true count of…','+2 or higher',DV),
   C('dv122','dev','12 vs 2: stand at a true count of…','+3 or higher',DV),
@@ -3646,7 +3666,16 @@ function betItem(){const tc=-2+rnd(9),u=units(tc);
  return{kind:'bet',say:`True count ${sgI(tc)}. One betting unit is the table minimum, ${fm(TB.min)}.`,ask:'What do you bet?',
   opts:[1,2,4,8].map(x=>[String(x),fm(x*TB.min)]),a:String(u),auto:1400,rec:tcbRec,
   why:ok=>`${ok?'Right.':'Not quite.'} At ${sgI(tc)} that's ${u===1?'the minimum':u+' units'}. The ramp: the minimum below +2, then 2 units at +2, 4 at +3 and 8 at +4 or higher.`}}
-const DEVS=()=>[{n:'16 vs 10',h:[[10,6],[9,7]],u:10,act:'stand',when:'above 0',lo:-2,hi:3},
+const DEVS=()=>[{n:'16 vs 10',h:[[10,6],[9,7]],u:10,act:'stand',when:'0 or higher',lo:-3,hi:2},
+ {n:'16 vs 9',h:[[10,6],[9,7]],u:9,act:'stand',when:'+5 or higher',lo:3,hi:7},
+ {n:'13 vs 2',h:[[10,3],[9,4],[8,5]],u:2,act:'hit',when:'below −1',lo:-4,hi:1},
+ {n:'13 vs 3',h:[[10,3],[9,4],[8,5]],u:3,act:'hit',when:'below −2',lo:-5,hi:0},
+ {n:'12 vs 5',h:[[10,2],[9,3],[8,4],[7,5]],u:5,act:'hit',when:'below −2',lo:-5,hi:0},
+ {n:'12 vs 6',h:[[10,2],[9,3],[8,4],[7,5]],u:6,act:'hit',when:'below −1',lo:-4,hi:1},
+ {n:'10 vs Ace',h:[[6,4],[7,3],[8,2]],u:11,act:'double',when:'+4 or higher',lo:2,hi:6},
+ {n:'9 vs 7',h:[[5,4],[6,3],[7,2]],u:7,act:'double',when:'+3 or higher',lo:1,hi:5},
+ {n:'Tens vs 5',h:[[10,10]],u:5,act:'split',when:'+5 or higher',lo:3,hi:7,pair:true},
+ {n:'Tens vs 6',h:[[10,10]],u:6,act:'split',when:'+4 or higher',lo:2,hi:6,pair:true},
  {n:'15 vs 10',h:[[10,5],[9,6],[8,7]],u:10,act:'stand',when:'+4 or higher',lo:2,hi:6},
  {n:'12 vs 3',h:[[10,2],[9,3],[8,4],[7,5]],u:3,act:'stand',when:'+2 or higher',lo:0,hi:4},
  {n:'12 vs 2',h:[[10,2],[9,3],[8,4],[7,5]],u:2,act:'stand',when:'+3 or higher',lo:1,hi:5},
@@ -3654,8 +3683,8 @@ const DEVS=()=>[{n:'16 vs 10',h:[[10,6],[9,7]],u:10,act:'stand',when:'above 0',l
  {n:'10 vs 10',h:[[6,4],[7,3],[8,2]],u:10,act:'double',when:'+4 or higher',lo:2,hi:6},
  {n:'9 vs 2',h:[[5,4],[6,3],[7,2]],u:2,act:'double',when:'+1 or higher',lo:-1,hi:3},
  ...(TB.h17?[]:[{n:'11 vs Ace',h:[[6,5],[7,4],[8,3],[9,2]],u:11,act:'double',when:'+1 or higher',lo:-1,hi:3}])];
-function devItem(){const L=DEVS(),d=L[rnd(L.length)],cs=d.h[rnd(d.h.length)].map(anyRank),tc=d.lo+rnd(d.hi-d.lo+1),o={dbl:true,split:false,das:TB.das,h17:TB.h17},a=bestPlay(cs,d.u,{...o,tc}),basic=bestPlay(cs,d.u,o);
- return{kind:'dev',say:`True count ${sgI(tc)}. What is your play?`,d:[anyRank(d.u),'??'],p:cs,plabel:'You: '+totTxt(cs,true),opts:ACTS.map(([k,l])=>[k,l,k==='split']),a,auto:1300,rec:dvRec,
+function devItem(){const L=DEVS(),d=L[rnd(L.length)],cs=d.h[rnd(d.h.length)].map(anyRank),tc=d.lo+rnd(d.hi-d.lo+1),o={dbl:true,split:!!d.pair,das:TB.das,h17:TB.h17},a=bestPlay(cs,d.u,{...o,tc}),basic=bestPlay(cs,d.u,o);
+ return{kind:'dev',say:`True count ${sgI(tc)}. What is your play?`,d:[anyRank(d.u),'??'],p:cs,plabel:'You: '+totTxt(cs,true),opts:ACTS.map(([k,l])=>[k,l,k==='split'&&!d.pair]),a,auto:1300,rec:dvRec,
   why:ok=>`${ok?'Right.':'Not this time.'} ${d.n}: ${NAMES[basic].toLowerCase()} by the book, ${d.act} when the true count is ${d.when}. At ${sgI(tc)}: ${NAMES[a].toLowerCase()}.`}}
 function insItem(){const tc=-1+rnd(7),a=tc>=3?'yes':'no';
  return{kind:'ins',say:`I show an Ace and the true count is ${sgI(tc)}.`,ask:'Insurance?',d:[{r:'A',s:SUITS[rnd(4)]},'??'],p:[anyRank(10),anyRank(7)],plabel:'You: 17',opts:[['yes','Take insurance'],['no','No insurance']],a,auto:1300,rec:dvRec,
@@ -3903,7 +3932,7 @@ DE.classList.toggle('sig',!!P.set.sig);
 function countCheck(){clearTimeout(toast.t);$('#toast').classList.remove('show');TR.cq={g:0,done:false,ok:false};rCq();$('#m-cq').classList.add('open')}
 function rCq(){const q=TR.cq,B=$('#cqBody');
  if(!q.done)B.innerHTML=`${says("Quick check before the next hand. What's the running count?")}<div class="step" style="justify-content:center;margin:16px 0"><button class="btn" data-cs="-1" aria-label="Lower">−</button><b id="cqG">${sgI(q.g)}</b><button class="btn" data-cs="1" aria-label="Higher">+</button></div><div class="row"><button class="btn pri" id="cqCheck">Check</button></div>`;
- else{const left=(shoeSize()-pos)/52,tc=Math.round(tcNow()),u=units(tc),T0=P.train.tq;
+ else{const left=(shoeSize()-pos)/52,tc=tcInt(),u=units(tc),T0=P.train.tq;
   B.innerHTML=`${says(`${q.ok?'Right on.':`It's ${sgI(rc)}. You said ${sgI(q.g)}.`} With about ${fmtD(Math.round(left*2)/2)} decks left the true count is ${sgI(tc)}, so bet ${u===1?'the minimum':u+' units'}, ${fm(Math.min(TB.max,u*TB.min))}.${T0.streak>1?` That's ${T0.streak} in a row.`:''}`)}<div class="row" style="margin-top:14px"><button class="btn pri" id="cqDone">Back to the table</button></div>`}}
 $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=TR.cq;
  if(b.dataset.cs){q.g+=+b.dataset.cs;$('#cqG').textContent=sgI(q.g)}
