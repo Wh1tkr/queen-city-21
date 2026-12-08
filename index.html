@@ -1115,9 +1115,9 @@ function customTable(){const c=P.set.custom,decks=[4,5,6,8].includes(+c.decks)?+
 TABLES.custom=customTable();if(!TABLES[P.set.table])P.set.table='floor';
 let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
-let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,even=false,roundStart=P.bank;
-let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,discN=0;
-const BUILD='Queen City 21 · de2eb0dd2326';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
+let shoe=[],pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
+const BUILD='Queen City 21 · a822ef09868d';const UPD={ready:false,at:0,busy:false,told:false};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1125,21 +1125,21 @@ const TK='bj-cincy-table';let ledger=null;let SNAP=null,RORD=[],RESUME=null,PEND
 const encC=cs=>cs.map(c=>(c.r==='10'?'T':c.r)+c.s).join(''),decC=s=>(s.match(/../g)||[]).map(x=>({r:x[0]==='T'?'10':x[0],s:x[1]}));
 const canTbl=()=>!NET.on&&!NET.client;
 /* a snapshot at each safe point of a hand, so a hand in play picks up where it stopped */
-function snapRound(stage){try{if(canTbl())SNAP={stage,float:dealerFloat.slice(),ledger,order:RORD.map(p=>p.id),dealer:encC(dealer.cards),hid:!!dealer.hidden,pBJ,roundStart,bank:P.bank,pos,rc,discN,cutOut,reshuffle,
+function snapRound(stage){try{if(canTbl())SNAP={stage,float:dealerFloat.slice(),ledger,order:RORD.map(p=>p.id),dealer:encC(dealer.cards),hid:!!dealer.hidden,pBJ,is:insSettled,roundStart,bank:P.bank,pos,rc,ts:tensSeen,discN,cutOut,reshuffle,
  pl:RORD.map(p=>({id:p.id,bank:p.bank,chips:wallet(p).slice(),side:{...p.side},ezOffer:p.ezOffer,ezStake:p.ezStake,ins:p.ins,even:p.even,h:p.hands.map(h=>({c:encC(h.cards),b:h.bet,stake:h.stake,d:h.done,fs:h.fromSplit,sa:h.splitAces,db:h.doubled,r:h.result,st:h.settled,p:h.pay}))}))}}catch(e){SNAP=null}save(true)}
 function saveTable(){try{if(!canTbl()||!shoe.length)return;const bet=phase==='betting';
  const bots=PLS.filter(p=>p.kind==='bot').map(b=>({id:b.id,name:b.name,color:b.color,seat:b.seat,bank:Math.round((b.bank+(bet?sum(b.bets):0))*100)/100,chips:wallet(b).slice(),st:Math.max(0,STYLES.indexOf(b.st))}));
- localStorage.setItem(TK,JSON.stringify({v:1,table:P.set.table,float:bet?dealerFloat:SNAP?.float,wallet:bet?wallet(ME):null,history:bet?hist:null,lastResultId,decks:TB.decks,shoe:encC(shoe),pos,cut,cutOut,discN,rc,reshuffle,bets:bet?bets:null,last,target,SH,round:bet?null:SNAP,bots}))}catch(e){}}
+ localStorage.setItem(TK,JSON.stringify({v:1,table:P.set.table,float:bet?dealerFloat:SNAP?.float,wallet:bet?wallet(ME):null,history:bet?hist:null,lastResultId,decks:TB.decks,shoe:encC(shoe),pos,cut,cutOut,discN,rc,ts:tensSeen,reshuffle,bets:bet?bets:null,last,target,SH,round:bet?null:SNAP,bots}))}catch(e){}}
 function restoreTable(){let t=null;try{t=JSON.parse(localStorage.getItem(TK))}catch(e){}
  try{if(!t||t.v!==1||t.table!==P.set.table||t.decks!==TB.decks||!t.shoe)return false;const sh=decC(t.shoe);if(sh.length!==TB.decks*52||!(t.pos>0&&t.pos<=sh.length))return false;
   if(validBag(t.float))dealerFloat=t.float;if(validBag(t.wallet))ME.chips=t.wallet;renderFloat();
-  shoe=sh;pos=t.pos;cut=t.cut;cutOut=!!t.cutOut;discN=t.discN||0;rc=t.rc||0;reshuffle=!!t.reshuffle;
+  shoe=sh;pos=t.pos;cut=t.cut;cutOut=!!t.cutOut;discN=t.discN||0;rc=t.rc||0;tensSeen=Number.isInteger(t.ts)?t.ts:sh.slice(1,t.pos).filter(c=>cv(c)===10).length;reshuffle=!!t.reshuffle;
   if(t.SH)SH={...newSH(),scoringVersion:1,...t.SH};last=t.last?{tri:0,...t.last}:null;if(t.target)target=t.target;
   lastResultId=t.lastResultId||null;
   const previous=lastResultId&&journal.find(x=>x.id===lastResultId);
   if(previous&&!t.round&&!(t.bets&&sum(t.bets)))showRoundResult(previous.net,previous);
   else if(t.bets&&sum(t.bets)>0)lastResultId=null;
-  const r=t.round;if(r&&r.order&&r.pl){pos=r.pos;rc=r.rc;discN=r.discN;cutOut=!!r.cutOut;reshuffle=!!r.reshuffle;RESUME=r}
+  const r=t.round;if(r&&r.order&&r.pl){pos=r.pos;rc=r.rc;tensSeen=r.ts||0;discN=r.discN;cutOut=!!r.cutOut;reshuffle=!!r.reshuffle;RESUME=r}
   else if(t.bets&&sum(t.bets)>0&&sum(t.bets)<=P.bank){bets={main:+t.bets.main||0,ll:+t.bets.ll||0,tri:+t.bets.tri||0,bu:+t.bets.bu||0};P.bank-=sum(bets);
    if(Array.isArray(t.history)&&t.history.every(h=>h&&Object.hasOwn(bets,h.k)&&Number.isInteger(h.v)&&h.v>0)&&Object.keys(bets).every(k=>t.history.filter(h=>h.k===k).reduce((sum,h)=>sum+h.v,0)===bets[k]))hist=t.history;
    else hist=Object.entries(bets).filter(([,v])=>v).map(([k,v])=>({k,v}));
@@ -1159,7 +1159,7 @@ function prepResume(){const sn=RESUME;RESUME=null;if(!sn)return;
    if(pl===ME)for(const kk of SIDE)sideSpot(seat0(),kk,pl.side[kk]);else{pl.bets={main:0,ll:0,tri:0,bu:0};oppTag(pl);oppNote(pl,pl.ins?'Insured':pl.side.bu?`Side bet ${fm(pl.side.bu)}`:'')}});
   if(!order.includes(ME)){hands=[];ME.hands=hands}
   for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,tri:0,bu:0};showOppBet(p);oppNote(p,'Sitting out')}
-  R={...TB};ledger=sn.ledger||null;roundStart=sn.roundStart;pBJ=!!sn.pBJ;active=0;phase='others';busy=true;SNAP=sn;RORD=order;bets={main:0,ll:0,tri:0,bu:0};trays();ui('Your hand is waiting');
+  R={...TB};ledger=sn.ledger||null;roundStart=sn.roundStart;pBJ=!!sn.pBJ;insSettled=!!sn.is;active=0;phase='others';busy=true;SNAP=sn;RORD=order;bets={main:0,ll:0,tri:0,bu:0};trays();ui('Your hand is waiting');
   roundSharing.resume(ledger,sn.stage,hands);
   PEND=()=>{msg('Welcome back','Your hand is right where you left it',T(1900));busy=true;roundP=roundTail(order,sn.stage).catch(e=>recover(e)).then(()=>{roundP=null})}}
  catch(e){window.__resumeErr=String(e&&e.stack||e);$('#dhand').innerHTML='';dealer={cards:[]};updDealer();$('#seats').innerHTML='';$('#seats').append(mkSeat(true));seatsClass();hands=[];ME.hands=hands;others().forEach(resetOpp);
@@ -1239,8 +1239,17 @@ let SID=0;/* counts shoes: goes up every time a new shoe is shuffled */
 function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
 function newShoe(){SH=newSH();SID++;shoe=[];for(let d=0;d<TB.decks;d++)for(const s of SUITS)for(const r of RANKS)shoe.push({r,s});
  for(let i=shoe.length-1;i>0;i--){const j=rnd(i+1);[shoe[i],shoe[j]]=[shoe[j],shoe[i]]}
- pos=1;discN=1;cut=Math.round(shoe.length*(.72+rnd(9)/100));reshuffle=false;cutOut=false;rc=0;$('#shoe').classList.remove('cutout');trays()}
-function draw(){if(pos>=shoe.length)newShoe();const c=shoe[pos++];
+ pos=1;discN=1;cut=Math.round(shoe.length*(.72+rnd(9)/100));reshuffle=false;cutOut=false;rc=0;tensSeen=0;$('#shoe').classList.remove('cutout');trays()}
+/* The shoe ran dry in the middle of a hand (a long, split-heavy round near a deep cut): shuffle the discards,
+   leaving the cards on the felt where they are, and finish the hand. Only the dealer's phone ever does this. */
+function restock(){const out=[...dealer.cards];for(const p of new Set([ME,...PLS]))for(const h of p.hands||[])out.push(...h.cards);
+ const fresh=[];for(let d=0;d<TB.decks;d++)for(const s of SUITS)for(const r of RANKS)fresh.push({r,s});
+ for(const c of out){const i=fresh.findIndex(x=>x.r===c.r&&x.s===c.s);if(i>=0)fresh.splice(i,1)}
+ for(let i=fresh.length-1;i>0;i--){const j=rnd(i+1);[fresh[i],fresh[j]]=[fresh[j],fresh[i]]}
+ shoe=fresh;pos=0;cut=fresh.length;cutOut=true;reshuffle=true;rc=0;tensSeen=0;
+ for(const c of out)if(!(dealer.hidden&&c===dealer.cards[1])){rc+=hilo(c);if(cv(c)===10)tensSeen++}
+ $('#shoe').classList.add('cutout');toast('The shoe ran out. The dealer shuffled the discards to finish this hand.');return true}
+function draw(){let restocked=false;if(pos>=shoe.length)restocked=restock();const c=shoe[pos++];draw.restocked=restocked;
  if(pos>=cut&&!cutOut){cutOut=true;reshuffle=true;$('#shoe').classList.add('cutout');toast('The cut card is out. Last hand of this shoe.')}trays();return c}
 const cv=c=>c.r==='A'?11:(c.r.length>1||isNaN(c.r))?10:+c.r;
 function hv(cs){let t=0,a=0;for(const c of cs){t+=cv(c);if(c.r==='A')a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}}
@@ -1248,7 +1257,7 @@ const hilo=c=>{const v=cv(c);return v<=6?1:v>=10?-1:0};
 const shoeSize=()=>shoe.length||TB.decks*52;
 const tcNow=()=>rc/Math.max((shoeSize()-pos)/52,.5);
 const isBJ=h=>h.cards.length===2&&!h.fromSplit&&hv(h.cards).t===21;
-const dBJ=()=>dealer.cards.length===2&&hv(dealer.cards).t===21;
+const dBJ=()=>dealer.cards.length===2&&!dealer.cards[1].unknown&&hv(dealer.cards).t===21;
 function totTxt(cs,bjOk){const{t,soft}=hv(cs);if(t>21)return'Bust '+t;if(bjOk&&cs.length===2&&t===21)return'Blackjack';return soft&&t<21?`${t-10} / ${t}`:''+t}
 /* ---------- side bet evaluation ---------- */
 function llEval(cs){const suited=cs.every(c=>c.s===cs[0].s),srt=cs.map(c=>c.r==='A'?1:cv(c)).sort((a,b)=>a-b).join(),is777=cs.every(c=>c.r==='7'),is678=srt==='6,7,8',t=hv(cs).t;
@@ -1659,10 +1668,26 @@ function markActive(){
 async function fly(box,c,{down=false,side:sd=false}={}){const n=box.children.length,el=cardEl(c,down),rr=+(Math.random()*2.6-1.3).toFixed(2);el.dataset.r=rr;el.style.setProperty('--i',n);if(sd)el.classList.add('side');el.style.transform=`rotate(${(sd?90:0)+rr}deg)`;
  box.style.setProperty('--n',n+1);box.append(el);const a=ctr($('#shoe .box')),b=ctr(el);
  el.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px) rotate(-28deg) scale(.6)`,opacity:.7},{transform:`rotate(${(sd?90:0)+rr}deg)`,opacity:1}],{duration:T(430),easing:'cubic-bezier(.2,.8,.25,1)'});
- snd('deal');if(!down)rc+=hilo(c);trays();await sleep(T(470));return el}
-async function dealTo(h,opts){const c=draw();h.cards.push(c);await fly(h.seat.querySelector('.cards'),c,opts);updSeat(h);return c}
-async function dealDealer(down){const c=draw();dealer.cards.push(c);const el=await fly($('#dhand'),c,{down});if(down){dealer.hole=el;dealer.hidden=true}updDealer()}
-async function revealHole(){if(!dealer.hidden)return;dealer.hidden=false;dealer.hole.classList.remove('down');if(!reduced)dealer.hole.querySelector('.in').animate([{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:T(280),easing:'ease-out'});dealer.hole.setAttribute('aria-label',dealer.cards[1].r+' of '+SN[dealer.cards[1].s]);rc+=hilo(dealer.cards[1]);snd('flip');trays();await sleep(T(480));updDealer()}
+ snd('deal');if(!down){rc+=hilo(c);if(cv(c)===10)tensSeen++}trays();await sleep(T(470));return el}
+/* At a shared table only the dealer's phone holds the shoe. It sends each card to the other phones as it is dealt,
+   and the dealer's hole card only once it is turned over, so no phone ever knows a card before it is public. */
+const HIDDEN_CARD={r:'2',s:'S',unknown:true};
+async function takeCard(hole=false){
+ if(NET.client){const m=await netNext('card');if(m.rn!==NET.rn)throw new Error('desync');
+  pos=+m.pos||pos;cut=+m.cut||cut;rc=+m.rc||0;tensSeen=+m.ts||0;
+  if(m.cutOut&&!cutOut){cutOut=true;$('#shoe').classList.add('cutout');toast(m.restocked?'The shoe ran out. The dealer shuffled the discards to finish this hand.':'The cut card is out. Last hand of this shoe.')}
+  trays();if(!m.c)return{...HIDDEN_CARD};const c=decC(m.c)[0];if(!c||!RANKS.includes(c.r)||!SUITS.includes(c.s))throw new Error('desync');return c}
+ const before={rc,ts:tensSeen},c=draw();
+ if(NET.host){if(hole)holeOut=false;bcast({t:'card',rn:NET.rn,c:hole?'':encC([c]),pos,cut,cutOut,restocked:draw.restocked||undefined,rc:before.rc,ts:before.ts})}
+ return c}
+function setHole(code){const c=decC(String(code||''))[0];if(!c||!RANKS.includes(c.r)||!SUITS.includes(c.s))throw new Error('desync');
+ dealer.cards[1]=c;if(dealer.hole){const f=dealer.hole.querySelector('.front'),fresh=cardEl(c,false).querySelector('.front');if(f&&fresh)f.innerHTML=fresh.innerHTML}}
+async function dealTo(h,opts){const c=await takeCard();h.cards.push(c);await fly(h.seat.querySelector('.cards'),c,opts);updSeat(h);return c}
+async function dealDealer(down){const c=await takeCard(down);dealer.cards.push(c);const el=await fly($('#dhand'),c,{down});if(down){dealer.hole=el;dealer.hidden=true}updDealer()}
+async function revealHole(){if(!dealer.hidden)return;
+ if(NET.client&&dealer.cards[1]?.unknown)setHole((await netNext('hole')).c);
+ else if(NET.host&&!holeOut){holeOut=true;bcast({t:'hole',rn:NET.rn,c:encC([dealer.cards[1]])})}
+ dealer.hidden=false;dealer.hole.classList.remove('down');if(!reduced)dealer.hole.querySelector('.in').animate([{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:T(280),easing:'ease-out'});dealer.hole.setAttribute('aria-label',dealer.cards[1].r+' of '+SN[dealer.cards[1].s]);rc+=hilo(dealer.cards[1]);if(cv(dealer.cards[1])===10)tensSeen++;snd('flip');trays();await sleep(T(480));updDealer()}
 async function clearTable(){const cs=$$('#table .card');if(cs.length){const t=ctr($('#discard .box'));snd('collect');
   cs.forEach((el,i)=>{const b=ctr(el),r=(el.classList.contains('side')?90:0)+(+el.dataset.r||0);
    el.animate([{transform:`translate(0,0) rotate(${r}deg)`},{transform:`translate(${t[0]-b[0]}px,${t[1]-b[1]}px) rotate(${r+18}deg) scale(.5)`,opacity:0}],{duration:T(420),delay:i*25,fill:'forwards'})});
@@ -1792,12 +1817,12 @@ async function deal(){if(NET.busy||busy||phase!=='betting'||NET.readyMe)return;
  if(NET.on)return netReady();
  for(const b of PLS)if(b.kind==='bot')botBet(b);
  await runRound(buildSpec())}
-const RK='A23456789TJQK',encShoe=()=>shoe.map(c=>(c.r==='10'?'T':c.r)+c.s).join(''),decShoe=s=>(s.match(/../g)||[]).map(x=>({r:x[0]==='T'?'10':x[0],s:x[1]}));
-function shoeProgress(){return{sid:SID,pos,rc,cut,cutOut,discN}}
+function shoeProgress(){return{sid:SID,pos,rc,ts:tensSeen,cut,cutOut,discN}}
 function syncShoe(progress){
  if(!progress)return;
- if(progress.sid!==NET.sid){NET.sid=progress.sid;SH=newSH();rc=0;shoe=[]}
+ if(progress.sid!==NET.sid){NET.sid=progress.sid;SH=newSH();rc=0;tensSeen=0;shoe=[]}
  if(Number.isInteger(progress.rc))rc=progress.rc;
+ if(Number.isInteger(progress.ts))tensSeen=progress.ts;
  pos=progress.pos;cut=progress.cut;cutOut=progress.cutOut;discN=progress.discN;reshuffle=false;
  $('#shoe').classList.toggle('cutout',cutOut);trays()
 }
@@ -1808,7 +1833,7 @@ function buildSpec(ready){NET.early.clear();let shuffled=false;if(reshuffle||!sh
   else if(pl.kind==='bot'){if(!pl.bets.main)botBet(pl);b={...pl.bets}}
   else{const r=ready&&ready.get(pl.id);if(r&&!pl.gone&&!pl.away){b={...r.bets};pl.bank=r.bank}}
   if(b&&b.main)players.push({id:pl.id,ezOffer:pl===ME?!!(P.set.side&&P.set.ezBust):!!ready?.get(pl.id)?.ezOffer,bets:b,bank:pl.bank,chips:wallet(pl).slice(),stake:pl===ME?wagerBag('main',b.main):pl.betStack})}
- return{dealId:journalId(),float:dealerFloat.slice(),...shoeProgress(),rn:NET.host?++NET.rn:0,shoe:NET.host?encShoe():'',shuffled,tb:TB,roster:NET.host?roster():null,players}}
+ return{dealId:journalId(),float:dealerFloat.slice(),...shoeProgress(),rn:NET.host?++NET.rn:0,shuffled,tb:TB,roster:NET.host?roster():null,players}}
 /* The game's own table service (worker/ in this repo, deployed to the owner's Cloudflare account). */
 const SERVICE='https://queen-city-21.queen-city-21-worker.workers.dev';
 /* Only newly settled local hands enter this outbox. History, bankroll and table/seat names stay on this device. */
@@ -2042,10 +2067,10 @@ $('#modePick').value=P.set.coach?'practice':'casino';$('#modePick').onchange=e=>
 let roundP=null;
 async function runRound(spec){busy=true;roundP=playRound(spec).catch(e=>recover(e));await roundP;roundP=null;if(NET.client)pumpRounds()}
 async function playRound(spec){
- if(NET.client){TB=spec.tb;if(validBag(spec.float))dealerFloat=spec.float.slice();renderFloat();if(spec.roster)syncRoster(spec.roster);
+ if(NET.client){TB=sanTb(spec.tb)||TB;if(validBag(spec.float))dealerFloat=spec.float.slice();renderFloat();if(spec.roster)syncRoster(spec.roster);
   /* always deal from the host's own shoe, and drop any decisions left over from a hand this phone was not part of */
-  syncShoe(spec);if(spec.shoe)shoe=decShoe(spec.shoe);
-  NET.rn=spec.rn;for(const rn of receivedDecisions.keys())if(rn<NET.rn)receivedDecisions.delete(rn);for(const t of['act','ins','ez'])NET.Q[t]=NET.Q[t].filter(m=>m.rn==null||spec.rn==null||m.rn>=spec.rn);/* older hands only: a phone that is running behind already holds the next hand's decisions */
+  syncShoe(spec);shoe=[];
+  NET.rn=spec.rn;for(const rn of receivedDecisions.keys())if(rn<NET.rn)receivedDecisions.delete(rn);for(const t of ROUND_EVENTS)NET.Q[t]=NET.Q[t].filter(m=>m.rn==null||spec.rn==null||m.rn>=spec.rn);/* older hands only: a phone that is running behind already holds the next hand's decisions */
   }
  R={...TB};const order=[];
  for(const sp of spec.players){const pl=PLS.find(p=>p.id===sp.id);if(pl){if(NET.client&&validBag(sp.chips))pl.chips=sp.chips.slice();pl.ezOffer=!!sp.ezOffer;pl.ezStake=0;pl.rb=sp.bets;pl.betStack=validBag(sp.stake)&&chipValue(sp.stake)===sp.bets.main*100?sp.stake.slice():null;if(pl!==ME)pl.bank=sp.bank;order.push(pl)}}
@@ -2150,15 +2175,17 @@ async function peekAll(order){
  if(evenMoney.length)snd('pay');
  if(['A','10','J','Q','K'].includes(dealer.cards[0].r)){
   ui('Dealer checks for blackjack…');await peekAnim();
+  if(NET.host){const bj=dBJ();if(bj)holeOut=true;bcast({t:'peek',rn:NET.rn,bj,c:bj?encC([dealer.cards[1]]):''})}
+  else if(NET.client){const m=await netNext('peek');if(m.rn!==NET.rn)throw new Error('desync');if(m.bj)setHole(m.c)}
   if(dBJ()){
    await revealHole();
-   for(const pl of insured){pl.bank+=pl.ins*3;if(pl===ME)holdBank(pl.ins*3);houseExchange(-2*pl.ins);if(pl!==ME)oppTag(pl)}
+   if(insured.includes(ME))insSettled=true;for(const pl of insured){pl.bank+=pl.ins*3;if(pl===ME)holdBank(pl.ins*3);houseExchange(-2*pl.ins);if(pl!==ME)oppTag(pl)}
    if(insured.length)snd('pay');
    await announceNatural(naturals,true);
    for(const pl of order)await resolveBusterFor(pl);
    settleAll(order);return true;
   }
-  for(const pl of insured)houseExchange(pl.ins);
+  if(insured.includes(ME))insSettled=true;for(const pl of insured)houseExchange(pl.ins);
   if(insured.length)snd('take');
   msg('No blackjack',ME.ins?`Insurance loses ${fm(ME.ins)}`:'',T(1100));await sleep(T(650));
  }
@@ -2375,13 +2402,14 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
   }
   hideMsg();
   if($('#toast').dataset.kind==='coach')$('#toast').classList.remove('show');
-  await payOutRound();
+  // Save the settled bankroll before the payout animation: iOS can close the app while chips are still flying.
   lastResultId=ledger?.id||null;
   snapRound('settled');
+  await payOutRound();
   showRoundResult(net,ledger,pBJ);
   ui('Clearing cards…');await sleep(T(3200))}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
  await endRound()}
-async function endRound(){NET.abort=false;bankHold=null;await clearTable();SNAP=null;if(reshuffle){if(SH.hands>0&&!window.__noShoeReport)shoeReport();SH=newSH()}phase='betting';busy=false;ins=0;even=false;side={ll:0,tri:0,bu:0};roundStart=P.bank;
+async function endRound(){NET.abort=false;if(NET.host)for(const p of RORD)if(p.kind==='net')p.funds=cash(p.bank);bankHold=null;await clearTable();SNAP=null;if(reshuffle){if(SH.hands>0&&!window.__noShoeReport)shoeReport();SH=newSH()}phase='betting';busy=false;ins=0;insSettled=false;even=false;side={ll:0,tri:0,bu:0};roundStart=P.bank;
  netAfterRound();showBets();ui();save();botsBetSoon();
  if(!reshuffle&&!NET.on&&P.set.quiz&&P.bank>=TB.min&&--TR.qIn<=0){TR.qIn=4+rnd(4);countCheck()}
  if(P.bank+sum(bets)<TB.min){const tip=P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Menu → Settings`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`;if($('#roundResult').hidden)msg(P.stash!=null?'Out of table chips':'Out of chips for this table',tip,0);else toast(tip)}
@@ -2420,7 +2448,7 @@ $('#shoeBody').addEventListener('click',e=>{if(e.target.id==='shoeDrill'){$('#m-
 /* if the connection to the table breaks mid-hand, give back what was riding and clear the felt */
 async function recover(e){if(!(e&&(e.message==='desync'||e.message==='gone')))console.error(e);
  if(NET.client)netSend({t:'out',rn:NET.rn});NET.abort=false;
- for(const h of hands)if(!h.settled)P.bank+=h.bet;P.bank+=(ME.ezStake||0);ME.ezStake=0;P.bank+=side.ll+side.bu+side.tri+ins;meWait=null;
+ for(const h of hands)if(!h.settled)P.bank+=h.bet;P.bank+=(ME.ezStake||0);ME.ezStake=0;P.bank+=side.ll+side.bu+side.tri+(insSettled?0:ins);insSettled=false;meWait=null;
  toast(NET.on?'Lost step with the dealer. You will be dealt in again next hand.':'The table closed. Your bet on that hand was returned.');
  dealer.hidden=false;await endRound()}
 /* ---------- your decisions ---------- */
@@ -2451,8 +2479,7 @@ function gradeInsurance(take,h,bj){
  if(ledger){const yes=bj?'Even money':'Insurance';ledger.decisions.push({cards:encC(h.cards),up:encC([dealer.cards[0]]),action:take?yes:'Decline',best:recommended?yes:'Decline',options:[yes,'Decline'],hand:1,count:P.set.count?sg(tcNow()):null})}
  // All cards dealt since the burn are exposed except the current hole card, dealt last.
  // Count only exposed tens. Never inspect the hole, burn, or undealt cards.
- let seenTens=0;for(let i=1;i<pos-1;i++)if(cv(shoe[i])===10)seenTens++;
- const unseen=shoe.length-pos+2,pTen=(TB.decks*16-seenTens)/unseen;
+ const unseen=shoeSize()-pos+2,pTen=Math.max(0,TB.decks*16-tensSeen)/Math.max(1,unseen);
  const takeValue=h.bet/2*(3*pTen-1);
  recordDecision(correct,{ins:1,take,bj,usd:Math.max(0,recommended?takeValue:-takeValue)});
  if(!correct&&P.set.coach)toast(`${P.set.count?'Count play':'Basic strategy'}: ${recommended?'take':'decline'} ${bj?'even money':'insurance'}.`);
@@ -2588,7 +2615,12 @@ $$('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
 $('#bHint').onclick=()=>{const h=hands[active];if(phase!=='player'||!h)return;toast(advise(h).text)};
 $('#bInsY').onclick=()=>insurance(true);$('#bInsN').onclick=()=>insurance(false);
 const pt=rows=>`<table class="pt">${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b} to 1</td></tr>`).join('')}</table>`;
-function rulesHTML(){const t=TB;return`<h3>${t.name}</h3><ul>
+/* Table rules a host's phone sends are checked field by field. Anything odd is refused rather than shown or played. */
+function sanTb(t){if(!t||typeof t!=='object')return null;const n=(x,lo,hi)=>{x=+x;return Number.isFinite(x)&&x>=lo&&x<=hi?Math.round(x):null};
+ const decks=[4,5,6,8].includes(+t.decks)?+t.decks:null,min=n(t.min,1,100000),max=n(t.max,1,1000000),smax=n(t.smax,0,100000);
+ if(!decks||min==null||max==null||smax==null||max<min)return null;const pct=x=>typeof x==='string'&&/^about \d{1,2}(\.\d{1,2})?%$/.test(x)?x:'';
+ return{name:String(t.name||'Shared table').replace(/[\u0000-\u001f<>&"'`]/g,'').slice(0,60),decks,h17:t.h17===true,das:t.das===true,ls:t.ls===true,bjp:t.bjp===1.2?1.2:1.5,min,max,smax,edge:pct(t.edge),bu:pct(t.bu)}}
+function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
  <li>${t.decks}-deck shoe, shuffled with a cryptographic random number generator. One card is burned after each shuffle. The cut card sits 72–80% deep. When it comes out, that hand finishes and the shoe is reshuffled.</li>
  <li>Table limits ${fm(t.min)} – ${fm(t.max)}. Blackjack pays ${bjWords(t)} and wins immediately unless the dealer also has blackjack.</li>
  <li>All player cards are dealt face up. The dealer takes one card up and one hole card face down.</li>
@@ -2598,7 +2630,7 @@ function rulesHTML(){const t=TB;return`<h3>${t.name}</h3><ul>
  <li>Double down on any first two cards for one more card, dealt sideways. Doubling after a split is ${t.das?'allowed':'not allowed'}.</li>
  <li>Split any pair, including any two ten-value cards, and split again up to 4 hands. Split Aces get one card each and cannot be resplit. 21 on a split hand pays 1 to 1.</li>
  <li>Surrender is not offered. A busted hand loses its bet right away.</li>
- <li>With perfect basic strategy the house edge on the main bet is ${t.edge}.</li>
+ <li>With perfect basic strategy the house edge on the main bet is ${esc(t.edge)}.</li>
  <li>Tap a chip to bet it, or drag chips onto any circle. Drag a chip off a bet to take it back. Press and hold a chip to flip it.</li>
  <li>Keyboard: H hit, S stand, D double, P split, Enter to deal or rebet.</li></ul>
  <h3>EZ Bust</h3><p class="note">Enable the offer in Settings. After the dealer shows 2 through 6, choose a whole-dollar wager or skip. A dealer bust pays 1 to 1. If every player hand busts or has a natural blackjack, the wager pushes. Simulator limits are $1 up to the smaller of your main bet and the side-bet maximum.</p>
@@ -2622,7 +2654,7 @@ function openM(id){const m=$('#'+id);
    The host's game is the dealer. It shuffles, collects everyone's bets and decisions, and passes each
    decision on to every phone in order, so all the phones deal the same cards. PeerJS introduces the
    phones. They exchange game messages over WebRTC or an encrypted HTTPS mailbox. */
-const NET={on:false,host:false,client:false,code:'',peer:null,hc:null,conns:new Map(),Q:{act:[],ins:[],ez:[]},W:{act:[],ins:[],ez:[]},waits:new Map(),
+const NET={on:false,host:false,client:false,code:'',peer:null,hc:null,conns:new Map(),Q:{act:[],ins:[],ez:[],card:[],peek:[],hole:[]},W:{act:[],ins:[],ez:[],card:[],peek:[],hole:[]},waits:new Map(),
  ready:new Map(),left:new Map(),early:new Map(),readyMe:false,sid:-1,rn:0,dead:null,lost:0,pend:[],rounds:[],pendRoster:null,timer:0,status:'',err:'',bt:0,leaveAfter:false};
 // Version the room namespace so older clients cannot settle new side wagers with different rules.
 const PEER_JS=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'],PFX='qc21-v3-',OLD_PFX='qc21-';
@@ -2644,12 +2676,12 @@ const COLORS=['#c2185b','#1565c0','#2e7d32','#7b1fa2','#ef6c00','#00838f'];
 const sanBets=b=>{const n=x=>Math.max(0,Math.min(100000,Math.round(+x||0)));return{main:n(b&&b.main),ll:n(b&&b.ll),tri:n(b&&b.tri),bu:n(b&&b.bu)}};
 function netSend(m){try{NET.hc&&NET.hc.open&&NET.hc.send(m)}catch(e){}}
 // Keep the dealer's decisions long enough for a returning phone to finish its original hand.
-const dealerRounds=new Map(),receivedDecisions=new Map();
+const dealerRounds=new Map(),receivedDecisions=new Map(),ROUND_EVENTS=['act','ins','ez','card','peek','hole'];
 function bcast(m,skip){
  if(m.t==='round'){
   for(const [rn,hand] of dealerRounds)if(Date.now()-hand.last>HOLD_MS)dealerRounds.delete(rn);
   dealerRounds.set(m.spec.rn,{spec:m.spec,last:Date.now(),events:[]});
- }else if(m.t==='act'||m.t==='ins'||m.t==='ez'){
+ }else if(ROUND_EVENTS.includes(m.t)){
   const hand=dealerRounds.get(m.rn);
   if(hand){m.seq=hand.events.length+1;hand.events.push(m);hand.last=Date.now()}
  }
@@ -2950,21 +2982,31 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
   if(seat==null){try{c.send({t:'full'})}catch(e){}if(c.finishSending)c.finishSending();else setTimeout(()=>c.close(),600);return}
   /* someone who sat here earlier tonight gets the table chips they left with */
   const cid=typeof d.cid==='string'?d.cid.slice(0,64):'',was=cid&&NET.left.get(cid);if(cid)NET.left.delete(cid);
-  const used=new Set(PLS.concat(NET.pend).map(p=>p.color)),p=newPl({seen:Date.now(),own:!!d.own,cid,id,name:cleanName(d.name)||'Guest',kind:'net',seat,conn:c,bank:d.own?Math.max(0,+d.bank||0):was?Math.max(0,Math.round(was.bank*100)/100):NET.stake,color:COLORS.find(x=>!used.has(x))||'#555'});
-  NET.conns.set(id,c);const mid=!(phase==='betting'&&!busy);if(mid)NET.pend.push(p);else seatNet(p);
+  const used=new Set(PLS.concat(NET.pend).map(p=>p.color)),p=newPl({seen:Date.now(),own:!!d.own,cid,id,name:cleanName(d.name)||'Guest',kind:'net',seat,conn:c,bank:d.own?ownBank(d.bank):was?Math.max(0,Math.round(was.bank*100)/100):NET.stake,color:COLORS.find(x=>!used.has(x))||'#555'});
+  p.funds=p.bank;NET.conns.set(id,c);const mid=!(phase==='betting'&&!busy);if(mid)NET.pend.push(p);else seatNet(p);
   c.send({t:'welcome',progress:shoeProgress(),float:dealerFloat,you:id,seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,bank:p.own?undefined:p.bank,players:roster()});bcastSeats();toast(`${p.name} sat down at your table.`);renderPlay();break}
- case'bets':if(pl&&!pl.gone&&phase==='betting'&&!NET.ready.has(id)&&!NET.pend.includes(pl)){pl.bets=sanBets(d.bets);pl.betStack=validBag(d.stake)&&chipValue(d.stake)===pl.bets.main*100?d.stake:null;if(d.bank!=null){pl.bank=Math.max(0,+d.bank||0);oppTag(pl)}showOppBet(pl);bcast({t:'bets',id,bets:pl.bets,stake:pl.betStack,bank:d.bank!=null?pl.bank:undefined},id)}break;
+ case'bets':if(pl&&!pl.gone&&phase==='betting'&&!NET.ready.has(id)&&!NET.pend.includes(pl)){const b=sanBets(d.bets);if(sum(b)>fundsOf(pl)){nope(c,'Those bets are more than your chips at this table.');break}
+  pl.bets=b;pl.betStack=validBag(d.stake)&&chipValue(d.stake)===pl.bets.main*100?d.stake:null;pl.bank=cash(fundsOf(pl)-sum(b));oppTag(pl);showOppBet(pl);bcast({t:'bets',id,bets:pl.bets,stake:pl.betStack,bank:pl.bank},id)}break;
  case'ready':{if(!pl||pl.gone)return;const b=sanBets(d.bets);if(b.main<TB.min||b.main>TB.max){try{c.send({t:'nope',why:`Bets at this table are ${fm(TB.min)} to ${fm(TB.max)}. Fix your bet and tap Ready again.`})}catch(e){}return}
-  for(const k of SIDE)b[k]=Math.min(b[k],b.main,TB.smax);pl.betStack=validBag(d.stake)&&chipValue(d.stake)===b.main*100?d.stake:null;NET.ready.set(id,{ezOffer:d.ezOffer===true,bets:b,bank:Math.max(0,+d.bank||0)});
+  for(const k of SIDE)b[k]=Math.min(b[k],b.main,TB.smax);if(sum(b)>fundsOf(pl)){nope(c,'Those bets are more than your chips at this table.');return}
+  pl.betStack=validBag(d.stake)&&chipValue(d.stake)===b.main*100?d.stake:null;NET.ready.set(id,{ezOffer:d.ezOffer===true,bets:b,bank:cash(fundsOf(pl)-sum(b))});
   if(phase==='betting'&&!NET.pend.includes(pl)){showReady(pl);bcastWait();checkReady()}break}
  case'act':{if(!pl||pl.gone||!['hit','stand','double','split'].includes(d.a)||(d.rn!=null&&d.rn!==NET.rn))break;const f=NET.waits.get(id+':act');if(f)f(d);else NET.early.set(id+':act',d);break}
  case'ez':{if(!pl||pl.gone||d.rn!==NET.rn)break;const key=id+':ez',f=NET.waits.get(key);if(f)f(d);else NET.early.set(key,d);break}
  case'ins':{if(!pl||pl.gone||(d.rn!=null&&d.rn!==NET.rn))break;const f=NET.waits.get(id+':ins');if(f)f(d);else NET.early.set(id+':ins',d);break}
  /* a friend's phone lost its place in this hand: don't hold the table for them, stand their hands */
  case'out':if(pl&&d.rn===NET.rn){pl.outRn=NET.rn;for(const t of['act','ins','ez']){const f=NET.waits.get(id+':'+t);if(f)f(null)}}break;
- case'buyin':if(pl&&!pl.gone&&Number.isSafeInteger(d.amount)&&d.amount>0&&d.amount<=Math.max(DAYCAP,NET.stake)){houseExchange(-d.amount);bcast({t:'float',float:dealerFloat})}break;
+ case'buyin':if(pl&&!pl.gone&&Number.isSafeInteger(d.amount)&&d.amount>0){
+  /* the dealer keeps each guest's chip count: table chips top up only when a guest is below the minimum, and own-bankroll buys stay within the daily limit */
+  const ok=pl.own?(pl.bought||0)+d.amount<=DAYCAP:d.amount===NET.stake&&fundsOf(pl)<TB.min;if(!ok)break;
+  if(pl.own)pl.bought=(pl.bought||0)+d.amount;pl.funds=cash(fundsOf(pl)+d.amount);pl.bank=cash(pl.bank+d.amount);oppTag(pl);
+  houseExchange(-d.amount);bcast({t:'float',float:dealerFloat})}break;
  case'away':if(pl&&!pl.gone)awayNow(pl);break;
  case'bye':dropConn(id);break}}
+/* The dealer's own record of a guest's chips between hands. Guests report their bankroll too, but the dealer never takes their word for it. */
+const fundsOf=pl=>Number.isFinite(pl.funds)?pl.funds:Math.max(0,+pl.bank||0);
+const ownBank=v=>Math.min(1e7,Math.max(0,Math.round((+v||0)*100)/100));
+function nope(c,why){try{c.send({t:'nope',why})}catch(e){}}
 function showReady(pl){const r=NET.ready.get(pl.id);if(!r)return;pl.bets=r.bets;pl.bank=r.bank;showOppBet(pl);oppTag(pl);oppNote(pl,'Ready');bcast({t:'bets',id:pl.id,bets:r.bets,stake:pl.betStack,bank:r.bank},pl.id)}
 function seatNet(p){const bot=PLS.find(x=>x.kind==='bot'&&x.seat===p.seat);if(bot)PLS=PLS.filter(x=>x!==bot);PLS.push(p);mkOpp(p);placeOpps();if(bot)seatBots()}
 /* a friend's phone has gone quiet: play on without them, keep their seat and chips, and take them back the moment they return */
@@ -3050,19 +3092,21 @@ function relink(){clearTimeout(NET.rlT);if(!NET.client||!NET.lost)return;const p
  k.on('data',d=>{if(NET.hc===k)clientRecv(d)});k.on('error',()=>{});
  k.on('close',()=>{if(NET.hc===k&&NET.client&&!NET.lost)linkLost()})}
 function relinked(d){clearTimeout(NET.rlT);NET.lost=0;NET.heard=Date.now();NET.hostBusy=!!d.mid;
- const missed=d.resume?.spec;
- if(missed&&missed.rn>NET.rn&&phase==='betting'&&!roundP){NET.rounds.push(missed);pumpRounds()}
- const resumed=d.resume&&d.resume.rn===NET.rn&&Array.isArray(d.resume.events);
+ const missed=d.resume?.spec,replay=d.resume&&Array.isArray(d.resume.events)?d.resume:null;
+ /* a hand this phone was dealt into but never saw starts now, with every card and decision the dealer has sent so far */
+ const catchUp=!!(missed&&missed.rn>NET.rn&&phase==='betting'&&!roundP);
+ const resumed=!!replay&&(catchUp?replay.rn===missed.rn:replay.rn===NET.rn);
  if(resumed){
   NET.status='';
-  for(const m of d.resume.events)if(m.rn===NET.rn&&(m.t==='act'||m.t==='ins'||m.t==='ez'))netPush(m.t,m);
+  for(const m of replay.events)if(m.rn===replay.rn&&ROUND_EVENTS.includes(m.t))netPush(m.t,m);
+  if(catchUp){NET.rounds.push(missed);pumpRounds()}
  }else{
   NET.rounds=[];
   if((roundP||phase!=='betting')&&NET.rn!=null){NET.dead=NET.rn;for(const t in NET.W){NET.W[t].forEach(w=>w.no(new Error('desync')));NET.W[t]=[]}}
   for(const t in NET.Q)NET.Q[t]=[];
  }
  ME.id=d.you;ME.seat=+d.seat;
- if(phase==='betting'&&!busy&&!roundP){TB=d.tb;R={...TB};syncShoe(d.progress);syncRoster(d.players);if(d.bank!=null&&P.stash!=null)P.bank=Math.max(0,+d.bank-sum(bets));NET.status=NET.readyMe?waitMsg(NET.who):'';if(NET.readyMe)netSend({t:'ready',ezOffer:!!(P.set.ezBust&&P.set.side),bets,bank:P.bank,stake:wagerBag('main',bets.main)});else netBets();markTarget();ui()}else NET.pendRoster=d.players;
+ if(phase==='betting'&&!busy&&!roundP){TB=sanTb(d.tb)||TB;R={...TB};syncShoe(d.progress);syncRoster(d.players);if(d.bank!=null&&P.stash!=null)P.bank=Math.max(0,+d.bank-sum(bets));NET.status=NET.readyMe?waitMsg(NET.who):'';if(NET.readyMe)netSend({t:'ready',ezOffer:!!(P.set.ezBust&&P.set.side),bets,bank:P.bank,stake:wagerBag('main',bets.main)});else netBets();markTarget();ui()}else NET.pendRoster=d.players;
  toast('Back at the table.');renderPlay()}
 function clientRecv(d){if(!d||typeof d!=='object')return;
  /* the old connection stays open for a moment after leaving a table: nothing it still delivers belongs to the next table */
@@ -3071,7 +3115,7 @@ function clientRecv(d){if(!d||typeof d!=='object')return;
  case'welcome':if(NET.client)relinked(d);else enterClient(d);break;
  case'back':if(NET.client&&phase==='betting'&&!busy){if(NET.readyMe)netSend({t:'ready',ezOffer:!!(P.set.ezBust&&P.set.side),bets,bank:P.bank,stake:wagerBag('main',bets.main)});else netBets()}break;
  case'full':NET.busy=false;setPlay('That table is full. Five players is the most a table seats.');try{NET.hc?.close();NET.peer.destroy()}catch(e){}NET.peer=NET.hc=null;break;
- case'seats':if(!NET.client)break;if(phase==='betting'&&!busy&&!roundP){if(d.tb){TB=d.tb;R={...TB}}syncShoe(d.progress);syncRoster(d.players);ui()}else{NET.pendRoster=d.players;if(d.tb)NET.pendTb=d.tb}break;
+ case'seats':if(!NET.client)break;if(phase==='betting'&&!busy&&!roundP){if(d.tb){TB=sanTb(d.tb)||TB;R={...TB}}syncShoe(d.progress);syncRoster(d.players);ui()}else{NET.pendRoster=d.players;if(d.tb)NET.pendTb=sanTb(d.tb)}break;
  /* the host could not take this phone's Ready (the limits changed, say): unlock the chips so the player can fix the bet */
  case'nope':if(NET.client&&phase==='betting'){NET.readyMe=false;NET.status='';if(sum(bets)&&(bets.main<TB.min||bets.main>TB.max))clearBet();toast(String(d.why||'The dealer could not take that bet. Check it and tap Ready again.').slice(0,160));markTarget();ui()}break;
  case'bets':{const p=PLS.find(x=>x.id===d.id);if(p&&p!==ME&&phase==='betting'&&!busy){p.bets=sanBets(d.bets);p.betStack=validBag(d.stake)&&chipValue(d.stake)===p.bets.main*100?d.stake:null;if(d.bank!=null)p.bank=+d.bank||0;showOppBet(p);oppTag(p)}break}
@@ -3079,12 +3123,15 @@ function clientRecv(d){if(!d||typeof d!=='object')return;
  case'float':if(phase==='betting'&&!busy&&validBag(d.float)){dealerFloat=d.float.slice();renderFloat()}break;
  case'round':NET.hostBusy=true;NET.rounds.push(d.spec);pumpRounds();break;
  case'act':netPush('act',d);break;
+ case'card':netPush('card',d);break;
+ case'peek':netPush('peek',d);break;
+ case'hole':netPush('hole',d);break;
  case'ez':netPush('ez',d);break;
  case'ins':netPush('ins',d);break;
  case'end':leaveNet(true);break}}
 function enterClient(d){lastResultId=null;$('#roundResult').hidden=true;receivedDecisions.clear();soloFloat=dealerFloat;dealerFloat=validBag(d.float)?d.float.slice():openingFloat();renderFloat();NET.busy=false;for(const t in NET.Q){NET.Q[t]=[];NET.W[t]=[]}
- Object.assign(NET,{on:true,client:true,host:false,code:d.code,err:'',sid:-1,rn:-1,dead:null,lost:0,rounds:[],pendRoster:null,pendTb:null,meIn:null,abort:false,tick:Date.now(),who:[],hostBusy:!!d.mid,readyMe:false,hostName:cleanName(d.host)||'Host'});
- clearBet();last=null;NET.stake=STAKES.includes(+d.stake)?+d.stake:2500;if(!P.set.mpOwn)useTableChips(d.bank!=null?Math.max(0,+d.bank||0):NET.stake);wakeOn();ME.id=d.you;ME.seat=+d.seat;TB=d.tb;R={...TB};PLS=[ME];shoe=[];pos=0;rc=0;discN=0;cutOut=false;$('#shoe').classList.remove('cutout');syncShoe(d.progress);
+ Object.assign(NET,{on:true,client:true,host:false,code:/^[A-Z0-9]{5,6}$/.test(d.code)?d.code:'',err:'',sid:-1,rn:-1,dead:null,lost:0,rounds:[],pendRoster:null,pendTb:null,meIn:null,abort:false,tick:Date.now(),who:[],hostBusy:!!d.mid,readyMe:false,hostName:cleanName(d.host)||'Host'});
+ clearBet();last=null;NET.stake=STAKES.includes(+d.stake)?+d.stake:2500;if(!P.set.mpOwn)useTableChips(d.bank!=null?Math.max(0,+d.bank||0):NET.stake);wakeOn();ME.id=d.you;ME.seat=+d.seat;TB=sanTb(d.tb)||TABLES.floor;R={...TB};PLS=[ME];shoe=[];pos=0;rc=0;discN=0;cutOut=false;$('#shoe').classList.remove('cutout');syncShoe(d.progress);
  syncRoster(d.players);showBets();ui();renderPlay();$('#m-play').classList.remove('open');clearTimeout(toast.t);$('#toast').classList.remove('show');$('#m-menu').classList.remove('open');
  msg(`You're at ${NET.hostName}'s table`,d.mid?'You will be dealt in on the next hand':'Place your bet, then tap Ready',T(3200))}
 function pumpRounds(){if(!NET.client||roundP||busy||phase!=='betting'||!NET.rounds.length)return;const spec=NET.rounds.shift();
@@ -3122,7 +3169,7 @@ function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on
  let h='';
  if(NET.host)h=`<p class="code">Table code <b>${NET.code}</b></p><p class="note">${NET.peer?.disconnected?'Reconnecting. Friends can join again when this message clears. ':''}Everyone who takes table chips starts with <b>${fm(NET.stake)}</b>. Friends open the game, tap Menu → Players, and enter this code, or use the invite link.</p>
   <div class="row"><button class="btn pri" id="bInvite"${NET.peer?.disconnected?' disabled':''}>Send invite link</button><button class="btn" id="bCloseT"${lock?' disabled':''}>Close table</button></div>${list()}`;
- else if(NET.client)h=`<p class="code">At ${esc(NET.hostName)}'s table · <b>${NET.code}</b></p><p class="note">${P.stash!=null?`Playing ${fm(NET.stake)} in table chips. Your own bankroll of ${fm(P.stash)} is set aside until you leave.`:'Playing from your own bankroll.'}</p>${list()}<div class="row"><button class="btn" id="bLeaveT"${lock?' disabled':''}>Leave table</button></div>`;
+ else if(NET.client)h=`<p class="code">At ${esc(NET.hostName)}'s table · <b>${esc(NET.code)}</b></p><p class="note">${P.stash!=null?`Playing ${fm(NET.stake)} in table chips. Your own bankroll of ${fm(P.stash)} is set aside until you leave.`:'Playing from your own bankroll.'}</p>${list()}<div class="row"><button class="btn" id="bLeaveT"${lock?' disabled':''}>Leave table</button></div>`;
  else h=`<label class="opt">Your name at the table<input type="text" id="oPName" maxlength="14" autocomplete="nickname" spellcheck="false" value="${esc(P.set.pname||'')}" placeholder="Player"></label>
   <p class="lbl">Chips at a shared table</p><div class="seg" id="segOwn"><button data-own="0" class="${P.set.mpOwn?'':'on'}">Table chips<small>Same for everyone</small></button><button data-own="1" class="${P.set.mpOwn?'on':''}">My bankroll<small>${fm(P.bank+sum(bets))}</small></button></div>
   <label class="opt">When I host, everyone gets<select id="oStake">${STAKES.map(v=>`<option value="${v}"${+P.set.stake===v?' selected':''}>${fm(v)}</option>`).join('')}</select></label>
