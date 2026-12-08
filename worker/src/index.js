@@ -25,6 +25,32 @@ const MAILBOX_IDLE_MS = 3600_000;
 const SESSION_TTL = 900;                              // hand-sharing session, seconds
 const MAX_ROUNDS = 16;
 const MAX_ROUND_BYTES = 24_000;
+const MAX_QUEUED_BYTES = 4_000_000;                   // per direction of one mailbox
+const ALARM_REFRESH_MS = 10 * 60_000;                 // move an idle alarm forward at most this often
+const TABLE_SAVE_MS = 60_000;                         // persist a host's "last seen" at most this often
+
+// Requests allowed per client address, per minute, when the RATE_* bindings exist (see wrangler.toml).
+const LIMITS = {open: 'RATE_OPEN', session: 'RATE_SESSION', rounds: 'RATE_ROUNDS', join: 'RATE_JOIN'};
+
+// The fields a shared round may carry. Anything else is dropped before storage.
+const ROUND_FIELDS = new Set(['version', 'id', 'player', 'deal', 'day', 'table', 'mode', 'decks', 'h17', 'das', 'ls', 'bjRatio',
+  'opening', 'dealer', 'dealerStopped', 'mainStake', 'luckyStake', 'busterStake', 'insuranceStake', 'mainNet', 'luckyNet',
+  'busterNet', 'insuranceNet', 'net', 'risk', 'hands', 'decisions', 'triluxStake', 'triluxNet', 'ezBustStake', 'ezBustNet']);
+
+// Hands and decisions inside a round keep only these fields, each with a plain value.
+const HAND_FIELDS = new Set(['cards', 'stake', 'net', 'result', 'doubled']);
+const DECISION_FIELDS = new Set(['cards', 'up', 'hand', 'action', 'best', 'options']);
+const plain = v => v === null || ['string', 'number', 'boolean'].includes(typeof v) && (typeof v !== 'string' || v.length <= 200);
+const pick = (item, fields) => item && typeof item === 'object' && !Array.isArray(item)
+  ? Object.fromEntries(Object.entries(item).filter(([k, v]) => fields.has(k) &&
+      (plain(v) || (Array.isArray(v) && v.length <= 32 && v.every(plain))))) : null;
+function cleanRound(round) {
+  const out = Object.fromEntries(Object.entries(round).filter(([k, v]) => ROUND_FIELDS.has(k) && k !== 'hands' && k !== 'decisions' &&
+    (plain(v) || (Array.isArray(v) && v.length <= 32 && v.every(plain)))));
+  if (Array.isArray(round.hands)) out.hands = round.hands.slice(0, 8).map(h => pick(h, HAND_FIELDS)).filter(Boolean);
+  if (Array.isArray(round.decisions)) out.decisions = round.decisions.slice(0, 64).map(d => pick(d, DECISION_FIELDS)).filter(Boolean);
+  return out;
+}
 
 // ---------- small helpers ----------
 
@@ -56,9 +82,23 @@ function json(body, status = 200, extra = {}) {
 
 const fail = (status, message, extra) => json({error: message}, status, extra);
 
+// Reads at most `limit` bytes of the body, refusing a larger one before it is all in memory.
 async function readJson(request, limit = MAX_PACKET + 2000) {
-  const text = await request.text();
-  if (text.length > limit) throw Object.assign(new Error('too large'), {status: 413});
+  const tooLarge = () => Object.assign(new Error('too large'), {status: 413});
+  if (Number(request.headers.get('Content-Length') || 0) > limit) throw tooLarge();
+  let text = '';
+  if (request.body) {
+    const reader = request.body.getReader(), decoder = new TextDecoder();
+    let bytes = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > limit) { await reader.cancel().catch(() => {}); throw tooLarge(); }
+      text += decoder.decode(value, {stream: true});
+    }
+    text += decoder.decode();
+  }
   if (!text) return {};
   try {
     const value = JSON.parse(text);
@@ -105,6 +145,15 @@ function newCode() {
   return [...bytes].map(b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
 }
 
+// Per-address limits on the calls that create things. Without the bindings (local tests) nothing is limited.
+async function allowed(request, env, what) {
+  const limiter = env[LIMITS[what]];
+  if (!limiter) return true;
+  const who = request.headers.get('CF-Connecting-IP') || 'unknown';
+  try { return (await limiter.limit({key: `${what}:${who}`})).success; } catch { return true; }
+}
+const slowDown = () => fail(429, 'too many requests', {'Retry-After': '60'});
+
 const validCode = code => typeof code === 'string' && code.length === 6 && [...code].every(ch => CODE_ALPHABET.includes(ch));
 
 // ---------- the Worker ----------
@@ -135,14 +184,14 @@ async function route(request, env) {
   if (request.method !== 'POST') return fail(405, 'method not allowed');
 
   switch (path) {
-    case '/table/host': return hostTable(request, env);
-    case '/table/join': return joinTable(request, env);
+    case '/table/host': return await allowed(request, env, 'open') ? hostTable(request, env) : slowDown();
+    case '/table/join': return await allowed(request, env, 'join') ? joinTable(request, env) : slowDown();
     case '/table/poll': return tableCall(request, env, 'poll');
     case '/table/close': return tableCall(request, env, 'close');
-    case '/table/open': return json({token: await mint(env, 'table1', randomHex(16), MAILBOX_TTL)});
+    case '/table/open': return await allowed(request, env, 'open') ? openMailbox(env) : slowDown();
     case '/table/exchange': return exchange(request, env);
-    case '/session': return session(env);
-    case '/rounds': return storeRounds(request, env);
+    case '/session': return await allowed(request, env, 'session') ? session(env) : slowDown();
+    case '/rounds': return await allowed(request, env, 'rounds') ? storeRounds(request, env) : slowDown();
     default: return fail(404, 'not found');
   }
 }
@@ -161,15 +210,25 @@ async function hostTable(request, env) {
   return fail(503, 'no free table code');
 }
 
+// Each end of a mailbox gets its own token, so a token can only send as, and acknowledge for, its own side.
+// The guest (or the phone that opens a mailbox) is side 0; the host (or the phone it invites) is side 1.
+const sideTokens = async (env, channel) => [await mint(env, 'tside0', channel, MAILBOX_TTL), await mint(env, 'tside1', channel, MAILBOX_TTL)];
+
+async function openMailbox(env) {
+  const channel = randomHex(16), [token0, token1] = await sideTokens(env, channel);
+  // `token` serves both ends, for games that loaded before per-side tokens existed.
+  return json({token: await mint(env, 'table1', channel, MAILBOX_TTL), token0, token1});
+}
+
 async function joinTable(request, env) {
   const {code, key} = await readJson(request, 4000);
   if (!validCode(code)) return fail(404, 'no such table');
   if (typeof key !== 'string' || !KEY64.test(key)) return fail(400, 'bad key');
   const channel = randomHex(16);
-  const token = await mint(env, 'table1', channel, MAILBOX_TTL);
-  const answer = await tableStub(env, code).join(key, channel, token);
+  const [guestToken, hostToken] = await sideTokens(env, channel);
+  const answer = await tableStub(env, code).join(key, channel, hostToken);
   if (answer.status !== 200) return fail(answer.status, answer.error);
-  return json({key: answer.hostKey, token});
+  return json({key: answer.hostKey, token: guestToken});
 }
 
 async function tableCall(request, env, what) {
@@ -179,17 +238,21 @@ async function tableCall(request, env, what) {
   if (!owner) return fail(401, 'missing token');
   const stub = tableStub(env, body.code);
   const answer = what === 'poll'
-    ? await stub.poll(owner, Array.isArray(body.ack) ? body.ack.filter(c => typeof c === 'string' && HEX32.test(c)).slice(0, 64) : [])
+    ? await stub.poll(owner, Array.isArray(body.ack) ? body.ack.filter(c => typeof c === 'string' && HEX32.test(c)).slice(0, 64) : [], body.wait === true ? LONG_POLL_MS : 0)
     : await stub.close(owner);
   if (answer.status !== 200) return fail(answer.status, answer.error);
   return json(answer.body);
 }
 
 async function exchange(request, env) {
-  const channel = await verify(env, 'table1', bearer(request));
+  const token = bearer(request);
+  let channel = null, side = null;
+  for (const s of [0, 1]) if (!channel && (channel = await verify(env, 'tside' + s, token))) side = s;
+  if (!channel) channel = await verify(env, 'table1', token);   // older games: one token for both ends
   if (!channel) return fail(401, 'bad token');
   const body = await readJson(request);
-  const side = body.side;
+  if (side === null) side = body.side;
+  else if (body.side !== undefined && body.side !== side) return fail(403, 'wrong side');
   if (side !== 0 && side !== 1) return fail(400, 'bad side');
   const after = Number.isSafeInteger(body.after) && body.after >= 0 ? body.after : 0;
   let packet = null;
@@ -201,7 +264,7 @@ async function exchange(request, env) {
   const stub = env.MAILBOXES.get(env.MAILBOXES.idFromName(channel));
   const answer = await stub.exchange(side, after, packet, wait);
   if (answer.status !== 200) return fail(answer.status, answer.error);
-  return json({packets: answer.packets});
+  return json({packets: answer.packets, epoch: answer.epoch});
 }
 
 // ---------- hand sharing ----------
@@ -219,7 +282,7 @@ async function storeRounds(request, env) {
   const rows = [];
   for (const round of rounds) {
     if (!round || typeof round !== 'object' || !HEX32.test(round.id) || !HEX32.test(round.player)) return fail(422, 'bad round');
-    const text = JSON.stringify(round);
+    const text = JSON.stringify(cleanRound(round));
     if (text.length > MAX_ROUND_BYTES) return fail(413, 'round too large');
     rows.push({id: round.id, player: round.player, day: typeof round.day === 'string' ? round.day.slice(0, 10) : '', body: text});
   }
@@ -230,51 +293,81 @@ async function storeRounds(request, env) {
 
 async function exportRounds(request, env, url) {
   if (!env.ADMIN_TOKEN || !sameText(bearer(request), env.ADMIN_TOKEN)) return fail(401, 'admin token required');
-  const since = Number(url.searchParams.get('since')) || 0;
-  const limit = Math.min(5000, Number(url.searchParams.get('limit')) || 1000);
-  const rows = await env.HANDS.get(env.HANDS.idFromName('hands')).list(since, limit);
-  return json({rounds: rows.map(r => ({received: r.received, ...JSON.parse(r.body)})), next: rows.length ? rows[rows.length - 1].received : since});
+  // Page with `cursor=<cursor of the previous page>` (start at cursor=0); `next` is then the same row cursor.
+  // Without `cursor`, older scripts page with `since=<next>`, and `next` stays a received time as it always was.
+  const whole = (v, d) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : d; };
+  const byCursor = url.searchParams.has('cursor');
+  const cursor = whole(url.searchParams.get('cursor'), 0), since = whole(url.searchParams.get('since'), 0);
+  const limit = Math.min(5000, whole(url.searchParams.get('limit'), 1000));
+  const rows = await env.HANDS.get(env.HANDS.idFromName('hands')).list(byCursor, cursor, since, limit);
+  const last = rows[rows.length - 1];
+  return json({rounds: rows.map(r => ({received: r.received, ...JSON.parse(r.body)})),
+    next: byCursor ? (last ? last.cursor : cursor) : (last ? last.received : since),
+    cursor: last ? last.cursor : cursor});
 }
 
 // ---------- Durable Objects ----------
 
 // One per table code. Remembers the host's public key and the guests waiting to be seated.
+// The host holds a long poll open, so a join reaches it at once and the table is written to storage rarely.
 export class Table extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.waiters = new Set();
+    this.savedAt = 0;
+  }
   async load() {
-    if (!this.state) this.state = (await this.ctx.storage.get('table')) || null;
+    if (this.state === undefined) this.state = (await this.ctx.storage.get('table')) || null;
     return this.state;
   }
-  async save() {
+  async save(force = false) {
+    if (!force && Date.now() - this.savedAt < TABLE_SAVE_MS) return;
+    this.savedAt = Date.now();
     await this.ctx.storage.put('table', this.state);
     await this.ctx.storage.setAlarm(Date.now() + TABLE_IDLE_MS);
+  }
+  hostOnline(table) {
+    return this.waiters.size > 0 || Date.now() - table.seen <= HOST_SILENT_MS;
   }
   async claim(hostKey, owner) {
     const table = await this.load();
     if (table && Date.now() - table.seen < TABLE_IDLE_MS) return {ok: false};
     this.state = {hostKey, owner, seen: Date.now(), offers: [], joins: []};
-    await this.save();
+    await this.save(true);
     return {ok: true};
   }
   async join(guestKey, channel, token) {
     const table = await this.load();
     if (!table) return {status: 404, error: 'no such table'};
-    if (Date.now() - table.seen > HOST_SILENT_MS) return {status: 410, error: 'host offline'};
+    if (!this.hostOnline(table)) return {status: 410, error: 'host offline'};
     const minuteAgo = Date.now() - 60_000;
     table.joins = table.joins.filter(t => t > minuteAgo);
     table.offers = table.offers.filter(o => o.at > Date.now() - OFFER_TTL_MS);
     if (table.joins.length >= 30 || table.offers.length >= MAX_OFFERS) return {status: 429, error: 'too many attempts'};
     table.joins.push(Date.now());
     table.offers.push({channel, key: guestKey, token, at: Date.now()});
-    await this.save();
+    await this.save(true);
+    for (const wake of this.waiters) wake();
     return {status: 200, hostKey: table.hostKey};
   }
-  async poll(owner, ack) {
+  async poll(owner, ack, wait = 0) {
     const table = await this.load();
     if (!table) return {status: 404, error: 'no such table'};
     if (!sameText(owner, table.owner)) return {status: 403, error: 'not the host'};
     table.seen = Date.now();
+    const before = table.offers.length;
     table.offers = table.offers.filter(o => !ack.includes(o.channel) && o.at > Date.now() - OFFER_TTL_MS);
-    await this.save();
+    if (!table.offers.length && wait) {
+      for (const wake of [...this.waiters]) wake();       // one waiting poll per table: a newer one replaces it
+      await new Promise(resolve => {
+        const done = () => { clearTimeout(timer); this.waiters.delete(done); resolve(); };
+        const timer = setTimeout(done, wait);
+        this.waiters.add(done);
+      });
+      if (this.state !== table) return {status: 404, error: 'no such table'};
+      table.seen = Date.now();
+    }
+    await this.save(table.offers.length !== before);
     return {status: 200, body: {offers: table.offers.map(({channel, key, token}) => ({channel, key, token}))}};
   }
   async close(owner) {
@@ -282,6 +375,7 @@ export class Table extends DurableObject {
     if (!table) return {status: 200, body: {}};
     if (!sameText(owner, table.owner)) return {status: 403, error: 'not the host'};
     this.state = null;
+    for (const wake of [...this.waiters]) wake();
     await this.ctx.storage.deleteAll();
     return {status: 200, body: {}};
   }
@@ -294,64 +388,92 @@ export class Table extends DurableObject {
 }
 
 // One per connection between two phones. Holds each side's packets until the other side reads them.
-// Packets live in memory only: if Cloudflare restarts the object, both phones reconnect by themselves.
+// Packets live in memory only. If Cloudflare restarts the object, the epoch changes and both phones
+// reconnect at once instead of waiting on a sequence that started over.
 export class Mailbox extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.sides = [{last: 0, packets: []}, {last: 0, packets: []}];
+    this.sides = [{last: 0, packets: [], bytes: 0}, {last: 0, packets: [], bytes: 0}];
     this.waiters = [new Set(), new Set()];
     this.touched = Date.now();
+    this.alarmAt = 0;
+    this.epoch = randomHex(8);
   }
   async exchange(side, after, packet, wait) {
     this.touched = Date.now();
     const mine = this.sides[side], theirs = this.sides[1 - side];
     if (packet) {
       if (packet.seq === mine.last + 1) {
-        if (mine.packets.length >= MAX_QUEUED) return {status: 429, error: 'mailbox full'};
+        if (mine.packets.length >= MAX_QUEUED || mine.bytes + packet.payload.length > MAX_QUEUED_BYTES) return {status: 429, error: 'mailbox full'};
         mine.packets.push(packet);
+        mine.bytes += packet.payload.length;
         mine.last = packet.seq;
         for (const wake of this.waiters[1 - side]) wake();
       } else if (packet.seq > mine.last + 1) {
-        return {status: 409, error: 'out of order'};
+        return {status: 409, error: 'out of order', epoch: this.epoch};
       } // an older seq is a retry of a packet already stored
     }
     // Everything up to `after` has been read by this side, so the other side's copies can go.
-    theirs.packets = theirs.packets.filter(p => p.seq > after);
+    const kept = theirs.packets.filter(p => p.seq > after);
+    if (kept.length !== theirs.packets.length) {
+      theirs.packets = kept;
+      theirs.bytes = kept.reduce((n, p) => n + p.payload.length, 0);
+    }
     if (!theirs.packets.length && wait && !packet) {
+      for (const wake of [...this.waiters[side]]) wake();  // one reader per side: a newer poll replaces an older one
       await new Promise(resolve => {
         const done = () => { clearTimeout(timer); this.waiters[side].delete(done); resolve(); };
         const timer = setTimeout(done, wait);
         this.waiters[side].add(done);
       });
     }
-    await this.ctx.storage.setAlarm(Date.now() + MAILBOX_IDLE_MS);
-    return {status: 200, packets: theirs.packets.filter(p => p.seq > after).slice(0, 64)};
+    if (Date.now() - this.alarmAt > ALARM_REFRESH_MS) {
+      this.alarmAt = Date.now();
+      await this.ctx.storage.setAlarm(Date.now() + MAILBOX_IDLE_MS + ALARM_REFRESH_MS);
+    }
+    let size = 0;
+    const out = [];
+    for (const p of theirs.packets) {
+      if (p.seq <= after) continue;
+      if (out.length >= 64 || (out.length && size + p.payload.length > MAX_PACKET * 2)) break;
+      out.push(p);
+      size += p.payload.length;
+    }
+    return {status: 200, packets: out, epoch: this.epoch};
   }
   async alarm() {
     if (Date.now() - this.touched < MAILBOX_IDLE_MS) return this.ctx.storage.setAlarm(this.touched + MAILBOX_IDLE_MS);
-    this.sides = [{last: 0, packets: []}, {last: 0, packets: []}];
+    this.sides = [{last: 0, packets: [], bytes: 0}, {last: 0, packets: [], bytes: 0}];
     await this.ctx.storage.deleteAll();
   }
 }
 
 // A single object that keeps shared hands in its own SQLite database.
+// Rows are paged by rowid, which only ever goes up, so an export never skips or repeats a hand.
 export class Hands extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS rounds (
       id TEXT PRIMARY KEY, player TEXT NOT NULL, day TEXT NOT NULL, received INTEGER NOT NULL, body TEXT NOT NULL)`);
+    ctx.storage.sql.exec('CREATE INDEX IF NOT EXISTS rounds_received ON rounds (received)');
   }
   async store(rows) {
-    const count = this.ctx.storage.sql.exec('SELECT COUNT(*) AS n FROM rounds').one().n;
-    if (count + rows.length > 2_000_000) return {ok: false};
-    let received = Date.now();
+    // The largest rowid is at least the row count and needs no table scan.
+    const top = this.ctx.storage.sql.exec('SELECT COALESCE(MAX(rowid), 0) AS n FROM rounds').one().n;
+    if (top + rows.length > 2_000_000) return {ok: false};
+    // Every row gets its own, strictly later received time, so older scripts paging by `since` never skip a row.
+    let received = Math.max(Date.now(), this.ctx.storage.sql.exec('SELECT COALESCE(MAX(received), 0) AS t FROM rounds').one().t + 1);
     for (const row of rows) {
-      this.ctx.storage.sql.exec('INSERT OR IGNORE INTO rounds (id, player, day, received, body) VALUES (?, ?, ?, ?, ?)',
-        row.id, row.player, row.day, received++, row.body);
+      const added = this.ctx.storage.sql.exec('INSERT OR IGNORE INTO rounds (id, player, day, received, body) VALUES (?, ?, ?, ?, ?)',
+        row.id, row.player, row.day, received, row.body).rowsWritten;
+      if (added) received++;
     }
     return {ok: true};
   }
-  async list(since, limit) {
-    return this.ctx.storage.sql.exec('SELECT received, body FROM rounds WHERE received > ? ORDER BY received LIMIT ?', since, limit).toArray();
+  async list(byCursor, cursor, since, limit) {
+    if (byCursor) {
+      return this.ctx.storage.sql.exec('SELECT rowid AS cursor, received, body FROM rounds WHERE rowid > ? ORDER BY rowid LIMIT ?', cursor, limit).toArray();
+    }
+    return this.ctx.storage.sql.exec('SELECT rowid AS cursor, received, body FROM rounds WHERE received > ? ORDER BY received LIMIT ?', since, limit).toArray();
   }
 }

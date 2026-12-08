@@ -81,7 +81,7 @@ private final class GameFiles {
         "mjs": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8",
         "json": "application/json", "webmanifest": "application/manifest+json",
         "png": "image/png", "webp": "image/webp", "svg": "image/svg+xml", "jpg": "image/jpeg",
-        "mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4"
+        "mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4", "woff2": "font/woff2"
     ]
 
     init?(directory: URL, prefix: String) {
@@ -90,7 +90,7 @@ private final class GameFiles {
         let root = directory.resolvingSymlinksInPath().standardizedFileURL
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
         var allowed = [String: URL]()
-        for folder in ["", "img", "cards", "snd"] {
+        for folder in ["", "img", "cards", "snd", "fonts"] {
             let base = folder.isEmpty ? root : root.appendingPathComponent(folder)
             guard base.resolvingSymlinksInPath().standardizedFileURL.path == base.path else { continue }
             let entries = (try? manager.contentsOfDirectory(at: base, includingPropertiesForKeys: Array(keys),

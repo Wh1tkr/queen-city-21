@@ -21,6 +21,7 @@
 		F44AA1B8FE68B66A28963FDB /* cards in Copy Web Game */ = {isa = PBXBuildFile; fileRef = CCD670E7AA61E4EE091D714A /* cards */; };
 		A06B25A9D5AC9FE83FDA18E9 /* img in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 6DAACFEC7EE9FC5195463710 /* img */; };
 		A9BB8CD45DED8E13E2245AE4 /* snd in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 7F57513D52F42BAA5BFEB83B /* snd */; };
+		4F0A1C2E3D4B5A6978F0E1D2 /* fonts in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 5E1B2D3F4C5A6B7089A1F2E3 /* fonts */; };
 		67BA22A117A379FE3C32C30D /* manifest.json in Copy Web Game */ = {isa = PBXBuildFile; fileRef = CF61DA828E74F093366AD3DA /* manifest.json */; };
 		2574A13E15E2251686AB4C9B /* favicon-32.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 2C0E1881EBED5D557CC32D97 /* favicon-32.png */; };
 		E847B8CDF803ECA424989AA6 /* icon-180.png in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 418C27AB276EDDE6C8CA85A2 /* icon-180.png */; };
@@ -71,6 +72,7 @@
 				F44AA1B8FE68B66A28963FDB /* cards in Copy Web Game */,
 				A06B25A9D5AC9FE83FDA18E9 /* img in Copy Web Game */,
 				A9BB8CD45DED8E13E2245AE4 /* snd in Copy Web Game */,
+				4F0A1C2E3D4B5A6978F0E1D2 /* fonts in Copy Web Game */,
 				67BA22A117A379FE3C32C30D /* manifest.json in Copy Web Game */,
 				2574A13E15E2251686AB4C9B /* favicon-32.png in Copy Web Game */,
 				E847B8CDF803ECA424989AA6 /* icon-180.png in Copy Web Game */,
@@ -113,6 +115,7 @@
 		CCD670E7AA61E4EE091D714A /* cards */ = {isa = PBXFileReference; lastKnownFileType = folder; path = cards; sourceTree = "<group>"; };
 		6DAACFEC7EE9FC5195463710 /* img */ = {isa = PBXFileReference; lastKnownFileType = folder; path = img; sourceTree = "<group>"; };
 		7F57513D52F42BAA5BFEB83B /* snd */ = {isa = PBXFileReference; lastKnownFileType = folder; path = snd; sourceTree = "<group>"; };
+		5E1B2D3F4C5A6B7089A1F2E3 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
 		CF61DA828E74F093366AD3DA /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		2C0E1881EBED5D557CC32D97 /* favicon-32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = favicon-32.png; sourceTree = "<group>"; };
 		418C27AB276EDDE6C8CA85A2 /* icon-180.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon-180.png; sourceTree = "<group>"; };
@@ -207,6 +210,7 @@
 				CCD670E7AA61E4EE091D714A /* cards */,
 				6DAACFEC7EE9FC5195463710 /* img */,
 				7F57513D52F42BAA5BFEB83B /* snd */,
+				5E1B2D3F4C5A6B7089A1F2E3 /* fonts */,
 				CF61DA828E74F093366AD3DA /* manifest.json */,
 				2C0E1881EBED5D557CC32D97 /* favicon-32.png */,
 				418C27AB276EDDE6C8CA85A2 /* icon-180.png */,

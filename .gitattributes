@@ -1,0 +1,7 @@
+# The build marker in index.html is a hash of the file with LF line endings; keep every checkout on LF.
+index.html text eol=lf
+sw.js text eol=lf
+*.py text eol=lf
+*.webp binary
+*.woff2 binary
+*.mp3 binary
