@@ -902,6 +902,18 @@ html.land .lobby-account{grid-column:1/-1;display:grid;grid-template-columns:1fr
 html.land .lobby-bank{border:0}
 @media(max-width:360px){.lobby-paths button{padding:12px}.lobby-paths b{font-size:15px}.lobby-kicker{font-size:9px}}
 
+
+/* Review fixes, Dec 11: the felt print keeps its size when cards are out, side-bet names stay with their circles,
+   the dealer's chip float keeps one size, and chips you can't add right now stay readable. */
+html.land .table-imprint{height:84px;max-height:none;top:50%;bottom:auto;transform:translateY(-50%)}
+/* once cards are dealt over it, the print reads as felt, not as a label on top of the cards */
+html.land:not([data-g=bet]) .table-imprint{opacity:.5}
+#seats .sb.has .lab{display:block;position:absolute;bottom:calc(100% + 4px);white-space:nowrap}
+/* portrait cards shrink once dealt, which narrows the dealer area's side margins: size the float as if they hadn't */
+html:not(.land) #table .dz #tray{width:min(calc(100% + 2.3*(var(--cw) - var(--cwb))),calc(var(--cwb)*3.55))}
+/* the wide landscape hero crops the picture: keep the chips at its foot whole */
+html.land .lobby-hero{background-position:center 75%}
+.rack .chip:disabled,.rack .chip[data-n]:disabled{opacity:.62;filter:grayscale(.55) brightness(.72) drop-shadow(0 1.5px 1px #100a06a3)}
 </style>
 </head>
 <body>
@@ -1127,7 +1139,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 77097247f79e';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · e80023d5e130';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1648,7 +1660,13 @@ function mkSeat(sides){const s=document.createElement('div');s.className='seat';
  s.onclick=e=>{const b=e.target.closest('[data-k]');if(DRG.skip)return;if(b&&s===seat0()&&phase==='betting'&&!busy&&!NET.readyMe){target=b.dataset.k;markTarget();ui();save()}
  else if(b&&phase!=='betting'&&!P.set.sig&&!s.classList.contains('mini')){const c=b.querySelector('.chips');if(c&&c.children.length){c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');snd('chip')}}};return s}
 function spot(seat,v,pay=0,stake){const sp=seat.querySelector('.spot');sp.querySelector('.b').innerHTML=stackHTML(v,stake);sp.querySelector('.p').innerHTML=pay?stackHTML(pay):'';sp.classList.toggle('paid',!!pay&&!!v);
- seat.querySelector('.amt').textContent=v?fm(v+pay):''}
+ seat.querySelector('.amt').textContent=v?fm(v+pay):'';alignAmt()}
+/* Side circles sit one to the left and two to the right of the main circle, so a centered amount lands off its stack.
+   Shift it under the main circle, as far as the seat's edge allows. */
+function alignAmt(){for(const seat of $$('#seats .seat')){const a=seat.querySelector('.amt'),sp=seat.querySelector('.spot');if(!a||!sp)continue;a.style.transform='';
+ if(!a.textContent||!sp.offsetWidth)continue;const r=a.getBoundingClientRect(),m=sp.getBoundingClientRect(),w=seat.getBoundingClientRect();
+ const d=Math.max(w.left-r.left,Math.min(w.right-r.right,(m.left+m.width/2)-(r.left+r.width/2)));if(Math.abs(d)>1)a.style.transform=`translateX(${Math.round(d)}px)`}}
+addEventListener('resize',()=>requestAnimationFrame(alignAmt));
 function sideSpot(s,k,v,tag,cls){const b=s&&s.querySelector(`.sb[data-k="${k}"]`);if(!b)return;b.querySelector('.chips').innerHTML=v?stackHTML(v,phase==='betting'?wagerBag(k,v):null):'';b.classList.toggle('has',!!v||!!tag);
  const a=b.querySelector('.sa');a.className='sa'+(cls?' '+cls:'');a.textContent=tag||(v?fm(v):'')}
 const seat0=()=>$('#seats .seat');
@@ -1662,8 +1680,11 @@ function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main'
  });
  if(phase==='betting'&&seat0()){
   const name=target==='main'?'main bet':BK[target];
-  seat0().querySelector('.amt').textContent=NET.readyMe||P.bank+sum(bets)<TB.min?'':bets[target]?BK[target]+' · '+fm(bets[target]):'Tap chips for '+name;
+  /* with a side circle picked, the main wager still shows under the main circle */
+  const main=target!=='main'&&bets.main?'Main '+fm(bets.main)+' · ':'';
+  seat0().querySelector('.amt').textContent=NET.readyMe||P.bank+sum(bets)<TB.min?'':bets[target]?main+BK[target]+(main?' ':' · ')+fm(bets[target]):main+'Tap chips for '+name;
  }
+ alignAmt();
  if(phase==='betting'&&P.bank+sum(bets)<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?'Buy chips to keep playing':`You need ${fm(TB.min)} to play here. Buy more chips.`}</span>`;return}
  if(phase==='betting'&&!bets.main&&sum(bets)){$('#tgtTxt').textContent='Add a main bet of at least '+fm(TB.min)+'.';return}
  if(phase==='betting'&&bets.main>0&&bets.main<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?`Min ${fm(TB.min)}: add ${fm(TB.min-bets.main)} more`:`Minimum bet is ${fm(TB.min)}. Add ${fm(TB.min-bets.main)} more to deal.`}</span>`;return}
