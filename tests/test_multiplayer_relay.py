@@ -75,3 +75,46 @@ class SharedTableRelayTests(unittest.TestCase):
             host.locator('#bCloseT').click()
             guest.wait_for_function('!__bj.NET.on && __bj.P.stash === null')
             browser.close()
+
+    def test_guest_buy_in_waits_for_the_host(self):
+        with sync_playwright() as playwright:
+            browser = playwright.webkit.launch()
+            context = browser.new_context()
+            context.add_init_script(BLOCK_PEER)
+            context.route('**/*', relay_room())
+            host, guest = context.new_page(), context.new_page()
+            for page in [host, guest]:
+                page.goto('https://table.test')
+                page.locator('#hFriends').click()
+            guest.evaluate('__bj.P.set.mpOwn = true')
+            host.locator('#bHost').click()
+            host.wait_for_function('__bj.NET.host')
+            guest.locator('#oCode').fill(host.evaluate('__bj.NET.code'))
+            guest.locator('#bJoin').click()
+            guest.wait_for_function('__bj.NET.client && __bj.NET.buyAck')
+            host.wait_for_function('__bj.PLS.filter(p => p.kind === "net").length === 1')
+            guest_seat = '__bj.PLS.find(p => p.kind === "net")'
+            start = guest.evaluate('__bj.P.bank')
+            bought = guest.evaluate('__bj.P.buy ? __bj.P.buy.amt : 0')
+
+            # The host's count says this guest already bought today's limit
+            # (the two phones disagree about midnight, say): nothing is added.
+            host.evaluate(f"""(() => {{
+              const p = {guest_seat}, d = new Date();
+              p.bought = 5000;
+              p.boughtDay = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+            }})()""")
+            guest.evaluate("document.querySelector('#bBuy').click()")
+            guest.wait_for_function('!__bj.NET.buyP')
+            self.assertEqual(guest.evaluate('__bj.P.bank'), start)
+            self.assertEqual(guest.evaluate('__bj.P.buy.amt'), bought)
+            self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start)
+
+            # Once the host agrees, both phones show the same chips.
+            host.evaluate(f'{guest_seat}.bought = 0')
+            guest.evaluate("document.querySelector('#bBuy').click()")
+            guest.wait_for_function('!__bj.NET.buyP')
+            added = guest.evaluate('__bj.P.bank') - start
+            self.assertGreater(added, 0)
+            self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start + added)
+            browser.close()
