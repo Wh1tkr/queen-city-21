@@ -106,6 +106,7 @@ class SharedTableRelayTests(unittest.TestCase):
             }})()""")
             guest.evaluate("document.querySelector('#bBuy').click()")
             guest.wait_for_function('!__bj.NET.buyP')
+            self.assertIn('already sold you', guest.evaluate("document.querySelector('#toast').textContent"))
             self.assertEqual(guest.evaluate('__bj.P.bank'), start)
             self.assertEqual(guest.evaluate('__bj.P.buy.amt'), bought)
             self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start)
