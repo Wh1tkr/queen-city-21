@@ -1127,7 +1127,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · ce29419f167b';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 9a681a89eeef';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3023,7 +3023,9 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
  if(pl&&!pl.gone&&d.t!=='hello'){if(NET.conns.get(id)!==c)return;/* an old connection of the same phone */pl.seen=Date.now();if(pl.away&&d.t!=='away'&&d.t!=='bye')backNow(pl)}
  switch(d.t){
  case'hello':{/* this version deals card by card; an older game expects the whole shoe and would play different cards */
-  if(!(d.v>=PROTO)){try{c.send({t:'full',old:1})}catch(e){}if(c.finishSending)c.finishSending();else setTimeout(()=>c.close(),600);return}
+  if(!(d.v>=PROTO)){try{c.send({t:'full',old:1})}catch(e){}
+   /* a phone from before protocol 4 only knows 'full' and says the table is full, so tell the host what really happened */
+   toast(`${cleanName(d.name)||'A friend'} tried to join on an older version of the game. Ask them to close and reopen it to update, then join again.`);if(c.finishSending)c.finishSending();else setTimeout(()=>c.close(),600);return}
   if(pl&&!pl.gone){/* the same phone, back on a fresh connection: same seat, same chips. It can't rejoin a hand it dropped out of, so its hands stand. */
    const old=NET.conns.get(id);NET.conns.set(id,c);pl.conn=c;if(old&&old!==c)try{old.close()}catch(e){}
    const mid=!(phase==='betting'&&!busy),was=pl.away;NET.ready.delete(id);pl.seen=Date.now();pl.away=false;
