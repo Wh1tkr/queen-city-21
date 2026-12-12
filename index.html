@@ -1169,7 +1169,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · cb9586bee6b4';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 2c6a31778e28';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1240,7 +1240,7 @@ const save=(roundCheckpoint=false)=>{
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=ms=>ms/(+P.set.speed||1)*(reduced?.5:1)*(hurry?.2:1), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* a tap on the table while cards are moving speeds up the rest of the hand (solo only), and ends the pause after the result */
-let hurry=false,napR=null;const nap=ms=>new Promise(r=>{napR=()=>{napR=null;r()};if(ms)setTimeout(()=>napR&&napR(),ms)});
+let hurry=false,napR=null;const nap=ms=>new Promise(r=>{let done=false;const f=()=>{if(done)return;done=true;if(napR===f)napR=null;r()};napR=f;if(ms)setTimeout(f,ms)});
 let bankHold=null; // bankroll shown while returned push chips are still travelling
 const cash=n=>Math.round(n*100)/100;
 const fm=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
@@ -1694,8 +1694,9 @@ async function ghostCard(from,to){snd('deal');if(reduced)return;const a=ctr(from
 /* the little i on a side-bet circle opens the rules at that bet's paytable */
 function showPaytable(k){openM('m-rules');requestAnimationFrame(()=>$('#r-'+k)?.scrollIntoView({block:'start'}))}
 function mkSeat(sides){const s=document.createElement('div');s.className='seat';
- const sb=(k,lab)=>sides?`<button class="sb" data-k="${k}" aria-label="${BK[k]} side bet circle"><span class="lab">${lab}</span><span class="chips"></span><span class="sa"></span><span class="sinfo" data-info="${k}" role="button" aria-label="${BK[k]} paytable">i</span></button>`:'';
+ const sb=(k,lab)=>sides?`<button class="sb" data-k="${k}" aria-label="${BK[k]} side bet circle" aria-keyshortcuts="I" title="Press I for the paytable"><span class="lab">${lab}</span><span class="chips"></span><span class="sa"></span><span class="sinfo" data-info="${k}" role="button" aria-label="${BK[k]} paytable">i</span></button>`:'';
  s.innerHTML=`<div class="hand"><div class="cards" style="--n:1"></div><div class="tot"></div><div class="res"></div></div><div class="bets">${sb('ll','Lucky<br>Lucky')}<button class="spot" data-k="main" aria-label="Main bet circle"><span class="chips b"></span><span class="chips p"></span></button>${sb('bu','Buster')}${sb('tri','TriLux')}</div><div class="amt"></div>`;
+ s.onkeydown=e=>{const b=e.target.closest('.sb[data-k]');if(b&&(e.key==='i'||e.key==='I'||e.key==='?')){e.preventDefault();e.stopPropagation();showPaytable(b.dataset.k)}};/* the i dot sits inside the button, so from the keyboard the paytable is on the I key */
  s.onclick=e=>{const inf=e.target.closest('[data-info]');if(inf){e.stopPropagation();return showPaytable(inf.dataset.info)}const b=e.target.closest('[data-k]');if(DRG.skip)return;if(b&&s===seat0()&&phase==='betting'&&!busy&&!NET.readyMe){target=b.dataset.k;markTarget();ui();save()}
  else if(b&&phase!=='betting'&&!P.set.sig&&!s.classList.contains('mini')){const c=b.querySelector('.chips');if(c&&c.children.length){c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');snd('chip')}}};return s}
 function spot(seat,v,pay=0,stake){const sp=seat.querySelector('.spot');sp.querySelector('.b').innerHTML=stackHTML(v,stake);sp.querySelector('.p').innerHTML=pay?stackHTML(pay):'';sp.classList.toggle('paid',!!pay&&!!v);
@@ -2124,13 +2125,14 @@ function openJournal(filter='All rounds',shoeId=null){
  reviewShoe=shoeId;
  $('#journalFilter').value=filter;$('#replayBox').hidden=true;renderJournal();openM('m-journal')
 }
+const modeOf=x=>x.mode||(x.contribution?.mode?(x.contribution.mode==='solo'?'solo':'shared'):'');
 const myBJ=x=>x.hands.some(h=>h.result==='bj'||h.result==='even'||(x.hands.length===1&&isBJ({cards:decC(h.cards)}))),dealerBJ=x=>!!x.dealer&&isBJ({cards:decC(x.dealer)});
 function renderJournal(){
  const f=$('#journalFilter').value,rows=$('#journalRows');rows.replaceChildren();
  for(const x of journal){
   if(reviewShoe&&x.shoe!==reviewShoe)continue;
   const misses=x.decisions.filter(d=>d.action!==d.best);
-  if((f==='Splits'&&x.hands.length===1)||(f==='Doubles'&&!x.hands.some(h=>h.doubled))||(f==='My blackjacks'&&!myBJ(x))||(f==='Dealer blackjacks'&&!dealerBJ(x))||(f==='Any blackjack'&&!myBJ(x)&&!dealerBJ(x))||(f==='Solo rounds'&&x.mode!=='solo')||(f==='Shared-table rounds'&&x.mode!=='shared')||(f==='Side bets'&&!x.ll&&!x.bu&&!x.tri&&!x.ezStake)||(f==='Practice misses'&&!misses.length))continue;
+  if((f==='Splits'&&x.hands.length===1)||(f==='Doubles'&&!x.hands.some(h=>h.doubled))||(f==='My blackjacks'&&!myBJ(x))||(f==='Dealer blackjacks'&&!dealerBJ(x))||(f==='Any blackjack'&&!myBJ(x)&&!dealerBJ(x))||(f==='Solo rounds'&&modeOf(x)!=='solo')||(f==='Shared-table rounds'&&modeOf(x)!=='shared')||(f==='Side bets'&&!x.ll&&!x.bu&&!x.tri&&!x.ezStake)||(f==='Practice misses'&&!misses.length))continue;
   const detail=document.createElement('details'),title=document.createElement('summary');
   const outcome=document.createElement('span'),amount=document.createElement('strong');
   outcome.textContent=handOutcome(x);amount.textContent=moneyChange(x.net);
@@ -2168,11 +2170,12 @@ async function playRound(spec){
  R={...TB};const order=[];
  for(const sp of spec.players){const pl=PLS.find(p=>p.id===sp.id);if(pl){if(NET.client&&validBag(sp.chips))pl.chips=sp.chips.slice();pl.ezOffer=!!sp.ezOffer;pl.ezStake=0;pl.rb=sp.bets;pl.betStack=validBag(sp.stake)&&chipValue(sp.stake)===sp.bets.main*100?sp.stake.slice():null;if(pl!==ME)pl.bank=sp.bank;order.push(pl)}}
  order.sort(bySeat);const meIn=order.includes(ME);NET.meIn=meIn;
+ if(NET.client&&meIn&&NET.readyMe&&NET.readyId&&NET.unreadyOk)netSend({t:'unready',rid:NET.readyId});/* a Ready tapped after this hand was dealt (a canceled one, then a new bet) must not carry into the next hand; the dealer ignores this for a Ready it just used */
  if(NET.client&&!meIn&&sum(bets)>0&&!NET.readyMe)toast('The dealer started this hand without you. Tap Ready to be in the next one.');
  lastResultId=null;$('#roundResult').hidden=true;phase='dealing';markTarget();ui('Dealing…');hideMsg();
  if(spec.shuffled){ui('Shuffling…');msg('Shuffling',`${TB.decks} decks`,0);snd('shuffle');$('#shoe').classList.add('shuf');await sleep(T(shufH?2900:1600));stopShuffle();$('#shoe').classList.remove('shuf');msg('Burn card','',T(700));await ghostCard($('#shoe .box'),$('#discard .box'));hideMsg();await sleep(T(200))}
  for(const pl of order){const b=pl.rb;pl.ins=0;pl.even=false;pl.side={ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};
-  if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0)+(b.tri||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),contribution:roundSharing.enroll(spec),shoe:SH.journalId,when:Date.now(),table:TB.name,mode:NET.on?'shared':'solo',src:NET.on?{code:NET.code,host:NET.host?myName():NET.hostName||'',chips:P.stash!=null?'table':'own'}:undefined,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0,decisions:[]};last={main:b.main,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*openingEdges[TB.decks].lucky-(b.bu||0)*busterEdge(TB)-(b.tri||0)*triEdge(TB.decks);bets={main:0,ll:0,tri:0,bu:0};hist=[];statSnap={...P.stats};P.stats.hands++;const h=mkHand(b.main,seat0());h.stake=pl.betStack;hands=[h];ME.hands=hands;spot(h.seat,h.bet,0,h.stake);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
+  if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0)+(b.tri||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),contribution:roundSharing.enroll(spec),shoe:SH.journalId,when:Date.now(),table:TB.name,mode:NET.on?'shared':'solo',src:NET.on?{code:NET.code,host:NET.host?myName():NET.hostName||'',chips:P.stash!=null?'table':'own'}:undefined,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0,decisions:[]};last={main:b.main,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*openingEdges[TB.decks].lucky-(b.bu||0)*busterEdge(TB)-(b.tri||0)*triEdge(TB.decks);bets={main:0,ll:0,tri:0,bu:0};hist=[];statSnap={...P.stats};delete statSnap.by;SH.snap=statSnap;P.stats.hands++;const h=mkHand(b.main,seat0());h.stake=pl.betStack;hands=[h];ME.hands=hands;spot(h.seat,h.bet,0,h.stake);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
   else{pl.bets={main:0,ll:0,tri:0,bu:0};const h=mkHand(b.main,pl.seat0);h.stake=pl.betStack;pl.hands=[h];spot(h.seat,h.bet,0,h.stake);oppTag(pl);oppNote(pl,pl.side.ll+pl.side.bu+pl.side.tri?`Side bet ${fm(pl.side.ll+pl.side.bu+pl.side.tri)}`:'')}}
  if(!meIn){hands=[];ME.hands=hands}
  for(const p of others())if(!order.includes(p)){p.bets={main:0,ll:0,tri:0,bu:0};if(NET.host&&p.kind==='net')p.bank=fundsOf(p);showOppBet(p);oppNote(p,'Sitting out')}
@@ -2496,7 +2499,9 @@ function recordRound(){const net=cash(P.bank-roundStart),S=P.stats;SH.net=cash(S
   try{localStorage.setItem(journalKey,JSON.stringify(journal))}catch{}
  }
  {const now=Date.now(),ss=P.train.sess;if(!ss||now-ss.end>18e5)P.train.sess={start:now,end:now,hands:1,net,shared:!!NET.on};else{ss.end=now;ss.hands++;ss.net=cash(ss.net+net);ss.shared=ss.shared||!!NET.on}}/* a session ends after half an hour away */
+ if(SH.daily&&!SH.daily.done&&(NET.on||+P.set.bots)){SH.daily=null;toast('Today’s shoe is solo and one on one, so it ended. Start it again from the lobby.')}/* the daily shoe counts only solo hands */
  if(SH.daily&&!SH.daily.done&&SH.hands>=DAILY_N)finishDaily();
+ if(!statSnap&&SH.snap)statSnap=SH.snap;delete SH.snap;
  if(statSnap){const B=S.by[NET.on?'shared':'solo'];for(const k of BYKEYS)B[k]=cash((B[k]||0)+(S[k]||0)-(statSnap[k]||0));B.net=cash((B.net||0)+net);B.best=Math.max(B.best||0,net);B.worst=Math.min(B.worst||0,net);statSnap=null}
  lastResultId=ledger?.id||null;
  snapRound('settled');
@@ -2523,9 +2528,10 @@ const dailyDone=()=>!!dailyLog().days[dayStr()];
 function startDaily(){if(NET.on)return toast('The daily shoe is for solo play. Leave the shared table first.');
  if(phase!=='betting'||busy)return toast('Finish this hand first.');if(SH.daily&&!SH.daily.done)return toast(`You’re on today’s shoe: hand ${SH.hands+1} of ${DAILY_N}.`);
  if(dailyDone())return toast('You’ve played today’s shoe. A new one is shuffled at midnight.');
+ if(+P.set.bots)return toast('Today’s shoe is played one on one with the dealer, so all 20 hands fit in it. Set computer players to None in Menu → Players.');
  newShoe(`qc21-daily-${dayStr()}-${TB.decks}`);SH.daily={day:dayStr()};$$('.modal.open').forEach(m=>m.classList.remove('open'));
  toast(`Today’s shoe is shuffled, the same for everyone at this table. Play ${DAILY_N} hands by the book.`);markTarget();ui();save()}
-function finishDaily(){const d=SH.daily;if(!d||d.done)return;d.done=1;const L=dailyLog(),y=new Date();y.setDate(y.getDate()-1);
+function finishDaily(){const d=SH.daily;if(!d||d.done)return;d.done=1;const L=dailyLog(),y=new Date(d.day+'T12:00');y.setDate(y.getDate()-1);/* a shoe started before midnight counts for the day it started */
  L.days[d.day]={ok:SH.ok,dec:SH.dec,net:cash(SH.net),hands:SH.hands};const keep=Object.keys(L.days).sort().slice(-60);L.days=Object.fromEntries(keep.map(k=>[k,L.days[k]]));
  if(L.last!==d.day){L.streak=L.last===dayStr(y)?L.streak+1:1;L.n++}L.last=d.day;L.best=Math.max(L.best,L.streak);
  if(SH.dec>=10&&SH.ok===SH.dec)L.flawless=(L.flawless||0)+1;d.ok=SH.ok;d.dec=SH.dec;d.streak=L.streak;
@@ -2568,7 +2574,7 @@ function shoeReport(){
   const ranked=SH.miss.filter(m=>Number.isFinite(m.usd)).sort((a,b)=>b.usd-a.usd).slice(0,3);
   const unpriced=SH.miss.filter(m=>m.usd==null);
   /* the cards that never came out: behind the cut card */
-  let left=null;if(shoe.length&&pos<shoe.length){const L=shoe.slice(pos),by={};for(const c of L){const k=cv(c)===10?'10':c.r;by[k]=(by[k]||0)+1}left={n:L.length,lo:L.filter(c=>hilo(c)>0).length,hi:L.filter(c=>hilo(c)<0).length,rc,by}}
+  let left=null;if(shoe.length&&pos<shoe.length){const L=shoe.slice(pos),by={};for(const c of L){const k=cv(c)===10?'10':c.r;by[k]=(by[k]||0)+1}left={n:L.length,lo:L.filter(c=>hilo(c)>0).length,hi:L.filter(c=>hilo(c)<0).length,rc,burn:hilo(shoe[0]),by}}
   P.train.lastShoe={...SH,miss:ranked.concat(unpriced.slice(0,3)),unpricedCount:unpriced.length,perfect,perfectShoes:P.train.ps,left};
  }
  showShoeReport(P.train.lastShoe,false);
@@ -2585,7 +2591,7 @@ function showShoeReport(S,reviewing){
  $('#shoeBody').innerHTML=`<h2>${S.daily?'Daily shoe complete':'Shoe complete'}</h2>${S.daily?.done?`<p class="perfect">${new Date(S.daily.day+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})}: ${S.daily.dec?`${S.daily.ok} of ${S.daily.dec} decisions by the book`:'no graded decisions'}. Daily streak: ${S.daily.streak} day${S.daily.streak===1?'':'s'}.</p>`:''}
  <div class="grid"><div><small>Rounds played</small><b>${S.hands}</b></div><div><small>Decisions correct</small><b>${S.dec?`${S.ok}/${S.dec}`:'—'}</b></div><div><small>Actual win/loss</small><b class="${S.net>=0?'pos':'neg'}">${f(S.net)}</b></div><div><small>Lifetime perfect shoes</small><b>${S.perfectShoes}</b></div></div>
  ${S.perfect?'<p class="perfect">Perfect shoe. Every graded decision matched the recommended play.</p>':''}
- ${S.scoringVersion!==2?'<p class="note">This shoe began under the previous scoring rules and is excluded from perfect-shoe awards.</p>':''}${S.left?`<details class="behind"><summary>Show the cards behind the cut (${S.left.n})</summary><p class="note">${S.left.lo} low, ${S.left.n-S.left.lo-S.left.hi} neutral and ${S.left.hi} high cards never came out. The running count ended at ${sgI(S.left.rc)}, and these cards count ${sgI(S.left.lo-S.left.hi)}, so the whole shoe balances to zero.</p><p class="tally">${['A','2','3','4','5','6','7','8','9','10'].map(r=>`<span><b>${r}</b>${S.left.by[r]||0}</span>`).join('')}</p></details>`:''}
+ ${S.scoringVersion!==2?'<p class="note">This shoe began under the previous scoring rules and is excluded from perfect-shoe awards.</p>':''}${S.left?`<details class="behind"><summary>Show the cards behind the cut (${S.left.n})</summary><p class="note">${S.left.lo} low, ${S.left.n-S.left.lo-S.left.hi} neutral and ${S.left.hi} high cards never came out. The running count ended at ${sgI(S.left.rc)}${S.left.burn?`, the burned card counts ${sgI(S.left.burn)}`:''} and these cards count ${sgI(S.left.lo-S.left.hi)}, so the whole shoe balances to zero.</p><p class="tally">${['A','2','3','4','5','6','7','8','9','10'].map(r=>`<span><b>${r}</b>${S.left.by[r]||0}</span>`).join('')}</p></details>`:''}
  <h3>Result breakdown</h3><table class="pt split"><tr><td>Estimated result with recommended play</td><td>${f(S.exp)}</td></tr><tr><td>Estimated cost of priced mistakes</td><td>${f(-S.cost)}</td></tr>${S.ezRisk?'<tr><td>EZ Bust actual result</td><td>'+f(S.ezNet||0)+'</td></tr>':''}<tr><td>Difference from estimate</td><td>${f(difference)}</td></tr><tr class="sum"><td>Actual win/loss</td><td>${f(S.net)}</td></tr></table>
  <p class="note">Actual win/loss includes every settled wager. Estimates use the main-game edge, opening side-bet odds and a true-count adjustment.${S.ezRisk?' EZ Bust is shown separately at its settled value.':''} The difference includes card variance and model error.${S.unpricedCount?` ${S.unpricedCount} count-based ${S.unpricedCount===1?'mistake has':'mistakes have'} no dollar estimate.`:''}</p>
  ${plays?`<h3>Decision review</h3><ul class="worst">${plays}</ul>`:''}
@@ -3192,7 +3198,7 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
   if(phase==='betting'&&!busy){if(out)unReady(pl);if(!NET.pend.includes(pl)){showOppBet(pl);oppTag(pl);oppNote(pl,out?'Sitting out':'')}}else if(out)NET.ready.delete(id);
   toast(out?`${pl.name} is sitting out.`:`${pl.name} is back in.`);bcastSeats();checkReady();renderPlay()}break;
  /* a guest takes back their Ready before the deal: their chips go back to their stack and the table waits for them again */
- case'unready':{if(!pl||pl.gone||phase!=='betting'||busy)break;const r=NET.ready.get(id);if(!r||(typeof d.rid==='string'&&r.rid&&d.rid.slice(0,12)!==r.rid))break;
+ case'unready':{if(!pl||pl.gone)break;const r=NET.ready.get(id);if(!r||(typeof d.rid==='string'&&r.rid&&d.rid.slice(0,12)!==r.rid))break;if(phase!=='betting'||busy){NET.ready.delete(id);break}/* a Ready waiting for the next hand: its chips are counted again when this hand ends */
   unReady(pl);if(!NET.pend.includes(pl)){showOppBet(pl);oppTag(pl);oppNote(pl,'')}bcastSeats();checkReady();markTarget();renderPlay();break}
  case'away':if(pl&&!pl.gone)awayNow(pl);break;
  case'bye':dropConn(id);break}}
@@ -3347,7 +3353,7 @@ function waitMsg(who){if(NET.hostBusy)return'You’re ready. You’ll be dealt i
  return`You’re ready. Waiting for ${andJoin(names)} to tap ${host?'Ready or Deal':'Ready'}`}
 /* a Ready can be taken back until the dealer deals: the guest's phone asks the dealer (a dealer from before this was added gets no such message) */
 const canUnready=()=>NET.on&&NET.readyMe&&!NET.sitOut&&phase==='betting'&&!busy&&!roundP&&!NET.hostBusy&&(NET.host||NET.unreadyOk);
-function unReadyMe(){if(!canUnready())return;const rid=NET.readyId;NET.readyMe=false;NET.readySent=false;NET.status='';
+function unReadyMe(){if(!canUnready())return;const rid=NET.readyId;NET.readyMe=false;if(NET.host)NET.readySent=false;NET.status='';/* a guest keeps readySent until the next hand, so a hand the dealer had already dealt is still replayed after a reconnect */
  if(NET.client){netSend({t:'unready',rid});netBets()}else{clearTimeout(NET.timer);bcastWait();checkReady()}
  toast('Ready taken back. Change your bet and tap '+(NET.host?'Deal':'Ready')+' again.');snd('chip');markTarget();ui()}
 /* guests see who has already tapped Ready: the dealer's waiting list names everyone who hasn't */
@@ -3376,10 +3382,10 @@ $('#bSit').onclick=()=>sitOut(!NET.sitOut);
 /* every send of the same Ready carries one id, so the dealer never books it for two hands */
 function sendReady(){NET.readySent=true;netSend({t:'ready',rid:NET.readyId,ezOffer:!!(P.set.ezBust&&P.set.side),bets,bank:P.bank,stake:wagerBag('main',bets.main)})}
 function netBets(){if(!NET.on||phase!=='betting'||NET.readyMe)return;clearTimeout(NET.bt);NET.bt=setTimeout(()=>{const stake=wagerBag('main',bets.main);if(NET.client)netSend({t:'bets',bets,bank:P.bank,stake});else bcast({t:'bets',id:ME.id,bets,bank:P.bank,stake})},150)}
-function netAfterRound(){/* ready, but the hand was dealt without this phone: still ready for the next one */
+function netAfterRound(){setTimeout(readyMarks,0);/* ready, but the hand was dealt without this phone: still ready for the next one */
  const again=NET.client&&NET.readyMe&&NET.meIn===false&&!NET.rounds.some(sp=>sp.players?.some(x=>x.id===ME.id))&&bets.main>=TB.min&&bets.main<=TB.max;NET.readyMe=again;NET.status=again?waitMsg(NET.who):'';if(again)sendReady();
  if(NET.host){PLS=PLS.filter(p=>!p.gone);for(const p of NET.pend.splice(0))if(!p.gone)seatNet(p);seatBots();placeOpps();
-  for(const id of[...NET.ready.keys()]){const p=PLS.find(x=>x.id===id&&!x.gone);if(p)showReady(p);else NET.ready.delete(id)}for(const p of PLS)if(p.kind==='net'&&(p.away||p.sitOut))oppNote(p,p.away?'Away':'Sitting out');bcastSeats();if(NET.sitOut)checkReady()}
+  for(const id of[...NET.ready.keys()]){const p=PLS.find(x=>x.id===id&&!x.gone);if(p)showReady(p);else NET.ready.delete(id)}for(const p of PLS)if(p.kind==='net'&&(p.away||p.sitOut))oppNote(p,p.away?'Away':'Sitting out');bcastSeats();if(NET.sitOut)checkReady();else hostNudge()}
  if(NET.client){if(NET.pendTb){if(NET.pendTb.name!==TB.name&&!NET.rounds.length){TB=NET.pendTb;R={...TB};if(sum(bets)&&(bets.main<TB.min||bets.main>TB.max)){NET.readyMe=false;clearBet()}}NET.pendTb=null}
   if(NET.pendRoster){const r=NET.pendRoster;NET.pendRoster=null;syncRoster(r)}setTimeout(pumpRounds,0)}
  if(NET.leaveAfter){NET.leaveAfter=false;backToSolo()}renderPlay()}
@@ -3472,6 +3478,7 @@ fullUI();
 $$('[data-open]').forEach(b=>b.onclick=()=>{$('#m-menu').classList.remove('open');openM(b.dataset.open)});
 function menuUI(){const left=buyLeft(),tc=P.stash!=null;$('#mBank').textContent=fm(P.bank+sum(bets));$('#mBuyLbl').textContent=tc?'Your own bankroll':'Left to buy today';$('#mLeft').textContent=fm(tc?P.stash:left);$('#bBuyMenu').disabled=NET.readyMe;$('#mBuySub').textContent=NET.readyMe?'Available after this hand':tc?'Not with table chips':left?`${fm(left)} left today`:`More at midnight`}
 $('#bMenu').onclick=()=>{hideMsg();menuUI();openM('m-menu')};
+$('#bMenu').addEventListener('click',()=>{delete $('#m-set').dataset.back},true);
 $$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.closest('[data-close]')){m.classList.remove('open');/* a sheet opened from the lobby goes back to the lobby */if(m.dataset.back==='home'){delete m.dataset.back;if(!NET.on&&!busy&&phase==='betting')showHome()}}});
 /* Treat Home, the table and training as separate focus surfaces. Dialogs are opened by both
    input handlers and round events, so synchronize with the actual visible sheets. */
@@ -3539,13 +3546,13 @@ $('#bSndTest').onclick=()=>{
  delayedSound('chips',60);delayedSound('deal',410);
  setTimeout(()=>{if(effectsEnabled())toast(!ac?'This browser has no audio engine for the game.':ac.state==='running'?'Playing chips and a card now. If you hear nothing, turn up the media volume.':'The phone is holding sound back ('+ac.state+'). Tap Test sound once more.')},60)
 };
-$('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save()};$('#hSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};
+$('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save();if(!P.set.keep&&phase==='done'&&napR)napR()};$('#hSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
  if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
  lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
-document.addEventListener('keydown',e=>{const dialog=$$('.modal.open').at(-1);
+document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.open').length&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
  if(dialog){
-  if(e.key==='Escape'){e.preventDefault();dialog.classList.remove('open')}
+  if(e.key==='Escape'){e.preventDefault();dialog.classList.remove('open');if(dialog.dataset.back==='home'){delete dialog.dataset.back;if(!NET.on&&!busy&&phase==='betting')showHome()}}
   if(e.key==='Tab'){
    const items=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),a[href],summary,[tabindex="0"]')].filter(el=>el.offsetWidth);
    const edge=e.shiftKey?items[0]:items.at(-1);
@@ -3894,7 +3901,7 @@ function insItem(){const tc=-1+rnd(7),a=tc>=3?'yes':'no';
   why:ok=>`${ok?'Right.':'Not this time.'} Take insurance only at a true count of +3 or higher. At ${sgI(tc)}, ${a==='yes'?'take it':'skip it'}.`}}
 /* ================= QUIZ ENGINE (shared by flashcards, drills and the workout) ================= */
 const QZ={tm:0,req:new Set()};
-function startQuiz(o){clearTimeout(QZ.tm);Object.assign(QZ,{title:o.title,items:o.items||null,gen:o.gen||null,restart:o.restart,end:o.end||null,extra:o.extra||null,i:0,ok:0,q:null,ans:null,fb:'',t0:0,times:[],endTxt:null,req:new Set()});TR.view='quiz';renderTrain()}
+function startQuiz(o){clearTimeout(QZ.tm);if(o.title!=='Daily workout'&&wkOpen())TR.wkSaved={...QZ,q:null,ans:null,fb:''};else if(o.title==='Daily workout')TR.wkSaved=null;Object.assign(QZ,{title:o.title,items:o.items||null,gen:o.gen||null,restart:o.restart,end:o.end||null,extra:o.extra||null,i:0,ok:0,q:null,ans:null,fb:'',t0:0,times:[],endTxt:null,req:new Set()});TR.view='quiz';renderTrain()}
 const qCount=()=>QZ.items?QZ.items.length:Infinity;
 function rQuiz(){const B=$('#tBody');if(QZ.i>=qCount())return rQuizEnd();
  const q=QZ.q||(QZ.q=QZ.items?QZ.items[QZ.i]():QZ.gen(QZ.i));if(!QZ.ans)QZ.t0=performance.now();
@@ -3925,7 +3932,7 @@ function startWorkout(){const fl=fcQueue(null,6);for(const c of shuf(cards()).so
  const F=i=>()=>flashItem(fl[i]),S=()=>stratItem('all');
  startQuiz({title:'Daily workout',items:[F(0),F(1),F(2),S,S,S,S,cvItem,cvItem,F(3),F(4),F(5),S,S,S,S,tcItem,tcItem,betItem,devItem],restart:startWorkout,end:workoutDone})}
 /* a workout left half done (another tab, the table) picks up where it stopped */
-const wkOpen=()=>QZ.title==='Daily workout'&&QZ.items&&QZ.i>0&&QZ.i<QZ.items.length;
+const wkOpen=()=>QZ.title==='Daily workout'&&QZ.items&&QZ.i>0&&QZ.i<QZ.items.length,wkPaused=()=>wkOpen()||!!TR.wkSaved;
 function workoutDone(){const d=new Date(),day=x=>x.toLocaleDateString('en-CA'),today=day(d),y=day(new Date(d-864e5)),W=P.train.wk;
  if(W.last!==today){W.days=W.last===y?W.days+1:1;W.last=today;W.best=Math.max(W.best||0,W.days)}W.n=(W.n||0)+1;save();
  return`That's ${W.days} day${W.days>1?'s':''} in a row. Come back tomorrow to keep the streak going.`}
@@ -3943,7 +3950,7 @@ function planSteps(){const T0=P.train,m=masteredN(),les=[0,1,2].filter(i=>T0.don
 function rPlan(){const W=P.train.wk,due=fcQueue(null,99).filter(c=>P.train.fc[c.id]).length,st=planSteps(),today=new Date().toLocaleDateString('en-CA');
  const firstLesson=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n;
  $('#tBody').innerHTML=says(firstLesson?'Start with Lesson 1 to learn how a hand works. Your progress is saved as you practice.':'Choose a skill below or start the daily workout to practice strategy, counting and bet sizing.')+
- `<div class="wkc"><div><b>Daily workout</b><span>20 mixed questions · About 5 minutes</span><span>${W.last===today?'Done today. ':''}${W.days?`${W.days}-day streak`:'Start a streak today'}${due?` · ${due} flashcard${due>1?'s':''} due`:''}</span></div>${wkOpen()?`<button class="btn pri" id="wkGo">Resume · ${QZ.i+1} of ${qCount()}</button><button class="btn" id="wkNew">Restart</button>`:`<button class="btn pri" id="wkGo">${W.last===today?'Do it again':'Start workout'}</button>`}</div>
+ `<div class="wkc"><div><b>Daily workout</b><span>20 mixed questions · About 5 minutes</span><span>${W.last===today?'Done today. ':''}${W.days?`${W.days}-day streak`:'Start a streak today'}${due?` · ${due} flashcard${due>1?'s':''} due`:''}</span></div>${wkPaused()?`<button class="btn pri" id="wkGo">Resume · ${(wkOpen()?QZ:TR.wkSaved).i+1} of 20</button><button class="btn" id="wkNew">Restart</button>`:`<button class="btn pri" id="wkGo">${W.last===today?'Do it again':'Start workout'}</button>`}</div>
  ${SESS.dec?`<div class="wkc"><div><b>Session strategy</b><span>${sessionStrategySummary()}</span></div>${SESS.ok<SESS.dec?'<button class="btn" data-sm="'+(weakKeys().length?'weak':'all')+'">Drill missed decisions</button>':''}</div>`:''}
  <ol class="ladder">${st.map((s,i)=>`<li class="${s.p>=1?'done':''}"><div class="lt"><b>${i+1}. ${s.t}</b><span>${s.d}</span><div class="meter"><i style="width:${Math.round(Math.min(1,s.p)*100)}%"></i></div><small>${s.p>=1?'Mastered · ':''}${s.s}</small></div><button class="btn" data-go="${i}">${s.b}</button></li>`).join('')}</ol>`}
 function planGo(i){if(i===0){TR.tab='lessons';TR.view=null;return renderTrain()}if(i===1)return startFlash(['pairs','hard','soft']);if(i===2)return startStrat('all');
@@ -4042,7 +4049,7 @@ $('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.qu
  if(b.id==='qQuit'||b.id==='vBack'){clearTimeout(QZ.tm);clearTimeout(c.timer);if(TR.view==='fill'){TR.view=null;TR.tab='chart'}else TR.view=null;return renderTrain()}
  if(b.id==='qAgain')return QZ.restart();
  if(ds.go!=null)return planGo(+ds.go);
- if(b.id==='wkGo'){if(wkOpen()){TR.view='quiz';return renderTrain()}return startWorkout()}if(b.id==='wkNew')return startWorkout();
+ if(b.id==='wkGo'){if(!wkOpen()&&TR.wkSaved){clearTimeout(QZ.tm);Object.assign(QZ,TR.wkSaved);TR.wkSaved=null}if(wkOpen()){TR.view='quiz';return renderTrain()}return startWorkout()}if(b.id==='wkNew')return startWorkout();
  if(ds.fg!=null)return startFlash(ds.fg?ds.fg.split(','):null);
  if(ds.sm)return startStrat(ds.sm);
  if(ds.cd)return startCountDrill(ds.cd);
