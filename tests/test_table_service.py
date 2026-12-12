@@ -51,6 +51,7 @@ class TableServiceTests(unittest.TestCase):
             for page in (host, guest):
                 page.goto("https://table.test/")
                 page.locator("#hFriends").click()
+            host.locator('#mpTab [data-tab="host"]').click()
             host.locator("#bHost").click()
             host.wait_for_function("__bj.NET.host && __bj.NET.code", timeout=15000)
             code = host.evaluate("__bj.NET.code")
