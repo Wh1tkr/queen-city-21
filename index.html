@@ -902,6 +902,18 @@ html.land .lobby-account{grid-column:1/-1;display:grid;grid-template-columns:1fr
 html.land .lobby-bank{border:0}
 @media(max-width:360px){.lobby-paths button{padding:12px}.lobby-paths b{font-size:15px}.lobby-kicker{font-size:9px}}
 
+
+/* Review fixes, Dec 11: the felt print keeps its size when cards are out, side-bet names stay with their circles,
+   the dealer's chip float keeps one size, and chips you can't add right now stay readable. */
+html.land .table-imprint{height:84px;max-height:none;top:50%;bottom:auto;transform:translateY(-50%)}
+/* once cards are dealt over it, the print reads as felt, not as a label on top of the cards */
+html.land:not([data-g=bet]) .table-imprint{opacity:.5}
+#seats .sb.has .lab{display:block;position:absolute;bottom:calc(100% + 4px);white-space:nowrap}
+/* portrait cards shrink once dealt, which narrows the dealer area's side margins: size the float as if they hadn't */
+html:not(.land) #table .dz #tray{width:min(calc(100% + 2.3*(var(--cw) - var(--cwb))),calc(var(--cwb)*3.55))}
+/* the wide landscape hero crops the picture: keep the chips at its foot whole */
+html.land .lobby-hero{background-position:center 75%}
+.rack .chip:disabled,.rack .chip[data-n]:disabled{opacity:.62;filter:grayscale(.55) brightness(.72) drop-shadow(0 1.5px 1px #100a06a3)}
 </style>
 </head>
 <body>
@@ -1127,7 +1139,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · e309003e562a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · e80023d5e130';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1648,7 +1660,13 @@ function mkSeat(sides){const s=document.createElement('div');s.className='seat';
  s.onclick=e=>{const b=e.target.closest('[data-k]');if(DRG.skip)return;if(b&&s===seat0()&&phase==='betting'&&!busy&&!NET.readyMe){target=b.dataset.k;markTarget();ui();save()}
  else if(b&&phase!=='betting'&&!P.set.sig&&!s.classList.contains('mini')){const c=b.querySelector('.chips');if(c&&c.children.length){c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');snd('chip')}}};return s}
 function spot(seat,v,pay=0,stake){const sp=seat.querySelector('.spot');sp.querySelector('.b').innerHTML=stackHTML(v,stake);sp.querySelector('.p').innerHTML=pay?stackHTML(pay):'';sp.classList.toggle('paid',!!pay&&!!v);
- seat.querySelector('.amt').textContent=v?fm(v+pay):''}
+ seat.querySelector('.amt').textContent=v?fm(v+pay):'';alignAmt()}
+/* Side circles sit one to the left and two to the right of the main circle, so a centered amount lands off its stack.
+   Shift it under the main circle, as far as the seat's edge allows. */
+function alignAmt(){for(const seat of $$('#seats .seat')){const a=seat.querySelector('.amt'),sp=seat.querySelector('.spot');if(!a||!sp)continue;a.style.transform='';
+ if(!a.textContent||!sp.offsetWidth)continue;const r=a.getBoundingClientRect(),m=sp.getBoundingClientRect(),w=seat.getBoundingClientRect();
+ const d=Math.max(w.left-r.left,Math.min(w.right-r.right,(m.left+m.width/2)-(r.left+r.width/2)));if(Math.abs(d)>1)a.style.transform=`translateX(${Math.round(d)}px)`}}
+addEventListener('resize',()=>requestAnimationFrame(alignAmt));
 function sideSpot(s,k,v,tag,cls){const b=s&&s.querySelector(`.sb[data-k="${k}"]`);if(!b)return;b.querySelector('.chips').innerHTML=v?stackHTML(v,phase==='betting'?wagerBag(k,v):null):'';b.classList.toggle('has',!!v||!!tag);
  const a=b.querySelector('.sa');a.className='sa'+(cls?' '+cls:'');a.textContent=tag||(v?fm(v):'')}
 const seat0=()=>$('#seats .seat');
@@ -1662,8 +1680,11 @@ function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main'
  });
  if(phase==='betting'&&seat0()){
   const name=target==='main'?'main bet':BK[target];
-  seat0().querySelector('.amt').textContent=NET.readyMe||P.bank+sum(bets)<TB.min?'':bets[target]?BK[target]+' · '+fm(bets[target]):'Tap chips for '+name;
+  /* with a side circle picked, the main wager still shows under the main circle */
+  const main=target!=='main'&&bets.main?'Main '+fm(bets.main)+' · ':'';
+  seat0().querySelector('.amt').textContent=NET.readyMe||P.bank+sum(bets)<TB.min?'':bets[target]?main+BK[target]+(main?' ':' · ')+fm(bets[target]):main+'Tap chips for '+name;
  }
+ alignAmt();
  if(phase==='betting'&&P.bank+sum(bets)<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?'Buy chips to keep playing':`You need ${fm(TB.min)} to play here. Buy more chips.`}</span>`;return}
  if(phase==='betting'&&!bets.main&&sum(bets)){$('#tgtTxt').textContent='Add a main bet of at least '+fm(TB.min)+'.';return}
  if(phase==='betting'&&bets.main>0&&bets.main<TB.min){$('#tgtTxt').innerHTML=`<span class="warn">${LAND?`Min ${fm(TB.min)}: add ${fm(TB.min-bets.main)} more`:`Minimum bet is ${fm(TB.min)}. Add ${fm(TB.min-bets.main)} more to deal.`}</span>`;return}
@@ -2626,17 +2647,25 @@ const DAYCAP=5000,dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.g
 function buyLeft(){if(!P.buy||P.buy.day!==dayKey())P.buy={day:dayKey(),amt:0};return Math.max(0,DAYCAP-P.buy.amt)}
 function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const mins=Math.ceil((m-n)/6e4),h=Math.floor(mins/60);return h?`${h} hr ${mins%60} min`:`${mins} min`}
 const buyAmt=()=>Math.min(Math.max(START,TB.min*20),buyLeft());
-function cashBuyIn(amount){
+/* At a shared table the host keeps the chip count. A host that confirms buy-ins (buyAck) adds the chips to this phone only
+   once it has counted them, so a refused or lost request never leaves chips here that the dealer doesn't know about. */
+function cashBuyIn(amount,credit){
+ if(NET.client&&NET.buyAck){if(NET.buyP)return toast('The dealer is still counting your last chips.');
+  const rid=Math.random().toString(36).slice(2,12);NET.buyP={rid,amount,credit,t:setTimeout(()=>{if(NET.buyP?.rid!==rid)return;NET.buyLate=NET.buyP;NET.buyP=null;toast('The dealer hasn’t answered yet. Your chips are added if the dealer confirms them.');ui()},15000)};
+  netSend({t:'buyin',amount,rid});toast('Asking the dealer for chips…');ui();return}
  if(NET.client)netSend({t:'buyin',amount});else{houseExchange(-amount);if(NET.host)bcast({t:'float',float:dealerFloat})}
-}
+ credit()}
+function buyAnswer(d){const late=NET.buyLate?.rid===d.rid,b=late?NET.buyLate:NET.buyP;if(!b||d.rid!==b.rid)return;clearTimeout(b.t);if(late)NET.buyLate=null;else NET.buyP=null;
+ if(late&&!d.ok)return;
+ if(d.ok)b.credit();else{toast(String(d.why||'The dealer could not add those chips.').slice(0,160));ui()}}
 function buyChips(a){if(NET.readyMe)return toast('Buy chips before tapping Ready or after this hand.');if(P.stash!=null)return moreTableChips();a=Math.min(a||buyAmt(),buyLeft());
  if(phase!=='betting'||busy)return toast('Buy chips between hands.');
  if(a<=0)return toast(`You’ve bought today’s ${fm(DAYCAP)} in chips. More at midnight, in ${untilMidnight()}. The training room is open in the meantime.`);
- P.buy.amt+=a;cashBuyIn(a);P.bank+=a;roundStart+=a;P.stats.buy++;hideMsg();snd('chips');markTarget();ui();save();toast(`${fm(a)} in chips added. Bankroll ${fm(P.bank)}. ${buyLeft()?fm(buyLeft())+' more available today.':'That’s all for today.'}`)}
+ cashBuyIn(a,()=>{buyLeft();P.buy.amt+=a;P.bank+=a;roundStart+=a;P.stats.buy++;hideMsg();snd('chips');markTarget();ui();save();toast(`${fm(a)} in chips added. Bankroll ${fm(P.bank)}. ${buyLeft()?fm(buyLeft())+' more available today.':'That’s all for today.'}`)})}
 /* table chips are play money for the night: when they run out, take another stack */
 function moreTableChips(){if(!NET.on||P.stash==null)return;if(phase!=='betting'||busy||NET.readyMe)return toast('Take more chips between hands.');
- if(P.bank+sum(bets)>=TB.min)return toast('You still have table chips to play.');const v=NET.stake||2500;cashBuyIn(v);P.bank+=v;roundStart+=v;hideMsg();snd('chips');markTarget();ui();save();
- if(NET.host)bcastSeats();else netSend({t:'bets',bets,bank:P.bank});toast(`${fm(v)} more in table chips.`)}
+ if(P.bank+sum(bets)>=TB.min)return toast('You still have table chips to play.');const v=NET.stake||2500;cashBuyIn(v,()=>{P.bank+=v;roundStart+=v;hideMsg();snd('chips');markTarget();ui();save();
+ if(NET.host)bcastSeats();else netSend({t:'bets',bets,bank:P.bank});toast(`${fm(v)} more in table chips.`)})}
 function openBuy(){const left=buyLeft();$('#m-menu').classList.remove('open');
  if(NET.readyMe)return toast('Buy chips before tapping Ready or after this hand.');
  if(P.stash!=null)return toast('You are playing with the table’s chips. Leave the table to buy chips for your own bankroll.');
@@ -3016,7 +3045,9 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
  if(pl&&!pl.gone&&d.t!=='hello'){if(NET.conns.get(id)!==c)return;/* an old connection of the same phone */pl.seen=Date.now();if(pl.away&&d.t!=='away'&&d.t!=='bye')backNow(pl)}
  switch(d.t){
  case'hello':{/* this version deals card by card; an older game expects the whole shoe and would play different cards */
-  if(!(d.v>=PROTO)){try{c.send({t:'full',old:1})}catch(e){}if(c.finishSending)c.finishSending();else setTimeout(()=>c.close(),600);return}
+  if(!(d.v>=PROTO)){try{c.send({t:'full',old:1})}catch(e){}
+   /* a phone from before protocol 4 only knows 'full' and says the table is full, so tell the host what really happened */
+   toast(`${cleanName(d.name)||'A friend'} tried to join on an older version of the game. Ask them to close and reopen it to update, then join again.`);if(c.finishSending)c.finishSending();else setTimeout(()=>c.close(),600);return}
   if(pl&&!pl.gone){/* the same phone, back on a fresh connection: same seat, same chips. It can't rejoin a hand it dropped out of, so its hands stand. */
    const old=NET.conns.get(id);NET.conns.set(id,c);pl.conn=c;if(old&&old!==c)try{old.close()}catch(e){}
    const mid=!(phase==='betting'&&!busy),was=pl.away;NET.ready.delete(id);pl.seen=Date.now();pl.away=false;
@@ -3025,7 +3056,7 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
    const missed=!active&&d.ready&&Number.isInteger(d.lastRn)&&[...dealerRounds.values()].find(hand=>
     hand.spec.rn>d.lastRn&&hand.spec.players.some(player=>player.id===id));
    const history=active||missed;
-   try{c.send({t:'welcome',pv:PROTO,progress:shoeProgress(),resume:history?{rn:history.spec.rn,events:history.events,spec:missed?missed.spec:undefined}:undefined,re:1,you:id,seat:pl.seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,players:roster()})}catch(e){}
+   try{c.send({t:'welcome',pv:PROTO,buyAck:1,progress:shoeProgress(),resume:history?{rn:history.spec.rn,events:history.events,spec:missed?missed.spec:undefined}:undefined,re:1,you:id,seat:pl.seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,players:roster()})}catch(e){}
    if(was)toast(`${pl.name} is back.`);bcastSeats();renderPlay();return}
   if(pl)return;{const dup=typeof d.cid==='string'&&d.cid&&PLS.concat(NET.pend).find(x=>x.cid===d.cid.slice(0,64)&&!x.gone);if(dup)dropConn(dup.id)}/* the same phone under a new connection name: one seat, not two */
   const taken=new Set(PLS.filter(p=>p.kind!=='bot').concat(NET.pend).map(p=>p.seat)),seat=PREF.find(s=>!taken.has(s));
@@ -3034,7 +3065,7 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
   const cid=typeof d.cid==='string'?d.cid.slice(0,64):'',was=cid&&NET.left.get(cid);if(cid)NET.left.delete(cid);
   const used=new Set(PLS.concat(NET.pend).map(p=>p.color)),p=newPl({seen:Date.now(),own:!!d.own,cid,id,name:cleanName(d.name)||'Guest',kind:'net',seat,conn:c,bank:d.own?ownBank(d.bank):was?Math.max(0,Math.round(was.bank*100)/100):NET.stake,color:COLORS.find(x=>!used.has(x))||'#555'});
   p.funds=p.bank;NET.conns.set(id,c);const mid=!(phase==='betting'&&!busy);if(mid)NET.pend.push(p);else seatNet(p);
-  c.send({t:'welcome',pv:PROTO,progress:shoeProgress(),float:dealerFloat,you:id,seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,bank:p.own?undefined:p.bank,players:roster()});bcastSeats();toast(`${p.name} sat down at your table.`);renderPlay();break}
+  c.send({t:'welcome',pv:PROTO,buyAck:1,progress:shoeProgress(),float:dealerFloat,you:id,seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,bank:p.own?undefined:p.bank,players:roster()});bcastSeats();toast(`${p.name} sat down at your table.`);renderPlay();break}
  case'bets':if(pl&&!pl.gone&&phase==='betting'&&!NET.ready.has(id)&&!NET.pend.includes(pl)){const b=sanBets(d.bets);if(sum(b)>fundsOf(pl)){nope(c,'Those bets are more than your chips at this table.');break}
   pl.bets=b;pl.betStack=validBag(d.stake)&&chipValue(d.stake)===pl.bets.main*100?d.stake:null;pl.bank=cash(fundsOf(pl)-sum(b));oppTag(pl);showOppBet(pl);bcast({t:'bets',id,bets:pl.bets,stake:pl.betStack,bank:pl.bank},id)}break;
  case'ready':{if(!pl||pl.gone)return;const b=sanBets(d.bets);if(b.main<TB.min||b.main>TB.max){try{c.send({t:'nope',why:`Bets at this table are ${fm(TB.min)} to ${fm(TB.max)}. Fix your bet and tap Ready again.`})}catch(e){}return}
@@ -3050,9 +3081,13 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
  case'buyin':if(pl&&!pl.gone&&Number.isSafeInteger(d.amount)&&d.amount>0){
   /* the dealer keeps each guest's chip count: table chips top up only when a guest is below the minimum, and own-bankroll buys stay within the daily limit */
   if(pl.boughtDay!==dayKey()){pl.boughtDay=dayKey();pl.bought=0}/* the daily limit starts over at midnight, as it does on the guest's phone */
-  const ok=pl.own?(pl.bought||0)+d.amount<=DAYCAP:d.amount===NET.stake&&fundsOf(pl)<TB.min;if(!ok){nope(c,'The dealer could not add those chips. Leave the table and join again to recount your chips.');break}
+  /* a phone that waits for the answer sends a request id: answer it, and answer a repeat (after a reconnect) the same way without adding twice */
+  const rid=typeof d.rid==='string'&&/^[a-z0-9]{1,16}$/.test(d.rid)?d.rid:null,answer=(ok,why)=>{if(!rid)return;pl.buyRid=rid;pl.buyRes={ok,why};try{c.send({t:'bought',rid,ok,why})}catch(e){}};
+  if(rid&&pl.buyRid===rid){answer(pl.buyRes.ok,pl.buyRes.why);break}
+  const ok=pl.own?(pl.bought||0)+d.amount<=DAYCAP:d.amount===NET.stake&&fundsOf(pl)<TB.min;
+  if(!ok){if(rid)answer(false,pl.own?`The dealer has already sold you ${fm(DAYCAP)} in chips today.`:'The dealer’s count shows you still have table chips to play.');else nope(c,'The dealer could not add those chips. Leave the table and join again to recount your chips.');break}
   if(pl.own)pl.bought=(pl.bought||0)+d.amount;pl.funds=cash(fundsOf(pl)+d.amount);pl.bank=cash(pl.bank+d.amount);oppTag(pl);
-  houseExchange(-d.amount);bcast({t:'float',float:dealerFloat})}break;
+  houseExchange(-d.amount);bcast({t:'float',float:dealerFloat});answer(true)}break;
  case'away':if(pl&&!pl.gone)awayNow(pl);break;
  case'bye':dropConn(id);break}}
 /* The dealer's own record of a guest's chips between hands. Guests report their bankroll too, but the dealer never takes their word for it. */
@@ -3143,7 +3178,9 @@ function relink(){clearTimeout(NET.rlT);if(!NET.client||!NET.lost)return;const p
  k.on('open',()=>{if(NET.hc===k)try{k.send({t:'hello',re:1,activeRn:roundP||phase!=='betting'?NET.rn:null,lastRn:NET.rn,ready:NET.readyMe,cid:CID,name:myName(),own:P.stash==null,bank:P.bank+sum(bets),v:NET.legacy?2:3})}catch(e){}});
  k.on('data',d=>{if(NET.hc===k)clientRecv(d)});k.on('error',()=>{});
  k.on('close',()=>{if(NET.hc===k&&NET.client&&!NET.lost)linkLost()})}
-function relinked(d){clearTimeout(NET.rlT);NET.lost=0;NET.heard=Date.now();NET.hostBusy=!!d.mid;
+function relinked(d){clearTimeout(NET.rlT);NET.lost=0;NET.heard=Date.now();NET.hostBusy=!!d.mid;NET.buyAck=!!d.buyAck;
+ /* a buy-in the dealer may not have heard goes again under the same id, so it counts once */
+ if(NET.buyP){if(NET.buyAck)netSend({t:'buyin',amount:NET.buyP.amount,rid:NET.buyP.rid});else{clearTimeout(NET.buyP.t);NET.buyP=null}}
  const missed=d.resume?.spec,replay=d.resume&&Array.isArray(d.resume.events)?d.resume:null;
  /* a hand this phone was dealt into but never saw starts now, with every card and decision the dealer has sent so far */
  const catchUp=!!(missed&&missed.rn>NET.rn&&phase==='betting'&&!roundP);
@@ -3172,6 +3209,7 @@ function clientRecv(d){if(!d||typeof d!=='object')return;
  case'code':if(NET.client&&typeof d.code==='string'&&/^[A-Z0-9]{5,6}$/.test(d.code)){const old=NET.code;NET.code=d.code;if(NET.peer&&typeof NET.peer==='object'&&'code'in NET.peer)NET.peer.code=d.code;if(NET.joinCode===old)NET.joinCode=d.code;if(NET.inviteCode===old)NET.inviteCode=d.code;renderPlay()}break;
  case'seats':if(!NET.client)break;if(phase==='betting'&&!busy&&!roundP){if(d.tb){TB=sanTb(d.tb)||TB;R={...TB}}syncShoe(d.progress);syncRoster(d.players);ui()}else{NET.pendRoster=d.players;if(d.tb)NET.pendTb=sanTb(d.tb)}break;
  /* the host could not take this phone's Ready (the limits changed, say): unlock the chips so the player can fix the bet */
+ case'bought':if(NET.client)buyAnswer(d);break;
  case'nope':if(NET.client&&phase==='betting'){NET.readyMe=false;NET.status='';if(sum(bets)&&(bets.main<TB.min||bets.main>TB.max))clearBet();toast(String(d.why||'The dealer could not take that bet. Check it and tap Ready again.').slice(0,160));markTarget();ui()}break;
  case'bets':{const p=PLS.find(x=>x.id===d.id);if(p&&p!==ME&&phase==='betting'&&!busy){p.bets=sanBets(d.bets);p.betStack=validBag(d.stake)&&chipValue(d.stake)===p.bets.main*100?d.stake:null;if(d.bank!=null)p.bank=+d.bank||0;showOppBet(p);oppTag(p)}break}
  case'wait':NET.hostBusy=false;NET.who=Array.isArray(d.who)?d.who.slice(0,6):[];if(NET.readyMe){NET.status=waitMsg(NET.who);markTarget()}break;
@@ -3185,7 +3223,7 @@ function clientRecv(d){if(!d||typeof d!=='object')return;
  case'ins':netPush('ins',d);break;
  case'end':leaveNet(true);break}}
 function enterClient(d){lastResultId=null;$('#roundResult').hidden=true;receivedDecisions.clear();soloFloat=dealerFloat;dealerFloat=validBag(d.float)?d.float.slice():openingFloat();renderFloat();NET.busy=false;for(const t in NET.Q){NET.Q[t]=[];NET.W[t]=[]}
- Object.assign(NET,{on:true,client:true,host:false,code:/^[A-Z0-9]{5,6}$/.test(d.code)?d.code:'',err:'',sid:-1,rn:-1,dead:null,lost:0,rounds:[],pendRoster:null,pendTb:null,meIn:null,abort:false,tick:Date.now(),who:[],hostBusy:!!d.mid,readyMe:false,hostName:cleanName(d.host)||'Host'});
+ Object.assign(NET,{buyAck:!!d.buyAck,buyP:null,buyLate:null,on:true,client:true,host:false,code:/^[A-Z0-9]{5,6}$/.test(d.code)?d.code:'',err:'',sid:-1,rn:-1,dead:null,lost:0,rounds:[],pendRoster:null,pendTb:null,meIn:null,abort:false,tick:Date.now(),who:[],hostBusy:!!d.mid,readyMe:false,hostName:cleanName(d.host)||'Host'});
  clearBet();last=null;NET.stake=STAKES.includes(+d.stake)?+d.stake:2500;if(!P.set.mpOwn)useTableChips(d.bank!=null?Math.max(0,+d.bank||0):NET.stake);wakeOn();ME.id=d.you;ME.seat=+d.seat;TB=sanTb(d.tb)||TABLES.floor;R={...TB};PLS=[ME];shoe=[];pos=0;rc=0;discN=0;cutOut=false;$('#shoe').classList.remove('cutout');syncShoe(d.progress);
  syncRoster(d.players);showBets();ui();renderPlay();$('#m-play').classList.remove('open');clearTimeout(toast.t);$('#toast').classList.remove('show');$('#m-menu').classList.remove('open');
  msg(`You're at ${NET.hostName}'s table`,d.mid?'You will be dealt in on the next hand':'Place your bet, then tap Ready',T(3200))}
@@ -3208,7 +3246,7 @@ function leaveNet(fromHost,why){if(!NET.on&&!NET.peer)return;clearTimeout(NET.bt
  try{if(NET.client&&!fromHost)netSend({t:'bye'});if(NET.host)bcast({t:'end'})}catch(e){}
  const pr=NET.peer;for(const link of relayLinks)link.finishSending();
  setTimeout(()=>{try{pr&&pr.destroy()}catch(e){}},400);clearTimeout(NET.timer);
- DE.classList.remove('legacy-table');Object.assign(NET,{on:false,host:false,client:false,legacy:false,peer:null,hc:null,code:'',readyMe:false,status:'',busy:false,lost:0,dead:null,rounds:[],pendRoster:null,wasClient});NET.conns.clear();NET.ready.clear();NET.pend=[];netAbort();
+ clearTimeout(NET.buyP?.t);DE.classList.remove('legacy-table');Object.assign(NET,{buyP:null,buyLate:null,buyAck:false,on:false,host:false,client:false,legacy:false,peer:null,hc:null,code:'',readyMe:false,status:'',busy:false,lost:0,dead:null,rounds:[],pendRoster:null,wasClient});NET.conns.clear();NET.ready.clear();NET.pend=[];netAbort();
  NET.why=fromHost?(why||'The host closed the table.'):'';if(fromHost)toast(NET.why);
  if(busy||phase!=='betting'||roundP){NET.leaveAfter=true;return}backToSolo()}
 function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=NET.wasClient;NET.wasClient=false;if(soloFloat){dealerFloat=soloFloat;soloFloat=null;renderFloat()}ME.id='me';ME.seat=2;PLS=[ME];restoreOwn();
@@ -3361,7 +3399,7 @@ $('#bSndTest').onclick=()=>{
 };
 $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
- if(P.stash!=null)return toast('Leave the shared table first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
+ if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
  lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
 document.addEventListener('keydown',e=>{const dialog=$$('.modal.open').at(-1);
  if(dialog){
