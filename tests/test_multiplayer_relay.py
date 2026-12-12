@@ -64,6 +64,7 @@ class SharedTableRelayTests(unittest.TestCase):
             for page in [host, guest]:
                 page.goto('https://table.test')
                 page.locator('#hFriends').click()
+            host.locator('#mpTab [data-tab="host"]').click()
             host.locator('#bHost').click()
             host.wait_for_function('__bj.NET.host')
             code = host.evaluate('__bj.NET.code')
@@ -87,6 +88,7 @@ class SharedTableRelayTests(unittest.TestCase):
                 page.goto('https://table.test')
                 page.locator('#hFriends').click()
             guest.evaluate('__bj.P.set.mpOwn = true')
+            host.locator('#mpTab [data-tab="host"]').click()
             host.locator('#bHost').click()
             host.wait_for_function('__bj.NET.host')
             guest.locator('#oCode').fill(host.evaluate('__bj.NET.code'))
@@ -146,6 +148,7 @@ class SitOutTests(unittest.TestCase):
             page.goto('https://table.test')
             page.locator('#hFriends').click()
             page.evaluate('__bj.P.set.speed = 4')
+        host.locator('#mpTab [data-tab="host"]').click()
         host.locator('#bHost').click()
         host.wait_for_function('__bj.NET.host')
         guest.locator('#oCode').fill(host.evaluate('__bj.NET.code'))
@@ -242,4 +245,41 @@ class SitOutTests(unittest.TestCase):
             host.locator('#bDeal').click()
             host.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=5000)
             self.assertTrue(host.evaluate(PLAY_OUT))
+            browser.close()
+
+
+class ReadyTests(unittest.TestCase):
+    open_table = SitOutTests.open_table
+    bet = staticmethod(SitOutTests.bet)
+
+    def test_guest_can_take_back_ready_and_sees_who_is_ready(self):
+        with sync_playwright() as playwright:
+            browser, host, guest = self.open_table(playwright)
+            guest_seat = '__bj.PLS.find(p => p.kind === "net")'
+            guest.wait_for_function('__bj.NET.unreadyOk')
+            start = guest.evaluate('__bj.P.bank')
+
+            # Ready, then take it back before the host deals.
+            self.bet(guest)
+            guest.locator('#bDeal').click()
+            host.wait_for_function(f'__bj.NET.ready.has({guest_seat}.id)')
+            self.assertEqual(guest.evaluate("document.querySelector('#bDeal').textContent"), 'Cancel Ready')
+            self.assertIn('to deal', guest.evaluate("document.querySelector('#tgtTxt').textContent"))
+            self.assertIn('Sit out', host.evaluate("document.querySelector('#tgtTxt').textContent"))
+            guest.locator('#bDeal').click()
+            host.wait_for_function(f'!__bj.NET.ready.has({guest_seat}.id)')
+            self.assertFalse(guest.evaluate('__bj.NET.readyMe'))
+            self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start)
+
+            # The guest can change the bet again, and the host's Deal shows up as a Ready mark on the guest's phone.
+            guest.evaluate("document.querySelector('#rack [data-v=\"25\"]').click()")
+            guest.wait_for_function('__bj.bets.main === 50')
+            self.bet(host)
+            host.locator('#bDeal').click()
+            guest.wait_for_function('__bj.PLS.find(p => p.id === "host").el.querySelector(".onote").textContent === "Ready"')
+            rn = host.evaluate('__bj.NET.rn')
+            guest.locator('#bDeal').click()
+            host.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=5000)
+            guest.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=10000)
+            self.assertEqual(guest.evaluate('__bj.ME.rb.main'), 50)
             browser.close()

@@ -66,6 +66,53 @@ class TableTests(unittest.TestCase):
         self.page.locator("#bDeal").click()
         return table["shoe"]
 
+    def test_stats_split_solo_and_history_filters_blackjacks(self):
+        self.deal(["AS", "9D", "KH", "AC"])
+        self.page.wait_for_function("__bj.phase === 'betting' && !__bj.busy", timeout=30000)
+        stats = self.saved("bj-cincy")["stats"]
+        self.assertEqual(stats["by"]["solo"]["hands"], 1)
+        self.assertEqual(stats["by"]["solo"]["bj"], 1)
+        self.assertEqual(stats["by"]["shared"], {})
+        journal = self.saved("qc21-history-v1")
+        self.assertEqual(journal[0]["mode"], "solo")
+        self.page.evaluate("__bj.openM('m-stats')")
+        self.page.select_option("#statView", "shared")
+        expect(self.page.locator("#statGrid div").first).to_contain_text("0")
+        self.page.select_option("#statView", "solo")
+        expect(self.page.locator("#statGrid div").nth(5)).to_contain_text("1")
+        self.page.evaluate("document.querySelector('#m-stats').classList.remove('open')")
+        self.page.locator("#journalLast").click()
+        for option, rows in [("My blackjacks", 1), ("Dealer blackjacks", 0), ("Any blackjack", 1), ("Solo rounds", 1), ("Shared-table rounds", 0)]:
+            self.page.select_option("#journalFilter", option)
+            expect(self.page.locator("#journalRows details")).to_have_count(rows)
+
+    def test_daily_shoe_is_the_same_everywhere_and_records_a_streak(self):
+        self.page.evaluate("__bj.startDaily()")
+        first = self.saved("bj-cincy-table")["shoe"]
+        other = self.browser.new_context()
+        self.addCleanup(other.close)
+        other.route("**/*", serve_checkout)
+        page = other.new_page()
+        page.goto(ORIGIN)
+        page.locator("#hPlay").click()
+        page.evaluate("__bj.startDaily()")
+        self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('bj-cincy-table')).shoe"), first)
+        # The last of the 20 hands ends the daily shoe and starts a streak.
+        self.page.evaluate("__bj.SH.hands = 19")
+        self.page.locator('#rack [data-v="25"]').click()
+        self.page.locator("#bDeal").click()
+        self.page.evaluate("""() => new Promise(done => { const t = setInterval(() => {
+            const ph = __bj.phase;
+            if (ph === 'insurance' && !__bj.busy) document.querySelector('#bInsN').click();
+            else if (ph === 'player' && !__bj.busy) document.querySelector('#acts [data-a="stand"]').click();
+            else if (ph === 'betting' && !__bj.busy) { clearInterval(t); done(); }
+        }, 100); })""")
+        train = self.saved("bj-cincy")["train"]
+        self.assertEqual(train["dly"]["n"], 1)
+        self.assertEqual(train["dly"]["streak"], 1)
+        self.assertIn("daily1", train["badges"])
+        expect(self.page.locator("#shoeBody h2")).to_have_text("Daily shoe complete")
+
     def test_settled_round_survives_reload_exactly_once(self):
         shoe = self.deal(["TS", "9D", "KH", "9C"])
         glance = self.page.locator("#tableGlance")
@@ -106,7 +153,7 @@ class TableTests(unittest.TestCase):
         expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
         expect(glance.locator("b")).to_have_text("Bets open")
         expect(self.page.locator("#bDeal")).to_have_text("Deal $25 again")
-        expect(self.page.locator("#journalLast")).to_have_text("Round history")
+        expect(self.page.locator("#journalLast")).to_have_text("Hand history")
         self.assertEqual(self.saved("bj-cincy")["stats"], stats)
         self.assertEqual(self.saved("qc21-history-v1"), journal)
         restored = self.saved("bj-cincy-table")

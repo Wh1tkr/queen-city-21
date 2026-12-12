@@ -74,6 +74,7 @@ class SharedRoundTests(unittest.TestCase):
     def host(self, page):
         open_sheet(page, 'm-play')
         page.locator('[data-own="1"]').click()
+        page.locator('#mpTab [data-tab="host"]').click()
         page.locator('#bHost').click()
         page.wait_for_function('__bj.NET.host')
         close_sheet(page, 'm-play')
@@ -112,6 +113,7 @@ class SharedRoundTests(unittest.TestCase):
                 page.locator('#rack [data-v="25"]').click()
                 open_sheet(page, 'm-play')
                 if host_request:
+                    page.locator('#mpTab [data-tab="host"]').click()
                     page.locator('#bHost').click()
                 else:
                     page.locator('#oCode').fill('ABC234')
