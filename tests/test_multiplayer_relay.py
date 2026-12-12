@@ -119,3 +119,127 @@ class SharedTableRelayTests(unittest.TestCase):
             self.assertGreater(added, 0)
             self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start + added)
             browser.close()
+
+
+PLAY_OUT = """async () => {
+  const t0 = Date.now();
+  while (Date.now() - t0 < 60000) {
+    const ph = __bj.phase;
+    if (ph === 'insurance' && !__bj.busy) document.querySelector('#bInsN').click();
+    else if (ph === 'ez' && !__bj.busy) document.querySelector('#ezNo').click();
+    else if (ph === 'player' && !__bj.busy) document.querySelector('#acts [data-a="stand"]').click();
+    else if (ph === 'betting' && !__bj.busy) return true;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  return false;
+}"""
+
+
+class SitOutTests(unittest.TestCase):
+    def open_table(self, playwright):
+        browser = playwright.webkit.launch()
+        context = browser.new_context()
+        context.add_init_script(BLOCK_PEER)
+        context.route('**/*', relay_room())
+        host, guest = context.new_page(), context.new_page()
+        for page in [host, guest]:
+            page.goto('https://table.test')
+            page.locator('#hFriends').click()
+            page.evaluate('__bj.P.set.speed = 4')
+        host.locator('#bHost').click()
+        host.wait_for_function('__bj.NET.host')
+        guest.locator('#oCode').fill(host.evaluate('__bj.NET.code'))
+        guest.locator('#bJoin').click()
+        guest.wait_for_function('__bj.NET.client && __bj.NET.sitOk')
+        host.wait_for_function('__bj.PLS.filter(p => p.kind === "net").length === 1')
+        for page in [host, guest]:
+            page.evaluate("document.querySelector('#m-play').classList.remove('open')")
+        return browser, host, guest
+
+    @staticmethod
+    def bet(page):
+        page.evaluate("document.querySelector('#rack [data-v=\"25\"]').click()")
+        page.wait_for_function('__bj.bets.main === 25')
+
+    def test_sit_out_keeps_seat_and_table_deals_without_waiting(self):
+        with sync_playwright() as playwright:
+            browser, host, guest = self.open_table(playwright)
+            guest_seat = '__bj.PLS.find(p => p.kind === "net")'
+
+            # A staged bet goes back to the stack when the guest sits out.
+            start = guest.evaluate('__bj.P.bank')
+            self.bet(guest)
+            guest.locator('#bSit').click()
+            host.wait_for_function(f'{guest_seat}.sitOut === true')
+            self.assertEqual(guest.evaluate('__bj.P.bank'), start)
+            self.assertEqual(guest.evaluate("document.querySelector('#bDeal').textContent"), 'Deal me in')
+            self.assertTrue(guest.evaluate("document.querySelector('#rack .chip').disabled"))
+
+            # The host deals at once, without the 30-second wait for the guest.
+            self.bet(host)
+            host.locator('#bDeal').click()
+            host.wait_for_function("__bj.phase !== 'betting'", timeout=5000)
+            self.assertTrue(host.evaluate(PLAY_OUT))
+            guest.wait_for_function('__bj.NET.meIn === false && __bj.phase === "betting" && !__bj.busy', timeout=30000)
+            self.assertEqual(guest.evaluate('__bj.P.bank'), start)
+            self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start)
+            self.assertTrue(host.evaluate(f'!{guest_seat}.gone && !{guest_seat}.away'))
+
+            # The host sits out; the guest comes back in and is dealt alone.
+            host.locator('#bSit').click()
+            guest.wait_for_function('__bj.PLS.find(p => p.id === "host").sitOut === true')
+            guest.locator('#bDeal').click()
+            host.wait_for_function(f'{guest_seat}.sitOut === false')
+            rn = host.evaluate('__bj.NET.rn')
+            host_bank = host.evaluate('__bj.P.bank')
+            self.bet(guest)
+            guest.locator('#bDeal').click()
+            host.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=5000)
+            guest.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=10000)
+            self.assertTrue(guest.evaluate(PLAY_OUT))
+            host.wait_for_function('__bj.phase === "betting" && !__bj.busy', timeout=30000)
+            self.assertEqual(host.evaluate('__bj.P.bank'), host_bank)
+            self.assertTrue(guest.evaluate('__bj.NET.meIn'))
+
+            # With everyone sitting out, nobody is dealt in.
+            guest.locator('#bSit').click()
+            host.wait_for_function(f'{guest_seat}.sitOut === true')
+            host.wait_for_timeout(2000)
+            self.assertEqual(host.evaluate('__bj.NET.rn'), rn + 1)
+            self.assertEqual(host.evaluate('__bj.phase'), 'betting')
+
+            # The host comes back in and deals again.
+            host.locator('#bDeal').click()
+            self.bet(host)
+            host.locator('#bDeal').click()
+            host.wait_for_function(f'__bj.NET.rn === {rn + 2}', timeout=5000)
+            self.assertTrue(host.evaluate(PLAY_OUT))
+            browser.close()
+
+    def test_sit_out_during_a_hand_starts_with_the_next_one(self):
+        with sync_playwright() as playwright:
+            browser, host, guest = self.open_table(playwright)
+            guest_seat = '__bj.PLS.find(p => p.kind === "net")'
+            self.bet(host)
+            host.locator('#bDeal').click()
+            self.bet(guest)
+            guest.locator('#bDeal').click()
+            guest.wait_for_function("__bj.phase !== 'betting'", timeout=10000)
+            self.assertEqual(guest.evaluate("document.querySelector('#bSit').textContent"), 'Sit out next hand')
+            guest.locator('#bSit').click()
+            host.wait_for_function(f'{guest_seat}.sitOut === true')
+            # still in this hand: the guest plays it out
+            for page in [guest, host]:
+                page.evaluate(f'() => {{ window.__done = null; ({PLAY_OUT})().then(v => window.__done = v); }}')
+            for page in [guest, host]:
+                page.wait_for_function('window.__done !== null', timeout=60000)
+                self.assertTrue(page.evaluate('window.__done'))
+            self.assertTrue(guest.evaluate('__bj.NET.meIn'))
+            guest.wait_for_function('__bj.phase === "betting" && !__bj.busy', timeout=30000)
+            self.assertEqual(guest.evaluate("document.querySelector('#bDeal').textContent"), 'Deal me in')
+            rn = host.evaluate('__bj.NET.rn')
+            self.bet(host)
+            host.locator('#bDeal').click()
+            host.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=5000)
+            self.assertTrue(host.evaluate(PLAY_OUT))
+            browser.close()
