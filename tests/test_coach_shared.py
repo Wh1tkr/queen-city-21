@@ -77,6 +77,41 @@ class SharedTableCoachTests(unittest.TestCase):
             self.assertGreater(turns, 0)
             browser.close()
 
+    def test_no_training_room_during_a_shared_hand(self):
+        with sync_playwright() as playwright:
+            browser = playwright.webkit.launch()
+            context = browser.new_context()
+            context.add_init_script(BLOCK_PEER)
+            context.route('**/*', relay_room())
+            host, guest = context.new_page(), context.new_page()
+            for page in [host, guest]:
+                page.goto('https://table.test')
+                page.locator('#hFriends').click()
+                page.evaluate('__bj.P.set.speed = 4')
+            host.locator('#mpTab [data-tab="host"]').click()
+            host.locator('#bHost').click()
+            host.wait_for_function('__bj.NET.host')
+            guest.locator('#oCode').fill(host.evaluate('__bj.NET.code'))
+            guest.locator('#bJoin').click()
+            guest.wait_for_function('__bj.NET.client && __bj.NET.sitOk')
+            host.wait_for_function('__bj.PLS.filter(p => p.kind === "net").length === 1')
+            for page in [host, guest]:
+                page.evaluate("document.querySelector('#m-play').classList.remove('open')")
+                bet(page)
+            # Once dealt in, the guest can't open the Training room.
+            guest.locator('#bDeal').click()
+            guest.wait_for_function('__bj.NET.readyMe')
+            guest.evaluate("document.querySelector('#bTrain').click()")
+            self.assertTrue(guest.evaluate("document.querySelector('#train').hidden"))
+            # And a Training room left open (opened just before) closes when the hand starts.
+            guest.evaluate("document.querySelector('#app').hidden = true; document.querySelector('#train').hidden = false")
+            host.locator('#bDeal').click()
+            guest.wait_for_function("__bj.phase !== 'betting'", timeout=40000)
+            guest.wait_for_function("document.querySelector('#train').hidden && !document.querySelector('#app').hidden")
+            seen = guest.evaluate(WRONG_PLAY)
+            self.assertTrue(guest.evaluate("document.querySelector('#train').hidden"))
+            browser.close()
+
     def test_solo_table_keeps_the_coach(self):
         with sync_playwright() as playwright:
             browser = playwright.webkit.launch()

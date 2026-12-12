@@ -1169,7 +1169,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 667b5fc1e3d7';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · a330a035b796';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2709,6 +2709,8 @@ $('#tableGlance').onclick=()=>{openM('m-glance');renderTableGlance()};
 $('#glanceSettings').onclick=()=>{$('#m-glance').classList.remove('open');openM('m-set')};
 $('#glanceJournal').onclick=()=>{$('#m-glance').classList.remove('open');openJournal()};
 function ui(wait){
+ /* no strategy chart or drills in the middle of a hand: a hand that starts (a shared table deals on its own) closes the Training room */
+ if(phase!=='betting'&&!$('#train').hidden)closeTrain();
  if($('#m-menu').classList.contains('open'))menuUI();
  $('#splitLabel').hidden=phase!=='player'||hands.length<2;
  if(!$('#splitLabel').hidden)$('#splitLabel').textContent='Hand '+(active+1)+' of '+hands.length+' · '+fm(hands[active].bet);
@@ -4077,8 +4079,9 @@ $('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.qu
  if(b.id==='cCheck'){const real=c.cards.reduce((a,x)=>a+hilo(x),0);P.train.cd.n++;if(real===c.guess)P.train.cd.ok++;snd(real===c.guess?'good':'bad');save();c.state='res';return rCount()}
  if(b.id==='cAgain')return countStart()};
 $('#tTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;clearTimeout(TR.cnt.timer);TR.cnt.state='idle';TR.tab=b.dataset.tab;TR.view=null;if(TR.tab==='lessons')TR.lesson=null;renderTrain()};
-$('#bTrain').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');hideMsg();$('#app').hidden=true;$('#train').hidden=false;TR.cnt.state='idle';TR.view=null;renderTrain()};
-$('#tBack').onclick=()=>{clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout();ui()};
+$('#bTrain').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');if(NET.on&&NET.readyMe)return toast('You’re dealt in to the next hand. Open the Training room between hands.');hideMsg();$('#app').hidden=true;$('#train').hidden=false;TR.cnt.state='idle';TR.view=null;renderTrain()};
+function closeTrain(){clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout()}
+$('#tBack').onclick=()=>{closeTrain();ui()};
 /* ---------- the table keeps score of your play and sends misses to the drill ---------- */
 function sessionStrategySummary(){
  return SESS.ok+' by the book out of '+SESS.dec+(SESS.dec===1?' decision':' decisions')+
