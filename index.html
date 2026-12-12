@@ -1169,7 +1169,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 2c6a31778e28';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · a330a035b796';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2626,7 +2626,7 @@ function gradeAction(h,action){
   cellRec(row,up,correct);
   if(!correct){const key=row+'-'+up;P.train.cost[key]=(P.train.cost[key]||0)+usd}
  }
- if(!correct&&P.set.coach)toast(ad.text+(usd==null?'':` · estimated cost ${fm(usd)}`)+coachWhy(h.cards,up,ad),'coach');
+ if(!correct&&coachOn())toast(ad.text+(usd==null?'':` · estimated cost ${fm(usd)}`)+coachWhy(h.cards,up,ad),'coach');
 }
 function gradeInsurance(take,h,bj){
  const recommended=!!P.set.count&&tcInt()>=3,correct=take===recommended;
@@ -2636,7 +2636,7 @@ function gradeInsurance(take,h,bj){
  const unseen=shoeSize()-pos+2,pTen=Math.max(0,TB.decks*16-tensSeen)/Math.max(1,unseen);
  const takeValue=h.bet/2*(3*pTen-1);
  recordDecision(correct,{ins:1,take,bj,usd:Math.max(0,recommended?takeValue:-takeValue)});
- if(!correct&&P.set.coach)toast(`${P.set.count?'Count play':'Basic strategy'}: ${recommended?'take':'decline'} ${bj?'even money':'insurance'}.`);
+ if(!correct&&coachOn())toast(`${P.set.count?'Count play':'Basic strategy'}: ${recommended?'take':'decline'} ${bj?'even money':'insurance'}.`);
 }
 async function act(a){if(busy||phase!=='player')return;const h=hands[active],av=avail(h);if(!av[a]){const w=whyNot(a,h);if(w)toast(w);return}
  busy=true;ui();hideMsg();
@@ -2709,10 +2709,12 @@ $('#tableGlance').onclick=()=>{openM('m-glance');renderTableGlance()};
 $('#glanceSettings').onclick=()=>{$('#m-glance').classList.remove('open');openM('m-set')};
 $('#glanceJournal').onclick=()=>{$('#m-glance').classList.remove('open');openJournal()};
 function ui(wait){
+ /* no strategy chart or drills in the middle of a hand: a hand that starts (a shared table deals on its own) closes the Training room */
+ if(phase!=='betting'&&!$('#train').hidden)closeTrain();
  if($('#m-menu').classList.contains('open'))menuUI();
  $('#splitLabel').hidden=phase!=='player'||hands.length<2;
  if(!$('#splitLabel').hidden)$('#splitLabel').textContent='Hand '+(active+1)+' of '+hands.length+' · '+fm(hands[active].bet);
- $('#bHint').hidden=phase!=='player'||P.set.sig;$('#journalLast').disabled=!journal.length;
+ $('#bHint').hidden=phase!=='player'||P.set.sig||NET.on;$('#bHint2').hidden=NET.on;$('#journalLast').disabled=!journal.length;
 const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??P.bank);
  $('#betv').textContent=fm(phase==='betting'||!hands.length&&phase==='dealing'?sum(bets):(ME.ezStake||0)+hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+ins+side.ll+side.bu+side.tri);/* while the shuffle plays the wager is still staged, so the readout matches the felt */
  const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':phase==='ez'?'ez':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));DE.dataset.g=g;
@@ -2775,7 +2777,9 @@ function openBuy(){const left=buyLeft();$('#m-menu').classList.remove('open');
 $('#buyBtns').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b)return;$('#m-buy').classList.remove('open');buyChips(+b.dataset.buy)};
 $('#bBuy').onclick=()=>buyChips();$('#bBuyMenu').onclick=openBuy;
 $$('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
-$('#bHint').onclick=()=>{const h=hands[active];if(phase!=='player'||!h)return;const ad=advise(h);toast(ad.text+coachWhy(h.cards,cv(dealer.cards[0]),ad),'coach')};
+/* no coach at a table shared with friends: nobody there gets hints (solo and computer-player tables keep them) */
+function coachOn(){return!!P.set.coach&&!NET.on}
+$('#bHint').onclick=()=>{const h=hands[active];if(NET.on||phase!=='player'||!h)return;const ad=advise(h);toast(ad.text+coachWhy(h.cards,cv(dealer.cards[0]),ad),'coach')};
 /* the coach says why, in the same words the training room uses (count plays are about the count, not the chart) */
 function coachWhy(cs,up,ad){if(ad.b!==ad.basic)return'. Why: the count changes the best play here.';try{const w=why(cs,up,ad.b);return w?'. Why: '+w:''}catch(e){return''}}
 $('#bInsY').onclick=()=>insurance(true);$('#bInsN').onclick=()=>insurance(false);
@@ -2806,7 +2810,7 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
 function openM(id){const m=$('#'+id);
  if(id==='m-set'){$('#oTable').innerHTML=Object.entries(TABLES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');$('#oTable').value=P.set.table;syncCustom();
   for(const[i,k]of Object.entries({oEz:'ezBust',oSig:'sig',oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
-  const lock=phase!=='betting'||NET.on;$('#oTable').disabled=$('#oSide').disabled=lock;$$('#customBox select').forEach(x=>x.disabled=lock);$('#setNote').textContent=NET.on?'At a shared table the host’s table rules apply. Leave the table to change them.':lock?'Table and side bet settings unlock when this hand is over.':'Your table is saved when you leave, shoe and count included. It starts fresh only when you shuffle a new shoe, change tables, or reset.';$('#bReset').textContent='Reset bankroll and stats'}
+  const lock=phase!=='betting'||NET.on;$('#oTable').disabled=$('#oSide').disabled=lock;$$('#customBox select').forEach(x=>x.disabled=lock);$('#oCoach').disabled=NET.on;$('#setNote').textContent=NET.on?'At a shared table the host’s table rules apply and the strategy coach is off for everyone. Leave the table to change them.':lock?'Table and side bet settings unlock when this hand is over.':'Your table is saved when you leave, shoe and count included. It starts fresh only when you shuffle a new shoe, change tables, or reset.';$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
  if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches()}
@@ -4075,8 +4079,9 @@ $('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.qu
  if(b.id==='cCheck'){const real=c.cards.reduce((a,x)=>a+hilo(x),0);P.train.cd.n++;if(real===c.guess)P.train.cd.ok++;snd(real===c.guess?'good':'bad');save();c.state='res';return rCount()}
  if(b.id==='cAgain')return countStart()};
 $('#tTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;clearTimeout(TR.cnt.timer);TR.cnt.state='idle';TR.tab=b.dataset.tab;TR.view=null;if(TR.tab==='lessons')TR.lesson=null;renderTrain()};
-$('#bTrain').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');hideMsg();$('#app').hidden=true;$('#train').hidden=false;TR.cnt.state='idle';TR.view=null;renderTrain()};
-$('#tBack').onclick=()=>{clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout();ui()};
+$('#bTrain').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betting'||busy)return toast('Finish this hand first.');if(NET.on&&NET.readyMe)return toast('You’re dealt in to the next hand. Open the Training room between hands.');hideMsg();$('#app').hidden=true;$('#train').hidden=false;TR.cnt.state='idle';TR.view=null;renderTrain()};
+function closeTrain(){clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout()}
+$('#tBack').onclick=()=>{closeTrain();ui()};
 /* ---------- the table keeps score of your play and sends misses to the drill ---------- */
 function sessionStrategySummary(){
  return SESS.ok+' by the book out of '+SESS.dec+(SESS.dec===1?' decision':' decisions')+
