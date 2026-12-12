@@ -472,7 +472,7 @@ html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;mar
 /* Personal result stays on the felt through betting, without taking space from the controls. */
 #roundResult{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:94%;padding:7px 14px;border:1px solid #ab9968;border-radius:8px;background:#14271ff5;text-align:center;pointer-events:none;box-shadow:0 3px 12px #03171080}
 #roundResult strong{display:block;color:#f5e9cb;font:700 clamp(18px,4.6vw,28px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
-#roundResult[data-outcome=win] strong{color:#d5edbc}
+#roundResult[data-outcome=win] strong{color:#d5edbc;text-shadow:0 0 18px #9fd27a40}
 #roundResult[data-outcome=loss] strong{color:#ffd0bf}
 #roundResult small{display:block;margin-top:3px;color:#dfdccd;font:550 11px/1.25 system-ui}
 .mid:has(#roundResult:not([hidden])) .table-imprint{opacity:.12}
@@ -848,11 +848,15 @@ html[data-g=bet] .mid:has(#roundResult:not([hidden])) .table-imprint,
 html[data-g=bet] #my-stack{display:none}
 html.narrow[data-g=bet] .mid:has(#roundResult:not([hidden])){
  display:grid;grid-template: minmax(0,5fr) auto minmax(0,3fr) / minmax(0,1fr);justify-items:center}
-html.narrow[data-g=bet] #app #roundResult:not([hidden]){
- grid-row:2;position:static;transform:none;width:fit-content;max-width:96%;padding:.5rem clamp(12px,4vw,22px);
+html.narrow[data-g=bet] #app #roundResult:not([hidden]){grid-row:2;position:static;transform:none;width:fit-content}
+/* The result is announced once, at full size, the moment the round settles. When the cards clear it keeps that size and
+   glides to its resting place (glideResult), so it never looks like a second, bigger announcement. */
+html.narrow #app #roundResult{max-width:96%;padding:.5rem clamp(12px,4vw,22px);
  border-color:#ddc89499;background:linear-gradient(90deg,transparent,#112d22f5 13% 87%,transparent)}
-html.narrow[data-g=bet] #roundResult strong{font-size:clamp(1.5rem,6.5vw,2rem);line-height:1.1}
-html.narrow[data-g=bet] #roundResult small{font-size:.8125rem;line-height:1.35}
+html.narrow #roundResult strong{font-size:clamp(1.5rem,6.5vw,2rem);line-height:1.1}
+html.narrow #roundResult small{font-size:.8125rem;line-height:1.35;text-wrap:balance}
+html.narrow.shortm #roundResult strong{font-size:clamp(1.25rem,5.4vw,1.6rem)}/* short phones: one smaller size in every phase */
+html.narrow.shortm #roundResult small{font-size:.75rem}
 html.narrow[data-g=bet] #table:has(#roundResult:not([hidden])) #seats .hand:has(>.cards:empty){
  height:0;margin:0}
 html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
@@ -1169,7 +1173,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · a330a035b796';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · e0e44a75611a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2483,9 +2487,15 @@ function showRoundResult(net,entry,blackjack){
  const result=$('#roundResult'),verdict=roundVerdict(entry,blackjack);
  result.dataset.outcome=net>0?'win':net<0?'loss':'even';
  result.querySelector('strong').textContent=net>0?'You won '+fm(net):net<0?'You lost '+fm(-net):'Broke even · '+fm(0);
- result.querySelector('small').textContent=entry&&(entry.ll||entry.bu||entry.tri||entry.ezStake||entry.insurance)?verdict+' · '+receipt(entry):verdict;
- result.hidden=false;
+ const line=entry&&(entry.ll||entry.bu||entry.tri||entry.ezStake||entry.insurance)?verdict+' · '+receipt(entry):verdict;
+ result.querySelector('small').textContent=line.split(' · ').map(x=>x.replace(/ /g,'\u00a0')).join('\u00a0· ');/* wrap only after a dot, between items, never inside "Buster −$5" */
+ const fresh=result.hidden;result.hidden=false;
+ if(fresh&&!reduced&&result.animate)result.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
+/* Slide the result from where it was to wherever a layout change put it, instead of letting it jump. */
+function glideResult(change){const e=$('#roundResult');if(e.hidden||reduced||!e.animate)return change();const a=e.getBoundingClientRect();change();
+ requestAnimationFrame(()=>{if(e.hidden)return;const b=e.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2,dy=a.top+a.height/2-b.top-b.height/2;
+  if(Math.hypot(dx,dy)>=1&&Math.abs(dy)<240)e.animate([{translate:dx+'px '+dy+'px'},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})})}
 /* Book the settled round in one step, with no animation: stats, the shoe report, hand history, hand sharing and the saved
    table all record the result here, before a single chip moves. The payout animation that follows only shows money that
    is already saved, so closing the app at any point can never lose or repeat a payout. */
@@ -2717,7 +2727,7 @@ function ui(wait){
  $('#bHint').hidden=phase!=='player'||P.set.sig||NET.on;$('#bHint2').hidden=NET.on;$('#journalLast').disabled=!journal.length;
 const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??P.bank);
  $('#betv').textContent=fm(phase==='betting'||!hands.length&&phase==='dealing'?sum(bets):(ME.ezStake||0)+hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+ins+side.ll+side.bu+side.tri);/* while the shuffle plays the wager is still staged, so the readout matches the felt */
- const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':phase==='ez'?'ez':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));DE.dataset.g=g;
+ const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':phase==='ez'?'ez':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));if(DE.dataset.g!==g)glideResult(()=>DE.dataset.g=g);
  if(wait!==undefined)$('#waitTxt').textContent=wait||' ';
  $('#table').classList.toggle('noside',!P.set.side);
  if(g==='bet'){const k=P.set.side?target:'main';$$('#rack .chip').forEach(b=>{b.disabled=busy||NET.readyMe||NET.sitOut||P.bank+sum(bets)<TB.min||P.bank<+b.dataset.v||bets[k]+ +b.dataset.v>cap(k);const n=purse[DEN.indexOf(+b.dataset.v)+2];b.dataset.n=Math.min(4,Math.max(0,n-1));b.title=n+' in your stack'+(!n&&!b.disabled?' · dealer can make change':'')});
