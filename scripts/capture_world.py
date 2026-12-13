@@ -86,6 +86,39 @@ def world_snapshot(page):
     return snapshot
 
 
+def table_luminance(page, png, bounds=None):
+    """Read screenshot pixels without changing the game's renderer or sources."""
+    bounds = bounds or page.locator("#tableScene").bounding_box()
+    assert bounds, "The rendered table has no visible bounds"
+    return page.evaluate("""async ({data,bounds,viewport}) => {
+        const img = new Image();
+        img.src = data;
+        await img.decode();
+        const sx=img.width/viewport.width, sy=img.height/viewport.height;
+        const x=Math.max(0,Math.floor((bounds.x+bounds.width*.3)*sx));
+        const y=Math.max(0,Math.floor((bounds.y+bounds.height*.4)*sy));
+        const width=Math.min(img.width-x,Math.floor(bounds.width*.4*sx));
+        const height=Math.min(img.height-y,Math.floor(bounds.height*.2*sy));
+        const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(img,x,y,width,height,0,0,width,height);
+        const pixels=ctx.getImageData(0,0,width,height).data;
+        let sum=0,lit=0;
+        for(let i=0;i<pixels.length;i+=4){
+            const l=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];
+            sum+=l;if(l>8)lit++;
+        }
+        return {mean:+(sum/(width*height)).toFixed(3),fraction_above_8:+(lit/(width*height)).toFixed(4),region:{x,y,width,height}};
+    }""", {"data":"data:image/png;base64,"+base64.b64encode(png).decode(),"bounds":bounds,"viewport":page.viewport_size})
+
+
+def require_lit_table(luminance):
+    # Candidate01's broken reflection probe yielded mean2.26 and fraction.034;
+    # the unchanged baseline was mean40.19 and fraction.997. Keep a wide margin.
+    assert luminance["mean"] >= 4 and luminance["fraction_above_8"] >= .1, \
+        f"The actual rendered table is nearly black: {luminance}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -136,12 +169,15 @@ def main():
             page.locator("#hPlay").click()
             settle_world(page)
             shot = args.output / f"{args.label}-{name}-seated.png"
-            page.screenshot(path=shot)
+            png = page.screenshot(path=shot)
             current = world_snapshot(page)
+            current["luminance"] = table_luminance(page, png)
             current.update({"profile":profile,"initial_scene_seconds":round(time.monotonic()-started,3),"seated_screenshot":str(shot)})
             current.update({"page_errors":errors,"console":warnings,"failed_local_responses":failed})
             metadata["profiles"][name] = current
             (args.output / f"{args.label}-metadata.json").write_text(json.dumps(metadata, indent=2)+"\n")
+            if args.world == "casino":
+                require_lit_table(current["luminance"])
             print(json.dumps({"profile":name,"stage":"seated","stats":current["stats"],"errors":errors,"console":warnings,"shot":str(shot)}),flush=True)
             if args.orbit and name == "desktop":
                 page.evaluate("QC21Scene.setExplore(true); QC21Scene.orbitBy(32,-18); QC21Scene.zoomBy(1.18)")

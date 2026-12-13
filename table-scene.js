@@ -725,6 +725,7 @@
     const wide=width>height*1.12;
     const land=document.documentElement.classList.contains('land');
     const casinoWide=worldIndex===0&&wide&&!land;
+    const casinoPortrait=worldIndex===0&&!wide&&!land;
     const shortWide=land&&width-184>=height*1.12;
     const home=wide&&!land&&!casinoWide?16.8:15;
     if(distance===homeDistance)distance=home;
@@ -732,7 +733,7 @@
     camera.clearViewOffset();camera.fov=shortWide?33:casinoWide?45:wide?39:45;camera.updateProjectionMatrix();
     camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
-    const seatedPitch=Math.max(.22,pitch-(casinoWide?.17:0));
+    const seatedPitch=Math.max(.22,pitch-(casinoWide?.17:casinoPortrait?.09:0));
     camera.position.setFromSphericalCoords(distance,Math.PI/2-seatedPitch,yaw).add(target);
     camera.lookAt(target);
     camera.updateMatrixWorld();requestPaint();
@@ -1816,7 +1817,7 @@
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
         renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
-        renderer.domElement.addEventListener('webglcontextrestored',()=>{if(disposed||generation!==epoch)return;mounted=true;shadowDirty=true;rendered=false;paint()});
+        renderer.domElement.addEventListener('webglcontextrestored',()=>{if(disposed||generation!==epoch)return;mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint()});
         host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);paint();
         if(!mounted)return false;
         resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);

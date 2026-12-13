@@ -5,6 +5,7 @@ Uses the existing gameplay test helpers and saves render evidence separately.
 The browser uses software rendering; this is not a physical-device FPS test.
 """
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -13,7 +14,8 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from capture_world import PROFILES, local_route, settle_world, source_hashes, world_snapshot
+from capture_world import (PROFILES, local_route, require_lit_table, settle_world,
+                           source_hashes, table_luminance, world_snapshot)
 
 
 def main():
@@ -71,10 +73,13 @@ def main():
                 row = {"label":label, **world_snapshot(page)}
                 if screenshot:
                     path = args.output / f"{args.label}-{profile_name}-{label}.png"
-                    page.screenshot(path=path)
+                    png = page.screenshot(path=path)
                     row["screenshot"] = str(path)
+                    row["luminance"] = table_luminance(page, png)
                 current["observations"].append(row)
                 save_result()
+                if screenshot and row["world"] == "casino":
+                    require_lit_table(row["luminance"])
                 print(json.dumps({"profile":profile_name,"label":label,"stats":row["stats"],"webgl_errors":row["graphics"]["errors"]}), flush=True)
                 return row
 
@@ -88,11 +93,13 @@ def main():
                 page.goto("http://table.test", wait_until="domcontentloaded")
                 wait_for_game(page)
                 page.locator("#hPlay").click()
-                observe("fresh")
+                observe("fresh", screenshot=True)
                 # Player 8+8, dealer 9+7. Split draws 5 and 6; dealer then draws 5.
                 print(json.dumps({"profile":profile_name,"step":"stage deterministic hand"}), flush=True)
                 case.stage_hand(page, ["8S", "9D", "8H", "7C", "5S", "6H", "5C"])
                 print(json.dumps({"profile":profile_name,"step":"fixture reloaded"}), flush=True)
+                assert page.evaluate("__bj.bets.main === 25 && __bj.P.bank === 975"), "The real $25 chip target did not place the intended wager"
+                current["physical_chip_wager"] = {"chip":25,"main_bet":25,"bank_after":975}
                 settle_world(page)
                 page.locator("#bDeal").click()
                 print(json.dumps({"profile":profile_name,"step":"deal clicked"}), flush=True)
@@ -102,6 +109,28 @@ def main():
                 observe("active-hand", screenshot=True)
 
                 if profile_name == "desktop":
+                    # Operate the visible UI before programmatic comparison views.
+                    home_pose = page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+                    case.explore(page)
+                    page.mouse.move(profile["width"]*.48,profile["height"]*.4)
+                    page.mouse.down()
+                    page.mouse.move(profile["width"]*.64,profile["height"]*.4,steps=5)
+                    page.mouse.up()
+                    observe("ui-camera-drag")
+                    drag_pose = page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+                    assert sum(abs(a[k]-b[k]) for a,b in zip(home_pose,drag_pose) for k in ("x","y")) > 1, "Visible camera drag did not move the view"
+                    page.locator("#sceneZoomIn").click()
+                    observe("ui-camera-zoom")
+                    zoom_pose = page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+                    assert sum(abs(a[k]-b[k]) for a,b in zip(drag_pose,zoom_pose) for k in ("x","y")) > .1, "Visible zoom control did not move the view"
+                    page.locator("#sceneResetView").click()
+                    observe("ui-camera-reset")
+                    reset_pose = page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+                    assert all(abs(a[k]-b[k]) < .1 for a,b in zip(home_pose,reset_pose) for k in ("x","y")), "Visible reset control did not return to the seat"
+                    page.locator("#sceneBackToPlay").click()
+                    expect(page.locator("#sceneExploreControls")).to_be_hidden()
+                    assert state() == before, "Camera UI changed the active hand"
+                    current["camera_ui"] = {"home":home_pose,"drag":drag_pose,"zoom":zoom_pose,"reset":reset_pose}
                     for label, yaw in (("orbit-left", -90), ("orbit-right", 90), ("orbit-rear", 180)):
                         page.evaluate("yaw => {QC21Scene.setExplore(true); QC21Scene.resetView(); QC21Scene.orbitBy(yaw,-18); QC21Scene.zoomBy(1.18)}", yaw)
                         observe(label, screenshot=True)
@@ -135,7 +164,7 @@ def main():
                 current["remount_texture_counts"] = remount_counts
                 assert len(set(remount_counts)) == 1, f"Remount texture counts changed: {remount_counts}"
                 page.locator("#studioDone").click()
-                observe("returned-to-hand")
+                observe("returned-to-hand", screenshot=True)
                 case.assert_active_eights(page)
                 assert state() == before
 
@@ -177,12 +206,54 @@ def main():
                 page.locator("#nextHand").click()
                 page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
                 assert page.evaluate("__bj.P.bank") == 950, "Clearing settled cards changed the bankroll"
-                observe("cleared-hand")
+                cleared = observe("cleared-hand", screenshot=True)
                 page.wait_for_timeout(500)
                 resting = page.evaluate("QC21Scene.stats.frames")
                 page.wait_for_timeout(500)
                 assert page.evaluate("QC21Scene.stats.frames") == resting, "Renderer did not stop at rest"
                 current["idle_frames"] = resting
+                if profile_name == "desktop":
+                    stable_state = state()
+                    supported = page.evaluate("""() => {
+                        const canvas=document.querySelector('#tableScene canvas');
+                        const extension=canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+                        if(!extension)return false;
+                        window.__worldContextCheck={lost:false,restored:false,restore:()=>extension.restoreContext()};
+                        canvas.addEventListener('webglcontextlost',()=>{__worldContextCheck.lost=true},{once:true});
+                        canvas.addEventListener('webglcontextrestored',()=>{__worldContextCheck.restored=true},{once:true});
+                        extension.loseContext();
+                        return true;
+                    }""")
+                    current["context_restore"] = {"supported":supported}
+                    save_result()
+                    if supported:
+                        page.wait_for_function("window.__worldContextCheck.lost")
+                        current["context_restore"]["lost_state"] = page.evaluate("({ready:QC21Scene.ready,scene:document.querySelector('#tableScene').dataset.scene,bank:__bj.P.bank})")
+                        assert state() == stable_state, "Context loss changed gameplay"
+                        page.evaluate("__worldContextCheck.restore()")
+                        page.wait_for_function("window.__worldContextCheck.restored")
+                        restored = observe("context-restored", screenshot=True)
+                        assert state() == stable_state, "Context restore changed gameplay"
+                        current["context_restore"]["before_luminance"] = cleared["luminance"]
+                        current["context_restore"]["after_luminance"] = restored["luminance"]
+                        data = ["data:image/png;base64,"+base64.b64encode(Path(row["screenshot"]).read_bytes()).decode()
+                                for row in (cleared,restored)]
+                        current["context_restore"]["screenshot_delta"] = page.evaluate("""async data => {
+                            const images=await Promise.all(data.map(async src=>{const img=new Image();img.src=src;await img.decode();return img}));
+                            const canvas=document.createElement('canvas');canvas.width=images[0].width;canvas.height=images[0].height;
+                            const ctx=canvas.getContext('2d',{willReadFrequently:true});
+                            const pixels=images.map(img=>{ctx.drawImage(img,0,0);return ctx.getImageData(0,0,canvas.width,canvas.height).data});
+                            let sum=0,changed=0;
+                            for(let i=0;i<pixels[0].length;i+=4){
+                                let delta=0;for(let c=0;c<3;c++)delta+=Math.abs(pixels[0][i+c]-pixels[1][i+c]);
+                                sum+=delta;if(delta/3>8)changed++;
+                            }
+                            const count=canvas.width*canvas.height;
+                            return {mean_abs_error:+(sum/(count*3)).toFixed(3),fraction_changing_above_8:+(changed/count).toFixed(4)};
+                        }""", data)
+                        save_result()
+                        assert current["context_restore"]["screenshot_delta"]["mean_abs_error"] <= 2, \
+                            "Context restore visibly changed the unchanged scene: " + str(current["context_restore"]["screenshot_delta"])
                 assert not current["page_errors"] and not current["failed_local_responses"], "Page or asset errors"
                 assert not current["console"], "Console warnings/errors need review"
                 current["passed"] = True

@@ -92,3 +92,33 @@ jobs:
         env:
           QC21_SESSION_BROWSER: ${{ matrix.browser }}
         run: python scripts/run_browser_tests.py session
+
+      - name: Check actual Casino rendering (Chromium)
+        if: matrix.browser == 'chromium'
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as playwright:
+              executable = playwright.chromium.executable_path
+          output = Path(os.environ["RUNNER_TEMP"]) / "casino-render"
+          subprocess.run([
+              sys.executable, "scripts/capture_world.py",
+              "--root", str(Path.cwd()), "--output", str(output),
+              "--executable", executable, "--label", "ci-casino",
+              "--profiles", "desktop,phone",
+          ], check=True)
+          PY
+
+      - name: Save Casino render evidence
+        if: always() && matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: casino-render-chromium
+          path: ${{ runner.temp }}/casino-render/
+          if-no-files-found: warn
+          retention-days: 7
