@@ -283,3 +283,29 @@ class ReadyTests(unittest.TestCase):
             guest.wait_for_function(f'__bj.NET.rn === {rn + 1}', timeout=10000)
             self.assertEqual(guest.evaluate('__bj.ME.rb.main'), 50)
             browser.close()
+
+
+class CardStyleTests(unittest.TestCase):
+    open_table = SitOutTests.open_table
+    bet = staticmethod(SitOutTests.bet)
+
+    def test_each_player_keeps_their_own_card_style_at_a_shared_table(self):
+        with sync_playwright() as playwright:
+            browser, host, guest = self.open_table(playwright)
+            for page, deck in [(host, 'worn'), (guest, 'gold')]:
+                page.evaluate("__bj.openM('m-look')")
+                page.locator(f'#swDeck [data-v="{deck}"]').click()
+                page.evaluate("document.querySelector('#m-look').classList.remove('open')")
+            for page in [host, guest]:
+                self.bet(page)
+                page.locator('#bDeal').click()
+            host.wait_for_function("document.querySelectorAll('#table .card').length >= 4", timeout=30000)
+            guest.wait_for_function("document.querySelectorAll('#table .card').length >= 4", timeout=30000)
+            stock = "getComputedStyle(document.querySelector('#table .card .front')).backgroundImage"
+            self.assertEqual(host.evaluate('document.documentElement.dataset.deck'), 'worn')
+            self.assertEqual(guest.evaluate('document.documentElement.dataset.deck'), 'gold')
+            self.assertIn('worn-face', host.evaluate(stock))
+            self.assertIn('linen-stock', guest.evaluate(stock))
+            self.assertIn('worn-back', host.evaluate("document.querySelector('#table .card .back img').src"))
+            self.assertIn('gold-back', guest.evaluate("document.querySelector('#table .card .back img').src"))
+            browser.close()

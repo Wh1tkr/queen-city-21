@@ -90,7 +90,16 @@ html.land .dz,html.land #seats{position:relative;z-index:1}
 /* the hole card is tucked under the dealer's upcard, as on a real table, so the upcard is always in full view */
 .cards:has(>.card.down)>.card:first-child{z-index:3}
 .face{position:absolute;inset:0;border-radius:5.3% / 3.8%;box-shadow:0 .6px .4px #342f29a3,0 1.4px 1.8px #100f0e59,1px 3px 4px #090e0d38}
-.face.front{background:#f8f5ed url("cards/linen-stock.webp") center/100% 100% no-repeat;isolation:isolate}
+.face.front{background:var(--stock-c,#f8f5ed) var(--stock,url("cards/linen-stock.webp")) center/100% 100% no-repeat;isolation:isolate}
+/* Card styles: each deck sets these on <html> (and on its preview swatch), so the nearest one wins. */
+[data-deck]{--stock:url("cards/linen-stock.webp");--stock-c:#f8f5ed;--ink-op:1;--ink-blend:normal;--ink-filter:none;--eng-op:1;--d-cl:inline;--d-md:none;--eng-d:block;--gilt:none}
+[data-deck=worn]{--stock:url("cards/worn-face.webp");--stock-c:#eadfc4;--ink-op:.8;--ink-blend:multiply;--ink-filter:sepia(.2);--eng-op:.72}
+[data-deck=modern]{--stock:none;--stock-c:#fff;--d-cl:none;--d-md:inline;--eng-d:none}
+[data-deck=gold]{--gilt:block}
+.face.front>svg{mix-blend-mode:var(--ink-blend,normal);filter:var(--ink-filter,none)}.face .fld{opacity:var(--ink-op,1)}
+.face .cl{display:var(--d-cl,inline)}.face .md{display:var(--d-md,none)}
+.face.front::after{content:"";display:var(--gilt,none);position:absolute;inset:1.5% 2.1%;border:1.2px solid #b8913c;border-radius:4.6% / 3.3%;box-shadow:inset 0 0 0 1px #f3dc9a66;pointer-events:none}
+.mdi{font:800 66px Inter,system-ui,sans-serif;text-anchor:middle;letter-spacing:-2px}.mdi.ten{font-size:54px;letter-spacing:-5px}.mdc{font:800 120px Inter,system-ui,sans-serif;text-anchor:middle}
 .face svg,.face img{width:100%;height:100%;display:block}
 .ix{font:700 46px Georgia,'Times New Roman',serif;text-anchor:middle}.ix.ten{font-size:40px;letter-spacing:-4px}
 .fl{font:700 58px Cinzel,Georgia,serif;text-anchor:middle}
@@ -157,6 +166,7 @@ html[data-g=wait] #acc{display:none}
 .optc{padding:10px 0;border-bottom:1px solid #ffffff14}.optc>span{display:block;margin-bottom:8px}
 .sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .swb{width:42px;height:42px;border-radius:50%;border:2px solid #ffffff44;background:var(--c);cursor:pointer;padding:0;flex:none;background-size:cover;background-position:center}.swb.cb{border-radius:6px;width:36px;height:50px}
+.swb.dk{width:64px;height:auto;border-radius:8px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit}.swb.dk .face{position:relative;display:block;width:52px;height:73px;overflow:hidden}.swb.dk small{font:600 11px/1.15 Inter,sans-serif;text-align:center}
 .swb.on{outline:3px solid #fff;outline-offset:2px}.swb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sw label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.sw input[type=color]{width:42px;height:42px;padding:0;border:2px solid #ffffff44;border-radius:50%;background:none;cursor:pointer}
 #m-look{background:#0005;align-items:flex-end;padding:0}#m-look .sheet{--st:16px;--sr:18px;--sl:18px;--sb:calc(16px + var(--ib));width:100%;max-width:560px;max-height:min(100% - var(--it) - 24px,58% + var(--ib));border-radius:16px 16px 0 0}#m-look .sheet>.row:last-child{border-radius:0}
@@ -459,7 +469,7 @@ html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;mar
 .front .ix{font:700 59px Georgia,'Times New Roman',serif;letter-spacing:-2px}.front .ix.ten{font-size:52px;letter-spacing:-4px}
 .face .engraving{position:absolute;left:18.8%;top:15%;width:62.4%;height:70%;display:none;background-image:url("cards/court-engraving.webp");background-size:400% 400%;background-position:var(--plate-x) var(--plate-y);mix-blend-mode:multiply;pointer-events:none}
 .face .engraving.ace{left:20%;top:17%;width:60%;height:66%}
-.deck-engraved .face .engraving{display:block}.deck-engraved .face .underprint{visibility:hidden}
+.deck-engraved .face .engraving{display:var(--eng-d,block);opacity:var(--eng-op,1)}.deck-engraved .face .underprint{visibility:hidden}
 .print .p2,.print .p3,.print .l3,.print .l2:last-child,.print .t-lim,.print.pp>path{display:none}
 #seats{position:relative}#seats .seat.on{background:transparent;box-shadow:none}
 #seats::after{content:'';position:absolute;pointer-events:none;left:0;top:0;width:var(--seat-w,0);height:var(--seat-h,0);transform:translate(var(--seat-x,0),var(--seat-y,0));border:1.5px solid var(--trim);border-radius:12px;box-sizing:border-box;box-shadow:0 0 16px 2px color-mix(in srgb,var(--trim) 40%,transparent),inset 0 0 12px color-mix(in srgb,var(--trim) 22%,transparent);opacity:0;transition:transform .2s ease,width .2s,height .2s,opacity .15s}
@@ -1058,6 +1068,7 @@ html.land .lobby-hero{background-position:center 75%}
  <div class="optc"><span>Felt</span><div class="sw" id="swFelt"></div></div>
  <div class="optc"><span>Armrest</span><div class="sw" id="swRail"></div></div>
  <p class="note" id="xRailNote" hidden>The Christmas table uses an oxblood armrest. Turn off Christmas decorations in Settings to see your selected color.</p>
+ <div class="optc"><span>Card style</span><div class="sw" id="swDeck"></div></div>
  <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div>
  <div class="optc"><span>Lettering</span><div class="sw" id="swTrim"></div></div>
  <div class="row" style="margin-top:14px"><button class="btn" id="bSurprise">Surprise me</button><button class="btn" id="bClassic">Classic look</button><button class="btn pri" data-close>Done</button></div>
@@ -1152,7 +1163,7 @@ function sideCostSay(){const m=edgeOf(TB.edge),o=openingEdges[TB.decks],c=e=>'$'
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
- set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=null;try{P=JSON.parse(localStorage.getItem('bj-cincy'))}catch(e){}
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
@@ -1173,7 +1184,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · e0e44a75611a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · e2885a0969d4';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1355,10 +1366,15 @@ function cardSVG(c){
  if(court)field=`<rect x="52" y="58" width="146" height="246" rx="3" fill="none" stroke="${ink}" stroke-width="2"/><text x="125" y="198" class="fl">${c.r}</text>${pip(125,109,44)}`;
  else if(c.r==='A')field=pip(125,181,94);
  else field=PIPS[c.r].map(([x,y])=>pip(x,y+6,48,y>176)).join('');
- return `<svg aria-hidden="true" viewBox="0 0 250 362" preserveAspectRatio="none" fill="${ink}"><g${court||ornate?' class="underprint"':''}>${field}</g>${index}<g transform="rotate(180 125 181)">${index}</g></svg>`
+ // Modern style: big corner indexes and one large center mark, readable when cards overlap on a phone.
+ const mi=`<g><text x="42" y="76" class="mdi${c.r==='10'?' ten':''}">${c.r}</text>${pip(42,110,44)}</g>`;
+ const mid=court?`<text x="125" y="226" class="mdc">${c.r}</text>`:pip(125,190,c.r==='A'?120:96);
+ return `<svg aria-hidden="true" viewBox="0 0 250 362" preserveAspectRatio="none" fill="${ink}"><g class="cl"><g class="fld${court||ornate?' underprint':''}">${field}</g>${index}<g transform="rotate(180 125 181)">${index}</g></g><g class="md">${mid}${mi}<g transform="rotate(180 125 181)">${mi}</g></g></svg>`
 }
 const BACK=`<svg viewBox="0 0 250 362">${BASE}<rect x="14" y="14" width="222" height="334" rx="10" fill="#842034"/><rect x="14" y="14" width="222" height="334" rx="10" fill="url(#lat)"/><ellipse cx="125" cy="181" rx="36" ry="21" fill="#802436" stroke="#e5cbaa" stroke-width="3"/><path d="m109 181 16-9 16 9-16 9z" fill="none" stroke="#e5cbaa" stroke-width="2"/></svg>`;
-const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp'};
+const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
+// Card styles. Picking one also picks its matching back; the back can still be changed after.
+const DECKS={classic:['Classic','red'],worn:['Old and worn','worn'],modern:['Modern','modern'],gold:['Black and gold','gold']};
 const backSrc=()=>BACKS[P.set.look.back]||BACKS.red;
 function cardEl(c,down){
  const d=document.createElement('div');d.className='card'+(down?' down':'');
@@ -1375,7 +1391,7 @@ function cardEl(c,down){
 }
 function preload(){
  const plate=new Image();plate.onload=()=>DE.classList.add('deck-engraved');plate.src='cards/court-engraving.webp';
- new Image().src='cards/linen-stock.webp';new Image().src=backSrc();new Image().src='img/chip-inlays.webp'
+ new Image().src='cards/linen-stock.webp';if(P.set.look.deck==='worn')new Image().src='cards/worn-face.webp';new Image().src=backSrc();new Image().src='img/chip-inlays.webp'
 }
 /* ---------- sound ---------- */
 let ac=null,mg=null,effectBus=null,woke=false;
@@ -3585,7 +3601,7 @@ document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.ope
 /* ---------- customize: name, felt, rail, card backs, lettering ---------- */
 const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#7d1f2e'],['Purple','#4b2a7a'],['Teal','#0f6f73'],['Charcoal','#2e3136']],
  RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
- TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green']];
+ TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
 /* Seasonal appearance follows the saved Christmas setting, December 1 through January 1. */
 function xmasSeason(){const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()===1)}
@@ -3627,17 +3643,18 @@ function xmasApply(){
 }
 $('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply();layout()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
-function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';
+function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';if(!DECKS[L.deck])L.deck='classic';DE.dataset.deck=L.deck;
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
  const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?57:57*14/nm.length)+'px';$('#menuName').textContent=nm||'Blackjack';
  $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`)}
 function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
  $('#swFelt').innerHTML=mk(FELTS,'felt')+`<label><input type="color" id="oFeltC" value="${L.felt}" aria-label="Any felt color">Any color</label>`;
+ $('#swDeck').innerHTML=Object.entries(DECKS).map(([k,[n]])=>`<button class="swb dk${L.deck===k?' on':''}" data-key="deck" data-v="${k}" data-deck="${k}" aria-label="${n}" aria-pressed="${L.deck===k}"><span class="face front">${cardSVG({r:'A',s:'H'})}</span><small>${n}</small></button>`).join('');
  $('#swRail').innerHTML=mk(RAILS,'rail');$('#swBack').innerHTML=mk(BACKN,'back',' cb');$('#swTrim').innerHTML=mk(TRIMS,'trim');
  $('#oFeltC').oninput=e=>{P.set.look.felt=e.target.value;applyLook();$$('#swFelt .swb').forEach(b=>b.classList.remove('on'));save()}}
-$('#m-look').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;P.set.look[b.dataset.key]=b.dataset.v;applyLook();drawSwatches();save()});
+$('#m-look').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;P.set.look[b.dataset.key]=b.dataset.v;if(b.dataset.key==='deck'){P.set.look.back=DECKS[b.dataset.v][1];new Image().src=backSrc()}applyLook();drawSwatches();save();$(`#m-look .swb[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`)?.focus()});
 $('#oName').oninput=e=>{P.set.name=e.target.value.slice(0,24);applyLook();save()};
-$('#bSurprise').onclick=()=>{const pick=a=>a[rnd(a.length)][1];P.set.look={felt:pick(FELTS),rail:pick(RAILS),back:pick(BACKN),trim:pick(TRIMS)};applyLook();drawSwatches();save()};
+$('#bSurprise').onclick=()=>{const pick=a=>a[rnd(a.length)][1];P.set.look={felt:pick(FELTS),rail:pick(RAILS),back:pick(BACKN),trim:pick(TRIMS),deck:pick(Object.keys(DECKS).map(k=>[0,k]))};applyLook();drawSwatches();save()};
 $('#bClassic').onclick=()=>{P.set.look={...DEF.set.look};applyLook();drawSwatches();save()};
 /* ================= TRAINING ROOM ================= */
 const TR={tab:'plan',view:null,lesson:null,step:0,hideChart:false,fill:null,cvd:{state:'idle',per:1},dk:{state:'idle'},cq:null,qIn:4,cnt:{state:'idle',cards:[],i:0,guess:0,timer:0,per:1}};
