@@ -6,8 +6,9 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 - Lucky Lucky, Buster Blackjack and TriLux opening wagers, with an optional post-deal EZ Bust offer in Settings
 - Play with friends: one phone hosts a table and friends join with a six-character code or an invite link
 - Training room: dealer-led lessons, a basic strategy drill, a Hi-Lo card counting drill and a strategy chart
-- A cinematic 3D table with physical rails, chip stacks, shoe and discard holder
-- Table Studio with a live 3D preview, 11 presets, saved designs, customizable materials, lights, chips and cards
+- Six immersive 3D worlds: Grand Casino, Astral Station, Everdawn Grove, Ocean Observatory, Ember Citadel, and Christmas Lodge
+- Physical table equipment, playing cards and wager chips, with camera orbit and zoom in Explore mode
+- Table Studio with a live 3D preview, world selection, 11 table-style presets, saved designs, customizable materials, lights, chips and cards
 - Portrait and landscape layouts
 
 Each player's bankroll, stats and settings are saved in their own browser.
@@ -24,7 +25,11 @@ The iPhone app bundles the table for offline solo play and can show your hand in
 
 ## Cinematic table and releases
 
-The locally bundled Three.js renderer supplies the table and dealer equipment. Cards, wagers, controls and accessible labels remain in the game DOM. Rendering follows the current inventory and appearance; it cannot deal cards or change bankrolls. It redraws on changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. **Table Studio → Your seat at the table** switches between Cinematic 3D and Classic overhead without resetting play.
+The locally bundled Three.js renderer supplies the worlds, table, dealer equipment, playing cards and wager-chip meshes. The game DOM remains authoritative for cards, wagers, controls and accessible labels. Rendering follows the current inventory, appearance and animations; it cannot deal cards or change bankrolls. It redraws when the scene changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. **Table Studio → Your seat at the table** switches between Cinematic 3D and Classic overhead without resetting play.
+
+**Explore** opens an interactive camera: drag to orbit, pinch or scroll to zoom, and use the zoom buttons or keyboard arrows/+/−. **Reset view** restores the camera, while **Back to play** returns to the playing position. Worlds can be changed during exploration without changing the current hand or bankroll. Table styles remain independently customizable, and saved designs retain their world.
+
+Christmas lights and decorations appear only in **Christmas Lodge**. Settings can turn off the additional decorations around the table; the lodge's tree and fireplace remain part of its surroundings. The calendar does not add Christmas decorations to other worlds.
 
 After changing the page or scene assets, run `python scripts/stamp_build.py`. This fingerprints the scene dependencies and refreshes the existing HTML build marker, so the between-hands updater also detects a change confined to external scene code or styles.
 
@@ -35,3 +40,4 @@ The public website is served from `gh-pages`. A merge to `main` alone does not p
 - Card faces: Vector Playing Cards by Byron Knoll (public domain)
 - Card, chip and shuffle sounds: Casino Audio by Kenney (CC0)
 - 3D renderer: Three.js r170 (MIT; license in `vendor/three-LICENSE.txt`)
+- Environment panoramas: AI-generated artwork created for this game; nearby architecture and interactive table objects are rendered in 3D

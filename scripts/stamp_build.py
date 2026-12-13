@@ -6,7 +6,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
-assets = ("table-scene.js", "table-scene.css", "vendor/three.module.min.js")
+assets = ("table-scene.js", "table-scene.css", "vendor/three.module.min.js", "img/world-environments.png", "img/casino-environment.png", "img/christmas-environment.png")
 fingerprint = hashlib.sha256()
 for name in assets:
     fingerprint.update(name.encode() + b"\0" + (root / name).read_bytes())

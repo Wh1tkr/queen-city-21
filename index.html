@@ -1183,7 +1183,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: a65a64dd0c7c52fa -->
+<!-- Scene assets: ad4f6bccbdf15736 -->
 <link rel="stylesheet" href="table-scene.css">
 <script src="table-scene.js" defer></script>
 </head>
@@ -1209,7 +1209,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
   <div class="lobby-actions">
    <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
    <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
-   <button id="hStudio" type="button" aria-label="Customize your table in Table Studio"><span class="studio-kicker">Table Studio · Signature collection</span><b>Customize Table</b><small><span class="studio-current" id="hStudioCurrent">House Classic</span> · Customize every detail</small><span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg></span></button>
+   <button id="hStudio" type="button" aria-label="Choose your 3D world in Table Studio"><span class="studio-kicker">Table Studio · Six immersive worlds</span><b>Choose your world</b><small><span class="studio-current" id="hStudioCurrent">House Classic</span> · Make it your own</small><span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg></span></button>
    <div class="lobby-paths">
     <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b><small>Host or join a table</small></button>
     <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small id="hTrainSub"></small><progress id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
@@ -1229,6 +1229,8 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 </div>
 <main id="app" aria-label="Blackjack table">
  <div id="tableScene" aria-hidden="true"></div>
+ <button id="bExplore3D" type="button" aria-label="Explore the 3D table" title="Explore in 3D"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v11"/></svg><span>Explore</span></button>
+ <div id="sceneExploreControls" hidden aria-label="3D exploration controls"><p>Drag to orbit · Pinch or scroll to zoom</p><select id="sceneWorldPick" aria-label="World"></select><button id="sceneZoomOut" type="button" aria-label="Zoom out">−</button><button id="sceneZoomIn" type="button" aria-label="Zoom in">+</button><button id="sceneResetView" type="button">Reset view</button><button id="sceneBackToPlay" type="button">Back to play</button></div>
  <div class="scene-room" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="scene-signature" aria-hidden="true"><span>QUEEN CITY</span><b>21</b><small>BLACKJACK CLUB</small></div>
  <div id="studioAura" aria-hidden="true"></div>
@@ -1319,9 +1321,11 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
     <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
     <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c1">1</span><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span><span class="studio-chip c500">500</span><span class="studio-chip c1000">1K</span></div>
    </div></div>
+   <button id="studioExploreWorld" type="button">Explore this world <span aria-hidden="true">↗</span></button>
   </div>
   <div class="studio-controls" id="studioControls">
-   <nav class="studio-nav" aria-label="Customization sections"><button type="button" data-studio-jump="studioThemes" class="on">Themes</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
+   <nav class="studio-nav" aria-label="Customization sections"><button type="button" data-studio-jump="studioWorlds" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table style</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
+   <section class="studio-section" id="studioWorlds"><h3>Choose your world</h3><p>A different place to sit, play, and explore. Rotate the table, move closer, and look around.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
    <section class="studio-section" id="studioThemes"><div class="scene-view-option"><label for="sceneView">Your seat at the table</label><select id="sceneView"><option value="cinematic">Cinematic 3D</option><option value="classic">Classic overhead</option></select><p id="sceneViewNote">A sculpted table, raised rail and dimensional casino equipment.</p></div><h3>Signature collections</h3><p>Choose a signature look, then make it your own. Artwork is inspiration; the live preview reflects your selected materials.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
    <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
@@ -1330,7 +1334,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
     <div class="optc"><span>Armrest color</span><div class="sw" id="swRail"></div></div>
     <div class="studio-fields"><label class="studio-field">Custom rail color<input type="color" data-studio="rail"></label><label class="studio-field">Stitch color<input type="color" data-studio="stitchColor"></label></div>
     <label class="studio-check"><input type="checkbox" data-studio="stitch"> Visible rail stitching</label>
-    <p class="note" id="xRailNote" hidden>Seasonal decorations can override the rail color. Turn off Christmas decorations in Settings to see your selected color.</p>
+    <p class="note" id="xRailNote" hidden>Extra table decorations are enabled for Christmas Lodge. You can turn them off in Settings.</p>
    </section>
    <section class="studio-section" id="studioLights"><h3>Lighting &amp; atmosphere</h3><p>Paint the felt with ambient color and a soft illuminated perimeter.</p>
     <div class="studio-fields"><label class="studio-field">Lighting scene<select data-studio="lighting"><option value="off">Natural</option><option value="edge">Edge glow</option><option value="spot">Spotlight</option><option value="orbit">Dual-zone glow</option></select></label>
@@ -1405,7 +1409,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
- <label class="opt" id="optXmas" hidden>Christmas decorations (through January 1)<input type="checkbox" id="oXmas"></label>
+ <label class="opt" id="optXmas" hidden>Extra Christmas table decorations<input type="checkbox" id="oXmas"></label>
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
  <label class="opt">Offer EZ Bust after a dealer 2–6<input type="checkbox" id="oEz"></label>
  <label class="opt">Offer Lucky Lucky, Buster and TriLux<input type="checkbox" id="oSide"></label>
@@ -1471,7 +1475,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · b3a4bdef7e0a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 08a0409acfee';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3017,7 +3021,7 @@ function renderTableGlance(){
   else badge.textContent=glance.badge;
   badge.dataset.value=glance.badge;
  }
- button.querySelector('b').textContent=glance.title;button.querySelector('small').textContent=glance.detail;
+ button.querySelector('b').textContent=glance.title;button.querySelector('small').textContent=glance.detail.replace(' minimum',' min');
  button.setAttribute('aria-label',glance.title+'. '+glance.detail+'. Open table details');
  if($('#m-glance').classList.contains('open')){
   $('#glanceTitle').textContent=glance.title;$('#glanceDetail').textContent=glance.detail;
@@ -3904,7 +3908,6 @@ const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#
  TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
 /* Seasonal appearance follows the saved Christmas setting, December 1 through January 1. */
-function xmasSeason(){const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()===1)}
 // Each photographed lamp hangs at a different point in its cell. Light only the glass.
 const holidayGlass=[
  ['48% 52%','#ff6037'],['29% 57%','#ffb74a'],['31% 67%','#89ed61'],['26% 61%','#647fff'],['45% 54%','#ffe5b0'],
@@ -3935,20 +3938,29 @@ if(window.ResizeObserver){
  lightStrands.forEach(strand=>observer.observe(strand));
 }
 function xmasApply(){
- const inSeason=xmasSeason(),active=inSeason&&P.set.xmas!==false;
+ const selected=P.set.look?.world==='christmas',active=selected&&P.set.xmas!==false;
  DE.classList.toggle('xmas',active);renderFloat();
  if(active)lightStrands.forEach(fitBulbs);
- $('#optXmas').hidden=!inSeason;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!active;
- const d=new Date();$('#xgreetT').textContent=d.getMonth()===0?'Happy New Year':d.getDate()>25?'Happy Holidays':'Merry Christmas';
+ $('#optXmas').hidden=!selected;$('#oXmas').checked=P.set.xmas!==false;$('#xRailNote').hidden=!active;
+ $('#xgreetT').textContent='Merry Christmas';
+ sceneSync();
 }
 $('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply();layout()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(P.set.look?.world==='christmas'&&P.set.xmas!==false))xmasApply()});
 
 /* Visual state is deliberately separate from play state. Only whitelisted local values reach CSS. */
 const STUDIO_DEN=[1,5,25,100,500,1000];
 const STUDIO_COLORS={1:'#ece8de',5:'#c62828',25:'#1f7a3a',100:'#24252a',500:'#5b2a86',1000:'#dfa225'};
-const STUDIO_DEFAULT={texture:'baize',railMaterial:'wood',lighting:'off',room:'classic',lightColor:'#e8c580',intensity:35,motion:false,reaction:false,stitch:false,stitchColor:'#bd9864',chipStyle:'photo',chipEdge:'classic',cardEdge:'classic',equipment:'classic',metal:'classic',font:'classic',mark:'bridge',buttons:'classic',chipColors:{...STUDIO_COLORS},theme:'classic'};
-const STUDIO_ENUM={texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
+const STUDIO_DEFAULT={world:'casino',texture:'baize',railMaterial:'wood',lighting:'off',room:'classic',lightColor:'#e8c580',intensity:35,motion:false,reaction:false,stitch:false,stitchColor:'#bd9864',chipStyle:'photo',chipEdge:'classic',cardEdge:'classic',equipment:'classic',metal:'classic',font:'classic',mark:'bridge',buttons:'classic',chipColors:{...STUDIO_COLORS},theme:'classic'};
+const STUDIO_ENUM={world:['casino','orbital','grove','abyss','volcanic','christmas'],texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
+const STUDIO_WORLDS=[
+ ['casino','Grand Casino','Walnut, leather & champagne light','♠',{felt:'#103e31',rail:'#262522',trim:'#e2c48a',texture:'baize',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#f0c681',intensity:45,stitch:true,stitchColor:'#c3a16e',chipStyle:'gilded',equipment:'brass',metal:'brass',buttons:'wood'}],
+ ['orbital','Astral Station','A seat above an alien horizon','✦',{felt:'#122c3b',rail:'#17202b',trim:'#9eddeb',texture:'baize',railMaterial:'metal',lighting:'edge',room:'midnight',lightColor:'#75d8ff',intensity:60,stitch:false,chipStyle:'obsidian',equipment:'chrome',metal:'chrome',buttons:'glass'}],
+ ['grove','Everdawn Grove','Ancient trees & luminous crystal','❖',{felt:'#193e30',rail:'#4a3424',trim:'#d8cd9a',texture:'velvet',railMaterial:'wood',lighting:'spot',room:'aurora',lightColor:'#a3e4af',intensity:45,stitch:true,stitchColor:'#9d9d68',chipStyle:'gilded',equipment:'brass',metal:'brass',buttons:'wood'}],
+ ['abyss','Ocean Observatory','Glass, coral & deep blue light','◈',{felt:'#103746',rail:'#18323d',trim:'#bae8e7',texture:'baize',railMaterial:'metal',lighting:'orbit',room:'ocean',lightColor:'#68cfe4',intensity:55,stitch:false,chipStyle:'ceramic',equipment:'chrome',metal:'chrome',buttons:'glass'}],
+ ['volcanic','Ember Citadel','Obsidian, copper & molten horizons','♦',{felt:'#39252a',rail:'#231b1d',trim:'#e2b085',texture:'velvet',railMaterial:'stone',lighting:'edge',room:'embers',lightColor:'#ff9c60',intensity:55,stitch:false,chipStyle:'gilded',equipment:'brass',metal:'copper',buttons:'metal'}],
+ ['christmas','Christmas Lodge','Evergreen, snow & festive lights','✧',{felt:'#173f31',rail:'#573827',trim:'#ecd299',texture:'velvet',railMaterial:'wood',lighting:'spot',room:'amber',lightColor:'#f2c57b',intensity:45,stitch:true,stitchColor:'#cfa867',chipStyle:'gilded',equipment:'brass',metal:'brass',buttons:'wood'}]
+];
 const STUDIO_ART={noir:'0% 0%',winter:'100% 0%',aurora:'0% 50%',private:'100% 50%',emerald:'0% 100%',ember:'100% 100%'};
 const STUDIO_MARK={bridge:'',spade:'♠',diamond:'♦',crown:'♛',star:'✦',none:''};
 const STUDIO_THEMES=[
@@ -3985,9 +3997,10 @@ function studioPrintColor(trim,cloth){const t=studioLuminance(trim),f=studioLumi
 function studioAlpha(n){return Math.round(Math.max(0,Math.min(1,n))*255).toString(16).padStart(2,'0')}
 function studioApply(){
  const L=P.set.look=studioNormalize(P.set.look),demo=$('#studioDemo');
+ const worldChanged=DE.dataset.world!==L.world;
  for(const el of [DE,demo]){
   if(!el)continue;
-  const attrs={studioFelt:L.texture,studioRail:L.railMaterial,studioLight:L.lighting,studioRoom:L.room,studioChips:L.chipStyle,studioChipEdge:L.chipEdge,studioCardEdge:L.cardEdge,studioEquipment:L.equipment,studioMetal:L.metal,studioFont:L.font,studioMark:L.mark,studioButtons:L.buttons,studioMotion:String(L.motion&&L.intensity>0&&L.lighting!=='off'),studioStitch:String(L.stitch),deck:L.deck};
+  const attrs={world:L.world,studioFelt:L.texture,studioRail:L.railMaterial,studioLight:L.lighting,studioRoom:L.room,studioChips:L.chipStyle,studioChipEdge:L.chipEdge,studioCardEdge:L.cardEdge,studioEquipment:L.equipment,studioMetal:L.metal,studioFont:L.font,studioMark:L.mark,studioButtons:L.buttons,studioMotion:String(L.motion&&L.intensity>0&&L.lighting!=='off'),studioStitch:String(L.stitch),deck:L.deck};
   for(const [k,v] of Object.entries(attrs))el.dataset[k]=v;
   el.dataset.studioActive=String(L.texture!=='baize'||L.railMaterial!=='wood'||L.lighting!=='off'||L.room!=='classic'||L.stitch||studioLuminance(L.felt)>.20||L.metal!=='classic');
   const vars={'--felt':L.felt,'--rail':L.rail,'--trim':L.trim,'--studio-felt-safe':studioSafeFelt(L.felt),'--studio-print-color':studioPrintColor(L.trim,studioSafeFelt(L.felt)),'--studio-button-ink':studioContrast(L.trim),'--studio-light-paint':L.lightColor+studioAlpha(L.intensity/100*.37),'--studio-glow-paint':L.lightColor+studioAlpha(L.intensity/100*.65),'--studio-glow-size':Math.round(5+L.intensity*.47)+'px','--studio-edge':L.intensity>0&&(L.lighting==='edge'||L.lighting==='orbit')?L.lightColor+studioAlpha(L.intensity/100*.9):L.trim+'77','--studio-stitch-color':L.stitchColor,'--cback':'url('+BACKS[L.back]+')'};
@@ -3999,7 +4012,11 @@ function studioApply(){
  $('#studioPrintName').textContent=name.toUpperCase();
  $('#studioPrintMark').textContent=(STUDIO_MARK[L.mark]?STUDIO_MARK[L.mark]+'  ·  ':'')+'BLACKJACK';
  const theme=STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
- $('#studioActive').textContent=theme;$('#hStudioCurrent').textContent=theme;
+ const world=STUDIO_WORLDS.find(w=>w[0]===L.world)?.[1]||'Grand Casino';
+ $('#studioActive').textContent=world+' · '+theme;$('#hStudioCurrent').textContent=world;
+ $('#sceneWorldPick').value=L.world;
+ $$('[data-studio-world]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioWorld===L.world)));
+ if(worldChanged)xmasApply();
  const art=STUDIO_ART[L.theme];for(const el of [$('#hStudio'),$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
  $('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  $('#studioIntensity').textContent=L.intensity+'%';
@@ -4029,13 +4046,21 @@ function studioRefresh(){
  $('#studioIntensity').textContent=L.intensity+'%';studioLibrary();
 }
 function studioChange(k,v,refresh=true){P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail'||k==='trim')$$((k==='rail'?'#swRail':'#swTrim')+' .swb').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}save()}
-function studioPreset(key){P.set.look=studioThemeLook(key);applyLook();drawSwatches();save()}
+function studioPreset(key){const world=P.set.look.world;P.set.look={...studioThemeLook(key),world};applyLook();drawSwatches();save()}
+function studioWorldPreset(key){
+ const world=STUDIO_WORLDS.find(w=>w[0]===key);if(!world)return;
+ P.set.look=studioNormalize({...P.set.look,...world[4],world:key,theme:'custom'});
+ P.set.tableView='cinematic';applyLook();drawSwatches();save();layout();
+}
 function studioRoundCue(){
  const L=P.set.look;if(!L.reaction||L.lighting==='off'||L.intensity===0||reduced||!$('#home').hidden||!$('#train').hidden||!$('#studioAura').animate)return;
  $('#studioAura').animate([{opacity:0},{opacity:.48,offset:.38},{opacity:0}],{duration:1600,easing:'ease-in-out'});
 }
 function studioInit(){
  $('#studioCardA').innerHTML=cardEl({r:'A',s:'S'}).querySelector('.front').innerHTML;$('#studioCardB').innerHTML=cardEl({r:'K',s:'H'}).querySelector('.front').innerHTML;
+ $('#studioWorldsGrid').innerHTML=STUDIO_WORLDS.map(([key,label,desc,mark])=>'<button type="button" class="studio-world" data-studio-world="'+key+'" aria-pressed="false"><span class="world-art" aria-hidden="true"><i>'+mark+'</i></span><b>'+label+'</b><small>'+desc+'</small></button>').join('');
+ $('#studioWorldsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-studio-world]');if(b)studioWorldPreset(b.dataset.studioWorld)});
+ $('#sceneWorldPick').innerHTML=STUDIO_WORLDS.map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('');
  $('#studioThemesGrid').innerHTML=STUDIO_THEMES.map(([key,label,desc,mark])=>{const L=studioThemeLook(key),art=STUDIO_ART[key];return '<button type="button" class="studio-theme'+(art?' has-scene':'')+'" data-studio-preset="'+key+'" aria-pressed="false" style="--theme-felt:'+L.felt+';--theme-rail:'+L.rail+';--theme-trim:'+L.trim+';--theme-light:'+L.lightColor+'80'+(art?';--studio-art-pos:'+art:'')+'"><span class="theme-art" aria-hidden="true"><i>'+mark+'</i></span><b>'+label+'</b><small>'+desc+'</small></button>'}).join('');
  $('#studioThemesGrid').addEventListener('click',e=>{const b=e.target.closest('[data-studio-preset]');if(b)studioPreset(b.dataset.studioPreset)});
  $('#studioChipColors').innerHTML=STUDIO_DEN.map(d=>'<label><span class="studio-chip-sample studio-chip c'+d+'" aria-hidden="true">'+(d===1000?'1K':d)+'</span><span>$'+d.toLocaleString('en-US')+'</span><input type="color" data-studio-den="'+d+'" aria-label="'+d+' dollar chip color"></label>').join('');
@@ -4066,21 +4091,22 @@ function studioInit(){
 function sceneSync(){
  if(P.set.tableView==='classic'||!window.QC21Scene)return;
  const preview=$('#m-look').classList.contains('open');
- const state={look:P.set.look,name:P.set.name,phase,shoeRemaining:shoeSize()-pos,shoeTotal:shoeSize(),discarded:discN,chipCounts:dealerFloat,preview,visible:preview||!DE.classList.contains('athome')&&$('#train').hidden};
+ const state={look:P.set.look,name:P.set.name,phase,xmas:P.set.look.world==='christmas'&&P.set.xmas!==false,shoeRemaining:shoeSize()-pos,shoeTotal:shoeSize(),discarded:discN,chipCounts:dealerFloat,preview,visible:preview||!DE.classList.contains('athome')&&$('#train').hidden};
  const key=JSON.stringify(state);if(sceneSync.last===key)return;sceneSync.last=key;
  window.QC21Scene.update(state);
 }
 function sceneApply(){
  const on=P.set.tableView!=='classic',host=$('#tableScene');
  P.set.tableView=on?'cinematic':'classic';DE.classList.toggle('cinematic',on);$('#sceneView').value=P.set.tableView;host.hidden=!on;sceneMove();
- if(!on){window.QC21Scene?.destroy();DE.classList.remove('scene3d');sceneSync.last='';return}
+ if(!on){sceneExplore(false);window.QC21Scene?.destroy();DE.classList.remove('scene3d');sceneSync.last='';return}
  if(!window.QC21Scene)return;
  if(!sceneApply.pending&&host.dataset.scene!=='ready'){
   sceneApply.pending=true;
   Promise.resolve(window.QC21Scene.mount(host)).then(ready=>{
    sceneApply.pending=false;
    if(P.set.tableView==='classic'){window.QC21Scene.destroy();return}
-   $('#sceneViewNote').textContent=ready?'A sculpted table, raised rail and dimensional casino equipment.':'Your browser is using the lightweight table view. All game controls are available.';
+   $('#sceneViewNote').textContent=ready?'A complete 3D world. Explore to rotate the table and move closer.':'Your browser is using the lightweight table view. All game controls are available.';
+   $('#studioExploreWorld').disabled=!ready;
    sceneSync.last='';sceneSync();
   }).catch(()=>{sceneApply.pending=false;DE.classList.remove('scene3d')});
  }
@@ -4088,15 +4114,49 @@ function sceneApply(){
 }
 function sceneMove(){
  const host=$('#tableScene'),preview=P.set.tableView!=='classic'&&$('#m-look').classList.contains('open'),parent=preview?$('#studioDemo'):$('#app');
+ if(preview&&DE.classList.contains('scene-explore'))sceneExplore(false);
  DE.classList.toggle('scene-preview',preview);
  if(host.parentElement!==parent){parent.prepend(host);window.QC21Scene?.resize();sceneSync.last=''}
  $('#studioPreview .studio-preview-head>span').textContent=preview&&window.QC21Scene?.ready?'Live 3D table':'Live materials preview';
  sceneSync();
 }
+function sceneExplore(on){
+ const renderer=window.QC21Scene;
+ if(on&&(!renderer?.ready||P.set.tableView==='classic'))return toast($('#tableScene').dataset.scene==='fallback'?'3D is unavailable in this browser. You can still play at the table.':'The 3D world is loading.');
+ DE.classList.toggle('scene-explore',!!on);$('#sceneExploreControls').hidden=!on;
+ renderer?.setExplore?.(!!on);
+ if(on){$('#sceneWorldPick').value=P.set.look.world;$('#sceneBackToPlay').focus()}
+ else{renderer?.resetView?.();renderer?.resize?.();if(!DE.classList.contains('athome'))$('#bExplore3D').focus()}
+}
+$('#bExplore3D').onclick=()=>sceneExplore(true);
+$('#sceneBackToPlay').onclick=()=>sceneExplore(false);
+$('#sceneResetView').onclick=()=>window.QC21Scene?.resetView?.();
+$('#sceneZoomIn').onclick=()=>window.QC21Scene?.zoomBy?.(.8);
+$('#sceneZoomOut').onclick=()=>window.QC21Scene?.zoomBy?.(1.25);
+$('#sceneWorldPick').onchange=e=>studioWorldPreset(e.target.value);
+$('#studioExploreWorld').onclick=()=>{$('#m-look').classList.remove('open');sceneMove();hideHome();window.QC21Scene?.resize?.();sceneExplore(true)};
+document.addEventListener('keydown',e=>{
+ if(!DE.classList.contains('scene-explore')||e.target.closest('select,input,textarea'))return;
+ const r=window.QC21Scene;
+ if(e.key==='Escape')sceneExplore(false);
+ else if(e.key==='ArrowLeft')r?.orbitBy?.(-12,0);
+ else if(e.key==='ArrowRight')r?.orbitBy?.(12,0);
+ else if(e.key==='ArrowUp')r?.orbitBy?.(0,8);
+ else if(e.key==='ArrowDown')r?.orbitBy?.(0,-8);
+ else if(e.key==='+'||e.key==='=')r?.zoomBy?.(.85);
+ else if(e.key==='-')r?.zoomBy?.(1.18);
+ else return;
+ e.preventDefault();e.stopImmediatePropagation();
+},true);
 $('#sceneView').onchange=e=>{P.set.tableView=e.target.value;sceneApply();save();layout();ui()};
 document.addEventListener('DOMContentLoaded',sceneApply,{once:true});
 new MutationObserver(sceneMove).observe($('#m-look'),{attributes:true,attributeFilter:['class']});
 $('#tableScene').addEventListener('qc21scene',sceneMove);
+new MutationObserver(()=>{
+ const ready=!!window.QC21Scene?.ready;
+ $('#bExplore3D').disabled=$('#studioExploreWorld').disabled=!ready;
+ if(!ready&&$('#tableScene').dataset.scene==='fallback'&&DE.classList.contains('scene-explore'))sceneExplore(false);
+}).observe($('#tableScene'),{attributes:true,attributeFilter:['data-scene']});
 
 function applyLook(){const L=P.set.look=studioNormalize(P.set.look);L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';if(!DECKS[L.deck])L.deck='classic';DE.dataset.deck=L.deck;
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
@@ -4578,7 +4638,7 @@ function accUI(){
 }
 $('#drillMisses').onclick=()=>{if(phase!=='betting'||busy)return;$('#m-glance').classList.remove('open');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
 /* ---------- home screen: what everyone sees when they open the game ---------- */
-function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';$('#hSpeed').value=String(P.set.speed);const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
+function showHome(){if(DE.classList.contains('scene-explore'))sceneExplore(false);$('#modePick').value=P.set.coach?'practice':'casino';$('#hSpeed').value=String(P.set.speed);const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
  const name=(P.set.name||'').trim().slice(0,24)||'Queen City 21';$('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  const returning=BACK_AT||NET.on||pos>1||sum(bets)>0;
  $('#hPlay span').textContent=PEND?'Finish your hand':returning?'Back to your table':'Take a seat';

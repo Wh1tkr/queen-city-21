@@ -124,9 +124,10 @@ class OfflineAndLoadingTests(unittest.TestCase):
         # The 3D scene is loaded on demand, so its code must be available even
         # when the first visit to the table happens after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['table-scene.js', 'table-scene.css', 'vendor/three.module.min.js'].map(async path => {
+            ['table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
+             'img/world-environments.png', 'img/casino-environment.png', 'img/christmas-environment.png'].map(async path => {
                 const response = await fetch(path);
-                return {path, ok: response.ok, bytes: (await response.text()).length};
+                return {path, ok: response.ok, bytes: (await response.arrayBuffer()).byteLength};
             })
         )""")
         for asset in assets:
