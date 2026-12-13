@@ -71,6 +71,16 @@ All 413 assertion calls in the seven general fixture files were unchanged. Three
 
 The completed prior worlds group reported 27 tests with two readiness errors, a Christmas-control visibility failure and two rotated-camera subcase failures. The readiness errors are addressed by this commit. Christmas visibility and rotated-camera failures were also observed on baseline; the earlier live-camera failure did not recur in this group. Do not alter unrelated assertions to obtain a green result. Latest [parallel CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093) and [automatic native CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235089) are running; the earlier native runtime pass remains documented above. No live deployment has occurred.
 
+## 2026-12-13T21:36:29Z — New visual feedback and unresolved save gate
+
+The owner requested a progress update, reported that the hosted-table number occupies the center of the 3D screen, and described the new worlds as artificial. DESKTOP-001 now explicitly includes unobtrusive table-code placement with easy invitation access. WORLD-001 now explicitly requires convincing materials, lighting, scale and depth, in addition to clarity. Source inspection found `#tcode` in the equipment-caption row with no dedicated 3D relocation rule. These are recorded requirements; no visual change has been implemented or published in this checkpoint.
+
+Latest Chromium session CI on `9a56d33` passed 11 tests and timed out in `test_takeover_during_initial_deal_resumes_the_same_hand_once` waiting for the receiving tab to become active and initialized. It did not reach the old-tab passive-state assertion corrected earlier. The cause is unresolved; a narrow diagnostic run is collecting both tabs' states and ownership/navigation evidence without changing production code or time limits. SAVE-001 remains a draft.
+
+Latest WebKit session CI passed 12 tests in 74.992 seconds. The prior parallel core group passed 37 tests; the prior shared group finished 20 tests with one history-read error addressed by the fixture change and one coach-note assertion failure also observed on baseline. The prior automatic native workflow passed again with unchanged runtime. Latest broader groups remain under review.
+
+A separate source review classified the Christmas visibility failure as stale test navigation: the test stays in Table styles while the control is in the hidden Lighting section. It does not establish broken lights. The rotated-Maker failure remains unresolved: it measures projected equipment movement, with the same nonzero result in both orientations; subsequent orientation-equivalence and live-camera checks were not reached. No unrelated assertion or renderer was changed to obtain a pass.
+
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.

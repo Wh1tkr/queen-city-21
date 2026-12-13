@@ -22,6 +22,7 @@ Check an existing owner's branch and pull request before taking over. Update the
 - Keep the Queen City 21 name and approved home artwork. Avoid named casino/city references elsewhere in user-facing game content.
 - Preserve the established blackjack rules and side-bet payouts unless a separately requested rules change is supported by evidence.
 - Keep betting areas on the felt, chips on the table, and the compact menu plus wager/turn header.
+- Keep the hosted-table code out of the central playing area in 3D. Its planned compact header placement must preserve access to the code and invitations.
 - Do not flash or pulse action buttons to indicate a turn. Preserve the distinction between action-button finishes.
 - Preserve Original 2D and the supported fallback. Desktop changes must be checked against phone and tablet layouts.
 - Keep anonymous hand sharing in Settings with the existing requested default. Account backup and anonymous hand sharing are different features.
