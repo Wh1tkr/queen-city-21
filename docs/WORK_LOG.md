@@ -47,6 +47,20 @@ Completed checks: **25 Node tests passed** (13 save-store, 12 guard/production-p
 
 Remaining: full remote WebKit/service/shared-table/offline checks and the iPhone simulator build/launch are running. The storage-only orphan-owner limitation remains documented. No graphics or account work was started, and no live-game deployment occurred. Next contributor action is to inspect the linked workflows and resolve any concrete failures before the release decision.
 
+## 2026-12-13T21:24:03Z — Compatibility evidence and parallel CI (SAVE-001)
+
+**Owner:** ChatGPT; implementation branch `codex/desktop-session-safety`, [PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29). Runtime checkpoint `094cdd7`; CI-only checkpoint `a6f2930`; runtime build remains `1babd499d3c6`.
+
+The native app built and passed packaged-resource verification. Its first launch check failed before the main game document committed, with an initial-page timeout and native “Frame load interrupted” overlay. No guard execution or guard exception was established by that failure. The baseline also showed delayed startup. A single unchanged-SHA retry passed launch/OCR, the quiet-wager/Home Screen test (105 seconds, one test, zero failures), and Live Activity verification. No speculative runtime change was made for that failure.
+
+The sequential candidate browser workflow passed all 25 Node tests, seven service API tests, and all 12 session-safety tests in WebKit, but its overall job was cancelled at the 30-minute limit before Chromium ran. The baseline workflow also exhausted its budget. Neither entire browser run is a pass.
+
+The reviewed CI-only change splits all tests into independent WebKit worlds (27), core/platform (37), shared/service (20), and session (12) groups; Chromium runs the same 12 session tests. Both matrices let sibling jobs finish. The inventory runner rejects missing/duplicate module assignments and discrepancies with full discovery, and refuses the shared group without its real service endpoint. No assertion was removed. Static checks, inventory validation and negative checks passed. The new standalone WebKit session job subsequently passed all 12 tests in 98.094 seconds.
+
+Failures emitted before cancellation included four methods also seen in baseline: Christmas lights, rotated Maker gestures, shared-table coach hints, and guest ready controls. The candidate additionally emitted failures/errors in the Maker-mode reload, menu-switch resume, live-camera play, and guest-double tests. Complete traces were unavailable from the cancelled run. Source review found older fixtures reading game state immediately after asynchronous reload and treating an existing empty history key as a finished hand. A focused fixture correction is being prepared; remaining failures must be classified from completed group results. Do not label them all as product regressions or all as harmless timing failures without evidence.
+
+The live release branch is unchanged. The next handoff should record the fixture commit and the complete parallel CI results.
+
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.
