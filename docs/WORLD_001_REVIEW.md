@@ -6,7 +6,7 @@ This is the first WORLD-001 implementation, not completion of all six environmen
 
 - Baseline runtime: main `c6a35a1736ce69e0d0571926cd2c40f2740fd548`; the public SAVE-001 build is `9b5837a270ee`.
 - Initial corrected review candidate: `30418158c053cc3c7a5aa1f3bc3904c927b92fc1`, build `b25866195227`, [PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30).
-- Current recovery candidate: build `c39380f1e13e`. In addition to portrait framing, both the generic lighting map and Casino reflection are regenerated after WebGL context restoration. The generic source canvas is reused, the previous target is disposed, and both references are cleared on renderer destruction.
+- Current candidate: build `e739884a764b`, with the accepted geometry reduction and an actual rendered Maker preview. It retains the recovery changes from `c39380f1e13e`: both the generic lighting map and Casino reflection are regenerated after WebGL context restoration. The generic source canvas is reused, the previous target is disposed, and both references are cleared on renderer destruction.
 - Changes are confined to the Grand Casino environment and its packaging, framing and verification. Game rules, payouts, saves and account features are outside this release.
 - The room now has modeled joinery, stone surrounds, window reveals, a bar, shaped stools and lounge furniture, a ceiling and furniture contact shading. The table base is more proportionate.
 - Six scanned color/normal/roughness maps are bundled locally. [Material provenance](../img/materials/README.md) records the sources, licensing, dimensions, sizes and hashes.
@@ -15,7 +15,7 @@ This is the first WORLD-001 implementation, not completion of all six environmen
 
 ## Actual rendering evidence
 
-Baseline and candidate captures use the same viewport profiles and the same interaction sequence. The desktop camera parameters intentionally differ because framing is part of this change.
+Baseline and initial corrected candidate captures use the same viewport profiles and the same interaction sequence. The desktop camera parameters intentionally differ because framing is part of this change. The following four-profile table predates the geometry reduction; it is retained as the initial comparison, not the final cost of the accepted room.
 
 | Profile | CSS viewport | Candidate draw calls | Candidate triangles | Candidate textures |
 | --- | --- | ---: | ---: | ---: |
@@ -27,6 +27,18 @@ Baseline and candidate captures use the same viewport profiles and the same inte
 The corrected candidate completed all four profiles with real WebGL, no page/console/WebGL errors, no failed local assets, and unchanged source hashes during the run. Desktop orbit and Maker views were also inspected. These were Chromium 158 with ANGLE/SwiftShader in an isolated test environment, not measurements on the owner's Windows laptop or physical phones/tablets. The increased geometry is a cost of the room detail; physical-device frame rate and thermal behavior are not yet certified. Screenshot elapsed time includes software rendering and readback and is not a loading benchmark.
 
 The final portrait Casino camera uses a seated pitch of 0.53, compared with 0.62 in the initial corrected candidate. Side-by-side captures at 390 × 844 showed the counter and bottles entering the frame while retaining more felt area and fuller chip targets than the alternative 0.45 pitch. Active-hand interaction at this framing is part of the final browser walkthrough.
+
+### Accepted geometry reduction
+
+The final room replaces tiny non-shadowed trim bevels with shared boxes, reduces small bevel segmentation, and reduces distant bottle/decanter radial segments. A first comparison exposed bottle labels intersecting the faceted bodies; matching each label's existing bottle yaw corrected that defect without adding random draws or moving objects. The corrected desktop, phone, Maker and exported preview were inspected before copying the module and preview into the release candidate.
+
+| Actual rendered view | Earlier draw calls / triangles | Accepted draw calls / triangles | Textures |
+| --- | ---: | ---: | ---: |
+| Desktop seated | 236 / 354,722 | 224 / 222,370 | 48 |
+| Phone seated, final pitch | 231 / 351,314 | 219 / 220,866 | 48 |
+| Maker | 194 / 352,940 | 182 / 220,716 | 40 |
+
+The desktop scene submits 37.3% fewer triangles. This does not establish hardware FPS or thermal improvement. Room layout, materials, lighting, 2,734 instances and 19 light anchors are retained. There were no page, console, WebGL or asset errors in the corrected comparison. Source hashes stayed unchanged. The skyline remains visibly stylized; this pilot is not finished photorealism.
 
 ## Rejected reflection candidate and regression guard
 

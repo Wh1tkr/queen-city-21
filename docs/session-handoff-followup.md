@@ -31,6 +31,16 @@ This error occurred outside the takeover helper's diagnostic handler, so this lo
 
 All 13 preceding executions of this exact stale-tab method in the already-inspected history passed, including the released-main WebKit job with the initial-deal failure below. The history therefore does not establish this particular error as a previously observed baseline failure.
 
+### Chromium settlement wait on the same runtime
+
+Candidate `5847f66dae2c7d033005b34264349a5cd83882c9` retains the `f0eaee9d` runtime and build `c39380f1e13e`. Its [Chromium session job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49177374477/job/151281906216) completed 13 tests in 495.206 seconds: 12 passed and one errored.
+
+The dealer-reveal takeover method passed `takeover(first, second)` and `play(second)`, then timed out after 30 seconds in `assert_one_finished_round(second)` at line 195, waiting for `__bj.phase === 'betting' && !__bj.busy`. The log contains no bounded takeover failure snapshot because the error occurred after the takeover helper returned. It does not establish the final phase, ownership record, or checkpoint contents, and the exact bankroll/history/reload assertions were not reached. This is a distinct settlement-wait observation, not evidence that the earlier receiving-tab readiness failure had the same cause.
+
+The same head's [WebKit session job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49177374477/job/151281906251) passed all 13 tests in 92.676 seconds. The preceding runtime-identical `f0eaee9d` [Chromium job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49176433582/job/151278918688) passed all 13 in 479.564 seconds. These passing observations do not resolve the recorded failures. No session implementation or assertions were changed.
+
+Because the current Chromium session step failed, its following actual-render capture step was skipped. The preceding runtime-identical `f0eaee9d` job completed both desktop and phone render captures successfully; that evidence must be attributed to its own run.
+
 ## Matching observation on released main
 
 The same post-grant handoff condition occurred before the World changes on released-main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`. Its [WebKit session job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49171145827/job/151262007502) completed with 12 passed and one error in 125.564 seconds.

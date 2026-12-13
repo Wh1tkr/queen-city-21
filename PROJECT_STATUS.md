@@ -1,13 +1,13 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T23:12:00Z (UTC)
+**Status snapshot:** 2026-12-13T23:32:00Z (UTC)
 **Completed release:** SAVE-001 — reliable saves and deliberate input, live\
 **Active feature:** WORLD-001 — Grand Casino room, material and lighting implementation\
 **Implementation owner:** ChatGPT — WORLD-001\
 **Implementation branch:** `codex/world-realism`, based on verified main `c6a35a1`; renderer, casino room module, material assets, visual checks and packaging\
 **Last completed release review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
 **WORLD-001 implementation claim:** 2026-12-13T22:30:21Z\
-**Latest update:** 2026-12-13T23:12:00Z
+**Latest update:** 2026-12-13T23:32:00Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -17,13 +17,15 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 
 The owner requested that work continue and updates be published, then explicitly moved accounts to last and selected photorealistic environments first. The first implementation release is a Grand Casino pilot. The previous source review did not implement or deploy a graphics change.
 
-**Current candidate:** build `c39380f1e13e`, [draft PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30). The room now includes modeled joinery, stone surrounds, a bar, seating, a ceiling and furniture contact shading, with six locally bundled scanned material maps. Desktop framing is lower and wider so the room is visible. A separate portrait camera trial selected pitch 0.53 to show the counter while preserving more playing space than the 0.45 alternative. The other five worlds keep their existing design.
+**Current candidate:** build `e739884a764b`, [draft PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30). The room now includes modeled joinery, stone surrounds, a bar, seating, a ceiling and furniture contact shading, with six locally bundled scanned material maps. Desktop framing is lower and wider so the room is visible. A separate portrait camera trial selected pitch 0.53 to show the counter while preserving more playing space than the 0.45 alternative. The accepted geometry reduction preserves the room layout and furniture, reducing actual seated desktop triangles from 354,722 to 222,370 and draw calls from 236 to 224. Desktop, phone and Maker renders were inspected; an initial bottle-label intersection was corrected before acceptance. This is a geometry cost reduction, not a measured hardware frame-rate gain. The other five worlds keep their existing design.
 
 **Publication gate added by the owner:** run the candidate in the browser and check it before pushing it live. `gh-pages` remains on the SAVE-001 release until the interactive walkthrough and candidate validation complete. Current work is a pilot toward more believable environments, not a claim of finished photorealism.
 
 Completed so far: baseline and corrected-candidate WebGL captures at four viewport sizes, Node save/session checks (30 passed), offline dependency check in Chromium, native resource configuration review and idempotent build stamping. An initial candidate rendered lit surfaces black despite clean WebGL error status. A targeted GPU readback traced invalid radiance to direct scene-atlas reflection capture with the floor/support geometry. Six-face cube capture followed by PMREM filtering produced finite results and replaced that path. The discarded black candidate is not approved. Screenshot luminance now guards this failure in the Chromium CI capture step. The interactive cloud browser has WebGL disabled; a complete fallback hand passed there and is not counted as 3D evidence. Final-source real-WebGL interaction/lifecycle/context-recovery checks are running separately in Chromium. Initial candidate session CI passed 13/13 in both WebKit and Chromium. Broader WebKit, native launch, final-source CI and publication remain pending. See [the review record](docs/WORLD_001_REVIEW.md) for evidence and limits.
 
 The active-hand whole-page capture timeout also reproduces on the pre-change baseline. Native WebGL-canvas readback produced valid images with unchanged gameplay; the focused lifecycle smoke now uses that explicitly labeled image path, while fresh full-page viewport captures remain separate. A per-world camera-reset test now compares Grove against its own seated anchor, retaining the original thresholds and all gameplay/reachability assertions. [Session handoff follow-up](docs/session-handoff-followup.md) records the existing double-passive condition plus a newly observed missing-game-instance error; neither is claimed fixed. Three initial shared-game timing errors remain unexplained; a later candidate passed both sit-out cases and failed only the previously recorded coach-note and Ready cash-snapshot assertions. No publication is claimed while final checks are incomplete.
+
+The preceding runtime passed actual mouse wagering/dealing, visible camera controls, left/right/rear views, and a 13-change sequence across every world with unchanged active cards and bankroll. A resource-identity audit explained two bounded cold-to-warm texture allocations and verified disposal of previous rooms' floor textures. Measured returns now warm those resources once and still require exact count equality. Final `e739884a764b` checks are running for warmed returns, 2D/3D remounts, active-round reload, exact split settlement, idle rendering, graphics-context restoration, phone orientation and trusted touch input. Packaging and stamp idempotence pass for this exact build. Current `5847f66` CI passed core 37/37, WebKit session 13/13 and native build/launch/wager/Live Activity; Chromium session had one unexplained post-takeover settlement timeout. Its render step was skipped, while the preceding runtime-identical run completed it. No session code or assertions have been changed to hide these results.
 
 
 | Work | Owner and scope |

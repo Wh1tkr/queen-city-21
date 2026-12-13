@@ -57,7 +57,10 @@
     }
     function roundedBox(w, h, d, radius = .045) {
       const r = Math.min(radius, w*.21, h*.21, d*.21);
-      const key = ['box',w,h,d,r].join('/');
+      // Keep the curved face outline; small edge breaks need only one bevel
+      // segment. Explicitly larger furniture/counter bevels retain both.
+      const bevelSegments = radius < .06 ? 1 : 2;
+      const key = ['box',w,h,d,r,bevelSegments].join('/');
       return geometry(key, () => {
         const x = w*.5-r, y = h*.5-r, c = r*.45;
         const shape = new THREE.Shape();
@@ -67,7 +70,7 @@
         shape.quadraticCurveTo(-x,y,-x,y-c);shape.lineTo(-x,-y+c);
         shape.quadraticCurveTo(-x,-y,-x+c,-y);
         const geo = new THREE.ExtrudeGeometry(shape, {depth:d-2*r,
-          bevelEnabled:true, bevelSize:r, bevelThickness:r, bevelSegments:2, curveSegments:3, steps:1});
+          bevelEnabled:true, bevelSize:r, bevelThickness:r, bevelSegments, curveSegments:3, steps:1});
         geo.translate(0,0,-d*.5+r);
         return geo;
       });
@@ -84,6 +87,13 @@
       batches.get(key).items.push(transform.matrix.clone());
     }
     function box(w,h,d,style,x,y,z,ry=0,shadow=false,r=.045) {
+      // Tiny edge breaks on non-shadow trim do not need a distinct extruded
+      // mesh. Shared boxes keep their exact extents, placement and material.
+      const smallest = Math.min(w,h,d), bevel = Math.min(r,smallest*.21);
+      if(!shadow&&smallest<=.16&&bevel<=.02) {
+        add(unitBox,style,[x,y,z],[0,ry,0],[w,h,d]);
+        return;
+      }
       add(roundedBox(w,h,d,r),style,[x,y,z],[0,ry,0],[1,1,1],shadow);
     }
     function rod(radius,height,style,x,y,z,rotation=[0,0,0],shadow=false) {
@@ -207,9 +217,9 @@
     box(16.12,12.35,.18,'recess',0,1.0,-19.99);
     for(const x of [-8.22,8.22])box(.43,13.27,.96,'walnut',x,.99,-20.0);
     const shelfLevels=[.54,2.58,4.62];
-    const bottleGeo=profile('bottle',[[0,0],[.143,0],[.161,.055],[.161,.59],[.151,.69],[.088,.79],[.067,.84],[.067,1.10],[.081,1.12],[.081,1.16],[0,1.16]],24);
-    const decanterGeo=profile('decanter',[[0,0],[.19,0],[.22,.06],[.22,.47],[.19,.61],[.082,.72],[.075,.93],[.09,.96],[0,.96]],24);
-    const labelGeo=geometry('bottle-label',()=>new THREE.CylinderGeometry(.162,.162,.30,24,1,true));
+    const bottleGeo=profile('bottle',[[0,0],[.143,0],[.161,.055],[.161,.59],[.151,.69],[.088,.79],[.067,.84],[.067,1.10],[.081,1.12],[.081,1.16],[0,1.16]],12);
+    const decanterGeo=profile('decanter',[[0,0],[.19,0],[.22,.06],[.22,.47],[.19,.61],[.082,.72],[.075,.93],[.09,.96],[0,.96]],12);
+    const labelGeo=geometry('bottle-label',()=>new THREE.CylinderGeometry(.162,.162,.30,12,1,true));
     for(let bay=-2;bay<=2;bay++) {
       const x=bay*3.17;
       box(2.87,8.5,.06,'mirror',x,2.94,-19.85,0,false,.006);
@@ -226,9 +236,12 @@
           const px=x+(k-3)*.386+(random()-.5)*.055;
           const h=.77+random()*.37, bulky=(k+row+bay+6)%5===0;
           const color=['bottleGreen','bottleAmber','bottleSmoke'][(k+row+bay+6)%3];
-          add(bulky?decanterGeo:bottleGeo,color,[px,y+.085,-19.14],[0,(random()-.5)*.6,0],[.82,h,.82],true);
+          const yaw=(random()-.5)*.6;
+          add(bulky?decanterGeo:bottleGeo,color,[px,y+.085,-19.14],[0,yaw,0],[.82,h,.82],true);
           if(!bulky) {
-            add(labelGeo,'label',[px,y+.085+h*.43,-19.14],[0,0,0],[.83,h,.83]);
+            // Keep the label's facets aligned with its bottle so the thin
+            // paper band stays outside the glazed surface at every angle.
+            add(labelGeo,'label',[px,y+.085+h*.43,-19.14],[0,yaw,0],[.83,h,.83]);
             rod(.07,h*.075,'dark',px,y+.085+h*1.13,-19.14);
           } else rod(.071,h*.08,'brass',px,y+.085+h*.965,-19.14);
         }

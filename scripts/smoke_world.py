@@ -140,6 +140,18 @@ def main():
                     page.evaluate("QC21Scene.resetView(); QC21Scene.setExplore(false)")
 
                 case.studio(page)
+                cold = observe("casino-before-allocation-warmup")
+                current["casino_cold_texture_count"] = cold["stats"]["textures"]
+                current["allocation_warmup"] = {
+                    "reason": "A visible rebuild uploads the room's procedural floor before its scanned maps finish; Volcanic first uploads the shared stone rail texture. Compare equal warmed allocation states.",
+                    "worlds": [],
+                }
+                for world in ("volcanic", "casino"):
+                    page.locator(f'[data-studio-world="{world}"]').click()
+                    row = observe(f"allocation-warmup-{world}")
+                    assert row["world"] == world
+                    assert state() == before, f"Allocation warmup {world} changed gameplay"
+                    current["allocation_warmup"]["worlds"].append({"world":world,"textures":row["stats"]["textures"]})
                 casino_textures = []
                 worlds = ("casino", "grove", "casino", "grove", "casino", "abyss", "casino", "volcanic", "casino", "orbital", "casino", "christmas", "casino") if profile_name == "desktop" else ("casino", "grove", "casino")
                 for index, world in enumerate(worlds):
