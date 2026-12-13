@@ -13,29 +13,37 @@ env:
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
-  game:
+  webkit:
+    name: WebKit (${{ matrix.suite }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [worlds, core, shared]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
+        if: matrix.suite == 'shared'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: worker/package-lock.json
 
-      - name: Install Playwright, WebKit and Chromium
+      - name: Install Playwright and WebKit
         run: |
           python -m pip install --upgrade pip playwright
-          python -m playwright install --with-deps webkit chromium
+          python -m playwright install --with-deps webkit
 
       - name: Atomic saves, session ownership and repeated-action logic
+        if: matrix.suite == 'shared'
         run: node --test tests/session-guard.test.cjs tests/save-store.test.cjs
 
       - name: Start the table service locally
+        if: matrix.suite == 'shared'
         working-directory: worker
         run: |
           npm ci
@@ -48,19 +56,39 @@ jobs:
           echo "The table service did not start"; cat "$RUNNER_TEMP/wrangler.log"; exit 1
 
       - name: Table service API tests
+        if: matrix.suite == 'shared'
         working-directory: worker
         run: npm test
 
-      - name: Game tests (WebKit)
+      - name: Game tests (WebKit shard)
         env:
-          QC21_SERVICE: http://127.0.0.1:8787
-        run: python -m unittest discover -s tests -v
-
-      - name: Save reliability tests (Chromium desktop)
-        env:
-          QC21_SESSION_BROWSER: chromium
-        run: python -m unittest discover -s tests -p test_session_safety.py -v
+          QC21_SERVICE: ${{ matrix.suite == 'shared' && 'http://127.0.0.1:8787' || '' }}
+        run: python scripts/run_browser_tests.py ${{ matrix.suite }}
 
       - name: Show the table service log
-        if: failure()
+        if: failure() && matrix.suite == 'shared'
         run: cat "$RUNNER_TEMP/wrangler.log" || true
+
+  session-safety:
+    name: Save reliability (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright and the selected browser
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Save reliability tests
+        env:
+          QC21_SESSION_BROWSER: ${{ matrix.browser }}
+        run: python scripts/run_browser_tests.py session
