@@ -115,6 +115,7 @@ class TableTests(unittest.TestCase):
 
     def test_settled_round_survives_reload_exactly_once(self):
         shoe = self.deal(["TS", "9D", "KH", "9C"])
+        self.page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         glance = self.page.locator("#tableGlance")
         expect(glance).to_be_visible()
         expect(glance.locator("b")).to_have_text("Your turn")
@@ -130,7 +131,8 @@ class TableTests(unittest.TestCase):
         expect(glance.locator("small")).to_have_text("$25 wager · Dealer 9")
         expect(glance.locator(".glanceBadge use")).to_have_attribute("href", "#sS")
         self.page.locator('#acts [data-a="stand"]').click()
-        expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
+        # Wait for the rendered payout sequence before testing its saved result.
+        expect(self.page.locator("#roundResult strong")).to_have_text("You won $25", timeout=20000)
         expect(glance.locator("b")).to_have_text("Round complete")
 
         # A settings change saves during the result banner, before the cards clear.
