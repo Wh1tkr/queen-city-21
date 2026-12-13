@@ -29,7 +29,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#0c0604;color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:var(--room,#0c0604);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none;font-family:inherit}
 img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 #root{position:relative;min-height:var(--vh,100dvh);background:radial-gradient(120% 80% at 50% 0,#2b170c,#0c0604 70%)}
@@ -169,8 +169,7 @@ html[data-g=wait] #acc{display:none}
 .swb.dk{width:64px;height:auto;border-radius:8px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit}.swb.dk .face{position:relative;display:block;width:52px;height:73px;overflow:hidden}.swb.dk small{font:600 11px/1.15 Inter,sans-serif;text-align:center}
 .swb.on{outline:3px solid #fff;outline-offset:2px}.swb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sw label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.sw input[type=color]{width:42px;height:42px;padding:0;border:2px solid #ffffff44;border-radius:50%;background:none;cursor:pointer}
-#m-look{background:#0005;align-items:flex-end;padding:0}#m-look .sheet{--st:16px;--sr:18px;--sl:18px;--sb:calc(16px + var(--ib));width:100%;max-width:560px;max-height:min(100% - var(--it) - 24px,58% + var(--ib));border-radius:16px 16px 0 0}#m-look .sheet>.row:last-child{border-radius:0}
-html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look .sheet{--st:calc(16px + var(--it));--sr:calc(18px + var(--ir));--sb:calc(16px + var(--ib));--sl:18px;width:calc(340px + var(--ir));max-height:100%;border-radius:16px 0 0 16px}html.land #m-look .sheet>h2:first-child{border-radius:16px 0 0 0}.opt select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:8px;padding:6px;max-width:60%}
+.opt select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:8px;padding:6px;max-width:60%}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .grid div{background:#ffffff0c;border-radius:10px;padding:10px}.grid small{display:block;color:var(--mut);font-size:12px}.grid b{font-size:19px;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px}
@@ -272,7 +271,7 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .c1{--column:0%}.c5{--column:20%}.c25{--column:40%}.c100{--column:60%}.c500{--column:80%}.c1000{--column:100%}
 .rack .chip[data-n],.chip.ghost,.chip.drag,.cx:not(.cchange)::after,.tray-lanes>i::before{
  background-image:url(img/chip-inlays.webp);background-position:var(--column) var(--chip-row,83.333333%);background-size:600% 700%;background-repeat:no-repeat}
-.chips .cx{position:absolute;left:calc(var(--x,0)*var(--cs) + var(--j,0px));bottom:calc(var(--k)*var(--cs)*.09 + var(--cs)*.14);width:100%;height:calc(var(--cs)*.74)}
+.chips .cx{position:absolute;left:calc(var(--x,0)*var(--cs) + var(--j,0px)*var(--jit,1));bottom:calc(var(--k)*var(--cs)*.09 + var(--cs)*.14);width:100%;height:calc(var(--cs)*.74)}
 .cx::after{content:'';position:absolute;inset:0;filter:drop-shadow(0 .8px .5px #100b0780)}
 .cx.cchange::after{border-radius:50%;background:radial-gradient(ellipse at 46% 38%,#ebc9bd 0 45%,#a76b59 48% 53%,#dca696 55% 67%,#804d41 70%);box-shadow:0 1px 0 #59372e}
 .cx b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:700 calc(var(--cs)*.27) Inter,sans-serif;color:var(--t,#fff)}
@@ -379,8 +378,6 @@ html.tight footer .acts .btn{min-height:36px;font-size:12px}html.tight.narrow #a
 #bInsY{--ac:#d4a03a}
 /* sheets */
 .modal{background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-/* Customize previews the felt, rail and card backs live, so the table behind it stays sharp and only lightly dimmed */
-#m-look{background:#0004;-webkit-backdrop-filter:none;backdrop-filter:none}
 .sheet{background:linear-gradient(#24170f,#170f0a);border:1px solid #e3c06b4d;border-radius:18px;box-shadow:0 24px 60px #000d,inset 0 1px #ffffff12}
 .sheet h2{letter-spacing:.02em;padding-bottom:10px;border-bottom:1px solid #e3c06b33}
 .mlist .btn{min-height:48px}
@@ -488,15 +485,17 @@ html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;mar
 .mid:has(#roundResult:not([hidden])) .table-imprint{opacity:.12}
 .mid:has(#msg.show) #roundResult{visibility:hidden}
 /* Both ends of the table are cut from a single piece of baize inside one rail. */
-#app{isolation:isolate;--cloth:color-mix(in srgb,var(--felt) 83%,#36a486)}
-#app::before,#app::after{content:"";position:absolute;pointer-events:none;z-index:-1}
-#app::before{inset:0;border-radius:var(--rad);background:linear-gradient(105deg,#35221988,#160d0c9e),url(img/wood-n.webp) center/235px 180px,var(--rail);
+#app,.pv-tbl{isolation:isolate;--cloth:color-mix(in srgb,var(--felt) 83%,#36a486)}
+#app::before,#app::after,.pv-tbl::before,.pv-tbl::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+/* Customize sets the --grain, --weave and lighting variables; left unset they draw the standard table. */
+#app::before,.pv-tbl::before{inset:0;border-radius:var(--rad);background:linear-gradient(105deg,#35221988,#160d0c9e),var(--grain,url(img/wood-n.webp)) center/235px 180px,var(--rail);
  background-blend-mode:multiply,soft-light,normal;box-shadow:inset 0 1px 2px #e1bd884a,inset 0 -2px 4px #0009}
-#app::after{inset:var(--bw);border:1px solid #c6ac7b77;border-radius:calc(var(--rad) - var(--bw));background:
- url(img/baize.webp) 0 0/150px 150px repeat,
- radial-gradient(ellipse at 46% 29%,#c8edd51f,transparent 54%,#0318128c),
+#app::after,.pv-tbl::after{inset:var(--bw);border:1px solid #c6ac7b77;border-radius:calc(var(--rad) - var(--bw));background:
+ var(--weave,url(img/baize.webp)) 0 0/var(--weave-s,150px) var(--weave-s,150px) repeat,
+ radial-gradient(ellipse at 46% 29%,var(--lt,#c8edd51f),transparent var(--lf,54%),var(--lsh,#0318128c)),
+ linear-gradient(var(--tint,#0000),var(--tint,#0000)),
  linear-gradient(118deg,var(--cloth),color-mix(in srgb,var(--cloth) 78%,#032b23));
- background-blend-mode:soft-light,normal,normal;box-shadow:inset 0 0 12px #00130e99}
+ background-blend-mode:soft-light,normal,soft-light,normal;filter:var(--lfx,none);box-shadow:inset 0 0 12px #00130e99}
 #tableNav{position:absolute;top:var(--it);left:var(--il);right:var(--ir);height:40px;z-index:9;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 13px;text-shadow:0 1px 3px #10231e}
 #tableNav #bMenu{position:static;width:auto;height:34px;min-height:34px;padding:0 6px;display:flex;gap:7px;align-items:center;justify-content:center;background:none;box-shadow:none;border:0;border-radius:5px;color:#d8c596}
 #tableInfo{grid-area:1/2;font:600 11px/1.2 system-ui;letter-spacing:.08em;color:#d9dccb}
@@ -553,7 +552,7 @@ html.land .hud{padding-bottom:5px}
 @media(max-height:490px){html.land #tableNav{height:24px}html.land #tableNav button{min-height:22px;height:22px}html.land .table-imprint{max-height:65px}}
 /* Christmas table. All photographic artwork is clipped to dedicated, text-free boxes. */
 html.xmas{--holiday-art:url(img/christmas-evergreen.webp)}
-html.xmas #app{--rail:#642d32;--cloth:color-mix(in srgb,var(--felt) 72%,#173c30)}
+html.xmas #app,html.xmas .pv-tbl{--rail:#642d32;--cloth:color-mix(in srgb,var(--felt) 72%,#173c30)}
 /* The two sprigs tuck under the ends of the tray, outside the six chip channels. */
 html.xmas #tray{position:relative;isolation:isolate;width:min(100%,calc(var(--cw)*4.5));height:auto;aspect-ratio:3.4;opacity:1}
 html.xmas #tray::before,html.xmas #tray::after{content:"";position:absolute;z-index:0;pointer-events:none;
@@ -944,6 +943,68 @@ html:not(.land) #table .dz #tray{width:min(calc(100% + 2.3*(var(--cw) - var(--cw
 /* the wide landscape hero crops the picture: keep the chips at its foot whole */
 html.land .lobby-hero{background-position:center 75%}
 .rack .chip:disabled,.rack .chip[data-n]:disabled{opacity:.62;filter:grayscale(.55) brightness(.72) drop-shadow(0 1.5px 1px #100a06a3)}
+/* ---------- Customize: a full screen with a live table preview ---------- */
+html[data-imprint=faint] :is(.table-imprint,.pv-imp){filter:opacity(.38)}html[data-imprint=off] :is(.table-imprint,.pv-imp){visibility:hidden}
+html[data-chipfin] :is(.chips,.rack,.tray-lanes,.bank-stack,.pv-tray){filter:var(--chipfx)}
+html[data-chipfin] :is(.chip.ghost,.chip.drag){filter:var(--chipfx) drop-shadow(0 3px 2px #100a067d)}
+#m-look{padding:0;background:radial-gradient(ellipse at 50% 0%,#1f3a31,transparent 60%),#0a1613;-webkit-backdrop-filter:none;backdrop-filter:none}
+.studio{width:100%;height:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;min-height:0;padding:var(--it) var(--ir) 0 var(--il)}
+.st-bar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px 6px}
+.st-bar h2{margin:0;font:500 22px/1.1 Georgia,serif;color:var(--cream);text-align:center;letter-spacing:.01em}
+.st-done,.st-reset{min-height:44px;border-radius:12px;border:1px solid #e3c06b66;background:#ffffff0d;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.st-done{justify-self:start;display:inline-flex;align-items:center;gap:3px;padding:0 14px 0 8px}.st-done svg{width:18px;height:18px}
+.st-reset{justify-self:end;padding:0 14px;border-color:#ffffff26;color:var(--mut);font-weight:500}
+.st-done:focus-visible,.st-reset:focus-visible,.st-tabs button:focus-visible,.st-seg button:focus-visible,.look-card:focus-visible{outline:3px solid #fff0b8;outline-offset:2px}
+.st-stage{flex:none;height:clamp(210px,35vh,340px);padding:4px 14px 12px;display:flex;justify-content:center}
+.pv-tbl{position:relative;width:min(100%,540px);height:100%;--bw:11px;--rad:28px;--cw:clamp(38px,min(10.5vw,7.4vh),58px);border-radius:var(--rad);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;align-items:center;padding:calc(var(--bw) + 7px) 12px calc(var(--bw) + 10px);box-shadow:0 10px 30px #000a}
+.pv-tray{display:flex;gap:3px;padding:3px 6px;border-radius:6px;background:linear-gradient(#2b231c,#16110d);box-shadow:inset 0 2px 3px #000b,0 1px 0 #ffffff14}
+.pv-tray i{width:clamp(16px,4.6vw,24px);aspect-ratio:1;background-image:url(img/chip-inlays.webp);background-position:var(--column) 83.333333%;background-size:600% 700%;filter:drop-shadow(0 1px 1px #0009)}
+.pv-hand{position:relative;width:calc(var(--cw)*1.32);height:calc(var(--cw)*1.4)}
+.pv-dealer{margin-top:8px}
+.pv-imp{width:84%;height:100%;max-height:78px;color:color-mix(in srgb,var(--trim) 74%,#e6debd);opacity:.95;overflow:visible}
+html.xmas .pv-imp{color:#e8cf9e}
+#pvName{font:normal 57px Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:2px;fill:currentColor}.pv-sub{font:700 20px Inter,sans-serif;letter-spacing:5px;fill:currentColor;opacity:.75}
+.pv-seat{display:flex;align-items:flex-end;gap:clamp(10px,4vw,22px)}
+.pv-bet{position:relative;--cs:calc(var(--cw)*.6);width:calc(var(--cw)*.95);height:calc(var(--cw)*.95);border-radius:50%;border:2px solid color-mix(in srgb,var(--trim) 55%,transparent);margin-bottom:4px}
+.st-panel{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px #0006}
+.st-tabs{flex:none;display:flex;gap:5px;overflow-x:auto;padding:12px 12px 10px;scrollbar-width:none;border-bottom:1px solid #ffffff12}.st-tabs::-webkit-scrollbar{display:none}
+.st-tabs button{flex:1 0 auto;min-height:40px;padding:0 11px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff0d;color:var(--ink);font:600 13.5px Inter,sans-serif;cursor:pointer}
+.st-tabs [aria-selected=true]{background:linear-gradient(#ffe49e,#d9a943);color:#241503;border-color:#fff0c0}
+.st-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 18px calc(18px + var(--ib))}
+.st-pane>.note:first-child{margin:10px 0 4px}
+.st-seg{display:flex;flex-wrap:wrap;gap:6px}
+.st-seg button{flex:1 1 0;min-width:84px;min-height:44px;padding:7px 8px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0d;color:var(--ink);font:600 13.5px/1.2 Inter,sans-serif;cursor:pointer}
+.st-seg.st-wrap button{flex:1 1 calc(33% - 6px)}
+.st-seg button small{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:1px}
+.st-seg button.on{background:linear-gradient(#ffe49e,#d9a943);color:#241503;border-color:#fff0c0}
+.st-range{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:10px 0 8px;border-bottom:1px solid #ffffff14}
+.st-range>span{grid-column:1/-1}.st-range input{grid-column:1/-1;width:100%;height:32px;margin:4px 0 0;accent-color:#e3c06b}
+.st-range small{color:var(--mut);font-size:12px}.st-range small:last-child{text-align:right}
+.st-hint{display:block;color:var(--mut);font-size:12px;font-weight:400;margin-top:2px}
+.st-row{justify-content:flex-start;margin-top:6px}
+.st-looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px;margin:12px 0 8px}
+.look-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-height:108px;padding:12px 44px 12px 14px;border-radius:16px;border:2px solid #ffffff1f;color:#fff8e8;text-align:left;cursor:pointer;overflow:hidden;
+ background:radial-gradient(ellipse at 38% 22%,var(--lh,#ffffff2e),transparent 62%,#000a),url(img/baize.webp) 0 0/90px,var(--lf);background-blend-mode:normal,soft-light,normal;box-shadow:inset 0 0 0 6px var(--lr),inset 0 0 0 7px var(--lt2)}
+.look-card b{font:600 15px/1.15 Georgia,serif;text-shadow:0 1px 3px #000c}.look-card small{font:500 11.5px/1.3 Inter,sans-serif;color:#f1e8d4;text-shadow:0 1px 2px #000c}
+.look-card i{position:absolute;right:12px;top:12px;width:24px;height:34px;border-radius:3px;background:var(--lb) center/cover;box-shadow:0 2px 4px #000a;transform:rotate(7deg)}
+.look-card.on{border-color:#ffe49e;box-shadow:inset 0 0 0 6px var(--lr),inset 0 0 0 7px var(--lt2),0 0 0 2px #ffe49e66}
+.look-card.on::after{content:"✓";position:absolute;right:12px;bottom:10px;width:22px;height:22px;border-radius:50%;background:#ffe49e;color:#241503;font:800 13px/22px Inter,sans-serif;text-align:center}
+@media (orientation:landscape) and (min-width:700px),(min-width:900px){
+ .studio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ .st-bar{grid-column:1/-1}
+ .st-stage{height:auto;min-height:0;padding:6px 0 calc(14px + var(--ib)) 14px;align-items:center}.pv-tbl{height:min(100%,520px);--cw:clamp(40px,min(5vw,7.6vh),60px)}
+ .st-panel{border-radius:18px 18px 0 0;margin-right:10px}
+}
+html.calm :is(.in,.pile,#msg,#toast,.chips){transition:none}html.calm .shuf .box{animation:none}
+html[data-suits=four]{--suit-D:#1d5fc0;--suit-C:#127a42}
+/* lobby entry */
+.lobby-look{display:flex;align-items:center;gap:14px;min-height:78px;padding:12px 14px;border-radius:13px;border:1px solid #d8b56e99;color:#f7efde;text-align:left;font-family:inherit;background:linear-gradient(120deg,#3d2c1e,#241f19 60%,#1d2620)}
+.ll-art{position:relative;flex:none;width:76px;height:54px}
+.ll-felt{position:absolute;left:0;top:5px;width:54px;height:44px;border-radius:13px;background:radial-gradient(ellipse at 40% 30%,#ffffff30,transparent 60%,#0008),url(img/baize.webp) 0 0/60px,var(--felt);background-blend-mode:normal,soft-light,normal;box-shadow:inset 0 0 0 4px var(--rail),inset 0 0 0 5px var(--trimline),0 2px 6px #0009}
+.ll-back{position:absolute;left:32px;top:0;width:27px;height:39px;border-radius:3px;background:var(--cback,url(cards/linen-back-bridge.webp)) center/cover;transform:rotate(9deg);box-shadow:0 2px 4px #000a}
+.ll-chip{position:absolute;left:46px;bottom:0;width:28px;height:28px;background:url(img/c25.webp) center/contain no-repeat;filter:var(--chipfx,) drop-shadow(0 2px 2px #000a)}
+.ll-txt{flex:1;min-width:0}.ll-txt b{display:block;font:650 15px/1.2 Inter,system-ui,sans-serif}.ll-txt small{display:block;color:#d1d6c9;font:400 12px/1.4 Inter,system-ui,sans-serif;margin-top:3px}
+.ll-go{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #d8b56e99;display:grid;place-items:center;font-style:normal;color:#e4c587}
 </style>
 </head>
 <body>
@@ -976,6 +1037,7 @@ html.land .lobby-hero{background-position:center 75%}
     <button id="hDaily"><b>Today’s shoe</b><small id="hDailySub">20 hands, the same shuffle for everyone</small></button>
     <div class="lobby-last" id="hLast" hidden><small>Latest session</small><b id="hLastTxt"></b><small id="hLastSub"></small></div>
    </div>
+   <button class="lobby-look" id="hLook"><span class="ll-art" aria-hidden="true"><i class="ll-felt"></i><i class="ll-back"></i><i class="ll-chip"></i></span><span class="ll-txt"><b>Customize your table</b><small>Felt, cards, chips, lighting and effects</small></span><i class="ll-go" aria-hidden="true">→</i></button>
   </div>
   <div class="lobby-account">
    <div class="lobby-bank"><div><small>Bankroll</small><b id="hBank"></b></div><div><small>Available to buy today</small><strong id="hBuy"></strong></div></div>
@@ -1055,7 +1117,7 @@ html.land .lobby-hero{background-position:center 75%}
  <div class="tiles">
   <button class="tile" data-open="m-play"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Players</b><small>Friends and computer players</small></button>
   <button class="tile" id="bBuyMenu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v3.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6.5M4.5 10v3.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V10M4.5 13.5V17c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-3.5"/></svg></i><b>Buy chips</b><small id="mBuySub">$5,000 left today</small></button>
-  <button class="tile" data-open="m-look"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a3.5 3.5 0 003.5-3.5c0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.2" r="1.1"/><circle cx="14.5" cy="7.2" r="1.1"/></svg></i><b>Customize</b><small>Felt, cards, name</small></button>
+  <button class="tile" data-open="m-look"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a3.5 3.5 0 003.5-3.5c0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.2" r="1.1"/><circle cx="14.5" cy="7.2" r="1.1"/></svg></i><b>Customize</b><small>Table, cards, chips, lighting</small></button>
   <button class="tile" data-open="m-rules"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg></i><b>Rules</b><small>And payouts</small></button>
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
   <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Table, sound, coach</small></button>
@@ -1063,15 +1125,61 @@ html.land .lobby-hero{background-position:center 75%}
  <div class="mfoot"><button class="mfull" id="bHome"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="ft">Home screen</span></button><button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button></div>
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
-<div class="modal" id="m-look"><div class="sheet"><h2>Customize</h2>
- <label class="opt">Name on the felt<input type="text" id="oName" maxlength="24" autocomplete="off" spellcheck="false"></label>
- <div class="optc"><span>Felt</span><div class="sw" id="swFelt"></div></div>
- <div class="optc"><span>Armrest</span><div class="sw" id="swRail"></div></div>
- <p class="note" id="xRailNote" hidden>The Christmas table uses an oxblood armrest. Turn off Christmas decorations in Settings to see your selected color.</p>
- <div class="optc"><span>Card style</span><div class="sw" id="swDeck"></div></div>
- <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div>
- <div class="optc"><span>Lettering</span><div class="sw" id="swTrim"></div></div>
- <div class="row" style="margin-top:14px"><button class="btn" id="bSurprise">Surprise me</button><button class="btn" id="bClassic">Classic look</button><button class="btn pri" data-close>Done</button></div>
+<div class="modal" id="m-look"><div class="studio">
+ <div class="st-bar"><button class="st-done" data-close aria-label="Done, back"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg>Done</button><h2>Customize</h2><button class="st-reset" id="bClassic">Reset</button></div>
+ <div class="st-stage" aria-hidden="true"><div class="pv-tbl" id="pvTbl">
+  <div class="pv-tray" id="pvTray"></div>
+  <div class="pv-hand pv-dealer" id="pvDealer"></div>
+  <svg class="pv-imp" viewBox="0 0 620 120"><text id="pvName" x="310" y="62" text-anchor="middle"></text><text x="310" y="104" text-anchor="middle" class="pv-sub">BLACKJACK PAYS 3 TO 2</text></svg>
+  <div class="pv-seat"><div class="pv-hand" id="pvPlayer"></div><div class="pv-bet"><span class="chips" id="pvChips"></span></div></div>
+ </div></div>
+ <div class="st-panel">
+  <div class="st-tabs" role="tablist" aria-label="What to customize">
+   <button role="tab" data-pane="looks" aria-selected="true">Looks</button><button role="tab" data-pane="table">Table</button><button role="tab" data-pane="cards">Cards</button><button role="tab" data-pane="chips">Chips</button><button role="tab" data-pane="light">Lighting</button><button role="tab" data-pane="fx">Effects</button>
+  </div>
+  <div class="st-scroll">
+   <section class="st-pane" data-pane="looks" role="tabpanel" aria-label="Looks">
+    <p class="note">Start from a finished table, then change anything you like. Everything is saved on this device and only changes what you see.</p>
+    <div class="st-looks" id="stLooks"></div>
+    <div class="row st-row"><button class="btn" id="bSurprise">Surprise me</button></div>
+   </section>
+   <section class="st-pane" data-pane="table" role="tabpanel" aria-label="Table" hidden>
+    <label class="opt">Name on the felt<input type="text" id="oName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Queen City 21"></label>
+    <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
+    <div class="optc"><span>Felt cloth</span><div class="st-seg" id="segCloth"></div></div>
+    <div class="optc"><span>Armrest color</span><div class="sw" id="swRail"></div></div>
+    <p class="note" id="xRailNote" hidden>The Christmas table uses an oxblood armrest. Turn off Christmas decorations under Effects to see your color.</p>
+    <div class="optc"><span>Armrest finish</span><div class="st-seg" id="segRailfin"></div></div>
+    <div class="optc"><span>Lettering</span><div class="sw" id="swTrim"></div></div>
+    <div class="optc"><span>Printing on the felt</span><div class="st-seg" id="segImprint"></div></div>
+   </section>
+   <section class="st-pane" data-pane="cards" role="tabpanel" aria-label="Cards" hidden>
+    <div class="optc"><span>Card style</span><div class="sw" id="swDeck"></div></div>
+    <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div>
+    <div class="optc"><span>Suit colors</span><div class="st-seg" id="segSuits"></div><p class="note">Four colors prints diamonds blue and clubs green, so every suit is easy to tell apart at a glance.</p></div>
+   </section>
+   <section class="st-pane" data-pane="chips" role="tabpanel" aria-label="Chips" hidden>
+    <div class="optc"><span>Chip finish</span><div class="st-seg" id="segChipfin"></div></div>
+    <div class="optc"><span>Bet stacks</span><div class="st-seg" id="segStack"></div></div>
+   </section>
+   <section class="st-pane" data-pane="light" role="tabpanel" aria-label="Lighting" hidden>
+    <div class="optc"><span>Lighting</span><div class="st-seg st-wrap" id="segLight"></div></div>
+    <label class="st-range"><span>Brightness</span><input type="range" id="lBright" min="-40" max="40" step="1"><small>Dim</small><small>Bright</small></label>
+    <label class="st-range"><span>Color of the light</span><input type="range" id="lWarm" min="-50" max="50" step="1"><small>Cool</small><small>Warm</small></label>
+    <label class="st-range"><span>Spotlight</span><input type="range" id="lFocus" min="28" max="80" step="1"><small>Tight</small><small>Wide</small></label>
+    <label class="st-range"><span>Shadow at the edges</span><input type="range" id="lShade" min="0" max="100" step="1"><small>None</small><small>Deep</small></label>
+    <div class="optc"><span>Room around the table</span><div class="sw" id="swRoom"></div></div>
+   </section>
+   <section class="st-pane" data-pane="fx" role="tabpanel" aria-label="Effects" hidden>
+    <label class="opt">Deal speed<select id="sSpeed"><option value="0.7">Relaxed</option><option value="1">Casino</option><option value="1.8">Fast</option><option value="3">Quick play</option></select></label>
+    <label class="opt">Confetti for a blackjack<input type="checkbox" id="sConfetti"></label>
+    <label class="opt">Sparkle around a blackjack<input type="checkbox" id="sSparkle"></label>
+    <label class="opt"><span>Fewer animations<small class="st-hint">Chips and cards move straight to place</small></span><input type="checkbox" id="sCalm"></label>
+    <label class="opt">Hand totals next to the cards<input type="checkbox" id="sTotals"></label>
+    <label class="opt" id="optXmas2" hidden>Christmas decorations (through January 1)<input type="checkbox" id="sXmas"></label>
+   </section>
+  </div>
+ </div>
 </div></div>
 <div class="modal" id="m-play"><div class="sheet"><h2>Players</h2>
  <h3>Play with friends</h3><p class="note">One phone hosts the table and deals. Up to 4 friends join with the table code on their own phones, all dealt from the same shoe. Everyone gets the same table chips, or plays from their own bankroll.</p>
@@ -1163,7 +1271,7 @@ function sideCostSay(){const m=edgeOf(TB.edge),o=openingEdges[TB.decks],c=e=>'$'
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
- set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic',cloth:'baize',railfin:'wood',imprint:'full',suits:'two',light:'floor',room:'#0c0604',chipfin:'classic',stack:'casual'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=null;try{P=JSON.parse(localStorage.getItem('bj-cincy'))}catch(e){}
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
@@ -1252,7 +1360,7 @@ const save=(roundCheckpoint=false)=>{
   saveTable()
  }catch{}
 };
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMQ=matchMedia('(prefers-reduced-motion: reduce)');let reduced=reduceMQ.matches;
 const T=ms=>ms/(+P.set.speed||1)*(reduced?.5:1)*(hurry?.2:1), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* a tap on the table while cards are moving speeds up the rest of the hand (solo only), and ends the pause after the result */
 let hurry=false,napR=null;const nap=ms=>new Promise(r=>{let done=false;const f=()=>{if(done)return;done=true;if(napR===f)napR=null;r()};napR=f;if(ms)setTimeout(f,ms)});
@@ -1369,7 +1477,7 @@ function cardSVG(c){
  // Modern style: big corner indexes and one large center mark, readable when cards overlap on a phone.
  const mi=`<g><text x="42" y="76" class="mdi${c.r==='10'?' ten':''}">${c.r}</text>${pip(42,110,44)}</g>`;
  const mid=court?`<text x="125" y="226" class="mdc">${c.r}</text>`:pip(125,190,c.r==='A'?120:96);
- return `<svg aria-hidden="true" viewBox="0 0 250 362" preserveAspectRatio="none" fill="${ink}"><g class="cl"><g class="fld${court||ornate?' underprint':''}">${field}</g>${index}<g transform="rotate(180 125 181)">${index}</g></g><g class="md">${mid}${mi}<g transform="rotate(180 125 181)">${mi}</g></g></svg>`
+ return `<svg aria-hidden="true" viewBox="0 0 250 362" preserveAspectRatio="none" fill="${ink}" style="fill:var(--suit-${c.s},${ink})"><g class="cl"><g class="fld${court||ornate?' underprint':''}">${field}</g>${index}<g transform="rotate(180 125 181)">${index}</g></g><g class="md">${mid}${mi}<g transform="rotate(180 125 181)">${mi}</g></g></svg>`
 }
 const BACK=`<svg viewBox="0 0 250 362">${BASE}<rect x="14" y="14" width="222" height="334" rx="10" fill="#842034"/><rect x="14" y="14" width="222" height="334" rx="10" fill="url(#lat)"/><ellipse cx="125" cy="181" rx="36" ry="21" fill="#802436" stroke="#e5cbaa" stroke-width="3"/><path d="m109 181 16-9 16 9-16 9z" fill="none" stroke="#e5cbaa" stroke-width="2"/></svg>`;
 const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
@@ -2326,7 +2434,7 @@ function naturalDetail(players,house){
 }
 function highlightNatural(hand,celebrate){
  hand.classList.add('bj-hand');
- if(!celebrate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!celebrate||reduced||P.set.look.sparkle===false)return;
  const sparks=document.createElement('span');sparks.className='bj-sparks';sparks.setAttribute('aria-hidden','true');
  for(let i=0;i<22;i++){
   const angle=Math.PI*(1.04+i/21*.92),distance=32+Math.random()*62;
@@ -2344,7 +2452,7 @@ async function announceNatural(players,house){
  const scene=$('#bj-scene'),call=$('#bj-call'),who=andJoin(names),detail=naturalDetail(players,house);
  scene.classList.toggle('dealer',house&&!players.length);scene.hidden=false;
  const shower=scene.querySelector('.bj-shower');
- if(players.length&&!reduced){
+ if(players.length&&!reduced&&P.set.look.confetti!==false){
   shower.style.setProperty('--fall',scene.clientHeight+'px');
   for(let i=0;i<40;i++){
    const piece=document.createElement('i');
@@ -2834,12 +2942,13 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
  <h3 id="r-bu">Buster Blackjack</h3><p class="note">Wins if the dealer busts, paid on the number of cards in the dealer's busted hand. The dealer always plays out the hand while a Buster bet is up, even if every player has busted or has blackjack. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*busterEdge(t)).toFixed(2)}%.</p>${pt(BU)}
  <p class="note">Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
 function openM(id){const m=$('#'+id);
+ if(id==='m-look'&&$('#home').hidden&&['player','insurance','ez'].includes(phase)&&!NET.sitOut)return toast('Finish this hand first, then customize.');
  if(id==='m-set'){$('#oTable').innerHTML=Object.entries(TABLES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('');$('#oTable').value=P.set.table;syncCustom();
   for(const[i,k]of Object.entries({oEz:'ezBust',oSig:'sig',oSide:'side',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
   const lock=phase!=='betting'||NET.on;$('#oTable').disabled=$('#oSide').disabled=lock;$$('#customBox select').forEach(x=>x.disabled=lock);$('#oCoach').disabled=NET.on;$('#setNote').textContent=NET.on?'At a shared table the host’s table rules apply and the strategy coach is off for everyone. Leave the table to change them.':lock?'Table and side bet settings unlock when this hand is over.':'Your table is saved when you leave, shoe and count included. It starts fresh only when you shuffle a new shoe, change tables, or reset.';$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
- if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches()}
+ if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches();drawPreview();showPane('looks')}
  if(id==='m-stats'){$('#lastShoe').hidden=!P.train.lastShoe;const S=P.stats,D=P.train.sd,pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
   const view=$('#statView').value,B=view==='all'?null:S.by[view];
   $('#statGrid').innerHTML=(B?[['Rounds played',B.hands||0],['Hands settled',(B.won||0)+(B.lost||0)+(B.push||0)],['Hands won',B.won||0],['Hands lost',B.lost||0],['Pushes',B.push||0],['Blackjacks dealt',B.bj||0],['Win rate excluding pushes',pc(B.won||0,(B.won||0)+(B.lost||0))],
@@ -3599,9 +3708,9 @@ document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.ope
  else if(phase==='insurance'){if(k==='y'||k==='i')insurance(true);if(k==='n')insurance(false)}
  else if(phase==='betting'&&(k==='enter'||k===' ')&&!e.target.closest('button,a')){e.preventDefault();if(!$('#bDeal').disabled&&!$('#bDeal').hidden)deal()}});
 /* ---------- customize: name, felt, rail, card backs, lettering ---------- */
-const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#7d1f2e'],['Purple','#4b2a7a'],['Teal','#0f6f73'],['Charcoal','#2e3136']],
- RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
- TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern']];
+const FELTS=[['Queen City green','#114735'],['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#7d1f2e'],['Purple','#4b2a7a'],['Teal','#0f6f73'],['Charcoal','#2e3136']],
+ RAILS=[['Walnut','#603b29'],['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
+ TRIMS=[['Antique gold','#d6b782'],['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
 /* Seasonal appearance follows the saved Christmas setting, December 1 through January 1. */
 function xmasSeason(){const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()===1)}
@@ -3643,19 +3752,88 @@ function xmasApply(){
 }
 $('#oXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply();layout()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classList.contains('xmas')!==(xmasSeason()&&P.set.xmas!==false))xmasApply()});
-function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';if(!DECKS[L.deck])L.deck='classic';DE.dataset.deck=L.deck;
- DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
- const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?57:57*14/nm.length)+'px';$('#menuName').textContent=nm||'Blackjack';
+/* Lighting, cloth, chips and effects. Each default leaves its CSS variable unset, so the standard table draws exactly as before. */
+const LIGHTS={floor:['Casino floor',{bright:0,warm:0,focus:54,shade:55}],spot:['Spotlight',{bright:4,warm:8,focus:36,shade:85}],lounge:['Warm lounge',{bright:-6,warm:40,focus:50,shade:70}],
+ day:['Bright and even',{bright:16,warm:-10,focus:78,shade:22}],high:['High-limit room',{bright:-14,warm:20,focus:30,shade:96}],neon:['Night club',{bright:-4,warm:-42,focus:46,shade:72}]};
+const CLOTHS={baize:['Baize','Woven wool'],fine:['Fine felt','Soft and plush'],smooth:['Smooth','No weave']},
+ RAILFINS={wood:['Wood grain'],leather:['Leather']},IMPRINTS={full:['Full'],faint:['Faint'],off:['Off']},SUITCOL={two:['Two colors','Red and black'],four:['Four colors','Easier to read']},
+ CHIPFINS={classic:['Classic',''],gloss:['Polished','contrast(1.1) saturate(1.15) brightness(1.05)'],vivid:['Vivid','saturate(1.5) contrast(1.06)'],vintage:['Vintage','sepia(.4) saturate(.78) contrast(.94)']},
+ STACKS={neat:['Neat',0],casual:['Casual',1],loose:['Loose',3]},
+ ROOMS=[['Casino dark','#0c0604'],['Midnight','#070d1c'],['Wine','#1a0609'],['Forest','#06130d'],['Black','#000000']];
+const LOOKS=[
+ ['queen','Queen City','The house table',{}],
+ ['vegas','Vegas green','Bright green, gold lettering',{felt:'#14764a',rail:'#6b3a1a',trim:'#ecd28e',deck:'classic',back:'classic',light:'day',chipfin:'gloss'}],
+ ['river','Riverfront night','Navy felt under a spotlight',{felt:'#1c3f6e',rail:'#1d1d20',trim:'#d9dde3',deck:'classic',back:'blue',light:'spot',room:'#070d1c'}],
+ ['high','High-limit room','Burgundy, leather and gold',{felt:'#7d1f2e',rail:'#1d1d20',railfin:'leather',trim:'#ecd28e',deck:'gold',back:'gold',light:'high',chipfin:'gloss',room:'#1a0609'}],
+ ['saloon','Old saloon','Worn cards, warm lamps',{felt:'#3d5a32',rail:'#b08a55',trim:'#f4efe2',deck:'worn',back:'worn',light:'lounge',chipfin:'vintage',stack:'loose'}],
+ ['modern','Modern club','Charcoal, four-color cards',{felt:'#2e3136',rail:'#1d1d20',railfin:'leather',trim:'#d9dde3',deck:'modern',back:'modern',cloth:'smooth',suits:'four',light:'neon',chipfin:'vivid',stack:'neat',room:'#000000'}],
+];
+const lookOf=p=>({...DEF.set.look,...p});
+function lightVals(L){const b=LIGHTS[L.light]?.[1];return b&&L.light!=='custom'?b:{bright:+L.bright||0,warm:+L.warm||0,focus:+L.focus||54,shade:L.shade==null?55:+L.shade}}
+function applyLighting(L,el=DE){const v=lightVals(L),d=LIGHTS.floor[1],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),props=['--lt','--lf','--lsh','--tint','--lfx'];
+ if(v.bright===d.bright&&v.warm===d.warm&&v.focus===d.focus&&v.shade===d.shade){props.forEach(p=>el.style.removeProperty(p));return}
+ const w=clamp(v.warm,-50,50)/50,hl=clamp(.12+v.bright*.003+(54-v.focus)*.0045,.03,.42),hc=w>0?[255,Math.round(236-w*30),Math.round(213-w*70)]:[Math.round(200+w*20),Math.round(237+w*2),255+Math.round(w*0)];
+ el.style.setProperty('--lt',`rgba(${hc.join()},${hl.toFixed(3)})`);el.style.setProperty('--lf',clamp(v.focus,20,90)+'%');
+ el.style.setProperty('--lsh',`rgba(3,24,18,${(clamp(v.shade,0,100)/100).toFixed(2)})`);
+ el.style.setProperty('--tint',w>0?`rgba(255,150,50,${(w*.55).toFixed(3)})`:`rgba(80,140,255,${(-w*.55).toFixed(3)})`);
+ el.style.setProperty('--lfx',`brightness(${(1+clamp(v.bright,-40,40)/100).toFixed(2)})`)}
+function applyLook(){const L=P.set.look;L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');L.room=hexOK(L.room,'#0c0604');if(!BACKS[L.back])L.back='red';if(!DECKS[L.deck])L.deck='classic';
+ for(const[k,map,d]of[['cloth',CLOTHS,'baize'],['railfin',RAILFINS,'wood'],['imprint',IMPRINTS,'full'],['suits',SUITCOL,'two'],['chipfin',CHIPFINS,'classic'],['stack',STACKS,'casual']])if(!map[L[k]])L[k]=d;
+ if(L.light!=='custom'&&!LIGHTS[L.light])L.light='floor';
+ DE.dataset.deck=L.deck;const S=(p,v)=>v==null?DE.style.removeProperty(p):DE.style.setProperty(p,v),A=(k,v)=>v==null?delete DE.dataset[k]:DE.dataset[k]=v;
+ S('--felt',L.felt);S('--rail',L.rail);S('--trim',L.trim);S('--trimline',L.trim+'99');S('--room',L.room==='#0c0604'?null:L.room);
+ S('--weave',L.cloth==='smooth'?'none':L.cloth==='fine'?'url(img/felt-n.webp)':null);S('--weave-s',L.cloth==='fine'?'110px':null);
+ S('--grain',L.railfin==='leather'?'linear-gradient(170deg,#ffffff30,#0000 38%,#00000038 80%)':null);
+ A('imprint',L.imprint==='full'?null:L.imprint);A('suits',L.suits==='four'?'four':null);
+ A('chipfin',L.chipfin==='classic'?null:L.chipfin);S('--chipfx',CHIPFINS[L.chipfin][1]||null);S('--jit',L.stack==='casual'?null:String(STACKS[L.stack][1]));
+ applyLighting(L);reduced=reduceMQ.matches||!!L.calm;DE.classList.toggle('calm',!!L.calm);
+ const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName'),up=(nm||'').toUpperCase(),fs=(nm.length<=14?57:57*14/nm.length)+'px';fn.textContent=up;fn.style.fontSize=fs;$('#menuName').textContent=nm||'Blackjack';
+ const pn=$('#pvName');pn.textContent=up||'QUEEN CITY 21';pn.style.fontSize=nm?fs:'57px';
  $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`)}
-function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
+function drawPreview(){
+ $('#pvTray').innerHTML=[1,5,25,100,500,1000].map(d=>`<i class="c${d}"></i>`).join('');
+ const put=(box,list)=>{box.replaceChildren(...list.map(([c,down],i)=>{const el=cardEl(c,down);el.style.setProperty('--i',i);return el}))};
+ put($('#pvDealer'),[[{r:'9',s:'S'}],[{r:'2',s:'H'},true]]);put($('#pvPlayer'),[[{r:'A',s:'D'}],[{r:'K',s:'C'}]]);
+ $('#pvChips').innerHTML=[100,25,25,5,5,5].map((d,k)=>`<span class="cx c${d}" style="--k:${k};--x:0;--j:${((k*7)%5-2)*.9}px"></span>`).join('')}
+const segHTML=(map,key,cur)=>Object.entries(map).map(([k,[n,sub]])=>`<button type="button" data-seg="${key}" data-v="${k}" class="${cur===k?'on':''}" aria-pressed="${cur===k}">${n}${typeof sub==='string'&&sub&&key!=='chipfin'?`<small>${sub}</small>`:''}</button>`).join('');
+function lookMatches(p){const L=P.set.look,want=lookOf(p);return Object.keys(want).every(k=>String(L[k]??'')===String(want[k]??''))}
+function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" aria-pressed="${L[key]===v}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
  $('#swFelt').innerHTML=mk(FELTS,'felt')+`<label><input type="color" id="oFeltC" value="${L.felt}" aria-label="Any felt color">Any color</label>`;
  $('#swDeck').innerHTML=Object.entries(DECKS).map(([k,[n]])=>`<button class="swb dk${L.deck===k?' on':''}" data-key="deck" data-v="${k}" data-deck="${k}" aria-label="${n}" aria-pressed="${L.deck===k}"><span class="face front">${cardSVG({r:'A',s:'H'})}</span><small>${n}</small></button>`).join('');
- $('#swRail').innerHTML=mk(RAILS,'rail');$('#swBack').innerHTML=mk(BACKN,'back',' cb');$('#swTrim').innerHTML=mk(TRIMS,'trim');
- $('#oFeltC').oninput=e=>{P.set.look.felt=e.target.value;applyLook();$$('#swFelt .swb').forEach(b=>b.classList.remove('on'));save()}}
-$('#m-look').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;P.set.look[b.dataset.key]=b.dataset.v;if(b.dataset.key==='deck'){P.set.look.back=DECKS[b.dataset.v][1];new Image().src=backSrc()}applyLook();drawSwatches();save();$(`#m-look .swb[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`)?.focus()});
+ $('#swRail').innerHTML=mk(RAILS,'rail')+`<label><input type="color" id="oRailC" value="${L.rail}" aria-label="Any armrest color">Any color</label>`;$('#swBack').innerHTML=mk(BACKN,'back',' cb');$('#swTrim').innerHTML=mk(TRIMS,'trim');$('#swRoom').innerHTML=mk(ROOMS,'room');
+ $('#segCloth').innerHTML=segHTML(CLOTHS,'cloth',L.cloth);$('#segRailfin').innerHTML=segHTML(RAILFINS,'railfin',L.railfin);$('#segImprint').innerHTML=segHTML(IMPRINTS,'imprint',L.imprint);
+ $('#segSuits').innerHTML=segHTML(SUITCOL,'suits',L.suits);$('#segChipfin').innerHTML=segHTML(CHIPFINS,'chipfin',L.chipfin);$('#segStack').innerHTML=segHTML(STACKS,'stack',L.stack);
+ $('#segLight').innerHTML=segHTML(Object.fromEntries([...Object.entries(LIGHTS).map(([k,[n]])=>[k,[n]]),...(L.light==='custom'?[['custom',['Your own']]]:[])]),'light',L.light);
+ const v=lightVals(L);$('#lBright').value=v.bright;$('#lWarm').value=v.warm;$('#lFocus').value=v.focus;$('#lShade').value=v.shade;
+ $('#stLooks').innerHTML=LOOKS.map(([k,n,d,p])=>{const w=lookOf(p),on=lookMatches(p);return`<button type="button" class="look-card${on?' on':''}" data-look="${k}" aria-pressed="${on}" style="--lf:${w.felt};--lr:${w.rail};--lt2:${w.trim}88;--lb:url(${BACKS[w.back]})"><i aria-hidden="true"></i><b>${n}</b><small>${d}</small></button>`}).join('');
+ $('#sSpeed').value=String(P.set.speed);$('#sConfetti').checked=L.confetti!==false;$('#sSparkle').checked=L.sparkle!==false;$('#sCalm').checked=!!L.calm;$('#sTotals').checked=!!P.set.totals;
+ $('#optXmas2').hidden=!xmasSeason();$('#sXmas').checked=P.set.xmas!==false;
+ $('#oFeltC').oninput=e=>{P.set.look.felt=e.target.value;applyLook();$$('#swFelt .swb').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});save()};
+ $('#oRailC').oninput=e=>{P.set.look.rail=e.target.value;applyLook();$$('#swRail .swb').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});save()};
+ $('#oFeltC').onchange=$('#oRailC').onchange=()=>drawSwatches()}
+function lookChanged(focusSel){applyLook();drawSwatches();save();if(focusSel)$('#m-look '+focusSel)?.focus()}
+$('#m-look').addEventListener('click',e=>{const L=P.set.look;
+ const t=e.target.closest('.st-tabs [data-pane]');if(t)return showPane(t.dataset.pane,true);
+ const lk=e.target.closest('[data-look]');if(lk){const p=LOOKS.find(x=>x[0]===lk.dataset.look)[3];P.set.look={...lookOf(p),confetti:L.confetti,sparkle:L.sparkle,calm:L.calm};new Image().src=backSrc();return lookChanged(`[data-look="${lk.dataset.look}"]`)}
+ const sg=e.target.closest('[data-seg]');if(sg){L[sg.dataset.seg]=sg.dataset.v;return lookChanged(`[data-seg="${sg.dataset.seg}"][data-v="${sg.dataset.v}"]`)}
+ const b=e.target.closest('.swb');if(!b)return;L[b.dataset.key]=b.dataset.v;if(b.dataset.key==='deck'){L.back=DECKS[b.dataset.v][1];new Image().src=backSrc()}
+ lookChanged(`.swb[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`)});
+for(const[id,k]of[['lBright','bright'],['lWarm','warm'],['lFocus','focus'],['lShade','shade']])$('#'+id).oninput=e=>{const L=P.set.look,v=lightVals(L);Object.assign(L,v,{[k]:+e.target.value,light:'custom'});applyLook();save();
+ const seg=$('#segLight');if(!seg.querySelector('[data-v=custom]'))drawSwatches();else $$('#segLight button').forEach(x=>{x.classList.toggle('on',x.dataset.v==='custom');x.setAttribute('aria-pressed',x.dataset.v==='custom')})};
+$('#sSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};
+$('#sConfetti').onchange=e=>{P.set.look.confetti=e.target.checked;save()};$('#sSparkle').onchange=e=>{P.set.look.sparkle=e.target.checked;save()};
+$('#sCalm').onchange=e=>{P.set.look.calm=e.target.checked;applyLook();save()};
+$('#sTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGlance();save()};
+$('#sXmas').onchange=e=>{P.set.xmas=e.target.checked;save();xmasApply();layout()};
+function showPane(id,focus){$$('#m-look .st-tabs [data-pane]').forEach(b=>{const on=b.dataset.pane===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});$$('#m-look .st-pane').forEach(p=>p.hidden=p.dataset.pane!==id);$('#m-look .st-scroll').scrollTop=0}
+$('#m-look .st-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=$$('#m-look .st-tabs [data-pane]'),i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=tabs.length;
+ const j=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:-1)+n)%n;showPane(tabs[j].dataset.pane,true)});
 $('#oName').oninput=e=>{P.set.name=e.target.value.slice(0,24);applyLook();save()};
-$('#bSurprise').onclick=()=>{const pick=a=>a[rnd(a.length)][1];P.set.look={felt:pick(FELTS),rail:pick(RAILS),back:pick(BACKN),trim:pick(TRIMS),deck:pick(Object.keys(DECKS).map(k=>[0,k]))};applyLook();drawSwatches();save()};
-$('#bClassic').onclick=()=>{P.set.look={...DEF.set.look};applyLook();drawSwatches();save()};
+$('#bSurprise').onclick=()=>{const pick=a=>a[rnd(a.length)],L=P.set.look,deck=pick(Object.keys(DECKS));
+ P.set.look={...L,felt:pick(FELTS)[1],rail:pick(RAILS)[1],trim:pick(TRIMS)[1],deck,back:rnd(2)?DECKS[deck][1]:pick(BACKN)[1],cloth:pick(Object.keys(CLOTHS)),railfin:pick(Object.keys(RAILFINS)),light:pick(Object.keys(LIGHTS)),chipfin:pick(Object.keys(CHIPFINS)),suits:pick(Object.keys(SUITCOL))};
+ new Image().src=backSrc();lookChanged()};
+$('#bClassic').onclick=()=>{const L=P.set.look;P.set.look={...DEF.set.look,confetti:L.confetti,sparkle:L.sparkle,calm:L.calm};lookChanged();toast('Back to the house table.')};
+$('#hLook').onclick=()=>openM('m-look');
 /* ================= TRAINING ROOM ================= */
 const TR={tab:'plan',view:null,lesson:null,step:0,hideChart:false,fill:null,cvd:{state:'idle',per:1},dk:{state:'idle'},cq:null,qIn:4,cnt:{state:'idle',cards:[],i:0,guess:0,timer:0,per:1}};
 const AV='<div class="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 62Q8 40 30 40Q52 40 52 62Z" fill="#191919"/><path d="M22 41L30 56L38 41Z" fill="#f4f1ea"/><circle cx="30" cy="24" r="12" fill="#d9a67c"/><circle cx="25.5" cy="24" r="1.4" fill="#2b1a10"/><circle cx="34.5" cy="24" r="1.4" fill="#2b1a10"/><path d="M25.5 29.5Q30 33 34.5 29.5" fill="none" stroke="#7a4a2e" stroke-width="1.4" stroke-linecap="round"/><path d="M18 22Q18 10 30 10Q42 10 42 22Q38 15 30 15Q22 15 18 22Z" fill="#2b1a10"/><path d="M30 44L22 40V48ZM30 44L38 40V48Z" fill="#a3131f"/><circle cx="30" cy="44" r="2" fill="#7a0b14"/></svg></div>';

@@ -353,6 +353,7 @@ class TableTests(unittest.TestCase):
 
     def test_card_style_is_saved_and_brings_its_back(self):
         self.page.evaluate("__bj.openM('m-look')")
+        self.page.locator('#m-look .st-tabs [data-pane="cards"]').click()
         self.page.locator('#swDeck [data-v="modern"]').click()
         expect(self.page.locator('#swDeck [data-v="modern"]')).to_have_attribute('aria-pressed', 'true')
         look = self.saved("bj-cincy")["set"]["look"]
@@ -370,3 +371,48 @@ class TableTests(unittest.TestCase):
             "getComputedStyle(document.querySelector('#table .card .front .md')).display !== 'none'"))
         self.assertEqual(self.page.evaluate(
             "getComputedStyle(document.querySelector('#table .card .front .cl')).display"), 'none')
+
+    def test_customize_screen_opens_from_lobby_and_restyles_the_table(self):
+        page = self.page
+        page.reload()
+        # The standard table leaves every customization variable unset.
+        self.assertEqual(page.evaluate("document.documentElement.style.getPropertyValue('--lt')"), '')
+        page.locator('#hLook').click()
+        expect(page.locator('#m-look')).to_have_class('modal open')
+        expect(page.locator('#stLooks [data-look="queen"]')).to_have_attribute('aria-pressed', 'true')
+        page.locator('#stLooks [data-look="modern"]').click()
+        expect(page.locator('#stLooks [data-look="modern"]')).to_have_attribute('aria-pressed', 'true')
+        look = self.saved("bj-cincy")["set"]["look"]
+        self.assertEqual((look["deck"], look["suits"], look["light"], look["chipfin"]), ("modern", "four", "neon", "vivid"))
+        root = page.evaluate("""() => {const d = document.documentElement, s = getComputedStyle(d);
+            return {deck: d.dataset.deck, suits: d.dataset.suits, chip: d.dataset.chipfin, lt: s.getPropertyValue('--lt'),
+                    weave: s.getPropertyValue('--weave').trim(), clubs: s.getPropertyValue('--suit-C').trim()}}""")
+        self.assertEqual((root["deck"], root["suits"], root["chip"], root["weave"]), ("modern", "four", "vivid", "none"))
+        self.assertTrue(root["lt"] and root["clubs"])
+        # Moving a lighting slider turns the preset into the player's own.
+        page.locator('#m-look .st-tabs [data-pane="light"]').click()
+        page.locator('#lBright').fill('30')
+        expect(page.locator('#segLight [data-v="custom"]')).to_have_attribute('aria-pressed', 'true')
+        self.assertEqual(self.saved("bj-cincy")["set"]["look"]["bright"], 30)
+        page.locator('#m-look .st-done').click()
+        expect(page.locator('#m-look')).not_to_have_class('modal open')
+        expect(page.locator('#home')).to_be_visible()
+        page.reload()
+        self.assertEqual(page.evaluate("document.documentElement.dataset.suits"), "four")
+        page.locator('#hPlay').click()
+        page.locator('#rack [data-v="25"]').click()
+        page.locator('#bDeal').click()
+        page.wait_for_function("document.querySelectorAll('#table .card').length >= 3")
+        fill = page.evaluate("""() => [...document.querySelectorAll('#table .card .front svg')].map(s => getComputedStyle(s).fill)""")
+        self.assertTrue(fill)
+        # Reset brings back the house table and clears every variable again.
+        page.evaluate("__bj.openM('m-look')")
+        page.locator('#bClassic').click()
+        self.assertEqual(page.evaluate("""() => {const d = document.documentElement;
+            return [d.style.getPropertyValue('--lt'), d.dataset.suits || '', d.dataset.chipfin || '', d.dataset.deck]}"""), ['', '', '', 'classic'])
+
+    def test_customize_waits_while_it_is_your_turn(self):
+        self.deal(["5S", "9H", "6D", "7C"])
+        self.page.wait_for_function("__bj.phase === 'player'")
+        self.page.evaluate("__bj.openM('m-look')")
+        expect(self.page.locator('#m-look')).not_to_have_class('modal open')

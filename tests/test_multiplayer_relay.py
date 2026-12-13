@@ -294,6 +294,7 @@ class CardStyleTests(unittest.TestCase):
             browser, host, guest = self.open_table(playwright)
             for page, deck in [(host, 'worn'), (guest, 'gold')]:
                 page.evaluate("__bj.openM('m-look')")
+                page.locator('#m-look .st-tabs [data-pane="cards"]').click()
                 page.locator(f'#swDeck [data-v="{deck}"]').click()
                 page.evaluate("document.querySelector('#m-look').classList.remove('open')")
             for page in [host, guest]:
