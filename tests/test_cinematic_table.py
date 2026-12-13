@@ -284,13 +284,22 @@ class CinematicTableTests(unittest.TestCase):
         page.wait_for_function(changed, arg=home)
         page.wait_for_timeout(350)
         rotated = page.evaluate(anchor)
-        page.mouse.wheel(0, -240)
+        def wheel(delta):
+            # Playwright rejects mouse.wheel on mobile WebKit. Deliver the same
+            # wheel event to the scene there and exercise native input elsewhere.
+            if page.context.browser.browser_type.name == "webkit":
+                page.locator("#tableScene canvas").dispatch_event(
+                    "wheel", {"deltaY": delta, "bubbles": True, "cancelable": True})
+            else:
+                page.mouse.wheel(0, delta)
+
+        wheel(-240)
         page.wait_for_function(changed, arg=rotated)
         page.locator("#sceneResetView").click()
         restored = "a => { const p = QC21Scene.anchor('shoe'); return Math.hypot(a.x-p.x, a.y-p.y) < 0.1 }"
         page.wait_for_function(restored, arg=home)
         page.mouse.move(220, 485)
-        page.mouse.wheel(0, 240)
+        wheel(240)
         page.wait_for_function(changed, arg=home)
         page.locator("#sceneBackToPlay").click()
         page.wait_for_function(restored, arg=start)
