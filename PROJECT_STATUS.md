@@ -1,17 +1,30 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T22:16:45Z (UTC)
+**Status snapshot:** 2026-12-13T22:30:21Z (UTC)
 **Completed release:** SAVE-001 — reliable saves and deliberate input, live\
-**Active feature:** WORLD-001 — photorealistic 3D environments; initial renderer review\
+**Active feature:** WORLD-001 — Grand Casino room, material and lighting implementation\
 **Implementation owner:** ChatGPT — WORLD-001\
-**Implementation branch:** `codex/world-realism` (planned; renderer, assets, visual tests and packaging)\
+**Implementation branch:** `codex/world-realism`, based on verified main `c6a35a1`; renderer, casino room module, material assets, visual checks and packaging\
 **Review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
-**Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
-**Latest update:** 2026-12-13T22:16:45Z
+**WORLD-001 implementation claim:** 2026-12-13T22:30:21Z\
+**Latest update:** 2026-12-13T22:30:21Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
 ## Current priority
+
+### Active WORLD-001 work
+
+The owner requested that work continue and updates be published, then explicitly moved accounts to last and selected photorealistic environments first. The first implementation release is a Grand Casino pilot. The previous source review did not implement or deploy a graphics change.
+
+| Work | Owner and scope |
+| --- | --- |
+| Integration, materials and lighting | ChatGPT lead: `table-scene.js`, `index.html`, selected room material assets and credits |
+| Grand Casino architecture and furnishings | Coordinated room builder: new `casino-room.js`; no game-state or DOM writes |
+| Matched renders and focused validation | Coordinated visual reviewer: capture tooling and render/gameplay checks; baseline pinned to `c6a35a1` |
+| Offline/native/build resources | Coordinated packaging reviewer: build fingerprints, service worker, iOS resources and existing dependency checks |
+
+Preserve the table, camera controls, custom appearances, gameplay, bankroll and original 2D mode. Build convincing room geometry, coherent material scale, grounded furniture and lighting. Compare actual WebGL renders at the same camera and viewport before publication. Software rendering and viewport simulation do not establish physical-device frame rates. The other five worlds remain queued until the pilot is reviewed; do not substitute the earlier held procedural draft.
 
 The owner asked for a detailed plan and **one priority at a time**, then authorized starting the save-reliability fix. That release is now merged, deployed and verified against the served runtime files. The owner has explicitly reprioritized photorealistic environments first, and moved account continuity to the bottom of the roadmap. The new hosted-table-code and world-realism requests remain explicit requirements in the desktop and world phases below.
 

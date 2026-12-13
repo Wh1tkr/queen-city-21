@@ -139,6 +139,12 @@ A post-deployment local browser smoke could not navigate to the public site (`ER
 
 SAVE-001 is complete and live within the documented scope and storage-only orphan limitation. ACCOUNT-001 is next in the agreed order and remains unclaimed. The hosted-table-code relocation, clipped betting target and world-realism requests are explicitly recorded; they were not implemented by this release. The shared Claude and contributor entry points remain on main.
 
+## 2026-12-13T22:30:21Z — WORLD-001 implementation started after priority change
+
+The owner explicitly moved account development to the bottom of the list, selected photorealistic environments first, and previously authorized continued work with live updates. Earlier replies had only reviewed source and changed the roadmap; no new graphics had been implemented. The active implementation now starts from freshly fetched main `c6a35a1736ce69e0d0571926cd2c40f2740fd548`; public branch remains `ed2ca64b704b455cbea0f26792d1bb0b29055f77`, and no open PR was present.
+
+Claim: ChatGPT on `codex/world-realism`. The lead owns renderer integration, materials and lighting. Supporting work owns a new isolated casino-room builder, actual-WebGL baseline/candidate captures, and required offline/native/build packaging. The baseline was pinned separately before edits. The first deliverable is a complete Grand Casino pilot with coherent architecture, believable surfaces, lighting and grounding, reviewed at desktop, phone and tablet viewports before publication. Accounts remain last. No graphical improvement or deployment is claimed at this starting checkpoint.
+
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.
