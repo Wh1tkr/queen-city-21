@@ -57,10 +57,19 @@ class CinematicTableTests(unittest.TestCase):
         if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
             self.skipTest("Camera controls require WebGL")
 
-    def studio(self, page):
+    def studio(self, page, mode="cinematic"):
         page.locator("#bMenu").click()
         page.locator('[data-open="m-look"]').click()
-        expect(page.locator("#sceneView")).to_be_visible()
+        expect(page.locator("#casinoMakerChoose")).to_be_visible()
+        expect(page.locator("#casinoMakerEditor")).to_be_hidden()
+        self.maker_view(page, mode)
+
+    def maker_view(self, page, mode):
+        if page.locator("#casinoMakerEditor").is_visible():
+            page.locator("#casinoMakerBack").click()
+        page.locator(f'[data-maker-view="{mode}"]').click()
+        expect(page.locator("#casinoMakerEditor")).to_be_visible()
+        expect(page.locator("#m-look")).to_have_attribute("data-maker-mode", mode)
 
     def game_state(self, page):
         return page.evaluate("""() => ({
@@ -119,30 +128,34 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(page.evaluate("__bj.P.bank"), 1025)
         self.assertEqual(page.evaluate("__bj.P.stats.hands"), 1)
 
-    def test_home_table_view_survives_reload_and_stays_in_sync_with_settings_and_studio(self):
+    def test_casino_maker_is_the_only_appearance_editor_and_starts_with_mode_choice(self):
         page = self.open(start=False)
-        home = page.locator("#hTableView")
-        classic = home.get_by_role("button", name="Original 2D")
-        cinematic = home.get_by_role("button", name="Immersive 3D")
-        expect(cinematic).to_have_attribute("aria-pressed", "true")
-        classic.tap()
+        expect(page.locator("#hStudio")).to_contain_text("Casino Maker")
+        expect(page.locator("#hTableView, #mTableView, #oTableView, #sceneView, #sceneWorldPick")).to_have_count(0)
+        original = page.evaluate("__bj.P.set.tableView")
+        page.locator("#hStudio").tap()
+        expect(page.locator("#casinoMakerChoose")).to_be_visible()
+        expect(page.locator("#casinoMakerEditor")).to_be_hidden()
+        self.assertEqual(page.evaluate("__bj.P.set.tableView"), original)
+        self.maker_view(page, "classic")
+        expect(page.locator("#studioWorlds")).to_be_hidden()
+        for selector in ("#oTable", "#studioChipColors", "#swDeck", "#swBack", "#oXmas"):
+            self.assertEqual(page.locator(selector).evaluate("el => el.closest('#m-look')?.id"), "m-look")
+        page.locator("#studioDone").tap()
         page.reload()
-        expect(classic).to_have_attribute("aria-pressed", "true")
-        expect(cinematic).to_have_attribute("aria-pressed", "false")
+        self.assertEqual(page.evaluate("__bj.P.set.tableView"), "classic")
         page.locator("#hPlay").tap()
         self.studio(page)
-        expect(page.locator("#sceneView")).to_have_value("classic")
+        expect(page.locator("#studioWorlds")).to_be_visible()
         page.locator('[data-studio-world="grove"]').tap()
-        expect(page.locator("#sceneView")).to_have_value("classic")
+        self.assertEqual(page.evaluate("__bj.P.set.tableView"), "cinematic")
         page.locator("#studioDone").tap()
         page.locator("#bMenu").tap()
-        expect(page.locator('#mTableView [data-table-view="classic"]')).to_have_attribute("aria-pressed", "true")
         page.locator('[data-open="m-set"]').tap()
-        expect(page.locator("#oTableView")).to_have_value("classic")
-        page.locator("#oTableView").select_option("cinematic")
-        expect(page.locator("#sceneView")).to_have_value("cinematic")
+        expect(page.locator("#m-set #oTable, #m-set #oXmas, #m-set [data-studio]")).to_have_count(0)
         page.reload()
-        expect(cinematic).to_have_attribute("aria-pressed", "true")
+        self.assertEqual(page.evaluate("__bj.P.set.tableView"), "cinematic")
+        self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
 
     def test_menu_switch_restores_visible_cards_and_resumes_same_hand_in_either_view(self):
         page = self.open(no_webgl=False)
@@ -154,9 +167,9 @@ class CinematicTableTests(unittest.TestCase):
         expect(faces).to_have_count(4)
         expect(faces.first).to_have_css("opacity", "0")
         before = self.game_state(page)
-        page.locator("#bMenu").tap()
-        page.locator("#mTableView").get_by_role("button", name="Original 2D").tap()
-        expect(page.locator("#m-menu")).to_be_hidden()
+        self.studio(page, "classic")
+        page.locator("#studioDone").tap()
+        expect(page.locator("#m-look")).to_be_hidden()
         expect(page.locator("#tableScene canvas")).to_have_count(0)
         expect(page.locator("#bExplore3D")).to_be_hidden()
         for face in faces.all():
@@ -164,11 +177,11 @@ class CinematicTableTests(unittest.TestCase):
         self.assert_active_eights(page)
         self.assertEqual(self.game_state(page), before)
         page.reload()
-        expect(page.locator('#hTableView [data-table-view="classic"]')).to_have_attribute("aria-pressed", "true")
+        self.assertEqual(page.evaluate("__bj.P.set.tableView"), "classic")
         page.locator("#hPlay").tap()
         self.assert_active_eights(page)
-        page.locator("#bMenu").tap()
-        page.locator("#mTableView").get_by_role("button", name="Immersive 3D").tap()
+        self.studio(page, "cinematic")
+        page.locator("#studioDone").tap()
         expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready", timeout=30000)
         expect(page.locator("#tableScene canvas")).to_have_count(1)
         expect(faces.first).to_have_css("opacity", "0")
@@ -178,29 +191,52 @@ class CinematicTableTests(unittest.TestCase):
             snapshot["table"] = json.loads(snapshot["table"])
         self.assertEqual(after, before)
 
-    def test_camera_choice_preserves_active_hand_and_custom_design(self):
+    def test_maker_modes_remember_their_own_appearance_during_an_active_hand(self):
         page = self.open()
-        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+        self.stage_hand(page, ["8S", "9D", "8H", "7C", "5S", "6H"])
         page.locator("#bDeal").click()
         expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        page.locator('#acts [data-a="split"]').click()
+        page.wait_for_function("__bj.hands.length === 2 && __bj.phase === 'player' && !__bj.busy")
         before = self.game_state(page)
         self.studio(page)
+        page.locator('[data-studio-jump="studioRules"]').click()
+        for selector in ("#oTable", "#oSide", "#oEz"):
+            expect(page.locator(selector)).to_be_disabled()
+        rules = page.evaluate("JSON.stringify({table:__bj.P.set.table, side:__bj.P.set.side, ez:__bj.P.set.ezBust})")
+        # A stale change event must not bypass the between-hands restriction.
+        page.evaluate("""() => {
+            for (const id of ['oTable', 'oSide', 'oEz']) {
+                const input = document.getElementById(id);
+                if (id === 'oTable') input.value = 'high';
+                else input.checked = !input.checked;
+                input.dispatchEvent(new Event('change', {bubbles: true}));
+            }
+        }""")
+        self.assertEqual(page.evaluate("JSON.stringify({table:__bj.P.set.table, side:__bj.P.set.side, ez:__bj.P.set.ezBust})"), rules)
+        self.assertEqual(self.game_state(page), before)
+        page.locator('[data-studio-jump="studioThemes"]').click()
         page.locator('[data-studio-preset="noir"]').click()
         appearance = page.evaluate("JSON.stringify(__bj.P.set.look)")
-        page.locator("#sceneView").select_option("classic")
+        self.maker_view(page, "classic")
+        page.locator('[data-studio-preset="royal"]').click()
+        classic_appearance = page.evaluate("JSON.stringify(__bj.P.set.look)")
+        self.assertNotEqual(classic_appearance, appearance)
         expect(page.locator("html")).not_to_have_class(re.compile(r"\bcinematic\b"))
-        page.locator("#sceneView").select_option("cinematic")
+        self.maker_view(page, "cinematic")
         expect(page.locator("html")).to_have_class(re.compile(r"\bcinematic\b"))
         self.assertEqual(self.game_state(page), before)
         self.assertEqual(page.evaluate("JSON.stringify(__bj.P.set.look)"), appearance)
-        page.locator("#sceneView").select_option("classic")
+        self.maker_view(page, "classic")
         page.locator("#studioDone").click()
         page.reload()
         page.locator("#hPlay").click()
         expect(page.locator("html")).not_to_have_class(re.compile(r"\bcinematic\b"))
-        self.assertEqual(page.evaluate("JSON.stringify(__bj.P.set.look)"), appearance)
+        self.assertEqual(page.evaluate("JSON.stringify(__bj.P.set.look)"), classic_appearance)
         self.assertEqual(page.evaluate("__bj.P.bank"), before["bank"])
         self.assertEqual(page.evaluate("__bj.phase"), "player")
+        self.assertEqual(page.evaluate("__bj.hands.length"), 2)
         page.locator('#acts [data-a="stand"]').click()
 
     def test_small_phones_and_landscape_keep_real_game_controls_reachable(self):
@@ -260,9 +296,9 @@ class CinematicTableTests(unittest.TestCase):
         self.studio(page)
         expect(page.locator("#studioDemo > #tableScene canvas")).to_have_count(1)
         expect(page.locator("#studioPreview .studio-preview-head")).to_contain_text("Live 3D table")
-        page.locator("#sceneView").select_option("classic")
+        self.maker_view(page, "classic")
         expect(page.locator("#tableScene canvas")).to_have_count(0)
-        page.locator("#sceneView").select_option("cinematic")
+        self.maker_view(page, "cinematic")
         expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready")
         expect(page.locator("#tableScene canvas")).to_have_count(1)
         page.locator("#studioDone").click()
@@ -287,6 +323,15 @@ class CinematicTableTests(unittest.TestCase):
                     expect(lights).to_be_visible()
                 else:
                     expect(lights).to_be_hidden()
+            self.studio(page, "classic")
+            page.locator('[data-studio-preset="christmas"]').click()
+            expect(page.locator("#m-look #optXmas")).to_be_visible()
+            page.locator("#studioDone").click()
+            expect(lights).to_be_visible()
+            self.studio(page, "classic")
+            page.locator('[data-studio-preset="classic"]').click()
+            page.locator("#studioDone").click()
+            expect(lights).to_be_hidden()
 
     def test_worlds_preserve_active_hand_and_survive_reload(self):
         page = self.open()
@@ -323,24 +368,27 @@ class CinematicTableTests(unittest.TestCase):
         self.stage_hand(page, ["8S", "AD", "8H", "7C"])
         self.require_scene(page)
         page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'insurance' && !__bj.busy")
         expect(page.locator("#bInsN")).to_be_visible()
         page.reload()
         pending = self.game_state(page)
         self.assertEqual(pending["phase"], "others")
         page.locator("#hStudio").click()
+        self.maker_view(page, "cinematic")
         expect(page.locator("#studioExploreWorld")).to_be_visible()
         # Force two mount requests in the same task so the first import cannot
         # finish before its renderer has been discarded.
-        page.locator("#sceneView").evaluate("""select => {
+        page.evaluate("""() => {
             for (const mode of ['classic', 'cinematic', 'classic', 'cinematic']) {
-                select.value = mode;
-                select.dispatchEvent(new Event('change', {bubbles: true}));
+                document.querySelector('#casinoMakerBack').click();
+                document.querySelector('[data-maker-view="' + mode + '"]').click();
             }
         }""")
         expect(page.locator("#studioDemo #tableScene canvas")).to_have_count(1)
         expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready")
         page.locator("#studioExploreWorld").click()
         expect(page.locator("#sceneExploreControls")).to_be_visible()
+        page.wait_for_function("__bj.phase === 'insurance' && !__bj.busy")
         expect(page.locator("#bInsN")).to_be_visible()
         active = self.game_state(page)
         self.assertEqual(active["phase"], "insurance")
@@ -348,6 +396,7 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(active["pos"], pending["pos"])
         self.assert_reachable(page, "#bInsN, #bInsY", 440, 956)
         page.keyboard.press("n")
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
         self.assertEqual(page.evaluate("__bj.P.bank"), active["bank"])
 
@@ -396,8 +445,9 @@ class CinematicTableTests(unittest.TestCase):
         </svg>"""
         page.route("**/img/worlds/grove.png", lambda route: route.fulfill(
             content_type="image/svg+xml", body=compass))
-        page.locator("#bExplore3D").click()
-        page.locator("#sceneWorldPick").select_option("grove")
+        self.studio(page)
+        page.locator('[data-studio-world="grove"]').click()
+        page.locator("#studioDone").click()
         expect(page.locator("#tableScene")).to_have_attribute("data-panorama", "grove", timeout=30000)
         samples = page.evaluate("""async () => {
             const scene = QC21Scene, canvas = document.querySelector('#tableScene canvas');
@@ -486,7 +536,11 @@ class CinematicTableTests(unittest.TestCase):
         page.wait_for_function("x => QC21Scene.anchor('shoe').x > x + 0.1", arg=home["x"])
         page.locator("#sceneZoomOut").click()
         page.wait_for_function("x => Math.abs(QC21Scene.anchor('shoe').x - x) < 0.1", arg=home["x"])
-        page.locator("#sceneWorldPick").select_option("grove")
+        expect(page.locator("#sceneExploreControls select")).to_have_count(0)
+        self.studio(page)
+        page.locator('[data-studio-world="grove"]').click()
+        page.locator("#studioDone").click()
+        page.locator("#bExplore3D").click()
         self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
         self.assertEqual(self.game_state(page), before)
         self.assert_active_eights(page)

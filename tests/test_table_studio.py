@@ -1,4 +1,4 @@
-"""Regression coverage for Table Studio; all appearance remains client-local."""
+"""Casino Maker coverage: one editor, independent modes and durable local designs."""
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
@@ -13,7 +13,7 @@ class TableStudioTests(unittest.TestCase):
         cls.browser = playwright.webkit.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def open(self, width=440, height=956, profile=None):
+    def open(self, width=440, height=956, profile=None, mode="cinematic"):
         context = self.browser.new_context(
             viewport={"width": width, "height": height},
             is_mobile=True, has_touch=True, reduced_motion="reduce"
@@ -22,7 +22,7 @@ class TableStudioTests(unittest.TestCase):
         context.route("**/*", serve_checkout)
         if profile:
             context.add_init_script(
-                "localStorage.setItem('bj-cincy', JSON.stringify(" + profile + "))"
+                "if (!localStorage.getItem('bj-cincy')) localStorage.setItem('bj-cincy', JSON.stringify(" + profile + "))"
             )
         page = context.new_page()
         errors = []
@@ -31,15 +31,25 @@ class TableStudioTests(unittest.TestCase):
         expect(page.locator("#hStudio")).to_be_visible()
         page.locator("#hStudio").click()
         expect(page.locator("#m-look")).to_be_visible()
+        expect(page.locator("#casinoMakerChoose")).to_be_visible()
+        expect(page.locator("#casinoMakerEditor")).to_be_hidden()
+        self.choose_mode(page, mode)
         self.addCleanup(lambda: self.assertEqual(errors, []))
         return page
+
+    def choose_mode(self, page, mode):
+        if page.locator("#casinoMakerEditor").is_visible():
+            page.locator("#casinoMakerBack").click()
+        page.locator(f'[data-maker-view="{mode}"]').click()
+        expect(page.locator("#casinoMakerEditor")).to_be_visible()
+        self.assertEqual(page.evaluate("__bj.P.set.tableView"), mode)
 
     def look(self, page):
         return page.evaluate("__bj.P.set.look")
 
     def test_home_studio_presets_apply_to_game_and_preview(self):
         page = self.open()
-        expect(page.locator("[data-studio-preset]")).to_have_count(11)
+        expect(page.locator("[data-studio-preset]:visible")).to_have_count(11)
         page.locator('[data-studio-preset="aurora"]').click()
         expect(page.locator('[data-studio-preset="aurora"]')).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#studioActive")).to_have_text("Grand Casino · Neon Mirage")
@@ -49,7 +59,7 @@ class TableStudioTests(unittest.TestCase):
             expect(page.locator(selector)).to_have_attribute("data-deck", "modern")
         expect(page.locator("#studioDemo .studio-chip")).to_have_count(6)
         page.locator("#studioDone").click()
-        expect(page.locator("#hStudioCurrent")).to_have_text("Grand Casino")
+        expect(page.locator("#hStudioCurrent")).to_contain_text("Grand Casino")
         page.locator("#hPlay").click()
         page.locator('#rack [data-v="25"]').click()
         self.assertEqual(page.evaluate("__bj.bets.main"), 25)
@@ -80,13 +90,59 @@ class TableStudioTests(unittest.TestCase):
         self.assertEqual(self.look(page)["theme"], "classic")
         page.reload()
         page.locator("#hStudio").click()
+        self.choose_mode(page, "cinematic")
         page.locator('[data-studio-jump="studioLibrary"]').click()
         page.get_by_role("button", name="Use My table", exact=True).click()
         self.assertEqual(self.look(page), expected)
         self.assertEqual(page.evaluate("__bj.P.set.name"), "My signature")
         expect(page.locator("#studioPrintName")).to_have_text("MY SIGNATURE")
         page.get_by_role("button", name="Delete My table", exact=True).click()
-        expect(page.locator("#studioSaved")).to_contain_text("No saved designs")
+        expect(page.locator("#studioSaved .studio-saved-item")).to_have_count(0)
+        self.assertEqual(page.evaluate("__bj.P.set.studioLooks"), [])
+
+    def test_legacy_designs_remain_available_in_both_modes(self):
+        page = self.open(mode="classic", profile="""{"bank":1000,"set":{
+            "tableView":"classic","look":{"felt":"#12456a","back":"green"},
+            "studioLooks":[{"name":"Legacy lounge","title":"Old room",
+                "look":{"felt":"#635a11","deck":"worn","back":"blue"}}]
+        }}""")
+        for mode in ("classic", "cinematic"):
+            if mode == "cinematic":
+                self.choose_mode(page, mode)
+            page.locator('[data-studio-jump="studioLibrary"]').click()
+            page.get_by_role("button", name="Use Legacy lounge", exact=True).click()
+            self.assertEqual(page.evaluate("__bj.P.set.tableView"), mode)
+            self.assertEqual(self.look(page)["felt"], "#635a11")
+            self.assertEqual(self.look(page)["back"], "blue")
+            self.assertEqual(page.evaluate("__bj.P.set.name"), "Old room")
+        page.reload()
+        page.locator("#hStudio").click()
+        self.choose_mode(page, "classic")
+        page.locator('[data-studio-jump="studioLibrary"]').click()
+        expect(page.get_by_role("button", name="Use Legacy lounge", exact=True)).to_be_visible()
+        self.assertEqual(len(page.evaluate("__bj.P.set.studioLooks")), 1)
+
+    def test_saved_names_are_independent_between_2d_and_3d(self):
+        page = self.open(mode="classic")
+        for mode, back in (("classic", "blue"), ("cinematic", "green")):
+            if mode == "cinematic":
+                self.choose_mode(page, mode)
+            page.locator('[data-studio-jump="studioCards"]').click()
+            page.locator(f'#swBack [data-v="{back}"]').click()
+            page.locator('[data-studio-jump="studioLibrary"]').click()
+            page.locator("#studioSaveName").fill("Favorite")
+            page.locator("#studioSave").click()
+            expect(page.locator("#studioStatus")).to_have_text("Saved Favorite")
+        page.reload()
+        page.locator("#hStudio").click()
+        for mode, back in (("classic", "blue"), ("cinematic", "green")):
+            self.choose_mode(page, mode)
+            page.locator('[data-studio-jump="studioLibrary"]').click()
+            use = page.get_by_role("button", name="Use Favorite", exact=True)
+            expect(use).to_have_count(1)
+            use.click()
+            self.assertEqual(self.look(page)["back"], back)
+            self.assertEqual(page.evaluate("__bj.P.set.tableView"), mode)
 
     def test_old_profile_and_bad_appearance_values_are_safe(self):
         page = self.open(profile="""{"bank":1000,"set":{"look":{
@@ -114,7 +170,7 @@ class TableStudioTests(unittest.TestCase):
         self.assertEqual(before, after)
 
     def test_portrait_and_landscape_keep_preview_and_done_on_screen(self):
-        for width, height in [(320, 568), (956, 440)]:
+        for width, height in [(320, 568), (440, 956), (956, 440)]:
             with self.subTest(width=width, height=height):
                 page = self.open(width, height)
                 for selector in ("#studioDemo", "#studioDone"):
