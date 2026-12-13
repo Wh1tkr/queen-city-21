@@ -4,8 +4,8 @@ Append a dated entry at each meaningful handoff. PROJECT_STATUS.md is the curren
 
 ## 2026-12-13T20:41:46Z — Shared handoff established (DOCS-001)
 
-**Owner:** ChatGPT  
-**Branch:** `codex/shared-agent-handoff`  
+**Owner:** ChatGPT\
+**Branch:** `codex/shared-agent-handoff`\
 **Base inspected:** `e94440faf8d97cd8aad8545b2c0f19f6add1812d`
 
 ### Request and findings
@@ -31,6 +31,21 @@ The new checkpoint format and handoff are not yet merged or deployed. The graphi
 This documentation is prepared in an isolated branch. No commit, merge, deployment, or live verification is implied by this entry. Update the final status before publication.
 
 Next: finish SAVE-001's real-browser stale-tab, staged-wager, interrupted-hand, and failure-path checks. Record exact passing commands and remaining limits before preparing that release.
+
+## 2026-12-13T20:51:05Z — Shared instructions merged; SAVE-001 opened for review
+
+**Owner:** ChatGPT\
+**Documentation:** [PR #28](https://github.com/Wh1tkr/queen-city-21/pull/28) merged into main at `14b16cf9ce375fb2878d7eb54d5da344dc0a53a3`\
+**Implementation:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), branch `codex/desktop-session-safety`, commit `094cdd7d2ee76b01e1001e4db54b2c8280e535a9`\
+**Candidate build:** `1babd499d3c6`
+
+The shared AGENTS.md, CLAUDE.md, status board and log are now available on main. The implementation branch is also on GitHub so either assistant can inspect the same source. The remote implementation tree matched the reviewed local tree before the branch was created.
+
+SAVE-001 now commits profile, table and history together; coordinates cooperative tab handoff; pauses on failed writes; preserves unreadable canonical records; and ignores held action keys. Review found a malformed bankroll could cause startup to replace an existing profile with defaults. Canonical load and outgoing save validation now reject that case; an isolated Chromium reproduction confirmed the original bytes remained unchanged and play was blocked. The prior solo snapshot is intentionally retained during shared play, matching the existing save boundary.
+
+Completed checks: **25 Node tests passed** (13 save-store, 12 guard/production-path); **12 focused Chromium tests passed** with no skips; malformed-profile reproduction passed; syntax, packaging and final build-stamp idempotence passed. The browser suite covers the exact two-win rollback, older-build legacy writes, staged bets, deal/Hit/reveal/payout interruptions, split/double stakes, held keys, and storage failures. Original 2D with WebGL disabled was used for persistence testing.
+
+Remaining: full remote WebKit/service/shared-table/offline checks and the iPhone simulator build/launch are running. The storage-only orphan-owner limitation remains documented. No graphics or account work was started, and no live-game deployment occurred. Next contributor action is to inspect the linked workflows and resolve any concrete failures before the release decision.
 
 ## Entry format for future handoffs
 
