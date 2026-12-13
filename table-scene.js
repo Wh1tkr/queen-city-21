@@ -431,7 +431,8 @@
     const {ctx:x,wallet,ink}=item;
     const selected=button.classList.contains('tgt'),hot=focus||button.classList.contains('hov');
     const trim=cleanColor(state.look?.trim,'#ecd28e');
-    const key=[button.dataset.k,amount,selected,hot,trim].join('/');
+    const compactAmount=worldIndex===0;
+    const key=[button.dataset.k,amount,selected,hot,trim,compactAmount].join('/');
     if(key===item.key)return;
     item.key=key;
     x.clearRect(0,0,384,448);
@@ -457,8 +458,12 @@
         x.fillStyle=color;x.fillText(s,192,0,w);x.restore();
       };
       if(amount){
-        text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
-        text(amount,411,68,364,accent);
+        // Keep the Casino amount above the wallet at its lower seated angle.
+        if(compactAmount)text(label+' '+amount,342,59,364,accent);
+        else{
+          text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
+          text(amount,411,68,364,accent);
+        }
       }else if(button.dataset.k==='ll'){
         text('Lucky',140,66,239,'#fff9e8');text('Lucky',221,66,239,'#fff9e8');
       }else text(label,182,button.dataset.k==='main'?81:69,249,selected?accent:'#fff9e8');
@@ -1809,6 +1814,30 @@
     clearModels();clearHud();if(host)host.dataset.scene='fallback';document.documentElement.classList.remove('scene3d');
     if(frame)cancelAnimationFrame(frame);frame=0;mounted=false;rendered=false;
   }
+  function releaseLostGraphics(){
+    // Three replaces its GPU managers on restoration. Discharge their old
+    // disposal callbacks while this context is lost, retaining CPU data for
+    // upload by the new managers. Otherwise later cleanup deletes old handles.
+    const owned=new Set(resources);
+    scene?.traverse(object=>{
+      if(object.isInstancedMesh)owned.add(object);
+      if(object.isLight&&object.shadow){
+        for(const field of ['map','mapPass']){
+          if(object.shadow[field])owned.add(object.shadow[field]);
+          object.shadow[field]=null;
+        }
+      }
+    });
+    owned.forEach(resource=>resource.dispose?.());
+    // Generated lighting targets must be rendered again; ordinary geometry,
+    // material and image objects keep their existing ownership and contents.
+    for(const target of [environmentTarget,casinoReflection])if(target){
+      resources.delete(target);
+      if(worldResources)worldResources=worldResources.filter(resource=>resource!==target);
+    }
+    environmentTarget=null;casinoReflection=null;environment=null;
+    if(scene)scene.environment=null;
+  }
   function visibility() { if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;}else requestPaint(); }
   async function mount(element) {
     if(mounted&&host===element)return true;if(mountPromise)return mountPromise;
@@ -1821,7 +1850,10 @@
         renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
-        renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
+        renderer.domElement.addEventListener('webglcontextlost',e=>{
+          e.preventDefault();if(disposed||generation!==epoch)return;
+          fail();releaseLostGraphics();
+        });
         renderer.domElement.addEventListener('webglcontextrestored',()=>{
           if(disposed||generation!==epoch)return;
           try{

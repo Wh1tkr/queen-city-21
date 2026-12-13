@@ -1,0 +1,34 @@
+# Grand Casino graphics recovery — WORLD-001
+
+## Browser failure that blocked publication
+
+The `e739884a764b` desktop run passed actual mouse wagering/dealing, warmed Casino returns (44/44 textures), two Original 2D/3D remounts (42/42), same-hand reload, deterministic split settlement and table clearing at $950, and render-loop idling. Forced WebGL context loss preserved the bankroll and showed the supported fallback. Restoration then reported GL1282 and four `delete: object does not belong to this context` warnings. The acceptance run stopped; phone checks had not run.
+
+The fallback/ready=false record was captured **during loss**, not after restoration. The failure screenshot showed the lit room returned. A separate pass-through diagnostic confirmed restored ready=true, scene=ready, bank $1,000, unchanged look settings and 224 calls / 222,370 triangles / 48 textures. Before/after native canvas images were pixel-identical (mean absolute error0). This was a GPU cleanup defect despite a visually restored scene, not a persistent black-screen diagnosis. The diagnostic retained the error rather than counting itself as acceptance.
+
+## Confirmed cause and scope
+
+The bundled Three r170 rebuilds its GPU managers on restoration. Existing JavaScript resources still retained disposal callbacks referencing the previous managers and handles.
+
+The runtime trace attributed four old-handle deletions exactly:
+
+- `environmentMap()` disposed the previous generic PMREM framebuffer and texture after restoration.
+- `casinoProbe()` disposed the previous Casino PMREM framebuffer and texture after restoration.
+
+The bounded continuation also found old texture, geometry-buffer and vertex-array deletion during a subsequent Grove change and scene destruction. Releasing only the two PMREM targets would therefore leave the confirmed failure in later cleanup. The trace reached the browser's warning cap; it is not a complete count of browser warning messages.
+
+Stored look settings remained identical across restoration and remount. The earlier gold chip edges and rail stitching resulted from explicitly choosing the Casino preset in Maker, not an unintended recovery change.
+
+## Candidate correction
+
+Build `a1724de36e19` adds `releaseLostGraphics()` to the guarded context-loss handler. It snapshots the owned resources and includes all scene instance objects plus directional/other light shadow targets. It dispatches disposal while the old context is lost, before Three creates new GPU managers. The ordinary geometry arrays, texture images, material settings, instance matrices and resource ownership remain available for re-upload.
+
+Only the generated generic/Casino environment targets are removed from the ownership collections; their references are cleared and they are rendered again after restoration. Shadow target fields are cleared for regeneration. The generic source canvas is retained. The loss handler checks the mount generation before clearing anything, matching the existing restoration guard.
+
+The bundled `Texture`, `Material`, `BufferGeometry` and `WebGLRenderTarget` disposal methods preserve CPU data. Instance disposal can clear a morph texture, but this renderer has no morph targets. Dealer chips, rings and studs require the explicit instance traversal because not every table instance was registered through the resource helper.
+
+The same candidate also combines occupied Casino wager names and amounts on their existing upper felt-text row. The prior lower amount row was visibly covered by wallet chips at the new seated angle. Circle locations, chips, raycasting and other worlds' two-line captions are unchanged. The caption cache includes the Casino layout flag so world changes repaint it.
+
+## Acceptance status
+
+Source syntax and whitespace checks passed. **Corrected uninstrumented recovery, post-recovery world changes/remount, caption images, phone orientation and trusted touch checks are pending.** Keep publication blocked until those results are recorded. The diagnostic's pass-through GL wrappers must not be used to claim production-source acceptance.
