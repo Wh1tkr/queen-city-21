@@ -3,8 +3,10 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v3-worlds';
-const CORE = ['./', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js', 'img/world-environments.png', 'img/casino-environment.png', 'img/christmas-environment.png'];
+const CACHE = 'qc21-shell-v4-panoramas';
+const CORE = ['./', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
+  'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
+  'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png'];
 const SHELL = [
   'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',

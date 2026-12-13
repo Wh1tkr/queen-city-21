@@ -176,13 +176,13 @@ html.cinematic.opps #app #table .oside{z-index:4}
 .studio-world:focus-visible{outline:2px solid white;outline-offset:2px}
 .world-art{isolation:isolate;position:relative;display:block;overflow:hidden;border-bottom:1px solid #ffffff16}
 .world-art i{display:none}
-[data-studio-world] .world-art{height:auto;aspect-ratio:2.04;background:url(img/world-environments.png) var(--world-pos) / 202% 202% no-repeat}
-[data-studio-world=casino] .world-art{background:url(img/casino-environment.png) center / cover}
-[data-studio-world=christmas] .world-art{background:url(img/christmas-environment.png) center / cover}
-[data-studio-world=orbital]{--world-pos:0 0}
-[data-studio-world=grove]{--world-pos:100% 0}
-[data-studio-world=abyss]{--world-pos:0 100%}
-[data-studio-world=volcanic]{--world-pos:100% 100%}
+[data-studio-world] .world-art{height:auto;aspect-ratio:2;background:var(--world-art) center / cover no-repeat}
+[data-studio-world=casino]{--world-art:url(img/worlds/casino.png)}
+[data-studio-world=orbital]{--world-art:url(img/worlds/orbital.png)}
+[data-studio-world=grove]{--world-art:url(img/worlds/grove.png)}
+[data-studio-world=abyss]{--world-art:url(img/worlds/abyss.png)}
+[data-studio-world=volcanic]{--world-art:url(img/worlds/volcanic.png)}
+[data-studio-world=christmas]{--world-art:url(img/worlds/christmas.png)}
 /* The camera shares the navigation strip with the table menu. */
 #bExplore3D,#sceneExploreControls{display:none}
 html.cinematic{--world-metal:#f3cc88;--world-ink:#221b14}
