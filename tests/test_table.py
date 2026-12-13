@@ -22,6 +22,33 @@ def serve_checkout(route):
         route.fulfill(status=404)
 
 
+def table_tap(page, selector, touch=False):
+    """Tap a real 3D table target, or its original 2D control when applicable."""
+    page.wait_for_function("""() => !document.documentElement.classList.contains('cinematic') ||
+        ['ready', 'fallback'].includes(document.querySelector('#tableScene')?.dataset.scene)""")
+    target = page.locator(selector).first
+    physical = target.evaluate("""el => document.documentElement.classList.contains('scene3d') &&
+        el.matches('#rack .chip, #seats .spot, #seats .sb')""")
+    if not physical:
+        target.tap() if touch else target.click()
+        return
+    page.wait_for_function("selector => !!QC21Scene.anchor(document.querySelector(selector))", arg=selector)
+    point = target.evaluate("""el => {
+        const p = QC21Scene.anchor(el), r = document.querySelector('#tableScene').getBoundingClientRect();
+        let x = p.x / 100, y = p.y / 100;
+        if (document.documentElement.classList.contains('rot')) [x, y] = [1-y, x];
+        return {x:r.left+x*r.width, y:r.top+y*r.height};
+    }""")
+    viewport = page.viewport_size
+    if viewport:
+        assert 0 <= point["x"] <= viewport["width"] and 0 <= point["y"] <= viewport["height"], \
+            f"The physical target {selector} is outside the current camera view: {point}"
+    if touch:
+        page.touchscreen.tap(point["x"], point["y"])
+    else:
+        page.mouse.click(point["x"], point["y"])
+
+
 class TableTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -43,7 +70,7 @@ class TableTests(unittest.TestCase):
         return self.page.evaluate("key => JSON.parse(localStorage.getItem(key))", key)
 
     def deal(self, sequence):
-        self.page.locator('#rack [data-v="25"]').click()
+        table_tap(self.page, '#rack [data-v="25"]')
         table = self.saved("bj-cincy-table")
         pos = table["pos"]
         encoded = table["shoe"]
@@ -99,7 +126,7 @@ class TableTests(unittest.TestCase):
         self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('bj-cincy-table')).shoe"), first)
         # The last of the 20 hands ends the daily shoe and starts a streak.
         self.page.evaluate("__bj.SH.hands = 19")
-        self.page.locator('#rack [data-v="25"]').click()
+        table_tap(self.page, '#rack [data-v="25"]')
         self.page.locator("#bDeal").click()
         self.page.evaluate("""() => new Promise(done => { const t = setInterval(() => {
             const ph = __bj.phase;
@@ -165,9 +192,9 @@ class TableTests(unittest.TestCase):
         expect(self.page.locator("#journalRows summary")).to_have_count(1)
         expect(self.page.locator("#journalRows summary strong")).to_have_text("+$25")
         self.page.locator("#m-journal [data-close]").tap()
-        self.page.locator('#seats [data-k="ll"]').tap()
+        table_tap(self.page, '#seats [data-k="ll"]')
         expect(self.page.locator("#roundResult")).to_be_visible()
-        self.page.locator('#rack [data-v="5"]').tap()
+        table_tap(self.page, '#rack [data-v="5"]')
         expect(self.page.locator("#roundResult")).to_be_hidden()
         expect(self.page.locator("#seats .amt")).to_have_text("Lucky Lucky · $5")
         self.page.locator("#bUndo").tap()
@@ -214,9 +241,9 @@ class TableTests(unittest.TestCase):
 
     def test_ez_bust_returns_stake_with_natural_even_when_buster_wins(self):
         self.enable_ez()
-        self.page.locator('#seats [data-k="bu"]').tap()
-        self.page.locator('#rack [data-v="5"]').tap()
-        self.page.locator('#seats [data-k="main"]').tap()
+        table_tap(self.page, '#seats [data-k="bu"]')
+        table_tap(self.page, '#rack [data-v="5"]')
+        table_tap(self.page, '#seats [data-k="main"]')
         self.deal(["AS", "6D", "KH", "QC", "TH"])
         self.page.locator("#ezAmount").fill("3")
         self.page.locator("#ezYes").tap()
@@ -251,17 +278,17 @@ class TableTests(unittest.TestCase):
     def test_only_valid_wagers_enable_deal_and_ready(self):
         deal = self.page.locator("#bDeal")
         expect(deal).to_be_disabled()
-        self.page.locator('#seats [data-k="ll"]').tap()
+        table_tap(self.page, '#seats [data-k="ll"]')
         expect(self.page.locator("#seats .amt")).to_have_text("Tap chips for Lucky Lucky")
-        self.page.locator('#rack [data-v="5"]').tap()
+        table_tap(self.page, '#rack [data-v="5"]')
         expect(deal).to_be_disabled()
         expect(self.page.locator("#tgtTxt")).to_contain_text("Add a main bet")
-        self.page.locator('#seats [data-k="main"]').tap()
-        self.page.locator('#rack [data-v="5"]').tap()
+        table_tap(self.page, '#seats [data-k="main"]')
+        table_tap(self.page, '#rack [data-v="5"]')
         expect(deal).to_be_disabled()
         expect(self.page.locator("#tgtTxt")).to_contain_text("Add $10")
         self.page.evaluate("Object.assign(__bj.NET, {on:true, client:true})")
-        self.page.locator('#rack [data-v="25"]').tap()
+        table_tap(self.page, '#rack [data-v="25"]')
         expect(deal).to_have_text("Ready $35")
         deal.tap()
         expect(deal).to_have_text("Waiting…")
@@ -270,7 +297,7 @@ class TableTests(unittest.TestCase):
         self.assertEqual(self.page.evaluate("__bj.NET.readyMe"), True)
 
     def test_main_only_repeat_and_buy_in_match_the_available_bankroll(self):
-        self.page.locator('#rack [data-v="25"]').tap()
+        table_tap(self.page, '#rack [data-v="25"]')
         self.page.locator("#bClear").tap()
         for bank in (25, 5):
             self.page.evaluate("""amount => {
@@ -336,9 +363,9 @@ class TableTests(unittest.TestCase):
     def test_canceled_chip_drag_preserves_wager_and_refund_survives_reload(self):
         main = self.page.locator('#seats [data-k="main"]')
         rack_chip = self.page.locator('#rack [data-v="25"]')
-        rack_chip.tap()
+        table_tap(self.page, '#rack [data-v="25"]')
         expect(self.page.locator("#tableGlance b")).to_have_text("Bet $25")
-        self.page.locator('#rack [data-v="5"]').tap()
+        table_tap(self.page, '#rack [data-v="5"]')
         self.touch_drag(main, rack_chip, cancel=True)
         expect(self.page.locator("#betv")).to_have_text("$30")
         expect(self.page.locator("#bank")).to_have_text("$970")
@@ -367,7 +394,7 @@ class TableTests(unittest.TestCase):
         self.assertEqual(self.page.evaluate("document.documentElement.dataset.deck"), "modern")
         self.assertEqual(self.saved("bj-cincy")["set"]["look"]["back"], "blue")
         self.page.locator("#hPlay").click()
-        self.page.locator('#rack [data-v="25"]').click()
+        table_tap(self.page, '#rack [data-v="25"]')
         self.page.locator("#bDeal").click()
         self.page.wait_for_function("document.querySelectorAll('#table .card').length >= 3")
         self.assertTrue(self.page.evaluate(

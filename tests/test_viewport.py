@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import ORIGIN, serve_checkout
+from test_table import ORIGIN, serve_checkout, table_tap
 
 
 class PortraitViewportTests(unittest.TestCase):
@@ -64,7 +64,7 @@ class PortraitViewportTests(unittest.TestCase):
         self.assert_fits(812, "#bDeal")
 
         # Exercise the larger two-row action group through a real dealt hand.
-        self.page.locator('#rack [data-v="25"]').tap()
+        table_tap(self.page, '#rack [data-v="25"]')
         self.page.evaluate("""() => {
             const key = 'bj-cincy-table', table = JSON.parse(localStorage.getItem(key));
             const cards = table.shoe.match(/../g);
@@ -104,7 +104,7 @@ class PortraitViewportTests(unittest.TestCase):
         }""")
         self.set_view(894)
         self.assert_fits(956, "#bDeal")
-        self.page.locator('#rack [data-v="25"]').tap()
+        table_tap(self.page, '#rack [data-v="25"]')
         self.page.locator('#bDeal').tap()
         # A natural may settle immediately. Take each offered decision until bets reopen.
         for _ in range(3):
@@ -144,7 +144,7 @@ class PortraitViewportTests(unittest.TestCase):
             page.add_init_script(f"window.__ins = {insets}")
             page.goto(ORIGIN)
             page.locator("#hPlay").tap()
-            page.locator('#rack [data-v="25"]').tap()
+            table_tap(page, '#rack [data-v="25"]')
             page.evaluate("""() => {
                 const key = 'bj-cincy-table', table = JSON.parse(localStorage.getItem(key));
                 table.discN = table.pos = 133;

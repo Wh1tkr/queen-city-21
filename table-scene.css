@@ -1,6 +1,6 @@
 /* Queen City 21 — cinematic table presentation.
    Only visual layout lives here. Wagers, cards and controls remain real DOM elements. */
-#tableScene,.scene-room,.scene-signature{display:none}
+#tableScene,.scene-room{display:none}
 .scene-view-option{display:grid;grid-template-columns:1fr minmax(130px,1fr);gap:8px 12px;padding:14px;margin:0 0 22px;border:1px solid #c7a56655;border-radius:10px;background:linear-gradient(135deg,#31433855,#0c1614)}
 .scene-view-option>label{align-self:center;color:#f5e8cb;font:650 13px Inter,system-ui,sans-serif}
 .scene-view-option select{width:100%;min-height:42px;padding:8px;border:1px solid #ceb47d66;border-radius:6px;background:#14241e;color:#fff3d9;font:600 12px Inter,sans-serif}
@@ -22,11 +22,7 @@ html.cinematic .scene-room{display:block;position:absolute;inset:0 0 auto;height
 .scene-room i:nth-child(3){left:81%;top:36%;width:8px;height:8px;filter:blur(3px)}
 .scene-room i:nth-child(4){left:93%;top:9%;opacity:.5}
 .scene-room i:nth-child(5){left:61%;top:16%;width:3px;height:3px;opacity:.6}
-html.cinematic .scene-signature{display:grid;position:absolute;left:calc(var(--il) + 20px);top:calc(var(--it) + 13px);width:74px;height:52px;place-content:center;text-align:center;z-index:5;pointer-events:none;color:#ffdfa2;text-shadow:0 1px 4px #000,0 0 10px #000}
-.scene-signature span{font:700 8px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em}
-.scene-signature b{font:400 35px/1 Georgia,serif;letter-spacing:-.055em}
-.scene-signature small{display:none}
-html.cinematic #app #tableNav{top:calc(var(--it) + 12px);left:var(--il);right:var(--ir);height:56px;min-height:44px;padding:0 18px 0 100px;grid-template-columns:minmax(0,1fr) auto;gap:10px;z-index:9}
+html.cinematic #app #tableNav{top:calc(var(--it) + 12px);left:var(--il);right:var(--ir);height:56px;min-height:44px;padding:0 18px;grid-template-columns:minmax(0,1fr) auto;gap:10px;z-index:9}
 html.cinematic #app #tableNav #tableGlance{display:grid;grid-area:1/1;width:min(100%,200px);justify-self:center;min-height:46px;height:auto;padding:6px 16px 6px 7px;grid-template-columns:30px minmax(0,1fr) 6px;column-gap:9px;align-items:center;border-radius:26px;border:1px solid #f8cd8e55;background:linear-gradient(160deg,#2a251ee6,#090d10ea 64%);box-shadow:inset 0 1px #f3dc9b18,0 4px 14px #0007;text-align:left;color:#f3e8d0}
 html.cinematic #app #tableGlance .glanceBadge{display:grid;place-items:center;width:30px;height:30px;border:1px solid #dcb47777;border-radius:50%;color:#ffda97;background:#191713;font:700 15px Georgia,serif}
 html.cinematic #tableGlance .glanceBadge svg{width:15px;height:15px;fill:currentColor}
@@ -130,13 +126,11 @@ html.cinematic.shortm #app #seats .hand{margin-bottom:11px}
 html.cinematic.shortm #table .spot{min-width:49px;min-height:49px}
 html.cinematic.shortm #table .sb{width:44px;height:44px}
 html.cinematic.shortm #app #tableNav{top:calc(var(--it) + 6px);height:46px}
-html.cinematic.shortm .scene-signature{top:calc(var(--it) + 7px)}
 html.cinematic.shortm.xmas #app>.holiday-lights{top:calc(var(--it) + 53px);height:23px}
-@media(max-width:374px){html.cinematic .scene-signature{display:none}html.cinematic #app #tableNav{padding-left:16px}html.cinematic #app #tableNav #tableGlance{justify-self:start;width:190px}html.cinematic #app #table .equipment-captions{font-size:9px}html.cinematic #table .bets{gap:12px}}
+@media(max-width:374px){html.cinematic #app #tableNav{padding-left:16px}html.cinematic #app #tableNav #tableGlance{justify-self:start;width:190px}html.cinematic #app #table .equipment-captions{font-size:9px}html.cinematic #table .bets{gap:12px}}
 /* Landscape uses the same scene, with the controls on a clear right rail. */
 html.cinematic.land #app>#table{position:relative;z-index:2;border:0;padding:calc(var(--it) + 92px) calc(var(--ir) + 192px) calc(var(--ib) + 12px) calc(var(--il) + 18px);grid-template-rows:auto minmax(25px,1fr) auto auto;--cw:calc(var(--cwb)*.9)}
-html.cinematic.land #app #tableNav{right:calc(var(--ir) + 184px);padding-left:100px;top:calc(var(--it) + 7px);height:44px}
-html.cinematic.land .scene-signature{top:calc(var(--it) + 7px);left:calc(var(--il) + 26px)}
+html.cinematic.land #app #tableNav{right:calc(var(--ir) + 184px);padding-left:12px;top:calc(var(--it) + 7px);height:44px}
 html.cinematic.land #app #table #tray{top:-43px;height:43px;width:200px}
 html.cinematic.land #app #table .tray{top:calc(var(--it) + 61px);scale:.65}
 html.cinematic.land #app #table #shoe{right:calc(var(--ir) + 205px)}
@@ -183,7 +177,7 @@ html.cinematic.opps #app #table .oside{z-index:4}
 [data-studio-world=abyss]{--world-art:url(img/worlds/abyss.png)}
 [data-studio-world=volcanic]{--world-art:url(img/worlds/volcanic.png)}
 [data-studio-world=christmas]{--world-art:url(img/worlds/christmas.png)}
-/* The camera shares the navigation strip with the table menu. */
+/* Camera adjustments live in Menu. */
 #bExplore3D,#sceneExploreControls{display:none}
 html.cinematic{--world-metal:#f3cc88;--world-ink:#221b14}
 html.cinematic[data-world=christmas]{--world-metal:#ffe1a2;--world-ink:#401622}
@@ -191,26 +185,20 @@ html.cinematic[data-world=orbital]{--world-metal:#c8bcff;--world-ink:#1c1733}
 html.cinematic[data-world=grove]{--world-metal:#b9efb4;--world-ink:#0e2a22}
 html.cinematic[data-world=abyss]{--world-metal:#85e4ff;--world-ink:#092032}
 html.cinematic[data-world=volcanic]{--world-metal:#ffab78;--world-ink:#301610}
-html.cinematic.scene3d:not(.scene-preview,.scene-explore) #app #bExplore3D:not([hidden]){
-  display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;z-index:10;width:44px;height:44px;
-  top:calc(var(--it) + 18px);right:calc(var(--ir) + 70px);border-radius:50%;padding:0;
-  cursor:pointer;color:var(--world-metal);background:linear-gradient(150deg,var(--world-ink),#090b0df2);
-  border:1px solid color-mix(in srgb,var(--world-metal),transparent 42%);box-shadow:inset 0 1px #fff2,0 3px 10px #0008
+html.cinematic.scene3d #m-menu #bExplore3D{display:flex;min-height:44px;color:var(--world-metal)}
+html.cinematic #app #tableNav{
+  padding:0 clamp(10px,2vw,22px);height:44px;column-gap:10px;align-items:center
 }
-html.cinematic #app #bExplore3D svg{width:23px;height:23px}
-html.cinematic #app #bExplore3D:has(svg) span{display:none}
-html.cinematic.scene3d #app #tableNav{column-gap:60px}
-html.cinematic.scene3d #app #tableNav #tableGlance{width:min(100%,222px);background:linear-gradient(155deg,color-mix(in srgb,var(--world-ink),transparent 5%),#080a0cf5 85%);border-color:color-mix(in srgb,var(--world-metal),transparent 55%)}
-html.cinematic.scene3d #app #tableNav #bMenu,html.cinematic.scene3d .scene-signature{color:var(--world-metal)}
-html.cinematic.scene3d .scene-signature{background:radial-gradient(ellipse at center,#080806ea 22%,#070907c4 59%,transparent 72%);background-origin:padding-box;box-sizing:content-box;padding:8px 12px;margin:-8px -12px}
-html.cinematic.scene3d.shortm:not(.scene-preview,.scene-explore) #app #bExplore3D:not([hidden]){top:calc(var(--it) + 7px)}
-html.cinematic.scene3d.land:not(.scene-preview,.scene-explore) #app #bExplore3D:not([hidden]){top:calc(var(--it) + 7px);right:calc(var(--ir) + 254px)}
-html.cinematic.scene3d #app #tableGlance small{font-size:10.5px}
-@media(max-width:425px){
-  html.cinematic.scene3d #app #tableNav{padding-left:16px}
-  html.cinematic.scene3d #app #tableNav #tableGlance{justify-self:start}
-  html.cinematic.scene3d .scene-signature{display:none}
+html.cinematic #app #tableNav #tableGlance{
+  width:fit-content;max-width:100%;min-height:44px;justify-self:start;
+  grid-template-columns:minmax(0,1fr) 6px;padding:5px 14px;border-radius:14px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--world-ink),transparent 9%),#080a0ce8 85%);
+  border-color:color-mix(in srgb,var(--world-metal),transparent 55%)
 }
+html.cinematic #app #tableNav #tableGlance .glanceBadge{display:none}
+html.cinematic #app #tableNav #bMenu{color:var(--world-metal);height:44px}
+html.cinematic #app #tableGlance b{font-size:13px}
+html.cinematic #app #tableGlance small{font-size:11px;font-variant-numeric:tabular-nums;color:var(--world-metal)}
 /* Keep visible dealer and player cards on the physical table. Only real
    controls intercept pointers. Signal mode reserves the felt during play. */
 html.cinematic.scene3d:not(.scene-preview) #app>#tableScene{
@@ -222,7 +210,7 @@ html.cinematic.scene3d #app :is(#table,#tableNav) :is(button,select,input,a,[rol
 html.cinematic.scene3d.sig[data-g=play]:not(.scene-explore) #app>#table{pointer-events:auto;touch-action:none}
 html.cinematic.scene3d.scene-explore.sig #app #acts{display:grid}
 html.cinematic.scene3d.scene-explore.sig #app :is(.sigs,.sigh){display:none}
-html.cinematic.scene-explore #app>:is(#tableNav,.scene-signature){display:none}
+html.cinematic.scene-explore #app>#tableNav{display:none}
 html.cinematic.scene-explore #app #sceneExploreControls:not([hidden]){
   position:absolute;top:calc(var(--it) + 16px);left:calc(var(--il) + 12px);right:calc(var(--ir) + 12px);
   z-index:11;display:grid;grid-template-columns:44px 44px auto auto;
@@ -304,46 +292,25 @@ html.cinematic.scene3d #app #table .mid{z-index:6;pointer-events:none}
 html.cinematic.scene3d #app #table .seat.mini .tot{font:650 11px/1.2 Inter,sans-serif;padding:2px 5px}
 html.cinematic.scene3d #app #table .seat.mini .spot{min-width:22px;min-height:22px;pointer-events:none;background:none;border:none;box-shadow:none}
 
-/* The betting controls stay on the near rail as the camera moves. */
-html.cinematic.scene3d #app #seats{
-  --dock-gap:clamp(4px,1.7vw,9px);--key:clamp(56px,18vw,84px);
-  gap:var(--dock-gap);min-width:0
+/* Native buttons keep their keyboard actions and accessible descriptions.
+   The renderer paints the faces, focus and amounts and handles pointer picks.
+   Only hide the DOM artwork once the scene has actually rendered. */
+html.cinematic.scene3d #app{touch-action:none}
+html.cinematic.scene3d #app>#table{overflow:visible}
+html.cinematic.scene3d #app #table :is(.bets,#rack){overflow:visible;pointer-events:none}
+html.cinematic.scene3d #app #table :is(.bets,#rack) *{pointer-events:none}
+html.cinematic.scene3d #app #table :is(.bets button,#rack .chip){
+  opacity:0;translate:var(--qc-x,0px) var(--qc-y,0px);transition:none;transform:none;
+  width:44px;height:44px;min-width:44px;min-height:44px
 }
+html.cinematic.scene3d #app #table .bets .sinfo{display:none}
+html.cinematic.scene3d:not([data-g=bet]) #app #table #rack{
+  display:flex;position:absolute;bottom:0;left:0;right:0;margin:auto
+}
+html.cinematic.scene3d #app #table #rack::before{content:none}
+html.cinematic.scene3d #app #table :is(.amt,.bets,#rack){opacity:0}
 html.cinematic.scene3d #app #seats .seat{min-width:0;gap:4px}
-html.cinematic.scene3d #app #seats .bets{gap:var(--dock-gap)}
-html.cinematic.scene3d #app #seats .bets :is(.spot,.sb){
-  display:flex;align-items:center;flex-direction:column;justify-content:center;
-  width:var(--key);height:44px;min-width:44px;min-height:44px;border-radius:13px;
-  border:1px solid color-mix(in srgb,var(--world-metal),transparent 51%);
-  background:linear-gradient(165deg,#242624ed,#080c10f5);color:#fff1d3;
-  box-shadow:inset 0 1px #fff1,0 3px 8px #0008;outline:none
-}
-html.cinematic.scene3d #app #seats .bets .spot::before{
-  content:"Main";font:650 12px/1.1 Inter,system-ui,sans-serif;letter-spacing:.015em;color:inherit;text-shadow:none
-}
-html.cinematic.scene3d #app #seats .bets .spot:has(.chips.b:empty)::before{content:"Main bet";color:inherit;text-shadow:none}
-html.cinematic.scene3d #app #seats .bets .sb .lab{display:block;position:static;white-space:normal;font:600 11px/1.1 Inter,system-ui,sans-serif}
-html.cinematic.scene3d #app #seats .bets .sb.has .lab{font-size:10px}
-html.cinematic.scene3d #app #seats .bets .sa{position:static;transform:none;color:#fff4d6;margin:1px 0 0;font:700 11px/1.1 Inter,sans-serif}
-html.cinematic.scene3d #app #seats .bets .sinfo{right:-3px;top:-5px;background:#e0d2b9;width:15px;height:15px;line-height:15px}
-html.cinematic.scene3d #app #seats .bets :is(.tgt,[aria-pressed=true]),html.cinematic.scene3d #app #seats .seat.on .spot{
-  background:linear-gradient(155deg,#fff7db,var(--world-metal) 75%);color:#17130d;border-color:#ffedc6;
-  box-shadow:inset 0 1px #fffa,inset 0 -2px #39230844,0 3px 12px #0009
-}
-html.cinematic.scene3d #app #seats .bets [aria-pressed=true] :is(.lab,.sa){color:inherit;text-shadow:none}
-html.cinematic.scene3d #app #seats .bets button:focus-visible{outline:2px solid white;outline-offset:3px}
-html.cinematic.scene3d #app #seats .amt{margin-top:0}
-html.cinematic.scene3d #app #seats .amt:not(:empty){background:#05090cd9;box-shadow:0 1px 5px #0004}
-html.cinematic.scene3d #app #seats:not(.n1){counter-reset:hand;--key:clamp(44px,14vw,68px);--dock-gap:4px}
-html.cinematic.scene3d #app #seats:is(.n3,.n4){--key:clamp(44px,11vw,56px);--dock-gap:2px}
-html.cinematic.scene3d #app #seats:not(.n1) .seat{counter-increment:hand}
-html.cinematic.scene3d #app #seats:not(.n1) .bets .spot::before{content:"H" counter(hand);font-size:12px}
-html.cinematic.scene3d #app #seats:not(.n1) .bets .sb .lab{font-size:10px}
-html.cinematic.scene3d #app #seats:not(.n1) .amt{padding-inline:2px}
 html.cinematic.scene3d #app #seats:not(.n1) .hand{max-width:100%}
-html.cinematic.scene3d.land #app #seats{--key:clamp(44px,10vw,76px)}
-html.cinematic.scene3d.shortm #app #seats .seat{gap:3px}
-html.cinematic.scene3d.shortm #app #seats .bets .spot::before{font-size:11px}
 html.cinematic.scene3d #app #seats .bets .sb[hidden]{display:none}
 html.cinematic.scene3d #app #table.noside #seats .bets .sb,
 html.cinematic.scene3d.legacy-table #app #seats .bets .sb[data-k=tri]{display:none!important}
@@ -444,3 +411,41 @@ html.cinematic.scene-explore:has(#toast.show) #sceneExploreControls>p{visibility
   #casinoMakerBack{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){.maker-choice{transition:none}}
+
+
+/* The wager stays in table status. Keep the near edge free for the chips. */
+html.cinematic.scene3d.land #app>footer{
+  width:calc(184px + var(--ir));margin:0;padding:calc(var(--it) + 8px) calc(var(--ir) + 12px) calc(var(--ib) + 8px) 12px;
+  background:linear-gradient(90deg,transparent,#080b0bd4 18%,#06090aef);gap:4px
+}
+html.cinematic.scene3d.land #app footer :is(.hud,.rail-tools){justify-content:center}
+html.cinematic.scene3d #app footer .money>div+div{display:none}
+html.cinematic.scene3d #app footer .money b{font-size:20px}
+html.cinematic.scene3d #app footer .money div{padding:0}
+html.cinematic.scene3d:not(.land) #app>footer{
+  gap:4px 10px;padding:6px calc(var(--ir) + 14px) calc(var(--ib) + 10px) calc(var(--il) + 14px);
+  background:linear-gradient(transparent,#07090ac9 26%,#060809ed)
+}
+html.cinematic.scene3d:not(.land) #app footer .rail-tools{gap:8px}
+html.cinematic.scene3d:not(.land) #app #g-bet .row{max-width:420px}
+html.cinematic.scene3d:not(.land) #app #g-bet .row .btn,
+html.cinematic.scene3d:not(.land) #app #acts .btn{min-height:44px}
+html.cinematic.scene3d:not(.land) #app #acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.cinematic.scene3d:not(.land) #app #acts .btn{grid-column:auto}
+html.cinematic.scene3d.narrow #app #acts{gap:4px}
+html.cinematic.scene3d.narrow #app #acts .btn{font-size:12px;flex-direction:column;gap:3px;padding:4px 0;min-height:52px}
+html.cinematic.scene3d.narrow #app #acts .btn .ai{width:16px;height:16px}
+@media(min-width:860px){
+  html.cinematic.scene3d:not(.land) #app>footer{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(360px, min(48vw,620px)) minmax(0,1fr);
+    align-items:center;gap:4px 18px;padding:14px calc(var(--ir) + 28px) calc(var(--ib) + 18px) calc(var(--il) + 28px);
+    min-height:calc(var(--ib) + 88px)
+  }
+  html.cinematic.scene3d:not(.land) #app footer>.hud{grid-area:1/1;gap:12px;justify-content:flex-start}
+  html.cinematic.scene3d:not(.land) #app footer>.grp{grid-area:1/2;gap:5px}
+  html.cinematic.scene3d:not(.land) #app footer>.rail-tools{grid-area:1/3;gap:0 16px;justify-content:flex-end}
+  html.cinematic.scene3d:not(.land) #app footer>.rail-tools button{font-size:12px}
+  html.cinematic.scene3d:not(.land) #app footer>#splitLabel{grid-area:2/2}
+  html.cinematic.scene3d:not(.land) #app #g-bet[data-state=empty] .row{max-width:240px}
+  html.cinematic.scene3d:not(.land) #app #acts .btn{font-size:13px;gap:5px}
+}

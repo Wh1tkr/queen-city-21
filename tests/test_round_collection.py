@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout
+from test_table import serve_checkout, table_tap
 
 
 ORIGIN = "https://table.test"
@@ -86,12 +86,12 @@ class RoundCollectionTests(unittest.TestCase):
     def deal(self, sequence, *, side=False, bots=0):
         page = self.page
         page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
-        page.locator('#seats [data-k="main"]').first.tap()
-        page.locator('#rack [data-v="25"]').tap()
+        table_tap(page, '#seats [data-k="main"]')
+        table_tap(page, '#rack [data-v="25"]')
         if side:
             for kind in ("ll", "bu"):
-                page.locator(f'#seats [data-k="{kind}"]').first.tap()
-                page.locator('#rack [data-v="5"]').tap()
+                table_tap(page, f'#seats [data-k="{kind}"]')
+                table_tap(page, '#rack [data-v="5"]')
         # Rig only the upcoming cards, using the same persisted shoe and game
         # path that a returning player uses. Private labels make leakage visible.
         page.evaluate("""({sequence, bots}) => {

@@ -5,6 +5,8 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+from test_table import table_tap
+
 from test_multiplayer_relay import BLOCK_PEER, relay_room
 
 
@@ -18,7 +20,7 @@ def close_sheet(page, name):
 
 
 def stage_hand(page, sequence):
-    page.locator('#rack [data-v="25"]').click()
+    table_tap(page, '#rack [data-v="25"]')
     page.evaluate("""sequence => {
       const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
       const cards = table.shoe.match(/../g);
@@ -110,7 +112,7 @@ class SharedRoundTests(unittest.TestCase):
                 held = []
                 endpoint = 'host' if host_request else 'join'
                 page.route('**/table/' + endpoint, lambda route: held.append(route))
-                page.locator('#rack [data-v="25"]').click()
+                table_tap(page, '#rack [data-v="25"]')
                 open_sheet(page, 'm-play')
                 if host_request:
                     page.locator('#mpTab [data-tab="host"]').click()
@@ -146,8 +148,8 @@ class SharedRoundTests(unittest.TestCase):
             page.locator('#oTable').select_option(table)
         close_sheet(page, 'm-look')
         self.assertEqual(page.evaluate(balances), original)
-        page.locator('#rack [data-v="25"]').click()
-        page.locator('#rack [data-v="25"]').click()
+        table_tap(page, '#rack [data-v="25"]')
+        table_tap(page, '#rack [data-v="25"]')
         page.locator('#bDeal').click()
         page.wait_for_function('__bj.PLS.slice(1).every(p=>p.hands.length)')
         self.assertTrue(all(v >= 50 for v in page.evaluate('__bj.PLS.slice(1).map(p=>p.hands[0].bet)')))
@@ -162,7 +164,7 @@ class SharedRoundTests(unittest.TestCase):
         self.join(guest, code)
         self.assertEqual(host.evaluate('__bj.rc'), 4)
         self.assertEqual(guest.evaluate('[__bj.rc,__bj.pos]'), host.evaluate('[__bj.rc,__bj.pos]'))
-        guest.locator('#rack [data-v="1000"]').click()
+        table_tap(guest, '#rack [data-v="1000"]')
         guest.locator('#bDeal').click()
         host.wait_for_function('__bj.NET.ready.size===1')
         guest.locator('#bMenu').click()
@@ -188,7 +190,7 @@ class SharedRoundTests(unittest.TestCase):
         guest.locator('#bMenu').click()
         guest.locator('#bBuyMenu').click()
         guest.locator('[data-buy="1000"]').click()
-        guest.locator('#rack [data-v="1000"]').click()
+        table_tap(guest, '#rack [data-v="1000"]')
         guest.locator('#bDeal').click()
         host.wait_for_function('__bj.NET.ready.size===1')
         self.assertEqual(host.evaluate('[...__bj.NET.ready.values()][0].bank'), 1000)
@@ -227,7 +229,7 @@ class SharedTableSafetyTests(unittest.TestCase):
         stage_hand(host, ['TS', '9D', 'KH', '7C', '8C', '2H'])
         code = self.host(host)
         self.join(guest, code)
-        guest.locator('#rack [data-v="25"]').click()
+        table_tap(guest, '#rack [data-v="25"]')
         guest.locator('#bDeal').click()
         host.wait_for_function('__bj.NET.ready.size===1')
         host.locator('#bDeal').click()

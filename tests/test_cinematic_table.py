@@ -5,7 +5,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import ORIGIN, serve_checkout
+from test_table import ORIGIN, serve_checkout, table_tap
 
 
 NO_WEBGL = """
@@ -25,10 +25,11 @@ class CinematicTableTests(unittest.TestCase):
         cls.browser = playwright.webkit.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def open(self, width=440, height=956, no_webgl=True, profile=None, insets=None, start=True):
+    def open(self, width=440, height=956, no_webgl=True, profile=None, insets=None, start=True,
+             motion="reduce", mobile=True):
         context = self.browser.new_context(
-            viewport={"width": width, "height": height}, is_mobile=True,
-            has_touch=True, reduced_motion="reduce"
+            viewport={"width": width, "height": height}, is_mobile=mobile,
+            has_touch=mobile, reduced_motion=motion
         )
         self.addCleanup(context.close)
         context.route("**/*", serve_checkout)
@@ -71,6 +72,12 @@ class CinematicTableTests(unittest.TestCase):
         expect(page.locator("#casinoMakerEditor")).to_be_visible()
         expect(page.locator("#m-look")).to_have_attribute("data-maker-mode", mode)
 
+    def explore(self, page):
+        page.locator("#bMenu").click()
+        page.locator("#bExplore3D").click()
+        expect(page.locator("#m-menu")).to_be_hidden()
+        expect(page.locator("#sceneExploreControls")).to_be_visible()
+
     def game_state(self, page):
         return page.evaluate("""() => ({
             bank: __bj.P.bank, bets: {...__bj.bets}, phase: __bj.phase,
@@ -80,7 +87,7 @@ class CinematicTableTests(unittest.TestCase):
         })""")
 
     def stage_hand(self, page, sequence):
-        page.locator('#rack [data-v="25"]').click()
+        table_tap(page, '#rack [data-v="25"]')
         page.evaluate("""sequence => {
             const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
             const cards = table.shoe.match(/../g);
@@ -94,13 +101,171 @@ class CinematicTableTests(unittest.TestCase):
         page.reload()
         page.locator("#hPlay").click()
 
+    def record_dealer_motion(self, page):
+        # Sample the actual WebGL models, keyed by the real game-card element.
+        # These observations deliberately do not reproduce the renderer's math.
+        page.evaluate("""() => {
+            const ids = new WeakMap(); let next = 0;
+            window.__dealerMotion = []; window.__recordDealerMotion = true;
+            const sample = () => {
+                const cards = [...document.querySelectorAll('#dhand .card')].map(el => {
+                    if (!ids.has(el)) ids.set(el, ++next);
+                    return {id: ids.get(el), down: el.classList.contains('down'),
+                        label: el.getAttribute('aria-label'),
+                        world: QC21Scene.anchor(el)?.world || null,
+                        moving: el.getAnimations().some(a => a.playState === 'running')};
+                });
+                __dealerMotion.push({phase: __bj.phase, cards,
+                    ready: QC21Scene.ready && document.documentElement.classList.contains('scene3d')});
+                if (__recordDealerMotion) {
+                    QC21Scene.redraw();
+                    requestAnimationFrame(sample);
+                }
+            };
+            QC21Scene.redraw();
+            requestAnimationFrame(sample);
+        }""")
+
+    def dealer_poses(self, page):
+        return page.evaluate("""() => [...document.querySelectorAll('#dhand .card')]
+            .map(el => QC21Scene.anchor(el)?.world || null)""")
+
+    def test_dealer_peek_reveals_in_place_and_never_redeals_the_hole_card(self):
+        page = self.open(no_webgl=False, motion="no-preference", profile={
+            "set": {"sound": False, "coach": False, "speed": 0.7, "keep": True}
+        })
+        # First hand needs a blackjack peek, reveal and dealer hit. The second
+        # hand proves collected models do not reappear with the following deal.
+        self.stage_hand(page, ["8S", "TD", "8H", "3C", "5S",
+                               "9S", "7D", "9H", "8C", "2S"])
+        self.require_scene(page)
+        self.record_dealer_motion(page)
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        before = self.dealer_poses(page)
+        self.assertEqual(len(before), 2)
+        opening = page.evaluate("__dealerMotion")
+        peek = [row for row in opening if row["phase"] == "peek" and
+                len(row["cards"]) == 2 and row["cards"][1]["world"]]
+        self.assertTrue(peek, "No real rendered blackjack-check frames were observed")
+        for row in peek:
+            hole = row["cards"][1]
+            self.assertTrue(hole["down"])
+            self.assertEqual(hole["label"], "Face-down card")
+            # Peeking may lift a corner, but the dealt card must stay in its
+            # own table slot instead of making a second flight from the shoe.
+            for axis in (0, 2):
+                self.assertAlmostEqual(hole["world"][axis], before[1][axis], places=3)
+        self.assertGreater(before[1][0] - before[0][0], 1.2,
+                           "The initial dealer cards overlap instead of occupying adjacent slots")
+
+        first_alone = [row["cards"][0]["world"] for row in opening
+                       if row["phase"] == "dealing" and len(row["cards"]) == 1
+                       and row["cards"][0]["world"] and not row["cards"][0]["moving"]]
+        self.assertTrue(first_alone, "The first dealer card never settled before the hole card")
+        for axis in range(3):
+            self.assertAlmostEqual(first_alone[-1][axis], before[0][axis], places=3,
+                                   msg="Adding the hole card moved the already-dealt upcard")
+        page.evaluate("window.__originalDealerCards = [...document.querySelectorAll('#dhand .card')]")
+        page.locator('#acts [data-a="stand"]').click()
+        page.wait_for_function("__bj.phase === 'done' && !document.querySelector('#roundResult').hidden")
+        after = self.dealer_poses(page)
+        self.assertEqual(len(after), 3)
+        self.assertEqual(page.locator("#dhand .down").count(), 0)
+        self.assertEqual(page.evaluate("__bj.dealer.cards.length"), 3)
+        for old, new in zip(before, after):
+            self.assertAlmostEqual(old[1], new[1], places=4,
+                                   msg="Revealing the hole card changed the settled card height")
+            self.assertAlmostEqual(old[2], new[2], places=4)
+        self.assertTrue(page.evaluate("__originalDealerCards.every(el => el.isConnected && QC21Scene.anchor(el))"))
+        played = page.evaluate("__dealerMotion")
+        self.assertTrue(all(row["ready"] for row in played))
+        for row in played:
+            for card in row["cards"]:
+                if card["world"]:
+                    self.assertGreater(card["world"][1], 0.02,
+                                       "A rendered dealer card sank into the felt")
+
+        # Let the real collection finish, then deal another hand through the UI.
+        page.keyboard.press("Enter")
+        page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
+        page.wait_for_function("__originalDealerCards.every(el => !el.isConnected && !QC21Scene.anchor(el))")
+        expect(page.locator("#dhand .card")).to_have_count(0)
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        expect(page.locator("#dhand .card")).to_have_count(2)
+        self.assertTrue(page.evaluate("""[...document.querySelectorAll('#dhand .card')]
+            .every(el => !__originalDealerCards.includes(el) && QC21Scene.anchor(el))"""))
+        page.evaluate("__recordDealerMotion = false")
+        self.assertTrue(page.evaluate("QC21Scene.ready"))
+
+        # Splitting also animates an existing card. That card must slide across
+        # the felt while the new replacement card alone comes from the shoe.
+        page.evaluate("""() => {
+            window.__splitCard = document.querySelectorAll('#seats .cards .card')[1];
+            window.__splitMotion = []; window.__recordSplitMotion = true;
+            const sample = () => {
+                const p = QC21Scene.anchor(__splitCard);
+                if (p) __splitMotion.push(p.world);
+                if (__recordSplitMotion) {
+                    QC21Scene.redraw();
+                    requestAnimationFrame(sample);
+                }
+            };
+            QC21Scene.redraw();
+            requestAnimationFrame(sample);
+        }""")
+        page.locator('#acts [data-a="split"]').click()
+        page.wait_for_function("__bj.hands.length === 2 && __bj.phase === 'player' && !__bj.busy")
+        page.evaluate("__recordSplitMotion = false")
+        slide = page.evaluate("__splitMotion")
+        self.assertGreater(len(slide), 1)
+        for point in slide:
+            self.assertAlmostEqual(point[2], 1.26, places=3,
+                                   msg="The moved split card flew back from the shoe")
+            self.assertLess(point[1], 0.15, "A split card should stay on the felt")
+        self.assertTrue(page.evaluate("__splitCard.isConnected && !!QC21Scene.anchor(__splitCard)"))
+
+    def test_reduced_motion_dealer_reveal_keeps_the_same_card_heights(self):
+        page = self.open(no_webgl=False, profile={
+            "set": {"sound": False, "coach": False, "speed": 3, "keep": True}
+        })
+        self.stage_hand(page, ["8S", "TD", "8H", "7C"])
+        self.require_scene(page)
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        before = self.dealer_poses(page)
+        self.assertEqual(len(before), 2)
+        page.locator('#acts [data-a="stand"]').click()
+        page.wait_for_function("__bj.phase === 'done' && !document.querySelector('#roundResult').hidden")
+        after = self.dealer_poses(page)
+        self.assertEqual(len(after), 2)
+        for old, new in zip(before, after):
+            for axis in range(3):
+                self.assertAlmostEqual(old[axis], new[axis], places=4,
+                                       msg="Reduce Motion should reveal the existing cards in place")
+        expect(page.locator("#dhand .down")).to_have_count(0)
+        self.assertTrue(page.evaluate("QC21Scene.ready"))
+
     def assert_reachable(self, page, selector, width, height):
         geometry = page.locator(selector).evaluate_all("""els => els.map(el => {
             const r = el.getBoundingClientRect();
-            const hit = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+            const physical = document.documentElement.classList.contains('scene3d') &&
+                el.matches('#rack .chip, #seats .spot, #seats .sb');
+            let reachable;
+            if (physical) {
+                const point = QC21Scene.anchor(el), host = document.querySelector('#tableScene').getBoundingClientRect();
+                if (!point) return {text:el.getAttribute('aria-label'), reachable:false};
+                let x=point.x/100,y=point.y/100;
+                if (document.documentElement.classList.contains('rot')) [x,y]=[1-y,x];
+                reachable = QC21Scene.pick(host.x+x*host.width, host.y+y*host.height) === el;
+            } else {
+                const hit = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+                reachable = el.contains(hit);
+            }
             return {text: el.getAttribute('aria-label') || el.textContent,
                 x:r.x, y:r.y, right:r.right, bottom:r.bottom,
-                width:r.width, height:r.height, reachable:el.contains(hit)};
+                width:r.width, height:r.height, reachable};
         })""")
         self.assertTrue(geometry)
         for box in geometry:
@@ -283,9 +448,9 @@ class CinematicTableTests(unittest.TestCase):
         expect(page.locator("#tableScene canvas")).to_have_count(1)
         self.assertTrue(page.evaluate("QC21Scene.ready"))
         self.assertGreater(page.evaluate("QC21Scene.stats.triangles"), 0)
-        self.assert_reachable(page, "#bExplore3D, #bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
+        self.assert_reachable(page, "#bMenu, #bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
         expect(page.locator("#tableScene")).to_have_attribute("aria-hidden", "true")
-        page.locator('#rack [data-v="25"]').click()
+        table_tap(page, '#rack [data-v="25"]')
         # After initialization and visibility observers settle, reduced-motion play
         # must not keep a permanent rendering loop alive while nothing changes.
         page.wait_for_timeout(350)
@@ -304,6 +469,72 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#studioDone").click()
         expect(page.locator("#app > #tableScene canvas")).to_have_count(1)
         self.assertEqual(self.game_state(page), before)
+
+    def test_printed_bets_and_wallet_chips_use_the_actual_table_hit_targets(self):
+        page = self.open(no_webgl=False, profile={"bank": 2500, "set": {"sound": False}})
+        self.require_scene(page)
+        header = page.locator("#tableNav button").evaluate_all("els => els.map(el => el.id)")
+        self.assertEqual(set(header), {"tableGlance", "bMenu"})
+        self.assert_reachable(page, "#rack .chip, #seats .spot, #seats .sb", 440, 956)
+        table_tap(page, '#rack [data-v="25"]')
+        for key in ("ll", "bu", "tri"):
+            table_tap(page, f'#seats [data-k="{key}"]')
+            table_tap(page, '#rack [data-v="5"]')
+            page.wait_for_function("key => __bj.bets[key] === 5", arg=key)
+        self.assertEqual(page.evaluate("({...__bj.bets})"), {"main": 25, "ll": 5, "bu": 5, "tri": 5})
+        self.assertEqual(page.evaluate("__bj.P.bank"), 2460)
+        money = "JSON.stringify({bank:__bj.P.bank, bets:__bj.bets, pos:__bj.pos, phase:__bj.phase})"
+        before = page.evaluate(money)
+        page.evaluate("QC21Scene.orbitBy(12, 0)")
+        table_tap(page, '#seats [data-k="main"]')
+        table_tap(page, '#rack [data-v="25"]')
+        page.wait_for_function("__bj.bets.main === 50")
+        page.locator("#bUndo").click()
+        self.assertEqual(page.evaluate(money), before)
+        self.explore(page)
+        page.locator("#sceneResetView").click()
+        page.locator("#sceneBackToPlay").click()
+        self.assertEqual(page.evaluate(money), before)
+
+    def test_wallet_inventory_stays_visible_but_cannot_bet_during_a_hand(self):
+        page = self.open(no_webgl=False, profile={"set": {"sound": False, "coach": False}})
+        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+        self.require_scene(page)
+        page.locator("#bClear").tap()
+        table_tap(page, '#seats [data-k="main"]', touch=True)
+        table_tap(page, '#rack [data-v="25"]', touch=True)
+        page.wait_for_function("__bj.bets.main === 25 && __bj.P.bank === 975")
+        page.locator("#bDeal").tap()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        page.wait_for_function("""[...document.querySelectorAll('#rack .chip')]
+            .filter(el => +el.dataset.count > 0).every(el => QC21Scene.anchor(el))""")
+        wallets = page.evaluate("""() => {
+            const r = document.querySelector('#tableScene').getBoundingClientRect();
+            return [...document.querySelectorAll('#rack .chip')].map(el => {
+                const p = QC21Scene.anchor(el);
+                return {count:+el.dataset.count, disabled:el.disabled, present:!!p,
+                    x:p ? r.x+p.x/100*r.width : null, y:p ? r.y+p.y/100*r.height : null,
+                    hit:p ? !!QC21Scene.pick(r.x+p.x/100*r.width, r.y+p.y/100*r.height) : false};
+            });
+        }""")
+        self.assertTrue(any(wallet["count"] > 0 for wallet in wallets))
+        before = self.game_state(page)
+        for wallet in wallets:
+            self.assertTrue(wallet["disabled"])
+            self.assertEqual(wallet["present"], wallet["count"] > 0)
+            self.assertFalse(wallet["hit"])
+            if wallet["present"]:
+                page.touchscreen.tap(wallet["x"], wallet["y"])
+        self.assertEqual(self.game_state(page), before)
+
+    def test_desktop_uses_native_layout_with_compact_status_and_menu(self):
+        page = self.open(1920, 1080, no_webgl=False, mobile=False)
+        self.require_scene(page)
+        self.assertFalse(page.evaluate("document.documentElement.classList.contains('land')"))
+        self.assertEqual(page.locator("#root").evaluate("el => getComputedStyle(el).transform"), "none")
+        self.assertLess(page.locator("#tableGlance").bounding_box()["width"], 190)
+        self.assertLess(page.locator("#bDeal").bounding_box()["width"], 300)
+        self.assert_reachable(page, "#bMenu, #tableGlance, #bDeal, #rack .chip, #seats .spot, #seats .sb", 1920, 1080)
 
     def test_christmas_lights_follow_the_world_in_any_month(self):
         page = self.open(profile={"set": {"sound": False, "xmas": True}})
@@ -410,7 +641,7 @@ class CinematicTableTests(unittest.TestCase):
         page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         before = self.game_state(page)
         expect(page.locator("#acts")).to_be_hidden()
-        page.locator("#bExplore3D").click()
+        self.explore(page)
         self.assert_reachable(page, "#acts button", 440, 956)
         start = page.evaluate("QC21Scene.anchor('shoe')")
         # This exact horizontal gesture normally stands the hand.
@@ -459,7 +690,7 @@ class CinematicTableTests(unittest.TestCase):
                 scene.orbitBy(step, 0);
                 await new Promise(requestAnimationFrame);
                 // Read a small patch above the table before the frame is presented.
-                ctx.drawImage(canvas, canvas.width/2-6, canvas.height*.12, 12, 12, 0, 0, 1, 1);
+                ctx.drawImage(canvas, canvas.width/2-6, canvas.height*.07, 12, 12, 0, 0, 1, 1);
                 const rgb = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
                 samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
             }
@@ -526,7 +757,7 @@ class CinematicTableTests(unittest.TestCase):
         else:
             page.mouse.wheel(0, -120)
         page.wait_for_function(changed, arg=rotated)
-        page.locator("#bExplore3D").click()
+        self.explore(page)
         expect(page.locator("#sceneExploreControls")).to_be_visible()
         self.assert_reachable(page, "#acts button, #sceneZoomIn, #sceneZoomOut, #sceneResetView", 440, 956)
         page.locator("#sceneResetView").click()
@@ -537,10 +768,11 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#sceneZoomOut").click()
         page.wait_for_function("x => Math.abs(QC21Scene.anchor('shoe').x - x) < 0.1", arg=home["x"])
         expect(page.locator("#sceneExploreControls select")).to_have_count(0)
+        page.locator("#sceneBackToPlay").click()
         self.studio(page)
         page.locator('[data-studio-world="grove"]').click()
         page.locator("#studioDone").click()
-        page.locator("#bExplore3D").click()
+        self.explore(page)
         self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
         self.assertEqual(self.game_state(page), before)
         self.assert_active_eights(page)

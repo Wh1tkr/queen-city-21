@@ -3,7 +3,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout
+from test_table import serve_checkout, table_tap
 
 
 class TriLuxTests(unittest.TestCase):
@@ -42,11 +42,11 @@ class TriLuxTests(unittest.TestCase):
     def deal(self, sequence, other_bets=False):
         page = self.page
         page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
-        page.locator('#seats [data-k="main"]').tap()
-        page.locator('#rack [data-v="25"]').tap()
+        table_tap(page, '#seats [data-k="main"]')
+        table_tap(page, '#rack [data-v="25"]')
         for bet in (("tri", "ll", "bu") if other_bets else ("tri",)):
-            page.locator(f'#seats [data-k="{bet}"]').tap()
-            page.locator('#rack [data-v="5"]').tap()
+            table_tap(page, f'#seats [data-k="{bet}"]')
+            table_tap(page, '#rack [data-v="5"]')
         page.evaluate("""sequence => {
             const profile = JSON.parse(localStorage.getItem('bj-cincy'));
             Object.assign(profile.set, {speed: 3, sound: false});

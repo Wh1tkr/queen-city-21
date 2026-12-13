@@ -2,7 +2,7 @@
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
-from test_table import ORIGIN, serve_checkout
+from test_table import ORIGIN, serve_checkout, table_tap
 
 
 class TableStudioTests(unittest.TestCase):
@@ -61,7 +61,7 @@ class TableStudioTests(unittest.TestCase):
         page.locator("#studioDone").click()
         expect(page.locator("#hStudioCurrent")).to_contain_text("Grand Casino")
         page.locator("#hPlay").click()
-        page.locator('#rack [data-v="25"]').click()
+        table_tap(page, '#rack [data-v="25"]')
         self.assertEqual(page.evaluate("__bj.bets.main"), 25)
         page.reload()
         expect(page.locator("html")).to_have_attribute("data-studio-chips", "neon")
