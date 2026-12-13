@@ -2,9 +2,9 @@
 
 **Status snapshot:** 2026-12-13T22:16:45Z (UTC)
 **Completed release:** SAVE-001 — reliable saves and deliberate input, live\
-**Next planned feature:** ACCOUNT-001 — not yet claimed or started\
-**Implementation owner:** ChatGPT, completed save-reliability session\
-**Implementation branch:** `codex/desktop-session-safety` — merged\
+**Active feature:** WORLD-001 — photorealistic 3D environments; initial renderer review\
+**Implementation owner:** ChatGPT — WORLD-001\
+**Implementation branch:** `codex/world-realism` (planned; renderer, assets, visual tests and packaging)\
 **Review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
 **Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
 **Latest update:** 2026-12-13T22:16:45Z
@@ -13,7 +13,7 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 
 ## Current priority
 
-The owner asked for a detailed plan and **one priority at a time**, then authorized starting the save-reliability fix. That release is now merged, deployed and verified against the served runtime files. The next planned milestone is account continuity across devices. The new hosted-table-code and world-realism requests remain explicit requirements in the desktop and world phases below.
+The owner asked for a detailed plan and **one priority at a time**, then authorized starting the save-reliability fix. That release is now merged, deployed and verified against the served runtime files. The owner has explicitly reprioritized photorealistic environments first, and moved account continuity to the bottom of the roadmap. The new hosted-table-code and world-realism requests remain explicit requirements in the desktop and world phases below.
 
 The confirmed defect: in an isolated browser test, an older tab's settings write rolled a newer $1,050 bankroll back to $1,025 after two $25 wins, while history still contained both wins. These were test hands, not the owner's personal play statistics.
 
@@ -81,7 +81,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** claim ACCOUNT-001 before implementation, refresh remote refs and open PRs, and design authentication, existing-save import, shared progress and explicit device handoff around the released canonical checkpoint. No provider or hosting change has been selected. Carry the known desktop/world defects into their phases without claiming they were corrected by SAVE-001. The reviewed browser workflow remains red for the documented pre-existing UI/test failures below; do not describe it as fully green.
+**Next action:** review the current renderer and establish a photorealistic Grand Casino pilot, with matched before/after real-WebGL renders and mobile performance checks before publication. Accounts are deferred to last.
 
 ### Broader findings carried into follow-up work
 
@@ -97,11 +97,11 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | Order | Task | Release | Completion goal | Status |
 | --- | --- | --- | --- | --- |
 | 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Complete and live; fallback limitation documented |
-| 2 | ACCOUNT-001 | One account across devices | Safe existing-save import; laptop/phone/tablet share progress and can continue the same game | Next; not started |
-| 3 | DESKTOP-001 | Desktop and tablet usability | Deliberate layouts, sensible control sizes, mouse/keyboard/touch support | Queued |
-| 4 | WORLD-001 | Sharp 3D worlds and table detail | All six worlds pass comparable visual and actual-device performance checks | Queued; draft held |
-| 5 | JOURNEY-001 | Player Journey and return visits | Meaningful goals, badges, passport, and equipped rewards earned once and shared by the account | Queued; draft held |
-| 6 | POLISH-001 | Broader polish and operation | Consistent customization, recovery, tested backups, and clear releases | Queued |
+| 2 | WORLD-001 | Photorealistic 3D environments | Convincing materials, lighting, detail and sharpness; six worlds validated | Active; pilot first |
+| 3 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
+| 4 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
+| 5 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
+| 6 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
 
 Testing applies to each release. Phase 6 is not a reason to postpone verification.
 
