@@ -1,12 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T21:43:45Z (UTC)
+**Status snapshot:** 2026-12-13T21:57:09Z (UTC)
 **Active feature:** SAVE-001 — reliable saves and deliberate input\
 **Implementation owner:** ChatGPT, current save-reliability session\
 **Implementation branch:** `codex/desktop-session-safety` — available on GitHub\
-**Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `19e6cdd714377ceea8a50925ae184d48f663a31f`
+**Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `9ab7983cafb09bca6810424e2989ac129281231c`
 **Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
-**Latest update:** 2026-12-13T21:43:45Z
+**Latest update:** 2026-12-13T21:57:09Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -29,15 +29,16 @@ These supporting tasks belong to one feature release. They do not authorize star
 
 ### Implementation state
 
-- Review checkpoint: `19e6cdd714377ceea8a50925ae184d48f663a31f` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. The runtime is unchanged from `094cdd7`.
-- Candidate build: `1babd499d3c6`; final dependency versions and stamp idempotence passed.
+- Review checkpoint: `9ab7983cafb09bca6810424e2989ac129281231c` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. This adds the confirmed late-owner-release correction to the earlier save implementation.
+- Candidate build: `9b5837a270ee`; final dependency versions and stamp idempotence passed.
 - The implementation adds cooperative tab ownership, guarded saves and actions, and a canonical checkpoint in `qc21-save-v1` containing version, revision, profile, table, and history.
 - The existing profile/table/history storage keys are compatibility mirrors; they must not override a newer canonical checkpoint.
 - Existing deterministic test fixtures edit the canonical checkpoint as well as its mirrors.
 - Offline caching, content fingerprints, native resources, and CI coverage have been prepared for the session guard.
-- CI now runs independent worlds, core, shared/service and two session-browser groups. `scripts/run_browser_tests.py` verifies that all 96 WebKit methods remain assigned exactly once; the same 12 session methods also run in Chromium.
+- CI runs independent worlds, core, shared/service and two session-browser groups. `scripts/run_browser_tests.py` verifies that all 97 WebKit methods remain assigned exactly once; the same 13 session methods also run in Chromium.
 - The fixture follow-up is committed: wait for initialized game state after asynchronous startup, an actual completed history entry, and the old tab's passive replacement document after handoff. Gameplay assertions and existing operation limits are preserved. Current main handoff instructions were also merged into the review branch.
-- The latest test-only follow-up adds bounded two-tab failure snapshots and Web Lock lifecycle observation. All 55 session assertions and 28 existing waits/timeout calls are unchanged. It is diagnostic evidence collection, not a claimed fix for the remaining Chromium timeout.
+- Bounded failure diagnostics proved that the requester's deadline cancelled its queue just before the original owner released. The correction retains the latest explicit transfer intent after the five-second visible deadline. Late release completes the original request; newer requests, shared denial, storage blocking and destruction cancel it. Passive bystanders stay passive. Storage fallback stops frequent polling after the deadline.
+- Five deterministic regressions cover late release and cancellation/ordering; a new browser case holds the owner through the real deadline, then verifies one-click continuation and exact settlement. All 55 earlier browser assertions remain, with 10 new assertions added.
 - **The implementation is published for review but is not merged into main or deployed to the live game.**
 
 ### Completed checks and remaining evidence
@@ -45,22 +46,23 @@ These supporting tasks belong to one feature release. They do not authorize star
 | Check | Latest known result |
 | --- | --- |
 | Node save-store tests | 13 passed in the current implementation session |
-| Node session-guard tests | 12 passed in the current implementation session |
+| Node session-guard tests | 17 passed on the corrected implementation; 30 Node tests total |
 | Packaging syntax/configuration checks | Passed; final source build stamp was idempotent; native resource references checked |
-| Existing fixture maintenance | Canonical save edits and readiness/history waits updated; three affected cases and the initial-deal handoff case passed focused local Chromium checks; final CI revision pending |
-| Focused Chromium session/recovery suite | 12 passed, 0 failed, 0 skipped; 382.707 seconds |
+| Existing fixture maintenance | Reload-readiness errors and guest-double history-read error are confirmed resolved in completed prior CI; current correction has an additional delayed-owner case |
+| Earlier complete local Chromium recovery suite | 12 passed, 0 failed, 0 skipped; 382.707 seconds, before the new delayed-owner regression |
 | Malformed-profile browser reproduction | Passed after validation fix: original saved bytes preserved, play blocked, no profile reset |
-| Focused WebKit session/recovery CI | Latest `9a56d33` job passed all 12 tests in 74.992 seconds; [job result](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093/job/151246318012) |
+| Deliberate late-owner browser regression | Passed 1/1 in 44.051 seconds on local Chromium158; exact cards, wager, one payout/history entry and reload stability verified |
+| Focused WebKit session/recovery CI | Current 13-case job pending; preceding `19e6cdd` runtime passed all 12 earlier cases in 99.105 seconds |
 | Backend API tests | 7 passed on the original candidate workflow |
-| Chromium session CI | Latest `9a56d33`: 11 passed, one initial-deal takeover timed out waiting for the receiving tab to become active and initialized. This is an unresolved release gate; [failed job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093/job/151246318461) |
-| Core/platform CI | Latest completed `9a56d33` group passed all 37 tests in 723.128 seconds |
-| Broader browser CI | [Latest diagnostic workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49167773471) running on `19e6cdd`; prior worlds group has only baseline Christmas/rotated-camera failures; prior shared group still under review |
-| Native iPhone build, launch, wager and Live Activity | Passed on unchanged runtime commit `094cdd7` in [attempt 2](https://github.com/Wh1tkr/queen-city-21/actions/runs/49162124172/attempts/2); first attempt's initial-document timeout remains recorded |
+| Chromium session CI | Current 13-case job pending. The preceding diagnostic run proved the late-owner-release race; the correction now needs verification in CI Chromium160 |
+| Core/platform CI | Latest completed `19e6cdd` group passed all 37 tests in 568.249 seconds |
+| Broader browser CI | [Corrected-runtime workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208030) running on `9ab7983`. Prior shared group passed 19/20 with baseline coach-note failure; worlds retains baseline Christmas/rotation checks plus an unclassified intermittent live-camera reachability failure |
+| Native iPhone build, launch, wager and Live Activity | [Corrected-runtime workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208034) pending. Earlier runtime passed full native checks; `19e6cdd` later failed the same Take a seat startup-window assertion seen on baseline after build/resources/separate launch passed |
 | Public deployment of SAVE-001 | Not performed |
 
 Refresh this table with the final commands, commit, browser, and results before the release is presented as verified. Earlier interrupted browser runs do not count as passes.
 
-Latest completed logic command: `node --test tests/session-guard.test.cjs tests/save-store.test.cjs` — **25 passed, 0 failed**. The local browser suite ran `python -u tests/test_session_safety.py -v` with a separately installed Chromium executable and a 480-second outer timeout. Its isolated saves use Original 2D with WebGL disabled; these checks do not establish 3D performance, Windows Edge behavior, or physical-device behavior. Remote CI verifies the pinned review commit.
+Latest completed logic command: `node --test tests/session-guard.test.cjs tests/save-store.test.cjs` — **30 passed, 0 failed**. The earlier complete local browser suite ran `python -u tests/test_session_safety.py -v` with a separately installed Chromium executable and a 480-second outer timeout. The correction's focused late-owner case also passed. Isolated saves use Original 2D with WebGL disabled; these checks do not establish 3D performance, Windows Edge behavior, or physical-device behavior. Remote CI verifies the pinned review commit.
 
 Known limitation under review: if Web Locks are unavailable and a tab is killed without cleanup, its storage-only ownership record can leave the game blocked. The fallback deliberately does not force a takeover that could race an unfinished save. Do not describe this fallback as complete crash recovery.
 
@@ -77,7 +79,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** inspect the Chromium160 result on `19e6cdd` and its bounded failure report if it fails. Distinguish a guard transfer timeout, blocked save, lost ownership or missed observation using the captured evidence; do not increase waits without evidence. Record remaining group results and the release decision. Keep the review branch separate from the live game until those checks and the publication step are complete.
+**Next action:** inspect both 13-case session jobs on `9ab7983`, especially the formerly failing Chromium160 transfer and new deliberate delayed-owner case. Record broader/native outcomes and classify the intermittent live-camera reachability issue before the release decision. Keep the review branch separate from the live game until the remaining review and publication step are complete.
 
 ## Agreed roadmap
 
