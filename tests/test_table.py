@@ -115,6 +115,7 @@ class TableTests(unittest.TestCase):
 
     def test_settled_round_survives_reload_exactly_once(self):
         shoe = self.deal(["TS", "9D", "KH", "9C"])
+        self.page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         glance = self.page.locator("#tableGlance")
         expect(glance).to_be_visible()
         expect(glance.locator("b")).to_have_text("Your turn")
