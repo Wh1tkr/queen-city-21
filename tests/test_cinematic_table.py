@@ -378,6 +378,54 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(page.evaluate("__bj.pos"), before["pos"] + 1)
         self.assertEqual(page.evaluate("__bj.P.bank"), before["bank"])
 
+    def test_panorama_runs_once_around_the_table_without_mirroring(self):
+        page = self.open(no_webgl=False)
+        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+        self.require_scene(page)
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        before = self.game_state(page)
+
+        # A compass with a yellow rear sector split across the image edges.
+        # Check pixels on the GPU-rendered globe rather than its configuration.
+        compass = """<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256">
+            <rect width="512" height="256" fill="yellow"/>
+            <rect x="64" width="128" height="256" fill="red"/>
+            <rect x="192" width="128" height="256" fill="lime"/>
+            <rect x="320" width="128" height="256" fill="blue"/>
+        </svg>"""
+        page.route("**/img/worlds/grove.png", lambda route: route.fulfill(
+            content_type="image/svg+xml", body=compass))
+        page.locator("#bExplore3D").click()
+        page.locator("#sceneWorldPick").select_option("grove")
+        expect(page.locator("#tableScene")).to_have_attribute("data-panorama", "grove", timeout=30000)
+        samples = page.evaluate("""async () => {
+            const scene = QC21Scene, canvas = document.querySelector('#tableScene canvas');
+            const ctx = document.createElement('canvas').getContext('2d');
+            const cards = [...document.querySelectorAll('#dhand .card, #seats .card')];
+            const samples = [];
+            scene.resetView();
+            for (const step of [0, 90, 80, 10, 10, 80, 90]) {
+                scene.orbitBy(step, 0);
+                await new Promise(requestAnimationFrame);
+                // Read a small patch above the table before the frame is presented.
+                ctx.drawImage(canvas, canvas.width/2-6, canvas.height*.12, 12, 12, 0, 0, 1, 1);
+                const rgb = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+                samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
+            }
+            return samples;
+        }""")
+        colors = [tuple(int(channel > 128) for channel in sample["rgb"]) for sample in samples]
+        self.assertEqual(colors, [(0, 1, 0), (1, 0, 0), (1, 1, 0), (1, 1, 0),
+                                  (1, 1, 0), (0, 0, 1), (0, 1, 0)])
+        self.assertEqual(len(samples[0]["cards"]), 4)
+        for start, end in zip(samples[0]["cards"], samples[-1]["cards"]):
+            self.assertEqual(start["world"], end["world"])
+            self.assertAlmostEqual(start["x"], end["x"], places=4)
+            self.assertAlmostEqual(start["y"], end["y"], places=4)
+        self.assertEqual(self.game_state(page), before)
+        self.assert_active_eights(page)
+
     def test_live_camera_keeps_cards_on_the_table_and_split_play_available(self):
         page = self.open(no_webgl=False, profile={"set": {"sound": False, "coach": False, "speed": 3}},
                          insets=[62, 0, 34, 0])

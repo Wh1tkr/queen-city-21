@@ -125,7 +125,8 @@ class OfflineAndLoadingTests(unittest.TestCase):
         # when the first visit to the table happens after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
             ['table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
-             'img/world-environments.png', 'img/casino-environment.png', 'img/christmas-environment.png'].map(async path => {
+             ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas']
+                 .map(world => 'img/worlds/' + world + '.png')].map(async path => {
                 const response = await fetch(path);
                 return {path, ok: response.ok, bytes: (await response.arrayBuffer()).byteLength};
             })
