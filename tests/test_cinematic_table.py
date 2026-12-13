@@ -293,6 +293,68 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(page.evaluate("__bj.P.bank"), 1025)
         self.assertEqual(page.evaluate("__bj.P.stats.hands"), 1)
 
+    def test_round_result_dismisses_without_reappearing_or_changing_the_settlement(self):
+        for keep, mode, webgl in ((False, "cinematic", False),
+                                   (True, "classic", False), (True, "cinematic", True)):
+            with self.subTest(keep=keep, mode=mode, webgl=webgl):
+                page = self.open(no_webgl=not webgl, profile={"bank": 1000, "set": {
+                    "sound": False, "coach": False, "speed": 4, "keep": keep, "tableView": mode
+                }})
+                self.stage_hand(page, ["9S", "TS", "9H", "KC"])
+                if webgl:
+                    self.require_scene(page)
+                page.locator("#bDeal").click()
+                page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+                page.locator('#acts [data-a="stand"]').click()
+                result = page.locator("#roundResult")
+                expect(result.locator("strong")).to_have_text("You lost $25", timeout=12000)
+                expect(result).to_be_visible()
+                journal = page.evaluate("localStorage.getItem('qc21-history-v1')")
+                stats = page.evaluate("JSON.stringify(__bj.P.stats)")
+                self.assertEqual(page.evaluate("__bj.P.bank"), 975)
+                # The result is temporary even when the player keeps the cards.
+                expect(result).to_be_hidden(timeout=5500)
+                if keep:
+                    self.assertEqual(page.evaluate("__bj.phase"), "done")
+                    expect(page.locator("#nextHand")).to_be_visible()
+                    if webgl:
+                        self.explore(page)
+                        held = self.game_state(page)
+                        page.mouse.move(230, 250)
+                        page.mouse.down()
+                        page.mouse.move(280, 270, steps=5)
+                        page.mouse.up()
+                        self.assertEqual(self.game_state(page), held)
+                        expect(page.locator("#sceneExploreControls")).to_be_visible()
+                    self.assert_reachable(page, "#nextHand", 440, 956)
+                    page.locator("#nextHand").click()
+                page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
+                if webgl:
+                    expect(page.locator("#sceneExploreControls")).to_be_visible()
+                    page.locator("#sceneBackToPlay").click()
+                expect(result).to_be_hidden()
+                expect(page.locator("#bDeal")).to_have_text("Deal $25 again")
+                self.assertEqual(page.evaluate("__bj.pos"), 5)
+                # Restoring the table retains history and chips, never its old overlay.
+                page.reload()
+                page.locator("#hPlay").click()
+                expect(result).to_be_hidden()
+                self.assertEqual(page.evaluate("__bj.P.bank"), 975)
+                self.assertEqual(page.evaluate("localStorage.getItem('qc21-history-v1')"), journal)
+                self.assertEqual(page.evaluate("JSON.stringify(__bj.P.stats)"), stats)
+                self.assertEqual(page.evaluate("__bj.pos"), 5)
+                table_tap(page, '#rack [data-v="25"]')
+                expect(result).to_be_hidden()
+                self.assertEqual(page.evaluate("__bj.P.bank"), 950)
+                page.reload()
+                page.locator("#hPlay").click()
+                expect(result).to_be_hidden()
+                self.assertEqual(page.evaluate("__bj.bets.main"), 25)
+                self.assertEqual(page.evaluate("__bj.P.bank"), 950)
+                page.locator("#bDeal").click()
+                expect(result).to_be_hidden()
+                page.context.close()
+
     def test_casino_maker_is_the_only_appearance_editor_and_starts_with_mode_choice(self):
         page = self.open(start=False)
         expect(page.locator("#hStudio")).to_contain_text("Casino Maker")
@@ -658,6 +720,65 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(page.evaluate("__bj.pos"), before["pos"] + 1)
         self.assertEqual(page.evaluate("__bj.P.bank"), before["bank"])
 
+    def test_rotated_maker_gestures_match_landscape_and_preserve_the_live_camera(self):
+        preview_poses = []
+        for width, height, rotated in ((956, 440, False), (440, 956, True)):
+            with self.subTest(rotated=rotated):
+                page = self.open(width, height, no_webgl=False, profile={"set": {
+                    "sound": False, "coach": False, "speed": 3, "rot": rotated
+                }})
+                self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+                self.require_scene(page)
+                page.locator("#bDeal").click()
+                page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+                self.assertEqual(page.evaluate("document.documentElement.classList.contains('rot')"), rotated)
+                page.evaluate("QC21Scene.orbitBy(17, 5); QC21Scene.zoomBy(.9)")
+                live_camera = page.evaluate("QC21Scene.anchor('shoe')")
+                before = self.game_state(page)
+                self.studio(page)
+                self.require_scene(page)
+
+                def pose():
+                    return page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+
+                def preview_drag(start, end):
+                    box = page.locator('#studioDemo #tableScene').bounding_box()
+                    def point(uv):
+                        u, v = uv
+                        if rotated:
+                            u, v = 1 - v, u
+                        return box['x'] + u * box['width'], box['y'] + v * box['height']
+                    page.mouse.move(*point(start))
+                    page.mouse.down()
+                    page.mouse.move(*point(end), steps=5)
+                    page.mouse.up()
+                    page.evaluate("async () => { QC21Scene.redraw(); await new Promise(requestAnimationFrame); }")
+
+                initial = pose()
+                preview_drag((.50, .50), (.68, .50))
+                horizontal = pose()
+                preview_drag((.50, .50), (.50, .65))
+                vertical = pose()
+                for previous, current in ((initial, horizontal), (horizontal, vertical)):
+                    self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous, current)
+                                           for k in ('x', 'y')), 1)
+                preview_poses.append((initial, horizontal, vertical))
+                self.assertEqual(self.game_state(page), before)
+                page.locator('#studioDone').click()
+                self.require_scene(page)
+                restored = page.evaluate("QC21Scene.anchor('shoe')")
+                for coordinate in ('x', 'y'):
+                    self.assertAlmostEqual(restored[coordinate], live_camera[coordinate], delta=.1)
+                self.assertEqual(self.game_state(page), before)
+                self.assert_active_eights(page)
+                page.context.close()
+        # The same gestures in local preview coordinates must produce the same
+        # projected view, even when the whole phone interface is rotated 90°.
+        for normal, sideways in zip(*preview_poses):
+            for a, b in zip(normal, sideways):
+                for coordinate in ('x', 'y'):
+                    self.assertAlmostEqual(a[coordinate], b[coordinate], delta=.2)
+
     def test_panorama_runs_once_around_the_table_without_mirroring(self):
         page = self.open(no_webgl=False)
         self.stage_hand(page, ["8S", "9D", "8H", "7C"])
@@ -798,6 +919,13 @@ class CinematicTableTests(unittest.TestCase):
         page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
         self.assertEqual(page.evaluate("__bj.P.bank"), 1050)
         self.assertEqual(page.evaluate("__bj.pos"), before["pos"] + 5)
+        self.assertTrue(page.evaluate(changed, home))
+        # Physical chips move with the table. Return through the actual camera
+        # control before requiring every betting target to fit on this phone.
+        self.assert_reachable(page, "#sceneResetView", 440, 956)
+        page.locator("#sceneResetView").click()
+        page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
+            return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=home)
         self.assert_reachable(page, "#bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
 
 
