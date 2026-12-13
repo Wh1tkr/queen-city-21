@@ -1116,6 +1116,53 @@ html.land .studio-demo{aspect-ratio:2.15}html.land #m-look .sheet>h2:first-child
 @media(max-height:600px) and (orientation:portrait){.studio-demo{aspect-ratio:4.2;max-width:330px}.studio-preview{padding:7px 10px}.studio-preview-head{margin-bottom:4px}#m-look .sheet>h2:first-child{font-size:20px;padding:8px 14px}.studio-footer .btn{min-height:36px}#m-look .sheet>.studio-footer:last-child{padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){#studioAura{animation:none!important;transition:none!important}.studio-demo,.studio-theme{transition:none!important}}
 
+
+/* Signature visual polish. Keep the art separate from functional cards and betting controls. */
+#hStudio{min-height:102px;background:radial-gradient(ellipse at 90% 20%,#a75fe145,transparent 55%),linear-gradient(115deg,#292222,#15141f 56%,#201728);border:1px solid #ddba79;box-shadow:0 0 0 1px #f6d18e20,inset 0 1px #ffefc344,0 5px 18px #100a1466}
+#hStudio .studio-kicker{color:#e7c98f;letter-spacing:.13em}
+#hStudio b{font-size:23px;color:#fff0cc;text-shadow:0 2px 8px #f2bf5740}
+#hStudio small{color:#f0e3d0}
+#hStudio .studio-icon{background:radial-gradient(ellipse at 45% 5%,#794cc1,#311b55 55%,#131018);box-shadow:0 0 17px #9c5ed044,inset 0 0 0 4px #1e1729,inset 0 0 0 5px #f7d288a0,0 5px 8px #0006}
+#hStudio.has-scene .studio-icon{background-image:linear-gradient(#100b1933,#100b1977),url(img/studio-scenes.webp);background-size:auto,200% 300%;background-position:center,var(--studio-art-pos);background-repeat:no-repeat}
+#hStudio.has-scene .studio-icon svg{filter:drop-shadow(0 1px 2px #000)}
+.studio-theme.has-scene .theme-art{border:1px solid var(--theme-trim);border-radius:7px;background-image:url(img/studio-scenes.webp);background-size:200% 300%;background-position:var(--studio-art-pos);background-repeat:no-repeat;background-blend-mode:normal}
+.studio-theme.has-scene .theme-art::before,.studio-theme.has-scene .theme-art i{display:none}
+.studio-theme .theme-art{height:auto;aspect-ratio:1.9;min-height:51px;max-height:96px}
+.studio-theme{min-height:110px}
+.studio-theme[aria-pressed=true]{background:linear-gradient(150deg,#49372555,#0d1617 72%);box-shadow:inset 0 0 0 1px #f6dba0,0 0 12px #e6bb6330}
+.studio-heading{display:block;flex:1;min-width:0}
+html.land #m-look{align-items:center;justify-content:center}
+#m-look .studio-close{flex:none}
+#m-look .studio-controls{scrollbar-gutter:stable}
+#m-look :is(button,input,select):focus-visible{outline:2px solid #fff0b4;outline-offset:2px}
+.studio-nav button{min-height:40px}
+.studio-theme .theme-art,.studio-demo{transition:box-shadow .2s,border-color .2s}
+.studio-preview{position:relative;isolation:isolate}
+.studio-preview.has-scene::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background:linear-gradient(180deg,#10191a77,#10191a 85%),url(img/studio-scenes.webp);background-size:auto,200% 300%;background-position:center,var(--studio-art-pos);background-repeat:no-repeat}
+.studio-surface,html[data-studio-active=true] #app::after{background-color:var(--studio-felt-safe,var(--felt));background-image:var(--studio-room),radial-gradient(ellipse at 50% 8%,var(--studio-light-paint,#0000),transparent 63%),radial-gradient(ellipse at 88% 94%,var(--studio-secondary),transparent 56%),var(--studio-texture),url(img/baize.webp),radial-gradient(ellipse at 50% 25%,#ffffff14,transparent 58%,#0007),linear-gradient(125deg,var(--studio-felt-safe,var(--felt)),color-mix(in srgb,var(--studio-felt-safe,var(--felt)) 76%,#061319))}
+html[data-studio-active=true]:not(.xmas) #app .table-imprint,.studio-surface{color:var(--studio-print-color,var(--trim))}
+html[data-studio-buttons]:not([data-studio-buttons=classic]) footer .btn.pri{color:var(--studio-button-ink,#121410)}
+.studio-demo[data-studio-buttons=metal] .studio-action{color:var(--studio-button-ink,#121410)}
+[data-studio-card-edge=ivory]{--studio-card-edge:#f2e8cf}
+[data-studio-card-edge=gold]{--studio-card-edge:#cf9b36}
+[data-studio-card-edge=ink]{--studio-card-edge:#242b33}
+[data-studio-card-edge]:not([data-studio-card-edge=classic]) .face{outline:1px solid var(--studio-card-edge);outline-offset:-1px}
+[data-studio-card-edge]:not([data-studio-card-edge=classic]) .studio-back{outline:1px solid var(--studio-card-edge);outline-offset:-1px}
+[data-studio-chip-edge=classic]{--studio-edge-pattern:15deg;--studio-edge-repeat:45deg}
+[data-studio-chip-edge=wide]{--studio-edge-pattern:26deg;--studio-edge-repeat:60deg}
+[data-studio-chip-edge=fine]{--studio-edge-pattern:7deg;--studio-edge-repeat:30deg}
+[data-studio-chip-edge=solid]{--studio-edge-pattern:0deg;--studio-edge-repeat:45deg}
+[data-studio-chips]:not([data-studio-chips=photo]) :is(.rack .chip,.chip.ghost,.chip.drag,.studio-chip){background:radial-gradient(circle at 48% 42%,var(--studio-chip) 0 43%,#0008 44% 46%,var(--studio-chip-accent) 47% 49%,var(--studio-chip-rim) 50% 57%,transparent 58%),repeating-conic-gradient(from 9deg,var(--studio-chip-accent) 0deg var(--studio-edge-pattern),var(--studio-chip) var(--studio-edge-pattern) var(--studio-edge-repeat))}
+[data-studio-chips=obsidian] :is(.rack .chip,.studio-chip){background:radial-gradient(circle at 48% 42%,var(--studio-chip) 0 43%,#12151b 44% 51%,var(--studio-chip-accent) 52% 54%,transparent 55%),repeating-conic-gradient(#14181d 0deg var(--studio-edge-pattern),var(--studio-chip) var(--studio-edge-pattern) var(--studio-edge-repeat))}
+[data-studio-chips]:not([data-studio-chips=photo]) .cx:not(.cchange)::after{background:radial-gradient(ellipse at 50% 38%,var(--studio-chip) 0 46%,var(--studio-chip-accent) 47% 50%,transparent 51%),repeating-conic-gradient(var(--studio-chip-rim) 0deg var(--studio-edge-pattern),var(--studio-chip) var(--studio-edge-pattern) var(--studio-edge-repeat))}
+[data-studio-chips]:not([data-studio-chips=photo]) .bank-stack i{background:repeating-linear-gradient(0deg,#0006 0 1px,transparent 1px 2.7px),linear-gradient(90deg,var(--studio-chip) 0 14%,var(--studio-chip-accent) 14% 27%,var(--studio-chip) 27% 68%,var(--studio-chip-accent) 68% 80%,var(--studio-chip) 80%)}
+[data-studio-chips]:not([data-studio-chips=photo]) .bank-stack i::after{background:radial-gradient(ellipse,var(--studio-chip) 0 53%,var(--studio-chip-rim) 55% 65%,var(--studio-chip-accent) 67%)}
+html[data-studio-motion=true]:is(.athome) #studioAura{animation-play-state:paused}
+html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
+.studio-print{z-index:1}
+@media(max-width:350px){#hStudio b{font-size:20px}.studio-heading{font-size:21px}.studio-sub{font-size:9px!important}.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.studio-theme .theme-art,.studio-demo{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1140,7 +1187,7 @@ html.land .studio-demo{aspect-ratio:2.15}html.land #m-look .sheet>h2:first-child
   <div class="lobby-actions">
    <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
    <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
-   <button id="hStudio" type="button" aria-label="Customize your table in Table Studio"><span class="studio-kicker">Your table. Your rules of style.</span><b>Table Studio</b><small><span class="studio-current" id="hStudioCurrent">House Classic</span> · Customize every detail</small><span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg></span></button>
+   <button id="hStudio" type="button" aria-label="Customize your table in Table Studio"><span class="studio-kicker">Table Studio · Signature collection</span><b>Customize Table</b><small><span class="studio-current" id="hStudioCurrent">House Classic</span> · Customize every detail</small><span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg></span></button>
    <div class="lobby-paths">
     <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b><small>Host or join a table</small></button>
     <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small id="hTrainSub"></small><progress id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
@@ -1239,9 +1286,9 @@ html.land .studio-demo{aspect-ratio:2.15}html.land #m-look .sheet>h2:first-child
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
 <div class="modal" id="m-look"><div class="sheet">
- <h2>Table Studio<span class="studio-sub">Design your signature table</span><button class="studio-close" type="button" data-close aria-label="Close Table Studio">×</button></h2>
+ <h2><span class="studio-heading">Table Studio<span class="studio-sub">Design your signature table</span></span><button class="studio-close" type="button" data-close aria-label="Close Table Studio">×</button></h2>
  <div class="studio-body">
-  <div class="studio-preview"><div class="studio-preview-head"><span>Live preview</span><span id="studioActive">House Classic</span></div>
+  <div class="studio-preview" id="studioPreview"><div class="studio-preview-head"><span>Live materials preview</span><span id="studioActive">House Classic</span></div>
    <div class="studio-demo" id="studioDemo" aria-hidden="true"><div class="studio-surface">
     <div class="studio-print"><span id="studioPrintName">Queen City 21</span><small id="studioPrintMark">BLACKJACK</small></div>
     <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
@@ -1250,8 +1297,8 @@ html.land .studio-demo{aspect-ratio:2.15}html.land #m-look .sheet>h2:first-child
   </div>
   <div class="studio-controls" id="studioControls">
    <nav class="studio-nav" aria-label="Customization sections"><button type="button" data-studio-jump="studioThemes" class="on">Themes</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
-   <section class="studio-section" id="studioThemes"><h3>Signature collections</h3><p>Start with a complete design or combine any materials and colors below.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
-   <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table.</p>
+   <section class="studio-section" id="studioThemes"><h3>Signature collections</h3><p>Choose a signature look, then make it your own. Artwork is inspiration; the live preview reflects your selected materials.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
+   <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
     <div class="studio-fields"><label class="studio-field">Felt texture<select data-studio="texture"><option value="baize">Casino baize</option><option value="velvet">Velvet</option><option value="linen">Woven linen</option><option value="diamond">Diamond quilt</option><option value="topography">Contour lines</option><option value="hex">Cyber grid</option><option value="marble">Marble veins</option></select></label>
     <label class="studio-field">Rail material<select data-studio="railMaterial"><option value="wood">Walnut grain</option><option value="leather">Grained leather</option><option value="suede">Soft suede</option><option value="carbon">Carbon weave</option><option value="metal">Brushed metal</option><option value="stone">Polished stone</option></select></label></div>
@@ -1268,12 +1315,12 @@ html.land .studio-demo{aspect-ratio:2.15}html.land #m-look .sheet>h2:first-child
     <label class="studio-check"><input type="checkbox" data-studio="reaction"> Gentle light transition when a round ends</label>
    </section>
    <section class="studio-section" id="studioChips"><h3>Chips &amp; materials</h3><p>Original photographed chips or custom ceramic and metal designs. Denominations never change.</p>
-    <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
-    <div class="studio-chip-colors" id="studioChipColors"></div><p class="note" style="margin-top:9px">Changing a chip color selects the custom ceramic collection if original photo chips are selected.</p>
+    <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
+    <div class="studio-chip-colors" id="studioChipColors"></div><p class="note" style="margin-top:9px">Changing a chip color or edge pattern switches original photo chips to custom ceramic. Chip values and game rules never change.</p>
    </section>
    <section class="studio-section" id="studioCards"><h3>Playing cards</h3><p>Choose a face design and an independent back.</p>
     <div class="optc"><span>Card style</span><div class="sw" id="swDeck"></div></div>
-    <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div>
+    <div class="optc"><span>Card backs</span><div class="sw" id="swBack"></div></div><div class="studio-fields"><label class="studio-field">Card edge finish<select data-studio="cardEdge"><option value="classic">Original paper</option><option value="ivory">Ivory edge</option><option value="gold">Gilded edge</option><option value="ink">Dark edge</option></select></label></div>
    </section>
    <section class="studio-section" id="studioDetails"><h3>Signature details</h3><p>Personalize the typography, emblem, metallic trim and action buttons.</p>
     <label class="opt">Name on the felt<input type="text" id="oName" maxlength="24" autocomplete="off" spellcheck="false"></label>
@@ -1399,7 +1446,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · table-studio-2';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · table-studio-3';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3862,16 +3909,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classL
 /* Visual state is deliberately separate from play state. Only whitelisted local values reach CSS. */
 const STUDIO_DEN=[1,5,25,100,500,1000];
 const STUDIO_COLORS={1:'#ece8de',5:'#c62828',25:'#1f7a3a',100:'#24252a',500:'#5b2a86',1000:'#dfa225'};
-const STUDIO_DEFAULT={texture:'baize',railMaterial:'wood',lighting:'off',room:'classic',lightColor:'#e8c580',intensity:35,motion:false,reaction:false,stitch:false,stitchColor:'#bd9864',chipStyle:'photo',equipment:'classic',metal:'classic',font:'classic',mark:'bridge',buttons:'classic',chipColors:{...STUDIO_COLORS},theme:'classic'};
-const STUDIO_ENUM={texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
+const STUDIO_DEFAULT={texture:'baize',railMaterial:'wood',lighting:'off',room:'classic',lightColor:'#e8c580',intensity:35,motion:false,reaction:false,stitch:false,stitchColor:'#bd9864',chipStyle:'photo',chipEdge:'classic',cardEdge:'classic',equipment:'classic',metal:'classic',font:'classic',mark:'bridge',buttons:'classic',chipColors:{...STUDIO_COLORS},theme:'classic'};
+const STUDIO_ENUM={texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
+const STUDIO_ART={noir:'0% 0%',winter:'100% 0%',aurora:'0% 50%',private:'100% 50%',emerald:'0% 100%',ember:'100% 100%'};
 const STUDIO_MARK={bridge:'',spade:'♠',diamond:'♦',crown:'♛',star:'✦',none:''};
 const STUDIO_THEMES=[
  ['classic','House Classic','Original casino','♠',{}],
- ['noir','High Roller Noir','Obsidian & champagne','✦',{felt:'#18272b',rail:'#17191c',trim:'#e0ba73',texture:'velvet',railMaterial:'leather',lighting:'edge',room:'midnight',lightColor:'#e5c486',intensity:55,stitch:true,stitchColor:'#b89454',chipStyle:'gilded',equipment:'brass',metal:'brass',font:'royal',mark:'crown',buttons:'metal',deck:'gold',back:'gold'}],
- ['aurora','Neon Mirage','Electric violet & teal','✧',{felt:'#153a48',rail:'#16202b',trim:'#92f6e4',texture:'hex',railMaterial:'carbon',lighting:'orbit',room:'aurora',lightColor:'#9e68ff',intensity:75,chipStyle:'neon',equipment:'chrome',metal:'neon',font:'modern',mark:'star',buttons:'glass',deck:'modern',back:'modern',chipColors:{1:'#c3f5ed',5:'#ff557e',25:'#21c8a0',100:'#3652ac',500:'#955bea',1000:'#eeb448'}}],
+ ['royal','Royal Gold','Champagne & imperial violet','♛',{felt:'#3d214e',rail:'#65432a',trim:'#f4d78d',texture:'velvet',railMaterial:'metal',lighting:'edge',room:'amber',lightColor:'#f4c56c',intensity:70,stitch:true,stitchColor:'#dca963',chipStyle:'gilded',chipEdge:'wide',cardEdge:'gold',equipment:'brass',metal:'brass',font:'royal',mark:'crown',buttons:'metal',deck:'gold',back:'gold'}],
+ ['noir','High Roller Noir','Obsidian & champagne','✦',{felt:'#18272b',rail:'#17191c',trim:'#e0ba73',texture:'velvet',railMaterial:'leather',lighting:'edge',room:'midnight',lightColor:'#e5c486',intensity:55,stitch:true,stitchColor:'#b89454',chipStyle:'gilded',chipEdge:'fine',cardEdge:'gold',equipment:'brass',metal:'brass',font:'royal',mark:'crown',buttons:'metal',deck:'gold',back:'gold'}],
+ ['aurora','Neon Mirage','Electric violet & teal','✧',{felt:'#153a48',rail:'#16202b',trim:'#92f6e4',texture:'hex',railMaterial:'carbon',lighting:'orbit',room:'aurora',lightColor:'#9e68ff',intensity:75,chipStyle:'neon',chipEdge:'fine',cardEdge:'ink',equipment:'chrome',metal:'neon',font:'modern',mark:'star',buttons:'glass',deck:'modern',back:'modern',chipColors:{1:'#c3f5ed',5:'#ff557e',25:'#21c8a0',100:'#3652ac',500:'#955bea',1000:'#eeb448'}}],
  ['emerald','Midnight Emerald','Deep green & brass','♦',{felt:'#0d463b',rail:'#493429',trim:'#e8d097',texture:'diamond',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#e8bf6e',intensity:50,stitch:true,chipStyle:'gilded',equipment:'brass',metal:'brass',font:'royal',mark:'diamond',buttons:'wood',deck:'classic',back:'green'}],
  ['winter','Winter Luxe','Ice blue & silver','✦',{felt:'#24475c',rail:'#242d39',trim:'#d7e9ed',texture:'linen',railMaterial:'suede',lighting:'edge',room:'gallery',lightColor:'#b7e5ff',intensity:60,stitch:true,stitchColor:'#d4e0e1',chipStyle:'ceramic',equipment:'chrome',metal:'chrome',font:'royal',mark:'star',buttons:'glass',deck:'modern',back:'blue'}],
- ['ember','Velvet Inferno','Crimson & copper','♦',{felt:'#542531',rail:'#2d1920',trim:'#e4b688',texture:'velvet',railMaterial:'leather',lighting:'orbit',room:'embers',lightColor:'#ff865a',intensity:65,stitch:true,stitchColor:'#bc875f',chipStyle:'obsidian',equipment:'brass',metal:'copper',font:'italic',mark:'diamond',buttons:'metal',deck:'gold',back:'black'}],
+ ['ember','Velvet Inferno','Crimson & copper','♦',{felt:'#542531',rail:'#2d1920',trim:'#e4b688',texture:'velvet',railMaterial:'leather',lighting:'orbit',room:'embers',lightColor:'#ff865a',intensity:65,stitch:true,stitchColor:'#bc875f',chipStyle:'obsidian',chipEdge:'wide',cardEdge:'gold',equipment:'brass',metal:'copper',font:'italic',mark:'diamond',buttons:'metal',deck:'gold',back:'black'}],
  ['ocean','Adriatic After Dark','Marine glass & platinum','✧',{felt:'#10414b',rail:'#18343e',trim:'#bfe9e1',texture:'topography',railMaterial:'metal',lighting:'orbit',room:'ocean',lightColor:'#4ddbe6',intensity:65,chipStyle:'ceramic',equipment:'chrome',metal:'chrome',font:'modern',mark:'star',buttons:'glass',deck:'modern',back:'modern'}],
  ['private','The Private Club','Walnut & vintage linen','♣',{felt:'#284a35',rail:'#68452d',trim:'#d7bf8e',texture:'linen',railMaterial:'wood',lighting:'spot',room:'amber',lightColor:'#f1c58e',intensity:30,chipStyle:'photo',equipment:'brass',metal:'brass',font:'classic',mark:'spade',buttons:'wood',deck:'worn',back:'worn'}],
  ['marble','Imperial Gallery','Stone, ivory & gold','♛',{felt:'#303e3d',rail:'#77746a',trim:'#f1d68b',texture:'marble',railMaterial:'stone',lighting:'spot',room:'gallery',lightColor:'#f7e1b2',intensity:45,chipStyle:'gilded',equipment:'brass',metal:'brass',font:'royal',mark:'crown',buttons:'metal',deck:'gold',back:'gold'}],
@@ -3891,16 +3940,19 @@ function studioNormalize(value){
  return L;
 }
 function studioThemeLook(key){const t=STUDIO_THEMES.find(t=>t[0]===key)||STUDIO_THEMES[0];return studioNormalize({...DEF.set.look,...STUDIO_DEFAULT,...t[4],theme:t[0]})}
-function studioContrast(hex){const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?'#11151a':'#fff'}
+function studioLuminance(hex){const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
+function studioContrast(hex){return studioLuminance(hex)>.179?'#11151a':'#fff'}
+function studioSafeFelt(hex){if(studioLuminance(hex)<=.20)return hex;let rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16));let k=1;while(k>.3){k-=.05;const next='#'+rgb.map(v=>Math.round(v*k).toString(16).padStart(2,'0')).join('');if(studioLuminance(next)<=.20)return next}return '#444444'}
+function studioPrintColor(trim,cloth){const t=studioLuminance(trim),f=studioLuminance(cloth);return (Math.max(t,f)+.05)/(Math.min(t,f)+.05)>=3?trim:'#f7edd8'}
 function studioAlpha(n){return Math.round(Math.max(0,Math.min(1,n))*255).toString(16).padStart(2,'0')}
 function studioApply(){
  const L=P.set.look=studioNormalize(P.set.look),demo=$('#studioDemo');
  for(const el of [DE,demo]){
   if(!el)continue;
-  const attrs={studioFelt:L.texture,studioRail:L.railMaterial,studioLight:L.lighting,studioRoom:L.room,studioChips:L.chipStyle,studioEquipment:L.equipment,studioMetal:L.metal,studioFont:L.font,studioMark:L.mark,studioButtons:L.buttons,studioMotion:String(L.motion),studioStitch:String(L.stitch),deck:L.deck};
+  const attrs={studioFelt:L.texture,studioRail:L.railMaterial,studioLight:L.lighting,studioRoom:L.room,studioChips:L.chipStyle,studioChipEdge:L.chipEdge,studioCardEdge:L.cardEdge,studioEquipment:L.equipment,studioMetal:L.metal,studioFont:L.font,studioMark:L.mark,studioButtons:L.buttons,studioMotion:String(L.motion),studioStitch:String(L.stitch),deck:L.deck};
   for(const [k,v] of Object.entries(attrs))el.dataset[k]=v;
-  el.dataset.studioActive=String(L.texture!=='baize'||L.railMaterial!=='wood'||L.lighting!=='off'||L.room!=='classic'||L.stitch);
-  const vars={'--felt':L.felt,'--rail':L.rail,'--trim':L.trim,'--studio-light-paint':L.lightColor+studioAlpha(L.intensity/100*.37),'--studio-glow-paint':L.lightColor+studioAlpha(L.intensity/100*.65),'--studio-glow-size':Math.round(5+L.intensity*.47)+'px','--studio-edge':L.lighting==='edge'||L.lighting==='orbit'?L.lightColor+studioAlpha(.35+L.intensity/100*.55):L.trim+'77','--studio-stitch-color':L.stitchColor,'--cback':'url('+BACKS[L.back]+')'};
+  el.dataset.studioActive=String(L.texture!=='baize'||L.railMaterial!=='wood'||L.lighting!=='off'||L.room!=='classic'||L.stitch||studioLuminance(L.felt)>.20);
+  const vars={'--felt':L.felt,'--rail':L.rail,'--trim':L.trim,'--studio-felt-safe':studioSafeFelt(L.felt),'--studio-print-color':studioPrintColor(L.trim,studioSafeFelt(L.felt)),'--studio-button-ink':studioContrast(L.trim),'--studio-light-paint':L.lightColor+studioAlpha(L.intensity/100*.37),'--studio-glow-paint':L.lightColor+studioAlpha(L.intensity/100*.65),'--studio-glow-size':Math.round(5+L.intensity*.47)+'px','--studio-edge':L.intensity>0&&(L.lighting==='edge'||L.lighting==='orbit')?L.lightColor+studioAlpha(L.intensity/100*.9):L.trim+'77','--studio-stitch-color':L.stitchColor,'--cback':'url('+BACKS[L.back]+')'};
   for(const d of STUDIO_DEN){vars['--studio-c'+d]=L.chipColors[d];vars['--studio-t'+d]=studioContrast(L.chipColors[d])}
   for(const [k,v] of Object.entries(vars))el.style.setProperty(k,v);
  }
@@ -3910,6 +3962,7 @@ function studioApply(){
  $('#studioPrintMark').textContent=(STUDIO_MARK[L.mark]?STUDIO_MARK[L.mark]+'  ·  ':'')+'BLACKJACK';
  const theme=STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
  $('#studioActive').textContent=theme;$('#hStudioCurrent').textContent=theme;
+ const art=STUDIO_ART[L.theme];for(const el of [$('#hStudio'),$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
  $('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  $('#studioIntensity').textContent=L.intensity+'%';
 }
@@ -3937,15 +3990,15 @@ function studioRefresh(){
  $$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioPreset===L.theme)));
  $('#studioIntensity').textContent=L.intensity+'%';studioLibrary();
 }
-function studioChange(k,v,refresh=true){P.set.look[k]=v;P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail')$$('#swRail .swb').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(k==='trim')$$('#swTrim .swb').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}save()}
+function studioChange(k,v,refresh=true){P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail')$$('#swRail .swb').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(k==='trim')$$('#swTrim .swb').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}save()}
 function studioPreset(key){P.set.look=studioThemeLook(key);applyLook();drawSwatches();save()}
 function studioRoundCue(){
- const L=P.set.look;if(!L.reaction||L.lighting==='off'||reduced||!$('#home').hidden||!$('#train').hidden||!$('#studioAura').animate)return;
+ const L=P.set.look;if(!L.reaction||L.lighting==='off'||L.intensity===0||reduced||!$('#home').hidden||!$('#train').hidden||!$('#studioAura').animate)return;
  $('#studioAura').animate([{opacity:0},{opacity:.48,offset:.38},{opacity:0}],{duration:1600,easing:'ease-in-out'});
 }
 function studioInit(){
  $('#studioCardA').innerHTML=cardEl({r:'A',s:'S'}).querySelector('.front').innerHTML;$('#studioCardB').innerHTML=cardEl({r:'K',s:'H'}).querySelector('.front').innerHTML;
- $('#studioThemesGrid').innerHTML=STUDIO_THEMES.map(([key,label,desc,mark])=>{const L=studioThemeLook(key);return '<button type="button" class="studio-theme" data-studio-preset="'+key+'" aria-pressed="false" style="--theme-felt:'+L.felt+';--theme-rail:'+L.rail+';--theme-trim:'+L.trim+';--theme-light:'+L.lightColor+'80"><span class="theme-art" aria-hidden="true"><i>'+mark+'</i></span><b>'+label+'</b><small>'+desc+'</small></button>'}).join('');
+ $('#studioThemesGrid').innerHTML=STUDIO_THEMES.map(([key,label,desc,mark])=>{const L=studioThemeLook(key),art=STUDIO_ART[key];return '<button type="button" class="studio-theme'+(art?' has-scene':'')+'" data-studio-preset="'+key+'" aria-pressed="false" style="--theme-felt:'+L.felt+';--theme-rail:'+L.rail+';--theme-trim:'+L.trim+';--theme-light:'+L.lightColor+'80'+(art?';--studio-art-pos:'+art:'')+'"><span class="theme-art" aria-hidden="true"><i>'+mark+'</i></span><b>'+label+'</b><small>'+desc+'</small></button>'}).join('');
  $('#studioThemesGrid').addEventListener('click',e=>{const b=e.target.closest('[data-studio-preset]');if(b)studioPreset(b.dataset.studioPreset)});
  $('#studioChipColors').innerHTML=STUDIO_DEN.map(d=>'<label>$'+d.toLocaleString('en-US')+'<input type="color" data-studio-den="'+d+'" aria-label="'+d+' dollar chip color"></label>').join('');
  $$('[data-studio]').forEach(el=>{
