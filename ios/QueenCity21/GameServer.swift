@@ -90,7 +90,7 @@ private final class GameFiles {
         let root = directory.resolvingSymlinksInPath().standardizedFileURL
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
         var allowed = [String: URL]()
-        for folder in ["", "img", "cards", "snd", "fonts", "vendor"] {
+        for folder in ["", "img", "img/worlds", "cards", "snd", "fonts", "vendor"] {
             let base = folder.isEmpty ? root : root.appendingPathComponent(folder)
             guard base.resolvingSymlinksInPath().standardizedFileURL.path == base.path else { continue }
             let entries = (try? manager.contentsOfDirectory(at: base, includingPropertiesForKeys: Array(keys),
