@@ -56,11 +56,15 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page.wait_for_timeout(800)
         self.assertTrue([u for _, u in seen if "/snd/" in u])
 
-    def test_first_launch_says_hand_sharing_is_on_once(self):
+    def test_hand_sharing_is_in_settings_and_on_by_default(self):
         page, _ = self.open()
         note = page.locator("#homeShare")
-        self.assertTrue(note.is_visible())
+        self.assertFalse(note.is_visible())
         page.locator("#hPlay").click()
+        page.locator("#bMenu").click()
+        page.locator('[data-open="m-set"]').click()
+        self.assertTrue(page.locator("#oShareHands").is_visible())
+        self.assertTrue(page.locator("#oShareHands").is_checked())
         page.reload()
         self.assertTrue(page.locator("#hPlay").is_visible())
         self.assertFalse(note.is_visible())
@@ -109,7 +113,7 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page.goto(base)
         # Automated browsers skip the helper on purpose, so register it here the way the game does.
         page.evaluate("navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)")
-        page.wait_for_function("navigator.serviceWorker.controller || caches.has('qc21-shell-v1')")
+        page.wait_for_function("!!navigator.serviceWorker.controller")
         page.reload()
         page.wait_for_function("!!navigator.serviceWorker.controller")
         page.wait_for_timeout(500)
@@ -117,6 +121,17 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page.reload()
         self.assertTrue(page.evaluate("!!window.__bj && document.querySelector('#diag').textContent.includes('Queen City 21')"))
         self.assertTrue(page.locator("#hPlay").is_visible())
+        # The 3D scene is loaded on demand, so its code must be available even
+        # when the first visit to the table happens after losing the connection.
+        assets = page.evaluate("""async () => Promise.all(
+            ['table-scene.js', 'table-scene.css', 'vendor/three.module.min.js'].map(async path => {
+                const response = await fetch(path);
+                return {path, ok: response.ok, bytes: (await response.text()).length};
+            })
+        )""")
+        for asset in assets:
+            self.assertTrue(asset["ok"], asset)
+            self.assertGreater(asset["bytes"], 100, asset)
 
 
 if __name__ == "__main__":

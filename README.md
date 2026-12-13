@@ -6,12 +6,13 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 - Lucky Lucky, Buster Blackjack and TriLux opening wagers, with an optional post-deal EZ Bust offer in Settings
 - Play with friends: one phone hosts a table and friends join with a six-character code or an invite link
 - Training room: dealer-led lessons, a basic strategy drill, a Hi-Lo card counting drill and a strategy chart
-- Customizable felt, rail, card backs and table name
+- A cinematic 3D table with physical rails, chip stacks, shoe and discard holder
+- Table Studio with a live 3D preview, 11 presets, saved designs, customizable materials, lights, chips and cards
 - Portrait and landscape layouts
 
 Each player's bankroll, stats and settings are saved in their own browser.
 
-The **Share anonymous hand data** switch in **Menu → Settings** is on by default, and the lobby says so (with a link to the switch) until the player has seen it once. A device switched off stays off. When on, each completed round (table rules, cards, decisions, wagers and results, linked by a random installation ID) goes to the game's own table service. After a connection loss the game retries queued rounds. Turning the switch off clears unsent rounds.
+The **Share anonymous hand data** switch in **Menu → Settings** is on by default. This preference lives in Settings and does not occupy the home screen. A device switched off stays off. When on, each completed round (table rules, cards, decisions, wagers and results, linked by a random installation ID) goes to the game's own table service. After a connection loss the game retries queued rounds. Turning the switch off clears unsent rounds.
 
 Added to the Home Screen, the web game also opens without a signal for solo play: a small offline helper (`sw.js`) keeps a copy of the page, pictures, sounds and the two bundled typefaces (Cinzel and Inter, SIL Open Font License, in `fonts/`). The page itself always comes from the network when there is one.
 
@@ -21,7 +22,16 @@ Shared tables and hand sharing both run on the game's own table service in [work
 
 The iPhone app bundles the table for offline solo play and can show your hand in the Dynamic Island with sound turned off. It keeps its own bankroll and history. [Build and install the iPhone app](ios/README.md).
 
+## Cinematic table and releases
+
+The locally bundled Three.js renderer supplies the table and dealer equipment. Cards, wagers, controls and accessible labels remain in the game DOM. Rendering follows the current inventory and appearance; it cannot deal cards or change bankrolls. It redraws on changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. **Table Studio → Your seat at the table** switches between Cinematic 3D and Classic overhead without resetting play.
+
+After changing the page or scene assets, run `python scripts/stamp_build.py`. This fingerprints the scene dependencies and refreshes the existing HTML build marker, so the between-hands updater also detects a change confined to external scene code or styles.
+
+The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `sw.js`, `table-scene.js`, `table-scene.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the scene files and vendor directory.
+
 ## Credits
 
 - Card faces: Vector Playing Cards by Byron Knoll (public domain)
 - Card, chip and shuffle sounds: Casino Audio by Kenney (CC0)
+- 3D renderer: Three.js r170 (MIT; license in `vendor/three-LICENSE.txt`)

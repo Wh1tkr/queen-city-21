@@ -18,6 +18,9 @@
 		A52DB88CA278BE571C73884B /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0614A46E4C52ABB7AE1D8D32 /* WebKit.framework */; };
 		A1C8D5816B085E80FA26291D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CF04BCA0BECDE4283DC12BB /* Assets.xcassets */; };
 		BFBB862BCAD65A13D1C1C55A /* index.html in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 62D4E5E5592AEDAAC4F1C5F4 /* index.html */; };
+		B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = A218C71A431D4357B932B826 /* table-scene.js */; };
+		BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */ = {isa = PBXBuildFile; fileRef = ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */; };
+		AC5D05611E8046EB99CB3B45 /* vendor in Copy Web Game */ = {isa = PBXBuildFile; fileRef = A0090B25C7F94F4B82EAC6C7 /* vendor */; };
 		F44AA1B8FE68B66A28963FDB /* cards in Copy Web Game */ = {isa = PBXBuildFile; fileRef = CCD670E7AA61E4EE091D714A /* cards */; };
 		A06B25A9D5AC9FE83FDA18E9 /* img in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 6DAACFEC7EE9FC5195463710 /* img */; };
 		A9BB8CD45DED8E13E2245AE4 /* snd in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 7F57513D52F42BAA5BFEB83B /* snd */; };
@@ -69,6 +72,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				BFBB862BCAD65A13D1C1C55A /* index.html in Copy Web Game */,
+				B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */,
+				BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */,
+				AC5D05611E8046EB99CB3B45 /* vendor in Copy Web Game */,
 				F44AA1B8FE68B66A28963FDB /* cards in Copy Web Game */,
 				A06B25A9D5AC9FE83FDA18E9 /* img in Copy Web Game */,
 				A9BB8CD45DED8E13E2245AE4 /* snd in Copy Web Game */,
@@ -112,6 +118,9 @@
 		755F3A06BE1D21659CE86DE0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		52D90F172B9C6466B77FB138 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		62D4E5E5592AEDAAC4F1C5F4 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		A218C71A431D4357B932B826 /* table-scene.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "table-scene.js"; sourceTree = "<group>"; };
+		ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "table-scene.css"; sourceTree = "<group>"; };
+		A0090B25C7F94F4B82EAC6C7 /* vendor */ = {isa = PBXFileReference; lastKnownFileType = folder; path = vendor; sourceTree = "<group>"; };
 		CCD670E7AA61E4EE091D714A /* cards */ = {isa = PBXFileReference; lastKnownFileType = folder; path = cards; sourceTree = "<group>"; };
 		6DAACFEC7EE9FC5195463710 /* img */ = {isa = PBXFileReference; lastKnownFileType = folder; path = img; sourceTree = "<group>"; };
 		7F57513D52F42BAA5BFEB83B /* snd */ = {isa = PBXFileReference; lastKnownFileType = folder; path = snd; sourceTree = "<group>"; };
@@ -207,6 +216,9 @@
 			isa = PBXGroup;
 			children = (
 				62D4E5E5592AEDAAC4F1C5F4 /* index.html */,
+				A218C71A431D4357B932B826 /* table-scene.js */,
+				ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */,
+				A0090B25C7F94F4B82EAC6C7 /* vendor */,
 				CCD670E7AA61E4EE091D714A /* cards */,
 				6DAACFEC7EE9FC5195463710 /* img */,
 				7F57513D52F42BAA5BFEB83B /* snd */,
