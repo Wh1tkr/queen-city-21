@@ -1,12 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T21:36:29Z (UTC)
+**Status snapshot:** 2026-12-13T21:43:45Z (UTC)
 **Active feature:** SAVE-001 — reliable saves and deliberate input\
 **Implementation owner:** ChatGPT, current save-reliability session\
 **Implementation branch:** `codex/desktop-session-safety` — available on GitHub\
-**Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `9a56d337cb69a2ba0dfaea2852d347774c552ed5`
+**Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `19e6cdd714377ceea8a50925ae184d48f663a31f`
 **Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
-**Latest update:** 2026-12-13T21:36:29Z
+**Latest update:** 2026-12-13T21:43:45Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -29,7 +29,7 @@ These supporting tasks belong to one feature release. They do not authorize star
 
 ### Implementation state
 
-- Review checkpoint: `9a56d337cb69a2ba0dfaea2852d347774c552ed5` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. The runtime is unchanged from `094cdd7`.
+- Review checkpoint: `19e6cdd714377ceea8a50925ae184d48f663a31f` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. The runtime is unchanged from `094cdd7`.
 - Candidate build: `1babd499d3c6`; final dependency versions and stamp idempotence passed.
 - The implementation adds cooperative tab ownership, guarded saves and actions, and a canonical checkpoint in `qc21-save-v1` containing version, revision, profile, table, and history.
 - The existing profile/table/history storage keys are compatibility mirrors; they must not override a newer canonical checkpoint.
@@ -37,6 +37,7 @@ These supporting tasks belong to one feature release. They do not authorize star
 - Offline caching, content fingerprints, native resources, and CI coverage have been prepared for the session guard.
 - CI now runs independent worlds, core, shared/service and two session-browser groups. `scripts/run_browser_tests.py` verifies that all 96 WebKit methods remain assigned exactly once; the same 12 session methods also run in Chromium.
 - The fixture follow-up is committed: wait for initialized game state after asynchronous startup, an actual completed history entry, and the old tab's passive replacement document after handoff. Gameplay assertions and existing operation limits are preserved. Current main handoff instructions were also merged into the review branch.
+- The latest test-only follow-up adds bounded two-tab failure snapshots and Web Lock lifecycle observation. All 55 session assertions and 28 existing waits/timeout calls are unchanged. It is diagnostic evidence collection, not a claimed fix for the remaining Chromium timeout.
 - **The implementation is published for review but is not merged into main or deployed to the live game.**
 
 ### Completed checks and remaining evidence
@@ -52,7 +53,8 @@ These supporting tasks belong to one feature release. They do not authorize star
 | Focused WebKit session/recovery CI | Latest `9a56d33` job passed all 12 tests in 74.992 seconds; [job result](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093/job/151246318012) |
 | Backend API tests | 7 passed on the original candidate workflow |
 | Chromium session CI | Latest `9a56d33`: 11 passed, one initial-deal takeover timed out waiting for the receiving tab to become active and initialized. This is an unresolved release gate; [failed job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093/job/151246318461) |
-| Broader browser CI | [Latest parallel workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093) running on `9a56d33`; inspect completed results before claiming full compatibility |
+| Core/platform CI | Latest completed `9a56d33` group passed all 37 tests in 723.128 seconds |
+| Broader browser CI | [Latest diagnostic workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49167773471) running on `19e6cdd`; prior worlds group has only baseline Christmas/rotated-camera failures; prior shared group still under review |
 | Native iPhone build, launch, wager and Live Activity | Passed on unchanged runtime commit `094cdd7` in [attempt 2](https://github.com/Wh1tkr/queen-city-21/actions/runs/49162124172/attempts/2); first attempt's initial-document timeout remains recorded |
 | Public deployment of SAVE-001 | Not performed |
 
@@ -75,7 +77,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** diagnose the Chromium initial-deal transfer timeout using both tabs' guard state, ownership records and navigation events; do not increase waits without evidence. Review the remaining `9a56d33` group results and record the release decision. Keep the review branch separate from the live game until those checks and the publication step are complete.
+**Next action:** inspect the Chromium160 result on `19e6cdd` and its bounded failure report if it fails. Distinguish a guard transfer timeout, blocked save, lost ownership or missed observation using the captured evidence; do not increase waits without evidence. Record remaining group results and the release decision. Keep the review branch separate from the live game until those checks and the publication step are complete.
 
 ## Agreed roadmap
 
@@ -94,6 +96,8 @@ Testing applies to each release. Phase 6 is not a reason to postpone verificatio
 
 - **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign; no improved visual result is claimed yet.
+
+A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
 These requests remain in the ordered roadmap while SAVE-001's release gate is investigated.
 
