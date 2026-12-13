@@ -48,7 +48,10 @@ html.cinematic #app #table .tray{top:calc(var(--it) + clamp(88px,14vh,135px));sc
 html.cinematic #app #table #discard{left:calc(var(--il) + 30px)}
 html.cinematic #app #table #shoe{right:calc(var(--ir) + 30px)}
 html.cinematic #app #table .equipment-captions{position:absolute;top:5px;left:0;width:100%;margin:0;padding:0 8px;color:#d0d9cda6;font-size:9px;letter-spacing:.03em;z-index:3}
-html.cinematic.scene3d:not(.land) #app #table .equipment-captions{top:30px}
+/* Clear the loose stacks as the dealer row moves up during play. */
+html.cinematic.scene3d:not(.land) #app #table .equipment-captions{top:calc(var(--vh,100dvh)*.05 + 5px);color:#d0d9cdde}
+html.cinematic.scene3d:not(.land)[data-g=bet] #app #table .equipment-captions{top:calc(var(--vh,100dvh)*.04 + 5px)}
+html.cinematic.scene3d.shortm:not(.land):not([data-g=bet]) #app #table .equipment-captions{top:calc(var(--vh,100dvh)*.09 + 5px)}
 html.cinematic.scene3d #table #tray .tray-photo,html.cinematic.scene3d #table #tray::before,html.cinematic.scene3d #table #tray::after{display:none}
 html.cinematic.scene3d #table .tray .rot{opacity:0}
 html.cinematic #app #table .dz>.hand{margin-top:14px;margin-bottom:10px}

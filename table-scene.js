@@ -34,8 +34,8 @@
     const [c, x] = canvas(256), noise = rng(kind === 'leather' ? 103 : 41), leather = kind === 'leather';
     x.fillStyle = leather ? '#999999' : '#b8b8b8'; x.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 19000; i++) {
-      const b = Math.floor(125 + noise() * 95); x.fillStyle = `rgba(${b},${b},${b},${leather ? .4 : .22})`;
-      x.fillRect(noise() * 256, noise() * 256, leather ? 1.8 : .8, leather ? 1.5 : 2.2);
+      const b = Math.floor(125 + noise() * 95); x.fillStyle = `rgba(${b},${b},${b},${leather ? .4 : kind === 'baize' ? .78 : .22})`;
+      x.fillRect(noise() * 256, noise() * 256, leather ? 1.8 : kind === 'baize' ? 1.4 : .8, leather ? 1.5 : 2.2);
     }
     if(kind==='linen'){
       for(let i=0;i<256;i+=3){x.fillStyle=i%6?'#ffffff0b':'#0000000c';x.fillRect(i,0,1,256);x.fillRect(0,i,256,1);}
@@ -51,7 +51,7 @@
     }else if(kind==='marble'){
       x.strokeStyle='#f8f8f81b';for(let line=0;line<9;line++){x.lineWidth=line%3===0?3:1;x.beginPath();for(let i=0;i<=256;i+=4){const y=line*34+Math.sin(i/36+line)*18+Math.sin(i/13)*3;i?x.lineTo(i,y):x.moveTo(i,y);}x.stroke();}
     }
-    return texture(c, leather ? [8, 2] : ['diamond','hex','topography','marble'].includes(kind) ? [3,3] : [12,12]);
+    return texture(c, leather ? [8, 2] : ['diamond','hex','topography','marble'].includes(kind) ? [3,3] : kind==='baize' ? [4,4] : [12,12]);
   }
   function carbon(){
     const [c,x]=canvas(128);x.fillStyle='#767a7d';x.fillRect(0,0,128,128);
@@ -195,7 +195,7 @@
     const hemisphere=new THREE.HemisphereLight('#c4dbe3','#12201d',1.2);scene.add(hemisphere);
     key=new THREE.DirectionalLight('#ffe8bd',3.1);key.position.set(-6,13,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.camera.near=1;key.shadow.camera.far=32;key.shadow.normalBias=.035;key.shadow.bias=-.0002;key.shadow.radius=3;scene.add(key);
     rim=new THREE.DirectionalLight('#a2cbd9',1.7);rim.position.set(7,6,-8);scene.add(rim);
-    glow=new THREE.PointLight('#e7b768',15,15,2);glow.position.set(0,5,-4);scene.add(glow);
+    glow=new THREE.PointLight('#e7b768',15,15,2);glow.position.set(-1.3,3.3,-.8);scene.add(glow);
     const fill=new THREE.DirectionalLight('#d2e4e1',.65);fill.position.set(0,4,9);scene.add(fill);
   }
   function paint() {
@@ -249,7 +249,7 @@
       railMat.needsUpdate=true;
       const trim=cleanColor(L.trim,'#ecd28e');trimMat.color.set(trim).lerp(new THREE.Color('#b59f7a'),.24);edgeMat.color.set(trim);edgeMat.emissive.set(cleanColor(L.lightColor,trim));
       const strength=Math.max(0,Math.min(100,+L.intensity||35))/100;edgeMat.emissiveIntensity=L.lighting==='off'?.15:.18+strength*.8;
-      glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=10+strength*11;
+      glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=28+strength*36;
       rim.color.set(['aurora','ocean','midnight'].includes(L.room)?cleanColor(L.lightColor,'#a2cbd9'):'#a2cbd9');
       stitchLines.visible=!!L.stitch;stitchLines.material.color.set(cleanColor(L.stitchColor,'#a98c5c'));
       const nextRoom=(L.room||'classic')+'|'+cleanColor(L.lightColor,'#e7b96e');if(nextRoom!==roomKey){roomTexture.dispose();resources.delete(roomTexture);scene.background=roomTexture=roomMap(cleanColor(L.lightColor,'#e7b96e'));roomKey=nextRoom;}
