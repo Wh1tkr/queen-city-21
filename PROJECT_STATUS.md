@@ -1,11 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T20:45:33Z (UTC)
-**Active feature:** SAVE-001 — reliable saves and deliberate input  
-**Implementation owner:** ChatGPT, current save-reliability session  
-**Implementation branch:** `codex/desktop-session-safety` — local working branch at this snapshot  
-**Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded  
-**Latest update:** 2026-12-13T20:45:33Z
+**Status snapshot:** 2026-12-13T21:24:03Z (UTC)
+**Active feature:** SAVE-001 — reliable saves and deliberate input\
+**Implementation owner:** ChatGPT, current save-reliability session\
+**Implementation branch:** `codex/desktop-session-safety` — available on GitHub\
+**Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `a6f2930e10adf2b1d3a229dfe97a83ffecf583dc`
+**Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
+**Latest update:** 2026-12-13T21:24:03Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -22,37 +23,45 @@ The confirmed defect: in an isolated browser test, an older tab's settings write
 | Save and session behavior | ChatGPT implementation owner: `session-guard.js`, `index.html` |
 | Regression checks | Coordinated test work in `tests/`, including session ownership, atomic save storage, and existing save fixtures |
 | Release packaging | Coordinated work in `sw.js`, `scripts/stamp_build.py`, `.github/workflows/`, native resource configuration, and test documentation |
-| Shared handoff documentation | Supporting task DOCS-001, ChatGPT, `codex/shared-agent-handoff`: this file, AGENTS.md, CLAUDE.md, WORK_LOG, and a README entry link |
+| Shared handoff documentation | DOCS-001 established on main in [PR #28](https://github.com/Wh1tkr/queen-city-21/pull/28), merge `14b16cf`; update these records as SAVE-001 progresses |
 
 These supporting tasks belong to one feature release. They do not authorize starting the queued features.
 
 ### Implementation state
 
-- Earlier local checkpoint: `449493e` on `codex/desktop-session-safety`.
-- Additional working changes are **uncommitted** at this snapshot.
-- Current work adds cooperative tab ownership, guarded saves and actions, and a canonical checkpoint in `qc21-save-v1` containing version, revision, profile, table, and history.
+- Review checkpoint: `a6f2930e10adf2b1d3a229dfe97a83ffecf583dc` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. The runtime is unchanged from `094cdd7`.
+- Candidate build: `1babd499d3c6`; final dependency versions and stamp idempotence passed.
+- The implementation adds cooperative tab ownership, guarded saves and actions, and a canonical checkpoint in `qc21-save-v1` containing version, revision, profile, table, and history.
 - The existing profile/table/history storage keys are compatibility mirrors; they must not override a newer canonical checkpoint.
-- Existing deterministic test fixtures are being maintained to edit the canonical checkpoint as well as its mirrors.
+- Existing deterministic test fixtures edit the canonical checkpoint as well as its mirrors.
 - Offline caching, content fingerprints, native resources, and CI coverage have been prepared for the session guard.
-- **These changes are not merged or published.** Local-only commit references may not be available from GitHub.
+- CI now runs independent worlds, core, shared/service and two session-browser groups. `scripts/run_browser_tests.py` verifies that all 96 WebKit methods remain assigned exactly once; the same 12 session methods also run in Chromium.
+- A narrow test-fixture update is in progress: wait for initialized game state after asynchronous startup and for an actual history entry rather than the presence of an empty history key. Preserve every gameplay assertion.
+- **The implementation is published for review but is not merged into main or deployed to the live game.**
 
 ### Completed checks and remaining evidence
 
 | Check | Latest known result |
 | --- | --- |
-| Node save-store tests | 11 passed in the current implementation session |
+| Node save-store tests | 13 passed in the current implementation session |
 | Node session-guard tests | 12 passed in the current implementation session |
-| Packaging syntax/configuration checks | Passed; isolated build-stamp run was idempotent; native resource references checked |
+| Packaging syntax/configuration checks | Passed; final source build stamp was idempotent; native resource references checked |
 | Existing fixture maintenance | Ten post-launch mutation blocks adapted; Python and callback JavaScript syntax checks passed |
-| Full real-browser session/recovery suite | Pending; do not report it as passed |
-| Native build and new remote CI runs | Pending |
+| Focused Chromium session/recovery suite | 12 passed, 0 failed, 0 skipped; 382.707 seconds |
+| Malformed-profile browser reproduction | Passed after validation fix: original saved bytes preserved, play blocked, no profile reset |
+| Focused WebKit session/recovery CI | Standalone job passed all 12 tests in 98.094 seconds on `a6f2930`; [job result](https://github.com/Wh1tkr/queen-city-21/actions/runs/49165412645/job/151243672125) |
+| Backend API tests | 7 passed on the original candidate workflow |
+| Broader browser CI | [Parallel workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49165412645) running; full worlds/core/shared results and dedicated Chromium result still pending at this snapshot |
+| Native iPhone build, launch, wager and Live Activity | Passed on unchanged runtime commit `094cdd7` in [attempt 2](https://github.com/Wh1tkr/queen-city-21/actions/runs/49162124172/attempts/2); first attempt's initial-document timeout remains recorded |
 | Public deployment of SAVE-001 | Not performed |
 
 Refresh this table with the final commands, commit, browser, and results before the release is presented as verified. Earlier interrupted browser runs do not count as passes.
 
-Latest completed logic command: `node --test tests/session-guard.test.cjs tests/save-store.test.cjs` — **23 passed, 0 failed**. The focused browser checks use isolated saves in Original 2D with WebGL disabled; they do not establish 3D performance or physical-device behavior.
+Latest completed logic command: `node --test tests/session-guard.test.cjs tests/save-store.test.cjs` — **25 passed, 0 failed**. The local browser suite ran `python -u tests/test_session_safety.py -v` with a separately installed Chromium executable and a 480-second outer timeout. Its isolated saves use Original 2D with WebGL disabled; these checks do not establish 3D performance, Windows Edge behavior, or physical-device behavior. Remote CI verifies the pinned review commit.
 
 Known limitation under review: if Web Locks are unavailable and a tab is killed without cleanup, its storage-only ownership record can leave the game blocked. The fallback deliberately does not force a takeover that could race an unfinished save. Do not describe this fallback as complete crash recovery.
+
+The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49162124204) and [unchanged-baseline workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49161745646) reached the 30-minute job limit. Neither was a complete browser-suite pass. Both emitted some interface-test failures before cancellation; the parallel groups are intended to produce complete failure traces and preserve all coverage, not suppress those failures.
 
 ### Acceptance criteria
 
@@ -65,7 +74,7 @@ Known limitation under review: if Web Locks are unavailable and a tab is killed 
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** finish the actual two-tab and interrupted-hand browser checks against the current canonical-save implementation, resolve failures, then complete relevant mobile/shared-table regressions and final packaging/build stamping.
+**Next action:** complete the narrow readiness/history fixture maintenance, inspect the full parallel-group results, distinguish existing failures from SAVE-001 regressions using evidence, and record the release decision. Keep the review branch separate from the live game until those checks and the publication step are complete.
 
 ## Agreed roadmap
 
@@ -100,9 +109,9 @@ These are local-only references from the earlier session, not public releases. D
 
 ## Repository and publication evidence
 
-- Inspected `origin/main` baseline for this handoff: `e94440faf8d97cd8aad8545b2c0f19f6add1812d`.
+- Original runtime baseline: `e94440faf8d97cd8aad8545b2c0f19f6add1812d`. The coordination documents were merged onto it as `14b16cf9ce375fb2878d7eb54d5da344dc0a53a3`.
 - Earlier live-review baseline: build `806a6c998317`; recheck before making any current live-build claim.
-- GitHub was rechecked at this snapshot: public repository, `main` at the baseline above, no open pull requests. Refresh these facts before new edits or publication.
-- An earlier branch-publication attempt was rejected by automatic approval review. No publication occurred from that attempt. The current work is implementation and verification; apply the user's current authorization when preparing a concrete release.
+- GitHub was rechecked for publication: public repository; PR #28 merged, PR #29 open as a draft. Refresh refs and open pull requests before new edits or publication.
+- An earlier graphics-branch publication attempt was rejected by automatic approval review; that draft remains held. The shared documentation and SAVE-001 review branch above were subsequently published within their current scope. Neither is evidence of a live-game deployment.
 
 Use [docs/WORK_LOG.md](docs/WORK_LOG.md) for the decision and checkpoint history. Keep this file concise and current.

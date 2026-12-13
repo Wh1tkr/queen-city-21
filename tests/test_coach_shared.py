@@ -3,7 +3,7 @@ import unittest
 from playwright.sync_api import sync_playwright
 
 from test_multiplayer_relay import BLOCK_PEER, relay_players
-from test_table import serve_checkout
+from test_table import serve_checkout, wait_for_game
 
 
 # Play every decision wrong on purpose (by the basic-strategy chart), so the
@@ -113,6 +113,7 @@ class SharedTableCoachTests(unittest.TestCase):
             page.add_init_script(BLOCK_PEER)
             page.route('**/*', serve_checkout)
             page.goto('https://table.test')
+            wait_for_game(page)
             page.evaluate('__bj.P.set.speed = 4; __bj.P.set.coach = true; __bj.P.set.sig = false')
             page.locator('#hPlay').click()
             for _ in range(3):

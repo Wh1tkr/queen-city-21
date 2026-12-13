@@ -68,6 +68,9 @@ class SessionSafetyTests(unittest.TestCase):
         expect(second.locator("#sessionContinue")).to_be_visible()
         second.locator("#sessionContinue").click()
         self.ready(second)
+        # Losing ownership reloads the old tab to stop its in-flight animations.
+        # Wait for the replacement document before checking its banner.
+        first.wait_for_function("window.QC21Session?.state === 'passive'", polling=100)
         expect(first.locator("#sessionContinue")).to_be_visible()
 
     def assert_one_finished_round(self, page, bank=1025):

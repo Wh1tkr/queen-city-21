@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
-from test_table import ORIGIN, ROOT, serve_checkout
+from test_table import ORIGIN, ROOT, serve_checkout, wait_for_game
 
 
 def update_probe(url):
@@ -119,6 +119,7 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page.wait_for_timeout(500)
         context.set_offline(True)
         page.reload()
+        wait_for_game(page)
         self.assertTrue(page.evaluate("!!window.__bj && document.querySelector('#diag').textContent.includes('Queen City 21')"))
         self.assertTrue(page.locator("#hPlay").is_visible())
         # Session ownership is required at boot; the 3D scene is loaded on

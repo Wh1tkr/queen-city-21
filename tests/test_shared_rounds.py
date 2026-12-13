@@ -195,7 +195,7 @@ class SharedRoundTests(unittest.TestCase):
         host.locator('#bDeal').click()
         guest.locator('#acts [data-a="double"]').click()
         host.locator('#acts [data-a="stand"]').click()
-        guest.wait_for_function("localStorage.getItem('qc21-history-v1') !== null")
+        guest.wait_for_function("JSON.parse(localStorage.getItem('qc21-history-v1') || '[]').length === 1")
         entry = guest.evaluate("JSON.parse(localStorage.getItem('qc21-history-v1'))[0]")
         self.assertEqual([d['action'] for d in entry['decisions']], ['double'])
         self.assertEqual(entry['risk'], 2000)

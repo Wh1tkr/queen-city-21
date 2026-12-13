@@ -22,6 +22,11 @@ def serve_checkout(route):
         route.fulfill(status=404)
 
 
+def wait_for_game(page):
+    """Wait for asynchronous session ownership and game initialization."""
+    page.wait_for_function("!!window.__bj && window.QC21Session?.state === 'active'")
+
+
 def edit_saved_game(page, change_js, arg=None):
     """Change a reload fixture in the canonical save and its compatibility mirrors.
 
@@ -415,6 +420,7 @@ class TableTests(unittest.TestCase):
         # The back can still be changed on its own.
         self.page.locator('#swBack [data-v="blue"]').click()
         self.page.reload()
+        wait_for_game(self.page)
         self.assertEqual(self.page.evaluate("document.documentElement.dataset.deck"), "modern")
         self.assertEqual(self.saved("bj-cincy")["set"]["look"]["back"], "blue")
         self.page.locator("#hPlay").click()

@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import sync_playwright
 
-from test_table import ORIGIN, ROOT, serve_checkout
+from test_table import ORIGIN, ROOT, serve_checkout, wait_for_game
 
 
 # The game constructs its ordinary gain, compressor, sources and envelopes.
@@ -75,6 +75,7 @@ class SoundTests(unittest.TestCase):
             content_type="text/html", body=html.replace(marker, PROBE + marker, 1)))
         page.add_init_script(OFFLINE_DEVICE)
         page.goto(ORIGIN)
+        wait_for_game(page)
         return page
 
     def check_cues(self, page, variations, muted=False):
