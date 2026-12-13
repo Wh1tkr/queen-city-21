@@ -1,6 +1,6 @@
 /* Queen City 21 — physical table renderer.
  * Three.js r170 (MIT), shipped locally; no network service or game-state writes.
- * Gameplay remains in the accessible DOM. This canvas is only its physical set.
+ * The DOM owns controls and accessibility. Table pieces mirror game state.
  */
 (() => {
   'use strict';
@@ -14,7 +14,7 @@
   let key, rim, glow, stitchLines, roomKey='', frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
   let shoePile, shoeLip, discardPile, discardTop, rolls = [], looseStacks = [];
-  let state = { look: {} }, cameraRest, chipMats = [], chipTextures = [], shadowDirty = true;
+  let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
   let hidden = false, epoch = 0, lastBack='', backLoad=0, backTexture=null;
   const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
   const resources = new Set();
@@ -175,7 +175,7 @@
   function makeEquipment(){
     const lacquer=keep(new THREE.MeshPhysicalMaterial({color:'#0c1116',clearcoat:1,clearcoatRoughness:.14,metalness:.22,roughness:.26}));
     const well=material({color:'#0d0c0b',roughness:.84});
-    const brass=trimMat,tray=new THREE.Group();table.add(tray);tray.position.set(0,0,-4.18);tray.scale.set(.94,.91,.92);
+    const brass=trimMat,tray=new THREE.Group();table.add(tray);tray.position.set(0,0,-4.36);tray.scale.set(.86,.86,.89);
     pool(4.22,1.7,.03,.08,tray);
     box(4.12,.15,1.61,woodMat,tray,[0,.135,0]);
     box(4.13,.032,1.62,brass,tray,[0,.219,0]);
@@ -194,7 +194,7 @@
       }
       coins.castShadow=coins.receiveShadow=true;tray.add(coins);rolls.push(coins);
     }
-    const shoe=new THREE.Group();table.add(shoe);shoe.scale.setScalar(.91);shoe.position.set(2.95,0,-4.01);shoe.rotation.y=-.37;
+    const shoe=new THREE.Group();table.add(shoe);shoe.scale.setScalar(.84);shoe.position.set(2.68,0,-4.20);shoe.rotation.y=-.37;
     pool(1.19,2.15,0,.1,shoe);
     const stock=material({color:'#f9f2e5',map:cardStock(),roughness:.8});
     box(1.08,.16,2.04,lacquer,shoe,[0,.14,0]);box(1.09,.032,2.045,brass,shoe,[0,.226,0]);
@@ -213,7 +213,7 @@
     box(1.08,.06,.54,brass,shoe,[0,.877,-.735]);box(1.1,.08,.55,lacquer,shoe,[0,.939,-.735]);
     shoeLip=mesh(new THREE.PlaneGeometry(.815,1.15),material({color:'#ffffff',roughness:.52}),shoe);
     box(.86,.055,.08,brass,shoe,[0,.35,.92]);
-    const disc=new THREE.Group();table.add(disc);disc.scale.setScalar(.9);disc.position.set(-2.95,0,-4.06);disc.rotation.y=.32;
+    const disc=new THREE.Group();table.add(disc);disc.scale.setScalar(.81);disc.position.set(-2.68,0,-4.20);disc.rotation.y=.32;
     pool(1.34,1.71,0,.08,disc);
     box(1.26,.14,1.65,lacquer,disc,[0,.134,0]);box(1.25,.03,1.64,brass,disc,[0,.21,0]);box(1.21,.06,1.59,well,disc,[0,.255,0]);
     const glass=keep(new THREE.MeshPhysicalMaterial({color:'#a4ced2',roughness:.1,metalness:.32,transparent:true,opacity:.34,depthWrite:false,clearcoat:1}));
@@ -275,7 +275,7 @@
   }
   // Build the printed layer from the game's actual pip positions and symbols.
   // No private card identity is sampled while the dealer's card is down.
-  let shadowGeo,cardShape,cardBody,cardEdge,coinShape,backMat,plate,linen,worn,soft,observer,layoutObserver,playCamera,playing;
+  let shadowGeo,cardShape,cardBody,cardEdge,coinShape,backMat,plate,linen,worn,soft,observer,layoutObserver,playing;
   const models=new Map();
   function cardPrint(el,deck){
     const [c,x]=canvas(300,420),modern=deck==='modern',aged=deck==='worn';
@@ -301,11 +301,16 @@
         case 'g':if(!(engraving&&node.classList.contains('underprint')))Array.from(node.children).forEach(draw);break;
         case 'text':{
           const big=node.classList.contains('mdc'),ten=node.classList.contains('ten');
-          x.font=modern?'800 '+(big?120:ten?50:62)+'px system-ui':'bold '+(ten?40:50)+'px Georgia,serif';
-          x.textAlign='center';x.fillText(node.textContent,n('x'),n('y'),big?145:modern?72:51);break;
+          // A taller printed index stays readable at the shallow viewing
+          // angle without stretching the card, engraving or field pips.
+          const corner=node.classList.contains('ix');
+          x.font=modern?'800 '+(big?120:ten?50:62)+'px system-ui':'bold '+(ten?51:56)+'px Georgia,serif';
+          if(corner)x.scale(1,1.48);
+          x.textAlign='center';x.fillText(node.textContent,n('x'),corner?52:n('y'),big?145:modern?72:48);break;
         }
         case 'use':{
-          x.translate(n('x'),n('y'));x.scale(n('width')/100,n('height')/100);
+          const index=n('width')===32;
+          x.translate(n('x'),n('y')+(index?22:0));x.scale(n('width')/100,index?.42:n('height')/100);
           for(const path of document.querySelector(node.getAttribute('href')).children){
             if(path.localName==='circle'){x.beginPath();x.arc(+path.getAttribute('cx'),+path.getAttribute('cy'),+path.getAttribute('r'),0,2*Math.PI);x.fill()}
             else x.fill(new Path2D(path.getAttribute('d')));
@@ -361,48 +366,143 @@
     }else m.coin=mesh(coinShape,chipMats[k],root);
     return m;
   }
-  function syncPieces(){
-    if(state.preview||state.visible===false||!playCamera){clearModels();return false}
-    const bounds=host.getBoundingClientRect(),origin=playCamera.position;
-    const at=(x,y,h)=>{
-      const v=new THREE.Vector3((x-bounds.left)/width*2-1,1-(y-bounds.top)/height*2,.5).unproject(playCamera).sub(origin);
-      return v.multiplyScalar((h-origin.y)/v.y).add(origin);
+  // Table coordinates are independent of the lens. The dealer, split hands,
+  // shoe and bets stay put during orbit, zoom and camera toolbar changes.
+  const hud=new Set();
+  function clearHud(){
+    for(const el of hud)for(const key of ['--qc-x','--qc-y','--qc-vis'])el.style.removeProperty(key);
+    hud.clear();
+  }
+  function projectPoint(point){
+    const v=point.clone().project(camera);
+    return {x:(1+v.x)*width*.5,y:(1-v.y)*height*.5,inFront:v.z>=-1&&v.z<=1};
+  }
+  function tableLayout(){
+    const seats=[...document.querySelectorAll('#seats .seat')];
+    const guests=[...document.querySelectorAll('#srow .opp .seat')];
+    const layout=new Map(),spots=new Map();
+    // Account for the seated viewport on narrow devices, without rescaling
+    // the cards when the player changes the viewing angle or distance.
+    const span=width>height*1.12?8:Math.min(6.4,Math.max(4.2,width/height*10.7));
+    const myWidth=span*(guests.length?.64:1);
+    const hand=(el,center,z,slot,guest=false)=>{
+      if(!el)return;
+      const cards=el.querySelector('.cards');
+      if(!cards)return;
+      const dealer=cards.id==='dhand';
+      const n=cards.children.length,extra=cards.querySelector('.side')?.35:0;
+      const step=.345;
+      const size=Math.min(guest?.72:1.28,(slot-.09)/(1+step*Math.max(0,n-1)+extra));
+      layout.set(cards,{center,z,slot,size,n,step,extra,dealer,guest,el});
+      const bets=[...el.querySelectorAll('.bets .spot,.bets .sb')].filter(b=>b.offsetWidth);
+      if(!bets.length)return;
+      const pitch=Math.min(1.08,slot/bets.length);
+      bets.forEach((b,i)=>{
+        const main=b.classList.contains('spot'),x=center+(i-(bets.length-1)/2)*pitch;
+        const ring=Math.min(main?.49:.36,pitch*.445,guest?.29:.5);
+        const rz=guest?z+.97:(height<680&&width<height?2.97:3.15)-.018*x*x;
+        spots.set(b,{x,z:rz,ring,diameter:ring*1.42});
+      });
     };
-    if(exploring){
-      // Follow split hands and side bets instead of assuming a single seat.
-      const markers=new THREE.Object3D();markers.rotation.x=-Math.PI/2;rings.count=0;
-      for(const spot of document.querySelectorAll('#seats .spot,#seats .sb')){
-        const r=spot.getBoundingClientRect();
-        if(!r.width||!r.height||rings.count===48)continue;
-        const p=at(r.x+r.width*.5,r.y+r.height*.5,.06);
-        const radius=at(r.right,r.y+r.height*.5,.06).x-p.x;
-        markers.position.copy(p).multiply(playing.scale);
-        markers.scale.setScalar(radius*Math.min(1,playing.scale.x));
-        markers.updateMatrix();rings.setMatrixAt(rings.count++,markers.matrix);
-      }
-      rings.instanceMatrix.needsUpdate=true;
+    hand(document.querySelector('#dhand')?.parentElement,0,-1.63,span);
+    seats.forEach((el,i)=>hand(el,(i-(seats.length-1)/2)*myWidth/seats.length,1.26,myWidth/seats.length));
+    for(const id of ['oL','oR']){
+      const side=[...document.querySelectorAll('#'+id+' .seat')];
+      side.forEach((el,i)=>hand(el,(id==='oL'?-1:1)*(span*.405),.06+(i%2)*1.78,span*.19,true));
     }
+    return {layout,spots};
+  }
+  // Large screens scale the root; sideways mode rotates it 90° as well.
+  // Convert browser coordinates back to unscaled local table coordinates.
+  function localPoint(x,y,rect=host.getBoundingClientRect()){
+    const u=(x-rect.left)/rect.width,v=(y-rect.top)/rect.height;
+    return document.documentElement.classList.contains('rot')?[v*width,(1-u)*height]:[u*width,v*height];
+  }
+  function pinHud(layout){
+    const rect=host.getBoundingClientRect(),labels=[];
+    const occupied=new Set();
+    const pin=(el,x,y,show=true)=>{
+      if(!el)return;
+      const r=el.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const applied=getComputedStyle(el).translate.split(' ').map(parseFloat);
+      const [lx,ly]=localPoint(r.left+r.width/2,r.top+r.height/2,rect);
+      const dx=x-lx+(applied[0]||0),dy=y-ly+(applied[1]||0);
+      labels.push({el,dx,dy,show});occupied.add(el);
+    };
+    const left=width>height*1.12?Math.max(10,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--il'))||0):7;
+    const right=width-(width>height*1.12?188+left:7);
+    const top=height*(width>height*1.12?.145:.157),bottom=height*(width>height*1.12?.76:.65);
+    const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+    for(const hand of layout.values()){
+      const {center,z,slot,size,n,step,extra,el,dealer,guest}=hand;
+      if(!n)continue;
+      const mid=projectPoint(new THREE.Vector3(center,.10,z));
+      const half=size*(1+step*(n-1)+extra)*.5;
+      const corners=[];
+      for(const x of [-half,half])for(const dz of [-.7,.7])corners.push(projectPoint(new THREE.Vector3(center+x,.1,z+dz*size)));
+      const minX=Math.min(...corners.map(v=>v.x)),maxX=Math.max(...corners.map(v=>v.x)),maxY=Math.max(...corners.map(v=>v.y));
+      const total=el.querySelector('.tot'),result=el.querySelector('.res');
+      const margin=(total?.offsetWidth||30)*.5+4;
+      const beside=!guest&&slot>3.5&&maxX+margin*2<right;
+      let tx=beside?maxX+margin:mid.x,ty=beside?mid.y:maxY+5;
+      const visible=mid.inFront&&minX<right&&maxX>left&&mid.y>top-25&&mid.y<bottom+25;
+      if(!visible){
+        // Keep scores legible if a player deliberately looks away from a hand.
+        tx=(left+right)*.5+(dealer?-42:42+center*33);
+        ty=height*.34;
+      }
+      pin(total,clamp(tx,left+margin,right-margin),clamp(ty,top,bottom),visible||!guest);
+      pin(result,mid.x,mid.y,visible);
+    }
+    for(const [id,object] of [['discTxt',discardTop],['shoeTxt',shoeLip]]){
+      const el=document.getElementById(id);
+      if(!el)continue;
+      const p=projectPoint(object.parent.localToWorld(new THREE.Vector3(0,.08,1.22)));
+      const margin=el.offsetWidth*.5+4;
+      const shift=width>height*1.12?(id==='shoeTxt'?23:-23):0;
+      pin(el,clamp(p.x+shift,left+margin,right-margin),p.y+9,p.inFront&&p.x>left-20&&p.x<right+20&&p.y>top&&p.y<bottom-28);
+    }
+    for(const el of hud)if(!occupied.has(el)){
+      for(const key of ['--qc-x','--qc-y','--qc-vis'])el.style.removeProperty(key);
+      hud.delete(el);
+    }
+    for(const {el,dx,dy,show} of labels){
+      hud.add(el);
+      const set=(key,value)=>{if(el.style.getPropertyValue(key)!==value)el.style.setProperty(key,value)};
+      set('--qc-x',dx.toFixed(1)+'px');
+      set('--qc-y',dy.toFixed(1)+'px');
+      set('--qc-vis',show?'visible':'hidden');
+    }
+  }
+  function syncPieces(){
+    if(state.preview||state.visible===false){clearModels();clearHud();rings.count=0;return false}
+    const {layout,spots}=tableLayout(),marker=new THREE.Object3D();
+    marker.rotation.x=-Math.PI/2;rings.count=0;
+    for(const {x,z,ring} of spots.values()){
+      if(rings.count>=48)break;
+      marker.position.set(x,.06,z);marker.scale.setScalar(ring);
+      marker.updateMatrix();rings.setMatrixAt(rings.count++,marker.matrix);
+    }
+    rings.instanceMatrix.needsUpdate=true;
     const active=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let moving=false;
-    const progress=el=>{
-      if(reduced)return null;
-      const anim=el.getAnimations().find(a=>a.playState==='running'||a.pending);
+    const progress=(el,card=false)=>{
+      if(reduced||!el)return null;
+      const anim=el.getAnimations().find(a=>a.playState==='running'||a.pending||(card&&a.effect.getTiming().fill==='forwards'));
       if(!anim)return null;
-      moving=true;return anim.effect.getComputedTiming().progress??0;
+      if(anim.playState==='running'||anim.pending)moving=true;
+      return anim.effect.getComputedTiming().progress??0;
     };
     for(const el of document.querySelectorAll('#table .card,#table .chips .cx:not(.cchange),#root>.chip.ghost')){
-      const isCard=el.classList.contains('card'),ghost=el.classList.contains('ghost'),k=DEN.findIndex(d=>el.classList.contains('c'+d));
-      if(!isCard&&k<0)continue;
-      const rect=el.getBoundingClientRect();
-      if(!rect.width||!rect.height)continue;
+      const isCard=el.classList.contains('card'),ghost=el.classList.contains('ghost');
+      const k=DEN.findIndex(d=>el.classList.contains('c'+d));
+      const hand=layout.get(el.parentElement),bet=spots.get(el.closest('.spot,.sb'));
+      if(isCard?!hand:k<0||(!ghost&&!bet))continue;
       const down=el.classList.contains('down');
       if(isCard&&down&&!backTexture)continue;
       const m=models.get(el)||addModel(el,isCard,k);
       active.add(el);
-      const t=progress(el),arc=t===null?0:Math.sin(t*Math.PI),r=rect;
-      const cx=r.x+r.width/2,cy=r.y+r.height/2;
-      const motion=isCard&&t!==null?new DOMMatrix(getComputedStyle(el).transform):null;
-      const size=isCard?el.offsetWidth*(motion?Math.hypot(motion.a,motion.b):1):r.width;
-      let y=.067;
+      const t=progress(el,true),arc=t===null?0:Math.sin(t*Math.PI);
       if(isCard){
         const deck=state.look?.deck||'classic',signature=[deck,plate.naturalWidth,linen.naturalWidth,worn.naturalWidth,el.getAttribute('aria-label')].join('/');
         if(!down&&m.signature!==signature){
@@ -411,86 +511,107 @@
           m.face.material.map=map;m.face.material.needsUpdate=true;m.signature=signature;
         }
         const flip=progress(el.querySelector('.in'));
-        const rank=el.parentElement.querySelector('.down')&&!el.previousElementSibling?2:+el.style.getPropertyValue('--i');
-        y+=rank*.044;
+        const i=+el.style.getPropertyValue('--i'),rank=el.parentElement.querySelector('.down')&&!el.previousElementSibling?2:i;
         const side=el.classList.contains('side');
         const angle=((+el.dataset.r||0)+(side?90:0))*Math.PI/180;
         m.root.rotation.set(-Math.PI/2,0,-angle+.4*arc,'XYZ');
         const turn=flip!==null?1-flip:down?1:0;
         m.leaf.rotation.y=Math.PI*turn;
         m.leaf.rotation.x=.24*arc;
-        m.leaf.position.z=.53*Math.sin(turn*Math.PI)+.39*arc+(down?.018:0);
+        m.leaf.position.z=.53*Math.sin(turn*Math.PI)+(down?.018:0);
         m.leaf.position.x=.4*Math.sin(turn*Math.PI);
-        m.shadow.position.z=-.003;
-      }else{
-        if(!ghost)progress(el.parentElement);
+        const {center,z,n,size,step,extra}=hand;
+        const x=center+size*((i-(n-1)/2)*step+(side?.5:-.5)*extra);
+        m.root.position.set(x,.067+rank*.031,z);
+        let scale=size;
+        if(t!==null){
+          const collect=el.getAnimations().some(a=>a.effect.getTiming().fill==='forwards');
+          const target=(collect?discardTop:shoeLip).getWorldPosition(new THREE.Vector3());
+          const u=collect?t:1-t;
+          m.root.position.lerp(target,u);m.root.position.y+=arc*.91+.04*u;
+          scale+=(.76-size)*u;
+        }
+        m.root.scale.setScalar(scale);
+        m.shadow.visible=t===null;
+      }else if(ghost){
+        // The wallet stays in the HUD. Unproject the moving token at the
+        // camera's focal distance so the first frame originates at the tap.
+        const r=el.getBoundingClientRect(),b=host.getBoundingClientRect();
+        const [lx,ly]=localPoint(r.x+r.width*.5,r.y+r.height*.5,b);
+        const dest=new THREE.Vector3(lx/width*2-1,1-ly/height*2,0).unproject(camera);
+        const ray=dest.sub(camera.position).normalize();
+        m.root.position.copy(camera.position).addScaledVector(ray,distance*.55-arc);
+        m.root.scale.setScalar(distance*.55*2*Math.tan(camera.fov*Math.PI/360)*el.offsetWidth/height);
         m.root.rotation.set(arc*.84,Math.PI/2+arc*4.1,.24*arc);
-      }
-      const p=at(cx,cy,y),w=at(cx+size,cy,y).x-p.x;
-      if(isCard){
-        const depth=at(cx,cy+size*.5,y).z-at(cx,cy-size*.5,y).z;
-        m.root.scale.set(w,depth,w);
       }else{
-        m.root.scale.setScalar(w);
-        p.y+=w*(.051+(Number(el.style.getPropertyValue('--k'))||0)*.105)+arc;
+        const pile=el.parentElement,k=Number(el.style.getPropertyValue('--k'))||0;
+        const dx=(Number(el.style.getPropertyValue('--x'))||0)+(pile.closest('.paid')?(pile.classList.contains('p')?.44:-.44):0);
+        progress(pile);
+        m.root.position.set(bet.x+dx*bet.diameter,.063+(.052+k*.105)*bet.diameter,bet.z);
+        m.root.rotation.set(0,Math.PI/2+Math.sin(k*9)*.19,0);
+        m.root.scale.setScalar(bet.diameter);
       }
-      m.root.position.copy(p);
-      // Shadows do not intercept controls. The accessible label stays on
-      // the original element. Only its ink is replaced by the mesh.
       const ink=isCard?el.querySelector('.in'):el;if(ink.style.opacity!=='0')ink.style.opacity='0';
     }
     for(const [el,m] of models)if(!active.has(el))dropModel(el,m);
+    pinHud(layout);
     return moving;
   }
-  let exploring=false,yaw=0,pitch=.37,distance=16,gesture;
+  let exploring=false,yaw=0,pitch=.535,distance=15,gesture,inputHost;
   const pointers=new Map();
   function view(){
-    if(!mounted||state.preview||!playCamera)return;
-    if(!exploring)camera.copy(playCamera);
-    else{
-      camera.clearViewOffset();camera.fov=50;camera.updateProjectionMatrix();
-      const target=new THREE.Vector3(0,.35,-.84);
-      camera.position.setFromSphericalCoords(distance,Math.PI/2-pitch,yaw).add(target);
-      camera.lookAt(target);
-    }
+    if(!mounted||state.preview||!width||!height)return;
+    const wide=width>height*1.12;
+    camera.clearViewOffset();camera.fov=wide?39:45;camera.updateProjectionMatrix();
+    camera.setViewOffset(width,height,wide?87:0,height*(wide?.044:.04+Math.max(0,Math.min(.056,(940-height)*.00028))),width,height);
+    const target=new THREE.Vector3(0,.025,0);
+    camera.position.setFromSphericalCoords(distance,Math.PI/2-pitch,yaw).add(target);
+    camera.lookAt(target);
     camera.updateMatrixWorld();requestPaint();
   }
-  function zoomBy(factor){if(exploring&&Number.isFinite(factor)&&factor>0){distance=Math.min(38,Math.max(4.4,distance*factor));view()}}
+  function zoomBy(factor){if(mounted&&!state.preview&&Number.isFinite(factor)&&factor>0){distance=Math.min(36,Math.max(5,distance*factor));view()}}
   function orbitBy(dx,dy){
-    if(!exploring||!Number.isFinite(dx)||!Number.isFinite(dy))return;
-    yaw+=dx*Math.PI/180;pitch=Math.max(.155,Math.min(1.48,pitch+dy*Math.PI/180));view();
+    if(!mounted||state.preview||!Number.isFinite(dx)||!Number.isFinite(dy))return;
+    yaw+=dx*Math.PI/180;pitch=Math.max(.19,Math.min(1.38,pitch+dy*Math.PI/180));view();
   }
   function resetView(){
-    yaw=0;pitch=.37;distance=width>height?19:16;view();
+    yaw=0;pitch=.535;distance=15;view();
   }
   function setExplore(value){
-    shadowDirty=true;exploring=!!value&&!state.preview&&mounted;gesture=null;pointers.clear();
-    resetView();return exploring;
+    exploring=!!value&&!state.preview&&mounted;gesture=null;pointers.clear();
+    requestPaint();return exploring;
   }
   function touch(e){
-    if(!exploring)return;
+    if(!mounted||!rendered||disposed||hidden||state.preview||state.visible===false)return;
+    if(document.documentElement.matches('.sig[data-g=play]')&&!exploring)return;
+    if((e.type==='pointerdown'||e.type==='wheel')&&e.target.closest('button,a,select,input,textarea,.modal,.sinfo,footer,#rack,.bets,#sceneExploreControls,[role=button]'))return;
     if(e.type==='wheel'){e.preventDefault();zoomBy(Math.exp(.0018*e.deltaY));return}
-    if(e.type==='pointerdown'){host.setPointerCapture(e.pointerId)}
+    if(e.type==='pointerdown'){
+      if(e.button!==0)return;
+      inputHost.setPointerCapture(e.pointerId);
+    }
     else if(e.type!=='pointermove'){pointers.delete(e.pointerId);gesture=null;return}
     else if(!pointers.has(e.pointerId))return;
-    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    pointers.set(e.pointerId,localPoint(e.clientX,e.clientY));
     const [[x,y],second]=pointers.values(),d=second?Math.hypot(second[0]-x,second[1]-y):0;
     if(gesture&&gesture.n===pointers.size){
       if(d&&gesture.d)zoomBy(gesture.d/d);
-      else orbitBy((gesture.x-x)*240/width,(y-gesture.y)*115/height);
+      else orbitBy((gesture.x-x)*180/width,(y-gesture.y)*95/height);
     }
     gesture={x,y,d,n:pointers.size};
   }
   function listen(on){
-    for(const type of ['pointerdown','pointerup','pointermove','pointercancel','lostpointercapture','wheel'])host[on?'addEventListener':'removeEventListener'](type,touch,{passive:false});
+    if(on)inputHost=document.getElementById('app')||host;
+    if(!inputHost)return;
+    for(const type of ['pointerdown','pointerup','pointermove','pointercancel','lostpointercapture','wheel'])inputHost[on?'addEventListener':'removeEventListener'](type,touch,{passive:false,capture:true});
+    if(!on)inputHost=null;
   }
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
   let globe,scenery,art,sky,atlas,worldIndex=-1,worldResources,facade,brand,rings,rooms;
   function makeWorld(){
     const [c]=canvas(1774,887);sky=texture(c);
-    // A second camera framing uses a narrow strip of the horizon in play.
-    // In orbit the full panorama is sampled on a camera-centred skydome.
+    // Live play and Studio share a camera-centred panoramic skydome.
     const [flat]=canvas(1536,1024);art=texture(flat);
     globe=mesh(new THREE.SphereGeometry(61,72,40),keep(new THREE.MeshBasicMaterial({map:sky,side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false})));
     // Allocate most texels to the visible belt at seated eye height. The
@@ -509,11 +630,11 @@
     disk(6.84,5.06,-1.68,1.12,railMat);
     disk(6.99,5.21,-2.26,.08,trimMat);
     disk(7.19,5.41,-2.41,.24,woodMat);
-    // The gold stamp is physical in orbit, where the accessible play HUD is hidden.
+    // Keep the gold stamp fixed to the felt as the camera moves.
     const [stamp]=canvas(1024,256);
     const ink=texture(stamp);
     brand=mesh(new THREE.PlaneGeometry(4.4,1.1),keep(new THREE.MeshBasicMaterial({map:ink,depthWrite:false,transparent:true,opacity:.73})),facade);
-    brand.rotation.x=-Math.PI/2;brand.position.set(0,.059,.26);
+    brand.rotation.x=-Math.PI/2;brand.position.set(0,.059,-.19);
     rings=new THREE.InstancedMesh(keep(new THREE.RingGeometry(.966,1,72)),trimMat,48);
     rings.frustumCulled=false;rings.count=0;facade.add(rings);
     const peg=keep(new THREE.CylinderGeometry(.057,.057,.16,12));
@@ -533,7 +654,7 @@
     const uv=globe.geometry.attributes.uv;
     for(let i=0;i<uv.count;i++){
       const v=1-Math.floor(i/73)/40;
-      uv.setY(i,.5+.498*Math.tanh((v-(room?.444:.458))*(room?14:11.5)));
+      uv.setY(i,.5+.498*Math.tanh((v-(room?.402:.419))*(room?19:16)));
     }
     uv.needsUpdate=true;
     const dst=art.image.getContext('2d');
@@ -626,7 +747,7 @@
       const grove=index===2;
       batch(new THREE.DodecahedronGeometry(1,0),dark,80,(d,a)=>{
         const r=13+noise()*12;
-        d.position.set(Math.sin(a)*r,-6-noise()*2,Math.cos(a)*r);d.scale.set(1.2+noise(),2+noise()*4,2.4);
+        d.position.set(Math.sin(a)*r,-8.6-noise()*2,Math.cos(a)*r);d.scale.set(1.2+noise(),2+noise()*4,2.4);
       });
       batch(new THREE.OctahedronGeometry(1),crystal,94,(d,a,i)=>{
         const r=12.5+noise()*4,h=noise()**3*(grove?3.75:2.5)+.3;
@@ -690,23 +811,15 @@
     paintWorld();
   }
   function presentWorld(){
-    const orbit=exploring||state.preview;
-    if(width>height*1.12&&!state.preview){
-      table.scale.set(orbit?1:1.54,1,orbit?1:1.04);
-      playing.scale.set(orbit?1/1.54:1,1,orbit?1/1.04:1);
-    }else playing.scale.setScalar(1);
-    globe.visible=facade.visible=!!orbit;
     globe.position.copy(camera.position);
-    scene.background=orbit?null:art;
-    scenery.visible=true;
-    // Hide the distant outer structure in play when it lies between the
-    // portrait camera and the player. Keep the close rail details and light.
-    for(const child of scenery.children)child.visible=child.name==='festive'?!!orbit&&state.xmas!==false:!!orbit||child.isLight||child.position.z<-7;
+    scene.background=null;
+    const lights=scenery.getObjectByName('festive');
+    if(lights)lights.visible=state.xmas!==false;
   }
   function paint() {
     frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
     try { presentWorld();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
-      if(!rendered){rendered=true;host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.0.0'}}));}
+      if(!rendered){rendered=true;requestPaint();host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.1.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
   }
@@ -717,7 +830,7 @@
     shadowDirty=true;const changed=w!==width||h!==height,dpr=Math.min(window.devicePixelRatio||1,Math.min(2.5,Math.sqrt(1800000/(w*h))));
     if(changed&&rendered){rendered=false;host.dataset.scene='resizing';}
     width=w;height=h;if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr);if(changed)renderer.setSize(w,h,false);camera.aspect=w/h;
-    const landscape=w>h*1.12;
+
     camera.clearViewOffset();
     if(state.preview){
       // Studio borrows this same renderer. Fit the full furniture, rather than
@@ -728,22 +841,15 @@
       points.push(new THREE.Vector3(3.3,1.2,-4.6),new THREE.Vector3(-3.3,1.2,-4.6));
       let low=8,high=65;
       for(let i=0;i<20;i++){const d=(low+high)/2;camera.position.copy(target).addScaledVector(direction,d);camera.lookAt(target);camera.updateMatrixWorld();const fits=points.every(p=>{const v=p.clone().project(camera);return Math.abs(v.x)<=.94&&Math.abs(v.y)<=.88});if(fits)high=d;else low=d;}
-      camera.position.copy(target).addScaledVector(direction,high);camera.lookAt(target);camera.updateMatrixWorld();cameraRest=camera.position.clone();requestPaint();return;
+      camera.position.copy(target).addScaledVector(direction,high);camera.lookAt(target);camera.updateMatrixWorld();requestPaint();return;
     }
-    camera.fov=landscape?41:44;
-    // Portrait crops the sides of a broad casino table, as a seated player sees it.
-    cameraRest=landscape?new THREE.Vector3(0,9.6,10.8):new THREE.Vector3(0,13.8,13.8);
-    camera.position.copy(cameraRest);camera.lookAt(0,0,landscape?.75:h<680?1.8:1.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    if(landscape){
-      camera.setViewOffset(w,h,87,h*.042,w,h);
-      table.scale.set(1.54,1,1.04);
-    }else table.scale.set(1,1,1);
-    playCamera=camera.clone();view();requestPaint();
+    view();
   }
   function update(next={}) {
     const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};phase=next.phase||phase;
     if(!mounted||disposed)return;
     if(wasPreview!==!!state.preview)resize();
+    if(state.visible===false||state.preview){pointers.clear();gesture=null;clearHud()}
     const L=state.look||{},keyString=JSON.stringify(L);
     if(keyString!==lastLook){
       lastLook=keyString;
@@ -792,7 +898,7 @@
     requestPaint();
   }
   function fail() {
-    clearModels();if(host)host.dataset.scene='fallback';document.documentElement.classList.remove('scene3d');
+    clearModels();clearHud();if(host)host.dataset.scene='fallback';document.documentElement.classList.remove('scene3d');
     if(frame)cancelAnimationFrame(frame);frame=0;mounted=false;rendered=false;
   }
   function visibility() { if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;}else requestPaint(); }
@@ -808,7 +914,7 @@
         renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
         renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
-        renderer.domElement.addEventListener('webglcontextrestored',()=>{if(disposed)return;mounted=true;shadowDirty=true;rendered=false;paint()});
+        renderer.domElement.addEventListener('webglcontextrestored',()=>{if(disposed||generation!==epoch)return;mounted=true;shadowDirty=true;rendered=false;paint()});
         host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);paint();
         if(!mounted)return false;
         resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
@@ -820,15 +926,15 @@
     return mountPromise;
   }
   function destroy(){
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();pointers.clear();exploring=false;playCamera=null;worldIndex=-1;scenery=null;worldResources=null;rooms=null;atlas=null;
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();pointers.clear();exploring=false;yaw=0;pitch=.535;distance=15;worldIndex=-1;scenery=null;worldResources=null;rooms=null;atlas=null;
     epoch++;disposed=true;mounted=false;rendered=false;lastLook='';roomKey='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,zoomBy,get exploring(){return exploring},
-    get ready(){return mounted&&rendered&&!disposed},get version(){return '2.0.0'},
+    get ready(){return mounted&&rendered&&!disposed},get version(){return '2.1.0'},
     get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},
-    anchor(name){if(!camera||!THREE)return null;const object=name==='shoe'?shoeLip:name==='discard'?discardTop:null;if(!object)return null;object.updateWorldMatrix(true,false);camera.updateMatrixWorld();const point=object.getWorldPosition(new THREE.Vector3()),v=point.clone().project(camera);return{x:(v.x+1)*50,y:(1-v.y)*50,world:point.toArray()}},
+    anchor(name){if(!camera||!THREE)return null;const object=name==='shoe'?shoeLip:name==='discard'?discardTop:models.get(name)?.root;if(!object)return null;object.updateWorldMatrix(true,false);camera.updateMatrixWorld();const point=object.getWorldPosition(new THREE.Vector3()),v=point.clone().project(camera);return{x:(v.x+1)*50,y:(1-v.y)*50,world:point.toArray()}},
     redraw:requestPaint
   };
 })();

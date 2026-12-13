@@ -51,6 +51,11 @@ class CinematicTableTests(unittest.TestCase):
         self.addCleanup(lambda: self.assertEqual(errors, []))
         return page
 
+    def require_scene(self, page):
+        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
+        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
+            self.skipTest("Camera controls require WebGL")
+
     def studio(self, page):
         page.locator("#bMenu").click()
         page.locator('[data-open="m-look"]').click()
@@ -176,15 +181,13 @@ class CinematicTableTests(unittest.TestCase):
                     self.assertLessEqual(dealer["y"] + dealer["height"] + 6, box["y"],
                                          "A split hand overlaps the dealer")
 
-    def test_real_scene_is_noninteractive_and_stops_rendering_at_rest(self):
+    def test_real_scene_keeps_betting_controls_reachable_and_stops_rendering_at_rest(self):
         page = self.open(no_webgl=False)
-        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
-        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
-            self.skipTest("This browser has no usable WebGL context; fallback is covered separately")
+        self.require_scene(page)
         expect(page.locator("#tableScene canvas")).to_have_count(1)
         self.assertTrue(page.evaluate("QC21Scene.ready"))
         self.assertGreater(page.evaluate("QC21Scene.stats.triangles"), 0)
-        self.assertEqual(page.locator("#tableScene canvas").evaluate("e => getComputedStyle(e).pointerEvents"), "none")
+        self.assert_reachable(page, "#bExplore3D, #bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
         expect(page.locator("#tableScene")).to_have_attribute("aria-hidden", "true")
         page.locator('#rack [data-v="25"]').click()
         # After initialization and visibility observers settle, reduced-motion play
@@ -255,12 +258,10 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(labels, ["9 of diamonds", "Face-down card", "8 of spades", "8 of hearts"])
         expect(page.locator('#acts [data-a="split"]')).to_be_enabled()
 
-    def test_lobby_exploration_defers_insurance_until_return_to_play(self):
+    def test_studio_play_resumes_insurance_and_keeps_keyboard_controls_live(self):
         page = self.open(no_webgl=False)
         self.stage_hand(page, ["8S", "AD", "8H", "7C"])
-        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
-        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
-            self.skipTest("Camera controls require WebGL")
+        self.require_scene(page)
         page.locator("#bDeal").click()
         expect(page.locator("#bInsN")).to_be_visible()
         page.reload()
@@ -280,78 +281,130 @@ class CinematicTableTests(unittest.TestCase):
         expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready")
         page.locator("#studioExploreWorld").click()
         expect(page.locator("#sceneExploreControls")).to_be_visible()
-        self.assertEqual(self.game_state(page), pending)
-        page.locator("#sceneBackToPlay").click()
         expect(page.locator("#bInsN")).to_be_visible()
         active = self.game_state(page)
         self.assertEqual(active["phase"], "insurance")
         self.assertEqual(active["bank"], pending["bank"])
         self.assertEqual(active["pos"], pending["pos"])
-        page.locator("#bExplore3D").click()
-        for key in ("y", "n", "i"):
-            page.keyboard.press(key)
-            self.assertEqual(self.game_state(page), active)
-        page.locator("#sceneBackToPlay").click()
-        page.locator("#bInsN").click()
+        self.assert_reachable(page, "#bInsN, #bInsY", 440, 956)
+        page.keyboard.press("n")
         expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
+        self.assertEqual(page.evaluate("__bj.P.bank"), active["bank"])
 
-    def test_exploring_an_active_hand_restores_the_camera_and_preserves_money(self):
-        page = self.open(no_webgl=False)
-        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
-        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
-        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
-            self.skipTest("Camera controls require WebGL")
+    def test_camera_drag_does_not_stand_when_hand_signals_are_enabled(self):
+        page = self.open(no_webgl=False, profile={
+            "set": {"sound": False, "coach": False, "sig": True, "speed": 3}
+        })
+        self.stage_hand(page, ["8S", "9D", "4H", "7C", "6S", "2D"])
+        self.require_scene(page)
         page.locator("#bDeal").click()
         page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         before = self.game_state(page)
+        expect(page.locator("#acts")).to_be_hidden()
+        page.locator("#bExplore3D").click()
+        self.assert_reachable(page, "#acts button", 440, 956)
+        start = page.evaluate("QC21Scene.anchor('shoe')")
+        # This exact horizontal gesture normally stands the hand.
+        page.mouse.move(155, 415)
+        page.mouse.down()
+        page.mouse.move(235, 415, steps=5)
+        page.mouse.up()
+        page.wait_for_function("x => Math.abs(QC21Scene.anchor('shoe').x - x) > 0.2", arg=start["x"])
+        self.assertEqual(self.game_state(page), before)
+        page.locator("#sceneBackToPlay").click()
+        expect(page.locator("#acts")).to_be_hidden()
+        page.touchscreen.tap(180, 415)
+        page.wait_for_function("__bj.hands[0].cards.length === 3 && !__bj.busy")
+        self.assertEqual(page.evaluate("__bj.pos"), before["pos"] + 1)
+        self.assertEqual(page.evaluate("__bj.P.bank"), before["bank"])
+
+    def test_live_camera_keeps_cards_on_the_table_and_split_play_available(self):
+        page = self.open(no_webgl=False, profile={"set": {"sound": False, "coach": False, "speed": 3}},
+                         insets=[62, 0, 34, 0])
+        # Two split 8s each hit to 19, then the dealer draws to 18.
+        self.stage_hand(page, ["8S", "9D", "8H", "7C", "5S", "6H", "4D", "7S", "2C"])
+        self.require_scene(page)
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         self.assert_active_eights(page)
-        anchor = "QC21Scene.anchor('shoe')"
-        start = page.evaluate(anchor)
+        before = self.game_state(page)
+        page.wait_for_function("""() => [...document.querySelectorAll('#dhand .card, #seats .card')]
+            .every(el => QC21Scene.anchor(el))""")
+
+        def pieces():
+            return page.evaluate("""() => [...document.querySelectorAll('#dhand .card, #seats .card')]
+                .map(el => QC21Scene.anchor(el))""")
+
+        def orbit():
+            page.mouse.move(166, 430)
+            page.mouse.down()
+            page.mouse.move(220, 446, steps=5)
+            page.mouse.up()
+
+        home = page.evaluate("QC21Scene.anchor('shoe')")
+        changed = """a => { const p = QC21Scene.anchor('shoe');
+            return Math.hypot(a.x - p.x, a.y - p.y) > 0.2 }"""
+        original = pieces()
+        self.assertEqual(len(original), 4)
+        self.assertEqual(len({tuple(p["world"]) for p in original}), 4)
+        # The first drag works during play without opening any camera mode.
+        orbit()
+        page.wait_for_function(changed, arg=home)
+        rotated = page.evaluate("QC21Scene.anchor('shoe')")
+        moved = pieces()
+        self.assertEqual(len(moved), len(original))
+        for a, b in zip(original, moved):
+            for x, y in zip(a["world"], b["world"]):
+                self.assertAlmostEqual(x, y, places=4)
+        self.assertTrue(any(abs(a["x"] - b["x"]) > 0.2 for a, b in zip(original, moved)))
+        self.assertEqual(self.game_state(page), before)
+        self.assert_reachable(page, "#acts button", 440, 956)
+
+        # Playwright's mobile WebKit rejects mouse.wheel. Dispatch at the
+        # actual hit target there and exercise native wheel input elsewhere.
+        if page.context.browser.browser_type.name == "webkit":
+            page.evaluate("""document.elementFromPoint(220, 446).dispatchEvent(new WheelEvent(
+                'wheel', {deltaY: -120, clientX: 220, clientY: 446, bubbles: true, cancelable: true}))""")
+        else:
+            page.mouse.wheel(0, -120)
+        page.wait_for_function(changed, arg=rotated)
         page.locator("#bExplore3D").click()
         expect(page.locator("#sceneExploreControls")).to_be_visible()
-        for key in ("h", "s", "d", "p"):
-            page.keyboard.press(key)
-            self.assertEqual(self.game_state(page), before)
-        page.locator("#sceneWorldPick").select_option("grove")
-        page.wait_for_timeout(350)
-        home = page.evaluate(anchor)
+        self.assert_reachable(page, "#acts button, #sceneZoomIn, #sceneZoomOut, #sceneResetView", 440, 956)
+        page.locator("#sceneResetView").click()
+        page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
+            return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=home)
         page.locator("#sceneZoomIn").click()
         page.wait_for_function("x => QC21Scene.anchor('shoe').x > x + 0.1", arg=home["x"])
         page.locator("#sceneZoomOut").click()
         page.wait_for_function("x => Math.abs(QC21Scene.anchor('shoe').x - x) < 0.1", arg=home["x"])
-        page.mouse.move(160, 430)
-        page.mouse.down()
-        page.mouse.move(310, 495, steps=8)
-        page.mouse.up()
-        changed = "a => { const p = QC21Scene.anchor('shoe'); return Math.hypot(a.x-p.x, a.y-p.y) > 0.1 }"
-        page.wait_for_function(changed, arg=home)
-        page.wait_for_timeout(350)
-        rotated = page.evaluate(anchor)
-        def wheel(delta):
-            # Playwright rejects mouse.wheel on mobile WebKit. Deliver the same
-            # wheel event to the scene there and exercise native input elsewhere.
-            if page.context.browser.browser_type.name == "webkit":
-                page.locator("#tableScene canvas").dispatch_event(
-                    "wheel", {"deltaY": delta, "bubbles": True, "cancelable": True})
-            else:
-                page.mouse.wheel(0, delta)
-
-        wheel(-240)
-        page.wait_for_function(changed, arg=rotated)
-        page.locator("#sceneResetView").click()
-        restored = "a => { const p = QC21Scene.anchor('shoe'); return Math.hypot(a.x-p.x, a.y-p.y) < 0.1 }"
-        page.wait_for_function(restored, arg=home)
-        page.mouse.move(220, 485)
-        wheel(240)
-        page.wait_for_function(changed, arg=home)
-        page.locator("#sceneBackToPlay").click()
-        page.wait_for_function(restored, arg=start)
+        page.locator("#sceneWorldPick").select_option("grove")
+        self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
         self.assertEqual(self.game_state(page), before)
         self.assert_active_eights(page)
-        self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
-        page.locator('#acts [data-a="split"]').click()
-        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
-        expect(page.locator("#seats .cards")).to_have_count(2)
+
+        # Keep the control strip open and make a real decision by keyboard,
+        # then play both hands by touch without resetting the camera.
+        page.locator("#sceneZoomIn").click()
+        orbit()
+        page.wait_for_function(changed, arg=home)
+        self.assertEqual(self.game_state(page), before)
+        page.keyboard.press("p")
+        page.wait_for_function("__bj.hands.length === 2 && __bj.phase === 'player' && !__bj.busy")
+        self.assertEqual(page.evaluate("__bj.P.bank"), before["bank"] - 25)
+        for i in range(2):
+            self.assert_reachable(page, "#acts button", 440, 956)
+            page.locator('#acts [data-a="hit"]').tap()
+            page.wait_for_function("i => __bj.hands[i].cards.length === 3 && !__bj.busy", arg=i)
+            self.assertTrue(page.evaluate("QC21Scene.ready"))
+            self.assertTrue(page.evaluate(changed, home))
+            page.locator('#acts [data-a="stand"]').tap()
+            if i == 0:
+                page.wait_for_function("__bj.hands[1].cards.length === 2 && !__bj.busy")
+        page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
+        self.assertEqual(page.evaluate("__bj.P.bank"), 1050)
+        self.assertEqual(page.evaluate("__bj.pos"), before["pos"] + 5)
+        self.assert_reachable(page, "#bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
 
 
 if __name__ == "__main__":
