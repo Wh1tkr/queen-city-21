@@ -5,7 +5,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import table_tap
+from test_table import edit_saved_game, table_tap
 
 from test_multiplayer_relay import BLOCK_PEER, relay_room
 
@@ -21,8 +21,7 @@ def close_sheet(page, name):
 
 def stage_hand(page, sequence):
     table_tap(page, '#rack [data-v="25"]')
-    page.evaluate("""sequence => {
-      const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+    edit_saved_game(page, """({table}, sequence) => {
       const cards = table.shoe.match(/../g);
       sequence.forEach((card, offset) => {
         const to = table.pos + offset, from = cards.indexOf(card, to);
@@ -30,7 +29,6 @@ def stage_hand(page, sequence):
         [cards[to], cards[from]] = [cards[from], cards[to]];
       });
       table.shoe = cards.join('');
-      localStorage.setItem('bj-cincy-table', JSON.stringify(table));
     }""", sequence)
     page.reload()
     page.locator('#hPlay').click()

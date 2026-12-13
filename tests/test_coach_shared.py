@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import sync_playwright
 
-from test_multiplayer_relay import BLOCK_PEER, relay_room
+from test_multiplayer_relay import BLOCK_PEER, relay_players
 from test_table import serve_checkout
 
 
@@ -42,10 +42,7 @@ class SharedTableCoachTests(unittest.TestCase):
     def test_no_coach_hints_at_a_shared_table(self):
         with sync_playwright() as playwright:
             browser = playwright.webkit.launch()
-            context = browser.new_context()
-            context.add_init_script(BLOCK_PEER)
-            context.route('**/*', relay_room())
-            host, guest = context.new_page(), context.new_page()
+            host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
                 page.locator('#hFriends').click()
@@ -80,10 +77,7 @@ class SharedTableCoachTests(unittest.TestCase):
     def test_no_training_room_during_a_shared_hand(self):
         with sync_playwright() as playwright:
             browser = playwright.webkit.launch()
-            context = browser.new_context()
-            context.add_init_script(BLOCK_PEER)
-            context.route('**/*', relay_room())
-            host, guest = context.new_page(), context.new_page()
+            host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
                 page.locator('#hFriends').click()

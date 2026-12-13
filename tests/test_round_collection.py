@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout, table_tap
+from test_table import edit_saved_game, serve_checkout, table_tap
 
 
 ORIGIN = "https://table.test"
@@ -94,12 +94,9 @@ class RoundCollectionTests(unittest.TestCase):
                 table_tap(page, '#rack [data-v="5"]')
         # Rig only the upcoming cards, using the same persisted shoe and game
         # path that a returning player uses. Private labels make leakage visible.
-        page.evaluate("""({sequence, bots}) => {
-            const profile = JSON.parse(localStorage.getItem('bj-cincy'));
+        edit_saved_game(page, """({profile, table}, {sequence, bots}) => {
             Object.assign(profile.set, {speed: 3, sound: false, bots,
                 pname: 'Private player name', name: 'Private table title'});
-            localStorage.setItem('bj-cincy', JSON.stringify(profile));
-            const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
             const cards = table.shoe.match(/../g);
             sequence.forEach((card, i) => {
                 const next = table.pos + i, source = cards.indexOf(card, next);
@@ -107,7 +104,6 @@ class RoundCollectionTests(unittest.TestCase):
                 [cards[next], cards[source]] = [cards[source], cards[next]];
             });
             table.shoe = cards.join('');
-            localStorage.setItem('bj-cincy-table', JSON.stringify(table));
         }""", {"sequence": sequence, "bots": bots})
         page.reload()
         page.locator("#hPlay").tap()

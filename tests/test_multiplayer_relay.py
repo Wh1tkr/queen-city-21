@@ -53,14 +53,24 @@ def relay_room():
     return route
 
 
+def relay_players(browser):
+    # Each simulated person owns a separate browser profile, just like the
+    # separate phones/laptops at a real shared table. Share only the relay.
+    route = relay_room()
+    pages = []
+    for _ in range(2):
+        context = browser.new_context()
+        context.add_init_script(BLOCK_PEER)
+        context.route('**/*', route)
+        pages.append(context.new_page())
+    return pages
+
+
 class SharedTableRelayTests(unittest.TestCase):
     def test_join_and_leave_with_direct_transport_blocked(self):
         with sync_playwright() as playwright:
             browser = playwright.webkit.launch()
-            context = browser.new_context()
-            context.add_init_script(BLOCK_PEER)
-            context.route('**/*', relay_room())
-            host, guest = context.new_page(), context.new_page()
+            host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
                 page.locator('#hFriends').click()
@@ -80,10 +90,7 @@ class SharedTableRelayTests(unittest.TestCase):
     def test_guest_buy_in_waits_for_the_host(self):
         with sync_playwright() as playwright:
             browser = playwright.webkit.launch()
-            context = browser.new_context()
-            context.add_init_script(BLOCK_PEER)
-            context.route('**/*', relay_room())
-            host, guest = context.new_page(), context.new_page()
+            host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
                 page.locator('#hFriends').click()
@@ -140,10 +147,7 @@ PLAY_OUT = """async () => {
 class SitOutTests(unittest.TestCase):
     def open_table(self, playwright):
         browser = playwright.webkit.launch()
-        context = browser.new_context()
-        context.add_init_script(BLOCK_PEER)
-        context.route('**/*', relay_room())
-        host, guest = context.new_page(), context.new_page()
+        host, guest = relay_players(browser)
         for page in [host, guest]:
             page.goto('https://table.test')
             page.locator('#hFriends').click()

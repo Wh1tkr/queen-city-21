@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import ORIGIN, serve_checkout, table_tap
+from test_table import ORIGIN, edit_saved_game, serve_checkout, table_tap
 
 
 class PortraitViewportTests(unittest.TestCase):
@@ -65,15 +65,13 @@ class PortraitViewportTests(unittest.TestCase):
 
         # Exercise the larger two-row action group through a real dealt hand.
         table_tap(self.page, '#rack [data-v="25"]')
-        self.page.evaluate("""() => {
-            const key = 'bj-cincy-table', table = JSON.parse(localStorage.getItem(key));
+        edit_saved_game(self.page, """({table}) => {
             const cards = table.shoe.match(/../g);
             ['8S', '9D', '8H', '7C'].forEach((card, i) => {
                 const pos = table.pos + i, from = cards.indexOf(card, pos);
                 [cards[pos], cards[from]] = [cards[from], cards[pos]];
             });
             table.shoe = cards.join('');
-            localStorage.setItem(key, JSON.stringify(table));
         }""")
         self.page.reload()
         self.page.locator("#hPlay").tap()
@@ -146,8 +144,7 @@ class PortraitViewportTests(unittest.TestCase):
             page.goto(ORIGIN)
             page.locator("#hPlay").tap()
             table_tap(page, '#rack [data-v="25"]')
-            page.evaluate("""() => {
-                const key = 'bj-cincy-table', table = JSON.parse(localStorage.getItem(key));
+            edit_saved_game(page, """({table}) => {
                 table.discN = table.pos = 133;
                 const cards = table.shoe.match(/../g);
                 ['5H', '6D', 'JS', '2C'].forEach((card, offset) => {
@@ -155,7 +152,6 @@ class PortraitViewportTests(unittest.TestCase):
                     [cards[pos], cards[from]] = [cards[from], cards[pos]];
                 });
                 table.shoe = cards.join('');
-                localStorage.setItem(key, JSON.stringify(table));
             }""")
             page.reload()
             page.locator("#hPlay").tap()

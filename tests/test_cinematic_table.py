@@ -5,7 +5,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import ORIGIN, serve_checkout, table_tap
+from test_table import ORIGIN, edit_saved_game, serve_checkout, table_tap
 
 
 NO_WEBGL = """
@@ -88,15 +88,13 @@ class CinematicTableTests(unittest.TestCase):
 
     def stage_hand(self, page, sequence):
         table_tap(page, '#rack [data-v="25"]')
-        page.evaluate("""sequence => {
-            const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+        edit_saved_game(page, """({table}, sequence) => {
             const cards = table.shoe.match(/../g);
             sequence.forEach((card, offset) => {
                 const to = table.pos + offset, from = cards.indexOf(card, to);
                 [cards[to], cards[from]] = [cards[from], cards[to]];
             });
             table.shoe = cards.join('');
-            localStorage.setItem('bj-cincy-table', JSON.stringify(table));
         }""", sequence)
         page.reload()
         page.locator("#hPlay").click()

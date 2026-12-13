@@ -22,6 +22,32 @@ def serve_checkout(route):
         route.fulfill(status=404)
 
 
+def edit_saved_game(page, change_js, arg=None):
+    """Change a reload fixture in the canonical save and its compatibility mirrors.
+
+    change_js is a fixed test callback receiving (saved_game, arg). Direct
+    storage writes keep fixture setup independent of the production save code.
+    Initial legacy profiles remain supported as migration inputs.
+    """
+    return page.evaluate("""arg => {
+        const read = key => JSON.parse(localStorage.getItem(key));
+        const saved = read('qc21-save-v1') || {
+            v: 1, revision: 0, profile: read('bj-cincy'),
+            table: read('bj-cincy-table'), history: read('qc21-history-v1') || []
+        };
+        if (saved.v !== 1 || !saved.profile) throw Error('Missing or invalid saved-game fixture');
+        (""" + change_js + """)(saved, arg);
+        saved.revision = (Number.isSafeInteger(saved.revision) ? saved.revision : 0) + 1;
+        localStorage.setItem('qc21-save-v1', JSON.stringify(saved));
+        for (const [field, key] of [['profile', 'bj-cincy'], ['table', 'bj-cincy-table'],
+                                   ['history', 'qc21-history-v1']]) {
+            if (saved[field] == null) localStorage.removeItem(key);
+            else localStorage.setItem(key, JSON.stringify(saved[field]));
+        }
+        return saved;
+    }""", arg)
+
+
 def table_tap(page, selector, touch=False):
     """Tap a real 3D table target, or its original 2D control when applicable."""
     page.wait_for_function("""() => !document.documentElement.classList.contains('cinematic') ||
@@ -85,9 +111,7 @@ class TableTests(unittest.TestCase):
             source = cards.index(card, offset)
             cards[offset], cards[source] = cards[source], cards[offset]
         table["shoe"] = "".join(cards)
-        self.page.evaluate(
-            "table => localStorage.setItem('bj-cincy-table', JSON.stringify(table))", table
-        )
+        edit_saved_game(self.page, "(saved, table) => { saved.table = table; }", table)
         self.page.reload()
         self.page.locator("#hPlay").click()
         self.page.locator("#bDeal").click()
@@ -303,13 +327,9 @@ class TableTests(unittest.TestCase):
         table_tap(self.page, '#rack [data-v="25"]')
         self.page.locator("#bClear").tap()
         for bank in (25, 5):
-            self.page.evaluate("""amount => {
-                const player = JSON.parse(localStorage.getItem('bj-cincy'));
-                const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+            edit_saved_game(self.page, """({profile: player, table}, amount) => {
                 player.bank = amount;
                 table.last = {main: 25, ll: 5, bu: 0};
-                localStorage.setItem('bj-cincy', JSON.stringify(player));
-                localStorage.setItem('bj-cincy-table', JSON.stringify(table));
             }""", bank)
             self.page.reload()
             self.page.locator("#hPlay").tap()

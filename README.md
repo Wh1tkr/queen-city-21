@@ -15,6 +15,14 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 
 Each player's bankroll, stats and settings are saved in their own browser.
 
+## Saved-game reliability
+
+The profile, table checkpoint and hand history are committed together in `qc21-save-v1`. Existing browser saves are imported on first launch; the old keys remain compatibility mirrors and cannot override a migrated save. A failed save pauses play and keeps the previous complete checkpoint. **Retry saving** commits the pending safe checkpoint before reloading.
+
+One tab owns the saved game at a time. A second tab offers **Continue here**. The current tab saves, stops accepting writes and releases ownership before the next tab opens the latest checkpoint. Shared tables must be left in the original tab before a local handoff. This is browser-local protection; account-based continuation between devices remains future work.
+
+Modern browsers use Web Locks for ownership. The storage-only fallback waits for a cooperative handoff and never forcibly takes control from an unresponsive tab. If the fallback owner was killed without releasing its record, continuation remains blocked; no unsaved state is overwritten. Use a browser with Web Locks for reliable crash recovery. This conservative limitation is tracked in the shared project status.
+
 The **Share anonymous hand data** switch in **Menu → Settings** is on by default. This preference lives in Settings and does not occupy the home screen. A device switched off stays off. When on, each completed round (table rules, cards, decisions, wagers and results, linked by a random installation ID) goes to the game's own table service. After a connection loss the game retries queued rounds. Turning the switch off clears unsent rounds.
 
 Added to the Home Screen, the web game also opens without a signal for solo play: a small offline helper (`sw.js`) keeps a copy of the page, pictures, sounds and the two bundled typefaces (Cinzel and Inter, SIL Open Font License, in `fonts/`). The page itself always comes from the network when there is one.
@@ -51,9 +59,9 @@ Choose a world in **Casino Maker → 3D World** without changing the current han
 
 Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. **Casino Maker → Lighting** can turn off the extra decorations. The tree and fireplace remain part of the lodge. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
 
-After changing the page or scene assets, run `python scripts/stamp_build.py`. This fingerprints the scene dependencies, worker and room materials, refreshes the existing HTML build marker, and adds matching content versions to the renderer and stylesheet URLs. The between-hands updater detects changes confined to scene assets, while a newly loaded page requests its matching code and styles even before the offline helper takes control.
+After changing the page or runtime assets, run `python scripts/stamp_build.py`. This fingerprints the session guard, scene dependencies, worker and room materials, refreshes the existing HTML build marker, and adds matching content versions to the guard, renderer and stylesheet URLs. The between-hands updater detects changes confined to dependencies, while a newly loaded page requests its matching code and styles even before the offline helper takes control.
 
-The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `sw.js`, `table-scene.js`, `table-scene.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the scene files and vendor directory.
+The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `sw.js`, `session-guard.js`, `table-scene.js`, `table-scene.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the guard, scene files and vendor directory.
 
 ## Credits
 
