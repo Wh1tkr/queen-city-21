@@ -1183,7 +1183,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: ad4f6bccbdf15736 -->
+<!-- Scene assets: 4789272170b6a46c -->
 <link rel="stylesheet" href="table-scene.css">
 <script src="table-scene.js" defer></script>
 </head>
@@ -1475,7 +1475,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 08a0409acfee';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · af4e8dfa8898';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3884,7 +3884,7 @@ $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchan
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
  if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
  lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
-document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.open').length&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
+document.addEventListener('keydown',e=>{if(DE.classList.contains('scene-explore')||sceneExplore.pending)return;if(phase==='done'&&napR&&!$$('.modal.open').length&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
  if(dialog){
   if(e.key==='Escape'){e.preventDefault();dialog.classList.remove('open');if(dialog.dataset.back==='home'){delete dialog.dataset.back;if(!NET.on&&!busy&&phase==='betting')showHome()}}
   if(e.key==='Tab'){
@@ -3907,7 +3907,7 @@ const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#
  RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
  TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
-/* Seasonal appearance follows the saved Christmas setting, December 1 through January 1. */
+/* Additional festive table decorations belong only to the Christmas world. */
 // Each photographed lamp hangs at a different point in its cell. Light only the glass.
 const holidayGlass=[
  ['48% 52%','#ff6037'],['29% 57%','#ffb74a'],['31% 67%','#89ed61'],['26% 61%','#647fff'],['45% 54%','#ffe5b0'],
@@ -4098,17 +4098,18 @@ function sceneSync(){
 function sceneApply(){
  const on=P.set.tableView!=='classic',host=$('#tableScene');
  P.set.tableView=on?'cinematic':'classic';DE.classList.toggle('cinematic',on);$('#sceneView').value=P.set.tableView;host.hidden=!on;sceneMove();
- if(!on){sceneExplore(false);window.QC21Scene?.destroy();DE.classList.remove('scene3d');sceneSync.last='';return}
+ if(!on){sceneApply.ticket=(sceneApply.ticket||0)+1;sceneApply.pending=false;sceneExplore(false);window.QC21Scene?.destroy();DE.classList.remove('scene3d');sceneSync.last='';return}
  if(!window.QC21Scene)return;
  if(!sceneApply.pending&&host.dataset.scene!=='ready'){
-  sceneApply.pending=true;
+  sceneApply.pending=true;const ticket=sceneApply.ticket=(sceneApply.ticket||0)+1;
   Promise.resolve(window.QC21Scene.mount(host)).then(ready=>{
+   if(ticket!==sceneApply.ticket)return;
    sceneApply.pending=false;
    if(P.set.tableView==='classic'){window.QC21Scene.destroy();return}
    $('#sceneViewNote').textContent=ready?'A complete 3D world. Explore to rotate the table and move closer.':'Your browser is using the lightweight table view. All game controls are available.';
    $('#studioExploreWorld').disabled=!ready;
    sceneSync.last='';sceneSync();
-  }).catch(()=>{sceneApply.pending=false;DE.classList.remove('scene3d')});
+  }).catch(()=>{if(ticket===sceneApply.ticket){sceneApply.pending=false;DE.classList.remove('scene3d')}});
  }
  sceneSync.last='';sceneSync();
 }
@@ -4123,10 +4124,12 @@ function sceneMove(){
 function sceneExplore(on){
  const renderer=window.QC21Scene;
  if(on&&(!renderer?.ready||P.set.tableView==='classic'))return toast($('#tableScene').dataset.scene==='fallback'?'3D is unavailable in this browser. You can still play at the table.':'The 3D world is loading.');
+ const returning=DE.classList.contains('scene-explore')||sceneExplore.pending;
+ sceneExplore.pending=false;
  DE.classList.toggle('scene-explore',!!on);$('#sceneExploreControls').hidden=!on;
  renderer?.setExplore?.(!!on);
  if(on){$('#sceneWorldPick').value=P.set.look.world;$('#sceneBackToPlay').focus()}
- else{renderer?.resetView?.();renderer?.resize?.();if(!DE.classList.contains('athome'))$('#bExplore3D').focus()}
+ else{renderer?.resetView?.();renderer?.resize?.();if(!DE.classList.contains('athome')){$('#bExplore3D').focus();if(returning)startResume()}}
 }
 $('#bExplore3D').onclick=()=>sceneExplore(true);
 $('#sceneBackToPlay').onclick=()=>sceneExplore(false);
@@ -4134,7 +4137,7 @@ $('#sceneResetView').onclick=()=>window.QC21Scene?.resetView?.();
 $('#sceneZoomIn').onclick=()=>window.QC21Scene?.zoomBy?.(.8);
 $('#sceneZoomOut').onclick=()=>window.QC21Scene?.zoomBy?.(1.25);
 $('#sceneWorldPick').onchange=e=>studioWorldPreset(e.target.value);
-$('#studioExploreWorld').onclick=()=>{$('#m-look').classList.remove('open');sceneMove();hideHome();window.QC21Scene?.resize?.();sceneExplore(true)};
+$('#studioExploreWorld').onclick=()=>{sceneExplore.pending=true;$('#m-look').classList.remove('open');sceneMove();hideHome(false);window.QC21Scene?.resize?.();if(window.QC21Scene?.ready)sceneExplore(true)};
 document.addEventListener('keydown',e=>{
  if(!DE.classList.contains('scene-explore')||e.target.closest('select,input,textarea'))return;
  const r=window.QC21Scene;
@@ -4155,7 +4158,8 @@ $('#tableScene').addEventListener('qc21scene',sceneMove);
 new MutationObserver(()=>{
  const ready=!!window.QC21Scene?.ready;
  $('#bExplore3D').disabled=$('#studioExploreWorld').disabled=!ready;
- if(!ready&&$('#tableScene').dataset.scene==='fallback'&&DE.classList.contains('scene-explore'))sceneExplore(false);
+ if(ready&&sceneExplore.pending)sceneExplore(true);
+ if(!ready&&$('#tableScene').dataset.scene==='fallback'&&(DE.classList.contains('scene-explore')||sceneExplore.pending))sceneExplore(false);
 }).observe($('#tableScene'),{attributes:true,attributeFilter:['data-scene']});
 
 function applyLook(){const L=P.set.look=studioNormalize(P.set.look);L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';if(!DECKS[L.deck])L.deck='classic';DE.dataset.deck=L.deck;
@@ -4654,7 +4658,7 @@ function showHome(){if(DE.classList.contains('scene-explore'))sceneExplore(false
  /* Sharing preference is available in Settings; it does not occupy the home screen. */
  $('#homeShare').hidden=true;
  $('#home').hidden=false;DE.classList.add('athome');sceneSync()}
-function hideHome(){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return startResume()}
+function hideHome(resume=true){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return resume===false?false:startResume()}
 $('#hPlay').onclick=hideHome;$('#hDaily').onclick=async()=>{const on=SH.daily&&!SH.daily.done;await hideHome();if(!on)startDaily()};
 $('#hShareSet').onclick=()=>{hideHome();$('#m-set').dataset.back='home';openM('m-set');setTimeout(()=>$('#oShareHands').scrollIntoView({block:'center'}),50)};
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
@@ -4688,7 +4692,7 @@ function sigFx(x,y,t){const e=document.createElement('div');e.className='sigfx';
 function sigDo(a,x,y){const h=hands[active],av=avail(h);if(!av[a]){sigFx(x,y,a==='double'?'Can’t double this hand':a==='split'?'Can’t split this hand':'');return}sigFx(x,y,NAMES[a]);act(a)}
 /* swipes are read in the table's own directions, so a sideways (rotated) table reads them the way the player sees it */
 const sigPt=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
-$('#app').addEventListener('pointerdown',e=>{if(!e.isPrimary||NET.on||e.target.closest('button,a,select,input,.modal'))return;if(phase==='done'&&napR)return napR();if(busy&&phase!=='betting'&&phase!=='player'&&phase!=='insurance'&&phase!=='ez')hurry=true});
+$('#app').addEventListener('pointerdown',e=>{if(DE.classList.contains('scene-explore')||sceneExplore.pending||!e.isPrimary||NET.on||e.target.closest('button,a,select,input,.modal'))return;if(phase==='done'&&napR)return napR();if(busy&&phase!=='betting'&&phase!=='player'&&phase!=='insurance'&&phase!=='ez')hurry=true});
 $('#table').addEventListener('pointerdown',e=>{if(!e.isPrimary||SIG.on||!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;
  const h=hands[active],onBet=!!(h&&e.target.closest('.spot')&&e.target.closest('.seat')===h.seat),[tx,ty]=sigPt(e);Object.assign(SIG,{on:true,id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,onBet,fired:false});
  clearTimeout(SIG.lp);if(onBet)SIG.lp=setTimeout(()=>{if(SIG.on&&!SIG.fired){SIG.fired=true;sigDo('split',SIG.x,SIG.y)}},480)});

@@ -255,6 +255,46 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(labels, ["9 of diamonds", "Face-down card", "8 of spades", "8 of hearts"])
         expect(page.locator('#acts [data-a="split"]')).to_be_enabled()
 
+    def test_lobby_exploration_defers_insurance_until_return_to_play(self):
+        page = self.open(no_webgl=False)
+        self.stage_hand(page, ["8S", "AD", "8H", "7C"])
+        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
+        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
+            self.skipTest("Camera controls require WebGL")
+        page.locator("#bDeal").click()
+        expect(page.locator("#bInsN")).to_be_visible()
+        page.reload()
+        pending = self.game_state(page)
+        self.assertEqual(pending["phase"], "others")
+        page.locator("#hStudio").click()
+        expect(page.locator("#studioExploreWorld")).to_be_visible()
+        # Force two mount requests in the same task so the first import cannot
+        # finish before its renderer has been discarded.
+        page.locator("#sceneView").evaluate("""select => {
+            for (const mode of ['classic', 'cinematic', 'classic', 'cinematic']) {
+                select.value = mode;
+                select.dispatchEvent(new Event('change', {bubbles: true}));
+            }
+        }""")
+        expect(page.locator("#studioDemo #tableScene canvas")).to_have_count(1)
+        expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready")
+        page.locator("#studioExploreWorld").click()
+        expect(page.locator("#sceneExploreControls")).to_be_visible()
+        self.assertEqual(self.game_state(page), pending)
+        page.locator("#sceneBackToPlay").click()
+        expect(page.locator("#bInsN")).to_be_visible()
+        active = self.game_state(page)
+        self.assertEqual(active["phase"], "insurance")
+        self.assertEqual(active["bank"], pending["bank"])
+        self.assertEqual(active["pos"], pending["pos"])
+        page.locator("#bExplore3D").click()
+        for key in ("y", "n", "i"):
+            page.keyboard.press(key)
+            self.assertEqual(self.game_state(page), active)
+        page.locator("#sceneBackToPlay").click()
+        page.locator("#bInsN").click()
+        expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
+
     def test_exploring_an_active_hand_restores_the_camera_and_preserves_money(self):
         page = self.open(no_webgl=False)
         self.stage_hand(page, ["8S", "9D", "8H", "7C"])
@@ -269,6 +309,9 @@ class CinematicTableTests(unittest.TestCase):
         start = page.evaluate(anchor)
         page.locator("#bExplore3D").click()
         expect(page.locator("#sceneExploreControls")).to_be_visible()
+        for key in ("h", "s", "d", "p"):
+            page.keyboard.press(key)
+            self.assertEqual(self.game_state(page), before)
         page.locator("#sceneWorldPick").select_option("grove")
         page.wait_for_timeout(350)
         home = page.evaluate(anchor)

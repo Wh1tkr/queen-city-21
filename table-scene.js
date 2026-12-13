@@ -527,7 +527,7 @@
   function paintWorld(){
     const c=sky.image,x=c.getContext('2d'),w=c.width,h=c.height;
     globe.rotation.y=0;
-    sky.repeat.x=worldIndex===0||worldIndex===5?12:9;
+    sky.repeat.x=worldIndex===0||worldIndex===5?12:10;
     sky.offset.x=.5-.75*sky.repeat.x;
     const room=worldIndex===0||worldIndex===5;
     const uv=globe.geometry.attributes.uv;
