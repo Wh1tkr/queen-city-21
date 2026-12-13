@@ -69,4 +69,4 @@ The public website is served from `gh-pages`. A merge to `main` alone does not p
 - Card, chip and shuffle sounds: Casino Audio by Kenney (CC0)
 - 3D renderer: Three.js r170 (MIT; license in `vendor/three-LICENSE.txt`)
 - The environment panoramas use AI-generated artwork created for this game. The world thumbnails show the rendered tables.
-- [Wooden floor and stone wall materials](img/materials/README.md) (CC0). The material notes list the authors, sources and six texture maps.
+- [Scanned floor, wall, wood and marble materials](img/materials/README.md) (CC0). The material notes list the authors, sources and all twelve texture maps.

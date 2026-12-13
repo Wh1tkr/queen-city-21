@@ -17,7 +17,7 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 
 The owner requested that work continue and updates be published, then explicitly moved accounts to last and selected photorealistic environments first. The first implementation release is a Grand Casino pilot. The previous source review did not implement or deploy a graphics change.
 
-**Current candidate:** build `5478f90c57d0`, [draft PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30). The room now includes modeled joinery, stone surrounds, a bar, seating, a ceiling and furniture contact shading, with six locally bundled scanned material maps. Desktop framing is lower and wider so the room is visible. A separate portrait camera trial selected pitch 0.53 to show the counter while preserving more playing space than the 0.45 alternative. The other five worlds keep their existing design.
+**Current candidate:** build `c39380f1e13e`, [draft PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30). The room now includes modeled joinery, stone surrounds, a bar, seating, a ceiling and furniture contact shading, with six locally bundled scanned material maps. Desktop framing is lower and wider so the room is visible. A separate portrait camera trial selected pitch 0.53 to show the counter while preserving more playing space than the 0.45 alternative. The other five worlds keep their existing design.
 
 **Publication gate added by the owner:** run the candidate in the browser and check it before pushing it live. `gh-pages` remains on the SAVE-001 release until the interactive walkthrough and candidate validation complete. Current work is a pilot toward more believable environments, not a claim of finished photorealism.
 

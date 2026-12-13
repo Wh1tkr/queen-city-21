@@ -10,7 +10,7 @@
   const DEFAULT_COLORS = ['#e8e1d1', '#b52e39', '#24765a', '#242b32', '#614082', '#d6a13c'];
   const cleanColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
   let THREE, renderer, scene, camera, host, table, railMat, woodMat, feltMat, trimMat, edgeMat;
-  let feltTexture, leatherTexture, woodTexture, environment, carbonTexture, stoneTexture, feltKind='baize';
+  let feltTexture, leatherTexture, woodTexture, environment, environmentSource, environmentTarget, carbonTexture, stoneTexture, feltKind='baize';
   let key, rim, glow, hemisphere, fill, stitchLines, frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
   let casinoRoom, casinoReflection, casinoProbeDirty = false;
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
@@ -70,12 +70,17 @@
     return texture(c, [3, 2]);
   }
   function environmentMap() {
-    const [c, x] = canvas(512, 256);
-    const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#a3aaa8'); g.addColorStop(.45, '#282c2a'); g.addColorStop(1, '#080b0d'); x.fillStyle = g; x.fillRect(0, 0, 512, 256);
-    x.fillStyle = '#ffe7b8'; x.fillRect(60, 40, 100, 28); x.fillStyle = '#dcecff'; x.fillRect(335, 43, 92, 52);
-    const raw = texture(c); raw.mapping = THREE.EquirectangularReflectionMapping;
-    const pmrem = new THREE.PMREMGenerator(renderer); const target = keep(pmrem.fromEquirectangular(raw));
-    pmrem.dispose(); return target.texture;
+    if(!environmentSource){
+      const [c, x] = canvas(512, 256);
+      const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#a3aaa8'); g.addColorStop(.45, '#282c2a'); g.addColorStop(1, '#080b0d'); x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+      x.fillStyle = '#ffe7b8'; x.fillRect(60, 40, 100, 28); x.fillStyle = '#dcecff'; x.fillRect(335, 43, 92, 52);
+      environmentSource=texture(c);environmentSource.mapping=THREE.EquirectangularReflectionMapping;
+    }
+    environmentSource.needsUpdate=true;
+    const pmrem=new THREE.PMREMGenerator(renderer);let target;
+    try{target=keep(pmrem.fromEquirectangular(environmentSource))}finally{pmrem.dispose()}
+    if(environmentTarget){resources.delete(environmentTarget);environmentTarget.dispose()}
+    environmentTarget=target;return target.texture;
   }
   function material(values) { return keep(new THREE.MeshStandardMaterial(values)); }
   function mesh(geometry, mat, parent = scene) { const m = new THREE.Mesh(keep(geometry), mat); parent.add(m); return m; }
@@ -1817,7 +1822,13 @@
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
         renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
-        renderer.domElement.addEventListener('webglcontextrestored',()=>{if(disposed||generation!==epoch)return;mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint()});
+        renderer.domElement.addEventListener('webglcontextrestored',()=>{
+          if(disposed||generation!==epoch)return;
+          try{
+            scene.environment=environment=environmentMap();
+            mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint();
+          }catch(error){console.warn(error);fail()}
+        });
         host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);paint();
         if(!mounted)return false;
         resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
@@ -1830,7 +1841,7 @@
   }
   function destroy(){
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;pitch=.62;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
-    samples=null;previewDrag=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
+    samples=null;previewDrag=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,zoomBy,get exploring(){return exploring},

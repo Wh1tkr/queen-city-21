@@ -6,6 +6,7 @@ This is the first WORLD-001 implementation, not completion of all six environmen
 
 - Baseline runtime: main `c6a35a1736ce69e0d0571926cd2c40f2740fd548`; the public SAVE-001 build is `9b5837a270ee`.
 - Initial corrected review candidate: `30418158c053cc3c7a5aa1f3bc3904c927b92fc1`, build `b25866195227`, [PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30).
+- Current recovery candidate: build `c39380f1e13e`. In addition to portrait framing, both the generic lighting map and Casino reflection are regenerated after WebGL context restoration. The generic source canvas is reused, the previous target is disposed, and both references are cleared on renderer destruction.
 - Changes are confined to the Grand Casino environment and its packaging, framing and verification. Game rules, payouts, saves and account features are outside this release.
 - The room now has modeled joinery, stone surrounds, window reveals, a bar, shaped stools and lounge furniture, a ceiling and furniture contact shading. The table base is more proportionate.
 - Six scanned color/normal/roughness maps are bundled locally. [Material provenance](../img/materials/README.md) records the sources, licensing, dimensions, sizes and hashes.
@@ -37,7 +38,9 @@ The first candidate rendered all lit surfaces black while unlit text remained vi
 
 The separate HTTPS review build was opened in the interactive cloud browser. That browser explicitly reports WebGL disabled and enters the supported fallback. In an isolated preview profile with anonymous sharing disabled, a $25 wager, deal, stand, dealer bust and $1,025 final bankroll were verified. This is fallback gameplay evidence only; it does not count as a 3D walkthrough.
 
-The working Chromium/WebGL browser is separately checking actual mouse chip selection, dealing, camera controls, Casino Maker transitions, active-hand recovery, split/stand settlement, texture counts, idle rendering and WebGL context recovery. The Casino reflection is recaptured after context restoration because render-target contents do not survive context loss. Final results, final CI and publication state must be added before this document is treated as release acceptance.
+The working Chromium/WebGL browser is separately checking actual mouse chip selection, dealing, camera controls, Casino Maker transitions, active-hand recovery, split/stand settlement, texture counts, idle rendering and WebGL context recovery. Actual chip selection, the $25 wager, visible Deal action and the exact active cards have passed. Whole-page image capture then timed out after the fixture reload, including in a serialized run; that interrupted run is not a completed smoke pass. Bounded diagnostics found a stopped render loop, unchanged gameplay and no WebGL errors; disabling finished CSS animations did not fix the capture. Baseline and fresh-page comparisons are isolating the capture failure before the remaining checks proceed.
+
+The generic lighting map and Casino reflection are regenerated after context restoration because render-target contents do not survive context loss. Final results, final CI and publication state must be added before this document is treated as release acceptance.
 
 ## Checks already completed
 
@@ -46,4 +49,4 @@ The working Chromium/WebGL browser is separately checking actual mouse chip sele
 - Script syntax, native resource references, workflow configuration and build-stamp idempotence passed.
 - The browser unit-test inventory remains 97 methods, with no baseline assertions removed or weakened.
 
-The initial candidate's WebKit/native CI is running. Existing baseline failures are listed in [PROJECT_STATUS.md](../PROJECT_STATUS.md); a baseline failure must be distinguished from a new regression. The public website has not been updated at this checkpoint.
+Initial candidate CI completed the core group (37/37), both session groups (13/13 each), and the complete native build/resource/launch/wager/Live Activity job. The worlds group had the previously documented Christmas, TriLux clipping and two rotation-subtest failure events. The next candidate's WebKit session run exposed a double-passive handoff failure with the settled round saved correctly. The same condition was found in a released-main CI run; session runtime and tests are byte-identical. Its cause remains unresolved and it is being recorded as a separate reliability follow-up. Existing baseline failures are listed in [PROJECT_STATUS.md](../PROJECT_STATUS.md); no failing assertion has been suppressed. The public website has not been updated at this checkpoint.
