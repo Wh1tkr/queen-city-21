@@ -1,10 +1,12 @@
 /* Queen City 21 offline helper.
    The game page always comes from the network when there is one, so a new version shows up right away;
-   the cached copy is only used offline. Pictures, sounds and fonts come from the cache at once and are
+   the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
+   Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v1';
+const CACHE = 'qc21-shell-v2-3d';
+const CORE = ['./', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js'];
 const SHELL = [
-  './', 'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',
   'cards/court-engraving.webp', 'cards/linen-stock.webp', 'cards/linen-back-classic.webp',
   'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp',
@@ -14,8 +16,9 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  // The game page must be cached for the helper to be any use offline; the pictures and sounds are best effort.
-  e.waitUntil(caches.open(CACHE).then(c => c.add('./').then(() => Promise.all(SHELL.slice(1).map(u => c.add(u).catch(() => {})))))
+  // Install a complete game shell; decorative assets are best effort.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))
+    .then(() => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))))
     .then(() => self.skipWaiting()));
 });
 
@@ -49,6 +52,13 @@ self.addEventListener('fetch', e => {
   }
   const key = assetKey(url);
   if (!key) return;
+  if (/\.(?:m?js|css)$/.test(url.pathname)) {
+    e.respondWith(caches.open(CACHE).then(c => fetch(req, {cache: 'no-cache'}).then(res => {
+      if (res.ok) e.waitUntil(c.put(key, res.clone()));
+      return res;
+    }).catch(() => c.match(key).then(hit => hit || Response.error()))));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(async c => {
     const hit = await c.match(key);
     const fresh = fetch(req).then(async res => {

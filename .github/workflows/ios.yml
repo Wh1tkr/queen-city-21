@@ -77,8 +77,8 @@ jobs:
           support = [Path("favicon-32.png"), Path("og.jpg"), *Path(".").glob("icon-*.png")]
           for file in support:
               assert (app / "Game" / file).stat().st_size > 0, f"Missing game artwork: {file}"
-          assets = [Path("index.html"), Path("manifest.json")]
-          for directory in ["cards", "img", "snd", "fonts"]:
+          assets = [Path("index.html"), Path("manifest.json"), Path("table-scene.js"), Path("table-scene.css")]
+          for directory in ["cards", "img", "snd", "fonts", "vendor"]:
               assets.extend(file for file in Path(directory).rglob("*") if file.is_file())
           for file in assets:
               copied = app / "Game" / file
