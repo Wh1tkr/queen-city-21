@@ -1163,6 +1163,25 @@ html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
 @media(max-width:350px){#hStudio b{font-size:20px}.studio-heading{font-size:21px}.studio-sub{font-size:9px!important}.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.studio-theme .theme-art,.studio-demo{transition:none}}
 
+
+/* Final material-detail pass: every denomination has a swatch; preview accents never cover controls. */
+#hStudio b{letter-spacing:-.025em}
+#hStudio .studio-icon{position:relative}
+#hStudio .studio-icon::after{content:"";position:absolute;inset:3px;border:1px solid #f4d58f70;border-radius:inherit;pointer-events:none}
+.studio-theme .theme-art{isolation:isolate}
+.studio-theme:not(.has-scene) .theme-art{background:radial-gradient(ellipse at 50% 0%,var(--theme-light),transparent 70%),url(img/baize.webp) center/85px,linear-gradient(145deg,var(--theme-felt),#11171a);background-blend-mode:screen,soft-light,normal;box-shadow:inset 0 0 0 1px var(--theme-trim),inset 0 0 18px #0009}
+.studio-theme:not(.has-scene) .theme-art::after{content:"";position:absolute;left:15%;right:15%;bottom:-45%;height:90%;border:3px solid var(--theme-trim);border-radius:50%;box-shadow:0 0 8px var(--theme-light)}
+.studio-chip-colors label{grid-template-columns:28px minmax(0,1fr) 28px;gap:5px;padding:7px 6px}
+.studio-chip-colors label .studio-chip-sample{width:25px;min-width:25px;font-size:7px}
+.studio-chip-colors label input{width:28px}
+.studio-demo-chips{max-width:36%;flex-wrap:wrap;gap:3px;justify-content:flex-start}
+.studio-demo-chips .studio-chip{width:clamp(14px,4.1vw,24px);font-size:7px!important}
+.studio-demo .studio-cards{z-index:2}
+.studio-demo[data-studio-motion=true] .studio-surface::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 20px var(--studio-glow-paint);opacity:.3;animation:studio-breathe 9s ease-in-out infinite alternate}
+.studio-demo[data-studio-light=off] .studio-surface::after{display:none}
+html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-print-color)}
+@media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
+@media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1292,7 +1311,7 @@ html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
    <div class="studio-demo" id="studioDemo" aria-hidden="true"><div class="studio-surface">
     <div class="studio-print"><span id="studioPrintName">Queen City 21</span><small id="studioPrintMark">BLACKJACK</small></div>
     <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
-    <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span></div>
+    <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c1">1</span><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span><span class="studio-chip c500">500</span><span class="studio-chip c1000">1K</span></div>
    </div></div>
   </div>
   <div class="studio-controls" id="studioControls">
@@ -1446,7 +1465,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · table-studio-3';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · table-studio-4';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3101,7 +3120,7 @@ function openM(id){const m=$('#'+id);
   const lock=phase!=='betting'||NET.on;$('#oTable').disabled=$('#oSide').disabled=lock;$$('#customBox select').forEach(x=>x.disabled=lock);$('#oCoach').disabled=NET.on;$('#setNote').textContent=NET.on?'At a shared table the host’s table rules apply and the strategy coach is off for everyone. Leave the table to change them.':lock?'Table and side bet settings unlock when this hand is over.':'Your table is saved when you leave, shoe and count included. It starts fresh only when you shuffle a new shoe, change tables, or reset.';$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
- if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches();$('#studioControls').scrollTop=0;$$('[data-studio-jump]').forEach((b,i)=>b.classList.toggle('on',i===0));$('#studioStatus').textContent=''}
+ if(id==='m-look'){$('#oName').value=P.set.name||'';drawSwatches();$('#studioControls').scrollTop=0;$$('[data-studio-jump]').forEach((b,i)=>{b.classList.toggle('on',i===0);b.setAttribute('aria-pressed',String(i===0))});$('#studioStatus').textContent=''}
  if(id==='m-stats'){$('#lastShoe').hidden=!P.train.lastShoe;const S=P.stats,D=P.train.sd,pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
   const view=$('#statView').value,B=view==='all'?null:S.by[view];
   $('#statGrid').innerHTML=(B?[['Rounds played',B.hands||0],['Hands settled',(B.won||0)+(B.lost||0)+(B.push||0)],['Hands won',B.won||0],['Hands lost',B.lost||0],['Pushes',B.push||0],['Blackjacks dealt',B.bj||0],['Win rate excluding pushes',pc(B.won||0,(B.won||0)+(B.lost||0))],
@@ -3921,37 +3940,37 @@ const STUDIO_THEMES=[
  ['emerald','Midnight Emerald','Deep green & brass','♦',{felt:'#0d463b',rail:'#493429',trim:'#e8d097',texture:'diamond',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#e8bf6e',intensity:50,stitch:true,chipStyle:'gilded',equipment:'brass',metal:'brass',font:'royal',mark:'diamond',buttons:'wood',deck:'classic',back:'green'}],
  ['winter','Winter Luxe','Ice blue & silver','✦',{felt:'#24475c',rail:'#242d39',trim:'#d7e9ed',texture:'linen',railMaterial:'suede',lighting:'edge',room:'gallery',lightColor:'#b7e5ff',intensity:60,stitch:true,stitchColor:'#d4e0e1',chipStyle:'ceramic',equipment:'chrome',metal:'chrome',font:'royal',mark:'star',buttons:'glass',deck:'modern',back:'blue'}],
  ['ember','Velvet Inferno','Crimson & copper','♦',{felt:'#542531',rail:'#2d1920',trim:'#e4b688',texture:'velvet',railMaterial:'leather',lighting:'orbit',room:'embers',lightColor:'#ff865a',intensity:65,stitch:true,stitchColor:'#bc875f',chipStyle:'obsidian',chipEdge:'wide',cardEdge:'gold',equipment:'brass',metal:'copper',font:'italic',mark:'diamond',buttons:'metal',deck:'gold',back:'black'}],
- ['ocean','Adriatic After Dark','Marine glass & platinum','✧',{felt:'#10414b',rail:'#18343e',trim:'#bfe9e1',texture:'topography',railMaterial:'metal',lighting:'orbit',room:'ocean',lightColor:'#4ddbe6',intensity:65,chipStyle:'ceramic',equipment:'chrome',metal:'chrome',font:'modern',mark:'star',buttons:'glass',deck:'modern',back:'modern'}],
+ ['ocean','Ocean After Dark','Marine glass & platinum','✧',{felt:'#10414b',rail:'#18343e',trim:'#bfe9e1',texture:'topography',railMaterial:'metal',lighting:'orbit',room:'ocean',lightColor:'#4ddbe6',intensity:65,chipStyle:'ceramic',equipment:'chrome',metal:'chrome',font:'modern',mark:'star',buttons:'glass',deck:'modern',back:'modern'}],
  ['private','The Private Club','Walnut & vintage linen','♣',{felt:'#284a35',rail:'#68452d',trim:'#d7bf8e',texture:'linen',railMaterial:'wood',lighting:'spot',room:'amber',lightColor:'#f1c58e',intensity:30,chipStyle:'photo',equipment:'brass',metal:'brass',font:'classic',mark:'spade',buttons:'wood',deck:'worn',back:'worn'}],
  ['marble','Imperial Gallery','Stone, ivory & gold','♛',{felt:'#303e3d',rail:'#77746a',trim:'#f1d68b',texture:'marble',railMaterial:'stone',lighting:'spot',room:'gallery',lightColor:'#f7e1b2',intensity:45,chipStyle:'gilded',equipment:'brass',metal:'brass',font:'royal',mark:'crown',buttons:'metal',deck:'gold',back:'gold'}],
  ['eclipse','Total Eclipse','Carbon & electric blue','♠',{felt:'#182432',rail:'#1b2026',trim:'#83b9ef',texture:'hex',railMaterial:'carbon',lighting:'edge',room:'midnight',lightColor:'#448bff',intensity:65,chipStyle:'obsidian',equipment:'smoke',metal:'black',font:'modern',mark:'spade',buttons:'glass',deck:'modern',back:'black'}]
 ];
 function studioNormalize(value){
- const input=value&&typeof value==='object'?value:{},L={...DEF.set.look,...STUDIO_DEFAULT};
- for(const k of ['felt','rail','trim','lightColor','stitchColor'])L[k]=hexOK(input[k],L[k]);
+ const input=value&&typeof value==='object'?value:{},L={...DEF.set.look,...STUDIO_DEFAULT},color=(v,d)=>typeof v==='string'?hexOK(v,d).toLowerCase():d;
+ for(const k of ['felt','rail','trim','lightColor','stitchColor'])L[k]=color(input[k],L[k]);
  for(const [k,values] of Object.entries(STUDIO_ENUM))L[k]=values.includes(input[k])?input[k]:L[k];
  for(const k of ['motion','reaction','stitch'])L[k]=input[k]===true;
- L.intensity=Number.isFinite(+input.intensity)?Math.max(0,Math.min(100,Math.round(+input.intensity))):STUDIO_DEFAULT.intensity;
- L.deck=Object.prototype.hasOwnProperty.call(DECKS,input.deck)?input.deck:'classic';
- L.back=Object.prototype.hasOwnProperty.call(BACKS,input.back)?input.back:'red';
- L.chipColors=Object.fromEntries(STUDIO_DEN.map(d=>[d,hexOK(input.chipColors?.[d],STUDIO_COLORS[d])]));
+ L.intensity=(typeof input.intensity==='number'||typeof input.intensity==='string'&&input.intensity.trim()!=='')&&Number.isFinite(+input.intensity)?Math.max(0,Math.min(100,Math.round(+input.intensity))):STUDIO_DEFAULT.intensity;
+ L.deck=typeof input.deck==='string'&&Object.prototype.hasOwnProperty.call(DECKS,input.deck)?input.deck:'classic';
+ L.back=typeof input.back==='string'&&Object.prototype.hasOwnProperty.call(BACKS,input.back)?input.back:'red';
+ L.chipColors=Object.fromEntries(STUDIO_DEN.map(d=>[d,color(input.chipColors?.[d],STUDIO_COLORS[d])]));
  L.theme=STUDIO_THEMES.some(t=>t[0]===input.theme)?input.theme:'custom';
- if(input.theme==null&&['felt','rail','trim','deck','back'].every(k=>L[k]===DEF.set.look[k]))L.theme='classic';
+ if(input.theme==null&&['felt','rail','trim','deck','back'].every(k=>L[k]===DEF.set.look[k])&&Object.entries(STUDIO_ENUM).every(([k])=>L[k]===STUDIO_DEFAULT[k]))L.theme='classic';
  return L;
 }
 function studioThemeLook(key){const t=STUDIO_THEMES.find(t=>t[0]===key)||STUDIO_THEMES[0];return studioNormalize({...DEF.set.look,...STUDIO_DEFAULT,...t[4],theme:t[0]})}
 function studioLuminance(hex){const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
-function studioContrast(hex){return studioLuminance(hex)>.179?'#11151a':'#fff'}
+function studioContrast(hex){return studioLuminance(hex)>.179?'#000000':'#ffffff'}
 function studioSafeFelt(hex){if(studioLuminance(hex)<=.20)return hex;let rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16));let k=1;while(k>.3){k-=.05;const next='#'+rgb.map(v=>Math.round(v*k).toString(16).padStart(2,'0')).join('');if(studioLuminance(next)<=.20)return next}return '#444444'}
-function studioPrintColor(trim,cloth){const t=studioLuminance(trim),f=studioLuminance(cloth);return (Math.max(t,f)+.05)/(Math.min(t,f)+.05)>=3?trim:'#f7edd8'}
+function studioPrintColor(trim,cloth){const t=studioLuminance(trim),f=studioLuminance(cloth);return (t+.05)/(f+.05)>=3?trim:'#f7edd8'}
 function studioAlpha(n){return Math.round(Math.max(0,Math.min(1,n))*255).toString(16).padStart(2,'0')}
 function studioApply(){
  const L=P.set.look=studioNormalize(P.set.look),demo=$('#studioDemo');
  for(const el of [DE,demo]){
   if(!el)continue;
-  const attrs={studioFelt:L.texture,studioRail:L.railMaterial,studioLight:L.lighting,studioRoom:L.room,studioChips:L.chipStyle,studioChipEdge:L.chipEdge,studioCardEdge:L.cardEdge,studioEquipment:L.equipment,studioMetal:L.metal,studioFont:L.font,studioMark:L.mark,studioButtons:L.buttons,studioMotion:String(L.motion),studioStitch:String(L.stitch),deck:L.deck};
+  const attrs={studioFelt:L.texture,studioRail:L.railMaterial,studioLight:L.lighting,studioRoom:L.room,studioChips:L.chipStyle,studioChipEdge:L.chipEdge,studioCardEdge:L.cardEdge,studioEquipment:L.equipment,studioMetal:L.metal,studioFont:L.font,studioMark:L.mark,studioButtons:L.buttons,studioMotion:String(L.motion&&L.intensity>0&&L.lighting!=='off'),studioStitch:String(L.stitch),deck:L.deck};
   for(const [k,v] of Object.entries(attrs))el.dataset[k]=v;
-  el.dataset.studioActive=String(L.texture!=='baize'||L.railMaterial!=='wood'||L.lighting!=='off'||L.room!=='classic'||L.stitch||studioLuminance(L.felt)>.20);
+  el.dataset.studioActive=String(L.texture!=='baize'||L.railMaterial!=='wood'||L.lighting!=='off'||L.room!=='classic'||L.stitch||studioLuminance(L.felt)>.20||L.metal!=='classic');
   const vars={'--felt':L.felt,'--rail':L.rail,'--trim':L.trim,'--studio-felt-safe':studioSafeFelt(L.felt),'--studio-print-color':studioPrintColor(L.trim,studioSafeFelt(L.felt)),'--studio-button-ink':studioContrast(L.trim),'--studio-light-paint':L.lightColor+studioAlpha(L.intensity/100*.37),'--studio-glow-paint':L.lightColor+studioAlpha(L.intensity/100*.65),'--studio-glow-size':Math.round(5+L.intensity*.47)+'px','--studio-edge':L.intensity>0&&(L.lighting==='edge'||L.lighting==='orbit')?L.lightColor+studioAlpha(L.intensity/100*.9):L.trim+'77','--studio-stitch-color':L.stitchColor,'--cback':'url('+BACKS[L.back]+')'};
   for(const d of STUDIO_DEN){vars['--studio-c'+d]=L.chipColors[d];vars['--studio-t'+d]=studioContrast(L.chipColors[d])}
   for(const [k,v] of Object.entries(vars))el.style.setProperty(k,v);
@@ -3990,7 +4009,7 @@ function studioRefresh(){
  $$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioPreset===L.theme)));
  $('#studioIntensity').textContent=L.intensity+'%';studioLibrary();
 }
-function studioChange(k,v,refresh=true){P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail')$$('#swRail .swb').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(k==='trim')$$('#swTrim .swb').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}save()}
+function studioChange(k,v,refresh=true){P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail'||k==='trim')$$((k==='rail'?'#swRail':'#swTrim')+' .swb').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}save()}
 function studioPreset(key){P.set.look=studioThemeLook(key);applyLook();drawSwatches();save()}
 function studioRoundCue(){
  const L=P.set.look;if(!L.reaction||L.lighting==='off'||L.intensity===0||reduced||!$('#home').hidden||!$('#train').hidden||!$('#studioAura').animate)return;
@@ -4000,7 +4019,7 @@ function studioInit(){
  $('#studioCardA').innerHTML=cardEl({r:'A',s:'S'}).querySelector('.front').innerHTML;$('#studioCardB').innerHTML=cardEl({r:'K',s:'H'}).querySelector('.front').innerHTML;
  $('#studioThemesGrid').innerHTML=STUDIO_THEMES.map(([key,label,desc,mark])=>{const L=studioThemeLook(key),art=STUDIO_ART[key];return '<button type="button" class="studio-theme'+(art?' has-scene':'')+'" data-studio-preset="'+key+'" aria-pressed="false" style="--theme-felt:'+L.felt+';--theme-rail:'+L.rail+';--theme-trim:'+L.trim+';--theme-light:'+L.lightColor+'80'+(art?';--studio-art-pos:'+art:'')+'"><span class="theme-art" aria-hidden="true"><i>'+mark+'</i></span><b>'+label+'</b><small>'+desc+'</small></button>'}).join('');
  $('#studioThemesGrid').addEventListener('click',e=>{const b=e.target.closest('[data-studio-preset]');if(b)studioPreset(b.dataset.studioPreset)});
- $('#studioChipColors').innerHTML=STUDIO_DEN.map(d=>'<label>$'+d.toLocaleString('en-US')+'<input type="color" data-studio-den="'+d+'" aria-label="'+d+' dollar chip color"></label>').join('');
+ $('#studioChipColors').innerHTML=STUDIO_DEN.map(d=>'<label><span class="studio-chip-sample studio-chip c'+d+'" aria-hidden="true">'+(d===1000?'1K':d)+'</span><span>$'+d.toLocaleString('en-US')+'</span><input type="color" data-studio-den="'+d+'" aria-label="'+d+' dollar chip color"></label>').join('');
  $$('[data-studio]').forEach(el=>{
   const live=el.type==='color'||el.type==='range';
   const changed=()=>{const k=el.dataset.studio,v=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;studioChange(k,v,!live)};
@@ -4012,7 +4031,7 @@ function studioInit(){
   if(P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';
   P.set.look.theme='custom';applyLook();$('#m-look [data-studio=chipStyle]').value=P.set.look.chipStyle;$$('[data-studio-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));save();
  });el.addEventListener('change',()=>{studioRefresh();save()})});
- $$('[data-studio-jump]').forEach(b=>b.onclick=()=>{$$('[data-studio-jump]').forEach(x=>x.classList.toggle('on',x===b));const target=$('#'+b.dataset.studioJump),controls=$('#studioControls');controls.scrollTop+=target.getBoundingClientRect().top-controls.getBoundingClientRect().top-$('#studioControls .studio-nav').offsetHeight;});
+ $$('[data-studio-jump]').forEach(b=>b.onclick=()=>{$$('[data-studio-jump]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});const target=$('#'+b.dataset.studioJump),controls=$('#studioControls');controls.scrollTop+=target.getBoundingClientRect().top-controls.getBoundingClientRect().top-$('#studioControls .studio-nav').offsetHeight;});
  $('#studioSave').onclick=()=>{
   const input=$('#studioSaveName'),name=input.value.trim().slice(0,32),status=$('#studioStatus');if(!name){status.textContent='Enter a name for this design.';input.focus();return}
   const a=studioProfiles(),i=a.findIndex(v=>v.name.toLowerCase()===name.toLowerCase());
@@ -4028,11 +4047,11 @@ function applyLook(){const L=P.set.look=studioNormalize(P.set.look);L.felt=hexOK
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
  const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?57:57*14/nm.length)+'px';$('#menuName').textContent=nm||'Blackjack';
  $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`);studioApply()}
-function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
+function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" aria-pressed="${L[key]===v}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
  $('#swFelt').innerHTML=mk(FELTS,'felt')+`<label><input type="color" id="oFeltC" value="${L.felt}" aria-label="Any felt color">Any color</label>`;
  $('#swDeck').innerHTML=Object.entries(DECKS).map(([k,[n]])=>`<button class="swb dk${L.deck===k?' on':''}" data-key="deck" data-v="${k}" data-deck="${k}" aria-label="${n}" aria-pressed="${L.deck===k}"><span class="face front">${cardSVG({r:'A',s:'H'})}</span><small>${n}</small></button>`).join('');
  $('#swRail').innerHTML=mk(RAILS,'rail');$('#swBack').innerHTML=mk(BACKN,'back',' cb');$('#swTrim').innerHTML=mk(TRIMS,'trim');
- $('#oFeltC').oninput=e=>{studioChange('felt',e.target.value,false);$$('#swFelt .swb').forEach(b=>b.classList.remove('on'))};studioRefresh()}
+ $('#oFeltC').oninput=e=>{studioChange('felt',e.target.value,false);$$('#swFelt .swb').forEach(b=>{const on=b.dataset.v===e.target.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})};studioRefresh()}
 $('#m-look').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;P.set.look[b.dataset.key]=b.dataset.v;P.set.look.theme='custom';if(b.dataset.key==='deck'){P.set.look.back=DECKS[b.dataset.v][1];new Image().src=backSrc()}applyLook();drawSwatches();save();$(`#m-look .swb[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`)?.focus()});
 $('#oName').oninput=e=>{P.set.name=e.target.value.slice(0,24);applyLook();save()};
 $('#bSurprise').onclick=()=>{const choices=STUDIO_THEMES.filter(t=>t[0]!=='classic'&&t[0]!==P.set.look.theme);studioPreset(choices[rnd(choices.length)][0])};
