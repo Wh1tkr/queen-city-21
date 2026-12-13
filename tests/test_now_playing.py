@@ -90,9 +90,12 @@ class NowPlayingTests(unittest.TestCase):
             for glyph in ["8", "♠"]:
                 positions = [label["x"] for label in pair_labels if label["text"] == glyph]
                 self.assertEqual(len(set(positions)), 2, f"Expected {glyph} on each card")
-            expect(page.locator("#tableGlance small")).to_have_text("$50 wager · Dealer 2")
+            # Lucky Lucky has resolved; the compact header includes the live
+            # $50 main wager and $10 Buster wager while details describe the hand.
+            expect(page.locator("#tableGlance small")).to_have_text("Bet $60")
 
             page.locator("#tableGlance").tap()
+            expect(page.locator("#glanceDetail")).to_have_text("$50 wager · Dealer 2")
             page.locator("#glanceSettings").tap()
             page.locator("#oTotals").check()
             page.wait_for_function("navigator.mediaSession.metadata?.title === 'Your turn · 16'")
