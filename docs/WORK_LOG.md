@@ -61,6 +61,16 @@ Failures emitted before cancellation included four methods also seen in baseline
 
 The live release branch is unchanged. The next handoff should record the fixture commit and the complete parallel CI results.
 
+## 2026-12-13T21:30:28Z — Fixture synchronization committed (SAVE-001)
+
+**Owner:** ChatGPT. [PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29) now contains `9a56d337cb69a2ba0dfaea2852d347774c552ed5`; runtime build remains `1babd499d3c6`. Current main documentation was merged into the review branch so an assistant checking out that branch also receives the shared handoff.
+
+Completed worlds-group logs confirmed `ReferenceError: Can't find variable: __bj` in two tests that read game state immediately after reload. Eight Python test files now wait for initialized active ownership at the affected entry points, or for one completed history entry rather than the existence of the startup-created empty history key. The separate Chromium session job passed 11 tests and failed one banner assertion while the old tab was navigating; its helper now waits for the replacement document's passive state with interval polling before the unchanged banner check.
+
+All 413 assertion calls in the seven general fixture files were unchanged. Three focused Chromium fallback cases passed in 58.712 seconds; the initial-deal takeover case passed separately in 54.085 seconds after passive-state synchronization. Interval polling was then selected for the intentionally background tab; the latest full CI run verifies that final fixture revision. Syntax, whitespace and 96-method inventory checks passed. No runtime code was modified by these fixture changes.
+
+The completed prior worlds group reported 27 tests with two readiness errors, a Christmas-control visibility failure and two rotated-camera subcase failures. The readiness errors are addressed by this commit. Christmas visibility and rotated-camera failures were also observed on baseline; the earlier live-camera failure did not recur in this group. Do not alter unrelated assertions to obtain a green result. Latest [parallel CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235093) and [automatic native CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49166235089) are running; the earlier native runtime pass remains documented above. No live deployment has occurred.
+
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.
