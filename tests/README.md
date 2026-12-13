@@ -33,3 +33,18 @@ WebKit opens the local checkout in a fresh mobile browser context for each test.
 The audio tests decode the shipped recordings and render game cues, synthesized fallbacks, and muted playback in WebKit. The Now Playing test plays the ambience track and inspects the title and artwork published for a dealt hand. The iPhone system interface and its speakers require a physical device to verify.
 
 The session-safety suite opens multiple desktop tabs in the same isolated browser context to check ownership, staged wagers, saved hands, and deliberate keyboard actions. A delayed-owner case holds the handoff response past the wait deadline and checks that the original Continue request safely finishes without another click or duplicate settlement. It uses Original 2D with WebGL disabled, so these checks cover persistence and input rather than graphics. It runs with WebKit in normal discovery and with Chromium in the dedicated command above. Set `QC21_CHROMIUM_EXECUTABLE` only when using a separately installed Chromium executable. Multiplayer tests use separate contexts for separate players, so local session ownership is not confused with account or device synchronization.
+
+## Comparable world screenshots and renderer checks
+
+The standalone world utilities require Playwright and an actual Chromium executable. They serve the selected local checkout at `http://table.test`, block external requests and service workers, disable anonymous hand sharing, and use a fresh profile for each screen size. They require real WebGL; a fallback canvas is a failure. These utilities do not add methods to the CI test inventory.
+
+Capture a baseline from a detached worktree at a known commit, then capture the candidate with the same arguments and a different output directory and label:
+
+```sh
+python scripts/capture_world.py --root /path/to/checkout --output /path/to/evidence --executable /path/to/chromium --label candidate --orbit
+python scripts/smoke_world.py --root /path/to/checkout --output /path/to/evidence --executable /path/to/chromium --label candidate
+```
+
+`capture_world.py` uses desktop 1366×768, wide 1920×1080, phone 390×844 and tablet 1024×768 profiles. Phone and tablet use device pixel ratio 2; the other profiles use 1. `--orbit` adds the same desktop orbit and Casino Maker views. `--profiles desktop,phone` selects a subset. The JSON report records internal canvas size, graphics implementation, draw calls, triangles, textures, page errors, console warnings/errors, failed local assets and WebGL errors alongside each screenshot. Its initial elapsed time includes software rendering and screenshot readback, so it is not a device loading benchmark.
+
+`smoke_world.py` defaults to desktop and phone. It carries one deterministic active hand through world changes, repeated returns to Grand Casino, two Original 2D/3D destroy/remount cycles, and reload; then it splits and settles the hand. It checks preserved gameplay state, stable return/remount texture counts, one mounted canvas, clean WebGL errors and a stopped render loop at rest. Desktop captures include left, right and rear orbits. The phone run also checks landscape and Sideways mode. Both utilities use ANGLE/SwiftShader, which provides actual software WebGL but does not certify physical Windows, phone or tablet GPU performance. Review the images as well as the JSON before treating a world change as visually verified.

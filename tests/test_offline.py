@@ -125,15 +125,17 @@ class OfflineAndLoadingTests(unittest.TestCase):
         # Session ownership is required at boot; the 3D scene is loaded on
         # demand. Both must be available after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['session-guard.js', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
+            ['session-guard.js', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
              ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
                  .map(el => el.getAttribute('src') || el.getAttribute('href'))
-                 .filter(path => /(?:session-guard\\.js|table-scene\\.(?:js|css))(\\?|$)/.test(path)),
+                 .filter(path => /(?:(?:session-guard|casino-room)\\.js|table-scene\\.(?:js|css))(\\?|$)/.test(path)),
              ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas']
                  .flatMap(world => ['img/worlds/' + world + '.png',
                                     'img/worlds/' + world + '-preview.webp']),
              ...['stone_wall_diff_1k.jpg', 'stone_wall_nor_gl_1k.jpg', 'stone_wall_rough_1k.jpg',
-                 'wooden_floor_01_diff_1k.jpg', 'wooden_floor_01_nor_gl_1k.jpg', 'wooden_floor_01_rough_1k.jpg']
+                 'wooden_floor_01_diff_1k.jpg', 'wooden_floor_01_nor_gl_1k.jpg', 'wooden_floor_01_rough_1k.jpg',
+                 'dark_wood_diff_1k.jpg', 'dark_wood_nor_gl_1k.jpg', 'dark_wood_rough_1k.jpg',
+                 'marble_01_diff_1k.jpg', 'marble_01_nor_gl_1k.jpg', 'marble_01_rough_1k.jpg']
                  .map(file => 'img/materials/' + file)].map(async path => {
                 const response = await fetch(path);
                 return {path, ok: response.ok, bytes: (await response.arrayBuffer()).byteLength};

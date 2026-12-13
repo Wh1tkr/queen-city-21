@@ -1,13 +1,13 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T22:30:21Z (UTC)
+**Status snapshot:** 2026-12-13T22:44:58Z (UTC)
 **Completed release:** SAVE-001 — reliable saves and deliberate input, live\
 **Active feature:** WORLD-001 — Grand Casino room, material and lighting implementation\
 **Implementation owner:** ChatGPT — WORLD-001\
 **Implementation branch:** `codex/world-realism`, based on verified main `c6a35a1`; renderer, casino room module, material assets, visual checks and packaging\
-**Review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
+**Last completed release review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
 **WORLD-001 implementation claim:** 2026-12-13T22:30:21Z\
-**Latest update:** 2026-12-13T22:30:21Z
+**Latest update:** 2026-12-13T22:44:58Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -16,6 +16,13 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 ### Active WORLD-001 work
 
 The owner requested that work continue and updates be published, then explicitly moved accounts to last and selected photorealistic environments first. The first implementation release is a Grand Casino pilot. The previous source review did not implement or deploy a graphics change.
+
+**Current candidate:** build `b25866195227`, preparing a draft review branch. The room now includes modeled joinery, stone surrounds, a bar, seating, a ceiling and furniture contact shading, with six locally bundled scanned material maps. Desktop framing is lower and wider so the room is visible; the phone camera retains its existing framing. The other five worlds keep their existing design.
+
+**Publication gate added by the owner:** run the candidate in the browser and check it before pushing it live. `gh-pages` remains on the SAVE-001 release until the interactive walkthrough and candidate validation complete. Current work is a pilot toward more believable environments, not a claim of finished photorealism.
+
+Completed so far: four baseline WebGL viewport captures, Node save/session checks (30 passed), offline dependency check in Chromium, native resource configuration review and idempotent build stamping. An initial candidate rendered lit surfaces black despite clean WebGL error status. A targeted GPU readback traced invalid radiance to direct scene-atlas reflection capture with the floor/support geometry. Six-face cube capture followed by PMREM filtering produced finite results and replaced that path. The discarded black candidate is not approved. Full corrected candidate viewport/lifecycle checks, the interactive browser walkthrough, WebKit and native CI are still pending at this checkpoint.
+
 
 | Work | Owner and scope |
 | --- | --- |

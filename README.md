@@ -45,7 +45,7 @@ Casino Maker is the only place to change appearance or select the game table. It
 
 ## Cinematic table and releases
 
-The bundled Three.js renderer models the table, dealer equipment, cards and chips. Grand Casino and Christmas Lodge use furnished 3D rooms. Astral Station uses a modeled planet and star field. Everdawn Grove, Ocean Observatory and Ember Citadel combine 3D scenery with distant panoramic artwork. Only the selected world is active.
+The bundled Three.js renderer models the table, dealer equipment, cards and chips. Grand Casino and Christmas Lodge use furnished 3D rooms. Grand Casino has its own `casino-room.js` module with modeled joinery, stone surrounds, glazed bays, bar and lounge furniture, and contact shading. Its scanned wood and marble maps are bundled locally; the source manifest is in `img/materials/`. Astral Station uses a modeled planet and star field. Everdawn Grove, Ocean Observatory and Ember Citadel combine 3D scenery with distant panoramic artwork. Only the selected world is active.
 
 The game owns cards, wagers, controls and accessible labels. The renderer follows inventory and animations without dealing cards or changing bankrolls. It redraws when the scene changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. **2D Table** restores the original overhead view and releases the 3D renderer.
 
@@ -59,9 +59,9 @@ Choose a world in **Casino Maker → 3D World** without changing the current han
 
 Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. **Casino Maker → Lighting** can turn off the extra decorations. The tree and fireplace remain part of the lodge. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
 
-After changing the page or runtime assets, run `python scripts/stamp_build.py`. This fingerprints the session guard, scene dependencies, worker and room materials, refreshes the existing HTML build marker, and adds matching content versions to the guard, renderer and stylesheet URLs. The between-hands updater detects changes confined to dependencies, while a newly loaded page requests its matching code and styles even before the offline helper takes control.
+After changing the page or runtime assets, run `python scripts/stamp_build.py`. This fingerprints the session guard, scene dependencies, worker and room materials, refreshes the existing HTML build marker, and adds matching content versions to the guard, casino room builder, renderer and stylesheet URLs. The between-hands updater detects changes confined to dependencies, while a newly loaded page requests its matching code and styles even before the offline helper takes control.
 
-The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `sw.js`, `session-guard.js`, `table-scene.js`, `table-scene.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the guard, scene files and vendor directory.
+The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `sw.js`, `session-guard.js`, `casino-room.js`, `table-scene.js`, `table-scene.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the guard, scene files and vendor directory.
 
 ## Credits
 

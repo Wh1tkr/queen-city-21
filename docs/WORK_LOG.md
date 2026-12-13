@@ -148,3 +148,10 @@ Claim: ChatGPT on `codex/world-realism`. The lead owns renderer integration, mat
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.
+
+
+## 2026-12-13 — WORLD-001 candidate implementation
+
+Owner: ChatGPT; branch `codex/world-realism`. Grand Casino now has a dedicated room module, scanned dark-wood and marble materials, world-scaled surfaces, native cylindrical grain on flutes, room reflections, ceiling/contact shading, a slimmer table base, and desktop-specific framing. Accounts remain last. Runtime assets are included in offline caching, fingerprints and native bundle checks.
+
+The first actual render exposed fully black PBR surfaces. GPU readback confirmed invalid reflected radiance; CubeCamera to PMREM filtering fixes the data path. Diagnostic renders and temporary bypass code were not accepted for publication. The temporary bypass has been removed. Corrected candidate `b25866195227` is undergoing viewport and lifecycle checks. Node save/session checks passed30/30, the existing offline test passed in Chromium, and stamping is idempotent. Native/WebKit CI and the owner's newly required interactive browser walkthrough remain pre-publication gates. No graphics release is live at this checkpoint.
