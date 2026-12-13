@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout
+from test_table import serve_checkout, table_tap
 
 
 # Only the host's WKScriptMessageHandler is simulated. The page builds its own
@@ -87,7 +87,7 @@ class LiveActivityBridgeTests(unittest.TestCase):
         expect(page.locator("#oAmbience")).not_to_be_checked()
         page.locator("#oSpeed").select_option("3")
         page.locator("#m-set [data-close]").tap()
-        page.locator('#rack [data-v="25"]').tap()
+        table_tap(page, '#rack [data-v="25"]')
         self.latest(page, True, "Bet $25")
         self.set_shoe(page, ["8S", "2H", "8S", "KD", "3C", "8C"])
 
@@ -159,7 +159,7 @@ class LiveActivityBridgeTests(unittest.TestCase):
         page.locator("#oAmbience").check()
         page.wait_for_function("ambienceRequests.at(-1) === true")
         page.locator("#m-set [data-close]").tap()
-        page.locator('#rack [data-v="25"]').tap()
+        table_tap(page, '#rack [data-v="25"]')
         self.latest(page, True, "Bet $25")
         self.assertEqual(page.evaluate("browserAmbience"), [])
         self.assertIsNone(page.evaluate("navigator.mediaSession?.metadata ?? null"))
@@ -178,7 +178,7 @@ class LiveActivityBridgeTests(unittest.TestCase):
         page.on("pageerror", lambda error: errors.append(str(error)))
         self.assertFalse(page.evaluate("!!window.webkit?.messageHandlers?.queenCityTable"))
         page.locator("#hPlay").tap()
-        page.locator('#rack [data-v="25"]').tap()
+        table_tap(page, '#rack [data-v="25"]')
         self.set_shoe(page, ["TS", "9D", "KH", "8C"])
         page.locator("#hPlay").tap()
         page.locator("#bDeal").tap()

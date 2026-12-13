@@ -26,7 +26,7 @@
   function texture(c, repeat) {
     const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace;
     if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); }
-    t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return t;
   }
   function rng(seed) { return () => ((seed = Math.imul(1664525, seed) + 1013904223 | 0) >>> 0) / 4294967296; }
@@ -92,7 +92,8 @@
     const m = mesh(new THREE.CylinderGeometry(1, 1, depth, 128), mat, parent); m.scale.set(rx, 1, rz); m.position.set(0, y, -.5); m.receiveShadow = true; return m;
   }
   function chipMap(value, color, edge = false) {
-    const [c, x] = canvas(256, edge ? 32 : 256),L=state.look||{},style=L.chipStyle||'photo',edgeStyle=L.chipEdge||'classic',neon=style==='neon',gilt=style==='gilded',dark=style==='obsidian',stripe=gilt?'#d9bc7b':neon?'#dcfff8':'#eaddc3';
+    const [c, x] = canvas(512, edge ? 64 : 512),L=state.look||{},style=L.chipStyle||'photo',edgeStyle=L.chipEdge||'classic',neon=style==='neon',gilt=style==='gilded',dark=style==='obsidian',stripe=gilt?'#d9bc7b':neon?'#dcfff8':'#eaddc3';
+    x.scale(2,2);
     if (edge) {
       x.fillStyle = color; x.fillRect(0, 0, 256, 32);
       const count=edgeStyle==='fine'?16:8,step=256/count;for(let i=0;edgeStyle!=='solid'&&i<count;i++){x.fillStyle=stripe;x.fillRect(i*step+step*.23,0,step*(edgeStyle==='wide'?.55:.34),32);x.fillStyle='#fff5';x.fillRect(i*step+step*.27,0,1,32);}if(gilt){x.fillStyle='#c9aa68';x.fillRect(0,0,256,2);x.fillRect(0,30,256,2);}
@@ -104,7 +105,7 @@
       if(gilt||neon){x.strokeStyle=gilt?'#e2c687':color;x.lineWidth=3;x.beginPath();x.arc(128,128,94,0,Math.PI*2);x.stroke();}
       x.beginPath(); x.arc(128, 128, 83, 0, Math.PI*2); x.fillStyle=dark?'#11181c':neon?'#e8f9f4':'#efe8d7';x.fill();
       x.strokeStyle = color; x.lineWidth = 3; x.beginPath(); x.arc(128, 128, 75, 0, Math.PI*2); x.stroke();
-      x.fillStyle=dark?'#ecdfc4':'#21292b';x.font = `bold ${value >= 1000 ? 49 : 59}px Georgia`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(value >= 1000 ? '1,000' : String(value), 128, 132);
+      x.fillStyle=dark?'#ecdfc4':'#21292b';x.font = `bold ${value >= 1000 ? 56 : 74}px Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(value >= 1000 ? '1K' : String(value), 128, 132, 135);
       x.font = 'bold 13px sans-serif'; x.fillText('QUEEN CITY', 128, 86); x.fillText('21', 128, 176);
       x.strokeStyle=gilt?'#ecc077':'#e9dec4';x.lineWidth=2;x.beginPath();x.arc(128,128,97,0,Math.PI*2);x.stroke();
       for(let i=0;i<40;i++){
@@ -242,10 +243,11 @@
   }
   // Build the printed layer from the game's actual pip positions and symbols.
   // No private card identity is sampled while the dealer's card is down.
-  let shadowGeo,cardShape,cardBody,cardEdge,coinShape,backMat,plate,linen,worn,soft,observer,layoutObserver,playing;
+  let shadowGeo,cardShape,cardBody,cardEdge,coinShape,controlPlane,controlShade,disabledInk,restingInk,backMat,plate,linen,worn,soft,observer,layoutObserver,playing;
   const models=new Map();
   function cardPrint(el,deck){
-    const [c,x]=canvas(300,420),modern=deck==='modern',aged=deck==='worn';
+    const [c,x]=canvas(600,840),modern=deck==='modern',aged=deck==='worn';
+    x.scale(2,2);
     x.fillStyle=modern?'white':'#fffaf1';x.fillRect(0,0,300,420);
     const stock=aged?worn:linen;
     if(!modern&&stock.naturalWidth){x.globalAlpha=aged?.58:.78;x.drawImage(stock,0,0,300,420);x.globalAlpha=1}
@@ -301,6 +303,10 @@
     cardBody=keep(new THREE.ExtrudeGeometry(shape,{depth:.013,bevelThickness:.003,bevelSize:.003,bevelSegments:2,curveSegments:5}));
     cardEdge=material({color:'#d9c9a8',roughness:.6});
     backMat=keep(new THREE.MeshBasicMaterial({toneMapped:false}));
+    controlPlane=keep(new THREE.PlaneGeometry(1,1));
+    controlShade=keep(new THREE.CircleGeometry(.958,48));
+    disabledInk=keep(new THREE.MeshBasicMaterial({color:0x090c12,opacity:.58,transparent:true,depthWrite:false}));
+    restingInk=keep(disabledInk.clone());restingInk.opacity=.24;
     coinShape=keep(new THREE.CylinderGeometry(.5,.5,.102,48));
     const [c,x]=canvas(128);x.shadowBlur=9;x.shadowColor='#000';x.fillStyle='#000';x.fillRect(13,13,102,102);
     soft=keep(new THREE.MeshBasicMaterial({map:texture(c),opacity:.63,transparent:true,depthWrite:false}));
@@ -309,16 +315,16 @@
     const root=document.getElementById('root'),field=document.getElementById('table');
     if(!root||!field)return;
     observer=new MutationObserver(entries=>{
-      if(entries.some(e=>field.contains(e.target)||e.target===root))requestPaint();
+      if(entries.some(e=>field.contains(e.target)||e.target===root||e.target.closest?.('#rack')))requestPaint();
     });
-    observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+    observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-n','data-count','data-amount','disabled']});
     layoutObserver=new ResizeObserver(requestPaint);
     for(const s of ['#table','#srow','#dhand','.dz','#seats','#rack']){const el=document.querySelector(s);if(el)layoutObserver.observe(el)}
     field.addEventListener('scroll',requestPaint);
   }
   function dropModel(el,m){
     m.root.removeFromParent();
-    for(const item of [m.face?.material.map,m.face?.material])if(item){item.dispose();resources.delete(item)}
+    for(const item of [m.face?.material.map,m.face?.material,m.shadow?.material])if(item){item.dispose();resources.delete(item)}
     (el.querySelector('.in')||el).style.removeProperty('opacity');models.delete(el);
   }
   function clearModels(){models.forEach((m,el)=>dropModel(el,m))}
@@ -329,7 +335,7 @@
       mesh(cardBody,cardEdge,leaf);
       m.face=mesh(cardShape,keep(new THREE.MeshBasicMaterial({toneMapped:false})),leaf);m.face.position.z=.017;
       m.back=mesh(cardShape,backMat,leaf);m.back.rotation.y=Math.PI;m.back.position.z=-.004;
-      m.shadow=mesh(shadowGeo,soft,root);m.shadow.position.set(.035,-.05,-.003);
+      m.shadow=mesh(shadowGeo,keep(soft.clone()),root);m.shadow.position.set(.035,-.05,-.003);
     }else m.coin=mesh(coinShape,chipMats[k],root);
     return m;
   }
@@ -358,17 +364,19 @@
       if(!cards)return;
       const dealer=cards.id==='dhand';
       const n=cards.children.length,extra=cards.querySelector('.side')?.35:0;
-      const step=.345;
-      const size=Math.min(guest?.72:1.28,(slot-.09)/(1+step*Math.max(0,n-1)+extra));
-      layout.set(cards,{center,z,slot,size,n,step,extra,dealer,guest,el});
+      // Reserve the opening pair from the first deal. The dealer's cards have
+      // separate places on the felt; a hole card never lands through an upcard.
+      const count=dealer?Math.max(2,n):n,step=dealer?1.12:.345;
+      const size=Math.min(guest?.72:1.28,(slot-.09)/(1+step*Math.max(0,count-1)+extra));
+      layout.set(cards,{center,z,slot,size,n,count,step,extra,dealer,guest,el});
       const bets=[...el.querySelectorAll('.bets .spot,.bets .sb')].filter(b=>b.offsetWidth);
       if(!bets.length)return;
-      const pitch=Math.min(1.08,slot/bets.length);
+      const pitch=Math.min(1.58,slot/bets.length);
       bets.forEach((b,i)=>{
         const main=b.classList.contains('spot'),x=center+(i-(bets.length-1)/2)*pitch;
-        const ring=Math.min(main?.49:.36,pitch*.445,guest?.29:.5);
-        const rz=guest?z+.97:(height<680&&width<height?2.97:3.15)-.018*x*x;
-        spots.set(b,{x,z:rz,ring,diameter:ring*1.42});
+        const ring=Math.min(main?.588:.54,pitch*.393,guest?.29:.6);
+        const rz=guest?z+.97:2.93-.032*x*x;
+        spots.set(b,{x,z:rz,ring,guest,diameter:ring*1.22});
       });
     };
     hand(document.querySelector('#dhand')?.parentElement,0,-1.63,span);
@@ -385,6 +393,158 @@
     const u=(x-rect.left)/rect.width,v=(y-rect.top)/rect.height;
     return document.documentElement.classList.contains('rot')?[v*width,(1-u)*height]:[u*width,v*height];
   }
+  // A control remains a native button. Its artwork and hit volume live on
+  // the table, independent of the current camera and the DOM's layout.
+  const controls=new Map();
+  function removeControl(button,item){
+    item.root.removeFromParent();
+    for(const resource of [item.ink.material.map,item.ink.material]){
+      resources.delete(resource);resource.dispose();
+    }
+    controls.delete(button);
+  }
+  function makeControl(button,wallet){
+    const root=new THREE.Group();playing.add(root);
+    const [surface,ctx]=canvas(384,448);
+    const ink=mesh(controlPlane,keep(new THREE.MeshBasicMaterial({
+      map:texture(surface),transparent:true,depthWrite:false,toneMapped:false
+    })),root);
+    ink.rotation.x=-Math.PI/2;
+    const coins=[];
+    if(wallet){
+      const set=chipMats[DEN.indexOf(+button.dataset.v)];
+      for(let i=0;i<4;i++){
+        const coin=mesh(coinShape,set,root);coin.rotation.y=Math.PI/2;
+        coins.push(coin);
+      }
+    }
+    const item={root,ink,ctx,coins,wallet};
+    controls.set(button,item);return item;
+  }
+  function printControl(button,item,amount,focus){
+    const {ctx:x,wallet,ink}=item;
+    const selected=button.classList.contains('tgt'),hot=focus||button.classList.contains('hov');
+    const trim=cleanColor(state.look?.trim,'#ecd28e');
+    const key=[button.dataset.k,amount,selected,hot,trim].join('/');
+    if(key===item.key)return;
+    item.key=key;
+    x.clearRect(0,0,384,448);
+    const circle=(r,color,line=0)=>{
+      x.beginPath();x.arc(192,182,r,0,Math.PI*2);
+      if(line){x.lineWidth=line;x.strokeStyle=color;x.stroke()}
+      else{x.fillStyle=color;x.fill()}
+    };
+    if(wallet){
+      x.shadowBlur=20;x.shadowColor='#000';x.shadowOffsetY=8;
+      circle(144,'#0008');x.shadowColor='transparent';
+      if(hot)circle(169,'#fff',10);
+    }else{
+      const accent=hot?'#fff':selected?'#ffe28b':trim;
+      circle(156,selected?'#49330680':'#04161757');
+      circle(156,'#0005',13);circle(156,accent,selected||hot?10:5);
+      if(selected||hot)circle(139,accent,3);
+      const label={ll:'Lucky Lucky',main:'Main',bu:'Buster',tri:'TriLux'}[button.dataset.k];
+      const text=(s,y,size,w,color)=>{
+        x.save();x.translate(0,y);x.scale(1,amount?1.08:1.23);
+        x.font='800 '+size+'px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
+        x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,192,0,w);
+        x.fillStyle=color;x.fillText(s,192,0,w);x.restore();
+      };
+      if(amount){
+        text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
+        text(amount,411,68,364,accent);
+      }else if(button.dataset.k==='ll'){
+        text('Lucky',140,66,239,'#fff9e8');text('Lucky',221,66,239,'#fff9e8');
+      }else text(label,182,button.dataset.k==='main'?81:69,249,selected?accent:'#fff9e8');
+    }
+    ink.material.map.needsUpdate=true;
+  }
+  function syncControls(spots){
+    const live=new Set();
+    function place(button,x,z,r,wallet){
+      const item=controls.get(button)||makeControl(button,wallet);
+      live.add(button);
+      const {root,coins,ink}=item;
+      root.position.set(x,.061,z);root.scale.setScalar(r);
+      ink.scale.set(384/156,448/156,1);ink.position.z=42/156;
+      const focus=button.matches(':focus-visible');
+      let top=0;
+      if(wallet){
+        const n=1+Math.min(3,Number(button.dataset.n)||0);
+        const flip=button.getAnimations().find(a=>a.animationName==='cflip'&&a.playState==='running');
+        const u=flip?Math.min(1,flip.currentTime/765):0;
+        if(flip)requestPaint();
+        for(const [i,coin] of coins.entries()){
+          coin.visible=i<n;coin.scale.setScalar(1.91);
+          coin.position.y=.1+i*.198;
+          coin.rotation.set(0,Math.PI/2+(i===n-1?0:.13*i),0);
+          if(i===n-1&&u){
+            coin.position.y+=7*u*(1-u);
+            coin.rotation.x=u*4*Math.PI;
+          }
+        }
+        top=n*.198;
+        // A dark translucent wash over an unavailable denomination keeps
+        // its face legible without mutating the dealer's shared materials.
+        if(!item.shade){
+          item.shade=mesh(controlShade,disabledInk,root);
+          item.shade.rotation.x=-Math.PI/2;
+        }
+        item.shade.material=phase==='betting'?disabledInk:restingInk;
+        item.shade.visible=phase!=='betting'||button.disabled;
+        item.shade.position.y=top+.009;
+      }
+      const amount=wallet?'':button.dataset.amount||button.querySelector('.sa')?.textContent||'';
+      printControl(button,item,amount,focus);
+      item.point=new THREE.Vector3(x,.061+top*r,z);
+      item.radius=r;item.height=top*r;
+      item.hasAmount=!!amount;item.piles=[];
+    }
+    for(const [button,{x,z,ring,guest}] of spots)if(!guest)place(button,x,z,ring,false);
+    // Keep occupied slots in the same physical place between rounds,
+    // even while the DOM hides its betting controls for player actions.
+    const buttons=[...document.querySelectorAll('#rack [data-v]')];
+    const gap=Math.min(1.08,width/height*1.53);
+    buttons.forEach((button,i)=>{
+      if(phase!=='betting'&&button.dataset.count==='0')return;
+      const x=(i-(buttons.length-1)/2)*gap;
+      place(button,x,4.68-.045*x*x,.45*gap,true);
+    });
+    for(const [b,item] of controls)if(!live.has(b))removeControl(b,item);
+  }
+  function pick(clientX,clientY){
+    if(!mounted||!rendered||hidden||state.preview||state.visible===false)return null;
+    const [x,y]=localPoint(clientX,clientY);
+    const ray=new THREE.Raycaster();
+    ray.setFromCamera({x:x/width*2-1,y:1-y/height*2},camera);
+    let best=Infinity,hit=null;
+    for(const [button,item] of controls){
+      const {point,radius,height:h}=item;
+      if(!button.isConnected||!button.offsetWidth||item.wallet&&(phase!=='betting'||button.disabled))continue;
+      // A tall wager may stand well above its printed circle.
+      for(const coin of item.piles){
+        const t=(coin.position.y-ray.ray.origin.y)/ray.ray.direction.y;
+        if(t<=0||t>=best)continue;
+        const p=ray.ray.at(t,new THREE.Vector3());
+        if(Math.hypot(p.x-coin.position.x,p.z-coin.position.z)<=coin.scale.x*.54){
+          best=t;hit=button;
+        }
+      }
+      // Intersect top, centre and base of a short chip stack. A little
+      // extra width gives touch targets a forgiving edge on narrow screens.
+      for(const dy of h?[0,h/2,h]:[0]){
+        const t=(point.y-dy-ray.ray.origin.y)/ray.ray.direction.y;
+        if(t<=0||t>=best)continue;
+        const p=ray.ray.at(t,new THREE.Vector3());
+        const dx=(p.x-point.x)/radius,dz=(p.z-point.z)/radius;
+        if(Math.hypot(dx,dz)<=(item.wallet?1.1:1.18)||
+           item.hasAmount&&Math.abs(dx)<1.18&&dz>0&&dz<1.7){
+          best=t;hit=button;
+        }
+      }
+    }
+    return hit;
+  }
   function pinHud(layout){
     const rect=host.getBoundingClientRect(),labels=[];
     const occupied=new Set();
@@ -397,17 +557,21 @@
       const dx=x-lx+(applied[0]||0),dy=y-ly+(applied[1]||0);
       labels.push({el,dx,dy,show});occupied.add(el);
     };
+    for(const [button,item] of controls){
+      const p=projectPoint(item.point);pin(button,p.x,p.y,p.inFront);
+    }
     const left=width>height*1.12?Math.max(10,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--il'))||0):7;
-    const right=width-(width>height*1.12?188+left:7);
+    const right=width-(document.documentElement.classList.contains('land')?188+left:7);
     const top=height*(width>height*1.12?.145:.157),bottom=height*(width>height*1.12?.76:.65);
     const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
     for(const hand of layout.values()){
-      const {center,z,slot,size,n,step,extra,el,dealer,guest}=hand;
+      const {center,z,slot,size,n,count,step,extra,el,dealer,guest}=hand;
       if(!n)continue;
-      const mid=projectPoint(new THREE.Vector3(center,.10,z));
+      const handCenter=center+size*(n-count)*step*.5;
+      const mid=projectPoint(new THREE.Vector3(handCenter,.10,z));
       const half=size*(1+step*(n-1)+extra)*.5;
       const corners=[];
-      for(const x of [-half,half])for(const dz of [-.7,.7])corners.push(projectPoint(new THREE.Vector3(center+x,.1,z+dz*size)));
+      for(const x of [-half,half])for(const dz of [-.7,.7])corners.push(projectPoint(new THREE.Vector3(handCenter+x,.1,z+dz*size)));
       const minX=Math.min(...corners.map(v=>v.x)),maxX=Math.max(...corners.map(v=>v.x)),maxY=Math.max(...corners.map(v=>v.y));
       const total=el.querySelector('.tot'),result=el.querySelector('.res');
       const margin=(total?.offsetWidth||30)*.5+4;
@@ -442,20 +606,40 @@
       set('--qc-vis',show?'visible':'hidden');
     }
   }
+  function placeCard(m,target,size,split,reduced,now){
+    // A larger hand can need more room, and a split moves an existing card.
+    // Slide from its last resting place instead of inventing another shoe flight.
+    if(!m.rest){
+      m.rest=target.clone();m.restFrom=target.clone();m.restTarget=target.clone();
+      m.restScale=m.scaleFrom=m.scaleTarget=size;m.layoutStart=now-220;
+    }else if(m.restTarget.distanceToSquared(target)>1e-10||m.scaleTarget!==size){
+      m.restFrom.copy(m.rest);m.scaleFrom=m.restScale;
+      m.restTarget.copy(target);m.scaleTarget=size;m.layoutStart=now;m.layoutSplit=split!==null;
+    }
+    const t=reduced?1:m.layoutSplit?(split??1):Math.min(1,(now-m.layoutStart)/220);
+    const ease=m.layoutSplit?t:1-Math.pow(1-t,3);
+    m.rest.lerpVectors(m.restFrom,m.restTarget,ease);
+    m.restScale=m.scaleFrom+(m.scaleTarget-m.scaleFrom)*ease;
+    m.root.position.copy(m.rest);m.root.scale.setScalar(m.restScale);
+    return t<1;
+  }
   function syncPieces(){
-    if(state.preview||state.visible===false){clearModels();clearHud();rings.count=0;return false}
+    if(state.preview||state.visible===false){clearModels();clearHud();controls.forEach((item,b)=>removeControl(b,item));rings.count=0;return false}
     const {layout,spots}=tableLayout(),marker=new THREE.Object3D();
     marker.rotation.x=-Math.PI/2;rings.count=0;
-    for(const {x,z,ring} of spots.values()){
+    syncControls(spots);
+    for(const {x,z,ring,guest} of spots.values()){
+      if(!guest)continue;
       if(rings.count>=48)break;
       marker.position.set(x,.06,z);marker.scale.setScalar(ring);
       marker.updateMatrix();rings.setMatrixAt(rings.count++,marker.matrix);
     }
     rings.instanceMatrix.needsUpdate=true;
-    const active=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let moving=false;
-    const progress=(el,card=false)=>{
+    const active=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,now=performance.now();let moving=false;
+    const progress=(el,kind)=>{
       if(reduced||!el)return null;
-      const anim=el.getAnimations().find(a=>a.playState==='running'||a.pending||(card&&a.effect.getTiming().fill==='forwards'));
+      const anim=el.getAnimations().find(a=>(!kind||a.id==='qc21-card-'+kind)&&
+        (a.playState==='running'||a.pending||(kind==='collect'&&a.effect.getTiming().fill==='forwards')));
       if(!anim)return null;
       if(anim.playState==='running'||anim.pending)moving=true;
       return anim.effect.getComputedTiming().progress??0;
@@ -469,7 +653,8 @@
       if(isCard&&down&&!backTexture)continue;
       const m=models.get(el)||addModel(el,isCard,k);
       active.add(el);
-      const t=progress(el,true),arc=t===null?0:Math.sin(t*Math.PI);
+      const collect=isCard?progress(el,'collect'):null;
+      const t=isCard?(collect??progress(el,'deal')):progress(el),arc=t===null?0:Math.sin(t*Math.PI);
       if(isCard){
         const deck=state.look?.deck||'classic',signature=[deck,plate.naturalWidth,linen.naturalWidth,worn.naturalWidth,el.getAttribute('aria-label')].join('/');
         if(!down&&m.signature!==signature){
@@ -477,31 +662,36 @@
           if(old){old.dispose();resources.delete(old)}
           m.face.material.map=map;m.face.material.needsUpdate=true;m.signature=signature;
         }
-        const flip=progress(el.querySelector('.in'));
-        const i=+el.style.getPropertyValue('--i'),rank=el.parentElement.querySelector('.down')&&!el.previousElementSibling?2:i;
+        const flip=progress(el.querySelector('.in'),'reveal'),peek=progress(el,'peek'),split=progress(el,'split');
+        const check=peek===null?0:Math.sin(peek*Math.PI),i=+el.style.getPropertyValue('--i');
         const side=el.classList.contains('side');
         const angle=((+el.dataset.r||0)+(side?90:0))*Math.PI/180;
         m.root.rotation.set(-Math.PI/2,0,-angle+.4*arc,'XYZ');
         const turn=flip!==null?1-flip:down?1:0;
         m.leaf.rotation.y=Math.PI*turn;
-        m.leaf.rotation.x=.24*arc;
-        m.leaf.position.z=.53*Math.sin(turn*Math.PI)+(down?.018:0);
+        m.leaf.rotation.x=.24*arc+.08*check;
+        // Preserve the stock's clearance continuously while it turns over.
+        // A peek only tips the existing face-down card in its own place.
+        m.leaf.position.z=.53*Math.sin(turn*Math.PI)+.018*turn+.12*check;
         m.leaf.position.x=.4*Math.sin(turn*Math.PI);
-        const {center,z,n,size,step,extra}=hand;
-        const x=center+size*((i-(n-1)/2)*step+(side?.5:-.5)*extra);
-        m.root.position.set(x,.067+rank*.031,z);
-        let scale=size;
+        const {center,z,count,size,step,extra,dealer}=hand;
+        const x=center+size*((i-(count-1)/2)*step+(side?.5:-.5)*extra);
+        if(placeCard(m,new THREE.Vector3(x,.067+(dealer?0:i*.031),z),size,split,reduced,now))moving=true;
+        let scale=m.restScale;
         if(t!==null){
-          const collect=el.getAnimations().some(a=>a.effect.getTiming().fill==='forwards');
-          const target=(collect?discardTop:shoeLip).getWorldPosition(new THREE.Vector3());
-          const u=collect?t:1-t;
+          const target=(collect!==null?discardTop:shoeLip).getWorldPosition(new THREE.Vector3());
+          const u=collect!==null?t:1-t;
           m.root.position.lerp(target,u);m.root.position.y+=arc*.91+.04*u;
-          scale+=(.76-size)*u;
+          scale+=(.76-scale)*u;
         }
         m.root.scale.setScalar(scale);
+        m.root.visible=collect===null||collect<1;
         m.shadow.visible=t===null;
+        m.shadow.position.x=.035+m.leaf.position.x;
+        m.shadow.scale.x=Math.max(.08,Math.abs(Math.cos(turn*Math.PI)));
+        m.shadow.material.opacity=.63*(1-.78*Math.sin(turn*Math.PI)-.25*check);
       }else if(ghost){
-        // The wallet stays in the HUD. Unproject the moving token at the
+        // The flight follows projected controls. Unproject at the
         // camera's focal distance so the first frame originates at the tap.
         const r=el.getBoundingClientRect(),b=host.getBoundingClientRect();
         const [lx,ly]=localPoint(r.x+r.width*.5,r.y+r.height*.5,b);
@@ -517,6 +707,8 @@
         m.root.position.set(bet.x+dx*bet.diameter,.063+(.052+k*.105)*bet.diameter,bet.z);
         m.root.rotation.set(0,Math.PI/2+Math.sin(k*9)*.19,0);
         m.root.scale.setScalar(bet.diameter);
+        const control=controls.get(el.closest('.spot,.sb'));
+        if(control)control.piles.push(m.root);
       }
       const ink=isCard?el.querySelector('.in'):el;if(ink.style.opacity!=='0')ink.style.opacity='0';
     }
@@ -524,13 +716,15 @@
     pinHud(layout);
     return moving;
   }
-  let exploring=false,yaw=0,pitch=.535,distance=15,gesture,inputHost;
+  let exploring=false,yaw=0,pitch=.62,distance=15,gesture,inputHost;
   const pointers=new Map();
   function view(){
     if(!mounted||state.preview||!width||!height)return;
     const wide=width>height*1.12;
-    camera.clearViewOffset();camera.fov=wide?39:45;camera.updateProjectionMatrix();
-    camera.setViewOffset(width,height,wide?87:0,height*(wide?.044:.04+Math.max(0,Math.min(.056,(940-height)*.00028))),width,height);
+    const land=document.documentElement.classList.contains('land');
+    const shortWide=land&&width-184>=height*1.12;
+    camera.clearViewOffset();camera.fov=shortWide?33:wide?39:45;camera.updateProjectionMatrix();
+    camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.055:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
     camera.position.setFromSphericalCoords(distance,Math.PI/2-pitch,yaw).add(target);
     camera.lookAt(target);
@@ -542,24 +736,43 @@
     yaw+=dx*Math.PI/180;pitch=Math.max(.19,Math.min(1.38,pitch+dy*Math.PI/180));view();
   }
   function resetView(){
-    yaw=0;pitch=.535;distance=15;view();
+    yaw=0;pitch=.62;distance=15;view();
   }
   function setExplore(value){
-    exploring=!!value&&!state.preview&&mounted;gesture=null;pointers.clear();
+    exploring=!!value&&!state.preview&&mounted;cancelGrab();gesture=null;pointers.clear();
     requestPaint();return exploring;
+  }
+  let tap,grabId;
+  function cancelGrab(){
+    if(grabId!=null)window.qc21CancelGrab?.(grabId);
+    grabId=null;tap=null;
   }
   function touch(e){
     if(!mounted||!rendered||disposed||hidden||state.preview||state.visible===false)return;
     if(document.documentElement.matches('.sig[data-g=play]')&&!exploring)return;
     if((e.type==='pointerdown'||e.type==='wheel')&&e.target.closest('button,a,select,input,textarea,.modal,.sinfo,footer,#rack,.bets,#sceneExploreControls,[role=button]'))return;
-    if(e.type==='wheel'){e.preventDefault();zoomBy(Math.exp(.0018*e.deltaY));return}
+    const id=e.pointerId;
+    if(e.type==='wheel'){e.preventDefault();cancelGrab();zoomBy(Math.exp(.0018*e.deltaY));return}
     if(e.type==='pointerdown'){
       if(e.button!==0)return;
-      inputHost.setPointerCapture(e.pointerId);
+      inputHost.setPointerCapture(id);
+      if(pointers.size)cancelGrab();
+      else{
+        const button=pick(e.clientX,e.clientY);
+        tap={id,button,x:e.clientX,y:e.clientY};
+        if(button&&window.qc21Grab?.(e,button))grabId=id;
+      }
+    }else if(!pointers.has(id))return;
+    if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>7)tap=null;
+    if(e.type!=='pointerdown'&&e.type!=='pointermove'){
+      const button=tap?.button;
+      pointers.delete(id);gesture=null;tap=null;
+      if(e.type!=='pointerup')cancelGrab();else grabId=null;
+      if(e.type==='pointerup'&&phase==='betting'&&button&&!button.disabled&&button===pick(e.clientX,e.clientY))button.click();
+      return;
     }
-    else if(e.type!=='pointermove'){pointers.delete(e.pointerId);gesture=null;return}
-    else if(!pointers.has(e.pointerId))return;
-    pointers.set(e.pointerId,localPoint(e.clientX,e.clientY));
+    pointers.set(id,localPoint(e.clientX,e.clientY));
+    if(grabId!=null||tap&&e.type==='pointermove')return;
     const [[x,y],second]=pointers.values(),d=second?Math.hypot(second[0]-x,second[1]-y):0;
     if(gesture&&gesture.n===pointers.size){
       if(d&&gesture.d)zoomBy(gesture.d/d);
@@ -570,6 +783,7 @@
   function listen(on){
     if(on)inputHost=document.getElementById('app')||host;
     if(!inputHost)return;
+    for(const type of ['focusin','focusout'])inputHost[on?'addEventListener':'removeEventListener'](type,requestPaint);
     for(const type of ['pointerdown','pointerup','pointermove','pointercancel','lostpointercapture','wheel'])inputHost[on?'addEventListener':'removeEventListener'](type,touch,{passive:false,capture:true});
     if(!on)inputHost=null;
   }
@@ -589,7 +803,11 @@
       shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
         #include <project_vertex>
         float aspect = projectionMatrix[1][1] / projectionMatrix[0][0];
-        gl_Position.xy *= mix(0.35, 1.0, smoothstep(0.5, 1.3, aspect));
+        // On a wide table the camera looks down toward the chips. Keep
+        // the far horizon in the small strip of sky above the back rail.
+        float wide = smoothstep(0.58, 1.55, aspect);
+        gl_Position.xy *= mix(0.34, 0.56, wide);
+        gl_Position.y -= wide * 0.42 * gl_Position.w;
       `);
     };
 
@@ -639,6 +857,21 @@
     x.globalCompositeOperation='destination-over';x.drawImage(image,-w,0);
     ctx.drawImage(image,-half,0);
     ctx.drawImage(join,-half,0);ctx.drawImage(join,w-half,0);
+    // Large screens magnify a small portion of the sphere. Restore a
+    // little local contrast once at decode time, in source pixels. Bound
+    // the correction to avoid bright halos along lights and silhouettes.
+    if(!matchMedia('(pointer:coarse)').matches&&w*h<=2000000){
+      const frame=ctx.getImageData(0,0,w,h),pixels=frame.data;
+      const original=pixels.slice(),row=4*w;
+      for(let i=row+4;i<pixels.length-row-4;i+=4){
+        if(i%row===0||i%row===row-4)continue;
+        for(let j=i;j<i+3;j++){
+          const detail=original[j]-(original[j-4]+original[j+4]+original[j-row]+original[j+row])*.25;
+          pixels[j]+=Math.max(-8,Math.min(8,detail*.5));
+        }
+      }
+      ctx.putImageData(frame,0,0);
+    }
     const map=texture(surface);
     map.wrapS=THREE.RepeatWrapping; // Filter across the rear seam at U=0/1.
     return map;
@@ -798,7 +1031,16 @@
   function resize() {
     if(!host || !renderer || disposed) return;
     const w=Math.round(host.clientWidth),h=Math.round(host.clientHeight);if(!w||!h)return;
-    shadowDirty=true;const changed=w!==width||h!==height,dpr=Math.min(window.devicePixelRatio||1,Math.min(2.5,Math.sqrt(1800000/(w*h))));
+    const rect=host.getBoundingClientRect(),rot=document.documentElement.classList.contains('rot');
+    const scale=(rot?rect.height:rect.width)/w||1;
+    const compact=matchMedia('(pointer:coarse)').matches||Math.min(w,h)<550;
+    const budget=compact?2800000:8400000;
+    // Browser zoom-out can expose more CSS pixels than the physical display.
+    // Honour that density instead of supersampling a large virtual viewport.
+    const density=window.devicePixelRatio||1;
+    const target=compact||density<1?density:Math.max(1.35,density);
+    const dpr=Math.min(target*scale,Math.sqrt(budget/(w*h)));
+    shadowDirty=true;const changed=w!==width||h!==height;
     if(changed&&rendered){rendered=false;host.dataset.scene='resizing';}
     width=w;height=h;if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr);if(changed)renderer.setSize(w,h,false);camera.aspect=w/h;
 
@@ -820,7 +1062,7 @@
     const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};phase=next.phase||phase;
     if(!mounted||disposed)return;
     if(wasPreview!==!!state.preview)resize();
-    if(state.visible===false||state.preview){pointers.clear();gesture=null;clearHud()}
+    if(state.visible===false||state.preview){cancelGrab();pointers.clear();gesture=null;clearHud()}
     const L=state.look||{},keyString=JSON.stringify(L);
     if(keyString!==lastLook){
       lastLook=keyString;
@@ -845,7 +1087,7 @@
       if(nextBack!==lastBack){lastBack=nextBack;const request=++backLoad,generation=epoch;
         new THREE.TextureLoader().load(new URL(BACKS[nextBack],scriptURL).href,t=>{
           if(disposed||request!==backLoad||generation!==epoch){t.dispose();return;}
-          t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());keep(t);
+          t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());keep(t);
           if(backTexture){backTexture.dispose();resources.delete(backTexture);}backTexture=t;backMat.map=t;backMat.needsUpdate=true;
           discardTop.material.map=shoeLip.material.map=t;discardTop.material.color.set('#ffffff');shoeLip.material.color.set('#ffffff');discardTop.material.needsUpdate=shoeLip.material.needsUpdate=true;requestPaint();
         },undefined,()=>{});
@@ -879,7 +1121,7 @@
     mountPromise=(async()=>{
       try {
         THREE=await import(libraryURL);if(disposed||generation!==epoch)return false;
-        renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});
+        renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
         renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
         renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
@@ -896,7 +1138,7 @@
     return mountPromise;
   }
   function destroy(){
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();pointers.clear();exploring=false;yaw=0;pitch=.535;distance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;pitch=.62;distance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
     epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
@@ -904,7 +1146,11 @@
     get ready(){return mounted&&rendered&&!disposed},get version(){return '2.1.0'},
     get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},
-    anchor(name){if(!camera||!THREE)return null;const object=name==='shoe'?shoeLip:name==='discard'?discardTop:models.get(name)?.root;if(!object)return null;object.updateWorldMatrix(true,false);camera.updateMatrixWorld();const point=object.getWorldPosition(new THREE.Vector3()),v=point.clone().project(camera);return{x:(v.x+1)*50,y:(1-v.y)*50,world:point.toArray()}},
+    pick,
+    anchor(name){if(!camera||!THREE)return null;
+      const item=controls.get(name);
+      if(item){const p=projectPoint(item.point);return {x:100*p.x/width,y:100*p.y/height,world:item.point.toArray()}}
+      const object=name==='shoe'?shoeLip:name==='discard'?discardTop:models.get(name)?.root;if(!object)return null;object.updateWorldMatrix(true,false);camera.updateMatrixWorld();const point=object.getWorldPosition(new THREE.Vector3()),v=point.clone().project(camera);return{x:(v.x+1)*50,y:(1-v.y)*50,world:point.toArray()}},
     redraw:requestPaint
   };
 })();
