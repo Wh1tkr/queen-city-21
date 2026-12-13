@@ -59,6 +59,23 @@ def settle_world(page):
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     }""")
     assert page.locator("#tableScene").get_attribute("data-scene") == "ready", "3D fallback is not a visual pass"
+    assert page.locator("#tableScene canvas").is_visible(), "The real WebGL canvas is not visible"
+
+
+def capture_canvas(page, path):
+    """Export actual WebGL pixels during paint, independent of page composition."""
+    data = page.evaluate("""async () => {
+        QC21Scene.redraw();
+        return await new Promise(resolve => requestAnimationFrame(() => {
+            const canvas=document.querySelector('#tableScene canvas');
+            const start=performance.now(), data=canvas.toDataURL('image/png');
+            resolve({data,readback_ms:+(performance.now()-start).toFixed(3),width:canvas.width,height:canvas.height});
+        }));
+    }""")
+    png = base64.b64decode(data.pop("data").split(",",1)[1])
+    path.write_bytes(png)
+    data["kind"] = "WebGL canvas during render; page UI is excluded"
+    return png, data
 
 
 def world_snapshot(page):

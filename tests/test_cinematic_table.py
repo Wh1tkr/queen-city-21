@@ -900,12 +900,15 @@ class CinematicTableTests(unittest.TestCase):
         self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
         self.assertEqual(self.game_state(page), before)
         self.assert_active_eights(page)
+        # Each world can have its own seated composition. Reset must return
+        # to the current world's home view without changing the active hand.
+        grove_home = page.evaluate("QC21Scene.anchor('shoe')")
 
         # Keep the control strip open and make a real decision by keyboard,
         # then play both hands by touch without resetting the camera.
         page.locator("#sceneZoomIn").click()
         orbit()
-        page.wait_for_function(changed, arg=home)
+        page.wait_for_function(changed, arg=grove_home)
         self.assertEqual(self.game_state(page), before)
         page.keyboard.press("p")
         page.wait_for_function("__bj.hands.length === 2 && __bj.phase === 'player' && !__bj.busy")
@@ -915,20 +918,20 @@ class CinematicTableTests(unittest.TestCase):
             page.locator('#acts [data-a="hit"]').tap()
             page.wait_for_function("i => __bj.hands[i].cards.length === 3 && !__bj.busy", arg=i)
             self.assertTrue(page.evaluate("QC21Scene.ready"))
-            self.assertTrue(page.evaluate(changed, home))
+            self.assertTrue(page.evaluate(changed, grove_home))
             page.locator('#acts [data-a="stand"]').tap()
             if i == 0:
                 page.wait_for_function("__bj.hands[1].cards.length === 2 && !__bj.busy")
         page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
         self.assertEqual(page.evaluate("__bj.P.bank"), 1050)
         self.assertEqual(page.evaluate("__bj.pos"), before["pos"] + 5)
-        self.assertTrue(page.evaluate(changed, home))
+        self.assertTrue(page.evaluate(changed, grove_home))
         # Physical chips move with the table. Return through the actual camera
         # control before requiring every betting target to fit on this phone.
         self.assert_reachable(page, "#sceneResetView", 440, 956)
         page.locator("#sceneResetView").click()
         page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
-            return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=home)
+            return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=grove_home)
         self.assert_reachable(page, "#bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
 
 

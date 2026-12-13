@@ -1,13 +1,13 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T22:55:00Z (UTC)
+**Status snapshot:** 2026-12-13T23:12:00Z (UTC)
 **Completed release:** SAVE-001 — reliable saves and deliberate input, live\
 **Active feature:** WORLD-001 — Grand Casino room, material and lighting implementation\
 **Implementation owner:** ChatGPT — WORLD-001\
 **Implementation branch:** `codex/world-realism`, based on verified main `c6a35a1`; renderer, casino room module, material assets, visual checks and packaging\
 **Last completed release review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
 **WORLD-001 implementation claim:** 2026-12-13T22:30:21Z\
-**Latest update:** 2026-12-13T22:55:00Z
+**Latest update:** 2026-12-13T23:12:00Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -22,6 +22,8 @@ The owner requested that work continue and updates be published, then explicitly
 **Publication gate added by the owner:** run the candidate in the browser and check it before pushing it live. `gh-pages` remains on the SAVE-001 release until the interactive walkthrough and candidate validation complete. Current work is a pilot toward more believable environments, not a claim of finished photorealism.
 
 Completed so far: baseline and corrected-candidate WebGL captures at four viewport sizes, Node save/session checks (30 passed), offline dependency check in Chromium, native resource configuration review and idempotent build stamping. An initial candidate rendered lit surfaces black despite clean WebGL error status. A targeted GPU readback traced invalid radiance to direct scene-atlas reflection capture with the floor/support geometry. Six-face cube capture followed by PMREM filtering produced finite results and replaced that path. The discarded black candidate is not approved. Screenshot luminance now guards this failure in the Chromium CI capture step. The interactive cloud browser has WebGL disabled; a complete fallback hand passed there and is not counted as 3D evidence. Final-source real-WebGL interaction/lifecycle/context-recovery checks are running separately in Chromium. Initial candidate session CI passed 13/13 in both WebKit and Chromium. Broader WebKit, native launch, final-source CI and publication remain pending. See [the review record](docs/WORLD_001_REVIEW.md) for evidence and limits.
+
+The active-hand whole-page capture timeout also reproduces on the pre-change baseline. Native WebGL-canvas readback produced valid images with unchanged gameplay; the focused lifecycle smoke now uses that explicitly labeled image path, while fresh full-page viewport captures remain separate. A per-world camera-reset test now compares Grove against its own seated anchor, retaining the original thresholds and all gameplay/reachability assertions. [Session handoff follow-up](docs/session-handoff-followup.md) records the existing double-passive condition plus a newly observed missing-game-instance error; neither is claimed fixed. Three initial shared-game timing errors remain unexplained; a later candidate passed both sit-out cases and failed only the previously recorded coach-note and Ready cash-snapshot assertions. No publication is claimed while final checks are incomplete.
 
 
 | Work | Owner and scope |
@@ -105,6 +107,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 
 ### Broader findings carried into follow-up work
 
+- **Session handoff:** an intermittent double-passive condition is confirmed in both released-main and World-candidate CI. A later candidate also lost its game instance after the takeover readiness check; that failure location has no established earlier match. The session code and tests are unchanged, but the cause remains open. [Detailed evidence and next investigation](docs/session-handoff-followup.md).
 - **Existing TriLux clipping:** an isolated branch based on unchanged runtime ran the original live-camera test twice. Both failed with the same TriLux right edge at 548.18 pixels, beyond the 441-pixel allowance. [Baseline run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169838367), branch `codex/save-baseline-camera-check`, head `6bdfd108`; only its test workflow differs from main. This establishes a pre-existing layout issue, whose cause and correction remain DESKTOP-001 work.
 - **Christmas test navigation:** the test checks a Lighting control while still in Table styles. Correct the navigation before judging the lights.
 - **Rotated Maker projection:** both orientations fail the same projected-motion threshold. The stronger orientation and live-camera restoration checks are not reached; diagnose the measure and rendering before changing an assertion.
@@ -116,7 +119,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 
 | Order | Task | Release | Completion goal | Status |
 | --- | --- | --- | --- | --- |
-| 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Complete and live; fallback limitation documented |
+| 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Live; fallback limitation and handoff follow-up documented |
 | 2 | WORLD-001 | Photorealistic 3D environments | Convincing materials, lighting, detail and sharpness; six worlds validated | Active; pilot first |
 | 3 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
 | 4 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |

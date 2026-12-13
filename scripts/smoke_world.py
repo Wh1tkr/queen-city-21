@@ -14,7 +14,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from capture_world import (PROFILES, local_route, require_lit_table, settle_world,
+from capture_world import (PROFILES, capture_canvas, local_route, require_lit_table, settle_world,
                            source_hashes, table_luminance, world_snapshot)
 
 
@@ -71,12 +71,14 @@ def main():
             def observe(label, screenshot=False):
                 settle_world(page)
                 row = {"label":label, **world_snapshot(page)}
+                current["observations"].append(row)
+                save_result()
                 if screenshot:
                     path = args.output / f"{args.label}-{profile_name}-{label}.png"
-                    png = page.screenshot(path=path)
+                    png, row["capture"] = capture_canvas(page, path)
                     row["screenshot"] = str(path)
-                    row["luminance"] = table_luminance(page, png)
-                current["observations"].append(row)
+                    viewport = page.viewport_size
+                    row["luminance"] = table_luminance(page, png, {"x":0,"y":0,**viewport})
                 save_result()
                 if screenshot and row["world"] == "casino":
                     require_lit_table(row["luminance"])
