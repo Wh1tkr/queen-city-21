@@ -350,3 +350,23 @@ class TableTests(unittest.TestCase):
         self.page.locator("#bUndo").tap()
         expect(self.page.locator("#betv")).to_have_text("$0")
         expect(self.page.locator("#bank")).to_have_text("$1,000")
+
+    def test_card_style_is_saved_and_brings_its_back(self):
+        self.page.evaluate("__bj.openM('m-look')")
+        self.page.locator('#swDeck [data-v="modern"]').click()
+        expect(self.page.locator('#swDeck [data-v="modern"]')).to_have_attribute('aria-pressed', 'true')
+        look = self.saved("bj-cincy")["set"]["look"]
+        self.assertEqual((look["deck"], look["back"]), ("modern", "modern"))
+        # The back can still be changed on its own.
+        self.page.locator('#swBack [data-v="blue"]').click()
+        self.page.reload()
+        self.assertEqual(self.page.evaluate("document.documentElement.dataset.deck"), "modern")
+        self.assertEqual(self.saved("bj-cincy")["set"]["look"]["back"], "blue")
+        self.page.locator("#hPlay").click()
+        self.page.locator('#rack [data-v="25"]').click()
+        self.page.locator("#bDeal").click()
+        self.page.wait_for_function("document.querySelectorAll('#table .card').length >= 3")
+        self.assertTrue(self.page.evaluate(
+            "getComputedStyle(document.querySelector('#table .card .front .md')).display !== 'none'"))
+        self.assertEqual(self.page.evaluate(
+            "getComputedStyle(document.querySelector('#table .card .front .cl')).display"), 'none')
