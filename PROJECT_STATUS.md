@@ -1,12 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T21:57:09Z (UTC)
+**Status snapshot:** 2026-12-13T22:13:11Z (UTC)
 **Active feature:** SAVE-001 — reliable saves and deliberate input\
 **Implementation owner:** ChatGPT, current save-reliability session\
 **Implementation branch:** `codex/desktop-session-safety` — available on GitHub\
 **Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `9ab7983cafb09bca6810424e2989ac129281231c`
 **Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
-**Latest update:** 2026-12-13T21:57:09Z
+**Latest update:** 2026-12-13T22:13:11Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
@@ -52,12 +52,12 @@ These supporting tasks belong to one feature release. They do not authorize star
 | Earlier complete local Chromium recovery suite | 12 passed, 0 failed, 0 skipped; 382.707 seconds, before the new delayed-owner regression |
 | Malformed-profile browser reproduction | Passed after validation fix: original saved bytes preserved, play blocked, no profile reset |
 | Deliberate late-owner browser regression | Passed 1/1 in 44.051 seconds on local Chromium158; exact cards, wager, one payout/history entry and reload stability verified |
-| Focused WebKit session/recovery CI | Current 13-case job pending; preceding `19e6cdd` runtime passed all 12 earlier cases in 99.105 seconds |
-| Backend API tests | 7 passed on the original candidate workflow |
-| Chromium session CI | Current 13-case job pending. The preceding diagnostic run proved the late-owner-release race; the correction now needs verification in CI Chromium160 |
-| Core/platform CI | Latest completed `19e6cdd` group passed all 37 tests in 568.249 seconds |
-| Broader browser CI | [Corrected-runtime workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208030) running on `9ab7983`. Prior shared group passed 19/20 with baseline coach-note failure; worlds retains baseline Christmas/rotation checks plus an unclassified intermittent live-camera reachability failure |
-| Native iPhone build, launch, wager and Live Activity | [Corrected-runtime workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208034) pending. Earlier runtime passed full native checks; `19e6cdd` later failed the same Take a seat startup-window assertion seen on baseline after build/resources/separate launch passed |
+| Focused WebKit session/recovery CI | Corrected `9ab7983` passed all 13 tests in 89.322 seconds; [job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208030/job/151255809029) |
+| Backend API tests | All 7 passed on corrected `9ab7983` |
+| Chromium session CI | Corrected `9ab7983` passed all 13 tests in 323.113 seconds on Chromium160, including both transfer cases; [job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208030/job/151255809255) |
+| Core/platform CI | Corrected `9ab7983` passed all 37 tests in 611.723 seconds |
+| Broader browser CI | Corrected worlds group completed 27 tests with only baseline Christmas/rotation failure events; no errors. Shared/service completed 20 tests in 845.747 seconds: 19 passed, one baseline coach-note assertion failed. Ready, shared payout/reload and guest-double checks passed; no test errors/skips. A route callback reported a disposed request context during service-test cleanup; that test passed |
+| Native iPhone build, launch, wager and Live Activity | Corrected `9ab7983` completed [native CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208034) successfully, including build, resources, launch, quiet wager/Home Screen and Live Activity |
 | Public deployment of SAVE-001 | Not performed |
 
 Refresh this table with the final commands, commit, browser, and results before the release is presented as verified. Earlier interrupted browser runs do not count as passes.
@@ -79,7 +79,16 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** inspect both 13-case session jobs on `9ab7983`, especially the formerly failing Chromium160 transfer and new deliberate delayed-owner case. Record broader/native outcomes and classify the intermittent live-camera reachability issue before the release decision. Keep the review branch separate from the live game until the remaining review and publication step are complete.
+**Next action:** complete the normal PR merge and runtime publication, then verify the Pages deployment and observed live build. The reviewed implementation has no identified outstanding SAVE-001 blocker: both corrected 13-case recovery suites, all 37 core/platform tests, the seven service API tests, the relevant shared-game recovery checks, and native checks passed. The overall browser workflow remains red for the documented pre-existing UI/test failures below. Do not describe it as fully green. Publication is not complete until separately recorded.
+
+### Broader findings carried into follow-up work
+
+- **Existing TriLux clipping:** an isolated branch based on unchanged runtime ran the original live-camera test twice. Both failed with the same TriLux right edge at 548.18 pixels, beyond the 441-pixel allowance. [Baseline run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169838367), branch `codex/save-baseline-camera-check`, head `6bdfd108`; only its test workflow differs from main. This establishes a pre-existing layout issue, whose cause and correction remain DESKTOP-001 work.
+- **Christmas test navigation:** the test checks a Lighting control while still in Table styles. Correct the navigation before judging the lights.
+- **Rotated Maker projection:** both orientations fail the same projected-motion threshold. The stronger orientation and live-camera restoration checks are not reached; diagnose the measure and rendering before changing an assertion.
+- **Shared Ready assertion:** Cancel Ready keeps the staged wager. A production-handler replay showed host cash changing from $2,500 to $2,475 when the retained $25 wager message arrives, while authoritative funds and cash plus wager remain $2,500. These handlers are unchanged from baseline. The test races the two valid states; its failed CI snapshot did not capture every funds field. A stable check should wait for matching staged bets and assert total funds.
+- **Shared coach note:** the expected explanatory text differs from current Settings text, also observed on baseline.
+- **Native startup timing:** earlier runs sometimes failed the Take a seat window, also seen on baseline. The corrected candidate passed the complete native job; earlier timing evidence remains in the log.
 
 ## Agreed roadmap
 
@@ -97,6 +106,7 @@ Testing applies to each release. Phase 6 is not a reason to postpone verificatio
 ### Latest owner feedback
 
 - **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
+- **DESKTOP-001 — camera reachability:** fix the confirmed pre-existing camera/layout case that places the TriLux target beyond the viewport, and check other betting targets across supported layouts.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign; no improved visual result is claimed yet.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
