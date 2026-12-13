@@ -3,13 +3,13 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v2-3d';
-const CORE = ['./', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js'];
+const CACHE = 'qc21-shell-v3-worlds';
+const CORE = ['./', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js', 'img/world-environments.png', 'img/casino-environment.png', 'img/christmas-environment.png'];
 const SHELL = [
   'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',
   'cards/court-engraving.webp', 'cards/linen-stock.webp', 'cards/linen-back-classic.webp',
-  'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp',
+  'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp', 'img/lobby-riverfront.webp',
   'img/c1.webp', 'img/c5.webp', 'img/c25.webp', 'img/c100.webp', 'img/c500.webp', 'img/c1000.webp', 'img/chip-inlays.webp', 'img/badge.webp', 'img/studio-scenes.webp',
   'cards/linen-back-bridge.webp', 'cards/linen-back-blue.webp', 'cards/linen-back-black.webp', 'cards/linen-back-green.webp',
   'cards/worn-back.webp', 'cards/worn-face.webp', 'cards/gold-back.webp', 'cards/modern-back.webp'
