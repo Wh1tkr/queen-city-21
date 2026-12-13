@@ -25,7 +25,7 @@ class CinematicTableTests(unittest.TestCase):
         cls.browser = playwright.webkit.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def open(self, width=440, height=956, no_webgl=True, profile=None, insets=None):
+    def open(self, width=440, height=956, no_webgl=True, profile=None, insets=None, start=True):
         context = self.browser.new_context(
             viewport={"width": width, "height": height}, is_mobile=True,
             has_touch=True, reduced_motion="reduce"
@@ -47,7 +47,8 @@ class CinematicTableTests(unittest.TestCase):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(ORIGIN)
-        page.locator("#hPlay").click()
+        if start:
+            page.locator("#hPlay").click()
         self.addCleanup(lambda: self.assertEqual(errors, []))
         return page
 
@@ -117,6 +118,65 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#hPlay").click()
         self.assertEqual(page.evaluate("__bj.P.bank"), 1025)
         self.assertEqual(page.evaluate("__bj.P.stats.hands"), 1)
+
+    def test_home_table_view_survives_reload_and_stays_in_sync_with_settings_and_studio(self):
+        page = self.open(start=False)
+        home = page.locator("#hTableView")
+        classic = home.get_by_role("button", name="Original 2D")
+        cinematic = home.get_by_role("button", name="Immersive 3D")
+        expect(cinematic).to_have_attribute("aria-pressed", "true")
+        classic.tap()
+        page.reload()
+        expect(classic).to_have_attribute("aria-pressed", "true")
+        expect(cinematic).to_have_attribute("aria-pressed", "false")
+        page.locator("#hPlay").tap()
+        self.studio(page)
+        expect(page.locator("#sceneView")).to_have_value("classic")
+        page.locator('[data-studio-world="grove"]').tap()
+        expect(page.locator("#sceneView")).to_have_value("classic")
+        page.locator("#studioDone").tap()
+        page.locator("#bMenu").tap()
+        expect(page.locator('#mTableView [data-table-view="classic"]')).to_have_attribute("aria-pressed", "true")
+        page.locator('[data-open="m-set"]').tap()
+        expect(page.locator("#oTableView")).to_have_value("classic")
+        page.locator("#oTableView").select_option("cinematic")
+        expect(page.locator("#sceneView")).to_have_value("cinematic")
+        page.reload()
+        expect(cinematic).to_have_attribute("aria-pressed", "true")
+
+    def test_menu_switch_restores_visible_cards_and_resumes_same_hand_in_either_view(self):
+        page = self.open(no_webgl=False)
+        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+        self.require_scene(page)
+        page.locator("#bDeal").tap()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        faces = page.locator("#dhand .card .in, #seats .card .in")
+        expect(faces).to_have_count(4)
+        expect(faces.first).to_have_css("opacity", "0")
+        before = self.game_state(page)
+        page.locator("#bMenu").tap()
+        page.locator("#mTableView").get_by_role("button", name="Original 2D").tap()
+        expect(page.locator("#m-menu")).to_be_hidden()
+        expect(page.locator("#tableScene canvas")).to_have_count(0)
+        expect(page.locator("#bExplore3D")).to_be_hidden()
+        for face in faces.all():
+            expect(face).to_have_css("opacity", "1")
+        self.assert_active_eights(page)
+        self.assertEqual(self.game_state(page), before)
+        page.reload()
+        expect(page.locator('#hTableView [data-table-view="classic"]')).to_have_attribute("aria-pressed", "true")
+        page.locator("#hPlay").tap()
+        self.assert_active_eights(page)
+        page.locator("#bMenu").tap()
+        page.locator("#mTableView").get_by_role("button", name="Immersive 3D").tap()
+        expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready", timeout=30000)
+        expect(page.locator("#tableScene canvas")).to_have_count(1)
+        expect(faces.first).to_have_css("opacity", "0")
+        self.assert_active_eights(page)
+        after = self.game_state(page)
+        for snapshot in (before, after):
+            snapshot["table"] = json.loads(snapshot["table"])
+        self.assertEqual(after, before)
 
     def test_camera_choice_preserves_active_hand_and_custom_design(self):
         page = self.open()

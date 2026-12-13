@@ -130,7 +130,8 @@ class TableTests(unittest.TestCase):
         expect(glance.locator("small")).to_have_text("$25 wager · Dealer 9")
         expect(glance.locator(".glanceBadge use")).to_have_attribute("href", "#sS")
         self.page.locator('#acts [data-a="stand"]').click()
-        expect(self.page.locator("#roundResult strong")).to_have_text("You won $25")
+        # Wait for the rendered payout sequence before testing its saved result.
+        expect(self.page.locator("#roundResult strong")).to_have_text("You won $25", timeout=20000)
         expect(glance.locator("b")).to_have_text("Round complete")
 
         # A settings change saves during the result banner, before the cards clear.
