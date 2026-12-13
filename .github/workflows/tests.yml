@@ -1,58 +1,44 @@
-name: Game and table service tests
+name: Baseline live-camera comparison
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [codex/save-baseline-camera-check]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-env:
-  WRANGLER_SEND_METRICS: "false"
-
 jobs:
-  game:
+  baseline-camera:
+    name: Original live-camera test, two cases
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: worker/package-lock.json
 
-      - name: Install Playwright and WebKit
+      - name: Install the matching Playwright and WebKit
         run: |
-          python -m pip install --upgrade pip playwright
+          python -m pip install --upgrade pip "playwright==1.66.0"
           python -m playwright install --with-deps webkit
 
-      - name: Start the table service locally
-        working-directory: worker
-        run: |
-          npm ci
-          printf 'SIGNING_SECRET="dev"\nADMIN_TOKEN="dev-admin"\nALLOWED_ORIGINS="*"\n' > .dev.vars
-          npx wrangler dev --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -sf -o /dev/null http://127.0.0.1:8787/; then echo "Table service is up"; exit 0; fi
-            sleep 1
-          done
-          echo "The table service did not start"; cat "$RUNNER_TEMP/wrangler.log"; exit 1
-
-      - name: Table service API tests
-        working-directory: worker
-        run: npm test
-
-      - name: Game tests (WebKit, iPhone-sized)
+      - name: Run both original baseline cases and retain every failure
         env:
-          QC21_SERVICE: http://127.0.0.1:8787
-        run: python -m unittest discover -s tests -v
+          PYTHONPATH: tests
+        run: |
+          python -u - <<'PY'
+          import os
+          import unittest
+          from test_cinematic_table import CinematicTableTests
 
-      - name: Show the table service log
-        if: failure()
-        run: cat "$RUNNER_TEMP/wrangler.log" || true
+          method = "test_live_camera_keeps_cards_on_the_table_and_split_play_available"
+          suite = unittest.TestSuite(CinematicTableTests(method) for _ in range(2))
+          print("Baseline head:", os.environ["GITHUB_SHA"], flush=True)
+          print("Running the unchanged baseline test twice; no retries or fail-fast.", flush=True)
+          result = unittest.TextTestRunner(verbosity=2, failfast=False).run(suite)
+          print(f"BASELINE_RESULT cases={result.testsRun} failures={len(result.failures)} "
+                f"errors={len(result.errors)} skipped={len(result.skipped)}", flush=True)
+          raise SystemExit(0 if result.wasSuccessful() and result.testsRun == 2 and not result.skipped else 1)
+          PY
