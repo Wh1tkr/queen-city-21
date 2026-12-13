@@ -169,8 +169,7 @@ html[data-g=wait] #acc{display:none}
 .swb.dk{width:64px;height:auto;border-radius:8px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit}.swb.dk .face{position:relative;display:block;width:52px;height:73px;overflow:hidden}.swb.dk small{font:600 11px/1.15 Inter,sans-serif;text-align:center}
 .swb.on{outline:3px solid #fff;outline-offset:2px}.swb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sw label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.sw input[type=color]{width:42px;height:42px;padding:0;border:2px solid #ffffff44;border-radius:50%;background:none;cursor:pointer}
-#m-look{background:#0005;align-items:flex-end;padding:0}#m-look .sheet{--st:16px;--sr:18px;--sl:18px;--sb:calc(16px + var(--ib));width:100%;max-width:560px;max-height:min(100% - var(--it) - 24px,58% + var(--ib));border-radius:16px 16px 0 0}#m-look .sheet>.row:last-child{border-radius:0}
-html.land #m-look{justify-content:flex-end;align-items:stretch}html.land #m-look .sheet{--st:calc(16px + var(--it));--sr:calc(18px + var(--ir));--sb:calc(16px + var(--ib));--sl:18px;width:calc(340px + var(--ir));max-height:100%;border-radius:16px 0 0 16px}html.land #m-look .sheet>h2:first-child{border-radius:16px 0 0 0}.opt select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:8px;padding:6px;max-width:60%}
+.opt select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff33;border-radius:8px;padding:6px;max-width:60%}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .grid div{background:#ffffff0c;border-radius:10px;padding:10px}.grid small{display:block;color:var(--mut);font-size:12px}.grid b{font-size:19px;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px}
@@ -853,22 +852,13 @@ html.btnup:not(.land) .dz{--equipment-inset:calc(var(--cw)*.95 + 49px)}
 .equipment-captions #tcode{grid-column:2;margin:0 3px;align-self:center}
 .equipment-captions #shoeTxt{grid-column:3;text-align:right}
 
-/* The completed hand gets the felt to itself, slightly closer to the next wager. */
-html[data-g=bet] .mid:has(#roundResult:not([hidden])) .table-imprint,
 html[data-g=bet] #my-stack{display:none}
-html.narrow[data-g=bet] .mid:has(#roundResult:not([hidden])){
- display:grid;grid-template: minmax(0,5fr) auto minmax(0,3fr) / minmax(0,1fr);justify-items:center}
-html.narrow[data-g=bet] #app #roundResult:not([hidden]){grid-row:2;position:static;transform:none;width:fit-content}
-/* The result is announced once, at full size, the moment the round settles. When the cards clear it keeps that size and
-   glides to its resting place (glideResult), so it never looks like a second, bigger announcement. */
 html.narrow #app #roundResult{max-width:96%;padding:.5rem clamp(12px,4vw,22px);
  border-color:#ddc89499;background:linear-gradient(90deg,transparent,#112d22f5 13% 87%,transparent)}
 html.narrow #roundResult strong{font-size:clamp(1.5rem,6.5vw,2rem);line-height:1.1}
 html.narrow #roundResult small{font-size:.8125rem;line-height:1.35;text-wrap:balance}
 html.narrow.shortm #roundResult strong{font-size:clamp(1.25rem,5.4vw,1.6rem)}/* short phones: one smaller size in every phase */
 html.narrow.shortm #roundResult small{font-size:.75rem}
-html.narrow[data-g=bet] #table:has(#roundResult:not([hidden])) #seats .hand:has(>.cards:empty){
- height:0;margin:0}
 html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
  outline:2px solid #edd698;outline-offset:1px;border-color:#ddc789;box-shadow:none}
 
@@ -1046,7 +1036,7 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 .studio-demo[data-studio-buttons=glass] .studio-action{background:linear-gradient(#fff3,#0005),#142422;color:var(--trim)}
 /* Full-height responsive configurator; no gameplay overlay can intercept touches. */
 #m-look{align-items:center;justify-content:center;padding:calc(8px + var(--it)) calc(8px + var(--ir)) calc(8px + var(--ib)) calc(8px + var(--il));background:#090d10e8}
-#m-look .sheet,html.land #m-look .sheet{--st:0px;--sr:0px;--sl:0px;--sb:0px;width:min(100%,980px);height:min(100%,920px);max-height:100%;padding:0;border-radius:20px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(145deg,#1b2525,#111719 70%);border:1px solid #c6ab745c;overflow:hidden;box-shadow:0 22px 80px #000a}
+#m-look .sheet,html.land #m-look .sheet{--st:0px;--sr:0px;--sl:0px;--sb:0px;width:min(100%,1320px);max-width:none;height:min(100%,920px);max-height:100%;padding:0;border-radius:20px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(145deg,#1b2525,#111719 70%);border:1px solid #c6ab745c;overflow:hidden;box-shadow:0 22px 80px #000a}
 #m-look .sheet>h2:first-child,html.land #m-look .sheet>h2:first-child{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:13px 18px;background:#172020;border-radius:0;border-bottom:1px solid #b9a47830;color:#f7e5b8;font-size:24px;line-height:1.05}
 #m-look h2 .studio-sub{display:block;font:600 10px/1.5 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#afbfba;margin-top:4px}
 #m-look h2 .studio-close{margin-left:auto;align-self:center;width:42px;height:42px;border:1px solid #f2d79840;border-radius:50%;background:#ffffff09;color:#f6e8c8;font:400 24px/1 Inter,sans-serif;cursor:pointer}
@@ -1071,9 +1061,6 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 .studio-demo-chips .studio-chip:nth-child(2){transform:translateY(-4px)}
 .studio-demo[data-studio-chips]:not([data-studio-chips=photo]) .studio-chip{font-size:9px}
 .studio-controls{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 15px 18px;scroll-padding-top:50px}
-.studio-nav{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:10px 0 9px;background:#172020;scrollbar-width:none;margin:0 -15px;padding-inline:15px;border-bottom:1px solid #ffffff12}
-.studio-nav button{flex:none;min-height:35px;border:1px solid #b3beac30;border-radius:20px;background:#ffffff09;color:#e5e8df;padding:0 12px;font:650 11px Inter,sans-serif;cursor:pointer}
-.studio-nav button.on{background:#f1d9a4;color:#151e1b;border-color:#f4e2bd}
 .studio-section{padding:13px 0 15px;border-bottom:1px solid #ffffff16;scroll-margin-top:50px}
 .studio-section h3{margin:0 0 4px!important;font:700 16px/1.2 Inter,sans-serif!important;color:#f7e8cc}
 .studio-section>p{margin:4px 0 12px;font-size:12px;color:#bac9c6;line-height:1.45}
@@ -1106,14 +1093,8 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 .studio-saved-item b{font-size:12px;overflow-wrap:anywhere}
 .studio-saved-item button{border:1px solid #ffffff2b;border-radius:7px;background:#ffffff0a;color:#efe8d4;font:600 11px Inter,sans-serif;min-height:35px;padding:0 10px;cursor:pointer}
 #studioStatus{min-height:16px;margin:8px 0 0;font-size:11px;color:#e8d5a7}
-#m-look .sheet>.studio-footer:last-child{position:relative;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:7px;margin:0;padding:10px 14px 12px;background:#172020;border-radius:0;border-top:1px solid #c9af7a2e}
 .studio-footer .btn{min-height:44px;padding:0 7px;font:700 12px Inter,sans-serif;border-radius:10px}
 #studioDone{color:#1b1a11}
-@media(min-width:750px) and (min-height:520px){.studio-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.studio-preview{display:flex;flex-direction:column;justify-content:center;padding:20px;border-right:1px solid #ffffff15;border-bottom:0}.studio-demo{aspect-ratio:2.05}.studio-print{font-size:21px}.studio-preview-head{margin-bottom:14px}.studio-controls{padding-inline:20px}.studio-nav{margin-inline:-20px;padding-inline:20px}.studio-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-html.land .studio-body{grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr)}
-html.land .studio-preview{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;border-right:1px solid #ffffff15;border-bottom:0}
-html.land .studio-demo{aspect-ratio:2.15}html.land #m-look .sheet>h2:first-child{font-size:19px;padding:7px 14px}html.land #m-look h2 .studio-close{height:34px;width:34px}html.land #m-look .sheet>.studio-footer:last-child{padding:6px 14px}html.land .studio-footer .btn{min-height:35px}
-@media(max-height:600px) and (orientation:portrait){.studio-demo{aspect-ratio:4.2;max-width:330px}.studio-preview{padding:7px 10px}.studio-preview-head{margin-bottom:4px}#m-look .sheet>h2:first-child{font-size:20px;padding:8px 14px}.studio-footer .btn{min-height:36px}#m-look .sheet>.studio-footer:last-child{padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){#studioAura{animation:none!important;transition:none!important}.studio-demo,.studio-theme{transition:none!important}}
 
 
@@ -1135,7 +1116,6 @@ html.land #m-look{align-items:center;justify-content:center}
 #m-look .studio-close{flex:none}
 #m-look .studio-controls{scrollbar-gutter:stable}
 #m-look :is(button,input,select):focus-visible{outline:2px solid #fff0b4;outline-offset:2px}
-.studio-nav button{min-height:40px}
 .studio-theme .theme-art,.studio-demo{transition:box-shadow .2s,border-color .2s}
 .studio-preview{position:relative;isolation:isolate}
 .studio-preview.has-scene::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background:linear-gradient(180deg,#10191a77,#10191a 85%),url(img/studio-scenes.webp);background-size:auto,200% 300%;background-position:center,var(--studio-art-pos);background-repeat:no-repeat}
@@ -1183,9 +1163,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: 08d322d85f0d1e96 -->
-<link rel="stylesheet" href="table-scene.css">
-<script src="table-scene.js" defer></script>
+<!-- Scene assets: 3b0d3bb5a4e7179c -->
+<link rel="stylesheet" href="table-scene.css?v=54f025b4fd23b19c">
+<script src="table-scene.js?v=07e9e9781d72cd97" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1283,7 +1263,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
  </div><div class="sigs" id="sigs"><span><b>Tap</b> the felt to hit</span><span><b>Wave</b> across it to stand</span><span><b>Tap</b> your bet to double</span><span><b>Hold</b> your bet to split</span></div><div class="acts sigh"><button class="btn" id="bHint2"><i class="ai"><b style="font:800 13px Inter,sans-serif">?</b></i>Hint</button></div></div>
  <div class="grp" id="g-ez"><label class="note" for="ezAmount">EZ Bust wager <input id="ezAmount" type="number" min="1" step="1" inputmode="numeric" value="1" style="width:5em"></label><div class="row"><button class="btn pri" id="ezYes">Bet on bust</button><button class="btn" id="ezNo">Skip</button></div></div>
  <div class="grp" id="g-ins"><div class="row"><button class="btn" id="bInsY">Insurance</button><button class="btn" id="bInsN">No insurance</button></div><span class="note" id="insNote"></span></div>
- <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div></div>
+ <div class="grp" id="g-wait"><div class="status" id="waitTxt">Dealing…</div><button class="btn pri" type="button" id="nextHand" hidden>Next hand</button></div>
 </footer>
 <nav id="tableNav" aria-label="Table navigation"><button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
 <button id="tableGlance" type="button" aria-haspopup="dialog" aria-controls="m-glance"><span class="glanceBadge" aria-hidden="true"></span><span class="glanceCopy"><b></b><small></small></span><i aria-hidden="true"></i></button>
@@ -1321,27 +1301,27 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
     <span class="maker-choice-copy"><b>2D Table <span aria-hidden="true">→</span></b><small>The original overhead view. Choose your felt, chips, cards and finishing touches.</small></span>
    </button>
    <button type="button" class="maker-choice" data-maker-view="cinematic" aria-pressed="false">
-    <span class="maker-art maker-art-3d" aria-hidden="true"><span class="maker-mini-table"><i class="maker-mini-card">A♠</i><i class="maker-mini-card">K♥</i><span class="maker-mini-chips"><i></i><i></i><i></i></span></span><span class="maker-current">Current view</span></span>
+    <span class="maker-art maker-art-3d" aria-hidden="true"><span class="maker-current">Current view</span></span>
     <span class="maker-choice-copy"><b>3D World <span aria-hidden="true">→</span></b><small>Six places to play and explore. Build your world, then customize the entire table.</small></span>
    </button>
   </div>
   <p class="maker-choose-note">Your 2D and 3D designs are saved separately.</p>
  </div>
  <div id="casinoMakerEditor" hidden>
+   <nav class="studio-nav" aria-label="Casino Maker sections"><button type="button" data-studio-jump="studioWorlds" data-maker-only="cinematic" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table styles</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioRules">Table rules</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
  <div class="studio-body">
-  <div class="studio-preview" id="studioPreview"><div class="studio-preview-head"><span>Live materials preview</span><span id="studioActive">House Classic</span></div>
+  <div class="studio-preview" id="studioPreview"><div class="studio-preview-head"><span>Live materials preview</span><span id="studioActive">House Classic</span><button type="button" id="makerExpand" aria-controls="studioDemo" aria-expanded="false">Expand</button>
+    <button id="studioExploreWorld" type="button" data-maker-only="cinematic" aria-label="Play in this world">Play<span class="maker-play-extra"> in this world</span> <span aria-hidden="true">↗</span></button></div>
    <div class="studio-demo" id="studioDemo" aria-hidden="true"><div class="studio-surface">
     <div class="studio-print"><span id="studioPrintName">Queen City 21</span><small id="studioPrintMark">BLACKJACK</small></div>
     <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
     <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c1">1</span><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span><span class="studio-chip c500">500</span><span class="studio-chip c1000">1K</span></div>
    </div></div>
    <p id="sceneViewNote">Changes are saved as you make them.</p>
-   <button id="studioExploreWorld" type="button" data-maker-only="cinematic">Play in this world <span aria-hidden="true">↗</span></button>
   </div>
-  <div class="studio-controls" id="studioControls">
-   <nav class="studio-nav" aria-label="Casino Maker sections"><button type="button" data-studio-jump="studioWorlds" data-maker-only="cinematic" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table styles</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioRules">Table rules</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
-   <section class="studio-section" id="studioWorlds" data-maker-only="cinematic"><h3>Choose your world</h3><p>Six surroundings, each with its own full 360° view.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
-   <section class="studio-section" id="studioThemes"><h3>Table styles</h3><p>Choose a starting look, then customize the details below.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
+  <div class="studio-controls" id="studioControls" role="region" aria-label="Design settings">
+   <section class="studio-section" id="studioWorlds"><h3>Choose your world</h3><p>Six surroundings, each with its own full 360° view.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
+   <section class="studio-section" id="studioThemes"><h3>Table styles</h3><p>Start with a preset, then adjust the materials, cards and lighting.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
    <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
     <div class="studio-fields"><label class="studio-field">Felt texture<select data-studio="texture"><option value="baize">Casino baize</option><option value="velvet">Velvet</option><option value="linen">Woven linen</option><option value="diamond">Diamond quilt</option><option value="topography">Contour lines</option><option value="hex">Cyber grid</option><option value="marble">Marble veins</option></select></label>
@@ -1493,7 +1473,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · ec9d55ee6d02';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 806a6c998317';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1512,10 +1492,8 @@ function restoreTable(){let t=null;try{t=JSON.parse(localStorage.getItem(TK))}ca
   if(validBag(t.float))dealerFloat=t.float;if(validBag(t.wallet))ME.chips=t.wallet;renderFloat();
   shoe=sh;pos=t.pos;cut=t.cut;cutOut=!!t.cutOut;discN=t.discN||0;rc=t.rc||0;tensSeen=Number.isInteger(t.ts)?t.ts:sh.slice(1,t.pos).filter(c=>cv(c)===10).length;reshuffle=!!t.reshuffle;
   if(t.SH)SH={...newSH(),scoringVersion:1,...t.SH};last=t.last?{tri:0,...t.last}:null;if(t.target)target=t.target;
-  lastResultId=t.lastResultId||null;
-  const previous=lastResultId&&journal.find(x=>x.id===lastResultId);
-  if(previous&&!t.round&&!(t.bets&&sum(t.bets)))showRoundResult(previous.net,previous);
-  else if(t.bets&&sum(t.bets)>0)lastResultId=null;
+  // Restore the history pointer for background status, never replay a past banner.
+  lastResultId=t.bets&&sum(t.bets)>0?null:t.lastResultId||null;
   const r=t.round;if(r&&r.order&&r.pl){pos=r.pos;rc=r.rc;
    /* a hand saved by an older version has no ten count: count the tens shown so far, leaving out the burn card and a face-down hole card */
    if(Number.isInteger(r.ts))tensSeen=r.ts;else{const hole=r.hid?decC(r.dealer||'')[1]:null;tensSeen=sh.slice(1,r.pos).filter(c=>cv(c)===10).length-(hole&&cv(hole)===10?1:0)}discN=r.discN;cutOut=!!r.cutOut;reshuffle=!!r.reshuffle;RESUME=r}
@@ -1601,7 +1579,7 @@ function tableViewport(width,innerH,topInset){
 function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0);
  const iw=innerWidth,view=tableViewport(iw,innerHeight,st),ih=view.height;DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
  // Keep the 3D canvas and its projected targets in viewport CSS pixels.
- let u=P.set.tableView==='classic'?Math.min(Wp,Hp)/520:1;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
+ let u=P.set.tableView==='classic'&&!$('#m-look').classList.contains('open')?Math.min(Wp,Hp)/520:1;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
  const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
  const [it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[Math.max(st,view.top),sr,sb,sl]).map(v=>v/u);
@@ -2528,7 +2506,7 @@ async function playRound(spec){
  await roundTail(order,'deal')}
 /* the hand from a given point on. Each step saves a snapshot first, so closing the app never loses a hand. */
 async function roundTail(order,st){RORD=order;const meIn=order.includes(ME);
- if(st==='settled'){hideMsg();if(meIn)showRoundResult(P.bank-roundStart,ledger,pBJ);return endRound()}
+ if(st==='settled'){hideMsg();return endRound()}
  if(st==='deal'){for(let r=0;r<2;r++){for(const pl of order)await dealTo(pl.hands[0]);await dealDealer(r===1)}pBJ=meIn&&isBJ(hands[0]);if(meIn&&ledger?.contribution)ledger.contribution.opening=encC(hands[0].cards);st='lucky';snapRound(st)}
  if(st==='lucky'){stillHere();for(const pl of order){await resolveOpeningSide(pl,'ll');await resolveOpeningSide(pl,'tri')}st='pre';snapRound(st)}
  if(st==='pre'){if(order.some(pl=>pl.ezOffer)&&['2','3','4','5','6'].includes(dealer.cards[0].r))await offerEzBust(order);if(dealer.cards[0].r==='A'){const d=await collectIns(order);applyIns(order,d);phase='peek';busy=true;hideMsg();ui('Dealer checks for blackjack…')}st='peek';snapRound(st)}
@@ -2824,7 +2802,15 @@ function roundVerdict(entry,blackjack){
  if(dealerTotal>21)return 'Dealer busted with '+dealerTotal;
  return 'Your '+playerTotal+' · Dealer '+dealerTotal;
 }
+// The banner is transient, including when the player keeps the cards on the felt.
+// Hand history and background status continue to use the recorded ledger.
+let resultTimeout;
+function hideRoundResult(){
+ clearTimeout(resultTimeout);
+ $('#roundResult').hidden=true;
+}
 function showRoundResult(net,entry,blackjack){
+ clearTimeout(resultTimeout);resultTimeout=setTimeout(hideRoundResult,3200);
  const result=$('#roundResult'),verdict=roundVerdict(entry,blackjack);
  result.dataset.outcome=net>0?'win':net<0?'loss':'even';
  result.querySelector('strong').textContent=net>0?'You won '+fm(net):net<0?'You lost '+fm(-net):'Broke even · '+fm(0);
@@ -2833,10 +2819,6 @@ function showRoundResult(net,entry,blackjack){
  const fresh=result.hidden;result.hidden=false;if(fresh)studioRoundCue();
  if(fresh&&!reduced&&result.animate)result.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
-/* Slide the result from where it was to wherever a layout change put it, instead of letting it jump. */
-function glideResult(change){const e=$('#roundResult');if(e.hidden||reduced||!e.animate)return change();const a=e.getBoundingClientRect();change();
- requestAnimationFrame(()=>{if(e.hidden)return;const b=e.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2,dy=a.top+a.height/2-b.top-b.height/2;
-  if(Math.hypot(dx,dy)>=1&&Math.abs(dy)<240)e.animate([{translate:dx+'px '+dy+'px'},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})})}
 /* Book the settled round in one step, with no animation: stats, the shoe report, hand history, hand sharing and the saved
    table all record the result here, before a single chip moves. The payout animation that follows only shows money that
    is already saved, so closing the app at any point can never lose or repeat a payout. */
@@ -2863,14 +2845,17 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
   if($('#toast').dataset.kind==='coach')$('#toast').classList.remove('show');
   await payOutRound();
   showRoundResult(net,ledger,pBJ);
-  if(P.set.keep&&!NET.on){ui('Tap the table for the next hand');await nap(0)}else{ui('Clearing cards…');await nap(T(3200))}hurry=false}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
+  if(P.set.keep&&!NET.on){
+   ui('Tap the table for the next hand');$('#nextHand').hidden=false;
+   try{await nap(0)}finally{$('#nextHand').hidden=true}
+  }else{ui('Clearing cards…');await nap(T(3200))}hurry=false}else{await sleep(T(1200));ui('Collecting…');await sleep(T(1100))}
  await endRound()}
-async function endRound(){NET.abort=false;hurry=false;napR=null;if(NET.host){for(const p of RORD)if(p.kind==='net')p.funds=cash(p.bank);
+async function endRound(){hideRoundResult();NET.abort=false;hurry=false;napR=null;if(NET.host){for(const p of RORD)if(p.kind==='net')p.funds=cash(p.bank);
   for(const[id,r]of NET.ready){const p=PLS.find(x=>x.id===id);if(!p||p.kind!=='net')continue;
    if(sum(r.bets)>fundsOf(p)){NET.ready.delete(id);const c=NET.conns.get(id);if(c)nope(c,'Those bets are more than your chips at this table.')}else r.bank=cash(fundsOf(p)-sum(r.bets))}}bankHold=null;await clearTable();SNAP=null;if(reshuffle){if(SH.daily&&!SH.daily.done)finishDaily();if(SH.hands>0&&!window.__noShoeReport)shoeReport();SH=newSH()}phase='betting';busy=false;ins=0;insSettled=false;even=false;side={ll:0,tri:0,bu:0};roundStart=P.bank;target='main';/* each new round starts on the main bet, so a chip never lands on last round's side bet by surprise */
  netAfterRound();showBets();ui();save();botsBetSoon();
  if(!reshuffle&&!NET.on&&P.set.quiz&&P.bank>=TB.min&&--TR.qIn<=0){TR.qIn=4+rnd(4);countCheck()}
- if(P.bank+sum(bets)<TB.min){const tip=P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Casino Maker → Table rules`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`;if($('#roundResult').hidden)msg(P.stash!=null?'Out of table chips':'Out of chips for this table',tip,0);else toast(tip)}
+ if(P.bank+sum(bets)<TB.min){const tip=P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Casino Maker → Table rules`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`;msg(P.stash!=null?'Out of table chips':'Out of chips for this table',tip,0)}
  checkUpdate()}
 /* ---------- daily shoe: one shuffle per date, the same for everyone at the same table, kept on this phone ---------- */
 const DAILY_N=20,dayStr=(d=new Date())=>d.toLocaleDateString('en-CA');
@@ -3066,12 +3051,14 @@ function ui(wait){
  /* no strategy chart or drills in the middle of a hand: a hand that starts (a shared table deals on its own) closes the Training room */
  if(phase!=='betting'&&!$('#train').hidden)closeTrain();
  if($('#m-menu').classList.contains('open'))menuUI();
+ if(makerEditing()&&!$('#studioRules').hidden&&$('#oTable').disabled!==makerRulesLocked())makerRulesRefresh();
  $('#splitLabel').hidden=phase!=='player'||hands.length<2;
  if(!$('#splitLabel').hidden)$('#splitLabel').textContent='Hand '+(active+1)+' of '+hands.length+' · '+fm(hands[active].bet);
  $('#bHint').hidden=phase!=='player'||P.set.sig||NET.on;$('#bHint2').hidden=NET.on;$('#journalLast').disabled=!journal.length;
 const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??P.bank);
  $('#betv').textContent=fm(phase==='betting'||!hands.length&&phase==='dealing'?sum(bets):(ME.ezStake||0)+hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+ins+side.ll+side.bu+side.tri);/* while the shuffle plays the wager is still staged, so the readout matches the felt */
- const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':phase==='ez'?'ez':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));if(DE.dataset.g!==g)glideResult(()=>DE.dataset.g=g);
+ if(phase==='betting'&&!$('#roundResult').hidden)hideRoundResult();
+ const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':phase==='ez'?'ez':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));if(DE.dataset.g!==g)DE.dataset.g=g;
  if(wait!==undefined)$('#waitTxt').textContent=wait||' ';
  $('#table').classList.toggle('noside',!P.set.side);
  // Physical stacks remain on the felt after the betting window closes.
@@ -3932,8 +3919,11 @@ $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchan
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
  if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
  lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
-document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.open').length&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
+document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.open').length&&!e.target.closest('button:not(#nextHand),input,select,textarea,a')&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
  if(dialog){
+  if(e.key==='Escape'&&dialog.id==='m-look'&&$('#casinoMakerEditor').classList.contains('expanded')){
+   e.preventDefault();makerExpand(false);$('#makerExpand').focus();return
+  }
   if(e.key==='Escape'){e.preventDefault();dialog.classList.remove('open');if(dialog.dataset.back==='home'){delete dialog.dataset.back;if(!NET.on&&!busy&&phase==='betting')showHome()}}
   if(e.key==='Tab'){
    const items=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),a[href],summary,[tabindex="0"]')].filter(el=>el.offsetWidth);
@@ -4075,22 +4065,40 @@ function makerRulesRefresh(){
  $$('#customBox select').forEach(select=>select.disabled=lock);
  $('#setNote').textContent=NET.on?'At a shared table, the host’s game rules apply. Your casino appearance stays yours.':lock?'Game rules unlock between hands. You can keep changing the look now.':'Changing the game table or its rules starts a fresh shoe. Appearance changes keep your current hand and chips.';
 }
-function makerSectionStart(){
- const mode=makerView(),first=mode==='classic'?'studioThemes':'studioWorlds';
- $$('[data-studio-jump]').forEach(button=>{const selected=button.dataset.studioJump===first;button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected))});
- $('#studioControls').scrollTop=0;$('#studioControls .studio-nav').scrollLeft=0;
+function makerSection(id){
+ const controls=$('#studioControls');
+ for(const button of $$('[data-studio-jump]')){
+  const section=$('#'+button.dataset.studioJump),selected=section.id===id;
+  section.hidden=!selected;
+  button.classList.toggle('on',selected);
+  button.setAttribute('aria-controls',section.id);
+  button.setAttribute('aria-pressed',String(selected));
+  if(selected)controls.setAttribute('aria-label',section.querySelector('h3').textContent)
+ }
+ controls.scrollTop=0;
+ const body=controls.parentElement;
+ if(body.scrollHeight>body.clientHeight)body.scrollTop=0;
+ if(id==='studioRules')makerRulesRefresh();
 }
+function makerExpand(on){
+ $('#casinoMakerEditor').classList.toggle('expanded',on);
+ $('#makerExpand').setAttribute('aria-expanded',String(on));
+ $('#makerExpand').textContent=on?'Settings':'Expand';
+ requestAnimationFrame(()=>window.QC21Scene?.resize?.());
+}
+$('#makerExpand').onclick=()=>makerExpand(!$('#casinoMakerEditor').classList.contains('expanded'));
 function casinoMakerChoose(focus=true){
+ makerExpand(false);
  $('#m-look').dataset.makerStep='choose';makerModeUI();sceneMove();
  if(focus)requestAnimationFrame(()=>$('#m-look [data-maker-view="'+makerView()+'"]').focus({preventScroll:true}));
 }
 function casinoMakerOpen(){
- makerRemember();$('#oName').value=P.set.name||'';drawSwatches();makerRulesRefresh();
+ hideRoundResult();makerRemember();$('#oName').value=P.set.name||'';drawSwatches();makerRulesRefresh();
  $('#studioStatus').textContent='';casinoMakerChoose(false);
 }
 function casinoMakerSelect(value){
  if(!['classic','cinematic'].includes(value))return;
- $('#m-look').dataset.makerStep='edit';setTableView(value);makerModeUI();makerRulesRefresh();makerSectionStart();
+ $('#m-look').dataset.makerStep='edit';setTableView(value);makerModeUI();makerRulesRefresh();makerSection(value==='classic'?'studioThemes':'studioWorlds');
  requestAnimationFrame(()=>{$('#casinoMakerBack').focus({preventScroll:true});window.QC21Scene?.resize?.()});
 }
 function studioLuminance(hex){const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
@@ -4191,7 +4199,12 @@ function studioInit(){
   if(P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';
   P.set.look.theme='custom';applyLook();$('#m-look [data-studio=chipStyle]').value=P.set.look.chipStyle;$$('[data-studio-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));save();
  });el.addEventListener('change',()=>{studioRefresh();save()})});
- $$('[data-studio-jump]').forEach(b=>b.onclick=()=>{$$('[data-studio-jump]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});const target=$('#'+b.dataset.studioJump),controls=$('#studioControls');controls.scrollTop+=target.getBoundingClientRect().top-controls.getBoundingClientRect().top-$('#studioControls .studio-nav').offsetHeight;});
+ $$('[data-studio-jump]').forEach(b=>b.onclick=()=>{
+  makerSection(b.dataset.studioJump);
+  // On short phones the preview scrolls up to give the selected form room.
+  const body=$('#studioControls').parentElement;
+  if(body.scrollHeight>body.clientHeight)body.scrollTop=$('#studioPreview').offsetHeight;
+ });
  $('#studioSave').onclick=()=>{
   const input=$('#studioSaveName'),name=input.value.trim().slice(0,32),status=$('#studioStatus');if(!name){status.textContent='Enter a name for this design.';input.focus();return}
   const a=studioProfiles(),view=makerView(),i=a.findIndex(v=>v.view===view&&v.name.toLowerCase()===name.toLowerCase());
@@ -4220,7 +4233,7 @@ function sceneApply(){
  makerModeUI();
  host.hidden=!on;sceneMove();
  if(!on){sceneApply.ticket=(sceneApply.ticket||0)+1;sceneApply.pending=false;sceneExplore(false);window.QC21Scene?.destroy();DE.classList.remove('scene3d');$('#sceneViewNote').textContent='The original overhead table, with the familiar cards, chips and controls.';sceneSync.last='';return}
- $('#sceneViewNote').textContent=host.dataset.scene==='fallback'?'Your browser is using the lightweight table view. All game controls are available.':'Play at the 3D table. Drag to rotate, pinch to zoom, and keep playing from any angle.';
+ $('#sceneViewNote').textContent=host.dataset.scene==='fallback'?'Your browser is using the lightweight table view. All game controls are available.':'Drag the preview to look around.';
  if(!window.QC21Scene)return;
  if(!sceneApply.pending&&host.dataset.scene!=='ready'){
   sceneApply.pending=true;const ticket=sceneApply.ticket=(sceneApply.ticket||0)+1;
@@ -4228,7 +4241,7 @@ function sceneApply(){
    if(ticket!==sceneApply.ticket)return;
    sceneApply.pending=false;
    if(P.set.tableView==='classic'){window.QC21Scene.destroy();return}
-   $('#sceneViewNote').textContent=ready?'Play at the 3D table. Drag to rotate, pinch to zoom, and keep playing from any angle.':'Your browser is using the lightweight table view. All game controls are available.';
+   $('#sceneViewNote').textContent=ready?'Drag the preview to look around.':'Your browser is using the lightweight table view. All game controls are available.';
    $('#studioExploreWorld').disabled=!ready;
    sceneSync.last='';sceneSync();
   }).catch(()=>{if(ticket===sceneApply.ticket){sceneApply.pending=false;DE.classList.remove('scene3d')}});
@@ -4281,7 +4294,7 @@ function setTableView(value){
  $('#oName').value=P.set.name||'';applyLook();xmasApply();drawSwatches();save();layout();ui();
 }
 document.addEventListener('DOMContentLoaded',sceneApply,{once:true});
-new MutationObserver(sceneMove).observe($('#m-look'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{layout();sceneMove()}).observe($('#m-look'),{attributes:true,attributeFilter:['class']});
 $('#tableScene').addEventListener('qc21scene',sceneMove);
 new MutationObserver(()=>{
  const ready=!!window.QC21Scene?.ready;
@@ -4818,7 +4831,22 @@ $('#bHome').onclick=()=>{$('#m-menu').classList.remove('open');if(phase!=='betti
 const SIG={};
 function sigFx(x,y,t){const e=document.createElement('div');e.className='sigfx';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),800)}
 function sigDo(a,x,y){const h=hands[active],av=avail(h);if(!av[a]){sigFx(x,y,a==='double'?'Can’t double this hand':a==='split'?'Can’t split this hand':'');return}sigFx(x,y,NAMES[a]);act(a)}
-/* swipes are read in the table's own directions, so a sideways (rotated) table reads them the way the player sees it */
+$('#nextHand').onclick=()=>{if(phase==='done')napR?.()};
+// A seated 3D tap advances a settled hand. A drag or pinch only moves the view.
+let settledTap=null;
+$('#app').addEventListener('pointerdown',e=>{
+ settledTap=e.isPrimary&&e.button===0&&phase==='done'&&napR&&!NET.on&&!DE.classList.contains('scene-explore')&&e.target.closest('#tableScene')?
+  {id:e.pointerId,x:e.clientX,y:e.clientY,advance:napR}:null
+},true);
+$('#app').addEventListener('pointermove',e=>{
+ if(settledTap&&Math.hypot(e.clientX-settledTap.x,e.clientY-settledTap.y)>7)settledTap=null
+},true);
+$('#app').addEventListener('pointercancel',()=>settledTap=null,true);
+$('#app').addEventListener('pointerup',e=>{
+ if(settledTap?.id===e.pointerId&&settledTap.advance===napR&&Math.hypot(e.clientX-settledTap.x,e.clientY-settledTap.y)<=7)napR();
+ settledTap=null
+},true);
+/* Swipes follow the table's own axes, including the rotated layout. */
 const sigPt=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 $('#app').addEventListener('pointerdown',e=>{if(!e.isPrimary||NET.on||e.target.closest('button,a,select,input,.modal,#tableScene,#sceneExploreControls'))return;if(phase==='done'&&napR)return napR();if(busy&&phase!=='betting'&&phase!=='player'&&phase!=='insurance'&&phase!=='ez')hurry=true});
 $('#table').addEventListener('pointerdown',e=>{if(DE.classList.contains('scene-explore')||!e.isPrimary||SIG.on||!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;

@@ -25,25 +25,31 @@ The iPhone app bundles the table for offline solo play and can show your hand in
 
 ## Casino Maker
 
-Open **Casino Maker** from Home or the game menu. Every opening starts with **2D Table** or **3D World**. After choosing, the same editor contains every option for that view: table styles, felt and rail materials, chip collections and denomination colors, card faces and backs, lighting, lettering, trim, saved designs and table rules. The 3D editor also contains the six worlds; the 2D editor includes the original overhead table and a Christmas Table preset. The back arrow returns to the two choices. Changes save automatically.
+Open **Casino Maker** from Home or the game menu and choose **2D Table** or **3D World**. The section buttons stay in view while you edit one group of controls at a time. Choose a world or table style, then fine-tune the surface, chips, cards, lighting and details. **Saved** opens your collection. The back arrow returns to the two view choices. Changes save automatically.
 
-Each view remembers its own appearance, name and Christmas-decoration preference. Selecting a different view restores that view's design without changing cards, wagers, bankroll, rules or history. Existing users keep their current appearance during migration. Up to 12 named designs can be saved for each view; older saved designs remain available in both and are labeled Shared design.
+The live preview sits above the settings on phones in portrait and beside them on wide screens. Choose **Expand** for a closer look, then **Settings** to return to the same section. You can drag the 3D preview to look around without changing the camera at your seat.
 
-Casino Maker is the only place to change appearance or select the game table. Its **Table rules** section contains table choice, custom rules and side-bet offerings. Rules remain shared between views and unlock only between solo hands. Changing the game table or its rules starts a fresh shoe; visual changes do not. Settings contains sound, coaching and gameplay preferences. The camera toolbar contains camera controls only.
+Each view remembers its own appearance, name and Christmas decoration preference. Selecting a different view restores that view's design without changing cards, wagers, bankroll, rules or history. Existing users keep their current appearance during migration. You can save up to 12 named designs per view. Older saved designs remain available in both and are labeled **Shared design**.
+
+Casino Maker is the only place to change appearance or select the game table. Its **Table rules** section contains table choice, custom rules and side-bet offerings. Rules remain shared between views and unlock only between solo hands. Changing the game table or its rules starts a fresh shoe. Appearance changes preserve the shoe. Settings contains sound, coaching and gameplay preferences. The camera toolbar contains camera controls only.
 
 ## Cinematic table and releases
 
-The locally bundled Three.js renderer supplies the worlds, table, dealer equipment, playing cards and wager-chip meshes. Each world has its own complete 360° panorama, mapped once around the scene with a narrow blend at the rear join. Landmarks occupy distinct directions: the orbital planet, for example, appears once instead of repeating across mirrored panels. Distant surroundings use panoramic artwork; the table, nearby architecture and interactive objects are modeled in 3D. Only the selected panorama is resident in the renderer. The game DOM remains authoritative for cards, wagers, controls and accessible labels. Rendering follows the current inventory, appearance and animations; it cannot deal cards or change bankrolls. It redraws when the scene changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. Original 2D restores the existing overhead table and releases the 3D renderer.
+The bundled Three.js renderer models the table, dealer equipment, cards and chips. Grand Casino and Christmas Lodge use furnished 3D rooms. Astral Station uses a modeled planet and star field. Everdawn Grove, Ocean Observatory and Ember Citadel combine 3D scenery with distant panoramic artwork. Only the selected world is active.
+
+The game owns cards, wagers, controls and accessible labels. The renderer follows inventory and animations without dealing cards or changing bankrolls. It redraws when the scene changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. **2D Table** restores the original overhead view and releases the 3D renderer.
 
 The 3D header shows **Menu** and a compact status with the current wager and turn. Tap the status for table details. To bet, tap **Main** or an available side bet printed on the felt, then tap a chip stack near your seat. You can also drag a chip directly onto a betting area. **Menu → Rules** lists the side bets and payouts. Keyboard players can focus a side bet and press **I** to open its paytable. Your remaining stacks stay on the felt during play and dim until betting reopens.
+
+A result appears briefly at settlement and clears before betting reopens. **Hand history** keeps the details available. With **Leave the cards out until I tap** enabled in solo play, the cards stay in place after the result disappears. Select **Next hand** or tap the table to continue.
 
 The seated 3D camera stays active throughout the hand. Drag an open part of the table to orbit, pinch or scroll to zoom, or choose **Menu → Adjust zoom or reset view**. With the toolbar open, use the arrow keys to orbit and **+** or **−** to zoom. **Reset** returns to your seat. **Done** closes the toolbar and keeps the selected view. When hand signals are enabled, opening this toolbar temporarily restores the regular action buttons so you can move the camera without signaling a play.
 
 Choose a world in **Casino Maker → 3D World** without changing the current hand or bankroll. Table styles remain independently customizable, and saved designs retain their world.
 
-Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. **Casino Maker → Lighting** can turn off the additional decorations around the table; the lodge's tree and fireplace remain part of its panorama. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
+Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. **Casino Maker → Lighting** can turn off the extra decorations. The tree and fireplace remain part of the lodge. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
 
-After changing the page or scene assets, run `python scripts/stamp_build.py`. This fingerprints the scene dependencies and refreshes the existing HTML build marker, so the between-hands updater also detects a change confined to external scene code or styles.
+After changing the page or scene assets, run `python scripts/stamp_build.py`. This fingerprints the scene dependencies, worker and room materials, refreshes the existing HTML build marker, and adds matching content versions to the renderer and stylesheet URLs. The between-hands updater detects changes confined to scene assets, while a newly loaded page requests its matching code and styles even before the offline helper takes control.
 
 The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `sw.js`, `table-scene.js`, `table-scene.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the scene files and vendor directory.
 
@@ -52,4 +58,5 @@ The public website is served from `gh-pages`. A merge to `main` alone does not p
 - Card faces: Vector Playing Cards by Byron Knoll (public domain)
 - Card, chip and shuffle sounds: Casino Audio by Kenney (CC0)
 - 3D renderer: Three.js r170 (MIT; license in `vendor/three-LICENSE.txt`)
-- Environment panoramas: AI-generated artwork created for this game; nearby architecture and interactive table objects are rendered in 3D
+- The environment panoramas use AI-generated artwork created for this game. The world thumbnails show the rendered tables.
+- [Wooden floor and stone wall materials](img/materials/README.md) (CC0). The material notes list the authors, sources and six texture maps.

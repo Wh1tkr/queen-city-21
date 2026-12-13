@@ -13,10 +13,10 @@ class TableStudioTests(unittest.TestCase):
         cls.browser = playwright.webkit.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def open(self, width=440, height=956, profile=None, mode="cinematic"):
+    def open(self, width=440, height=956, profile=None, mode="cinematic", mobile=True):
         context = self.browser.new_context(
             viewport={"width": width, "height": height},
-            is_mobile=True, has_touch=True, reduced_motion="reduce"
+            is_mobile=mobile, has_touch=True, reduced_motion="reduce"
         )
         self.addCleanup(context.close)
         context.route("**/*", serve_checkout)
@@ -43,12 +43,15 @@ class TableStudioTests(unittest.TestCase):
         page.locator(f'[data-maker-view="{mode}"]').click()
         expect(page.locator("#casinoMakerEditor")).to_be_visible()
         self.assertEqual(page.evaluate("__bj.P.set.tableView"), mode)
+        if mode == "cinematic":
+            page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
 
     def look(self, page):
         return page.evaluate("__bj.P.set.look")
 
     def test_home_studio_presets_apply_to_game_and_preview(self):
         page = self.open()
+        page.locator('[data-studio-jump="studioThemes"]').click()
         expect(page.locator("[data-studio-preset]:visible")).to_have_count(11)
         page.locator('[data-studio-preset="aurora"]').click()
         expect(page.locator('[data-studio-preset="aurora"]')).to_have_attribute("aria-pressed", "true")
@@ -69,6 +72,7 @@ class TableStudioTests(unittest.TestCase):
 
     def test_named_design_restores_independent_colors_and_card_back(self):
         page = self.open()
+        page.locator('[data-studio-jump="studioThemes"]').click()
         page.locator('[data-studio-preset="royal"]').click()
         page.locator('[data-studio-jump="studioSurface"]').click()
         page.locator('[data-studio="railMaterial"]').select_option("carbon")
@@ -169,10 +173,11 @@ class TableStudioTests(unittest.TestCase):
         after = page.evaluate("({bank:__bj.P.bank, bets:{...__bj.bets}, pos:__bj.pos, stats:JSON.stringify(__bj.P.stats)})")
         self.assertEqual(before, after)
 
-    def test_portrait_and_landscape_keep_preview_and_done_on_screen(self):
-        for width, height in [(320, 568), (440, 956), (956, 440)]:
+    def test_maker_sections_preview_and_done_are_reachable_at_every_layout(self):
+        for width, height in [(320, 568), (440, 956), (560, 1000), (596, 1000),
+                              (844, 390), (1440, 900), (1920, 1080)]:
             with self.subTest(width=width, height=height):
-                page = self.open(width, height)
+                page = self.open(width, height, mobile=width < 1000)
                 for selector in ("#studioDemo", "#studioDone"):
                     box = page.locator(selector).bounding_box()
                     self.assertIsNotNone(box)
@@ -182,7 +187,73 @@ class TableStudioTests(unittest.TestCase):
                     self.assertGreaterEqual(box["y"], -1)
                     self.assertLessEqual(box["x"] + box["width"], width + 1)
                     self.assertLessEqual(box["y"] + box["height"], height + 1)
+                preview = page.locator("#studioDemo").bounding_box()
+                self.assertGreaterEqual(preview["height"], min(200, height * .30))
+                self.assertGreaterEqual(preview["width"], min(320, width * .65))
+                for mode, count in (("cinematic", 9), ("classic", 8)):
+                    if mode == "classic":
+                        self.choose_mode(page, mode)
+                    buttons = page.locator('.studio-nav button:visible')
+                    expect(buttons).to_have_count(count)
+                    for button in buttons.all():
+                        metrics = button.evaluate("""el => {
+                            const r=el.getBoundingClientRect(), n=el.closest('nav').getBoundingClientRect();
+                            const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                            return {inside:r.x>=n.x-1 && r.right<=n.right+1 && r.y>=0 && r.bottom<=innerHeight,
+                                reachable:hit===el || el.contains(hit), height:r.height};
+                        }""")
+                        self.assertTrue(metrics["inside"], button.text_content())
+                        self.assertTrue(metrics["reachable"], button.text_content())
+                        self.assertGreaterEqual(metrics["height"], 36)
+                    for button in page.locator('.studio-preview-head button:visible').all():
+                        visible = button.evaluate("""el => {
+                            const r=el.getBoundingClientRect(), n=document.querySelector('.studio-nav').getBoundingClientRect();
+                            const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                            return r.y>=n.bottom-1 && r.bottom<=innerHeight && (hit===el || el.contains(hit));
+                        }""")
+                        self.assertTrue(visible, button.text_content())
+                    expect(page.locator('.studio-section:visible')).to_have_count(1)
                 page.locator('[data-studio-jump="studioLibrary"]').click()
                 expect(page.locator("#studioSave")).to_be_in_viewport()
                 page.locator("#studioDone").click()
                 expect(page.locator("#hStudio")).to_be_visible()
+                page.context.close()
+
+    def test_each_maker_section_opens_its_options_without_changing_the_game(self):
+        page = self.open()
+        state = "({bank:__bj.P.bank,bets:{...__bj.bets},pos:__bj.pos,stats:JSON.stringify(__bj.P.stats)})"
+        before = page.evaluate(state)
+        for button in page.locator('.studio-nav button:visible').all():
+            section_id = button.get_attribute('data-studio-jump')
+            button.click()
+            expect(button).to_have_attribute('aria-pressed', 'true')
+            visible = page.locator('.studio-section:visible')
+            expect(visible).to_have_count(1)
+            expect(visible).to_have_attribute('id', section_id)
+            expect(visible.locator('h3')).to_be_in_viewport()
+            expect(page.locator('#studioDone')).to_be_in_viewport()
+            if section_id == 'studioWorlds':
+                images = page.locator('#studioWorlds .world-art').evaluate_all("""els => Promise.all(els.map(el => {
+                    const url=getComputedStyle(el).backgroundImage.match(/url\\(["']?([^"')]+)["']?\\)/)?.[1];
+                    return new Promise(resolve => {
+                        if(!url)return resolve(false);
+                        const image=new Image();image.onload=()=>resolve(image.naturalWidth>0 && image.naturalHeight>0);
+                        image.onerror=()=>resolve(false);image.src=url;
+                    });
+                }))""")
+                self.assertEqual(images, [True] * 6, "Every world thumbnail must load")
+            if section_id == 'studioCards':
+                page.locator('#swBack [data-v="blue"]').click()
+                expect(visible).to_have_count(1)
+                expect(visible).to_have_attribute('id', 'studioCards')
+                normal = page.locator('#studioDemo').bounding_box()
+                page.locator('#makerExpand').click()
+                expect(page.locator('#makerExpand')).to_have_attribute('aria-expanded', 'true')
+                expect(page.locator('#studioControls')).to_be_hidden()
+                self.assertGreater(page.locator('#studioDemo').bounding_box()['height'], normal['height'])
+                page.keyboard.press('Escape')
+                expect(page.locator('#makerExpand')).to_have_attribute('aria-expanded', 'false')
+                expect(visible).to_have_count(1)
+                expect(visible).to_have_attribute('id', 'studioCards')
+                self.assertEqual(self.look(page)['back'], 'blue')
+        self.assertEqual(page.evaluate(state), before)

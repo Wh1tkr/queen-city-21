@@ -2,9 +2,18 @@
 
 These six original PNGs were created on 2026-12-13 with the built-in `image_gen.imagegen` tool. Each output is 1774 × 887 pixels (2:1); the prompts requested a higher resolution, but the delivered resolution is recorded here accurately. The PNGs are copied without retouching from the generated output.
 
-`table-scene.js` maps one complete image around the viewer. The image midpoint faces the dealer at −Z. The rear join is at U=0/1. The renderer crossfades a narrow overlap at that join while preparing the active texture; it does not tile or mirror the environment. Only the selected panorama is loaded into the renderer at a time. The service worker caches all six for offline use.
+## Live world rendering
 
-Distant scenery is panoramic artwork. The table, chips, cards, nearby architecture and lighting remain 3D scene objects. Turning 360° returns to the same direction, as it should.
+Each world has a single 360° coordinate system. The six 640 × 400 `-preview.webp` files are captures of the Casino Maker display table using the same renderer as play. They include two sample faces, one back and six chip denominations. These display pieces are independent of the active hand.
+
+* **Grand Casino** has modeled windows, a nighttime skyline, illuminated bar shelves, brass fittings, a wood floor and a woven rug.
+* **Christmas Lodge** has a stone hearth, timber paneling, bookshelves, snow-covered firs beyond the windows, a decorated tree and gifts. Its light switch controls the decorative bulbs. The tree and ornaments belong only to this room.
+* **Astral Station** has a single spherical planet with procedural terrain, clouds and atmosphere. The star positions are generated from a fixed seed.
+* **Everdawn Grove**, **Ocean Observatory** and **Ember Citadel** keep one copy of the matching PNG as distant scenery. A narrow crossfade joins its rear edges. The midpoint faces the dealer at −Z. No section is repeated or mirrored. Rock surfaces, plants, crystals, fish, corals and lava fissures use in-engine geometry or shaders as appropriate to each world. The distant images retain their original resolution and can look soft on large screens.
+
+The indoor floor and fireplace use scanned diffuse, OpenGL normal and roughness maps in `../materials/`. The renderer uses procedural surfaces while the files load and swaps in a complete material only after all three images decode. The original casino, Christmas and orbital PNGs are retained as source artwork. They do not appear behind the corresponding 3D rooms.
+
+Only the selected room is built at runtime. Repeated objects use instanced draws, and materials and geometry owned by a room are released on a switch. The camera can spin all the way around the table. A cutaway removes room surfaces between the camera and the near rail when zoomed out. Preview rotation has its own orientation and does not rotate the active game.
 
 ## Generation prompts
 

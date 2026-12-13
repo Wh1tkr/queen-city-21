@@ -113,7 +113,8 @@ class PortraitViewportTests(unittest.TestCase):
             if choice.get_attribute("id") == "bDeal":
                 break
             choice.tap()
-        expect(self.page.locator('#roundResult')).to_be_visible(timeout=20000)
+        self.page.wait_for_function("__bj.phase === 'betting' && !__bj.busy", timeout=20000)
+        expect(self.page.locator('#roundResult')).to_be_hidden()
         self.assert_fits(956, "#bDeal")
         self.set_view(612)
         self.assert_fits(612, "#bDeal")
