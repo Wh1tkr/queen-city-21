@@ -206,6 +206,153 @@ class CinematicTableTests(unittest.TestCase):
         expect(page.locator("#app > #tableScene canvas")).to_have_count(1)
         self.assertEqual(self.game_state(page), before)
 
+    def test_christmas_lights_follow_the_world_in_any_month(self):
+        page = self.open(profile={"set": {"sound": False, "xmas": True}})
+        lights = page.locator("#app > .holiday-lights")
+        for date in ("2026-07-15T12:00:00Z", "2026-12-15T12:00:00Z"):
+            page.clock.set_fixed_time(date)
+            page.reload()
+            page.locator("#hPlay").click()
+            expect(lights).to_be_hidden()
+            for world in ("christmas", "casino"):
+                self.studio(page)
+                page.locator(f'.studio-world[data-studio-world="{world}"]').click()
+                page.locator("#studioDone").click()
+                self.assertEqual(page.evaluate("document.documentElement.classList.contains('xmas')"),
+                                 world == "christmas")
+                if world == "christmas":
+                    expect(lights).to_be_visible()
+                else:
+                    expect(lights).to_be_hidden()
+
+    def test_worlds_preserve_active_hand_and_survive_reload(self):
+        page = self.open()
+        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        before = self.game_state(page)
+        self.studio(page)
+        for world in ("casino", "grove", "abyss", "volcanic", "orbital"):
+            button = page.locator(f'.studio-world[data-studio-world="{world}"]')
+            button.click()
+            expect(button).to_have_attribute("aria-pressed", "true")
+            self.assertEqual(page.evaluate("__bj.P.set.look.world"), world)
+            self.assertEqual(self.game_state(page), before)
+        page.locator("#studioDone").click()
+        page.reload()
+        page.locator("#hPlay").click()
+        self.assertEqual(page.evaluate("__bj.P.set.look.world"), "orbital")
+        after = self.game_state(page)
+        # The restore path fills missing defaults, which reorders keys.
+        for snapshot in (before, after):
+            snapshot["table"] = json.loads(snapshot["table"])
+        self.assertEqual(after, before)
+        self.assert_active_eights(page)
+
+    def assert_active_eights(self, page):
+        labels = page.locator('#dhand [role=img], #seats .cards [role=img]').evaluate_all(
+            "cards => cards.map(c => c.getAttribute('aria-label'))")
+        self.assertEqual(labels, ["9 of diamonds", "Face-down card", "8 of spades", "8 of hearts"])
+        expect(page.locator('#acts [data-a="split"]')).to_be_enabled()
+
+    def test_lobby_exploration_defers_insurance_until_return_to_play(self):
+        page = self.open(no_webgl=False)
+        self.stage_hand(page, ["8S", "AD", "8H", "7C"])
+        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
+        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
+            self.skipTest("Camera controls require WebGL")
+        page.locator("#bDeal").click()
+        expect(page.locator("#bInsN")).to_be_visible()
+        page.reload()
+        pending = self.game_state(page)
+        self.assertEqual(pending["phase"], "others")
+        page.locator("#hStudio").click()
+        expect(page.locator("#studioExploreWorld")).to_be_visible()
+        # Force two mount requests in the same task so the first import cannot
+        # finish before its renderer has been discarded.
+        page.locator("#sceneView").evaluate("""select => {
+            for (const mode of ['classic', 'cinematic', 'classic', 'cinematic']) {
+                select.value = mode;
+                select.dispatchEvent(new Event('change', {bubbles: true}));
+            }
+        }""")
+        expect(page.locator("#studioDemo #tableScene canvas")).to_have_count(1)
+        expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready")
+        page.locator("#studioExploreWorld").click()
+        expect(page.locator("#sceneExploreControls")).to_be_visible()
+        self.assertEqual(self.game_state(page), pending)
+        page.locator("#sceneBackToPlay").click()
+        expect(page.locator("#bInsN")).to_be_visible()
+        active = self.game_state(page)
+        self.assertEqual(active["phase"], "insurance")
+        self.assertEqual(active["bank"], pending["bank"])
+        self.assertEqual(active["pos"], pending["pos"])
+        page.locator("#bExplore3D").click()
+        for key in ("y", "n", "i"):
+            page.keyboard.press(key)
+            self.assertEqual(self.game_state(page), active)
+        page.locator("#sceneBackToPlay").click()
+        page.locator("#bInsN").click()
+        expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
+
+    def test_exploring_an_active_hand_restores_the_camera_and_preserves_money(self):
+        page = self.open(no_webgl=False)
+        self.stage_hand(page, ["8S", "9D", "8H", "7C"])
+        page.wait_for_function("['ready', 'fallback'].includes(document.querySelector('#tableScene').dataset.scene)")
+        if page.locator("#tableScene").get_attribute("data-scene") == "fallback":
+            self.skipTest("Camera controls require WebGL")
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        before = self.game_state(page)
+        self.assert_active_eights(page)
+        anchor = "QC21Scene.anchor('shoe')"
+        start = page.evaluate(anchor)
+        page.locator("#bExplore3D").click()
+        expect(page.locator("#sceneExploreControls")).to_be_visible()
+        for key in ("h", "s", "d", "p"):
+            page.keyboard.press(key)
+            self.assertEqual(self.game_state(page), before)
+        page.locator("#sceneWorldPick").select_option("grove")
+        page.wait_for_timeout(350)
+        home = page.evaluate(anchor)
+        page.locator("#sceneZoomIn").click()
+        page.wait_for_function("x => QC21Scene.anchor('shoe').x > x + 0.1", arg=home["x"])
+        page.locator("#sceneZoomOut").click()
+        page.wait_for_function("x => Math.abs(QC21Scene.anchor('shoe').x - x) < 0.1", arg=home["x"])
+        page.mouse.move(160, 430)
+        page.mouse.down()
+        page.mouse.move(310, 495, steps=8)
+        page.mouse.up()
+        changed = "a => { const p = QC21Scene.anchor('shoe'); return Math.hypot(a.x-p.x, a.y-p.y) > 0.1 }"
+        page.wait_for_function(changed, arg=home)
+        page.wait_for_timeout(350)
+        rotated = page.evaluate(anchor)
+        def wheel(delta):
+            # Playwright rejects mouse.wheel on mobile WebKit. Deliver the same
+            # wheel event to the scene there and exercise native input elsewhere.
+            if page.context.browser.browser_type.name == "webkit":
+                page.locator("#tableScene canvas").dispatch_event(
+                    "wheel", {"deltaY": delta, "bubbles": True, "cancelable": True})
+            else:
+                page.mouse.wheel(0, delta)
+
+        wheel(-240)
+        page.wait_for_function(changed, arg=rotated)
+        page.locator("#sceneResetView").click()
+        restored = "a => { const p = QC21Scene.anchor('shoe'); return Math.hypot(a.x-p.x, a.y-p.y) < 0.1 }"
+        page.wait_for_function(restored, arg=home)
+        page.mouse.move(220, 485)
+        wheel(240)
+        page.wait_for_function(changed, arg=home)
+        page.locator("#sceneBackToPlay").click()
+        page.wait_for_function(restored, arg=start)
+        self.assertEqual(self.game_state(page), before)
+        self.assert_active_eights(page)
+        self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
+        page.locator('#acts [data-a="split"]').click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        expect(page.locator("#seats .cards")).to_have_count(2)
+
 
 if __name__ == "__main__":
     unittest.main()
