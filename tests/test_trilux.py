@@ -3,7 +3,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout, table_tap
+from test_table import edit_saved_game, serve_checkout, table_tap
 
 
 class TriLuxTests(unittest.TestCase):
@@ -47,11 +47,8 @@ class TriLuxTests(unittest.TestCase):
         for bet in (("tri", "ll", "bu") if other_bets else ("tri",)):
             table_tap(page, f'#seats [data-k="{bet}"]')
             table_tap(page, '#rack [data-v="5"]')
-        page.evaluate("""sequence => {
-            const profile = JSON.parse(localStorage.getItem('bj-cincy'));
+        edit_saved_game(page, """({profile, table}, sequence) => {
             Object.assign(profile.set, {speed: 3, sound: false});
-            localStorage.setItem('bj-cincy', JSON.stringify(profile));
-            const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
             const cards = table.shoe.match(/../g);
             sequence.forEach((card, offset) => {
                 const pos = table.pos + offset, source = cards.indexOf(card, pos);
@@ -59,7 +56,6 @@ class TriLuxTests(unittest.TestCase):
                 [cards[pos], cards[source]] = [cards[source], cards[pos]];
             });
             table.shoe = cards.join('');
-            localStorage.setItem('bj-cincy-table', JSON.stringify(table));
         }""", sequence)
         page.reload()
         page.locator("#hPlay").tap()

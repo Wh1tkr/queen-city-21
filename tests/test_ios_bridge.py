@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout, table_tap
+from test_table import edit_saved_game, serve_checkout, table_tap
 
 
 # Only the host's WKScriptMessageHandler is simulated. The page builds its own
@@ -56,8 +56,7 @@ class LiveActivityBridgeTests(unittest.TestCase):
 
     def set_shoe(self, page, sequence):
         # Place the fixture in the dealt positions without changing the inventory.
-        page.evaluate("""sequence => {
-            const saved = JSON.parse(localStorage.getItem('bj-cincy-table'));
+        edit_saved_game(page, """({table: saved}, sequence) => {
             const cards = saved.shoe.match(/../g);
             for (const [index, card] of sequence.entries()) {
                 const next = saved.pos + index, source = cards.indexOf(card, next);
@@ -65,7 +64,6 @@ class LiveActivityBridgeTests(unittest.TestCase):
                 [cards[next], cards[source]] = [cards[source], cards[next]];
             }
             saved.shoe = cards.join('');
-            localStorage.setItem('bj-cincy-table', JSON.stringify(saved));
         }""", sequence)
         page.reload()
 

@@ -4,7 +4,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import serve_checkout, table_tap
+from test_table import edit_saved_game, serve_checkout, table_tap
 
 
 # Observe the native audio element and the canvas that supplied the published
@@ -67,15 +67,13 @@ class NowPlayingTests(unittest.TestCase):
                 table_tap(page, f'#seats [data-k="{spot}"]')
                 for _ in range(2):
                     table_tap(page, f'#rack [data-v="{chip}"]')
-            page.evaluate("""() => {
-                const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+            edit_saved_game(page, """({table}) => {
                 const cards = table.shoe.match(/../g);
                 for (const [i, card] of ['8S', '2H', '8S', 'KD'].entries()) {
                     const next = table.pos + i, source = cards.indexOf(card, next);
                     [cards[next], cards[source]] = [cards[source], cards[next]];
                 }
                 table.shoe = cards.join('');
-                localStorage.setItem('bj-cincy-table', JSON.stringify(table));
             }""")
             page.reload()
             page.locator("#hPlay").tap()

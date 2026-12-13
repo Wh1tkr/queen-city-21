@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import sync_playwright
 
-from test_table import ORIGIN, serve_checkout
+from test_table import ORIGIN, serve_checkout, wait_for_game
 
 # The Illustrious 18 as the Wizard of Odds lists them: (hand, dealer up, index, play at or above, play below).
 I18 = [
@@ -35,6 +35,7 @@ class CountPlayTests(unittest.TestCase):
         context.route("**/*", serve_checkout)
         cls.page = context.new_page()
         cls.page.goto(ORIGIN)
+        wait_for_game(cls.page)
 
     @classmethod
     def tearDownClass(cls):

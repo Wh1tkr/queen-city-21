@@ -5,7 +5,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import ORIGIN, serve_checkout, table_tap
+from test_table import ORIGIN, edit_saved_game, serve_checkout, table_tap, wait_for_game
 
 
 NO_WEBGL = """
@@ -48,6 +48,7 @@ class CinematicTableTests(unittest.TestCase):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(ORIGIN)
+        wait_for_game(page)
         if start:
             page.locator("#hPlay").click()
         self.addCleanup(lambda: self.assertEqual(errors, []))
@@ -88,15 +89,13 @@ class CinematicTableTests(unittest.TestCase):
 
     def stage_hand(self, page, sequence):
         table_tap(page, '#rack [data-v="25"]')
-        page.evaluate("""sequence => {
-            const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+        edit_saved_game(page, """({table}, sequence) => {
             const cards = table.shoe.match(/../g);
             sequence.forEach((card, offset) => {
                 const to = table.pos + offset, from = cards.indexOf(card, to);
                 [cards[to], cards[from]] = [cards[from], cards[to]];
             });
             table.shoe = cards.join('');
-            localStorage.setItem('bj-cincy-table', JSON.stringify(table));
         }""", sequence)
         page.reload()
         page.locator("#hPlay").click()
@@ -370,6 +369,7 @@ class CinematicTableTests(unittest.TestCase):
             self.assertEqual(page.locator(selector).evaluate("el => el.closest('#m-look')?.id"), "m-look")
         page.locator("#studioDone").tap()
         page.reload()
+        wait_for_game(page)
         self.assertEqual(page.evaluate("__bj.P.set.tableView"), "classic")
         page.locator("#hPlay").tap()
         self.studio(page)
@@ -381,6 +381,7 @@ class CinematicTableTests(unittest.TestCase):
         page.locator('[data-open="m-set"]').tap()
         expect(page.locator("#m-set #oTable, #m-set #oXmas, #m-set [data-studio]")).to_have_count(0)
         page.reload()
+        wait_for_game(page)
         self.assertEqual(page.evaluate("__bj.P.set.tableView"), "cinematic")
         self.assertEqual(page.evaluate("__bj.P.set.look.world"), "grove")
 
@@ -404,6 +405,7 @@ class CinematicTableTests(unittest.TestCase):
         self.assert_active_eights(page)
         self.assertEqual(self.game_state(page), before)
         page.reload()
+        wait_for_game(page)
         self.assertEqual(page.evaluate("__bj.P.set.tableView"), "classic")
         page.locator("#hPlay").tap()
         self.assert_active_eights(page)
@@ -664,6 +666,7 @@ class CinematicTableTests(unittest.TestCase):
         page.wait_for_function("__bj.phase === 'insurance' && !__bj.busy")
         expect(page.locator("#bInsN")).to_be_visible()
         page.reload()
+        wait_for_game(page)
         pending = self.game_state(page)
         self.assertEqual(pending["phase"], "others")
         page.locator("#hStudio").click()

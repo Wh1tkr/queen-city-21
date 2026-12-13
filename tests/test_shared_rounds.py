@@ -5,7 +5,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import table_tap
+from test_table import edit_saved_game, table_tap
 
 from test_multiplayer_relay import BLOCK_PEER, relay_room
 
@@ -21,8 +21,7 @@ def close_sheet(page, name):
 
 def stage_hand(page, sequence):
     table_tap(page, '#rack [data-v="25"]')
-    page.evaluate("""sequence => {
-      const table = JSON.parse(localStorage.getItem('bj-cincy-table'));
+    edit_saved_game(page, """({table}, sequence) => {
       const cards = table.shoe.match(/../g);
       sequence.forEach((card, offset) => {
         const to = table.pos + offset, from = cards.indexOf(card, to);
@@ -30,7 +29,6 @@ def stage_hand(page, sequence):
         [cards[to], cards[from]] = [cards[from], cards[to]];
       });
       table.shoe = cards.join('');
-      localStorage.setItem('bj-cincy-table', JSON.stringify(table));
     }""", sequence)
     page.reload()
     page.locator('#hPlay').click()
@@ -197,7 +195,7 @@ class SharedRoundTests(unittest.TestCase):
         host.locator('#bDeal').click()
         guest.locator('#acts [data-a="double"]').click()
         host.locator('#acts [data-a="stand"]').click()
-        guest.wait_for_function("localStorage.getItem('qc21-history-v1') !== null")
+        guest.wait_for_function("JSON.parse(localStorage.getItem('qc21-history-v1') || '[]').length === 1")
         entry = guest.evaluate("JSON.parse(localStorage.getItem('qc21-history-v1'))[0]")
         self.assertEqual([d['action'] for d in entry['decisions']], ['double'])
         self.assertEqual(entry['risk'], 2000)

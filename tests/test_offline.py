@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
-from test_table import ORIGIN, ROOT, serve_checkout
+from test_table import ORIGIN, ROOT, serve_checkout, wait_for_game
 
 
 def update_probe(url):
@@ -119,15 +119,16 @@ class OfflineAndLoadingTests(unittest.TestCase):
         page.wait_for_timeout(500)
         context.set_offline(True)
         page.reload()
+        wait_for_game(page)
         self.assertTrue(page.evaluate("!!window.__bj && document.querySelector('#diag').textContent.includes('Queen City 21')"))
         self.assertTrue(page.locator("#hPlay").is_visible())
-        # The 3D scene is loaded on demand, so its code must be available even
-        # when the first visit to the table happens after losing the connection.
+        # Session ownership is required at boot; the 3D scene is loaded on
+        # demand. Both must be available after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
+            ['session-guard.js', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
              ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
                  .map(el => el.getAttribute('src') || el.getAttribute('href'))
-                 .filter(path => /table-scene\\.(js|css)(\\?|$)/.test(path)),
+                 .filter(path => /(?:session-guard\\.js|table-scene\\.(?:js|css))(\\?|$)/.test(path)),
              ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas']
                  .flatMap(world => ['img/worlds/' + world + '.png',
                                     'img/worlds/' + world + '-preview.webp']),

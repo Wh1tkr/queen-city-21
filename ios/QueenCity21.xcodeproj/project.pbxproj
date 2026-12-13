@@ -18,6 +18,7 @@
 		A52DB88CA278BE571C73884B /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0614A46E4C52ABB7AE1D8D32 /* WebKit.framework */; };
 		A1C8D5816B085E80FA26291D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CF04BCA0BECDE4283DC12BB /* Assets.xcassets */; };
 		BFBB862BCAD65A13D1C1C55A /* index.html in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 62D4E5E5592AEDAAC4F1C5F4 /* index.html */; };
+		D8C1173DB5F565AA5B8027DE /* session-guard.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = F2CB06FB880318F1B1AF980C /* session-guard.js */; };
 		B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = A218C71A431D4357B932B826 /* table-scene.js */; };
 		BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */ = {isa = PBXBuildFile; fileRef = ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */; };
 		AC5D05611E8046EB99CB3B45 /* vendor in Copy Web Game */ = {isa = PBXBuildFile; fileRef = A0090B25C7F94F4B82EAC6C7 /* vendor */; };
@@ -72,6 +73,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BFBB862BCAD65A13D1C1C55A /* index.html in Copy Web Game */,
+				D8C1173DB5F565AA5B8027DE /* session-guard.js in Copy Web Game */,
 				B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */,
 				BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */,
 				AC5D05611E8046EB99CB3B45 /* vendor in Copy Web Game */,
@@ -118,6 +120,7 @@
 		755F3A06BE1D21659CE86DE0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		52D90F172B9C6466B77FB138 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		62D4E5E5592AEDAAC4F1C5F4 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		F2CB06FB880318F1B1AF980C /* session-guard.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "session-guard.js"; sourceTree = "<group>"; };
 		A218C71A431D4357B932B826 /* table-scene.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "table-scene.js"; sourceTree = "<group>"; };
 		ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "table-scene.css"; sourceTree = "<group>"; };
 		A0090B25C7F94F4B82EAC6C7 /* vendor */ = {isa = PBXFileReference; lastKnownFileType = folder; path = vendor; sourceTree = "<group>"; };
@@ -216,6 +219,7 @@
 			isa = PBXGroup;
 			children = (
 				62D4E5E5592AEDAAC4F1C5F4 /* index.html */,
+				F2CB06FB880318F1B1AF980C /* session-guard.js */,
 				A218C71A431D4357B932B826 /* table-scene.js */,
 				ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */,
 				A0090B25C7F94F4B82EAC6C7 /* vendor */,
