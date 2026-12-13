@@ -315,6 +315,56 @@ class SessionSafetyTests(unittest.TestCase):
         second.locator('#acts [data-a="stand"]').click()
         self.assert_one_finished_round(second)
 
+    def test_timed_out_takeover_finishes_after_delayed_owner_response(self):
+        first = self.page(init="""
+            window.__holdTakeover = false;
+            window.__heldTakeovers = [];
+            addEventListener('storage', event => {
+                if (event.key === 'qc21-game-takeover-v1' && window.__holdTakeover) {
+                    event.stopImmediatePropagation();
+                    __heldTakeovers.push({key:event.key,oldValue:event.oldValue,newValue:event.newValue,
+                        storageArea:event.storageArea,url:event.url});
+                }
+            }, true);
+            window.__releaseTakeover = () => {
+                __holdTakeover = false;
+                for (const event of __heldTakeovers.splice(0)) dispatchEvent(new StorageEvent('storage',event));
+            };
+        """)
+        self.staged(first, ["TS", "9D", "KH", "9C"])
+        first.evaluate("__bj.P.set.speed=.7; __holdTakeover=true")
+        second = self.page()
+        first.bring_to_front()
+        first.locator("#bDeal").click()
+        first.wait_for_function("__bj.phase === 'dealing' && __bj.SNAP?.stage === 'deal'")
+        second.bring_to_front()
+        second.locator("#sessionContinue").click()
+        try:
+            second.wait_for_function("""QC21Session.state === 'passive' &&
+                document.querySelector('#sessionGate').textContent.includes('Waiting for your other tab to finish saving')""", polling=100)
+            self.assertFalse(second.evaluate("QC21Session.canWrite()"))
+            self.assertFalse(second.evaluate("!!window.__bj"))
+            self.assertTrue(first.evaluate("QC21Session.canWrite()"))
+            self.assertEqual(first.evaluate("__heldTakeovers.length"), 1)
+            request = second.evaluate("localStorage.getItem('qc21-game-takeover-v1')")
+            # The original Continue must finish after the safe response arrives;
+            # do not click again or retry the browser assertion.
+            first.evaluate("setTimeout(__releaseTakeover,0)")
+            self.ready(second)
+            first.wait_for_function("window.QC21Session?.state === 'passive'", polling=100)
+        except Exception as error:
+            self.takeover_diagnostics(first, second, error)
+            raise
+        self.assertEqual(second.evaluate("localStorage.getItem('qc21-game-takeover-v1')"), request)
+        self.play(second)
+        second.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        self.assertEqual(second.evaluate("__bj.hands[0].cards.map(c=>c.r+c.s)"), ["10S", "KH"])
+        self.assertEqual(second.evaluate("__bj.dealer.cards.map(c=>c.r+c.s)"), ["9D", "9C"])
+        self.assertEqual(second.evaluate("__bj.pos"), 5)
+        self.assertEqual(second.evaluate("__bj.P.bank"), 975)
+        second.locator('#acts [data-a="stand"]').click()
+        self.assert_one_finished_round(second)
+
     def test_takeover_after_hit_keeps_cards_and_completed_decision(self):
         first = self.page()
         self.staged(first, ["9S", "6D", "2H", "TC", "9C", "2S"])

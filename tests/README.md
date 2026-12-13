@@ -12,15 +12,15 @@ QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_sessi
 
 ## Parallel CI groups
 
-CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 84 tests; the session group runs 12 tests in WebKit and the same 12 in Chromium. These are the current counts, not fixed limits in the runner.
+CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 84 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 97 WebKit tests in total. These are the current counts, not fixed limits in the runner.
 
 | Group | Browser | Current tests | Command from the repository root |
 | --- | --- | ---: | --- |
 | Worlds | WebKit | 27 | `python scripts/run_browser_tests.py worlds` |
 | Core and platform | WebKit | 37 | `python scripts/run_browser_tests.py core` |
 | Shared tables | WebKit | 20 | `QC21_SERVICE=http://127.0.0.1:8787 python scripts/run_browser_tests.py shared` |
-| Session safety | WebKit | 12 | `QC21_SESSION_BROWSER=webkit python scripts/run_browser_tests.py session` |
-| Session safety | Chromium | 12 | `QC21_SESSION_BROWSER=chromium python scripts/run_browser_tests.py session` |
+| Session safety | WebKit | 13 | `QC21_SESSION_BROWSER=webkit python scripts/run_browser_tests.py session` |
+| Session safety | Chromium | 13 | `QC21_SESSION_BROWSER=chromium python scripts/run_browser_tests.py session` |
 
 The shared CI job also runs the Node save/ownership tests and the Worker's API tests. It starts the local Worker before the browser tests. The runner refuses to execute this group without `QC21_SERVICE`, so the real service integration test cannot silently skip.
 
@@ -32,4 +32,4 @@ WebKit opens the local checkout in a fresh mobile browser context for each test.
 
 The audio tests decode the shipped recordings and render game cues, synthesized fallbacks, and muted playback in WebKit. The Now Playing test plays the ambience track and inspects the title and artwork published for a dealt hand. The iPhone system interface and its speakers require a physical device to verify.
 
-The session-safety suite opens multiple desktop tabs in the same isolated browser context to check ownership, staged wagers, saved hands, and deliberate keyboard actions. It uses Original 2D with WebGL disabled, so these checks cover persistence and input rather than graphics. It runs with WebKit in normal discovery and with Chromium in the dedicated command above. Set `QC21_CHROMIUM_EXECUTABLE` only when using a separately installed Chromium executable. Multiplayer tests use separate contexts for separate players, so local session ownership is not confused with account or device synchronization.
+The session-safety suite opens multiple desktop tabs in the same isolated browser context to check ownership, staged wagers, saved hands, and deliberate keyboard actions. A delayed-owner case holds the handoff response past the wait deadline and checks that the original Continue request safely finishes without another click or duplicate settlement. It uses Original 2D with WebGL disabled, so these checks cover persistence and input rather than graphics. It runs with WebKit in normal discovery and with Chromium in the dedicated command above. Set `QC21_CHROMIUM_EXECUTABLE` only when using a separately installed Chromium executable. Multiplayer tests use separate contexts for separate players, so local session ownership is not confused with account or device synchronization.

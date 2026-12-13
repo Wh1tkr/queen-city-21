@@ -93,7 +93,7 @@
     let tab, state = 'starting', started = false, closed = false, holding = false;
     let releaseLock = null, checkpoint = () => true, resolveReady, initialRetries = 0;
     let locks = options.locks, attempt = 0, cancelRequest = null, timeout = null;
-    let recovering = false, activeMode = null;
+    let recovering = false, activeMode = null, transfer = null;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const read = (store, key) => {
       try { return store.getItem(key); } catch { return undefined; }
@@ -123,12 +123,28 @@
       if (cancelRequest) cancelRequest.abort();
       cancelRequest = null;
     }
+    function cancelTransfer(reason = '') {
+      transfer = null;
+      ++attempt; clearPending();
+      // A storage fallback may have claimed its candidate record but not yet
+      // activated. A newer request must not inherit that abandoned candidate.
+      if (owner()?.token === token) remove(storage, OWNER);
+      change('passive', reason);
+    }
+    function currentTransfer() {
+      if (!transfer) return false;
+      const latest = read(storage, REQUEST);
+      if (latest === undefined) { blockStorage(); return false; }
+      if (latest !== transfer) { cancelTransfer(); return false; }
+      return true;
+    }
     function release() {
       holding = false;
       if (releaseLock) { const finish = releaseLock; releaseLock = null; finish(); }
     }
     function lost() {
       if (closed || !['active', 'blocked'].includes(state)) return;
+      transfer = null;
       // A reload terminates an old deal/animation promise as well as its UI.
       // Its replacement page remains passive, even if the new tab closes early.
       write(session, PASSIVE, '1');
@@ -139,6 +155,8 @@
     }
     function blockStorage() {
       if (closed) return;
+      transfer = null;
+      if (!holding) { ++attempt; clearPending(); }
       // Keep an acquired lock while the player fixes storage. Another tab must
       // not take over an unsaved hand. Retry commits the preserved safe point.
       change('blocked', 'storage');
@@ -153,6 +171,7 @@
     }
     function activate(mode) {
       if (closed) return;
+      if (transfer && !currentTransfer()) { release(); return; }
       if (!write(storage, OWNER, JSON.stringify({version: 1, token, tab, mode}))) {
         release(); blockStorage(); return;
       }
@@ -160,6 +179,7 @@
       if (current === undefined) { release(); blockStorage(); return; }
       if (current?.token !== token) { release(); change('passive'); return; }
       activeMode = mode;
+      transfer = null;
       clearPending();
       remove(session, PASSIVE);
       change('active');
@@ -171,13 +191,17 @@
       resolveReady();
     }
     function claimFallback(wait, request) {
-      if (closed || request !== attempt || state !== 'connecting') return;
+      if (closed || request !== attempt ||
+          !(state === 'connecting' || wait && state === 'passive')) return;
+      if (wait && !currentTransfer()) return;
       const current = owner();
       if (current === undefined) { blockStorage(); return; }
       const reload = options.navigationType === 'reload' && current?.tab === tab;
       if (current && !reload) {
-        if (wait) later(() => claimFallback(true, request), 60);
-        else change('passive');
+        // After the visible deadline, an ownership storage event wakes this
+        // explicit fallback request instead of polling a frozen owner forever.
+        if (wait && state === 'connecting') later(() => claimFallback(true, request), 60);
+        else if (!wait) change('passive');
         return;
       }
       if (!write(storage, OWNER, JSON.stringify({version: 1, token, tab, mode: 'storage'}))) {
@@ -185,7 +209,9 @@
       }
       // Let concurrent first opens settle before either reads the saved profile.
       later(() => {
-        if (closed || request !== attempt || state !== 'connecting') return;
+        if (closed || request !== attempt ||
+            !(state === 'connecting' || wait && state === 'passive')) return;
+        if (wait && !currentTransfer()) return;
         const latest = owner();
         if (latest === undefined) blockStorage();
         else if (latest?.token === token) activate('storage');
@@ -194,12 +220,16 @@
     }
     function claim(wait = false) {
       if (closed) return;
+      if (wait && !currentTransfer()) return;
       clearPending();
       const request = ++attempt;
       change('connecting');
       if (wait) timeout = later(() => {
         if (request !== attempt || state !== 'connecting') return;
-        ++attempt; clearPending(); change('passive', 'waiting');
+        // Stop showing progress after five seconds, but keep the player's
+        // explicit request queued. A late cooperative release must still finish
+        // this handoff unless a newer request or a failure cancels its intent.
+        timeout = null; change('passive', 'waiting');
       }, transferTimeout);
       if (!locks?.request) { claimFallback(wait, request); return; }
       cancelRequest = wait ? new AbortController() : null;
@@ -208,6 +238,7 @@
       try {
         locks.request(LOCK, settings, lock => {
           if (closed || request !== attempt) return;
+          if (wait && !currentTransfer()) return;
           if (!lock) {
             // A normal navigation can reach this script as the previous
             // document's lock is being released. Do not prompt for a takeover.
@@ -232,7 +263,7 @@
         }).catch(() => {
           if (closed || request !== attempt) return;
           if (holding || granted && ['active', 'blocked'].includes(state)) lost();
-          else if (state === 'connecting') {
+          else if (state === 'connecting' || wait && state === 'passive' && transfer) {
             locks = null;
             claimFallback(wait, request);
           }
@@ -243,7 +274,9 @@
       if (closed || state === 'connecting' || state === 'blocked' || canWrite()) return;
       // The previous document commits and stops before releasing. Do not steal
       // a lock: theft could interrupt a save between its ownership check/write.
-      if (!write(storage, REQUEST, JSON.stringify({by: token, at: Date.now()}))) { blockStorage(); return; }
+      const request = JSON.stringify({by: token, at: Date.now()});
+      if (!write(storage, REQUEST, request)) { blockStorage(); return; }
+      transfer = request;
       claim(true);
     }
     function retry() {
@@ -258,16 +291,21 @@
       if (closed) return;
       if (event.key === OWNER || event.key === null) {
         if (state === 'active') canWrite();
-      } else if (event.key === REPLY && state === 'connecting') {
+        else if (state === 'passive' && transfer && !locks?.request) claimFallback(true, attempt);
+      } else if (event.key === REPLY && transfer && currentTransfer()) {
         try {
           const reply = JSON.parse(event.newValue || 'null');
           if (reply?.to === token && reply.reason === 'shared') {
-            ++attempt; clearPending(); change('passive', 'shared');
+            cancelTransfer('shared');
           }
         } catch {}
-      } else if (event.key === REQUEST && canWrite()) {
+      } else if (event.key === REQUEST) {
+        if (transfer) currentTransfer();
+        if (!canWrite()) return;
         try {
-          const request = JSON.parse(event.newValue || 'null');
+          // Storage notifications can arrive late. Only the latest request may
+          // make an active owner yield, including an owner that just took over.
+          const request = JSON.parse(read(storage, REQUEST) || 'null');
           if (request?.by && request.by !== token) {
             const saved = checkpoint();
             if (saved === 'shared') write(storage, REPLY, JSON.stringify({to: request.by, reason: 'shared'}));
@@ -279,6 +317,7 @@
     function destroy() {
       if (closed) return;
       closed = true;
+      transfer = null;
       ++attempt; clearPending();
       if (owner()?.token === token) remove(storage, OWNER);
       release();
@@ -338,7 +377,7 @@
     panel.querySelector('p').textContent = blocked ?
       'Play is paused to protect your last saved hand. Allow browser storage or free some space, then retry saving.' :
       reason === 'shared' ? 'Your other tab is playing at a shared table. Leave that table there before continuing here.' :
-      reason === 'waiting' ? 'The other tab has not finished saving. Return to that tab, or try continuing here again.' :
+      reason === 'waiting' ? 'Waiting for your other tab to finish saving. Your game will open here when it is ready.' :
       'Continue here to pick up your latest saved hand. The other tab will pause so your chips and progress stay together.';
     const button = panel.querySelector('button');
     button.disabled = connecting;

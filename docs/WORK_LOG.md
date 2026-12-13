@@ -81,6 +81,16 @@ Latest WebKit session CI passed 12 tests in 74.992 seconds. The prior parallel c
 
 A separate source review classified the Christmas visibility failure as stale test navigation: the test stays in Table styles while the control is in the hidden Lighting section. It does not establish broken lights. The rotated-Maker failure remains unresolved: it measures projected equipment movement, with the same nonzero result in both orientations; subsequent orientation-equivalence and live-camera checks were not reached. No unrelated assertion or renderer was changed to obtain a pass.
 
+## 2026-12-13T21:43:45Z — Bounded CI diagnosis and concrete visual follow-ups
+
+[PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29) now points to `19e6cdd714377ceea8a50925ae184d48f663a31f`. Its tree was verified against the reviewed local tree. Runtime build remains `1babd499d3c6`. Only test diagnostics and the latest main handoff documents changed.
+
+The unresolved Chromium takeover case passed twice locally without runtime or timeout changes (59.385 and 55.059 seconds; receiving-tab readiness about 0.20 seconds each). Local Chromium is version 158; the failed CI run uses version 160, so local passes do not clear the CI failure. The test now captures both tabs' guard/game/gate/visibility/ownership/save state, recent navigation/errors, and Web Lock request/grant/abort/rejection events. Each tab's capture is limited to 1.5 seconds and lock queries to 300ms. The observer preserves the original request promise and callback result. A stalled-document/lock-query probe completed in 1.844 seconds; observer-contract checks, syntax, inventory, and unchanged assertion/wait checks passed. No test retries or weaker assertions were introduced.
+
+The latest [diagnostic browser workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49167773471) and [automatic native workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49167773377) are running. The completed prior core group passed 37 tests. Its worlds group has only the baseline Christmas/rotated-projection failures; the two reload-readiness errors are confirmed resolved. SAVE-001 remains a draft, with no live deployment.
+
+The owner's hosted-table-code and realism feedback is now in the shared roadmap and instructions. Source review confirmed the code label's equipment-caption placement. A separate read-only renderer review identified primitive silhouettes, generic materials, shared lighting/reflections, limited grounding shadows, and panorama/foreground perspective differences as plausible visual contributors. No rendered improvement, device validation, or graphics edit is claimed. WORLD-001 should prove one representative world through actual rendered comparisons before expanding the approach.
+
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.
