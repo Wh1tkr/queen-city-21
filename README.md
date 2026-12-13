@@ -1,5 +1,7 @@
 # Queen City 21 
 
+**Contributors and coding assistants:** start with [AGENTS.md](AGENTS.md), then [PROJECT_STATUS.md](PROJECT_STATUS.md). The shared [work log](docs/WORK_LOG.md) records decisions and handoffs; [CLAUDE.md](CLAUDE.md) points Claude to the same instructions and status.
+
 A casino blackjack game that runs in any phone or desktop browser. No install, no account, no real money.
 
 - Shoe-dealt blackjack with house rules (main floor and high limit tables) plus a "home game" table with your own rules
