@@ -1183,6 +1183,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
+<!-- Scene assets: a65a64dd0c7c52fa -->
+<link rel="stylesheet" href="table-scene.css">
+<script src="table-scene.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1225,6 +1228,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
  </div>
 </div>
 <main id="app" aria-label="Blackjack table">
+ <div id="tableScene" aria-hidden="true"></div>
+ <div class="scene-room" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="scene-signature" aria-hidden="true"><span>QUEEN CITY</span><b>21</b><small>BLACKJACK CLUB</small></div>
  <div id="studioAura" aria-hidden="true"></div>
  <div class="holiday-lights" aria-hidden="true"></div>
 <div id="table">
@@ -1316,7 +1322,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
   </div>
   <div class="studio-controls" id="studioControls">
    <nav class="studio-nav" aria-label="Customization sections"><button type="button" data-studio-jump="studioThemes" class="on">Themes</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
-   <section class="studio-section" id="studioThemes"><h3>Signature collections</h3><p>Choose a signature look, then make it your own. Artwork is inspiration; the live preview reflects your selected materials.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
+   <section class="studio-section" id="studioThemes"><div class="scene-view-option"><label for="sceneView">Your seat at the table</label><select id="sceneView"><option value="cinematic">Cinematic 3D</option><option value="classic">Classic overhead</option></select><p id="sceneViewNote">A sculpted table, raised rail and dimensional casino equipment.</p></div><h3>Signature collections</h3><p>Choose a signature look, then make it your own. Artwork is inspiration; the live preview reflects your selected materials.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
    <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
     <div class="studio-fields"><label class="studio-field">Felt texture<select data-studio="texture"><option value="baize">Casino baize</option><option value="velvet">Velvet</option><option value="linen">Woven linen</option><option value="diamond">Diamond quilt</option><option value="topography">Contour lines</option><option value="hex">Cyber grid</option><option value="marble">Marble veins</option></select></label>
@@ -1444,7 +1450,7 @@ function sideCostSay(){const m=edgeOf(TB.edge),o=openingEdges[TB.decks],c=e=>'$'
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
- set:{table:'floor',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=null;try{P=JSON.parse(localStorage.getItem('bj-cincy'))}catch(e){}
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
@@ -1465,7 +1471,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · table-studio-4';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b3a4bdef7e0a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1583,12 +1589,24 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
  if(LAND){show($('#g-bet'));if(f.scrollHeight>f.clientHeight)DE.classList.add('tight');show(on)}
  DE.style.setProperty('--fh',fh+'px');
  const tableH=H-(parseFloat(getComputedStyle(DE).getPropertyValue('--strand-height'))||0);
- const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((tableH-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(tableH-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
+ const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((tableH-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(tableH-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));
+ // The physical table reserves its rear third for equipment. Size the two hands
+ // from the space left above the controls, including their actual safe inset.
+ if(DE.classList.contains('cinematic')&&!LAND&&!DE.classList.contains('shortm')&&phase!=='betting'){
+  const handSpace=H-fh-Math.max(it+95,H*.32)-9;
+  CWB=Math.min(CWB,Math.max(44,(handSpace-112-(oo?65:0))/3.56));
+ }
+ DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
  requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
 function diag(){const vv=window.visualViewport,cs=getComputedStyle($('#sa')),f=$('footer').getBoundingClientRect(),t=$('#app').getBoundingClientRect();
  return `screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight} · visible ${vv?Math.round(vv.width)+'×'+Math.round(vv.height):'?'} · safe ${parseFloat(cs.paddingTop)||0}/${parseFloat(cs.paddingBottom)||0} · home app ${navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'yes':'no'} · table ${Math.round(t.bottom)} · buttons ${Math.round(f.bottom)} · bottom margin ${Math.round(t.bottom-f.bottom)}`}
 /* centre of an element in the game's own coordinates (they differ from the screen's when the table is scaled or sideways) */
 function ctr(el){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return(ROT?[y,innerWidth-x]:[x,y]).map(v=>v/U)}
+function sceneOrigin(kind,fallback){
+ if(!DE.classList.contains('scene3d')||DE.classList.contains('scene-preview'))return ctr(fallback);
+ const point=window.QC21Scene?.anchor?.(kind),host=$('#tableScene'),app=$('#app');
+ return point?[app.offsetLeft+host.offsetLeft+host.clientWidth*point.x/100,app.offsetTop+host.offsetTop+host.clientHeight*point.y/100]:ctr(fallback);
+}
 /* ---------- shoe ---------- */
 let SID=0;/* counts shoes: goes up every time a new shoe is shuffled */
 function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
@@ -1880,7 +1898,7 @@ function trays(){const n=shoeSize(),left=n-pos;$('#shoe .pile').style.setPropert
 function msg(t,sub,ms){const m=$('#msg');m.innerHTML='';const h=document.createElement('span');h.textContent=t;m.append(h);const ts=String(t);m.classList.toggle('good',/^(You win|You won|Blackjack|Dealer busts|Even money|Lucky Lucky:|Buster:)/.test(ts));m.classList.toggle('bj',/^Blackjack!/.test(ts));m.classList.toggle('bad',/^(You lose|You lost|Dealer has blackjack|Too many)/.test(ts));if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}m.classList.add('show');clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(()=>m.classList.remove('show'),ms||T(1700))}
 const hideMsg=()=>$('#msg').classList.remove('show');
 /* tips sit just under the dealer's hand, never over it: the upcard is what the tip is about */
-function placeToast(e){e.style.top='';try{if(ROT||$('#home').hidden===false||!$('#train').hidden)return;const r=$('#dhand').getBoundingClientRect();if(r.height>0)e.style.top=(r.bottom/U+(P.set.totals?20:10)).toFixed(0)+'px'}catch(x){}}
+function placeToast(e){e.style.top='';try{if(DE.classList.contains('cinematic')||ROT||$('#home').hidden===false||!$('#train').hidden)return;const r=$('#dhand').getBoundingClientRect();if(r.height>0)e.style.top=(r.bottom/U+(P.set.totals?20:10)).toFixed(0)+'px'}catch(x){}}
 function toast(t,kind=''){const e=$('#toast');e.dataset.kind=kind;e.textContent=t;placeToast(e);e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),kind==='coach'?6500:3400)}
 /* Inventory is counted in cents. The first two pockets hold loose change and half dollars. */
 const chipValues=[1,50,...DEN.map(d=>d*100)];
@@ -2048,7 +2066,7 @@ function markActive(){
  const rack=$('#seats');rack.style.setProperty('--seat-x',seat.offsetLeft+'px');rack.style.setProperty('--seat-y',seat.offsetTop+'px');rack.style.setProperty('--seat-w',seat.offsetWidth+'px');rack.style.setProperty('--seat-h',seat.offsetHeight+'px')
 }
 async function fly(box,c,{down=false,side:sd=false}={}){const n=box.children.length,el=cardEl(c,down),rr=+(Math.random()*2.6-1.3).toFixed(2);el.dataset.r=rr;el.style.setProperty('--i',n);if(sd)el.classList.add('side');el.style.transform=`rotate(${(sd?90:0)+rr}deg)`;
- box.style.setProperty('--n',n+1);box.append(el);const a=ctr($('#shoe .box')),b=ctr(el);
+ box.style.setProperty('--n',n+1);box.append(el);const a=sceneOrigin('shoe',$('#shoe .box')),b=ctr(el);
  /* Reduce Motion: the card appears in place with a short fade instead of flying from the shoe */
  if(reduced)el.animate([{opacity:0},{opacity:1}],{duration:T(160)});else el.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px) rotate(-28deg) scale(.6)`,opacity:.7},{transform:`rotate(${(sd?90:0)+rr}deg)`,opacity:1}],{duration:T(430),easing:'cubic-bezier(.2,.8,.25,1)'});
  snd('deal');if(!down){rc+=hilo(c);if(cv(c)===10)tensSeen++}trays();await sleep(T(470));return el}
@@ -2073,7 +2091,7 @@ async function revealHole(){if(!dealer.hidden)return;
  if(NET.client&&dealer.cards[1]?.unknown)setHole((await netNext('hole')).c);
  else if(NET.host&&!holeOut){holeOut=true;bcast({t:'hole',rn:NET.rn,c:encC([dealer.cards[1]])})}
  dealer.hidden=false;dealer.hole.classList.remove('down');if(!reduced)dealer.hole.querySelector('.in').animate([{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:T(280),easing:'ease-out'});dealer.hole.setAttribute('aria-label',dealer.cards[1].r+' of '+SN[dealer.cards[1].s]);rc+=hilo(dealer.cards[1]);if(cv(dealer.cards[1])===10)tensSeen++;snd('flip');trays();await sleep(T(480));updDealer()}
-async function clearTable(){const cs=$$('#table .card');if(cs.length){const t=ctr($('#discard .box'));snd('collect');
+async function clearTable(){const cs=$$('#table .card');if(cs.length){const t=sceneOrigin('discard',$('#discard .box'));snd('collect');
   cs.forEach((el,i)=>{const b=ctr(el),r=(el.classList.contains('side')?90:0)+(+el.dataset.r||0);
    if(reduced){el.animate([{opacity:1},{opacity:0}],{duration:T(260),fill:'forwards'});return}
    el.animate([{transform:`translate(0,0) rotate(${r}deg)`},{transform:`translate(${t[0]-b[0]}px,${t[1]-b[1]}px) rotate(${r+18}deg) scale(.5)`,opacity:0}],{duration:T(420),delay:i*25,fill:'forwards'})});
@@ -2989,6 +3007,7 @@ function getTableGlance(background=true){
 }
 const glanceSuits={'♠':'sS','♥':'sH','♦':'sD','♣':'sC'};
 function renderTableGlance(){
+ sceneSync();
  const glance=getTableGlance(false),button=$('#tableGlance');
  button.dataset.tone=glance.tone;
  const badge=button.querySelector('.glanceBadge');
@@ -4043,10 +4062,46 @@ function studioInit(){
  $('#hStudio').onclick=()=>openM('m-look');
 }
 
+/* The rendered scene follows appearance and inventory. It never deals or settles a hand. */
+function sceneSync(){
+ if(P.set.tableView==='classic'||!window.QC21Scene)return;
+ const preview=$('#m-look').classList.contains('open');
+ const state={look:P.set.look,name:P.set.name,phase,shoeRemaining:shoeSize()-pos,shoeTotal:shoeSize(),discarded:discN,chipCounts:dealerFloat,preview,visible:preview||!DE.classList.contains('athome')&&$('#train').hidden};
+ const key=JSON.stringify(state);if(sceneSync.last===key)return;sceneSync.last=key;
+ window.QC21Scene.update(state);
+}
+function sceneApply(){
+ const on=P.set.tableView!=='classic',host=$('#tableScene');
+ P.set.tableView=on?'cinematic':'classic';DE.classList.toggle('cinematic',on);$('#sceneView').value=P.set.tableView;host.hidden=!on;sceneMove();
+ if(!on){window.QC21Scene?.destroy();DE.classList.remove('scene3d');sceneSync.last='';return}
+ if(!window.QC21Scene)return;
+ if(!sceneApply.pending&&host.dataset.scene!=='ready'){
+  sceneApply.pending=true;
+  Promise.resolve(window.QC21Scene.mount(host)).then(ready=>{
+   sceneApply.pending=false;
+   if(P.set.tableView==='classic'){window.QC21Scene.destroy();return}
+   $('#sceneViewNote').textContent=ready?'A sculpted table, raised rail and dimensional casino equipment.':'Your browser is using the lightweight table view. All game controls are available.';
+   sceneSync.last='';sceneSync();
+  }).catch(()=>{sceneApply.pending=false;DE.classList.remove('scene3d')});
+ }
+ sceneSync.last='';sceneSync();
+}
+function sceneMove(){
+ const host=$('#tableScene'),preview=P.set.tableView!=='classic'&&$('#m-look').classList.contains('open'),parent=preview?$('#studioDemo'):$('#app');
+ DE.classList.toggle('scene-preview',preview);
+ if(host.parentElement!==parent){parent.prepend(host);window.QC21Scene?.resize();sceneSync.last=''}
+ $('#studioPreview .studio-preview-head>span').textContent=preview&&window.QC21Scene?.ready?'Live 3D table':'Live materials preview';
+ sceneSync();
+}
+$('#sceneView').onchange=e=>{P.set.tableView=e.target.value;sceneApply();save();layout();ui()};
+document.addEventListener('DOMContentLoaded',sceneApply,{once:true});
+new MutationObserver(sceneMove).observe($('#m-look'),{attributes:true,attributeFilter:['class']});
+$('#tableScene').addEventListener('qc21scene',sceneMove);
+
 function applyLook(){const L=P.set.look=studioNormalize(P.set.look);L.felt=hexOK(L.felt,'#14764a');L.rail=hexOK(L.rail,'#6b3a1a');L.trim=hexOK(L.trim,'#ecd28e');if(!BACKS[L.back])L.back='red';if(!DECKS[L.deck])L.deck='classic';DE.dataset.deck=L.deck;
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
  const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?57:57*14/nm.length)+'px';$('#menuName').textContent=nm||'Blackjack';
- $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`);studioApply()}
+ $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`);studioApply();sceneApply()}
 function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" aria-pressed="${L[key]===v}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
  $('#swFelt').innerHTML=mk(FELTS,'felt')+`<label><input type="color" id="oFeltC" value="${L.felt}" aria-label="Any felt color">Any color</label>`;
  $('#swDeck').innerHTML=Object.entries(DECKS).map(([k,[n]])=>`<button class="swb dk${L.deck===k?' on':''}" data-key="deck" data-v="${k}" data-deck="${k}" aria-label="${n}" aria-pressed="${L.deck===k}"><span class="face front">${cardSVG({r:'A',s:'H'})}</span><small>${n}</small></button>`).join('');
@@ -4536,10 +4591,10 @@ function showHome(){$('#modePick').value=P.set.coach?'practice':'casino';$('#hSp
  $('#hTrainSub').textContent=fresh?'Learn basic strategy':`${mastered} of 280 squares mastered`;
  $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=fm(left);
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
- /* hand sharing is on by default: say so on the first visits to the lobby, until the player has seen it once at the table */
- let told=true,on=false;try{told=!!localStorage.getItem('qc21-share-told');const v=localStorage.getItem('qc21-share-rounds');on=v===null||v!=='off'}catch(e){}$('#homeShare').hidden=on&&told;$('#homeShareT').textContent=on?'Completed hands are shared anonymously with the game’s owner.':'Hand sharing is off.';
- $('#home').hidden=false;DE.classList.add('athome')}
-function hideHome(){if(!$('#homeShare').hidden&&$('#homeShareT').textContent!=='Hand sharing is off.')try{localStorage.setItem('qc21-share-told','1')}catch(e){}$('#home').hidden=true;DE.classList.remove('athome');return startResume()}
+ /* Sharing preference is available in Settings; it does not occupy the home screen. */
+ $('#homeShare').hidden=true;
+ $('#home').hidden=false;DE.classList.add('athome');sceneSync()}
+function hideHome(){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return startResume()}
 $('#hPlay').onclick=hideHome;$('#hDaily').onclick=async()=>{const on=SH.daily&&!SH.daily.done;await hideHome();if(!on)startDaily()};
 $('#hShareSet').onclick=()=>{hideHome();$('#m-set').dataset.back='home';openM('m-set');setTimeout(()=>$('#oShareHands').scrollIntoView({block:'center'}),50)};
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
