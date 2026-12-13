@@ -121,6 +121,24 @@ The completed corrected candidate therefore has passing WebKit and Chromium reco
 
 The release decision is to proceed through the normal PR merge and publish only the reviewed runtime changes (`index.html`, `sw.js`, and the new `session-guard.js`). All other existing runtime assets match the live baseline. A merge, deployment, and observed live build must still be recorded separately; this entry does not claim they have occurred. The hosted-table code and world-realism requests remain queued in the shared roadmap.
 
+## 2026-12-13T22:16:45Z — SAVE-001 merged, deployed and live bytes verified
+
+PR #29 was marked ready and merged normally as `ee0a92778a25c53782f169f782bb7e7e9a92e9db`, preserving the current main handoff documents. The merged runtime exactly matched the reviewed `9ab7983` tree; only the newer status/log differed from that checkpoint. No additional runtime change or weaker test was introduced for release.
+
+The release was assembled from the three reviewed Git blobs on top of the existing `gh-pages` tree. Its exact tree `47e7db50e8c0a7841ef4d3adc8a80216c08b65c1` was computed locally and matched the remotely created tree before the branch moved, with an expected-head lease. Release commit `ed2ca64b704b455cbea0f26792d1bb0b29055f77` changes only `index.html`, `sw.js`, and the new `session-guard.js`. Existing graphics and other assets are unchanged.
+
+[Pages run 49171206230](https://github.com/Wh1tkr/queen-city-21/actions/runs/49171206230) completed successfully. At **22:16:11 UTC**, no-cache HTTP reads from the public game returned 200 for all three files. The HTML reported **Queen City 21 · 9b5837a270ee** and guard version `43479568a1d36002`. Served Git blob hashes matched exactly:
+
+| File | Reviewed and served blob |
+| --- | --- |
+| `index.html` | `c0fefec729d1c91bd093faa7e10abb324f5e7295` |
+| `sw.js` | `c28970c75ae4d32be4de3748a497e264908feee0` |
+| `session-guard.js` | `dca3439bd605ac9ad15cf4cf8e4b8e4e20930b98` |
+
+A post-deployment local browser smoke could not navigate to the public site (`ERR_EMPTY_RESPONSE`). The initial system-browser attempt also found a missing binary; the previously used isolated Chromium executable launched but hit that network error. Neither attempt reached game assertions, so neither is claimed as a live startup pass or a game regression. The deployment verification is the successful Pages run and exact served-file comparison, supported by the completed candidate browser/native tests. No actual Windows laptop or physical phone/tablet validation is claimed.
+
+SAVE-001 is complete and live within the documented scope and storage-only orphan limitation. ACCOUNT-001 is next in the agreed order and remains unclaimed. The hosted-table-code relocation, clipped betting target and world-realism requests are explicitly recorded; they were not implemented by this release. The shared Claude and contributor entry points remain on main.
+
 ## Entry format for future handoffs
 
 Use a UTC timestamp, task ID, owner, branch/base and resulting commit when available. State the problem or decision, changed files/behavior, completed validation, pending checks or blockers, merge/deployment/live-build evidence, and the next concrete action. Link the relevant pull request or workflow only after its existence is verified.

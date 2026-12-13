@@ -1,18 +1,19 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-13T22:13:11Z (UTC)
-**Active feature:** SAVE-001 — reliable saves and deliberate input\
-**Implementation owner:** ChatGPT, current save-reliability session\
-**Implementation branch:** `codex/desktop-session-safety` — available on GitHub\
-**Review:** [draft PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), commit `9ab7983cafb09bca6810424e2989ac129281231c`
+**Status snapshot:** 2026-12-13T22:16:45Z (UTC)
+**Completed release:** SAVE-001 — reliable saves and deliberate input, live\
+**Next planned feature:** ACCOUNT-001 — not yet claimed or started\
+**Implementation owner:** ChatGPT, completed save-reliability session\
+**Implementation branch:** `codex/desktop-session-safety` — merged\
+**Review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
 **Claim recorded:** 2026-12-13T20:41:46Z; implementation began earlier in the session, with no precise start time recorded\
-**Latest update:** 2026-12-13T22:13:11Z
+**Latest update:** 2026-12-13T22:16:45Z
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
 
 ## Current priority
 
-The owner asked for a detailed plan and **one priority at a time**, then authorized starting the save-reliability fix. Finish this release before starting accounts, graphics, or rewards.
+The owner asked for a detailed plan and **one priority at a time**, then authorized starting the save-reliability fix. That release is now merged, deployed and verified against the served runtime files. The next planned milestone is account continuity across devices. The new hosted-table-code and world-realism requests remain explicit requirements in the desktop and world phases below.
 
 The confirmed defect: in an isolated browser test, an older tab's settings write rolled a newer $1,050 bankroll back to $1,025 after two $25 wins, while history still contained both wins. These were test hands, not the owner's personal play statistics.
 
@@ -25,12 +26,12 @@ The confirmed defect: in an isolated browser test, an older tab's settings write
 | Release packaging | Coordinated work in `sw.js`, `scripts/stamp_build.py`, `.github/workflows/`, native resource configuration, and test documentation |
 | Shared handoff documentation | DOCS-001 established on main in [PR #28](https://github.com/Wh1tkr/queen-city-21/pull/28), merge `14b16cf`; update these records as SAVE-001 progresses |
 
-These supporting tasks belong to one feature release. They do not authorize starting the queued features.
+These supporting tasks were completed within one feature release. No account, world or rewards feature was included.
 
 ### Implementation state
 
 - Review checkpoint: `9ab7983cafb09bca6810424e2989ac129281231c` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. This adds the confirmed late-owner-release correction to the earlier save implementation.
-- Candidate build: `9b5837a270ee`; final dependency versions and stamp idempotence passed.
+- Released build: `9b5837a270ee`; final dependency versions and stamp idempotence passed.
 - The implementation adds cooperative tab ownership, guarded saves and actions, and a canonical checkpoint in `qc21-save-v1` containing version, revision, profile, table, and history.
 - The existing profile/table/history storage keys are compatibility mirrors; they must not override a newer canonical checkpoint.
 - Existing deterministic test fixtures edit the canonical checkpoint as well as its mirrors.
@@ -39,7 +40,7 @@ These supporting tasks belong to one feature release. They do not authorize star
 - The fixture follow-up is committed: wait for initialized game state after asynchronous startup, an actual completed history entry, and the old tab's passive replacement document after handoff. Gameplay assertions and existing operation limits are preserved. Current main handoff instructions were also merged into the review branch.
 - Bounded failure diagnostics proved that the requester's deadline cancelled its queue just before the original owner released. The correction retains the latest explicit transfer intent after the five-second visible deadline. Late release completes the original request; newer requests, shared denial, storage blocking and destruction cancel it. Passive bystanders stay passive. Storage fallback stops frequent polling after the deadline.
 - Five deterministic regressions cover late release and cancellation/ordering; a new browser case holds the owner through the real deadline, then verifies one-click continuation and exact settlement. All 55 earlier browser assertions remain, with 10 new assertions added.
-- **The implementation is published for review but is not merged into main or deployed to the live game.**
+- **Merged and live:** main `ee0a92778a25c53782f169f782bb7e7e9a92e9db`; release branch `ed2ca64b704b455cbea0f26792d1bb0b29055f77`. The [Pages deployment](https://github.com/Wh1tkr/queen-city-21/actions/runs/49171206230) succeeded. At 22:16:11 UTC, the public HTML, guard and service worker all returned HTTP 200 and matched the reviewed Git blob hashes exactly; the page reported build `9b5837a270ee`.
 
 ### Completed checks and remaining evidence
 
@@ -58,13 +59,14 @@ These supporting tasks belong to one feature release. They do not authorize star
 | Core/platform CI | Corrected `9ab7983` passed all 37 tests in 611.723 seconds |
 | Broader browser CI | Corrected worlds group completed 27 tests with only baseline Christmas/rotation failure events; no errors. Shared/service completed 20 tests in 845.747 seconds: 19 passed, one baseline coach-note assertion failed. Ready, shared payout/reload and guest-double checks passed; no test errors/skips. A route callback reported a disposed request context during service-test cleanup; that test passed |
 | Native iPhone build, launch, wager and Live Activity | Corrected `9ab7983` completed [native CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208034) successfully, including build, resources, launch, quiet wager/Home Screen and Live Activity |
-| Public deployment of SAVE-001 | Not performed |
+| Public deployment of SAVE-001 | Succeeded for `ed2ca64b`; public HTML, guard and service-worker bytes matched the reviewed source, build `9b5837a270ee`, at 22:16:11 UTC |
+| Post-deployment browser startup | Local direct browser navigation was unavailable (`ERR_EMPTY_RESPONSE`), so no additional live startup/reload pass is claimed. The first attempt also found a missing system browser binary. CI tested the exact deployed runtime; physical-device and Windows Edge checks remain unverified |
 
-Refresh this table with the final commands, commit, browser, and results before the release is presented as verified. Earlier interrupted browser runs do not count as passes.
+The results above are pinned to the reviewed runtime and observed deployment. Earlier interrupted browser runs do not count as passes.
 
 Latest completed logic command: `node --test tests/session-guard.test.cjs tests/save-store.test.cjs` — **30 passed, 0 failed**. The earlier complete local browser suite ran `python -u tests/test_session_safety.py -v` with a separately installed Chromium executable and a 480-second outer timeout. The correction's focused late-owner case also passed. Isolated saves use Original 2D with WebGL disabled; these checks do not establish 3D performance, Windows Edge behavior, or physical-device behavior. Remote CI verifies the pinned review commit.
 
-Known limitation under review: if Web Locks are unavailable and a tab is killed without cleanup, its storage-only ownership record can leave the game blocked. The fallback deliberately does not force a takeover that could race an unfinished save. Do not describe this fallback as complete crash recovery.
+Known released limitation: if Web Locks are unavailable and a tab is killed without cleanup, its storage-only ownership record can leave the game blocked. The fallback deliberately does not force a takeover that could race an unfinished save. Do not describe this fallback as complete crash recovery.
 
 The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49162124204) and [unchanged-baseline workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49161745646) reached the 30-minute job limit. Neither was a complete browser-suite pass. Both emitted some interface-test failures before cancellation; the parallel groups are intended to produce complete failure traces and preserve all coverage, not suppress those failures.
 
@@ -79,7 +81,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** complete the normal PR merge and runtime publication, then verify the Pages deployment and observed live build. The reviewed implementation has no identified outstanding SAVE-001 blocker: both corrected 13-case recovery suites, all 37 core/platform tests, the seven service API tests, the relevant shared-game recovery checks, and native checks passed. The overall browser workflow remains red for the documented pre-existing UI/test failures below. Do not describe it as fully green. Publication is not complete until separately recorded.
+**Next action:** claim ACCOUNT-001 before implementation, refresh remote refs and open PRs, and design authentication, existing-save import, shared progress and explicit device handoff around the released canonical checkpoint. No provider or hosting change has been selected. Carry the known desktop/world defects into their phases without claiming they were corrected by SAVE-001. The reviewed browser workflow remains red for the documented pre-existing UI/test failures below; do not describe it as fully green.
 
 ### Broader findings carried into follow-up work
 
@@ -94,8 +96,8 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 
 | Order | Task | Release | Completion goal | Status |
 | --- | --- | --- | --- | --- |
-| 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Active |
-| 2 | ACCOUNT-001 | One account across devices | Safe existing-save import; laptop/phone/tablet share progress and can continue the same game | Queued |
+| 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Complete and live; fallback limitation documented |
+| 2 | ACCOUNT-001 | One account across devices | Safe existing-save import; laptop/phone/tablet share progress and can continue the same game | Next; not started |
 | 3 | DESKTOP-001 | Desktop and tablet usability | Deliberate layouts, sensible control sizes, mouse/keyboard/touch support | Queued |
 | 4 | WORLD-001 | Sharp 3D worlds and table detail | All six worlds pass comparable visual and actual-device performance checks | Queued; draft held |
 | 5 | JOURNEY-001 | Player Journey and return visits | Meaningful goals, badges, passport, and equipped rewards earned once and shared by the account | Queued; draft held |
@@ -111,7 +113,7 @@ Testing applies to each release. Phase 6 is not a reason to postpone verificatio
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
-These requests remain in the ordered roadmap while SAVE-001's release gate is investigated.
+These requests remain in the ordered roadmap. SAVE-001 did not change their visual or layout behavior.
 
 ### Decisions carried forward
 
@@ -134,8 +136,9 @@ These are local-only references from the earlier session, not public releases. D
 ## Repository and publication evidence
 
 - Original runtime baseline: `e94440faf8d97cd8aad8545b2c0f19f6add1812d`. The coordination documents were merged onto it as `14b16cf9ce375fb2878d7eb54d5da344dc0a53a3`.
-- Earlier live-review baseline: build `806a6c998317`; recheck before making any current live-build claim.
-- GitHub was rechecked for publication: public repository; PR #28 merged, PR #29 open as a draft. Refresh refs and open pull requests before new edits or publication.
-- An earlier graphics-branch publication attempt was rejected by automatic approval review; that draft remains held. The shared documentation and SAVE-001 review branch above were subsequently published within their current scope. Neither is evidence of a live-game deployment.
+- Previous live build: `806a6c998317` at release branch `94c1da018e6e48f259b507ebd112f99ce6ed5e47`.
+- SAVE-001: reviewed head `9ab7983`, merged as `ee0a927`, published as `ed2ca64b`, live build `9b5837a270ee`. Only `index.html`, `sw.js` and `session-guard.js` changed on the release branch. All three public responses matched the reviewed blob hashes.
+- GitHub was rechecked for publication: public repository; PR #28 and PR #29 merged. Refresh refs and open pull requests before new edits or publication. Automatic post-merge CI is separate from the completed candidate checks; the runtime is identical.
+- An earlier graphics-branch publication attempt was rejected by automatic approval review; that draft remains held. This save-only release did not include it or the Journey draft.
 
 Use [docs/WORK_LOG.md](docs/WORK_LOG.md) for the decision and checkpoint history. Keep this file concise and current.
