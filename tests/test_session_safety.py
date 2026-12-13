@@ -4,13 +4,50 @@ Use Original 2D so software graphics cannot hide save/ownership regressions.
 These checks exercise real controls, reloads, tabs, and production game state;
 they do not establish visual quality or GPU performance.
 """
+import json
 import os
+import time
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
 from test_table import edit_saved_game, serve_checkout
 from test_cinematic_table import NO_WEBGL
+
+
+LOCK_OBSERVER = """
+(() => {
+    'use strict';
+    const locks = navigator.locks;
+    if (!locks?.request) return;
+    const original = locks.request, events = window.__qc21LockEvents = [];
+    let sequence = 0;
+    const record = (id, event, detail = {}) => {
+        const entry = {id, event, at:Math.round(performance.now()), ...detail};
+        events.push(entry); if (events.length > 20) events.shift();
+        console.info('QC21_LOCK_EVENT '+JSON.stringify(entry));
+    };
+    const failure = error => ({name:error?.name, message:error?.message || String(error)});
+    locks.request = function(name, options, callback) {
+        const index = typeof options === 'function' ? 1 : 2;
+        const args = [...arguments], invoke = args[index];
+        if (name !== 'queen-city-21-game' || typeof invoke !== 'function') return original.apply(this,args);
+        const id = ++sequence, signal = index === 2 ? options?.signal : null;
+        let granted = false;
+        record(id,'request',{mode:options?.mode,ifAvailable:options?.ifAvailable,signalAborted:signal?.aborted});
+        signal?.addEventListener('abort',()=>record(id,'abort',{granted,reason:failure(signal.reason)}),{once:true});
+        args[index] = function(lock) {
+            granted = !!lock; record(id,'callback',{granted});
+            return invoke.apply(this,arguments);
+        };
+        let promise;
+        try { promise = original.apply(this,args); }
+        catch (error) { record(id,'threw',{granted,error:failure(error)}); throw error; }
+        promise.then(()=>record(id,'resolved',{granted}),error=>record(id,'rejected',{granted,error:failure(error)}));
+        return promise;
+    };
+})();
+"""
 
 
 class SessionSafetyTests(unittest.TestCase):
@@ -33,6 +70,7 @@ class SessionSafetyTests(unittest.TestCase):
         self.context.set_default_navigation_timeout(30000)
         self.context.route("**/*", serve_checkout)
         self.context.add_init_script(NO_WEBGL)
+        self.context.add_init_script(LOCK_OBSERVER)
         self.context.add_init_script("""
             if (!localStorage.getItem('bj-cincy')) {
                 localStorage.setItem('bj-cincy', JSON.stringify({bank:1000,set:{
@@ -42,6 +80,8 @@ class SessionSafetyTests(unittest.TestCase):
             localStorage.setItem('qc21-share-rounds', 'off');
         """)
         self.errors = []
+        self.events = []
+        self.started = time.monotonic()
         self.addCleanup(lambda: self.assertEqual(self.errors, []))
 
     def page(self, fallback=False, init=None):
@@ -50,7 +90,19 @@ class SessionSafetyTests(unittest.TestCase):
             page.add_init_script(init)
         if fallback:
             page.add_init_script("Object.defineProperty(navigator, 'locks', {value:undefined});")
-        page.on("pageerror", lambda error: self.errors.append(str(error)))
+        number = len(self.context.pages)
+        def record(kind, value):
+            self.events.append({"tab": number, "at": round(time.monotonic()-self.started, 3),
+                                "kind": kind, "value": value})
+            del self.events[:-40]
+        def page_error(error):
+            self.errors.append(str(error))
+            record("pageerror", str(error))
+        page.on("pageerror", page_error)
+        page.on("framenavigated", lambda frame: record("navigation", frame.url)
+                if frame == page.main_frame else None)
+        page.on("console", lambda message: record("console", {"type": message.type, "text": message.text[:700]})
+                if not message.text.startswith("QC21_SESSION_STATE ") else None)
         page.goto("https://table.test")
         return page
 
@@ -64,14 +116,80 @@ class SessionSafetyTests(unittest.TestCase):
             page.locator("#hPlay").click()
 
     def takeover(self, first, second):
-        second.bring_to_front()
-        expect(second.locator("#sessionContinue")).to_be_visible()
-        second.locator("#sessionContinue").click()
-        self.ready(second)
-        # Losing ownership reloads the old tab to stop its in-flight animations.
-        # Wait for the replacement document before checking its banner.
-        first.wait_for_function("window.QC21Session?.state === 'passive'", polling=100)
-        expect(first.locator("#sessionContinue")).to_be_visible()
+        try:
+            second.bring_to_front()
+            expect(second.locator("#sessionContinue")).to_be_visible()
+            second.locator("#sessionContinue").click()
+            self.ready(second)
+            # Losing ownership reloads the old tab to stop its in-flight animations.
+            # Wait for the replacement document before checking its banner.
+            first.wait_for_function("window.QC21Session?.state === 'passive'", polling=100)
+            expect(first.locator("#sessionContinue")).to_be_visible()
+        except Exception as error:
+            self.takeover_diagnostics(first, second, error)
+            raise
+
+    def takeover_diagnostics(self, first, second, error):
+        """Report failure state without unbounded evaluate calls or changing the test outcome."""
+        report = {"error": str(error), "events": list(self.events), "page_errors": list(self.errors), "tabs": []}
+        prefix = "QC21_SESSION_STATE "
+        for number, page in enumerate((first, second), 1):
+            captured = []
+            problem = None
+            def capture(message):
+                if message.text.startswith(prefix):
+                    try:
+                        captured.append(json.loads(message.text[len(prefix):]))
+                    except ValueError:
+                        pass
+            page.on("console", capture)
+            try:
+                # wait_for_function bounds even an unresponsive document. The console
+                # result avoids an additional, potentially unbounded handle/evaluate call.
+                page.wait_for_function("""() => {
+                    const key = '__qc21FailureDiagnostic';
+                    if (window[key]) return window[key].done;
+                    const pending = window[key] = {done:false};
+                    const read = (store, name) => {try{return store.getItem(name)}catch(e){return {error:String(e)}}};
+                    const parse = value => {try{return JSON.parse(value)}catch(e){return {error:String(e),raw:String(value).slice(0,1200)}}};
+                    const game = window.__bj, gate = document.querySelector('#sessionGate');
+                    const saved = parse(read(localStorage, 'qc21-save-v1'));
+                    const data = {
+                        url:location.href, readyState:document.readyState,
+                        guard:window.QC21Session?.state, hasGame:!!game,
+                        visibility:document.visibilityState, focus:document.hasFocus(),
+                        gate:gate?{text:gate.innerText.slice(0,1200),disabled:gate.querySelector('button')?.disabled}:null,
+                        body:document.body?.innerText.slice(0,700),
+                        game:game?{phase:game.phase,busy:game.busy,bank:game.P.bank,pos:game.pos,stage:game.SNAP?.stage}:null,
+                        owner:parse(read(localStorage,'qc21-game-owner-v1')),
+                        request:parse(read(localStorage,'qc21-game-takeover-v1')),
+                        reply:parse(read(localStorage,'qc21-game-takeover-reply-v1')),
+                        tab:read(sessionStorage,'qc21-game-tab-v1'), passive:read(sessionStorage,'qc21-game-passive-v1'),
+                        lockEvents:window.__qc21LockEvents || [],
+                        save:saved&&{v:saved.v,revision:saved.revision,bank:saved.profile?.bank,
+                            pos:saved.table?.pos,bets:saved.table?.bets,round:saved.table?.round,
+                            history:saved.history,error:saved.error,raw:saved.raw}
+                    };
+                    const finish = locks => {
+                        if (pending.done) return;
+                        pending.done = true; data.locks = locks;
+                        console.info('QC21_SESSION_STATE '+JSON.stringify(data));
+                    };
+                    if (!navigator.locks?.query) finish(null);
+                    else {
+                        const timer = setTimeout(()=>finish({error:'lock query exceeded 300ms'}),300);
+                        navigator.locks.query().then(value=>{clearTimeout(timer);finish(value)},
+                            error=>{clearTimeout(timer);finish({error:String(error)})});
+                    }
+                    return pending.done;
+                }""", polling=100, timeout=1500)
+            except Exception as diagnostic_error:
+                problem = str(diagnostic_error)
+            finally:
+                page.remove_listener("console", capture)
+            report["tabs"].append({"tab": number, "state": captured[-1] if captured else None,
+                                   "diagnostic_error": problem or (None if captured else "no snapshot")})
+        print("QC21 takeover failure: " + json.dumps(report, separators=(",", ":")), flush=True)
 
     def assert_one_finished_round(self, page, bank=1025):
         page.wait_for_function("__bj.phase === 'betting' && !__bj.busy")
