@@ -1183,7 +1183,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: 4789272170b6a46c -->
+<!-- Scene assets: ae210421cfdb3273 -->
 <link rel="stylesheet" href="table-scene.css">
 <script src="table-scene.js" defer></script>
 </head>
@@ -1229,8 +1229,8 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 </div>
 <main id="app" aria-label="Blackjack table">
  <div id="tableScene" aria-hidden="true"></div>
- <button id="bExplore3D" type="button" aria-label="Explore the 3D table" title="Explore in 3D"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v11"/></svg><span>Explore</span></button>
- <div id="sceneExploreControls" hidden aria-label="3D exploration controls"><p>Drag to orbit · Pinch or scroll to zoom</p><select id="sceneWorldPick" aria-label="World"></select><button id="sceneZoomOut" type="button" aria-label="Zoom out">−</button><button id="sceneZoomIn" type="button" aria-label="Zoom in">+</button><button id="sceneResetView" type="button">Reset view</button><button id="sceneBackToPlay" type="button">Back to play</button></div>
+ <button id="bExplore3D" type="button" aria-label="Camera controls" aria-controls="sceneExploreControls" aria-expanded="false" title="Move your view"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5.5 9.5 3h5L16 5.5h3.5A1.5 1.5 0 0 1 21 7v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V7a1.5 1.5 0 0 1 1.5-1.5Z"/><circle cx="12" cy="12.5" r="4"/></svg><span>Camera</span></button>
+ <div id="sceneExploreControls" hidden role="group" aria-label="Camera controls"><p>Drag the table · Pinch or scroll to zoom · Keep playing</p><select id="sceneWorldPick" aria-label="World"></select><button id="sceneZoomOut" type="button" aria-label="Zoom out">−</button><button id="sceneZoomIn" type="button" aria-label="Zoom in">+</button><button id="sceneResetView" type="button" aria-label="Reset camera to your seat">Reset</button><button id="sceneBackToPlay" type="button" aria-label="Close camera controls">Done</button></div>
  <div class="scene-room" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="scene-signature" aria-hidden="true"><span>QUEEN CITY</span><b>21</b><small>BLACKJACK CLUB</small></div>
  <div id="studioAura" aria-hidden="true"></div>
@@ -1321,7 +1321,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
     <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
     <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c1">1</span><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span><span class="studio-chip c500">500</span><span class="studio-chip c1000">1K</span></div>
    </div></div>
-   <button id="studioExploreWorld" type="button">Explore this world <span aria-hidden="true">↗</span></button>
+   <button id="studioExploreWorld" type="button">Play in this world <span aria-hidden="true">↗</span></button>
   </div>
   <div class="studio-controls" id="studioControls">
    <nav class="studio-nav" aria-label="Customization sections"><button type="button" data-studio-jump="studioWorlds" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table style</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
@@ -1475,7 +1475,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · af4e8dfa8898';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · d4ced2febde0';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3884,7 +3884,7 @@ $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchan
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
  if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
  lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
-document.addEventListener('keydown',e=>{if(DE.classList.contains('scene-explore')||sceneExplore.pending)return;if(phase==='done'&&napR&&!$$('.modal.open').length&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
+document.addEventListener('keydown',e=>{if(phase==='done'&&napR&&!$$('.modal.open').length&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
  if(dialog){
   if(e.key==='Escape'){e.preventDefault();dialog.classList.remove('open');if(dialog.dataset.back==='home'){delete dialog.dataset.back;if(!NET.on&&!busy&&phase==='betting')showHome()}}
   if(e.key==='Tab'){
@@ -4106,7 +4106,7 @@ function sceneApply(){
    if(ticket!==sceneApply.ticket)return;
    sceneApply.pending=false;
    if(P.set.tableView==='classic'){window.QC21Scene.destroy();return}
-   $('#sceneViewNote').textContent=ready?'A complete 3D world. Explore to rotate the table and move closer.':'Your browser is using the lightweight table view. All game controls are available.';
+   $('#sceneViewNote').textContent=ready?'Play at the 3D table. Drag to rotate, pinch to zoom, and keep playing from any angle.':'Your browser is using the lightweight table view. All game controls are available.';
    $('#studioExploreWorld').disabled=!ready;
    sceneSync.last='';sceneSync();
   }).catch(()=>{if(ticket===sceneApply.ticket){sceneApply.pending=false;DE.classList.remove('scene3d')}});
@@ -4124,12 +4124,13 @@ function sceneMove(){
 function sceneExplore(on){
  const renderer=window.QC21Scene;
  if(on&&(!renderer?.ready||P.set.tableView==='classic'))return toast($('#tableScene').dataset.scene==='fallback'?'3D is unavailable in this browser. You can still play at the table.':'The 3D world is loading.');
- const returning=DE.classList.contains('scene-explore')||sceneExplore.pending;
+ const wasOpen=DE.classList.contains('scene-explore');
  sceneExplore.pending=false;
  DE.classList.toggle('scene-explore',!!on);$('#sceneExploreControls').hidden=!on;
+ $('#bExplore3D').setAttribute('aria-expanded',String(!!on));
  renderer?.setExplore?.(!!on);
- if(on){$('#sceneWorldPick').value=P.set.look.world;$('#sceneBackToPlay').focus()}
- else{renderer?.resetView?.();renderer?.resize?.();if(!DE.classList.contains('athome')){$('#bExplore3D').focus();if(returning)startResume()}}
+ if(on){SIG.on=false;clearTimeout(SIG.lp);$('#sceneWorldPick').value=P.set.look.world;$('#sceneBackToPlay').focus()}
+ else if(wasOpen&&!DE.classList.contains('athome'))$('#bExplore3D').focus();
 }
 $('#bExplore3D').onclick=()=>sceneExplore(true);
 $('#sceneBackToPlay').onclick=()=>sceneExplore(false);
@@ -4137,9 +4138,9 @@ $('#sceneResetView').onclick=()=>window.QC21Scene?.resetView?.();
 $('#sceneZoomIn').onclick=()=>window.QC21Scene?.zoomBy?.(.8);
 $('#sceneZoomOut').onclick=()=>window.QC21Scene?.zoomBy?.(1.25);
 $('#sceneWorldPick').onchange=e=>studioWorldPreset(e.target.value);
-$('#studioExploreWorld').onclick=()=>{sceneExplore.pending=true;$('#m-look').classList.remove('open');sceneMove();hideHome(false);window.QC21Scene?.resize?.();if(window.QC21Scene?.ready)sceneExplore(true)};
+$('#studioExploreWorld').onclick=()=>{sceneExplore.pending=true;$('#m-look').classList.remove('open');sceneMove();hideHome();window.QC21Scene?.resize?.();if(window.QC21Scene?.ready)sceneExplore(true)};
 document.addEventListener('keydown',e=>{
- if(!DE.classList.contains('scene-explore')||e.target.closest('select,input,textarea'))return;
+ if(!DE.classList.contains('scene-explore')||$$('.modal.open').length||!$('#home').hidden||!$('#train').hidden||e.target.closest('select,input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
  const r=window.QC21Scene;
  if(e.key==='Escape')sceneExplore(false);
  else if(e.key==='ArrowLeft')r?.orbitBy?.(-12,0);
@@ -4692,8 +4693,8 @@ function sigFx(x,y,t){const e=document.createElement('div');e.className='sigfx';
 function sigDo(a,x,y){const h=hands[active],av=avail(h);if(!av[a]){sigFx(x,y,a==='double'?'Can’t double this hand':a==='split'?'Can’t split this hand':'');return}sigFx(x,y,NAMES[a]);act(a)}
 /* swipes are read in the table's own directions, so a sideways (rotated) table reads them the way the player sees it */
 const sigPt=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
-$('#app').addEventListener('pointerdown',e=>{if(DE.classList.contains('scene-explore')||sceneExplore.pending||!e.isPrimary||NET.on||e.target.closest('button,a,select,input,.modal'))return;if(phase==='done'&&napR)return napR();if(busy&&phase!=='betting'&&phase!=='player'&&phase!=='insurance'&&phase!=='ez')hurry=true});
-$('#table').addEventListener('pointerdown',e=>{if(!e.isPrimary||SIG.on||!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;
+$('#app').addEventListener('pointerdown',e=>{if(!e.isPrimary||NET.on||e.target.closest('button,a,select,input,.modal,#tableScene,#sceneExploreControls'))return;if(phase==='done'&&napR)return napR();if(busy&&phase!=='betting'&&phase!=='player'&&phase!=='insurance'&&phase!=='ez')hurry=true});
+$('#table').addEventListener('pointerdown',e=>{if(DE.classList.contains('scene-explore')||!e.isPrimary||SIG.on||!P.set.sig||phase!=='player'||busy||e.target.closest('button:not(.spot),.icon,a'))return;
  const h=hands[active],onBet=!!(h&&e.target.closest('.spot')&&e.target.closest('.seat')===h.seat),[tx,ty]=sigPt(e);Object.assign(SIG,{on:true,id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,onBet,fired:false});
  clearTimeout(SIG.lp);if(onBet)SIG.lp=setTimeout(()=>{if(SIG.on&&!SIG.fired){SIG.fired=true;sigDo('split',SIG.x,SIG.y)}},480)});
 addEventListener('pointerup',e=>{if(!SIG.on||e.pointerId!==SIG.id)return;SIG.on=false;clearTimeout(SIG.lp);if(SIG.fired||!P.set.sig||phase!=='player'||busy)return;
