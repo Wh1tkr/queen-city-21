@@ -139,10 +139,12 @@ class SharedRoundTests(unittest.TestCase):
         page.wait_for_function('__bj.PLS.slice(1).length===4 && __bj.PLS.slice(1).every(p=>p.bets.main)')
         balances = "__bj.PLS.slice(1).map(p=>p.bank+Object.values(p.bets).reduce((a,b)=>a+b,0))"
         original = page.evaluate(balances)
-        open_sheet(page, 'm-set')
+        open_sheet(page, 'm-look')
+        page.locator('[data-maker-view="cinematic"]').click()
+        page.locator('[data-studio-jump="studioRules"]').click()
         for table in ['high', 'floor', 'high']:
             page.locator('#oTable').select_option(table)
-        close_sheet(page, 'm-set')
+        close_sheet(page, 'm-look')
         self.assertEqual(page.evaluate(balances), original)
         page.locator('#rack [data-v="25"]').click()
         page.locator('#rack [data-v="25"]').click()

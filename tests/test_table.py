@@ -355,6 +355,8 @@ class TableTests(unittest.TestCase):
 
     def test_card_style_is_saved_and_brings_its_back(self):
         self.page.evaluate("__bj.openM('m-look')")
+        self.page.locator('[data-maker-view="cinematic"]').click()
+        self.page.locator('[data-studio-jump="studioCards"]').click()
         self.page.locator('#swDeck [data-v="modern"]').click()
         expect(self.page.locator('#swDeck [data-v="modern"]')).to_have_attribute('aria-pressed', 'true')
         look = self.saved("bj-cincy")["set"]["look"]
