@@ -1182,6 +1182,13 @@ html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
 html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-print-color)}
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
+/* One saved table-view preference, available before play and from the menu. */
+.table-view-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;min-width:0}
+.table-view-choice>span{grid-column:1/-1;color:#ded4bd;font:650 11px/1.35 Inter,system-ui,sans-serif;letter-spacing:.04em}
+.table-view-choice button{appearance:none;min-width:0;min-height:44px;padding:10px 8px;border:1px solid #b89e6a66;border-radius:9px;background:#15251f;color:#e7e5db;font:650 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.table-view-choice button[aria-pressed=true]{background:linear-gradient(115deg,#ecd7a4,#c8aa6d);color:#231d12;border-color:#efdbab;box-shadow:inset 0 1px #fff6}
+.table-view-choice button:focus-visible{outline:2px solid #fff1c7;outline-offset:3px}
+#mTableView{margin:13px 0 16px}
 </style>
 <!-- Scene assets: ae210421cfdb3273 -->
 <link rel="stylesheet" href="table-scene.css">
@@ -1209,6 +1216,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
   <div class="lobby-actions">
    <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
    <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
+   <div class="table-view-choice" id="hTableView" role="group" aria-labelledby="hTableViewTitle"><span id="hTableViewTitle">Table view</span><button type="button" data-table-view="classic" aria-pressed="false">Original 2D</button><button type="button" data-table-view="cinematic" aria-pressed="true">Immersive 3D</button></div>
    <button id="hStudio" type="button" aria-label="Choose your 3D world in Table Studio"><span class="studio-kicker">Table Studio · Six immersive worlds</span><b>Choose your world</b><small><span class="studio-current" id="hStudioCurrent">House Classic</span> · Make it your own</small><span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg></span></button>
    <div class="lobby-paths">
     <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b><small>Host or join a table</small></button>
@@ -1300,6 +1308,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 <div class="modal" id="m-menu"><div class="sheet menu"><button class="mx" data-close aria-label="Back to the table"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button>
  <h2 id="menuName">Blackjack</h2><p class="note" id="tblName" style="margin:0">Table rules</p>
  <div class="mbank"><div><small>Bankroll</small><b id="mBank">$0</b></div><div><small id="mBuyLbl">Left to buy today</small><b id="mLeft">$5,000</b></div></div>
+ <div class="table-view-choice" id="mTableView" role="group" aria-labelledby="mTableViewTitle"><span id="mTableViewTitle">Table view</span><button type="button" data-table-view="classic" aria-pressed="false">Original 2D</button><button type="button" data-table-view="cinematic" aria-pressed="true">Immersive 3D</button></div>
  <button class="tile hero" id="bTrain"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><span><b>Training room</b><small>Lessons, drills and your plan</small></span></button>
  <div class="tiles">
   <button class="tile" data-open="m-play"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Players</b><small>Friends and computer players</small></button>
@@ -1326,7 +1335,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
   <div class="studio-controls" id="studioControls">
    <nav class="studio-nav" aria-label="Customization sections"><button type="button" data-studio-jump="studioWorlds" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table style</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
    <section class="studio-section" id="studioWorlds"><h3>Choose your world</h3><p>A different place to sit, play, and explore. Rotate the table, move closer, and look around.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
-   <section class="studio-section" id="studioThemes"><div class="scene-view-option"><label for="sceneView">Your seat at the table</label><select id="sceneView"><option value="cinematic">Cinematic 3D</option><option value="classic">Classic overhead</option></select><p id="sceneViewNote">A sculpted table, raised rail and dimensional casino equipment.</p></div><h3>Signature collections</h3><p>Choose a signature look, then make it your own. Artwork is inspiration; the live preview reflects your selected materials.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
+   <section class="studio-section" id="studioThemes"><div class="scene-view-option"><label for="sceneView">Table view</label><select id="sceneView"><option value="classic">Original 2D</option><option value="cinematic">Immersive 3D</option></select><p id="sceneViewNote">Play at the 3D table. Drag to rotate, pinch to zoom, and keep playing from any angle.</p></div><h3>Signature collections</h3><p>Choose a signature look, then make it your own. Artwork is inspiration; the live preview reflects your selected materials.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
    <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
     <div class="studio-fields"><label class="studio-field">Felt texture<select data-studio="texture"><option value="baize">Casino baize</option><option value="velvet">Velvet</option><option value="linen">Woven linen</option><option value="diamond">Diamond quilt</option><option value="topography">Contour lines</option><option value="hex">Cyber grid</option><option value="marble">Marble veins</option></select></label>
@@ -1395,6 +1404,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 </div></div>
 <div class="modal" id="m-rules"><div class="sheet"><h2>House rules</h2><div id="rulesBody"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-set"><div class="sheet"><h2>Settings</h2>
+ <label class="opt">Table view<select id="oTableView"><option value="classic">Original 2D</option><option value="cinematic">Immersive 3D</option></select></label>
  <label class="opt">Table<select id="oTable"></select></label>
  <div class="sub" id="customBox" hidden>
   <label class="opt">Decks in the shoe<select id="cDecks"><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
@@ -1475,7 +1485,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · d4ced2febde0';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · befe77e08cff';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -4050,7 +4060,7 @@ function studioPreset(key){const world=P.set.look.world;P.set.look={...studioThe
 function studioWorldPreset(key){
  const world=STUDIO_WORLDS.find(w=>w[0]===key);if(!world)return;
  P.set.look=studioNormalize({...P.set.look,...world[4],world:key,theme:'custom'});
- P.set.tableView='cinematic';applyLook();drawSwatches();save();layout();
+ applyLook();drawSwatches();save();layout();
 }
 function studioRoundCue(){
  const L=P.set.look;if(!L.reaction||L.lighting==='off'||L.intensity===0||reduced||!$('#home').hidden||!$('#train').hidden||!$('#studioAura').animate)return;
@@ -4097,8 +4107,12 @@ function sceneSync(){
 }
 function sceneApply(){
  const on=P.set.tableView!=='classic',host=$('#tableScene');
- P.set.tableView=on?'cinematic':'classic';DE.classList.toggle('cinematic',on);$('#sceneView').value=P.set.tableView;host.hidden=!on;sceneMove();
- if(!on){sceneApply.ticket=(sceneApply.ticket||0)+1;sceneApply.pending=false;sceneExplore(false);window.QC21Scene?.destroy();DE.classList.remove('scene3d');sceneSync.last='';return}
+ P.set.tableView=on?'cinematic':'classic';DE.classList.toggle('cinematic',on);
+ for(const id of ['sceneView','oTableView'])$('#'+id).value=P.set.tableView;
+ $$('[data-table-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tableView===P.set.tableView)));
+ host.hidden=!on;sceneMove();
+ if(!on){sceneApply.ticket=(sceneApply.ticket||0)+1;sceneApply.pending=false;sceneExplore(false);window.QC21Scene?.destroy();DE.classList.remove('scene3d');$('#sceneViewNote').textContent='The original overhead table, with the familiar cards, chips and controls.';sceneSync.last='';return}
+ $('#sceneViewNote').textContent=host.dataset.scene==='fallback'?'Your browser is using the lightweight table view. All game controls are available.':'Play at the 3D table. Drag to rotate, pinch to zoom, and keep playing from any angle.';
  if(!window.QC21Scene)return;
  if(!sceneApply.pending&&host.dataset.scene!=='ready'){
   sceneApply.pending=true;const ticket=sceneApply.ticket=(sceneApply.ticket||0)+1;
@@ -4152,7 +4166,9 @@ document.addEventListener('keydown',e=>{
  else return;
  e.preventDefault();e.stopImmediatePropagation();
 },true);
-$('#sceneView').onchange=e=>{P.set.tableView=e.target.value;sceneApply();save();layout();ui()};
+function setTableView(value){P.set.tableView=value==='classic'?'classic':'cinematic';sceneApply();save();layout();ui()}
+for(const id of ['sceneView','oTableView'])$('#'+id).onchange=e=>setTableView(e.target.value);
+$$('[data-table-view]').forEach(button=>button.onclick=()=>{setTableView(button.dataset.tableView);if(button.closest('#m-menu')){$('#m-menu').classList.remove('open');$('#bMenu').focus()}});
 document.addEventListener('DOMContentLoaded',sceneApply,{once:true});
 new MutationObserver(sceneMove).observe($('#m-look'),{attributes:true,attributeFilter:['class']});
 $('#tableScene').addEventListener('qc21scene',sceneMove);
