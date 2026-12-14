@@ -533,3 +533,10 @@ Only the prepared-shoe and settled-payout reload calls now receive timeout=75000
 The prior fe7097 side cases committed after 91.345 seconds (desktop) and 100.271 seconds (phone), despite immediate HTTP 200. Current run 49416872854 / 0cd0c64 desktop sides confirms the same pattern: all 21 initial wager assertions pass; the 75-second navigation allowance expires, then the document commits after 89.273 seconds, with DOMContentLoaded/load about 75ms later and no application or failed-request errors. These are measured navigation limits, not failed payment assertions.
 
 Only prepared-shoe reload now allows 150 seconds for commit. Settled-payout reload remains at 75 seconds. Every active-session, real-WebGL, asset, saved-wager and payout assertion and the whole-case deadlines are unchanged. No speculative render workaround or runtime change is added. Current successful round/tablet cases can contribute to the final matching-runtime receipt; only the remaining incomplete scopes need another completed pass. The commit-delay cause remains unestablished, and no device performance claim is made.
+
+
+## 2026-12-14T23:27:47Z — CHIP-001 preserve the final settled-hand reload gate
+
+The 0cd0c64 phone round completes Split, both Doubles, all four images, the exact $10,100 bankroll and single journal entry, and Next hand without a second payment. Its payout capture stage runs from 337.974s to 474.249s (136.275s), leaving only 5.27 seconds when settled-payout reload begins at 474.730s. The whole-case deadline then expires; 29 assertions passed with zero assertion/application errors. This partial run does not count as a complete round pass.
+
+The workflow now gives round scopes the same bounded 600-second internal/630-second outer allowance, 11-minute step and 20-minute job as spot scopes. No script, assertion, fixture, image, input or runtime code changes. Other scope budgets remain unchanged. Existing successful matching-runtime cases are retained; the final post-settlement reload check must still complete before acceptance.
