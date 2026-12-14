@@ -462,3 +462,12 @@ The first implementation is preserved remotely at fa7502f59e7d47fda54077babce17b
 ## 2026-12-14T22:17:57Z — CHIP-001 type clarity and atlas compositing
 
 The first actual source-canvas face review showed the small DOLLARS label crowding the enlarged denomination, so that redundant word is removed. A bounded local native-canvas attempt to generate the first atlas was killed by the host; this is not evidence of browser failure. Review identified approximately 17,000 repeated one-pixel source draw calls in the original atlas path. The revised path samples each side band into one small raster, composites a wallet/single chip once per denomination, then reuses those tiles for stacks. This preserves matching inserts and inventory proportions while avoiding repeated source snapshots. Syntax passes; browser evidence is still pending in draft PR #34. No performance claim is made until measured.
+
+
+## 2026-12-14T22:21:52Z — CHIP-001 first browser findings and correction
+
+Focused candidate 205cfde / run 49407061467 exposed missing computed --qc-chip-sheet despite visible new face previews. The missing computed value is consistent with an oversized CSS variable (the reviewed native PNG encodes to about 2.58 million data-URL characters); artwork now uses local object URLs with explicit revocation on bounded cache eviction. Face URLs use the same short form. Pixel designs are unchanged. The wrapped-edge source context opts into repeated-readback mode to address the Canvas2D warning actually emitted in these reports.
+
+The first 3D harness attempted to use the table-target helper to click Home Play, causing it to wait for a scene that starts only after Home closes. Startup now uses the ordinary visible Home control before requiring ready WebGL. Screenshot capture retains live animations with the existing reduced-motion preference and settled-frame waits; no DOM is hidden or altered. The art assertions now verify actual image loading and content hashes, not randomized object-URL identities. Earlier attempts remain failures, not acceptance.
+
+Independent intrinsic-art review completed one optimized atlas in 888ms on the available native canvas runtime and inspected 44px chips. Those are host artwork measurements, not browser/device performance claims. Actual full-table and gameplay checks are rerun on this correction before publication. Current public release remains dcf074d7548a.

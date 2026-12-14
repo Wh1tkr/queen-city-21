@@ -11,8 +11,20 @@
   function keep(cache, key, create, limit) {
     if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
     const value = create(); cache.set(key, value);
-    while (cache.size > limit) cache.delete(cache.keys().next().value);
+    while (cache.size > limit) {
+      const oldest = cache.keys().next().value, retired = cache.get(oldest);
+      if (typeof retired === 'string' && retired.startsWith('blob:')) URL.revokeObjectURL(retired);
+      cache.delete(oldest);
+    }
     return value;
+  }
+  function imageURL(c) {
+    // Large inline PNG values can exceed a browser's CSS custom-property limit.
+    // A local object URL keeps CSS small; bounded cache eviction releases it.
+    const data = atob(c.toDataURL('image/png').split(',')[1]);
+    const bytes = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i++) bytes[i] = data.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
   }
   function options(value, input = {}) {
     const d = DEN.includes(+value) ? +value : 1;
@@ -121,7 +133,7 @@
   function edgeCanvas(value, input) {
     const o = options(value, input), key = keyOf(o);
     return keep(edges, key, () => {
-      const c = canvas(1024, 128), x = c.getContext('2d'), p = palette(o);
+      const c = canvas(1024, 128), x = c.getContext('2d', { willReadFrequently: true }), p = palette(o);
       x.fillStyle = p.base; x.fillRect(0, 0, 1024, 128);
       for (const s of segments(o)) for (let wrap = -1; wrap <= 1; wrap++) {
         x.fillStyle = s.color; x.fillRect((s.center / TAU + wrap - s.width / TAU / 2) * 1024, 0, s.width / TAU * 1024, 128);
@@ -190,17 +202,17 @@
         x.drawImage(faceCanvas(d, o), 7, front + pitch - 1, 178, 39);
         x.restore();
       }
-      return c.toDataURL('image/png');
+      return imageURL(c);
     }, 2);
   }
   function faceURL(value, input) {
     const o = options(value, input), key = keyOf(o);
-    return keep(previews, key, () => faceCanvas(value, o).toDataURL('image/png'), 12);
+    return keep(previews, key, () => imageURL(faceCanvas(value, o)), 12);
   }
   let lastLook = '';
   function apply(elements, look = {}) {
     const k = [look.chipStyle, look.chipEdge, ...DEN.map(d => look.chipColors?.[d] || COLORS[DEN.indexOf(d)])].join('|');
-    // Color sliders do not retain unbounded canvases or data URLs. Both the table
+    // Color sliders do not retain unbounded canvases or object URLs. Both the table
     // and the independent Maker container receive the same current artwork.
     for (const el of elements.filter(Boolean)) {
       if (el.dataset.chipArtKey === k) continue;

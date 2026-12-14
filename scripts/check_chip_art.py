@@ -30,19 +30,33 @@ GAME = """() => ({bank:__bj.P.bank,bets:{...__bj.bets},phase:__bj.phase,pos:__bj
     hands:__bj.hands.map(h=>({cards:h.cards.map(c=>c.r+c.s),bet:h.bet,done:h.done})),
     dealer:__bj.dealer.cards.map(c=>c.r+c.s),
     history:JSON.parse(localStorage.getItem('qc21-history-v1')||'[]')})"""
-SURFACES = r"""() => {
+SURFACES = r"""async () => {
     const paths={wallet:'#rack .chip',wagers:'#seats .cx:not(.cchange)',
         dealer:'.tray-lanes>i',bankroll:'.bank-stack i',
         preview:'#studioDemo .studio-chip',samples:'#studioChipColors .studio-chip'};
-    const surfaces={};
+    const surfaces={},images=new Map();
     for(const [name,selector] of Object.entries(paths))surfaces[name]=[...document.querySelectorAll(selector)].map(el=>{
         const r=el.getBoundingClientRect(),pseudo=name==='wagers'?'::after':name==='dealer'?'::before':null;
         const background=getComputedStyle(el,pseudo).backgroundImage;
+        const urls=[...background.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1])
+            .filter(url=>url.startsWith('blob:'+location.origin+'/'));
+        urls.forEach(url=>images.set(url,null));
         return {classes:el.className,denomination:el.dataset.v||el.className.match(/(?:^|\s)c(\d+)(?:\s|$)/)?.[1],
             width:r.width,height:r.height,aria:el.getAttribute('aria-label'),disabled:el.disabled||false,
-            sharedArt:background.includes('data:image/'),backgroundLength:background.length,
+            sharedArt:urls.length>0,artURLs:urls,backgroundLength:background.length,
             backgroundPrefix:background.slice(0,70),count:el.dataset.count??null,stackRow:el.dataset.n??null};
     });
+    for(const url of images.keys()){
+        const image=new Image();image.src=url;
+        try{await image.decode();images.set(url,{loaded:image.naturalWidth>0&&image.naturalHeight>0,
+            width:image.naturalWidth,height:image.naturalHeight});}
+        catch(error){images.set(url,{loaded:false,error:String(error)});}
+    }
+    for(const items of Object.values(surfaces))for(const item of items){
+        item.artImages=item.artURLs.map(url=>images.get(url));
+        item.decodedArt=item.artImages.length>0&&item.artImages.every(image=>image.loaded);
+        delete item.artURLs;
+    }
     return {surfaces,collection:__bj.P.set.look.chipStyle,edge:__bj.P.set.look.chipEdge,
         colors:{...__bj.P.set.look.chipColors},
         documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
@@ -103,6 +117,11 @@ class ChipCheck:
 
     def tap(self, selector):
         from test_table import table_tap
+        # The scene is deliberately lazy while Home is open. Waiting for 3D
+        # before pressing Take a seat would prevent that first real UI action.
+        if selector == "#hPlay":
+            target = self.page.locator(selector)
+            return self.step("activate " + selector, target.tap if self.profile["mobile"] else target.click)
         return self.step("activate " + selector, lambda: table_tap(self.page, selector, self.profile["mobile"]))
 
     def ready(self):
@@ -141,10 +160,36 @@ class ChipCheck:
         self.page.wait_for_function("([key,value])=>__bj.P.set.look[key]===value", arg=[key, value])
 
     def atlas_hash(self):
-        css = self.page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--qc-chip-sheet').trim()")
+        details = self.page.evaluate(r"""() => {
+            const root=document.documentElement,preview=document.querySelector('#studioDemo');
+            const css=getComputedStyle(root).getPropertyValue('--qc-chip-sheet').trim();
+            const url=css.match(/^url\(["']?([^"')]+)["']?\)$/)?.[1]||'';
+            return {computed:css.length,inline:root.style.getPropertyValue('--qc-chip-sheet').length,
+                previewComputed:getComputedStyle(preview).getPropertyValue('--qc-chip-sheet').length,
+                previewInline:preview.style.getPropertyValue('--qc-chip-sheet').length,
+                previewMatches:getComputedStyle(preview).getPropertyValue('--qc-chip-sheet').trim()===css,
+                installed:root.dataset.chipArt,face:getComputedStyle(root).getPropertyValue('--qc-face-25').length,
+                url,localBlob:url.startsWith('blob:'+location.origin+'/')};
+        }""")
+        if self.args.baseline and not details["url"]:
+            return None
+        url = details.pop("url")
         if not self.args.baseline:
-            self.check("shared chip art is installed", "data:image/" in css, {"length": len(css)})
-        return hashlib.sha256(css.encode()).hexdigest()
+            self.check("shared chip atlas uses a local blob image", details["localBlob"], details)
+            self.check("table and Maker receive matching atlas", details["previewMatches"], details)
+        data = self.page.evaluate("""async url => {
+            const image=new Image();image.src=url;await image.decode();
+            const response=await fetch(url);if(!response.ok)throw Error('Atlas fetch failed');
+            const bytes=new Uint8Array(await response.arrayBuffer());let binary='';
+            for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+            return {width:image.naturalWidth,height:image.naturalHeight,
+                type:response.headers.get('content-type'),bytes:bytes.length,data:btoa(binary)};
+        }""", url)
+        digest = hashlib.sha256(base64.b64decode(data.pop("data"))).hexdigest()
+        self.check("actual atlas image decodes at full sprite resolution",
+                   data["width"] == 1152 and data["height"] == 1344 and data["bytes"] > 0, data)
+        self.report.setdefault("atlas_assets", {})[digest] = data
+        return digest
 
     def capture(self, name, maker=False, dragging=False):
         self.settle()
@@ -160,8 +205,10 @@ class ChipCheck:
             row["geometry_violations"] = geometry_violations(row, self.profile["mobile"])
             self.report["geometry_violations"].extend({"image": name, **v} for v in row["geometry_violations"])
         filename = name + ".png"
+        # Capture the live compositor. Fast-forwarding CSS animations can fire
+        # game transition callbacks while Playwright is waiting for a frame.
         png = self.step("capture " + name, lambda: self.page.screenshot(
-            path=self.output / filename, full_page=True, animations="allow" if dragging else "disabled", timeout=20000))
+            path=self.output / filename, full_page=True, animations="allow", timeout=20000))
         row.update(file=filename, sha256=hashlib.sha256(png).hexdigest(),
                    capture_kind="Unmodified full page with actual table and UI")
         if self.args.view == "cinematic" and not maker:
@@ -223,7 +270,7 @@ class ChipCheck:
             if not self.args.baseline:
                 for surface in ("wallet", "wagers", "dealer", "bankroll", "preview", "samples"):
                     self.check("shared artwork reaches " + surface,
-                               bool(inventory[surface]) and all(v["sharedArt"] for v in inventory[surface]),
+                               bool(inventory[surface]) and all(v["sharedArt"] and v["decodedArt"] for v in inventory[surface]),
                                [{k: v for k, v in item.items() if k != "backgroundPrefix"} for item in inventory[surface]])
             self.clear()
         if not self.args.baseline:
