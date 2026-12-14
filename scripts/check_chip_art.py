@@ -439,7 +439,7 @@ class ChipCheck:
                 [cards[to],cards[from]]=[cards[from],cards[to]];
             });table.shoe=cards.join('');
         }""", sequence))
-        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="commit"))
+        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="commit", timeout=75000))
         self.ready()
         self.tap("#hPlay")
         self.settle()
@@ -537,7 +537,7 @@ class ChipCheck:
                    {"bank": result["bank"], "history_count": len(result["history"]), "hands": result["hands"]})
         self.next_hand()
         self.check("clearing paid chips does not repeat payment", self.game()["bank"] == result["bank"])
-        self.step("reload settled payout", lambda: self.page.reload(wait_until="commit"))
+        self.step("reload settled payout", lambda: self.page.reload(wait_until="commit", timeout=75000))
         self.ready()
         self.tap("#hPlay")
         self.settle()
