@@ -47,3 +47,8 @@ The game’s renderer and build fingerprint changed between these builds. Native
 This failure does not certify a native distribution of `a1724de36e19`. The planned World publication is a selective update of static web assets on `gh-pages`; it does not distribute a new native application or modify the native server. Web publication must be assessed against its own final-source rendering, gameplay, recovery, touch, packaging and visual checks, with this native failure kept explicit.
 
 Native follow-up should trace the request and response through document commitment before choosing a correction. The present evidence is sufficient to distinguish successful loopback startup and response delivery from successful app launch, but it does not justify changing timeouts or applying a speculative server/navigation fix.
+
+
+## Later run, separate from the unresolved failure
+
+The [f702 native run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49182464959), on review commit `54dc95cb8ad67cd59107100092a0dbabe2b659a8`, passed build, 118 asset/extension checks, launch, the quiet-wager/Live Activity XCTest and Activity-log verification. The single XCTest passed in 111.688 seconds with zero failures; artifact `16705127478` was 16,377,931 bytes. This is a later successful run of unchanged native sources, not a diagnosis or correction of the earlier `a172` document-load failure. The follow-up remains open.

@@ -432,7 +432,8 @@
     const selected=button.classList.contains('tgt'),hot=focus||button.classList.contains('hov');
     const trim=cleanColor(state.look?.trim,'#ecd28e');
     const compactAmount=worldIndex===0;
-    const key=[button.dataset.k,amount,selected,hot,trim,compactAmount].join('/');
+    const insetCaption=compactAmount&&width<=height*1.12&&!document.documentElement.classList.contains('land')&&['ll','tri'].includes(button.dataset.k);
+    const key=[button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
     if(key===item.key)return;
     item.key=key;
     x.clearRect(0,0,384,448);
@@ -451,15 +452,17 @@
       circle(156,'#0005',13);circle(156,accent,selected||hot?10:5);
       if(selected||hot)circle(139,accent,3);
       const label={ll:'Lucky Lucky',main:'Main',bu:'Buster',tri:'TriLux'}[button.dataset.k];
-      const text=(s,y,size,w,color)=>{
+      const text=(s,y,size,w,color,center=192)=>{
         x.save();x.translate(0,y);x.scale(1,amount?1.08:1.23);
         x.font='800 '+size+'px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
-        x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,192,0,w);
-        x.fillStyle=color;x.fillText(s,192,0,w);x.restore();
+        x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,center,0,w);
+        x.fillStyle=color;x.fillText(s,center,0,w);x.restore();
       };
       if(amount){
         // Keep the Casino amount above the wallet at its lower seated angle.
-        if(compactAmount)text(label+' '+amount,306,59,364,accent);
+        // In portrait, move the two outer captions inward without changing
+        // their circles or hit targets. Keep the text stroke inside its map.
+        if(compactAmount)text(label+' '+amount,306,59,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
         else{
           text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
           text(amount,411,68,364,accent);

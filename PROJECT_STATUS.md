@@ -1,51 +1,64 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T00:02:30Z (UTC)
-**Completed release:** SAVE-001 — reliable saves and deliberate input, live\
-**Active feature:** WORLD-001 — Grand Casino room, material and lighting implementation\
-**Implementation owner:** ChatGPT — WORLD-001\
-**Implementation branch:** `codex/world-realism`, based on verified main `c6a35a1`; renderer, casino room module, material assets, visual checks and packaging\
-**Last completed release review:** [merged PR #29](https://github.com/Wh1tkr/queen-city-21/pull/29), reviewed commit `9ab7983cafb09bca6810424e2989ac129281231c`; main merge `ee0a92778a25c53782f169f782bb7e7e9a92e9db`
-**WORLD-001 implementation claim:** 2026-12-13T22:30:21Z\
-**Latest update:** 2026-12-14T00:02:30Z
+**Status snapshot:** 2026-12-14T00:25:36Z (UTC)\
+**Current public release:** SAVE-001, build `9b5837a270ee`; public branch `ed2ca64b704b455cbea0f26792d1bb0b29055f77`\
+**Active feature:** WORLD-001 — Grand Casino pilot; browser acceptance complete, web publication next\
+**Owner:** ChatGPT, implementation branch `codex/world-realism`\
+**Claim started:** 2026-12-13T22:30:21Z; latest update above\
+**Review:** [PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30), current local candidate `1bff6179f6ae`; preceding review commit `54dc95cb8ad67cd59107100092a0dbabe2b659a8` contains `f70212767521`
 
-This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before changing ownership or continuing work. Update this file when the facts change.
+This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. The source branch, main merge, Pages deployment and observed public build are separate states.
 
-## Current priority
+## Current priority and publication state
 
-### Active WORLD-001 work
+The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and then required a browser check before publication. The current release is one Grand Casino pilot. **The world update is not live yet.** Main remains `17b5dc6c33e000690714736c3b0eba9525f1c05d`; the public branch above remains on SAVE-001.
 
-The owner requested that work continue and updates be published, then explicitly moved accounts to last and selected photorealistic environments first. The first implementation release is a Grand Casino pilot. The previous source review did not implement or deploy a graphics change.
+### What the pilot changes
 
-**Current candidate:** build `f70212767521`, [draft PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30). The room now includes modeled joinery, stone surrounds, a bar, seating, a ceiling and furniture contact shading, with six locally bundled scanned material maps. Desktop framing is lower and wider so the room is visible. A separate portrait camera trial selected pitch 0.53 to show the counter while preserving more playing space than the 0.45 alternative. The accepted geometry reduction preserves the room layout and furniture, reducing actual seated desktop triangles from 354,722 to 222,370 and draw calls from 236 to 224. Desktop, phone and Maker renders were inspected; an initial bottle-label intersection was corrected before acceptance. This is a geometry cost reduction, not a measured hardware frame-rate gain. The other five worlds keep their existing design.
+- A modeled salon with walnut joinery, stone surrounds, windows, bar, shaped stools, lounge furniture, ceiling detail and furniture contact shading.
+- Six locally bundled scanned material maps, with source/license/hash records. The actual renderer supplies the Maker preview.
+- Lower, wider Casino desktop framing and a separately checked portrait camera. The other five worlds keep their current design.
+- Stationary-room reflections, excluding live cards/chips, and corrected graphics recovery. Context loss releases old GPU callbacks while preserving CPU scene data; restoration regenerates lighting and shadow targets.
+- Raised, combined occupied Casino bet captions so wallet chips do not cover their amounts. Betting circles, chips, hit targets and other worlds' caption layout are unchanged.
 
-**Publication gate added by the owner:** run the candidate in the browser and check it before pushing it live. `gh-pages` remains on the SAVE-001 release until the interactive walkthrough and candidate validation complete. Current work is a pilot toward more believable environments, not a claim of finished photorealism.
+This is a more detailed pilot toward believable environments, not finished photorealism. The skyline is still visibly stylized. Long Lucky Lucky payouts become small and condensed in split layouts. In the accepted phone split image, the initial L remains present but has only about one native pixel of left clearance. These are remaining readability/layout limitations, not claims of comfortable text at every size.
 
-Completed so far: baseline and corrected-candidate WebGL captures at four viewport sizes, Node save/session checks (30 passed), offline dependency check in Chromium, native resource configuration review and idempotent build stamping. An initial candidate rendered lit surfaces black despite clean WebGL error status. A targeted GPU readback traced invalid radiance to direct scene-atlas reflection capture with the floor/support geometry. Six-face cube capture followed by PMREM filtering produced finite results and replaced that path. The discarded black candidate is not approved. Screenshot luminance now guards this failure in the Chromium CI capture step. The interactive cloud browser has WebGL disabled; a complete fallback hand passed there and is not counted as 3D evidence. Final-source real-WebGL interaction/lifecycle/context-recovery checks are running separately in Chromium. Initial candidate session CI passed 13/13 in both WebKit and Chromium. Broader WebKit, native launch, final-source CI and publication remain pending. See [the review record](docs/WORLD_001_REVIEW.md) for evidence and limits.
+### Browser evidence
 
-The active-hand whole-page capture timeout also reproduces on the pre-change baseline. Native WebGL-canvas readback produced valid images with unchanged gameplay; the focused lifecycle smoke now uses that explicitly labeled image path, while fresh full-page viewport captures remain separate. A per-world camera-reset test now compares Grove against its own seated anchor, retaining the original thresholds and all gameplay/reachability assertions. [Session handoff follow-up](docs/session-handoff-followup.md) records the existing double-passive condition plus a newly observed missing-game-instance error; neither is claimed fixed. Three initial shared-game timing errors remain unexplained; a later candidate passed both sit-out cases and failed only the previously recorded coach-note and Ready cash-snapshot assertions. No publication is claimed while final checks are incomplete.
+Actual 3D checks use isolated Chromium 158 with ANGLE/SwiftShader and mouse or trusted touch input. They are real WebGL checks at simulated viewport sizes, not physical Windows/phone/tablet GPU certification. An interactive cloud-browser fallback hand also passed, but is explicitly excluded from 3D evidence.
 
-The preceding runtime passed actual mouse wagering/dealing, visible camera controls, left/right/rear views, and a 13-change sequence across every world with unchanged active cards and bankroll. A resource-identity audit explained two bounded cold-to-warm texture allocations and verified disposal of previous rooms' floor textures. Measured returns now warm those resources once and still require exact count equality. The `e739884a764b` walkthrough reached the context-recovery failure described below. Packaging and stamp idempotence also pass for the new `a1724de36e19` source. Earlier `5847f66` CI passed core 37/37, WebKit session 13/13 and native build/launch/wager/Live Activity; Chromium session had one unexplained post-takeover settlement timeout. Its render step was skipped, while the preceding runtime-identical run completed it. No session code or assertions have been changed to hide these results.
-
-**Browser findings before publication:** `e739884a764b` passed actual wager/deal, warmed world returns (44/44 textures), two 2D/3D remounts (42/42), exact active-round reload, split settlement and table clearing at $950, and a stopped idle renderer. It exposed two blockers: the lower Casino camera partly hid the occupied Main amount behind the wallet, and graphics restoration deleted old-context GPU handles. A bounded trace confirmed the restored scene was ready, lit and pixel-identical, but old PMREM targets and later world/destroy cleanup produced GL1282. The candidate now places occupied Casino captions on one visible row and disposes old GPU callbacks during context loss while retaining the reusable CPU scene. Final uninstrumented browser acceptance is pending; these defects are not described as fixed until that passes. Phone orientation and trusted touch remain pending. On preceding `ee9c2234`/`e739`, both session browsers passed13/13 and desktop/phone render CI passed; worlds retained only the three documented baseline failure methods. See [graphics recovery evidence](docs/WORLD_001_RECOVERY.md).
-
-**Latest completed acceptance:** `a1724de36e19` passed uninstrumented context restoration, pixel-identical before/after images, clean post-restoration Grove/Casino changes and destruction/remount, and preservation of bank/phase/look. Its phone run passed the complete focused lifecycle, exact split settlement at $950, landscape/Sideways/portrait restoration, idle rendering and a single trusted touch wager ($1,000 → $975, exactly one $25 Main bet). Source hashes stayed unchanged and all page/console/GL/asset error lists were empty. The all-four-bet image exposed one remaining Lucky Lucky caption overlap. `f70212767521` changes only that Casino text row from y342 to y306 plus the build stamp; its first actual all-four Casino image passed two independent visual reviews. Remaining final checks are long payout/split captions and active-card context recovery. Packaging and two-pass stamp idempotence pass for `f702`.
-
-Current `a172` CI passed core37/37, both13-test session groups and actual desktop/phone render capture. Worlds retains the three documented baseline failure methods; shared is still pending. Native build and all118 asset checks passed, but the simulator's loopback document load timed out before the game opened; wager/Live Activity checks were skipped. [Native launch follow-up](docs/native-launch-followup.md) records the exact evidence and unknown cause. No native distribution is approved from that run. The planned publication is the separately validated web asset release; `gh-pages` has not moved.
-
-
-| Work | Owner and scope |
+| Check | Confirmed result and version |
 | --- | --- |
-| Integration, materials and lighting | ChatGPT lead: `table-scene.js`, `index.html`, selected room material assets and credits |
-| Grand Casino architecture and furnishings | Coordinated room builder: new `casino-room.js`; no game-state or DOM writes |
-| Matched renders and focused validation | Coordinated visual reviewer: capture tooling and render/gameplay checks; baseline pinned to `c6a35a1` |
-| Offline/native/build resources | Coordinated packaging reviewer: build fingerprints, service worker, iOS resources and existing dependency checks |
+| Initial matched rendering | Baseline and corrected candidate at laptop, wide desktop, phone and tablet sizes; actual orbit/Maker views inspected |
+| Final room geometry | Desktop/phone/Maker renders accepted; desktop scene reduced from 354,722 to 222,370 triangles and 236 to 224 calls **within the new pilot**. This is not an FPS claim or a reduction relative to the simpler public room |
+| Mouse play, camera and worlds | Wager/deal, visible camera controls, left/right/rear views, and 13 world changes preserving the active cards and bankroll |
+| Lifecycle and settlement | Warmed texture returns 44/44, two remounts 42/42, exact active-hand reload, split settlement/clearing at $950 and idle rendering; desktop `e739`, complete phone `a172` |
+| Corrected graphics recovery | `a172`: uninstrumented loss/restore with pixel-identical images, clean GL/console/page/asset lists, clean Grove/Casino changes and 2D/3D destruction/remount; bank/phase/look preserved |
+| Phone orientation and touch | `a172`: landscape, Sideways, explicit portrait restoration; one trusted touch creates exactly one $25 Main wager, bank $1,000 → $975, side bets zero |
+| Final occupied desktop captions | `f702`: four actual wagers, Casino/Grove/Casino cache transition, large side payouts and occupied split views inspected; no chip/card/wallet occlusion |
+| Active-card graphics recovery | `f702`: actual $22,400 bank, exact normalized cards/wagers/bank, four card labels, model count and selected look preserved; clean GL/console status |
+| Final phone normal/caching | `1bff`: full names/amounts fit; actual touch wagers and $900 bank survive portrait/landscape/portrait and Grove/Casino changes. Returned portrait pixels are identical, with no errors |
+| Final phone large payouts/split | `1bff`: actual touch stakes, exact $22,400 payout bank and $21,400 after split/first Stand; all names/amounts remain present and unoccluded. Final split side text is very small and the first L has minimal edge clearance. Source unchanged; no GL/console/page/HTTP/request errors |
 
-Preserve the table, camera controls, custom appearances, gameplay, bankroll and original 2D mode. Build convincing room geometry, coherent material scale, grounded furniture and lighting. Compare actual WebGL renders at the same camera and viewport before publication. Software rendering and viewport simulation do not establish physical-device frame rates. The other five worlds remain queued until the pilot is reviewed; do not substitute the earlier held procedural draft.
+The `f702` runtime moved the Casino caption row from y342 to y306 relative to the checked `a172` recovery/phone implementation. Accepted build `1bff6179f6ae` additionally fits the two outer occupied Casino captions inward in portrait: Lucky Lucky center 220/maxWidth 320, TriLux center 164/maxWidth 320 within their 384 px texture. Font, vertical position, Main/Buster and desktop captions are preserved; the cache includes the portrait fitting flag. Both changes include build stamping. The final room module is unchanged. Source hashes remained fixed during the completed runs. The initial black-reflection candidate, the old-context cleanup failure, and the first partly obscured Lucky Lucky row were rejected and corrected before publication.
 
-The owner asked for a detailed plan and **one priority at a time**, then authorized starting the save-reliability fix. That release is now merged, deployed and verified against the served runtime files. The owner has explicitly reprioritized photorealistic environments first, and moved account continuity to the bottom of the roadmap. The new hosted-table-code and world-realism requests remain explicit requirements in the desktop and world phases below.
+See [the review](docs/WORLD_001_REVIEW.md), [graphics recovery evidence](docs/WORLD_001_RECOVERY.md) and [geometry review](docs/WORLD_001_GEOMETRY.md). A whole-page capture timeout also reproduced on the baseline. The focused helper therefore exports explicitly labeled native canvas pixels during paint; visible controls and state/error assertions remain real, while separate CI retains fresh whole-page captures. Readback time is not a device FPS measurement.
 
-The confirmed defect: in an isolated browser test, an older tab's settings write rolled a newer $1,050 bankroll back to $1,025 after two $25 wins, while history still contained both wins. These were test hands, not the owner's personal play statistics.
+### CI and open limitations
+
+The complete [f702 web CI run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49182464955) passed core 37/37, both 13-test session groups, actual desktop/phone render capture, 30 Node tests and 7 Worker API tests. Worlds passed 24/27 and shared passed 18/20: overall WebKit 92/97, with the five documented failed methods (Christmas navigation, TriLux reachability, rotated Maker projection, coach-note and Ready cash snapshot). Worlds/shared reported zero unittest errors; the shared log additionally contains six cancelled Playwright route callbacks and disposed-request-context traces, so the log is not described as clean. No failing assertion was removed. These full-suite checks predate only the portrait-specific caption inset in `1bff`; its affected views passed the focused checks recorded in [the acceptance receipt](docs/WORLD_001_ACCEPTANCE.json).
+
+The `f702` native job passed build, all 118 assets/extension checks, launch, the quiet-wager/Live Activity XCTest and Activity-log verification. The earlier `a172` native run built successfully but failed its simulator loopback document launch, skipping subsequent checks. A later success does not explain that failure; [native launch follow-up](docs/native-launch-followup.md) remains open. This pilot publishes web assets and does not distribute or certify a new native app build.
+
+[Session handoff follow-up](docs/session-handoff-followup.md) also remains open: an intermittent double-passive condition is confirmed in released-main and candidate CI; later missing-game-instance and settlement-wait failures have no established earlier match. Three initial shared-game timing failures remain unexplained. Subsequent passes do not explain or fix those observations. Session code and tests are unchanged by this world update.
+
+The final phone payout fixture required a separate completed run. Earlier attempts timed out at 45 seconds, once waiting for full load and later at DOMContentLoaded. They are not counted as passes and are distinct from the baseline-matched screenshot stall. The completed fresh run received its local HTML response promptly, then committed navigation about 33.45 seconds later; its cause remains unproven. The fixture preserves the complete shoe and intentionally restores $700 cash from $2,000 funds with $1,300 staged bets. These observations do not establish physical-device load times.
+
+**Next action:** merge the reviewed source, publish the prepared 13-path web release with a fresh expected branch head, and verify public bytes. Browser acceptance is complete, with the explicit limits above. Accounts remain last. Hosted-table code relocation remains the next desktop phase; it is not implemented in this pilot.
+
+## Previous release: SAVE-001
+
+The confirmed defect was an older tab's settings write rolling a newer $1,050 test bankroll back to $1,025 after two $25 wins while history retained both wins. SAVE-001 was merged, deployed and checked against served runtime bytes. The following records describe that prior release.
 
 ### SAVE-001 scope and ownership
 
@@ -111,7 +124,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Next action:** review the current renderer and establish a photorealistic Grand Casino pilot, with matched before/after real-WebGL renders and mobile performance checks before publication. Accounts are deferred to last.
+**Current next action:** follow the WORLD-001 publication gate above. The SAVE-001 implementation is already live; its separate reliability follow-ups remain open.
 
 ### Broader findings carried into follow-up work
 
@@ -140,7 +153,7 @@ Testing applies to each release. Phase 6 is not a reason to postpone verificatio
 
 - **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
 - **DESKTOP-001 — camera reachability:** fix the confirmed pre-existing camera/layout case that places the TriLux target beyond the viewport, and check other betting targets across supported layouts.
-- **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign; no improved visual result is claimed yet.
+- **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. The Grand Casino pilot has actual render evidence above; it is not a completed six-world redesign.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
