@@ -269,3 +269,11 @@ These commits carry no detailed body text, so this table is drawn from PR titles
 - The two held drafts in PROJECT_STATUS.md (`d16a08c`, `5666595`) are not present on GitHub. They exist only on the machine that made them.
 
 **Next action:** unchanged; see PROJECT_STATUS.md. From now on, every Claude change appends an entry here, following AGENTS.md "Leave a usable handoff".
+
+## 2026-12-14T04:46:00Z — WORLD-001 Christmas lighting follow-up claimed
+
+Owner: ChatGPT; branch `codex/christmas-world-lighting`, base `d855400dbf8c5e3f43d9701d7fce1ac7cc8ef498`. Fresh main/gh-pages refs and the empty open-PR list were checked before claiming. The owner requested a correction to Christmas lights that look out of place in the 3D worlds.
+
+Source inspection identifies the screen-attached DOM strand remaining visible in the ready 3D Christmas Lodge, which already contains physical tree bulbs. Intended change: hide that overlay in ready 3D, retain physical Lodge lights and their existing setting, and preserve the Original 2D and lightweight fallback strand. Other worlds already suppress the overlay. Intended runtime files are `table-scene.css` and generated `index.html`; focused test coverage and shared documentation accompany them. No new animation, account work or broader room redesign is claimed. A review helper owns the test file; one validation helper owns the isolated browser runtime.
+
+Actual browser acceptance is pending. The connected-browser extension is unavailable in this originating context; the live cloud browser reaches only the lightweight fallback and is not counted as 3D evidence. An isolated real-WebGL test browser is being prepared. The existing live build `1bff6179f6ae` and release `df1db9473751ebae8695d46309d2626b53799508` are unchanged.
