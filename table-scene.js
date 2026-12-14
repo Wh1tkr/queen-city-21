@@ -153,17 +153,34 @@
     }
     geo.addGroup(0,indices.length,0);
     for(const sign of [1,-1]){
-      const start=indices.length,center=positions.length/3;
-      positions.push(0,sign*half,0);normals.push(0,sign,0);uvs.push(.5,.5);
-      for(let i=0;i<=segments;i++){
-        const angle=i/segments*Math.PI*2,sin=Math.sin(angle),cos=Math.cos(angle);
-        positions.push(sin*radius*.968,sign*half,cos*radius*.968);
-        normals.push(0,sign,0);uvs.push(.5+.5*cos,.5+.5*sin*sign);
-      }
-      for(let i=0;i<segments;i++){
-        const a=center+1+i,b=a+1;
-        if(sign===1)indices.push(center,a,b);else indices.push(center,b,a);
-      }
+      const start=indices.length;
+      const ring=(fraction,orientation)=>{
+        const first=positions.length/3;
+        for(let i=0;i<=segments;i++){
+          const angle=i/segments*Math.PI*2,sin=Math.sin(angle),cos=Math.cos(angle);
+          positions.push(sin*radius*.968*fraction,sign*half,cos*radius*.968*fraction);
+          normals.push(0,sign,0);uvs.push(.5+.5*cos*fraction,.5+.5*sin*fraction*orientation);
+        }
+        return first;
+      };
+      const disc=(fraction,orientation)=>{
+        const center=positions.length/3;
+        positions.push(0,sign*half,0);normals.push(0,sign,0);uvs.push(.5,.5);
+        const edge=ring(fraction,orientation);
+        for(let i=0;i<segments;i++){
+          if(sign===1)indices.push(center,edge+i,edge+i+1);
+          else indices.push(center,edge+i+1,edge+i);
+        }
+      };
+      if(sign===-1){
+        // Inserts pass straight through the chip, including asymmetric wide
+        // pairs. Keep their angular mapping on both shoulders; only the inner
+        // printed label changes orientation so its underside is readable.
+        // The UV seam follows the shared artwork's circular inlay border.
+        const inlay=160/256,inner=ring(inlay,1),outer=ring(1,1);
+        for(let i=0;i<segments;i++)indices.push(inner+i,inner+i+1,outer+i,inner+i+1,outer+i+1,outer+i);
+        disc(inlay,-1);
+      }else disc(1,1);
       geo.addGroup(start,indices.length-start,sign===1?1:2);
     }
     geo.setIndex(indices);
