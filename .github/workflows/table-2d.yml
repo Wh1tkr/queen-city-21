@@ -54,7 +54,7 @@ jobs:
           retention-days: 7
 
   table-2d-candidate:
-    name: Original 2D acceptance (${{ matrix.browser }}, ${{ matrix.profile }})
+    name: Original 2D acceptance (${{ matrix.browser }}, ${{ matrix.case || matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 13
     strategy:
@@ -62,6 +62,7 @@ jobs:
       matrix:
         include:
           - {browser: chromium, profile: desktop, presets: all}
+          - {browser: chromium, profile: laptop, presets: representative}
           - {browser: chromium, profile: phone, presets: all}
           - {browser: chromium, profile: small-phone, presets: representative}
           - {browser: chromium, profile: short-phone, presets: representative}
@@ -70,7 +71,8 @@ jobs:
           - {browser: chromium, profile: small-landscape, presets: representative}
           - {browser: chromium, profile: tablet, presets: representative}
           - {browser: chromium, profile: wide, presets: representative}
-          - {browser: webkit, profile: phone, presets: all}
+          - {browser: webkit, profile: phone, presets: all, scope: designs, case: phone-designs}
+          - {browser: webkit, profile: phone, presets: representative, scope: all, case: phone-gameplay}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -89,16 +91,17 @@ jobs:
           --browser ${{ matrix.browser }}
           --profile ${{ matrix.profile }}
           --presets ${{ matrix.presets }}
+          --scope ${{ matrix.scope || 'all' }}
           --acceptance
           --label candidate
           --timeout 300
-          --output "${{ runner.temp }}/table-2d-${{ matrix.browser }}-${{ matrix.profile }}"
+          --output "${{ runner.temp }}/table-2d-${{ matrix.browser }}-${{ matrix.case || matrix.profile }}"
       - name: Save candidate images and progress
         if: always()
         timeout-minutes: 2
         uses: actions/upload-artifact@v4
         with:
-          name: table-2d-${{ matrix.browser }}-${{ matrix.profile }}
-          path: ${{ runner.temp }}/table-2d-${{ matrix.browser }}-${{ matrix.profile }}/
+          name: table-2d-${{ matrix.browser }}-${{ matrix.case || matrix.profile }}
+          path: ${{ runner.temp }}/table-2d-${{ matrix.browser }}-${{ matrix.case || matrix.profile }}/
           if-no-files-found: warn
           retention-days: 7

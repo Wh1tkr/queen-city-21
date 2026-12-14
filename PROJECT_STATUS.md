@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T05:26:00Z (UTC)\
+**Status snapshot:** 2026-12-14T05:33:00Z (UTC)\
 **Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
 **Active feature:** TABLE-2D-001 — comprehensive phone and desktop 2D layout improvement\
 **Current owner:** ChatGPT on `codex/2d-table-layout`\
@@ -27,6 +27,10 @@ Baseline checkpoint: all 12 `STUDIO_THEMES` designs share the current layout. So
 Candidate checkpoint, [draft PR #33](https://github.com/Wh1tkr/queen-city-21/pull/33): both baseline jobs in [run 49218730612](https://github.com/Wh1tkr/queen-city-21/actions/runs/49218730612) passed, producing 48 full-page images across every design and both phases. Their desktop/phone ZIP digests are `26881c8e9603978e06bcf2cc8923d156b510a3e1088542c159b5f893f96ca8e2` and `9e84260a9b49c9a03860f5c355ed848ba2259a6be6f8e5e884e59f2060a06959`. The first implementation uses a dedicated classic-only stylesheet, native-pixel table coordinates, bounded desktop composition, readable wager labels, a consistent wager/turn header, responsive action controls and per-hand card fitting. Short and rotated layouts retain dealer animation anchors. New CSS is wired into the build fingerprint, offline cache and native resource copy/checks.
 
 Ten independent candidate jobs now cover Chromium desktop/phone plus narrow, short, safe-inset, landscape, small-landscape, tablet and wide sizes, and WebKit phone. They exercise real wagers, splits, hit/stand, long hands, large payouts, game-table presets and opponents. Candidate visual acceptance and these actual browser results are still pending; static checks alone are not approval to publish. The live build remains unchanged.
+
+First candidate `60f2497` / build `545f25fb0913` is **not accepted**. [Run 49219425424](https://github.com/Wh1tkr/queen-city-21/actions/runs/49219425424) produced useful actual-browser images but stopped at a harness omission: the fixture retained completed hands and the helper failed to tap the real Next hand control. Independent visual/geometry review also found genuine layout issues: compressed dealer tracks overlapping hands on small/safe/tablet screens, Christmas landscape controls placed below the viewport, split amount/label collisions, and a stale badge position. Desktop's 26 images had zero reported geometry violations; this does not cancel the other failures.
+
+The next candidate reserves the real height of card rows, keeps Christmas controls in the correct grid area, aligns the main amount with its chip stack, refreshes split fitting, and positions transient notices within a reserved clear-felt area. Short laptop/tablet decoration is reduced before shrinking cards. The harness now follows Next hand, strengthens portrait hand separation and native-badge checks, adds the 1366×768 laptop and Home/Training navigation, and splits the slower WebKit design/play checks into independent bounded jobs. No assertion was removed. Candidate acceptance remains pending; publication is still held.
 
 The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before both the first Grand Casino pilot and this Christmas lighting correction were published.
 

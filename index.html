@@ -1163,9 +1163,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: fc64c53914c853e7 -->
+<!-- Scene assets: 8cdbd2364a9f74a7 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
-<link rel="stylesheet" href="table-2d.css?v=6cd43fb4bc1a12e5">
+<link rel="stylesheet" href="table-2d.css?v=5e188a86fd4f7e94">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1480,7 +1480,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 545f25fb0913';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 40c7e435a761';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1618,7 +1618,7 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
   CWB=Math.min(CWB,Math.max(44,(handSpace-112-(oo?65:0))/3.56));
  }
  DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
- requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4);fitClassicSpace();fitClassicHands();alignAmt();markActive()})}
+ requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4);fitClassicHands();fitClassicSpace();fitClassicHands();alignAmt();markActive();if($('#toast').classList.contains('show'))placeToast($('#toast'))})}
 function fitClassicSpace(){
  if(DE.classList.contains('cinematic')||$('#app').hidden||LAND)return;
  const table=$('#table');
@@ -1949,9 +1949,17 @@ function trays(){const n=shoeSize(),left=n-pos;$('#shoe .pile').style.setPropert
  const cEl=$('#count');cEl.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcInt();cEl.innerHTML=`RC ${rc>0?'+':''}${rc}${LAND?'<br>':' · '}TC ${sgI(tc)}`;cEl.title='Running count and true count'}const hc=$('#hcount');hc.classList.toggle('on',!!P.set.count&&!P.set.quiz);if(P.set.count&&!P.set.quiz){const tc=tcNow();hc.innerHTML=`RC ${rc>0?'+':''}${rc}<br>TC ${sg(tc)}`}}
 function msg(t,sub,ms){const m=$('#msg');m.innerHTML='';const h=document.createElement('span');h.textContent=t;m.append(h);const ts=String(t);m.classList.toggle('good',/^(You win|You won|Blackjack|Dealer busts|Even money|Lucky Lucky:|Buster:)/.test(ts));m.classList.toggle('bj',/^Blackjack!/.test(ts));m.classList.toggle('bad',/^(You lose|You lost|Dealer has blackjack|Too many)/.test(ts));if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}m.classList.add('show');clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(()=>m.classList.remove('show'),ms||T(1700))}
 const hideMsg=()=>$('#msg').classList.remove('show');
-/* tips sit just under the dealer's hand, never over it: the upcard is what the tip is about */
-function placeToast(e){e.style.top='';try{if(DE.classList.contains('cinematic')||ROT||$('#home').hidden===false||!$('#train').hidden)return;const r=$('#dhand').getBoundingClientRect();if(r.height>0)e.style.top=(r.bottom/U+(P.set.totals?20:10)).toFixed(0)+'px'}catch(x){}}
-function toast(t,kind=''){const e=$('#toast');e.dataset.kind=kind;e.textContent=t;placeToast(e);e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),kind==='coach'?6500:3400)}
+/* Notices use the clear felt between the hands and follow responsive relayouts. */
+function placeToast(e){e.style.top='';e.style.left='';e.style.maxWidth='';try{
+ if(DE.classList.contains('cinematic')||$('#home').hidden===false||!$('#train').hidden)return;
+ const mid=$('#table .mid');if(!mid.clientWidth)return;
+ e.style.maxWidth=Math.max(90,Math.min(560,mid.clientWidth-16))+'px';
+ const needed=Math.ceil(e.offsetHeight+12)+'px',changed=DE.style.getPropertyValue('--2d-notice-height')!==needed;
+ DE.style.setProperty('--2d-notice-height',needed);
+ const point=ctr(mid);e.style.left=point[0].toFixed(1)+'px';e.style.top=point[1].toFixed(1)+'px';
+ if(changed&&e.classList.contains('show'))requestAnimationFrame(layout);
+ }catch(x){}}
+function toast(t,kind=''){const e=$('#toast');e.dataset.kind=kind;e.textContent=t;e.classList.add('show');placeToast(e);clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('show');if(!DE.classList.contains('cinematic'))layout()},kind==='coach'?6500:3400)}
 /* Inventory is counted in cents. The first two pockets hold loose change and half dollars. */
 const chipValues=[1,50,...DEN.map(d=>d*100)];
 const openingFloat=()=>[100,40,32,33,29,31,17,14];
@@ -2104,7 +2112,7 @@ function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main'
  if(phase==='betting'&&NET.readyMe){$('#tgtTxt').innerHTML=`<b>${esc(NET.status||'Waiting for the other players')}${/…$/.test(NET.status||'')?'':'…'}</b>`;return}
  if(phase==='betting'&&NET.host&&NET.ready.size){const r=PLS.filter(p=>p.kind==='net'&&!p.gone&&NET.ready.has(p.id)).map(p=>p.name);if(r.length){$('#tgtTxt').innerHTML=`<b>${esc(andJoin(r))} ${r.length>1?'are':'is'} ready.</b> Place your bet and tap Deal, or tap Sit out.`;return}}
  $('#tgtTxt').innerHTML=[SH.daily&&!SH.daily.done?`Daily shoe: hand ${SH.hands+1} of ${DAILY_N}`:'',target==='main'?'':`${BK[target]} limit ${fm(cap(target))}`,betTip().replace(/^ · /,'')].filter(Boolean).join(' · ')}
-function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length);fitClassicHands()}
+function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length);fitClassicHands();if(!DE.classList.contains('cinematic'))requestAnimationFrame(layout)}
 const RES={win:['Win','win'],bj:['Blackjack','win'],even:['Even money','win'],push:['Push','push'],lose:['Lose','lose'],bust:['Bust','lose']};
 function updSeat(h){const s=h.seat,t=s.querySelector('.tot');t.textContent=h.cards.length?totTxt(h.cards,!h.fromSplit):'';t.classList.toggle('v',!!h.cards.length);
  const lost=h.settled&&h.pay===0,won=h.settled?Math.max(0,h.pay-h.bet):0;spot(s,lost?0:h.bet,won,h.stake);s.classList.toggle('dead',lost);

@@ -14,13 +14,14 @@ import sys
 import time
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 from capture_world import local_route, source_hashes
 
 
 PROFILES = {
     "desktop": {"width": 1440, "height": 900, "mobile": False, "dpr": 1},
+    "laptop": {"width": 1366, "height": 768, "mobile": False, "dpr": 1},
     "phone": {"width": 390, "height": 844, "mobile": True, "dpr": 2},
     "small-phone": {"width": 320, "height": 568, "mobile": True, "dpr": 2},
     "short-phone": {"width": 390, "height": 667, "mobile": True, "dpr": 2},
@@ -82,12 +83,13 @@ GEOMETRY = """() => {
                 right:Math.max(...cards.map(r=>r.right)),bottom:Math.max(...cards.map(r=>r.bottom))}:null};
     });
     const parts={};
-    for(const selector of ['#app','#table','.dz','#dhand','#srow','#seats','#rack','footer','#tableNav','#oL','#oR']){
+    for(const selector of ['#app','#table','.dz','#dhand','.mid','#srow','#seats','#rack','footer','#tableNav','#oL','#oR']){
         const el=document.querySelector(selector);if(visible(el))parts[selector]=rect(el);
     }
     return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
         document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},
         classes:document.documentElement.className,controls,labels,parts,handGroups,
+        toast:document.querySelector('#toast.show')?{text:document.querySelector('#toast').textContent,...rect(document.querySelector('#toast'))}:null,
         cards:[...document.querySelectorAll('#dhand .card,#seats .card,.opp .card')].filter(visible)
             .map(el=>({label:el.getAttribute('aria-label'),...rect(el)}))};
 }"""
@@ -126,6 +128,13 @@ def geometry_violations(row, mobile):
             if second["text"] and any(overlaps(a, b) for a in first["lines"] for b in second["lines"]):
                 violations.append({"kind": "labels-overlap", "first": first["text"], "second": second["text"]})
     groups = [hand for hand in g["handGroups"] if hand["bounds"]]
+    if "land" not in g["classes"].split():
+        dealer = next((hand for hand in groups if hand["owner"] == "dealer"), None)
+        if dealer:
+            for hand in groups:
+                if hand["owner"] != "dealer" and dealer["bounds"]["bottom"] + 6 > hand["bounds"]["y"]:
+                    violations.append({"kind": "dealer-row-clearance", "dealer": dealer, "hand": hand,
+                                       "clearance": hand["bounds"]["y"] - dealer["bounds"]["bottom"]})
     for i, hand in enumerate(groups):
         r = hand["bounds"]
         if r["x"] < -1 or r["y"] < -1 or r["right"] > width + 1 or r["bottom"] > height + 1:
@@ -136,6 +145,16 @@ def geometry_violations(row, mobile):
         for other in groups[i + 1:]:
             if overlaps(r, other["bounds"]):
                 violations.append({"kind": "hands-overlap", "first": hand, "second": other})
+    toast = g.get("toast")
+    if toast:
+        if toast["x"] < -1 or toast["y"] < -1 or toast["right"] > width + 1 or toast["bottom"] > height + 1:
+            violations.append({"kind": "native-toast-outside-viewport", "toast": toast})
+        for hand in groups:
+            if overlaps(toast, hand["bounds"]):
+                violations.append({"kind": "native-toast-covers-cards", "toast": toast, "hand": hand})
+        for control in g["controls"]:
+            if overlaps(toast, control):
+                violations.append({"kind": "native-toast-covers-control", "toast": toast, "control": control})
     if g["document"]["width"] > width + 1:
         violations.append({"kind": "horizontal-document-overflow", "document": g["document"]})
     return violations
@@ -159,7 +178,8 @@ class Capture:
         self.report = {
             "label": args.label, "profile": args.profile, "viewport": self.profile,
             "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
-            "mode": "candidate acceptance" if args.acceptance else "baseline observation", "checkout": checkout_info(self.root),
+            "mode": ("candidate design checks" if args.scope == "designs" else "candidate acceptance") if args.acceptance else "baseline observation",
+            "scenario": args.scope, "checkout": checkout_info(self.root),
             "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "steps": [], "images": [], "page_errors": [], "console": [],
             "failed_local_responses": [], "blocked_external_requests": [], "geometry_violations": [],
@@ -220,14 +240,26 @@ class Capture:
             "key => __bj.P.set.look.theme===key && !document.querySelector('#m-look').classList.contains('open')", arg=key))
         self.classic()
 
-    def capture(self, name):
+    def capture(self, name, wait_toast=True):
         self.classic()
+        if wait_toast:
+            try:
+                self.step("wait for native toast before " + name, lambda: self.page.wait_for_function(
+                    "!document.querySelector('#toast')?.classList.contains('show')", timeout=8000))
+            except PlaywrightTimeoutError:
+                # Leave the real overlay intact and make this capture limitation
+                # explicit. Never alter the DOM or styles to manufacture a clear image.
+                self.report["steps"][-1]["status"] = "timed_out"
+                self.report.setdefault("transient_wait_warnings", []).append(name)
+                self.save()
         self.step("settle " + name, lambda: self.page.evaluate("""async () => {
             await document.fonts.ready;
             await Promise.all([...document.images].filter(img=>!img.complete).map(img=>img.decode().catch(()=>{})));
             await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
         }"""))
         row = {"name": name, "state": self.step("state " + name, lambda: self.page.evaluate(STATE))}
+        row["toast_visible"] = self.step("record native toast " + name, lambda: self.page.locator("#toast").evaluate(
+            "el=>el.classList.contains('show')"))
         row["geometry"] = self.step("geometry " + name, lambda: self.page.evaluate(GEOMETRY))
         self.report["images"].append(row)
         filename = self.args.label + "-" + self.args.profile + "-" + name + ".png"
@@ -272,12 +304,57 @@ class Capture:
             "__bj.bets.main===25 && __bj.P.bank===975"))
         self.stage_shoe(['8S', '9D', '8H', '7C', '2S', '3D', '4H', '5C', 'TS'])
         self.deal()
+        if self.args.acceptance:
+            self.step("require first native hand badge", lambda: self.page.wait_for_function(
+                "document.querySelector('#toast.show')?.textContent.includes('First hand')", timeout=3000))
+            row = self.capture("native-first-hand-badge", wait_toast=False)
+            self.check("native first-hand badge captured before expiry", row["toast_visible"], row["geometry"].get("toast"))
+
+    def surface_capture(self, name, selector):
+        row = self.capture(name)
+        controls = self.step("measure " + name + " navigation", lambda: self.page.locator(selector).evaluate_all("""els=>
+            els.filter(el=>el.getClientRects().length).map(el=>{
+                const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                return {selector:el.id?'#'+el.id:el.textContent.trim(),x:r.x,y:r.y,width:r.width,height:r.height,
+                    inside:r.x>=-1&&r.y>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
+                    reachable:hit===el||el.contains(hit)};
+            })"""))
+        row["surface_controls"] = controls
+        self.check(name + " has navigation controls", bool(controls), controls)
+        for control in controls:
+            if not control["inside"] or not control["reachable"]:
+                self.report["geometry_violations"].append({"image": row["screenshot"], "kind": "surface-control-unreachable", "control": control})
+        self.save()
+
+    def home_and_training(self):
+        before = self.step("record home state", lambda: self.page.evaluate(STATE))
+        self.surface_capture("home", "#hPlay,#hStudio,#hTrain")
+        self.tap("#hTrain")
+        self.step("wait for Training", lambda: self.page.wait_for_function(
+            "!document.querySelector('#train').hidden && document.querySelector('#home').hidden"))
+        self.surface_capture("training", "#tBack,#tTabs button")
+        self.tap("#tBack")
+        self.step("wait for table after Training", lambda: self.page.wait_for_function(
+            "document.querySelector('#train').hidden && !document.querySelector('#app').hidden"))
+        after = self.step("record returned table state", lambda: self.page.evaluate(STATE))
+        self.check("Home and Training preserve the game", after == before, after)
 
     def wait_turn(self, predicate="true"):
         self.step("wait for player decision " + predicate, lambda: self.page.wait_for_function(
             "__bj.phase==='player' && !__bj.busy && (" + predicate + ")"))
 
     def wait_betting(self):
+        # keep:true intentionally preserves the settled cards. Continue through
+        # its actual visible Next hand control instead of waiting forever for
+        # an automatic collection the user's selected setting does not allow.
+        self.step("wait for settlement or betting", lambda: self.page.wait_for_function("""() =>
+            (__bj.phase==='betting'&&!__bj.busy)||
+            (__bj.phase==='done'&&!document.querySelector('#nextHand').hidden)
+        """, timeout=20000))
+        if self.step("read Next hand availability", lambda: self.page.locator("#nextHand").is_visible()):
+            count = len([row for row in self.report["images"] if row["name"].startswith("held-result-")]) + 1
+            self.capture("held-result-" + str(count))
+            self.tap("#nextHand")
         self.step("wait for completed settlement", lambda: self.page.wait_for_function(
             "__bj.phase==='betting' && !__bj.busy", timeout=20000))
 
@@ -466,7 +543,10 @@ class Capture:
             self.step("open checkout", lambda: self.page.goto("http://table.test", wait_until="domcontentloaded"))
             self.step("wait for game ownership", lambda: self.page.wait_for_function(
                 "!!window.__bj && window.QC21Session?.state==='active'"))
-            self.tap("#hPlay")
+            if self.args.acceptance and not p["mobile"]:
+                self.home_and_training()
+            else:
+                self.tap("#hPlay")
             self.maker()
             presets = self.step("inventory visible 2D design presets", lambda: self.page.locator(
                 "[data-studio-preset]:visible").evaluate_all(
@@ -492,7 +572,7 @@ class Capture:
                 row = self.capture(preset["key"] + "-active")
                 for key in ("bank", "bets", "phase", "pos", "hands", "dealer", "history", "table", "mode"):
                     assert row["state"][key] == hand[key], f"Changing design altered {key}"
-            if self.args.acceptance:
+            if self.args.acceptance and self.args.scope != "designs":
                 self.acceptance()
             assert not self.report["page_errors"], self.report["page_errors"]
             assert not self.report["console"], self.report["console"]
@@ -506,6 +586,19 @@ class Capture:
                 })
             self.report["passed"] = True
             self.save()
+        except Exception:
+            if hasattr(self, "page") and not self.page.is_closed():
+                try:
+                    self.report["failure_state"] = self.step("record failure state", lambda: self.page.evaluate(STATE))
+                    self.report["failure_geometry"] = self.step("record failure geometry", lambda: self.page.evaluate(GEOMETRY))
+                    filename = self.args.label + "-" + self.args.profile + "-failure.png"
+                    png = self.step("capture failure page", lambda: self.page.screenshot(
+                        path=self.output / filename, full_page=True, animations="disabled", timeout=5000))
+                    self.report["failure_screenshot"] = {"file": filename, "sha256": hashlib.sha256(png).hexdigest()}
+                except Exception as error:
+                    self.report["failure_capture_error"] = str(error)
+                self.save()
+            raise
         finally:
             self.step("close context", context.close)
 
@@ -519,6 +612,8 @@ def main():
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--acceptance", action="store_true", help="Require geometry gates and complete actual gameplay/stress checks")
     parser.add_argument("--presets", choices=("all", "representative"), default="all")
+    parser.add_argument("--scope", choices=("all", "designs"), default="all",
+                        help="Designs keeps all selected preset/geometry checks; all also runs the full gameplay sequence")
     parser.add_argument("--timeout", type=int, default=240, help="Whole-process deadline, including browser shutdown")
     args = parser.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))

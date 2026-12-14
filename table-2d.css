@@ -15,6 +15,7 @@ html:not(.cinematic) #app {
   --2d-chip-size: 54px;
   --2d-land-controls: 238px;
   --2d-lights-height: 0px;
+  --2d-message-height: 42px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,6 +27,10 @@ html:not(.cinematic) #app {
 html:not(.cinematic).xmas #app {
   --strand-height: 30px;
   --2d-lights-height: var(--strand-height);
+}
+
+html:not(.cinematic):has(#toast.show) #app {
+  --2d-message-height: max(42px, var(--2d-notice-height, 42px));
 }
 
 html:not(.cinematic) #app > .holiday-lights {
@@ -173,7 +178,7 @@ html:not(.cinematic) #app > #table {
     calc(var(--il) + var(--bw) + 16px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(42px, 1fr) auto auto;
+  grid-template-rows: max-content minmax(var(--2d-message-height), 1fr) max-content max-content;
   row-gap: 8px;
   overflow-x: hidden;
   overflow-y: auto;
@@ -259,7 +264,7 @@ html:not(.cinematic)[data-g=bet] #app #table .hand:has(> .cards:empty) {
 html:not(.cinematic) #app #table .mid {
   position: relative;
   align-self: stretch;
-  min-height: 42px;
+  min-height: var(--2d-message-height);
   z-index: 1;
 }
 
@@ -450,7 +455,8 @@ html:not(.cinematic) #app #seats .sinfo {
 html:not(.cinematic) #app #seats .sinfo::before { inset: -8px; }
 
 html:not(.cinematic) #app #seats .amt {
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   min-height: 20px;
   margin: 0;
   font: 600 14px/1.35 Inter, system-ui, sans-serif;
@@ -496,7 +502,7 @@ html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .bets { padding-bottom: 0; }
 
 html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb {
   position: absolute;
-  bottom: 23px;
+  bottom: 12px;
   transform: translateX(-50%);
 }
 
@@ -718,6 +724,16 @@ html:not(.cinematic) #app #roundResult strong { font-size: 28px; }
 html:not(.cinematic) #app #roundResult small { font-size: 12px; line-height: 1.4; }
 html:not(.cinematic) #app #msg { font-size: 18px; }
 
+/* The existing live notice is centered in the reserved felt message row.
+   Its size is measured by the game before cards are fitted to the table. */
+html:not(.cinematic) #toast {
+  padding: 6px 10px;
+  font: 600 13px/1.35 Inter, system-ui, sans-serif;
+  transform: translate(-50%, calc(-50% - 8px));
+}
+html:not(.cinematic) #toast.show { transform: translate(-50%, -50%); }
+html:not(.cinematic).land #toast { padding: 5px 8px; font-size: 12px; }
+
 /* Other players use the same card fan and remain outside the owner's hands. */
 html:not(.cinematic) #app .oside {
   gap: 12px;
@@ -882,7 +898,7 @@ html:not(.cinematic).shortm:not(.land) #app > #table { row-gap: 4px; padding-top
 html:not(.cinematic).shortm:not(.land) #app #table .tray { --cw: 45px; width: 43px; top: calc(var(--it) + var(--2d-header-height) + var(--bw) + 6px); }
 html:not(.cinematic).shortm:not(.land) #app #table .equipment-captions { margin-bottom: 5px; font-size: 10px; min-height: 13px; }
 html:not(.cinematic).shortm:not(.land) #app #table .dz > .hand { margin-bottom: 17px; }
-html:not(.cinematic).shortm:not(.land) #app #table .mid { min-height: 24px; }
+html:not(.cinematic).shortm:not(.land) #app #table .mid { min-height: var(--2d-message-height); }
 html:not(.cinematic).shortm:not(.land) #app #table .table-imprint { max-height: 66px; }
 html:not(.cinematic).shortm:not(.land) #app #seats .hand { margin-bottom: 16px; }
 html:not(.cinematic).shortm:not(.land) #app #seats .bets { padding-top: 22px; padding-bottom: 18px; }
@@ -899,6 +915,35 @@ html:not(.cinematic).shortm:not(.land) #app #g-bet .row .btn { min-height: 44px;
 html:not(.cinematic).shortm:not(.land) #app #g-bet .row #bDeal,
 html:not(.cinematic).shortm:not(.land) #app #g-bet .row #bBuy { min-height: 44px; }
 html:not(.cinematic).shortm:not(.land) #app #roundResult strong { font-size: 21px; }
+
+@media (max-height: 620px) and (max-width: 650px) {
+  html:not(.cinematic).shortm:not(.land) #app { --2d-tray-width: 130px; }
+  html:not(.cinematic).shortm:not(.land) #app > #table { row-gap: 2px; }
+  html:not(.cinematic).shortm:not(.land) #app #table .equipment-captions { margin-bottom: 3px; }
+}
+
+/* A laptop or landscape tablet keeps full-size cards by reducing equipment
+   and spacing first; it still uses the bottom action bar. */
+@media (min-width: 700px) and (max-height: 820px) {
+  html:not(.cinematic):not(.land) #app {
+    --2d-header-height: 48px;
+    --2d-tray-width: 220px;
+    --2d-main-size: 64px;
+    --2d-side-size: 48px;
+    --2d-chip-size: 48px;
+  }
+  html:not(.cinematic):not(.land) #app > #table { row-gap: 6px; padding-bottom: 5px; }
+  html:not(.cinematic):not(.land) #app #table .equipment-captions { margin-bottom: 8px; }
+  html:not(.cinematic):not(.land) #app #table .dz > .hand,
+  html:not(.cinematic):not(.land) #app #seats .hand { margin-bottom: 18px; }
+  html:not(.cinematic):not(.land) #app #seats .bets { padding-top: 22px; padding-bottom: 18px; }
+  html:not(.cinematic):not(.land) #app #seats > .seat { padding-block: 4px 2px; }
+  html:not(.cinematic):not(.land) #app #seats .spot { --cs: 36px; }
+  html:not(.cinematic):not(.land) #app #seats .sb { --cs: 29px; }
+  html:not(.cinematic):not(.land) #app #table > .rack { margin-top: 9px; gap: 10px; }
+  html:not(.cinematic):not(.land) #app > footer { margin-top: 0; }
+  html:not(.cinematic):not(.land) #app footer .money b { font-size: 22px; }
+}
 
 /* A genuinely short landscape screen has a compact control rail. The dealer
    and player use separate columns of felt instead of a squeezed portrait stack. */
@@ -940,7 +985,7 @@ html:not(.cinematic).land #app > #table {
   height: 100%;
   padding: calc(var(--it) + var(--2d-lights-height) + var(--2d-header-height) + var(--bw) + 5px) 8px calc(var(--ib) + var(--bw) + 7px) calc(var(--il) + var(--bw) + 10px);
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: max-content minmax(var(--2d-message-height), 1fr) max-content;
   gap: 4px 14px;
   --cw: var(--cwb);
 }
@@ -959,9 +1004,9 @@ html:not(.cinematic).land #app #table .tray { visibility: hidden; }
 html:not(.cinematic).land #app #table .equipment-captions { font-size: 10px; min-height: 13px; margin-bottom: 8px; padding: 0; gap: 4px; }
 html:not(.cinematic).land #app #table .equipment-captions #tcode { font-size: 9px; }
 html:not(.cinematic).land #app #table .dz > .hand { margin-bottom: 17px; }
-html:not(.cinematic).land #app #table .mid { grid-area: 1 / 1; align-self: end; min-height: 40px; height: 46px; margin-top: 8px; }
+html:not(.cinematic).land #app #table .mid { grid-area: 2 / 1; align-self: stretch; min-height: var(--2d-message-height); height: auto; margin: 0; }
 html:not(.cinematic).land #app #table .table-imprint { width: 96%; height: 100%; max-height: 54px; opacity: .6; }
-html:not(.cinematic).land #app #srow { grid-area: 1 / 2; align-self: center; display: block; }
+html:not(.cinematic).land #app #srow { grid-area: 1 / 2 / 3 / 3; align-self: center; display: block; }
 html:not(.cinematic).land #app #srow > #seats { --cw: var(--cwb); }
 html:not(.cinematic).land #app #seats > .seat { padding: 3px 0; gap: 2px; }
 html:not(.cinematic).land #app #seats .hand { margin-bottom: 17px; }
@@ -972,10 +1017,11 @@ html:not(.cinematic).land #app #seats .spot::before,
 html:not(.cinematic).land #app #seats .sb .lab { font-size: 10.5px; }
 html:not(.cinematic).land #app #seats .sa { font-size: 10.5px; }
 html:not(.cinematic).land #app #seats .amt { font-size: 12px; min-height: 16px; }
-html:not(.cinematic).land #app #table > .rack { grid-area: 2 / 1 / auto / -1; gap: 9px; padding: 2px 0; margin: 6px 0 0; }
+html:not(.cinematic).land #app #table > .rack { grid-area: 3 / 1 / auto / -1; gap: 9px; padding: 2px 0; margin: 6px 0 0; }
 
 html:not(.cinematic).land #app > footer {
   position: absolute;
+  grid-area: 1 / 1;
   top: calc(var(--it) + var(--2d-lights-height) + var(--2d-header-height) + var(--bw) + 4px);
   right: calc(var(--ir) + var(--bw) + 10px);
   bottom: calc(var(--ib) + var(--bw) + 7px);
