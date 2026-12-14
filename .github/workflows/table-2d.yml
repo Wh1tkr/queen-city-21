@@ -1,0 +1,54 @@
+name: Original 2D layout evidence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  table-2d-baseline:
+    name: Original 2D baseline (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+      - name: Check out the pinned 2D baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 7da4446557f6d815e9793669c6ebf38d594cf39d
+          path: .ci-baselines/table-2d
+      - name: Capture every Original 2D baseline design
+        timeout-minutes: 5
+        run: >-
+          timeout --signal=TERM --kill-after=10s 270s
+          python scripts/check_table_2d.py
+          --root .ci-baselines/table-2d
+          --profile ${{ matrix.profile }}
+          --label baseline
+          --timeout 240
+          --output "${{ runner.temp }}/table-2d-baseline-${{ matrix.profile }}"
+      - name: Save baseline images and progress
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-2d-baseline-${{ matrix.profile }}
+          path: ${{ runner.temp }}/table-2d-baseline-${{ matrix.profile }}/
+          if-no-files-found: warn
+          retention-days: 7

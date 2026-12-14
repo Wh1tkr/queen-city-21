@@ -1,10 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T05:13:16Z (UTC)\
+**Status snapshot:** 2026-12-14T05:20:25Z (UTC)\
 **Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
-**Active feature:** WORLD-001 — lighting correction live; broader realism remains\
-**Current owner:** ChatGPT; correction complete on `codex/christmas-world-lighting`\
-**Claim started:** 2026-12-14T04:46:00Z; latest verified publication below\
+**Active feature:** TABLE-2D-001 — comprehensive phone and desktop 2D layout improvement\
+**Current owner:** ChatGPT on `codex/2d-table-layout`\
+**Claim started:** 2026-12-14T05:17:30Z; prior verified publication below\
 **Review:** [merged PR #32](https://github.com/Wh1tkr/queen-city-21/pull/32), reviewed runtime source `dfaeb28d917adebb0b837d1f3dbd63730ad1b0d6`\
 **Main merge:** `7b488b76b911f1376e95bab9a32c398573cb070f`\
 **Release branch commit:** `3ca90893f706eb68808c6e051bd1caba72f84e2e`\
@@ -13,6 +13,16 @@
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. The source branch, main merge, Pages deployment and observed public build are separate states.
 
 ## Current priority and publication state
+
+### Active claim: TABLE-2D-001
+
+The owner now prioritizes reviewing every 2D table on phone and computer and making substantial improvements to sizing and layout, with full implementation/publication approval. This supersedes the next-world priority for the current release. ChatGPT claimed `codex/2d-table-layout` from freshly verified main `7da4446557f6d815e9793669c6ebf38d594cf39d`; no open PRs were present. The current live release is unchanged.
+
+Scope: inventory every 2D design and game-table preset; inspect actual phone/desktop views; improve responsive table composition, card and chip sizing, betting targets, hand spacing, menus/status, action controls and narrow/short-screen behavior. Preserve rules, payouts, saved state, the new Christmas fix, 3D/fallback behavior and user designs. Review active/split hands as well as empty tables. Accounts remain last.
+
+Ownership: lead owns `index.html` layout integration and shared handoffs; a layout contributor owns the dedicated 2D styling; a browser contributor owns focused visual/regression tooling and its CI; a packaging contributor owns new dependency caching/stamping/native resource updates and source audit. Intended supporting files include `table-2d.css`, `sw.js`, `scripts/stamp_build.py`, relevant tests/workflows and iOS resource declarations if the dedicated stylesheet is used. Runtime edits start only after this claim. Actual browser acceptance and publication remain required.
+
+Baseline checkpoint: all 12 `STUDIO_THEMES` designs share the current layout. Source inspection and a live cloud-browser desktop view confirm that classic root scaling selects the short-landscape rail on an ordinary desktop, enlarging its controls. A separate bounded GitHub Actions workflow now captures every design at 1440×900 and 390×844 in betting and active-hand states from pinned baseline `7da4446`. The harness passed static syntax/inventory checks; browser results are pending. This checkpoint changes no runtime file and does not publish the planned layout.
 
 The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before both the first Grand Casino pilot and this Christmas lighting correction were published.
 
@@ -81,7 +91,7 @@ The `f702` native job passed build, all 118 assets/extension checks, launch, the
 
 The final phone payout fixture required a separate completed run. Earlier attempts timed out at 45 seconds, once waiting for full load and later at DOMContentLoaded. They are not counted as passes and are distinct from the baseline-matched screenshot stall. The completed fresh run received its local HTML response promptly, then committed navigation about 33.45 seconds later; its cause remains unproven. The fixture preserves the complete shoe and intentionally restores $700 cash from $2,000 funds with $1,300 staged bets. These observations do not establish physical-device load times.
 
-**Next action:** refresh refs/open PRs and claim the next focused realism improvement. The remaining Grand Casino priorities are the stylized exterior and tight/small split captions before extending the same review process to the other worlds. Physical-device Windows/phone performance still needs evidence. Hosted-table code relocation remains DESKTOP-001; it was not implemented in this pilot or lighting correction. Accounts remain last.
+**Next action:** complete TABLE-2D-001's all-table review, implement the responsive improvements, validate actual phone/desktop views and gameplay preservation, then publish and verify the live build. The remaining Grand Casino realism/readability work and hosted-code relocation remain queued. Accounts remain last.
 
 ## Previous release: SAVE-001
 

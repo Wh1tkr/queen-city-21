@@ -26,6 +26,19 @@ The shared CI job also runs the Node save/ownership tests and the Worker's API t
 
 Every group validates that the manifest in `scripts/run_browser_tests.py` includes every `test*.py` module exactly once and that its test IDs and counts match full `unittest` discovery. Assign new modules to a group in that manifest. To check inventory without launching a browser, run `python scripts/run_browser_tests.py --check` after installing Playwright. Existing full-discovery commands remain available for local use; they skip the service integration test when `QC21_SERVICE` is unset.
 
+## Original 2D baseline inventory and images
+
+The independent `Original 2D layout evidence` workflow runs desktop 1440×900 and phone 390×844 capture jobs in parallel. It is not queued behind the 3D/Christmas capture or the session suite. Each job uses pinned main `7da4446557f6d815e9793669c6ebf38d594cf39d` and records all 12 Original 2D design presets in betting and deterministic active-hand states: 24 full-page images per size. The actual Casino Maker controls select each preset; a real mouse click or touch wager and Deal produce the active hand. Each style change must preserve the hand and bankroll. The report also inventories all game-table rule options from the live UI and game state.
+
+```sh
+python scripts/check_table_2d.py --root /path/to/pinned-checkout --output /path/to/evidence --label baseline --profile desktop
+python scripts/check_table_2d.py --root /path/to/pinned-checkout --output /path/to/evidence --label baseline --profile phone
+```
+
+The utility serves only the selected checkout at `http://table.test`, blocks external requests and service workers, disables anonymous hand sharing, and asserts Original 2D with no mounted 3D canvas. It records runtime/build hashes (including any `table-2d.css`), browser version, control reachability, actual text bounds, page/console/local-asset errors and image hashes. No production game state is used or changed. Geometry in a baseline report is an observation, not candidate acceptance, and the images still need visual review.
+
+Progress JSON is saved before every browser operation. The process and CI step have separate deadlines, leaving time for the always-run artifact upload even on failure. Available images and reports are retained for seven days as `table-2d-baseline-desktop` and `table-2d-baseline-phone`. This standalone utility does not change the 98-method browser-test inventory. Candidate geometry and interaction gates are not yet claimed at this baseline checkpoint.
+
 ## Coverage
 
 WebKit opens the local checkout in a fresh mobile browser context for each test. The card fixtures set the next four cards of a saved eight-deck shoe and use the table controls to play. The suite checks the shoe inventory, hand journal, net payout, blackjack announcement, insurance decision cost and recovery after reloading a settled hand. The portrait status test opens the table details and checks the wager, hand total, dealer upcard and final result. A touch-pointer test checks a canceled chip drag and a completed refund across a reload.
