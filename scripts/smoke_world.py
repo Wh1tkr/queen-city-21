@@ -198,7 +198,8 @@ def main():
                     page.locator('[data-open="m-set"]').click()
                     page.locator("#oRot").uncheck()
                     page.locator("#m-set [data-close]").click()
-                    observe("portrait-restored")
+                    row = observe("portrait-restored")
+                    assert row["rotated"] is False, "Portrait layout did not leave Sideways mode"
                     assert state() == before
 
                 page.reload()
@@ -268,6 +269,33 @@ def main():
                         save_result()
                         assert current["context_restore"]["screenshot_delta"]["mean_abs_error"] <= 2, \
                             "Context restore visibly changed the unchanged scene: " + str(current["context_restore"]["screenshot_delta"])
+                        # A restored frame can look correct while old disposal
+                        # listeners still hold handles from the lost context.
+                        case.studio(page)
+                        for world in ("grove", "casino"):
+                            page.locator(f'[data-studio-world="{world}"]').click()
+                            row = observe(f"post-context-{world}")
+                            assert row["world"] == world
+                            assert state() == stable_state, "Post-context world change altered gameplay"
+                        restored_look = page.evaluate("__bj.P.set.look")
+                        page.evaluate("window.__worldDisposedContext=document.querySelector('#tableScene canvas').getContext('webgl2')")
+                        case.maker_view(page, "classic")
+                        expect(page.locator("#tableScene canvas")).to_have_count(0)
+                        destroyed_errors = page.evaluate("""() => {
+                            const gl=__worldDisposedContext,errors=[];
+                            for(let i=0;i<16;i++){const error=gl.getError();if(error===gl.NO_ERROR)break;errors.push(error)}
+                            return errors;
+                        }""")
+                        current["context_restore"]["destroy_errors"] = destroyed_errors
+                        save_result()
+                        assert not destroyed_errors, "Restored resources raised GL errors on destroy: " + str(destroyed_errors)
+                        assert state() == stable_state, "Post-context Original 2D changed gameplay"
+                        case.maker_view(page, "cinematic")
+                        observe("post-context-remount")
+                        expect(page.locator("#tableScene canvas")).to_have_count(1)
+                        assert state() == stable_state, "Post-context remount changed gameplay"
+                        assert page.evaluate("__bj.P.set.look") == restored_look, "Post-context remount changed the selected look"
+                        current["context_restore"]["post_restore_cleanup_passed"] = True
                 assert not current["page_errors"] and not current["failed_local_responses"], "Page or asset errors"
                 assert not current["console"], "Console warnings/errors need review"
                 current["passed"] = True

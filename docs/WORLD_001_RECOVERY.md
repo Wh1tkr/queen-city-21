@@ -27,8 +27,14 @@ Only the generated generic/Casino environment targets are removed from the owner
 
 The bundled `Texture`, `Material`, `BufferGeometry` and `WebGLRenderTarget` disposal methods preserve CPU data. Instance disposal can clear a morph texture, but this renderer has no morph targets. Dealer chips, rings and studs require the explicit instance traversal because not every table instance was registered through the resource helper.
 
-The same candidate also combines occupied Casino wager names and amounts on their existing upper felt-text row. The prior lower amount row was visibly covered by wallet chips at the new seated angle. Circle locations, chips, raycasting and other worlds' two-line captions are unchanged. The caption cache includes the Casino layout flag so world changes repaint it.
+The same candidate also combines occupied Casino wager names and amounts on their existing upper felt-text row. The prior lower amount row was visibly covered by wallet chips at the new seated angle. The all-four-occupied review subsequently found the first Lucky Lucky word still partly covered. Build `f70212767521` raises the combined Casino row from y342 to y306, preserving its font size and width. Its first four-wager Casino image passed two independent reviews: all names and amounts clear both wallet and wager chips. Circle locations, chips, raycasting and other worlds' two-line captions are unchanged. The caption cache includes the Casino layout flag so world changes repaint it.
 
 ## Acceptance status
 
-Source syntax and whitespace checks passed. **Corrected uninstrumented recovery, post-recovery world changes/remount, caption images, phone orientation and trusted touch checks are pending.** Keep publication blocked until those results are recorded. The diagnostic's pass-through GL wrappers must not be used to claim production-source acceptance.
+Corrected `a1724de36e19` uninstrumented acceptance passed. Native WebGL functions were not replaced. The before/after images were pixel-identical, the room was ready, and all GL/console/page/asset error lists stayed empty through restoration, Grove/Casino changes and 2D destruction/remount. The old context had no errors during destruction. Bank/phase/look were preserved, and source hashes remained unchanged.
+
+The same frozen build's phone lifecycle passed exact warmed returns (44/44), remounts (42/42), reload, split settlement and clearing at $950, idle rendering, landscape/Sideways and explicit portrait restoration. One trusted touchscreen pointer event placed exactly one $25 Main wager in a fresh profile, changing bank $1,000 to $975 and leaving all side bets zero. These were simulated phone viewports in Chromium with actual software WebGL, not physical-device measurements.
+
+The permanent smoke now checks post-restoration world changes, the old context's error state during destruction, and selected-look preservation across remount. It retains the image-delta and all error assertions.
+
+`f70212767521` differs only in the occupied caption's vertical position plus build stamping. Source syntax, packaging and stamp idempotence passed. **Final long-payout/split caption images and active-card recovery remain pending before publication.** The diagnostic's pass-through GL wrappers are not acceptance evidence.

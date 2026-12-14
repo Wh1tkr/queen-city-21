@@ -459,7 +459,7 @@
       };
       if(amount){
         // Keep the Casino amount above the wallet at its lower seated angle.
-        if(compactAmount)text(label+' '+amount,342,59,364,accent);
+        if(compactAmount)text(label+' '+amount,306,59,364,accent);
         else{
           text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
           text(amount,411,68,364,accent);
