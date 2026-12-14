@@ -434,3 +434,21 @@ The owner rejects the chip appearance in the uploaded screenshot and requests a 
 Source and screenshot review identify broad gold/brown rims, flat colored centers and synthetic shadow stacks in the custom 2D path. Wallet/bet/tray/photo and 3D art currently differ. Claim covers shared physical chip art across five styles, six values, four edge patterns, custom colors and all actual chip surfaces, preserving accounting, saves, controls and layout. Root owns shared art/index and dependency/cache/native packaging; a 3D contributor owns table-scene.js; validation owns the focused helper/workflow/tests README; another contributor reviews visuals independently.
 
 Next: agree the shared canvas/texture API, implement material/inlay/edge/stack improvements, capture all styles in actual phone/desktop and real 3D browser contexts, review the images and affected gameplay, then publish the accepted scope. No runtime or deployment claim is made in this planning commit. Accounts remain last.
+
+
+## 2026-12-14T19:59:06Z — CHIP-001 resumed for completion and publication
+
+The owner explicitly requested picking up the chip redesign and publishing when finished. Refreshed GitHub main, chip branch and gh-pages match the prior recorded SHAs, and there are no open pull requests. The isolated checkout starts at `16afae057426b4eed60fd70c8d8d92edede93ee6`; the only saved chip checkpoint is documentation. No uncommitted prior implementation was recovered here.
+
+Root owns shared chip-art.js, index integration and dependency/offline/native packaging. A supporting contributor owns table-scene.js only; validation owns a new focused browser script/workflow and its tests README section; independent review is read-only. Shared face/edge artwork will cover all five collections and six denominations, four insert patterns and custom colors. Preserve inventory, wagers, payouts, accessible hit areas and the accepted table layout. Browser checks and image review precede publication; the current public build remains dcf074d7548a.
+
+
+## 2026-12-14T20:03:04Z — CHIP-001 first implementation ready for browser review
+
+Implemented shared deterministic high-resolution faces, wrapped edge inserts and perspective stack artwork in chip-art.js. All five collections and six values now use the same designs across 2D wallets, wager layers, dealer tray, movement, mini bankrolls and Maker samples. Thin inlay rings, clay/ceramic grain and contrasting denomination print replace the large dark/gold rings and synthetic shadow slabs. Existing hit boxes, layers, inventory and accounting functions are preserved.
+
+The 3D renderer now uses the shared face/edge textures, softly beveled chip geometry with 0.086 thickness per unit diameter, aligned insert UVs and consistent wallet/tray/wager/preview spacing. Materials have restrained reflectivity and no whole-chip emission. Required loading, fingerprint, offline-core and native resource/CI checks include the new script; Maker wording no longer describes procedural chips as photos.
+
+Completed: all runtime and inline JavaScript syntax checks; 30 existing save/session Node tests; geometry construction and orientation checks reported by the 3D contributor. Focused real-browser matrix and before/after imagery are prepared separately for all styles, denominations, custom edges/colors and wagering/settlement flows. Local browser installation was unavailable and its normal download returned HTTP403; no local browser pass is claimed. GitHub Actions browser evidence is the next gate. This is an implementation checkpoint, not visual acceptance or publication.
+
+Pre-publication source review found clipping in the tallest wallet and single-chip atlas cells and a dealer tray band pitch that did not match the retained inventory mask. The stack baselines now leave positive cell margins, every cell has an explicit clip, and the tray restores the 76% front/1.88% per-chip contract with a visible front inlay. The small $1,000 chip label is now 1K, with larger denomination lettering throughout. No accounting value changes. Actual browser inspection remains pending.

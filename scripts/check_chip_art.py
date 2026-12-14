@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""Inspect the real chip surfaces and exercise their wager controls.
+
+This uses an isolated checkout and saved-shoe fixtures. It never reads a user's
+save, connects to the public game service, or changes production game rules.
+Images still require visual review; a successful script is not a quality score.
+"""
+import argparse
+import base64
+import hashlib
+import json
+import re
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from capture_world import (PROFILES, local_route, require_lit_table, settle_world,
+                           source_hashes, table_luminance, world_snapshot)
+from check_table_2d import GEOMETRY, geometry_violations
+
+
+STYLES = ("photo", "ceramic", "gilded", "neon", "obsidian")
+DENOMINATIONS = (1, 5, 25, 100, 500, 1000)
+EDGES = ("classic", "wide", "fine", "solid")
+GAME = """() => ({bank:__bj.P.bank,bets:{...__bj.bets},phase:__bj.phase,pos:__bj.pos,
+    hands:__bj.hands.map(h=>({cards:h.cards.map(c=>c.r+c.s),bet:h.bet,done:h.done})),
+    dealer:__bj.dealer.cards.map(c=>c.r+c.s),
+    history:JSON.parse(localStorage.getItem('qc21-history-v1')||'[]')})"""
+SURFACES = r"""() => {
+    const paths={wallet:'#rack .chip',wagers:'#seats .cx:not(.cchange)',
+        dealer:'.tray-lanes>i',bankroll:'.bank-stack i',
+        preview:'#studioDemo .studio-chip',samples:'#studioChipColors .studio-chip'};
+    const surfaces={};
+    for(const [name,selector] of Object.entries(paths))surfaces[name]=[...document.querySelectorAll(selector)].map(el=>{
+        const r=el.getBoundingClientRect(),pseudo=name==='wagers'?'::after':name==='dealer'?'::before':null;
+        const background=getComputedStyle(el,pseudo).backgroundImage;
+        return {classes:el.className,denomination:el.dataset.v||el.className.match(/(?:^|\s)c(\d+)(?:\s|$)/)?.[1],
+            width:r.width,height:r.height,aria:el.getAttribute('aria-label'),disabled:el.disabled||false,
+            sharedArt:background.includes('data:image/'),backgroundLength:background.length,
+            backgroundPrefix:background.slice(0,70),count:el.dataset.count??null,stackRow:el.dataset.n??null};
+    });
+    return {surfaces,collection:__bj.P.set.look.chipStyle,edge:__bj.P.set.look.chipEdge,
+        colors:{...__bj.P.set.look.chipColors},
+        documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth};
+}"""
+
+
+class ChipCheck:
+    def __init__(self, args):
+        self.args, self.root = args, args.root.resolve()
+        self.output = args.output.resolve()
+        self.output.mkdir(parents=True, exist_ok=True)
+        self.profile = PROFILES[args.profile]
+        self.started = time.monotonic()
+        self.report = {
+            "label": args.label, "view": args.view, "profile": args.profile,
+            "viewport": self.profile, "scenario": args.scope,
+            "mode": "baseline observation" if args.baseline else "candidate acceptance",
+            "scope": "Fresh isolated browser; local checkout; no production data or physical-device performance claim.",
+            "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip(),
+            "build": re.search(r"const BUILD='([^']+)'", (self.root / "index.html").read_text())[1],
+            "source_sha256": source_hashes(self.root),
+            "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "styles": args.styles.split(","), "denominations": DENOMINATIONS,
+            "steps": [], "checks": [], "images": [], "page_errors": [],
+            "console": [], "failed_local_responses": [], "geometry_violations": [], "passed": False,
+        }
+        self.save()
+
+    def save(self):
+        self.report["elapsed_seconds"] = round(time.monotonic() - self.started, 3)
+        target = self.output / "report.json"
+        temporary = target.with_suffix(".tmp")
+        temporary.write_text(json.dumps(self.report, indent=2) + "\n")
+        temporary.replace(target)
+
+    def step(self, name, operation):
+        row = {"name": name, "status": "started", "seconds": round(time.monotonic() - self.started, 3)}
+        self.report["steps"].append(row)
+        self.report["current_step"] = name
+        self.save()
+        try:
+            result = operation()
+        except Exception as error:
+            row.update(status="failed", error=str(error))
+            self.save()
+            raise
+        row["status"] = "passed"
+        self.save()
+        return result
+
+    def check(self, name, passed, details=None):
+        self.report["checks"].append({"name": name, "passed": bool(passed), "details": details})
+        self.save()
+        assert passed, name + ": " + str(details)
+
+    def game(self):
+        return self.page.evaluate(GAME)
+
+    def tap(self, selector):
+        from test_table import table_tap
+        return self.step("activate " + selector, lambda: table_tap(self.page, selector, self.profile["mobile"]))
+
+    def ready(self):
+        self.step("wait for active isolated game", lambda: self.page.wait_for_function(
+            "window.__bj && window.QC21Session?.state==='active'", timeout=30000))
+
+    def settle(self):
+        if self.args.view == "cinematic":
+            self.step("require actual WebGL", lambda: settle_world(self.page))
+        else:
+            state = self.page.evaluate("""() => ({mode:__bj.P.set.tableView,
+                cinematic:document.documentElement.classList.contains('cinematic'),
+                canvas:document.querySelectorAll('#tableScene canvas').length})""")
+            self.check("Original 2D remains a distinct view", state == {
+                "mode": "classic", "cinematic": False, "canvas": 0}, state)
+        self.step("finish fonts, images and two paints", lambda: self.page.evaluate("""async()=>{
+            await document.fonts.ready;
+            await Promise.all([...document.images].filter(i=>!i.complete).map(i=>i.decode().catch(()=>{})));
+            await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        }"""))
+
+    def maker(self):
+        self.tap("#bMenu")
+        self.tap('[data-open="m-look"]')
+        self.tap('[data-maker-view="' + self.args.view + '"]')
+        self.tap('[data-studio-jump="studioChips"]')
+
+    def close_maker(self):
+        self.tap("#studioDone")
+        self.page.wait_for_function("!document.querySelector('#m-look').classList.contains('open')")
+        self.settle()
+
+    def select(self, key, value):
+        self.step("select " + key + " " + value, lambda: self.page.locator(
+            '[data-studio="' + key + '"]').select_option(value))
+        self.page.wait_for_function("([key,value])=>__bj.P.set.look[key]===value", arg=[key, value])
+
+    def atlas_hash(self):
+        css = self.page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--qc-chip-sheet').trim()")
+        if not self.args.baseline:
+            self.check("shared chip art is installed", "data:image/" in css, {"length": len(css)})
+        return hashlib.sha256(css.encode()).hexdigest()
+
+    def capture(self, name, maker=False, dragging=False):
+        self.settle()
+        if not dragging:
+            self.step("wait for native toast before " + name, lambda: self.page.wait_for_function(
+                "!document.querySelector('#toast.show')", timeout=9000))
+        row = {"name": name, "game": self.game(), "surface_inventory": self.page.evaluate(SURFACES),
+               "atlas_sha256": self.atlas_hash()}
+        if self.args.view == "cinematic":
+            row["renderer"] = world_snapshot(self.page)
+        elif not maker and not dragging:
+            row["geometry"] = self.page.evaluate(GEOMETRY)
+            row["geometry_violations"] = geometry_violations(row, self.profile["mobile"])
+            self.report["geometry_violations"].extend({"image": name, **v} for v in row["geometry_violations"])
+        filename = name + ".png"
+        png = self.step("capture " + name, lambda: self.page.screenshot(
+            path=self.output / filename, full_page=True, animations="allow" if dragging else "disabled", timeout=20000))
+        row.update(file=filename, sha256=hashlib.sha256(png).hexdigest(),
+                   capture_kind="Unmodified full page with actual table and UI")
+        if self.args.view == "cinematic" and not maker:
+            row["luminance"] = table_luminance(self.page, png)
+            require_lit_table(row["luminance"])
+        self.report["images"].append(row)
+        self.save()
+        print(json.dumps({"view": self.args.view, "profile": self.args.profile, "image": filename}), flush=True)
+        return row
+
+    def wager(self, denomination, key="main"):
+        before = self.game()
+        self.tap('#seats [data-k="' + key + '"]')
+        self.check("wager target selected", self.page.locator(
+            '#seats [data-k="' + key + '"]').first.get_attribute("aria-pressed") == "true", key)
+        self.tap('#rack [data-v="' + str(denomination) + '"]')
+        after = self.game()
+        expected = {k: v + (denomination if k == key else 0) for k, v in before["bets"].items()}
+        self.check("one actual chip activation spends its exact value",
+                   after["bank"] == before["bank"] - denomination and after["bets"] == expected,
+                   {"value": denomination, "before": before["bank"], "after": after["bank"], "bets": after["bets"]})
+        inventory = self.page.evaluate("""() => ({bag:__bj.ME.chips,controls:[...document.querySelectorAll('#rack .chip')]
+            .map(el=>({value:+el.dataset.v,count:+el.dataset.count,row:+el.dataset.n}))})""")
+        self.check("displayed chip counts follow actual inventory, not capped stack art",
+                   all(c["count"] == inventory["bag"][i + 2] and c["row"] == min(4, max(0, c["count"] - 1))
+                       for i, c in enumerate(inventory["controls"])), inventory)
+
+    def clear(self):
+        before = self.game()
+        self.tap("#bClear")
+        after = self.game()
+        self.check("Clear refunds all staged chips exactly once",
+                   after["bank"] == before["bank"] + sum(before["bets"].values()) and not any(after["bets"].values()), after)
+
+    def designs(self):
+        hashes = []
+        for style in self.report["styles"]:
+            before = self.game()
+            self.maker()
+            self.select("chipStyle", style)
+            self.select("chipEdge", "classic")
+            self.check("six denomination samples are present", self.page.locator(
+                "#studioChipColors .studio-chip").count() == 6)
+            self.capture(style + "-maker", maker=True)
+            self.close_maker()
+            self.check("changing collection preserves game", self.game() == before, style)
+            hashes.append(self.atlas_hash())
+            for denomination in DENOMINATIONS:
+                self.wager(denomination)
+                self.clear()
+            for denomination in (25, 25, 5, 1):
+                self.wager(denomination)
+            for side in ("ll", "bu", "tri"):
+                self.wager(5, side)
+            row = self.capture(style + "-table")
+            inventory = row["surface_inventory"]["surfaces"]
+            self.check("all six wallet denominations exist", [int(v["denomination"]) for v in inventory["wallet"]] == list(DENOMINATIONS))
+            self.check("dealer tray and actual wagers are present", len(inventory["dealer"]) == 6 and bool(inventory["wagers"]))
+            if not self.args.baseline:
+                for surface in ("wallet", "wagers", "dealer", "bankroll", "preview", "samples"):
+                    self.check("shared artwork reaches " + surface,
+                               bool(inventory[surface]) and all(v["sharedArt"] for v in inventory[surface]),
+                               [{k: v for k, v in item.items() if k != "backgroundPrefix"} for item in inventory[surface]])
+            self.clear()
+        if not self.args.baseline:
+            self.check("collections produce distinct art", len(set(hashes)) == len(hashes), hashes)
+
+    def custom(self):
+        before = self.game()
+        self.maker()
+        self.select("chipStyle", "photo")
+        self.step("set custom $25 chip color", lambda: self.page.locator('[data-studio-den="25"]').fill("#1287c2"))
+        self.page.wait_for_function("__bj.P.set.look.chipColors[25]==='#1287c2' && __bj.P.set.look.chipStyle==='ceramic'")
+        self.step("set light $100 chip color", lambda: self.page.locator('[data-studio-den="100"]').fill("#f2e8d5"))
+        hashes = []
+        for edge in EDGES:
+            self.select("chipEdge", edge)
+            hashes.append(self.atlas_hash())
+            self.capture("custom-" + edge + "-maker", maker=True)
+        if not self.args.baseline:
+            self.check("all four edge patterns produce distinct art", len(set(hashes)) == len(EDGES), hashes)
+        self.close_maker()
+        self.check("custom materials preserve game", self.game() == before)
+        expected = self.page.evaluate("__bj.P.set.look")
+        self.step("reload custom chips", lambda: self.page.reload(wait_until="domcontentloaded"))
+        self.ready()
+        self.tap("#hPlay")
+        self.settle()
+        self.check("custom chips survive reload", self.page.evaluate("__bj.P.set.look") == expected)
+        self.check("reload preserves unchanged bankroll, wagers and shoe", self.game() == before)
+        self.wager(25)
+        self.wager(100)
+        self.capture("custom-restored-table")
+        self.clear()
+
+    def stage_shoe(self, sequence):
+        from test_table import edit_saved_game
+        self.step("stage deterministic saved shoe", lambda: edit_saved_game(self.page, """({table},sequence)=>{
+            const cards=table.shoe.match(/../g);
+            sequence.forEach((card,offset)=>{
+                const to=table.pos+offset,from=cards.indexOf(card,to);
+                if(from<0)throw Error('Fixture card missing: '+card);
+                [cards[to],cards[from]]=[cards[from],cards[to]];
+            });table.shoe=cards.join('');
+        }""", sequence))
+        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="domcontentloaded"))
+        self.ready()
+        self.tap("#hPlay")
+        self.settle()
+
+    def turn(self, predicate="true"):
+        self.step("wait for player decision", lambda: self.page.wait_for_function(
+            "__bj.phase==='player'&&!__bj.busy&&(" + predicate + ")", timeout=30000))
+
+    def settled(self, image):
+        self.step("wait for held settled hand", lambda: self.page.wait_for_function(
+            "__bj.phase==='done'&&!document.querySelector('#nextHand').hidden", timeout=30000))
+        self.capture(image)
+
+    def next_hand(self):
+        self.tap("#nextHand")
+        self.page.wait_for_function("__bj.phase==='betting'&&!__bj.busy", timeout=20000)
+
+    def drag(self, cancel=False):
+        """Use real input; Chromium's touch events are trusted browser input."""
+        def point(selector):
+            return self.page.locator(selector).first.evaluate("""el=>{
+                if(document.documentElement.classList.contains('scene3d')){
+                    const p=QC21Scene.anchor(el),r=document.querySelector('#tableScene').getBoundingClientRect();
+                    return {x:r.left+p.x*r.width/100,y:r.top+p.y*r.height/100};
+                }const r=el.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};
+            }""")
+        start = point('#seats [data-k="main"]')
+        end = point('#rack [data-v="5"]')
+        if self.profile["mobile"] and self.args.browser == "chromium":
+            cdp = self.page.context.new_cdp_session(self.page)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{**start, "id": 1}]})
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{**end, "id": 1}]})
+            self.page.wait_for_function("document.querySelectorAll('.chip.drag').length===1")
+            self.capture("drag-cancel" if cancel else "drag-refund", dragging=True)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchCancel" if cancel else "touchEnd", "touchPoints": []})
+            cdp.detach()
+        elif not cancel:
+            self.page.mouse.move(**start)
+            self.page.mouse.down()
+            self.page.mouse.move(**end, steps=8)
+            self.page.wait_for_function("document.querySelectorAll('.chip.drag').length===1")
+            self.capture("drag-refund", dragging=True)
+            self.page.mouse.up()
+        else:
+            # WebKit has no trusted touch-cancel primitive in Playwright. Keep
+            # this independent pointer-cancel regression explicitly labeled.
+            self.report["cancel_input"] = "Synthetic touch pointercancel; refund uses real mouse input"
+            source = self.page.locator('#seats [data-k="main"]').first
+            pointer = {"pointerId": 27, "pointerType": "touch", "isPrimary": True, "button": 0}
+            source.dispatch_event("pointerdown", {**pointer, "clientX": start["x"], "clientY": start["y"]})
+            source.dispatch_event("pointermove", {**pointer, "clientX": end["x"], "clientY": end["y"]})
+            self.page.wait_for_function("document.querySelectorAll('.chip.drag').length===1")
+            source.dispatch_event("pointercancel", {**pointer, "clientX": end["x"], "clientY": end["y"]})
+        self.page.wait_for_function("!document.querySelector('.chip.drag')")
+        self.page.wait_for_timeout(100)  # Existing 60 ms click-suppression interval.
+
+    def gameplay(self):
+        start = self.game()
+        self.wager(25)
+        self.wager(5)
+        self.tap("#bUndo")
+        self.check("Undo refunds exactly the most recent chip", self.game()["bank"] == start["bank"] - 25 and self.game()["bets"]["main"] == 25)
+        self.wager(5)
+        before_cancel = self.game()
+        self.step("cancel dragged wager", lambda: self.drag(cancel=True))
+        self.check("canceled drag preserves every wager and bankroll", self.game() == before_cancel)
+        self.step("refund a dragged wager", self.drag)
+        self.check("dragging last chip back refunds exactly $5", self.game()["bank"] == start["bank"] - 25 and self.game()["bets"]["main"] == 25)
+        self.stage_shoe(['8S', '9D', '8H', '7C', '3S', 'TH', '2C', '9H', 'TS'])
+        self.check("staged wager and refund survive reload", self.game()["bank"] == start["bank"] - 25 and self.game()["bets"]["main"] == 25)
+        self.tap("#bDeal")
+        self.turn()
+        self.capture("active-wager")
+        self.tap('#acts [data-a="split"]')
+        self.turn("__bj.hands.length===2 && __bj.hands[0].cards.length===2")
+        self.check("split adds exactly one matching stake", self.game()["bank"] == start["bank"] - 50)
+        self.capture("split-wagers")
+        self.tap('#acts [data-a="double"]')
+        self.turn("__bj.hands[0].done && __bj.hands[1].cards.length===2")
+        self.check("first double adds exactly $25", self.game()["bank"] == start["bank"] - 75)
+        self.capture("double-wagers")
+        self.tap('#acts [data-a="double"]')
+        self.settled("split-double-payout")
+        result = self.game()
+        self.check("both doubled hands pay once against dealer bust",
+                   result["bank"] == start["bank"] + 100 and len(result["history"]) == len(start["history"]) + 1,
+                   {"bank": result["bank"], "history_count": len(result["history"]), "hands": result["hands"]})
+        self.next_hand()
+        self.check("clearing paid chips does not repeat payment", self.game()["bank"] == result["bank"])
+        self.step("reload settled payout", lambda: self.page.reload(wait_until="domcontentloaded"))
+        self.ready()
+        self.tap("#hPlay")
+        self.settle()
+        self.check("settled payout survives reload exactly once",
+                   self.game()["bank"] == result["bank"] and self.game()["history"] == result["history"])
+
+        before_side = self.game()
+        self.wager(25)
+        for side in ("ll", "bu", "tri"):
+            self.wager(5, side)
+        self.stage_shoe(['7S', '7S', '7S', '9C', 'TS'])
+        self.tap("#bDeal")
+        self.turn()
+        self.check("Lucky Lucky and TriLux opening payouts remain exact",
+                   self.game()["bank"] == before_side["bank"] + 1045, self.game()["bank"])
+        self.capture("opening-side-payouts")
+        self.tap('#acts [data-a="stand"]')
+        self.settled("all-side-settled")
+        self.check("main and Buster settle without duplicate chip credit",
+                   self.game()["bank"] == before_side["bank"] + 1110 and len(self.game()["history"]) == len(before_side["history"]) + 1,
+                   {"bank": self.game()["bank"], "history_count": len(self.game()["history"])})
+        self.next_hand()
+
+        before_bots = self.game()
+        self.tap("#bMenu")
+        self.tap('[data-open="m-play"]')
+        self.step("seat two computer players", lambda: self.page.locator("#oBots").select_option("2"))
+        self.tap('#m-play [data-close]')
+        self.page.wait_for_function("__bj.PLS.length===3 && __bj.PLS.filter(p=>p.kind==='bot').every(p=>p.bets.main>0)")
+        self.capture("opponent-bankroll-stacks")
+        self.check("seating opponents preserves player's money", self.game()["bank"] == before_bots["bank"] and self.game()["bets"] == before_bots["bets"])
+
+    def specimens(self):
+        if self.args.baseline:
+            return
+        data = self.step("render runtime artwork specimen", lambda: self.page.evaluate("""() => {
+            if(!window.QCChipArt?.faceCanvas)throw Error('Shared chip-art API is missing');
+            const styles=['photo','ceramic','gilded','neon','obsidian'],values=[1,5,25,100,500,1000];
+            const colors=['#ece8de','#c62828','#1f7a3a','#191919','#5b2a86','#dfa225'];
+            const c=document.createElement('canvas');c.width=1100;c.height=1000;
+            const ctx=c.getContext('2d');ctx.fillStyle='#172521';ctx.fillRect(0,0,c.width,c.height);
+            const cells=[];
+            styles.forEach((style,row)=>{
+                ctx.fillStyle='#f5ead6';ctx.font='18px sans-serif';ctx.fillText(style,22,row*200+25);
+                values.forEach((value,col)=>{
+                    const face=QCChipArt.faceCanvas(value,{style,color:colors[col],edge:'classic',lighting:true});
+                    ctx.drawImage(face,45+col*175,34+row*200,150,150);
+                    cells.push({style,value,width:face.width,height:face.height,data:face.toDataURL('image/png')});
+                });
+            });return {data:c.toDataURL('image/png'),cells};
+        }"""))
+        png = base64.b64decode(data.pop("data").split(",", 1)[1])
+        (self.output / "artwork-specimen.png").write_bytes(png)
+        for cell in data["cells"]:
+            cell["sha256"] = hashlib.sha256(base64.b64decode(cell.pop("data").split(",", 1)[1])).hexdigest()
+        self.check("30 denomination/collection faces are distinct", len({c["sha256"] for c in data["cells"]}) == 30)
+        self.report["specimen"] = {"file": "artwork-specimen.png", "sha256": hashlib.sha256(png).hexdigest(),
+                                   "kind": "Runtime art specimen; separate from live table images", **data}
+        self.save()
+
+    def run(self, browser):
+        p = self.profile
+        context = browser.new_context(viewport={"width": p["width"], "height": p["height"]},
+                                      is_mobile=p["mobile"], has_touch=p["mobile"], device_scale_factor=p["dpr"],
+                                      reduced_motion="reduce", service_workers="block")
+        context.set_default_timeout(15000)
+        context.set_default_navigation_timeout(30000)
+        context.route("**/*", local_route(self.root))
+        context.add_init_script("""localStorage.setItem('qc21-share-rounds','off');
+            if(!localStorage.getItem('bj-cincy'))localStorage.setItem('bj-cincy',JSON.stringify({bank:10000,set:{
+                tableView:""" + json.dumps(self.args.view) + """,table:'floor',rot:false,sound:false,ambience:false,
+                coach:false,speed:3,keep:true,look:{world:'casino',chipStyle:'gilded'}
+            }}));""")
+        self.page = context.new_page()
+        self.page.on("pageerror", lambda e: self.report["page_errors"].append(str(e)))
+        self.page.on("console", lambda m: self.report["console"].append({"type": m.type, "text": m.text}) if m.type in ("warning", "error") else None)
+        self.page.on("response", lambda r: self.report["failed_local_responses"].append(
+            {"url": r.url, "status": r.status}) if r.url.startswith("http://table.test") and r.status >= 400 else None)
+        try:
+            self.step("open isolated checkout", lambda: self.page.goto("http://table.test", wait_until="domcontentloaded"))
+            self.ready()
+            self.tap("#hPlay")
+            self.settle()
+            if self.args.profile == "desktop" and self.args.view == "classic":
+                self.specimens()
+            if self.args.scope != "play":
+                self.designs()
+                if self.args.scope != "spot":
+                    self.custom()
+            if self.args.scope in ("all", "play"):
+                self.gameplay()
+            self.check("no page or JavaScript errors", not self.report["page_errors"], self.report["page_errors"])
+            self.check("no console warnings or errors", not self.report["console"], self.report["console"])
+            self.check("all local assets loaded", not self.report["failed_local_responses"], self.report["failed_local_responses"])
+            self.report["source_unchanged"] = source_hashes(self.root) == self.report["source_sha256"]
+            self.check("runtime remains the tested source", self.report["source_unchanged"])
+            if not self.args.baseline:
+                self.check("actual 2D layout has no measured violations", not self.report["geometry_violations"],
+                           {"count": len(self.report["geometry_violations"]), "kinds": sorted({v["kind"] for v in self.report["geometry_violations"]})})
+            self.report["passed"] = True
+            self.save()
+        except Exception:
+            try:
+                self.report["failure_state"] = self.game()
+                png = self.page.screenshot(path=self.output / "failure.png", full_page=True, timeout=5000)
+                self.report["failure_image_sha256"] = hashlib.sha256(png).hexdigest()
+            except Exception as error:
+                self.report["failure_capture_error"] = str(error)
+            self.save()
+            raise
+        finally:
+            context.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--label", default="candidate")
+    parser.add_argument("--profile", choices=("desktop", "phone", "tablet"), required=True)
+    parser.add_argument("--view", choices=("classic", "cinematic"), required=True)
+    parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
+    parser.add_argument("--executable", help="Optional separately installed executable for the selected browser")
+    parser.add_argument("--styles", default=",".join(STYLES))
+    parser.add_argument("--scope", choices=("all", "designs", "play", "spot"), default="all")
+    parser.add_argument("--baseline", action="store_true", help="Record old-art observations without candidate shared-art assertions")
+    parser.add_argument("--timeout", type=int, default=600)
+    args = parser.parse_args()
+    if not args.styles or any(style not in STYLES for style in args.styles.split(",")):
+        parser.error("--styles must contain known comma-separated chip collection keys")
+    if args.browser != "chromium" and args.view == "cinematic":
+        parser.error("This actual-WebGL acceptance uses Chromium/SwiftShader; use classic for the WebKit compatibility check")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+    check = ChipCheck(args)
+
+    def deadline(signum, frame):
+        raise TimeoutError("Chip acceptance exceeded its whole-process deadline")
+
+    signal.signal(signal.SIGALRM, deadline)
+    signal.alarm(args.timeout)
+    try:
+        with sync_playwright() as playwright:
+            engine = getattr(playwright, args.browser)
+            options = {"timeout": 20000}
+            if args.executable:
+                options["executable_path"] = args.executable
+            if args.browser == "chromium":
+                options["args"] = ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+            browser = check.step("launch " + args.browser, lambda: engine.launch(**options))
+            check.report["browser"] = {"engine": args.browser, "version": browser.version}
+            try:
+                check.run(browser)
+            finally:
+                browser.close()
+    except Exception as error:
+        check.report.update(passed=False, failure=str(error))
+        check.save()
+        raise
+    finally:
+        signal.alarm(0)
+
+
+if __name__ == "__main__":
+    main()

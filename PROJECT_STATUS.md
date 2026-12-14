@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T13:06:14Z (UTC)\
+**Status snapshot:** 2026-12-14T20:03:04Z (UTC)\
 **Current public release:** TABLE-2D-001 responsive 2D overhaul, build `dcf074d7548a`\
 **Active feature:** CHIP-001 — all chip collections and rendering surfaces\
 **Current owner:** ChatGPT on `codex/chip-realism`\
@@ -22,7 +22,9 @@ Scope: all five collections and six denominations across 2D wallet stacks, wager
 
 Ownership: lead owns shared `chip-art.js`, `index.html`, dependency/cache/native packaging and shared handoff; the 3D contributor owns `table-scene.js`; validation owns `scripts/check_chip_art.py`, the focused workflow and `tests/README.md`; visual review is read-only. Potential supporting files include `scripts/stamp_build.py`, `sw.js`, native project/resources CI and offline resource coverage. Record source and browser evidence before publication. New external assets are not required by the proposed shared procedural art.
 
-The prior 2D release remains live and verified. CHIP-001 runtime implementation and browser acceptance have not started at this claim. This request is the current priority; 3D-environment and hosted-code work remain queued and accounts remain last.
+The prior 2D release remains live and verified. Work resumed 2026-12-14T19:59:06Z after the owner explicitly requested completion and publication. Fresh refs match the claim above and no open PRs are present. The remote chip branch contains the initial documentation checkpoint only; no prior runtime draft was recovered. Shared chip artwork, 3D geometry/materials and focused browser acceptance are now being implemented in this isolated checkout. The claim owner and file boundaries remain as listed above. This request is the current priority; 3D-environment and hosted-code work remain queued and accounts remain last.
+
+CHIP-001 implementation checkpoint: shared 512px faces and wrapped side artwork now feed the 2D atlas, Maker samples and 3D textures. The original/custom CSS circle and artificial shadow-stack paths are replaced. Beveled geometry and consistent stack spacing are implemented for 3D; chip colors, four edge choices and all six denominations remain editable. Required script loading, cache core, content fingerprinting and native resource references include chip-art.js. Runtime syntax and the existing 30 save/session logic tests pass. Actual browser evidence, image acceptance and release remain pending.
 
 ### TABLE-2D-001 completed — published and verified
 

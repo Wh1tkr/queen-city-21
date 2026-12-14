@@ -1,0 +1,128 @@
+name: Chip realism evidence
+
+on:
+  pull_request:
+    paths:
+      - 'chip-art.js'
+      - 'index.html'
+      - 'table-scene.js'
+      - 'table-scene.css'
+      - 'table-2d.css'
+      - 'scripts/check_chip_art.py'
+      - '.github/workflows/chip-art.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chips:
+    name: Chips (${{ matrix.browser }} / ${{ matrix.view }} / ${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            view: classic
+            profile: desktop
+            scope: all
+            styles: photo,ceramic,gilded,neon,obsidian
+          - browser: chromium
+            view: classic
+            profile: phone
+            scope: all
+            styles: photo,ceramic,gilded,neon,obsidian
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            scope: all
+            styles: photo,ceramic,gilded,neon,obsidian
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            scope: all
+            styles: photo,ceramic,gilded,neon,obsidian
+          - browser: chromium
+            view: cinematic
+            profile: tablet
+            scope: spot
+            styles: gilded
+          - browser: webkit
+            view: classic
+            profile: phone
+            scope: designs
+            styles: photo,ceramic,gilded,neon,obsidian
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Check actual chip surfaces and wagers
+        timeout-minutes: 9
+        run: >-
+          timeout --signal=TERM --kill-after=10s 510s
+          python scripts/check_chip_art.py
+          --view ${{ matrix.view }}
+          --profile ${{ matrix.profile }}
+          --browser ${{ matrix.browser }}
+          --scope ${{ matrix.scope }}
+          --styles ${{ matrix.styles }}
+          --timeout 480
+          --output "${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}"
+      - name: Save images and progress
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}
+          path: ${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  baseline:
+    name: Previous gilded chips (desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd
+          path: .ci-baselines/chip-art
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+      - name: Capture prior chip rendering
+        timeout-minutes: 5
+        run: >-
+          timeout --signal=TERM --kill-after=10s 270s
+          python scripts/check_chip_art.py
+          --root .ci-baselines/chip-art
+          --view classic
+          --profile desktop
+          --styles gilded
+          --scope spot
+          --baseline
+          --label baseline
+          --timeout 240
+          --output "${{ runner.temp }}/chip-baseline-desktop"
+      - name: Save baseline images and progress
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chip-baseline-desktop
+          path: ${{ runner.temp }}/chip-baseline-desktop/
+          if-no-files-found: warn
+          retention-days: 7

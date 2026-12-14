@@ -10,6 +10,22 @@ python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
 
+## Chip artwork acceptance
+
+The standalone **Chip realism evidence** workflow runs the selected checkout in fresh, isolated browsers. Chromium covers all five chip collections and all six denominations in Original 2D and actual WebGL at desktop 1366×768 and phone 390×844/DPR2. A 1024×768/DPR2 tablet job checks gilded chips in actual 3D. WebKit checks every collection and the custom materials on the phone layout. Its separately pinned baseline is the prior published runtime from main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`.
+
+```sh
+python scripts/check_chip_art.py --view classic --profile desktop --output /path/to/chip-evidence
+python scripts/check_chip_art.py --view cinematic --profile phone --output /path/to/chip-3d-evidence
+python scripts/check_chip_art.py --view classic --profile phone --browser webkit --scope designs --output /path/to/chip-webkit-evidence
+```
+
+`--executable` selects a separately installed browser; otherwise the utility uses Playwright's installation. Each report records the runtime/build hashes, exact browser, viewport, completed operations, errors and image hashes. The real-WebGL jobs require a ready mounted scene, check GL errors and reject a black table or fallback. Software rendering does not certify physical-device GPU speed. Full-page captures are unmodified game output. The labeled artwork specimen is produced by the same runtime art module and supplements, rather than replaces, the real table images.
+
+Each collection is selected through Casino Maker. The check requires the six denomination samples and wallet controls, occupied wager stacks and dealer lanes, and verifies that the shared artwork reaches the actual surfaces. Every denomination is placed with a real click or tap and cleared with exact bankroll assertions. The customization sequence edits real color inputs, verifies the original-to-ceramic switch, captures all four edge patterns and checks reload persistence. Original 2D frames use the accepted layout helper's actual rectangle, label and control checks.
+
+The full Chromium scenarios also check Undo, canceled and completed refunds, saved wagers, a deterministic split with both hands doubled, one payout and one journal entry, clearing and reloading the payout, exact Lucky Lucky/TriLux/Buster settlements and opponent bankroll stacks. Only the next cards in the saved shoe are selected by fixtures; production settlement functions are unchanged. Mobile Chromium uses trusted touch input for drag/cancel; ordinary pointer input is used on desktop. Any synthetic cancellation coverage is explicitly labeled in its report. Progress and available images are uploaded even when a check fails, and visual review is still required before publication. This utility does not change the existing general test inventory.
+
 ## Parallel CI groups
 
 CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 85 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 98 WebKit tests in total. These are the current counts, not fixed limits in the runner.
