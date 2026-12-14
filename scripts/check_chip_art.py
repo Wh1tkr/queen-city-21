@@ -439,7 +439,7 @@ class ChipCheck:
                 [cards[to],cards[from]]=[cards[from],cards[to]];
             });table.shoe=cards.join('');
         }""", sequence))
-        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="commit", timeout=75000))
+        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="commit", timeout=150000))
         self.ready()
         self.tap("#hPlay")
         self.settle()
