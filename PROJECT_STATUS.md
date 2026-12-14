@@ -1,38 +1,40 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T23:37:12Z (UTC)\
-**Current public release:** TABLE-2D-001, build `dcf074d7548a`\
-**Active feature:** CHIP-001 — accepted for web publication; deployment pending\
-**Current owner:** ChatGPT on `codex/chip-realism`\
-**Review:** [PR #34](https://github.com/Wh1tkr/queen-city-21/pull/34)\
-**Accepted runtime:** `8620ce5dd5e628c1303c4d3d233f0787ad8b8678`, build `ccbafdba2b1a`\
-**Reviewed branch head before this documentation checkpoint:** `83bec135cd0962381709af6a96681736d0d81a51`\
-**Current release branch:** `e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208`\
-**Acceptance evidence:** [CHIP_ACCEPTANCE.json](docs/CHIP_ACCEPTANCE.json)
+**Status snapshot:** 2026-12-14T23:46:52Z (UTC)\
+**Current public release:** CHIP-001 — published and verified, build `ccbafdba2b1a`\
+**Active feature:** none; CHIP-001 release complete\
+**Completed owner:** ChatGPT\
+**Review:** [merged PR #34](https://github.com/Wh1tkr/queen-city-21/pull/34)\
+**Accepted runtime:** `8620ce5dd5e628c1303c4d3d233f0787ad8b8678`\
+**Main merge:** `2c30a2f4a50e6cff54642ed144d9057e5d4b313c`\
+**Release branch commit:** `6281f23391c678c6bc7a7452dbd90ef7201c7391`\
+**Pages deployment:** [run 49421447006](https://github.com/Wh1tkr/queen-city-21/actions/runs/49421447006), succeeded\
+**Final receipt:** [CHIP_DEPLOYMENT.json](docs/CHIP_DEPLOYMENT.json)\
+**Pre-publication acceptance:** [CHIP_ACCEPTANCE.json](docs/CHIP_ACCEPTANCE.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, the release branch and the observed public build are separate states.
 
-## Current priority and publication state
+## CHIP-001 complete — redesigned chips are live
 
-### CHIP-001 — implementation and review complete; publication pending
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves build **`ccbafdba2b1a`**. Pages deployed successfully at **23:45:20 UTC on 2026-12-14**. At 23:45:53 UTC, all 17 checked public URLs returned HTTP 200 with exact accepted bytes, including root/index, plain/versioned artwork and renderer, service worker, unchanged layout/session/room assets and the dated published status/log. The following cloud-browser inspection visibly confirmed the new wallet/dealer-tray artwork on House Classic and read the exact new Version label in Settings. Existing saved state stayed intact; no new wager or round was created.
 
-The owner explicitly requested completion and publication on 2026-12-14. Existing approval covers this release. Fresh remote checks retain main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd` and the release ref above; PR #34 is the only open PR. The accepted runtime is frozen. No implementation work or additional user approval remains before publication.
+Shared 512px face artwork and wrapped side artwork cover all five collections, six denominations, four edge choices and custom colors across wallet/wagers, dealer trays, chip movement, opponent stacks, Maker previews and actual 3D. Thin bevels, aligned inserts, consistent stack spacing, readable inlays and restrained material response replace the broad rims and artificial stacks. Equipment finishes affect the tray frame without changing chip colors. Native pointer timestamps now distinguish a quick tap from a deliberate hold even when rendering delays event processing; deliberate flips happen on release before the 3D click handler. Rules, settlement logic, session implementation and accepted 2D layout are unchanged.
 
-Shared 512px face artwork and wrapped side artwork now cover all five collections, six denominations, four edge choices and custom colors across 2D wallet/wagers, dealer trays, chip movement, opponent stacks, Maker previews and real 3D. Thin bevels, aligned inserts, consistent stack spacing, readable inlays and restrained material response replace the old broad rims and artificial stacks. Equipment finishes affect the tray frame without changing denomination colors. The live-input investigation also fixed delayed quick taps being classified as long holds: actual pointer timestamps determine a flip on release, before the 3D click handler. Rules, accounting, saved-game implementation and the accepted 2D layout remain unchanged.
+**Acceptance scope and limitation:** 22 completed cases (21 candidate plus pinned baseline) contain 2,994 passing assertions and 112 hash-verified PNGs. Independent visual review covers all 47 selected actual-3D images and six final-runtime 2D sample frames. Desktop/phone coverage includes all collections and denominations, custom looks, drag/cancel/refunds, saved wagers, split/both doubles, side payouts, opponents and exactly-once settled payouts after reload. All 15 focused production-source gesture regressions pass, with negative controls detecting the prior timer bug and wrong event order.
 
-**Release decision:** accept this web build on completed desktop/phone evidence and the recorded tablet supplement. The automated aggregate remains **false**: 22 of 23 selected cases completed (21 candidate cases plus the pinned baseline); the supplemental tablet full-table capture did not finish. This is an explicit manual acceptance decision, not a relabeled all-green test run.
+The supplemental tablet case completed 100 assertions, all six denomination spend/refund cycles, the exact staged $71 wager and a reviewed Maker image. Its final full-table screenshot and later successful tail did not finish before the deadline. The automated 23-case aggregate remains **false**. The scoped web release was explicitly accepted on the completed evidence and documented tablet supplement; publication did not relabel that incomplete case. Physical-device GPU and frame-rate certification are not claimed.
 
-The 22 completed scopes contain 2,994 passing assertions and 112 hash-verified PNGs (111 browser frames and one artwork specimen, including two baseline frames). All final-source runtime/harness identities and error counts are recorded. Independent reviewers inspected all 47 selected actual-3D images plus six final-runtime 2D sample frames. Desktop and phone cover all collections, every denomination, custom looks, drag/cancel/refunds, saved wagers, split/both doubles, side payouts, opponents and exactly-once settled payouts after reload. All 15 focused production-source gesture regression tests pass, with negative controls detecting the original timer bug and wrong capture order.
+The actual release changes only three existing runtime files, adds `chip-art.js`, and updates the two dated handoff files. Independent remote-tree review confirms 189 other existing production blobs/modes preserved, no deletions and 195 total blobs. Offline core caching, six dependency fingerprints and 120 native resource references include the artwork. No new native binary is distributed.
 
-The tablet case completed 100 assertions, including all six denomination spend/refund cycles and the exact staged $71 wager, and produced a reviewed Gilded Maker image. It reached its deadline during the full-table capture; that image and subsequent checks remain incomplete. No failed functional assertion or recorded page/console/request/geometry error preceded the deadline. Shared art/geometry, unchanged footprint/layout styles and complete desktop/phone evidence limit the remaining gap; no source or assertion was changed to manufacture a pass.
+**Broader CI remains separately scoped:** the accepted snapshot records WebKit core 37/37 passed; the exact historical rotated-Maker and after-hit session-handoff conditions remain. Native build and resource/widget verification passed, but its OCR Home-label gate failed on a captured loaded table, so later native steps were skipped. This is not an all-repository-green or complete-native-pass claim. See the full acceptance record for exact states, source comparisons and remaining limits.
 
-Broader CI is separately scoped: WebKit core 37/37 passed. Worlds retain the exact historical rotated-Maker failure; WebKit session retains the historical after-hit handoff readiness failure. Native build and 120-resource/widget verification passed, but its OCR launch gate expected Home text while the captured app already displayed the table; later native steps were skipped. This is a website release and not an all-repository-green or complete-native-pass claim. Exact snapshots and limitations are retained in the acceptance receipt.
+This final receipt and completed handoff live on main. The release-branch status/log remain their expressly dated publication checkpoint to avoid a documentation-only deployment loop. The owner-authorized chip redesign and publication are complete. Remaining environment realism and hosted-code placement stay queued; account development remains last.
 
-The production overlay will change only `index.html`, `table-scene.js`, `sw.js`, add `chip-art.js`, and update the dated status/work log. Offline core caching, six dependency fingerprints and native resource declarations include the shared artwork. Preserve every other existing production blob and mode. Pages success, exact public bytes and a live browser review must still be recorded; do not describe build `ccbafdba2b1a` as live yet.
+## Earlier release snapshots
 
-### TABLE-2D-001 completed — published and verified
+### Previous release: TABLE-2D-001 — published and verified
 
-[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves build **`dcf074d7548a`**. Pages completed successfully at 06:25:47 UTC. At 06:26:06 UTC, all 11 checked public URLs returned HTTP 200 and exactly matched accepted SHA256 bytes, including the home page, plain/versioned new CSS, service worker and unchanged 3D/session assets. The subsequent cloud-browser check opened House Classic and visually confirmed the new desktop table. Physical Windows/phone control is not claimed.
+The TABLE-2D-001 release served build **`dcf074d7548a`** before CHIP-001. Pages completed successfully at 06:25:47 UTC. At 06:26:06 UTC, all 11 checked public URLs returned HTTP 200 and exactly matched accepted SHA256 bytes, including the home page, plain/versioned new CSS, service worker and unchanged 3D/session assets. The subsequent cloud-browser check opened House Classic and visually confirmed the new desktop table. Physical Windows/phone control is not claimed.
 
 All 12 included 2D designs were reviewed in betting and active-hand states on phone and desktop. The overhaul removes oversized whole-interface desktop scaling, bounds the table and action controls, fits cards to their actual hand space, keeps the wallet visible and separates wager centres from information controls. Crowded split/opponent tables have dedicated arrangements. Result banners reserve their real height. Compact and landscape layouts use a short net/verdict; other layouts switch to that summary when the full receipt still cannot fit. Full detail remains available. Safe-area, Christmas and landscape arrangements were checked.
 
@@ -44,7 +46,7 @@ The release changes three runtime paths (`index.html`, `table-2d.css`, `sw.js`) 
 
 The original claim and rejected-candidate findings are preserved chronologically in [the work log](docs/WORK_LOG.md). The accepted manifest remains the dated pre-publication checkpoint. This final receipt and completed handoff live on main; the published status/log remain their explicitly dated acceptance snapshot to avoid a documentation-only redeployment loop.
 
-**Next action:** publish the accepted CHIP-001 runtime, verify Pages and served bytes, then record the live browser result. Remaining environment realism and hosted-code placement follow; account development remains last.
+**Next action:** CHIP-001 is complete. Remaining environment realism and hosted-code placement are queued; account development remains last. Claim the next feature separately and refresh refs before editing.
 
 ## Previous release: WORLD-001
 
