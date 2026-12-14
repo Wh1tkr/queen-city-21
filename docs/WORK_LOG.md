@@ -457,3 +457,8 @@ Pre-publication source review found clipping in the tallest wallet and single-ch
 ## 2026-12-14T21:31:59Z — CHIP-001 underside insert alignment
 
 The first implementation is preserved remotely at fa7502f59e7d47fda54077babce17bc598be7bba. Independent review also found that the asymmetric wide insert pattern on the bottom cap was mirrored against the side band. The underside now uses an aligned outer annulus while retaining the readable inner inlay orientation, with no extra texture or material. Real Three.js geometry checks report all 130 outer-ring UV samples aligned, no invalid normals/UVs or inward/degenerate triangles. Syntax and whitespace checks pass. The fingerprint is regenerated for this exact renderer. Browser visual and gameplay acceptance remain pending; no live change.
+
+
+## 2026-12-14T22:17:57Z — CHIP-001 type clarity and atlas compositing
+
+The first actual source-canvas face review showed the small DOLLARS label crowding the enlarged denomination, so that redundant word is removed. A bounded local native-canvas attempt to generate the first atlas was killed by the host; this is not evidence of browser failure. Review identified approximately 17,000 repeated one-pixel source draw calls in the original atlas path. The revised path samples each side band into one small raster, composites a wallet/single chip once per denomination, then reuses those tiles for stacks. This preserves matching inserts and inventory proportions while avoiding repeated source snapshots. Syntax passes; browser evidence is still pending in draft PR #34. No performance claim is made until measured.

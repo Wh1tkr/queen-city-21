@@ -110,7 +110,6 @@
       crown(x, -55, p.line);
       const label = o.value === 1000 ? '1K' : String(o.value), size = label.length > 2 ? 116 : 140;
       x.fillStyle = p.ink; x.font = 'bold ' + size + 'px Georgia, serif'; x.fillText(label, 0, 35);
-      x.font = '600 18px Arial, sans-serif'; x.fillStyle = p.line; x.fillText('DOLLARS', 0, 98);
       if (o.lighting) {
         const light = x.createLinearGradient(-170, -230, 170, 240); light.addColorStop(0, '#ffffff20'); light.addColorStop(.45, '#ffffff00'); light.addColorStop(1, '#000b172c');
         circle(x, 255, light);
@@ -141,12 +140,20 @@
     const face = faceCanvas(value, o), side = edgeCanvas(value, o), rx = diameter / 2, ry = rx * ratio;
     // Unwrap the visible half-cylinder through perspective, so edge spots line up
     // with the face rather than turning into straight repeated CSS stripes.
-    for (let col = 0; col < Math.ceil(diameter); col++) {
+    const width = Math.ceil(diameter), height = Math.ceil(2 * ry + thickness + 2);
+    const band = canvas(width, height), bx = band.getContext('2d');
+    const pixels = bx.createImageData(width, height), source = side.getContext('2d').getImageData(0, 0, 1024, 128).data;
+    for (let col = 0; col < width; col++) {
       const dx = Math.min(1, Math.max(-1, (col + .5 - rx) / rx));
-      const a = Math.acos(dx), sy = Math.sqrt(Math.max(0, 1 - dx * dx)) * ry;
-      const u = (((a - rotation) / TAU) % 1 + 1) % 1;
-      x.drawImage(side, Math.min(1023, Math.floor(u * 1024)), 0, 1, 128, cx - rx + col, cy + sy - 1, 1.2, thickness + 1);
+      const a = Math.acos(dx), front = ry + Math.sqrt(Math.max(0, 1 - dx * dx)) * ry;
+      const u = Math.floor(((((a - rotation) / TAU) % 1 + 1) % 1) * 1024);
+      for (let row = Math.max(0, Math.floor(front - 1)); row < Math.min(height, Math.ceil(front + thickness)); row++) {
+        const v = Math.max(0, Math.min(127, Math.floor((row - front) / thickness * 128)));
+        const from = (v * 1024 + u) * 4, to = (row * width + col) * 4;
+        pixels.data[to] = source[from]; pixels.data[to + 1] = source[from + 1]; pixels.data[to + 2] = source[from + 2]; pixels.data[to + 3] = source[from + 3];
+      }
     }
+    bx.putImageData(pixels, 0, 0); x.drawImage(band, cx - rx, cy - ry);
     x.save(); x.translate(cx, cy); x.scale(1, ratio); x.rotate(rotation); x.drawImage(face, -rx, -rx, diameter, diameter); x.restore();
     x.beginPath(); x.ellipse(cx, cy + thickness, rx - .5, ry, 0, 0, Math.PI); x.strokeStyle = '#07141b50'; x.lineWidth = .65; x.stroke();
   }
@@ -157,11 +164,16 @@
       const cell = 192, c = canvas(cell * 6, cell * 7), x = c.getContext('2d');
       for (let col = 0; col < DEN.length; col++) {
         const d = DEN[col], o = opt(d);
+        // Composite each physical chip once. Stacking reuses a small tile,
+        // instead of unwrapping the same half-cylinder for every layer.
+        const walletTile = canvas(cell), singleTile = canvas(cell);
+        oneChip(walletTile.getContext('2d'), d, o, 96, 96, 177, .67, 177 * .075);
+        oneChip(singleTile.getContext('2d'), d, o, 96, 96, 184, .89, 184 * .075);
         for (let row = 0; row < 6; row++) {
           x.save(); x.translate(col * cell, row * cell); x.beginPath(); x.rect(0, 0, cell, cell); x.clip();
           const count = row < 5 ? row + 1 : 1, diameter = row === 5 ? 184 : 177, ratio = row === 5 ? .89 : .67, thickness = diameter * .075;
           const bottom = row === 5 ? 184 : 186, cy = bottom - diameter / 2 * ratio - thickness;
-          for (let k = 0; k < count; k++) oneChip(x, d, o, 96 + (k ? Math.sin(k * 1.9) * .8 : 0), cy - k * (thickness - .8), diameter, ratio, thickness, k ? Math.sin(k * 2.1) * .025 : 0);
+          for (let k = 0; k < count; k++) x.drawImage(row === 5 ? singleTile : walletTile, k ? Math.sin(k * 1.9) * .8 : 0, cy - 96 - k * (thickness - .8));
           x.restore();
         }
         // Keep the inventory clip contract: the last chip starts at 76%,
