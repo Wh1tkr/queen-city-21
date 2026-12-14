@@ -738,29 +738,29 @@ html:not(.cinematic) #app #roundResult small { font-size: 12px; line-height: 1.4
 html:not(.cinematic) #app #roundResult .round-result-compact { display: none; }
 /* The compact summary fits the reserved message row. The complete receipt
    remains available in the result's accessible text and hand history. */
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult {
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult {
   max-width: calc(100% - 8px);
   padding: 2px 6px;
 }
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult .round-result-amount {
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult .round-result-amount {
   display: block;
   color: #f5e9cb;
   font: 700 18px/1.1 Georgia, serif;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult[data-outcome=win] .round-result-amount { color: #d5edbc; text-shadow: 0 0 18px #9fd27a40; }
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult[data-outcome=loss] .round-result-amount { color: #ffd0bf; }
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult .round-result-verdict {
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult[data-outcome=win] .round-result-amount { color: #d5edbc; text-shadow: 0 0 18px #9fd27a40; }
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult[data-outcome=loss] .round-result-amount { color: #ffd0bf; }
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult .round-result-verdict {
   display: block;
   margin-top: 1px;
   color: #dfdccd;
   font: 550 10px/1.2 system-ui;
   white-space: nowrap;
 }
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult > strong,
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult > small { display: none; }
-html:not(.cinematic):is(.compact2d, .land) #app #table #roundResult > .round-result-compact { display: block; }
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult > strong,
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult > small { display: none; }
+html:not(.cinematic):is(.compact2d, .land, .compactresult2d) #app #table #roundResult > .round-result-compact { display: block; }
 html:not(.cinematic) #app #msg { font-size: 18px; }
 
 /* The existing live notice is centered in the reserved felt message row.

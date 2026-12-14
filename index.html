@@ -1164,9 +1164,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: ef82b8dd047e6870 -->
+<!-- Scene assets: 77dfb34ae4a86ac6 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
-<link rel="stylesheet" href="table-2d.css?v=02937958ced73871">
+<link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1481,7 +1481,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 697364f8a27a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · dcf074d7548a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1588,7 +1588,7 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
  const iw=innerWidth,view=tableViewport(iw,innerHeight,st),ih=view.height;DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
  // The existing .rot rule handles Sideways; no whole-interface scale is needed.
  const u=1;U=1;const W=Wp,H=Hp;LAND=ROT||(W>H&&H<=560);
- ROOT.style.cssText='';
+ ROOT.style.cssText='';DE.classList.remove('compactresult2d');
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
  const [it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[Math.max(st,view.top),sr,sb,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
@@ -1638,6 +1638,11 @@ function fitClassicSpace(){
   if(overflow<=2||CWB<=44)break;
   CWB=Math.max(44,CWB-Math.ceil(overflow/2.8));
   DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
+ }
+ // A full receipt can still exceed a short laptop after cards reach their
+ // readable floor. Use the same concise summary only when space requires it.
+ if(table.scrollHeight>table.clientHeight+2&&CWB<=44&&!$('#roundResult').hidden&&!DE.classList.contains('compactresult2d')){
+  DE.classList.add('compactresult2d');sizeClassicResult();
  }
 }
 /* Preserve readable corner indices as a hand grows. The same card nodes and
@@ -2880,6 +2885,7 @@ function hideRoundResult(){
  clearTimeout(resultTimeout);
  $('#roundResult').hidden=true;
  $('#app').style.removeProperty('--2d-result-height');
+ DE.classList.remove('compactresult2d');
 }
 function showRoundResult(net,entry,blackjack){
  clearTimeout(resultTimeout);resultTimeout=setTimeout(hideRoundResult,3200);
