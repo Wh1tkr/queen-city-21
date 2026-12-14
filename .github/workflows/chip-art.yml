@@ -20,7 +20,7 @@ jobs:
   chips:
     name: Chips (${{ matrix.browser }} / ${{ matrix.view }} / ${{ matrix.profile }} / ${{ matrix.case }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: ${{ matrix.scope == 'spot' && 20 || 15 }}
     strategy:
       fail-fast: false
       matrix:
@@ -76,8 +76,20 @@ jobs:
           - browser: chromium
             view: cinematic
             profile: desktop
-            case: play
-            scope: play
+            case: drag
+            scope: drag
+            styles: gilded
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: round
+            scope: round
+            styles: gilded
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: sides
+            scope: sides
             styles: gilded
           - browser: chromium
             view: cinematic
@@ -118,8 +130,20 @@ jobs:
           - browser: chromium
             view: cinematic
             profile: phone
-            case: play
-            scope: play
+            case: drag
+            scope: drag
+            styles: gilded
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: round
+            scope: round
+            styles: gilded
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: sides
+            scope: sides
             styles: gilded
           - browser: chromium
             view: cinematic
@@ -151,16 +175,16 @@ jobs:
           python -m pip install --upgrade pip playwright
           python -m playwright install --with-deps ${{ matrix.browser }}
       - name: Check actual chip surfaces and wagers
-        timeout-minutes: 9
+        timeout-minutes: ${{ matrix.scope == 'spot' && 11 || 9 }}
         run: >-
-          timeout --signal=TERM --kill-after=10s 510s
+          timeout --signal=TERM --kill-after=10s ${{ matrix.scope == 'spot' && '630s' || '510s' }}
           python scripts/check_chip_art.py
           --view ${{ matrix.view }}
           --profile ${{ matrix.profile }}
           --browser ${{ matrix.browser }}
           --scope ${{ matrix.scope }}
           --styles ${{ matrix.styles }}
-          --timeout 480
+          --timeout ${{ matrix.scope == 'spot' && 600 || 480 }}
           --output "${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.case }}"
       - name: Save images and progress
         if: always()

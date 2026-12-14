@@ -495,7 +495,7 @@ class ChipCheck:
         self.page.wait_for_function("!document.querySelector('.chip.drag')")
         self.page.wait_for_timeout(100)  # Existing 60 ms click-suppression interval.
 
-    def gameplay(self):
+    def drag_gameplay(self):
         start = self.game()
         self.wager(25)
         self.wager(5)
@@ -509,6 +509,14 @@ class ChipCheck:
         self.check("dragging last chip back refunds exactly $5", self.game()["bank"] == start["bank"] - 25 and self.game()["bets"]["main"] == 25)
         self.stage_shoe(['8S', '9D', '8H', '7C', '3S', 'TH', '2C', '9H', 'TS'])
         self.check("staged wager and refund survive reload", self.game()["bank"] == start["bank"] - 25 and self.game()["bets"]["main"] == 25)
+        return start
+
+    def split_gameplay(self, start=None):
+        if start is None:
+            start = self.game()
+            self.wager(25)
+            self.stage_shoe(['8S', '9D', '8H', '7C', '3S', 'TH', '2C', '9H', 'TS'])
+            self.check("staged split wager survives reload", self.game()["bank"] == start["bank"] - 25 and self.game()["bets"]["main"] == 25)
         self.tap("#bDeal")
         self.turn()
         self.capture("active-wager")
@@ -535,6 +543,7 @@ class ChipCheck:
         self.check("settled payout survives reload exactly once",
                    self.game()["bank"] == result["bank"] and self.game()["history"] == result["history"])
 
+    def side_gameplay(self):
         before_side = self.game()
         self.wager(25)
         for side in ("ll", "bu", "tri"):
@@ -560,6 +569,10 @@ class ChipCheck:
         self.page.wait_for_function("__bj.PLS.length===3 && __bj.PLS.filter(p=>p.kind==='bot').every(p=>p.bets.main>0)")
         self.capture("opponent-bankroll-stacks")
         self.check("seating opponents preserves player's money", self.game()["bank"] == before_bots["bank"] and self.game()["bets"] == before_bots["bets"])
+
+    def gameplay(self):
+        self.split_gameplay(self.drag_gameplay())
+        self.side_gameplay()
 
     def specimens(self):
         if self.args.baseline:
@@ -648,12 +661,18 @@ class ChipCheck:
             self.settle()
             if self.args.profile == "desktop" and self.args.view == "classic":
                 self.specimens()
-            if self.args.scope not in ("play", "custom"):
+            if self.args.scope in ("all", "designs", "spot"):
                 self.designs()
-            if self.args.scope not in ("spot", "play"):
+            if self.args.scope in ("all", "designs", "custom"):
                 self.custom()
             if self.args.scope in ("all", "play"):
                 self.gameplay()
+            elif self.args.scope == "drag":
+                self.drag_gameplay()
+            elif self.args.scope == "round":
+                self.split_gameplay()
+            elif self.args.scope == "sides":
+                self.side_gameplay()
             self.check("no page or JavaScript errors", not self.report["page_errors"], self.report["page_errors"])
             self.check("no console warnings or errors", not self.report["console"], self.report["console"])
             self.check("all local assets loaded", not self.report["failed_local_responses"], self.report["failed_local_responses"])
@@ -696,7 +715,7 @@ def main():
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--executable", help="Optional separately installed executable for the selected browser")
     parser.add_argument("--styles", default=",".join(STYLES))
-    parser.add_argument("--scope", choices=("all", "designs", "play", "spot", "custom"), default="all")
+    parser.add_argument("--scope", choices=("all", "designs", "play", "spot", "custom", "drag", "round", "sides"), default="all")
     parser.add_argument("--baseline", action="store_true", help="Record old-art observations without candidate shared-art assertions")
     parser.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
