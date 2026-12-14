@@ -227,3 +227,45 @@ A fresh production-head check still found `ed2ca64b`. The 13-path web patch crea
 Public verification at 00:29:44 UTC returned HTTP 200 for all 13 changed files plus `session-guard.js`; every Git blob hash matched the reviewed source, and HTML reported `Queen City 21 · 1bff6179f6ae`. The complete record is `docs/WORLD_001_DEPLOYMENT.json`. This is post-deployment byte verification, not an unperformed live-browser playthrough. Browser acceptance occurred before publication on the exact runtime bytes.
 
 The Grand Casino pilot is live; the other five worlds, stylized exterior, tiny/tight split side labels, physical-device performance evidence and separate reliability/native observations remain open. Hosted-code relocation stays in DESKTOP-001 and accounts remain last. No next runtime task has been started.
+
+## 2026-12-14T00:58:00Z — Backfill: Dec 12–13 releases made before this log existed
+
+**Owner:** Claude (documentation only), branch `claude/project-thread-6pp9ur`, base `8f11aa2`\
+**Why:** this log began at 2026-12-13T20:41Z. The releases below were already merged and published, but had no entry. Each item was checked against its merged pull request, its main commit and its `gh-pages` "Publish" commit. Builds are the `BUILD` value named in that Publish commit. No runtime file changed in this entry, and nothing here is newly verified on the live site.
+
+### Claude work, 2026-12-12 (UTC)
+
+| PR | What changed | Main merge | Publish (`gh-pages`) |
+| --- | --- | --- | --- |
+| #11 | A guest's bought chips are added only after the host confirms them | `9d1fbb8` | `c5e8689` |
+| #12, #13 | Sit out at a shared table without leaving (keeps seat, chips and connection); #13 removed accidentally committed bytecode | `d3356d0`, `faa9928` | `8f66b5c` |
+| #14 | Three-AI playtest fixes: side bet capped at the main bet, guests can cancel Ready and see who is ready, host reminders, daily seeded shoe and streak, 22 skill badges, Solo/Shared stats split, hand-history filters, coach "why" notes, tap to speed up, side-bet paytable "i" | `84e24b7` | `fb2d302` |
+| #15 | No coach hints, mistake popups or insurance tips at tables shared with friends; Training room closed during a shared hand | `75e8218` | `114b00f` |
+| #16 | Round result banner shown once at one size and glides into place | `26aa0e6` | `1f9ac49` |
+| #17 | Card styles: Classic, Old and worn, Modern, Black and gold (Customize › Card style) | `fb3431f` | `7c8c799` |
+
+### ChatGPT/Codex work, 2026-12-13 05:39Z–17:39Z (UTC)
+
+| PR | What changed | Main merge | Publish and build |
+| --- | --- | --- | --- |
+| #18 | Table Studio: themes, felt textures, rail materials, lighting, chips, card edges and saved looks | `9f78580` | `ce2f8fe` |
+| #19 | Cinematic 3D table (bundled Three.js, `table-scene.js/.css`) with live customization and a phone layout | `6944aac` | `c14deac`, `b3a4bdef7e0a` |
+| #20 | Six 3D worlds with orbit and zoom, and physical game objects | `2fb43a3` | `ec47b18`, `af4e8dfa8898` |
+| #21 | 3D table stays active throughout play | `35593f9` | `094aa65`, `d4ced2febde0` |
+| #22 | Original 2D and Immersive 3D selectable everywhere | `7f2ddd2` | `5a61713`, `befe77e08cff` |
+| #23 | Unique 360° panoramas replace mirrored world tiles | `8b53450` | `eae8031`, `012f2b30afaf` |
+| #24 | Casino Maker rebuilt as the single 2D and 3D appearance editor (replaces Table Studio's screen) | `2355b9b` | `e36e9cc`, `2cd781b9c384` |
+| #25, #26 | Betting circles and wallet chips on the 3D felt, compact wager/turn header, dealer deal/peek/reveal/split/collect animations repaired; tests aligned | `ef58fb8`, `1bb8361` | `8ae586a`, `ec9d55ee6d02` |
+| #27 | Casino Maker redesign and 3D play stability | `e94440f` | `94c1da0`, `806a6c998317` |
+
+These commits carry no detailed body text, so this table is drawn from PR titles and commit subjects only. Their test results were not recorded at the time and are not claimed here.
+
+### Parked Claude draft (not merged)
+
+`claude/project-thread-s7y1aq` (head `6cb4de0`, based on `fb3431f`) holds a full-screen Customize rewrite with a lobby button. Casino Maker (#24/#27) superseded it, and it predates the 3D rewrite, so it should not be merged. Ideas in it that Casino Maker still lacks as of `8f11aa2`: four-colour suits, confetti/sparkle toggles, bet-stack neatness, and brightness/warmth/spotlight/edge-shadow sliders (Casino Maker has four lighting presets). If wanted, rebuild them inside Casino Maker as a queued POLISH-001 item.
+
+### Gaps found while backfilling
+
+- The two held drafts in PROJECT_STATUS.md (`d16a08c`, `5666595`) are not present on GitHub. They exist only on the machine that made them.
+
+**Next action:** unchanged; see PROJECT_STATUS.md. From now on, every Claude change appends an entry here, following AGENTS.md "Leave a usable handoff".
