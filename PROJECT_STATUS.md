@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T06:28:53Z (UTC)\
+**Status snapshot:** 2026-12-14T13:06:14Z (UTC)\
 **Current public release:** TABLE-2D-001 responsive 2D overhaul, build `dcf074d7548a`\
-**Feature status:** Completed, published and public bytes verified\
-**Current owner:** No active runtime claim; ChatGPT completed the release and handoff\
+**Active feature:** CHIP-001 — all chip collections and rendering surfaces\
+**Current owner:** ChatGPT on `codex/chip-realism`\
 **Review:** [merged PR #33](https://github.com/Wh1tkr/queen-city-21/pull/33), accepted runtime `9528c758805a4fed58fab4edfee1a969dba307dc`\
 **Main merge:** `686d1d9fd54d6c38cfa900b0056808c998c372f5`\
 **Release branch commit:** `e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208`\
@@ -13,6 +13,16 @@
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, the release branch and the observed public build are separate states.
 
 ## Current priority and publication state
+
+### Active claim: CHIP-001 — realistic chips throughout the game
+
+Claim/start and latest update: 2026-12-14T13:06:14Z. The owner reports that the chips look ugly and unrealistic and asks for every chip to be reviewed and improved. Existing full implementation/publication approval and browser-before-publication requirements apply. Fresh main is `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`; gh-pages is `e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208`; no open PRs were present. A new isolated checkout matches all 252 main blobs exactly.
+
+Scope: all five collections and six denominations across 2D wallet stacks, wager stacks, dealer tray, chip movement, opponent bankroll stacks, Maker previews and real 3D. Preserve custom colors/edge patterns, values, wagers/accounting, saves, controls and the accepted 2D layout. Improve physical material, inlay/denomination design, bevels, side inserts, stack thickness/contact shadows and consistency. The uploaded example uses the custom/gilded CSS path with broad brown/gold rims, flat colored centers and synthetic box-shadow stacks.
+
+Ownership: lead owns shared `chip-art.js`, `index.html`, dependency/cache/native packaging and shared handoff; the 3D contributor owns `table-scene.js`; validation owns `scripts/check_chip_art.py`, the focused workflow and `tests/README.md`; visual review is read-only. Potential supporting files include `scripts/stamp_build.py`, `sw.js`, native project/resources CI and offline resource coverage. Record source and browser evidence before publication. New external assets are not required by the proposed shared procedural art.
+
+The prior 2D release remains live and verified. CHIP-001 runtime implementation and browser acceptance have not started at this claim. This request is the current priority; 3D-environment and hosted-code work remain queued and accounts remain last.
 
 ### TABLE-2D-001 completed — published and verified
 
@@ -28,7 +38,7 @@ The release changes three runtime paths (`index.html`, `table-2d.css`, `sw.js`) 
 
 The original claim and rejected-candidate findings are preserved chronologically in [the work log](docs/WORK_LOG.md). The accepted manifest remains the dated pre-publication checkpoint. This final receipt and completed handoff live on main; the published status/log remain their explicitly dated acceptance snapshot to avoid a documentation-only redeployment loop.
 
-**Next action:** resume the remaining Grand Casino realism/readability work and move the hosted-table code out of the central 3D view. Claim the next bounded scope after refreshing refs. Account development remains last.
+**Next action:** implement and visually validate CHIP-001 across the actual chip surfaces, then publish after acceptance. Remaining environment realism and hosted-code placement follow; account development remains last.
 
 ## Previous release: WORLD-001
 

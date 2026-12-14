@@ -426,3 +426,11 @@ Broader status at 06:28:29 UTC: source-7 WebKit save/recovery is 13/13; worlds i
 Added `docs/TABLE_2D_DEPLOYMENT.json` with source, acceptance, merge, release, deployment, public hashes, preserved scope, browser observations and precise limits. Updated the current shared status to completed and retained the rejected-candidate history here. These final receipt files are main-only; the published handoffs remain the dated acceptance snapshot. Fresh main was `686d1d9fd54d6c38cfa900b0056808c998c372f5` and no open pull requests were present before this documentation update.
 
 Next: claim the remaining Grand Casino realism/readability or hosted-table-code placement scope, preserving the new 2D layout. Account development remains last. No new runtime scope is claimed by this completion record.
+
+## 2026-12-14T13:06:14Z — CHIP-001 claimed: all chip collections and surfaces
+
+The owner rejects the chip appearance in the uploaded screenshot and requests a complete chip review and substantial visual improvement. Fresh main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`, gh-pages `e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208`, no open pull requests. The isolated `codex/chip-realism` checkout was reconstructed from and hash-checked against all 252 main blobs; the previous dirty checkout is preserved. Current public build remains `dcf074d7548a`.
+
+Source and screenshot review identify broad gold/brown rims, flat colored centers and synthetic shadow stacks in the custom 2D path. Wallet/bet/tray/photo and 3D art currently differ. Claim covers shared physical chip art across five styles, six values, four edge patterns, custom colors and all actual chip surfaces, preserving accounting, saves, controls and layout. Root owns shared art/index and dependency/cache/native packaging; a 3D contributor owns table-scene.js; validation owns the focused helper/workflow/tests README; another contributor reviews visuals independently.
+
+Next: agree the shared canvas/texture API, implement material/inlay/edge/stack improvements, capture all styles in actual phone/desktop and real 3D browser contexts, review the images and affected gameplay, then publish the accepted scope. No runtime or deployment claim is made in this planning commit. Accounts remain last.
