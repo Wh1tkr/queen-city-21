@@ -122,13 +122,13 @@ class OfflineAndLoadingTests(unittest.TestCase):
         wait_for_game(page)
         self.assertTrue(page.evaluate("!!window.__bj && document.querySelector('#diag').textContent.includes('Queen City 21')"))
         self.assertTrue(page.locator("#hPlay").is_visible())
-        # Session ownership is required at boot; the 3D scene is loaded on
-        # demand. Both must be available after losing the connection.
+        # Session ownership is required at boot; both table stylesheets and
+        # the on-demand 3D scene must be available after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['session-guard.js', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js',
+            ['session-guard.js', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js',
              ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
                  .map(el => el.getAttribute('src') || el.getAttribute('href'))
-                 .filter(path => /(?:(?:session-guard|casino-room)\\.js|table-scene\\.(?:js|css))(\\?|$)/.test(path)),
+                 .filter(path => /(?:(?:session-guard|casino-room)\\.js|table-scene\\.(?:js|css)|table-2d\\.css)(\\?|$)/.test(path)),
              ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas']
                  .flatMap(world => ['img/worlds/' + world + '.png',
                                     'img/worlds/' + world + '-preview.webp']),

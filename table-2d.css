@@ -1,0 +1,1103 @@
+/* Queen City 21 — responsive overhead table.
+   The classic table uses native CSS pixels. Appearance remains owned by the
+   selected Maker design; these rules only arrange the existing game elements.
+   The cinematic view, including its lightweight fallback, is kept separate. */
+
+html:not(.cinematic) #app {
+  --bw: clamp(9px, 1vw, 16px);
+  --2d-header-height: 56px;
+  --2d-table-width: 1240px;
+  --2d-controls-width: 1040px;
+  --2d-tray-width: 280px;
+  --2d-main-size: 78px;
+  --2d-side-size: 58px;
+  --2d-bet-gap: 22px;
+  --2d-chip-size: 54px;
+  --2d-land-controls: 238px;
+  --2d-lights-height: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: var(--vh, 100dvh);
+  min-height: 0;
+  overflow: hidden;
+}
+
+html:not(.cinematic).xmas #app {
+  --strand-height: 30px;
+  --2d-lights-height: var(--strand-height);
+}
+
+html:not(.cinematic) #app > .holiday-lights {
+  flex: none;
+  align-self: stretch;
+  height: var(--strand-height, 0px);
+  margin: 0 var(--bw);
+  top: 0;
+}
+
+/* Menu, wager and turn occupy one predictable row in every overhead view. */
+html:not(.cinematic) #app #tableNav {
+  position: absolute;
+  inset: calc(var(--it) + var(--2d-lights-height) + var(--bw)) var(--ir) auto var(--il);
+  width: auto;
+  max-width: var(--2d-table-width);
+  height: var(--2d-header-height);
+  min-height: 44px;
+  margin-inline: auto;
+  padding: 0 calc(var(--bw) + 14px);
+  grid-template-columns: minmax(150px, 1fr) auto minmax(90px, 1fr);
+  gap: 16px;
+}
+
+html:not(.cinematic) #app #tableNav #tableGlance {
+  display: grid;
+  grid-area: 1 / 1;
+  justify-self: start;
+  grid-template-columns: minmax(0, 1fr) 8px;
+  align-items: center;
+  column-gap: 12px;
+  width: min(100%, 260px);
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 5px 9px 5px 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  color: #fff3d8;
+  cursor: pointer;
+}
+
+html:not(.cinematic) #app #tableGlance::before,
+html:not(.cinematic) #app #tableGlance .glanceBadge { display: none; }
+
+html:not(.cinematic) #app #tableGlance .glanceCopy { min-width: 0; }
+
+html:not(.cinematic) #app #tableGlance b,
+html:not(.cinematic) #app #tableGlance small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:not(.cinematic) #app #tableGlance b {
+  font: 650 14px/1.25 Inter, system-ui, sans-serif;
+  color: #fff4dc;
+}
+
+html:not(.cinematic) #app #tableGlance small {
+  margin-top: 2px;
+  font: 500 12px/1.25 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--trim) 75%, #fff 25%);
+}
+
+html:not(.cinematic) #app #tableGlance i {
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  opacity: .8;
+}
+
+html:not(.cinematic) #app #tableNav #bMenu {
+  grid-area: 1 / 3;
+  position: static;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-width: 76px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--trim);
+}
+
+html:not(.cinematic) #app #tableNav #bMenu span {
+  display: inline;
+  position: static;
+  transform: none;
+  margin: 0;
+  font: 650 13px/1.2 Inter, system-ui, sans-serif;
+  color: #f8efdc;
+}
+
+html:not(.cinematic) #app #tableInfo {
+  display: flex;
+  grid-area: 1 / 2;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font: 600 12px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: .025em;
+  color: #eee8d3;
+}
+
+html:not(.cinematic) #app #dealerPolicy {
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+  color: #d4d8cb;
+}
+
+html:not(.cinematic) #app #tableNav button:focus-visible {
+  outline: 2px solid #fff1c3;
+  outline-offset: 2px;
+}
+
+/* The felt fills the window; equipment and play have a comfortable maximum
+   width so a wide monitor does not pull related objects apart. */
+html:not(.cinematic) #app > #table {
+  position: relative;
+  flex: 1 1 0;
+  align-self: center;
+  width: 100%;
+  max-width: var(--2d-table-width);
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  padding: calc(var(--it) + var(--2d-header-height) + var(--bw) + 8px)
+    calc(var(--ir) + var(--bw) + 16px) 8px
+    calc(var(--il) + var(--bw) + 16px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(42px, 1fr) auto auto;
+  row-gap: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  --cw: var(--cwb);
+}
+
+html:not(.cinematic) #app #table .dz {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  --cw: var(--cwb);
+}
+
+html:not(.cinematic) #app #table .dz #tray {
+  position: relative;
+  flex: none;
+  width: min(58%, var(--2d-tray-width));
+  min-height: 0;
+  height: auto;
+  margin: 0 0 5px;
+  aspect-ratio: 1000 / 281;
+}
+
+html:not(.cinematic).xmas #app #table .dz #tray {
+  width: min(72%, calc(var(--2d-tray-width) * 1.22));
+  aspect-ratio: 3.4;
+}
+
+html:not(.cinematic) #app #table .equipment-captions {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 0 11px;
+  padding: 0 7px;
+  min-height: 16px;
+  font: 500 12px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #e0e5d6;
+}
+
+html:not(.cinematic) #app #table .equipment-captions #tcode {
+  margin: 0;
+  font: 600 12px/1.3 Inter, system-ui, sans-serif;
+  white-space: normal;
+  text-align: center;
+}
+
+html:not(.cinematic) #app #table .tray {
+  top: calc(var(--it) + var(--2d-header-height) + var(--bw) + 12px);
+  width: 72px;
+  scale: 1;
+  --cw: 76px;
+  pointer-events: none;
+}
+
+html:not(.cinematic) #app #table #discard {
+  left: calc(var(--il) + var(--bw) + 26px);
+}
+
+html:not(.cinematic) #app #table #shoe {
+  right: calc(var(--ir) + var(--bw) + 26px);
+}
+
+html:not(.cinematic) #app #table .dz > .hand {
+  flex: none;
+  max-width: calc(100% - 22px);
+  margin: 0 0 20px;
+}
+
+html:not(.cinematic)[data-g=bet] #app #table .hand:has(> .cards:empty) {
+  visibility: hidden;
+  height: 0;
+  margin: 0;
+}
+
+html:not(.cinematic) #app #table .mid {
+  position: relative;
+  align-self: stretch;
+  min-height: 42px;
+  z-index: 1;
+}
+
+html:not(.cinematic) #app #table .table-imprint {
+  inset: 0;
+  width: min(76%, 440px);
+  height: min(100%, 120px);
+  max-height: 120px;
+  margin: auto;
+  transform: none;
+  opacity: .78;
+}
+
+html:not(.cinematic):not([data-g=bet]) #app #table .table-imprint { opacity: .5; }
+
+html:not(.cinematic).bjon #app #table .table-imprint,
+html:not(.cinematic) #app #table .mid:has(#msg.show) .table-imprint,
+html:not(.cinematic) #app #table .mid:has(#roundResult:not([hidden])) .table-imprint { opacity: .1; }
+
+/* Card width and fan spacing may be reduced independently for a long hand.
+   The containing seat and its wagers keep their own dimensions. */
+html:not(.cinematic) #app #table .cards {
+  --card-step: .31;
+  height: calc(var(--cw) * 1.4);
+  width: calc(var(--cw) * (1 + (var(--n, 1) - 1) * var(--card-step)));
+  flex: none;
+}
+
+html:not(.cinematic) #app #table .card {
+  left: calc(var(--cw) * var(--i) * var(--card-step, .31));
+  width: var(--cw);
+  height: calc(var(--cw) * 1.4);
+}
+
+html:not(.cinematic) #app #table .card.side {
+  left: calc(var(--cw) * (var(--i) * var(--card-step, .31) + .22));
+}
+
+html:not(.cinematic) #app #table .tot {
+  left: 50%;
+  bottom: -17px;
+  transform: translateX(-50%);
+  margin: 0;
+  min-width: 32px;
+  padding: 3px 9px;
+  font: 700 13px/1.2 Inter, system-ui, sans-serif;
+  text-align: center;
+  border-color: color-mix(in srgb, var(--trim) 65%, transparent);
+  background: #111d19ed;
+  color: #fff3d9;
+}
+
+html:not(.cinematic) #app #table .res {
+  max-width: calc(100% + 16px);
+  padding: 4px 6px;
+  font-size: 12px;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* One player's cards, wager and amount read as a single vertical group. */
+html:not(.cinematic) #app #srow {
+  position: relative;
+  z-index: 3;
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "l r" "s s";
+  align-items: end;
+  column-gap: 14px;
+  padding: 0;
+  margin: 0;
+}
+
+html:not(.cinematic) #app #oL { grid-area: l; }
+html:not(.cinematic) #app #oR { grid-area: r; }
+
+html:not(.cinematic) #app #srow > #seats {
+  grid-area: s;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  justify-self: center;
+  align-self: end;
+  gap: 18px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0;
+  --cw: var(--cwb);
+}
+
+html:not(.cinematic) #app #seats > .seat {
+  --cs: 42px;
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 3px;
+}
+
+html:not(.cinematic) #app #seats.n1 > .seat { width: min(100%, 470px); }
+
+html:not(.cinematic) #app #seats .hand {
+  max-width: 100%;
+  margin: 0 0 20px;
+}
+
+html:not(.cinematic) #app #seats .bets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--2d-bet-gap);
+  padding: 23px 0 21px;
+  flex: none;
+  max-width: 100%;
+}
+
+html:not(.cinematic) #app #seats .spot {
+  --cs: 42px;
+  flex: none;
+  width: var(--2d-main-size);
+  height: var(--2d-main-size);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html:not(.cinematic) #app #seats .spot::before {
+  content: "Main";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  font: 650 12px/1.15 Inter, system-ui, sans-serif;
+  font-variant: normal;
+  white-space: nowrap;
+  color: #fff2d3;
+}
+
+html:not(.cinematic) #app #seats .sb {
+  --cs: 34px;
+  flex: none;
+  width: var(--2d-side-size);
+  height: var(--2d-side-size);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html:not(.cinematic) #app #seats .sb .lab,
+html:not(.cinematic) #app #seats .sb.has .lab {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  font: 600 12px/1.05 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  text-align: center;
+  color: #f8edcf;
+  text-shadow: 0 1px 2px #092019;
+}
+
+html:not(.cinematic) #app #seats .sa {
+  top: calc(100% + 3px);
+  margin: 0;
+  min-height: 17px;
+  padding: 1px 3px;
+  font: 650 12px/1.25 Inter, system-ui, sans-serif;
+  max-width: calc(var(--2d-side-size) + var(--2d-bet-gap));
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+html:not(.cinematic) #app #seats .sinfo {
+  top: -4px;
+  right: -5px;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+html:not(.cinematic) #app #seats .sinfo::before { inset: -8px; }
+
+html:not(.cinematic) #app #seats .amt {
+  width: 100%;
+  min-height: 20px;
+  margin: 0;
+  font: 600 14px/1.35 Inter, system-ui, sans-serif;
+  color: #fff3d9;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html:not(.cinematic) #app #seats .amt:empty { min-height: 0; }
+
+html:not(.cinematic) #app #srow::before,
+html:not(.cinematic) #app #srow::after {
+  left: 5%;
+  right: 5%;
+  height: 64px;
+  transform: translateY(8px);
+  opacity: .65;
+}
+
+html:not(.cinematic) #app #srow::after { transform: translateY(12px); }
+
+/* Split side bets belong to the round. Give them a shared row beneath the
+   hands rather than squeezing three extra targets into the first hand. */
+html:not(.cinematic) #app #srow > #seats:is(.n2, .n3, .n4) {
+  display: grid;
+  grid-template-columns: repeat(var(--2d-hands, 2), minmax(0, 1fr));
+  align-items: end;
+  column-gap: 14px;
+  padding-bottom: 106px;
+}
+
+html:not(.cinematic) #app #seats.n2 { --2d-hands: 2; --cw: var(--cwb); }
+html:not(.cinematic) #app #seats.n3 { --2d-hands: 3; --cw: calc(var(--cwb) * .92); }
+html:not(.cinematic) #app #seats.n4 { --2d-hands: 4; --cw: calc(var(--cwb) * .84); }
+
+html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) > .seat {
+  width: 100%;
+  padding-inline: 6px;
+}
+
+html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .bets { padding-bottom: 0; }
+
+html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb {
+  position: absolute;
+  bottom: 23px;
+  transform: translateX(-50%);
+}
+
+html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=ll] { left: calc(50% - 108px); }
+html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=bu] { left: 50%; }
+html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=tri] { left: calc(50% + 108px); }
+
+html:not(.cinematic) #app #table.noside #seats:is(.n2, .n3, .n4) { padding-bottom: 0; }
+
+html:not(.cinematic) #app #seats::after {
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px #0002, inset 0 0 20px color-mix(in srgb, var(--trim) 9%, transparent);
+}
+
+/* Wallet chips stay on the felt during play and use the real disabled state. */
+html:not(.cinematic) #app #table > .rack {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  justify-self: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: 100%;
+  gap: 12px;
+  margin: 12px 0 3px;
+  padding: 3px 4px;
+}
+
+html:not(.cinematic) #app #table > .rack .chip {
+  flex: none;
+  width: var(--2d-chip-size);
+  height: var(--2d-chip-size);
+  min-width: 44px;
+  min-height: 44px;
+  aspect-ratio: 1;
+  font-size: 14px;
+}
+
+html:not(.cinematic) #app #table > .rack .chip:disabled { opacity: .58; }
+
+/* Bankroll, decisions and table links share the bottom edge on computers.
+   None of these rules change a button's selected material or action finish. */
+html:not(.cinematic) #app > footer {
+  position: relative;
+  z-index: 8;
+  flex: none;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: minmax(150px, auto) minmax(0, 1fr) minmax(130px, auto);
+  align-items: center;
+  gap: 5px 20px;
+  width: min(calc(100% - var(--il) - var(--ir) - var(--bw) * 2 - 28px), var(--2d-controls-width));
+  min-height: 58px;
+  margin: 3px var(--ir) calc(max(var(--ib), var(--bw)) + 10px) var(--il);
+  padding: 4px 0;
+  overflow: visible;
+}
+
+html:not(.cinematic) #app footer > .hud {
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+}
+
+html:not(.cinematic) #app footer .money {
+  display: flex;
+  gap: 14px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html:not(.cinematic) #app footer .money div { padding: 0; border: 0; }
+
+html:not(.cinematic) #app footer .money small {
+  font: 600 10px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: .08em;
+  color: #d9dece;
+}
+
+html:not(.cinematic) #app footer .money b { font-size: 24px; line-height: 1.2; }
+html:not(.cinematic) #app footer .money #betv { font-size: 21px; }
+html:not(.cinematic) #app #my-stack { display: none; }
+
+html:not(.cinematic) #app footer > .rail-tools {
+  grid-area: 1 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 12px;
+  max-width: 185px;
+  margin: 0;
+}
+
+html:not(.cinematic) #app footer .rail-tools button {
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px 0;
+  font: 600 12px/1.25 Inter, system-ui, sans-serif;
+  white-space: normal;
+}
+
+html:not(.cinematic) #app footer > .grp {
+  grid-area: 1 / 2;
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  margin: 0;
+  gap: 6px;
+}
+
+html:not(.cinematic) #app footer > #splitLabel {
+  grid-area: 2 / 2;
+  margin: 0;
+  font: 600 12px/1.3 Inter, system-ui, sans-serif;
+  text-align: center;
+}
+
+html:not(.cinematic) #app footer > #acc { grid-column: 1 / -1; margin: 0; }
+
+html:not(.cinematic) #app #g-bet .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  width: 100%;
+  max-width: 560px;
+}
+
+html:not(.cinematic) #app #g-bet[data-state=repeat] .row {
+  grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr);
+}
+
+html:not(.cinematic) #app #g-bet[data-state=short] .row {
+  grid-template-columns: repeat(2, 46px) minmax(0, 1fr);
+}
+
+html:not(.cinematic) #app #g-bet[data-state=staged] .row {
+  grid-template-columns: repeat(3, 46px) minmax(0, 1fr);
+}
+
+html:not(.cinematic) #app #g-bet .row .btn {
+  grid-column: auto;
+  min-height: 48px;
+  padding: 0 9px;
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+html:not(.cinematic) #app #g-bet .row #bDeal,
+html:not(.cinematic) #app #g-bet .row #bBuy { min-width: 0; min-height: 48px; }
+
+html:not(.cinematic) #app #acts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 620px;
+}
+
+html:not(.cinematic) #app #acts .btn {
+  grid-column: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 52px;
+  padding: 0 6px;
+  font: 700 13px/1.15 Inter, system-ui, sans-serif;
+  letter-spacing: .02em;
+}
+
+html:not(.cinematic) #app #acts .btn kbd { display: none; }
+html:not(.cinematic) #app #acts .btn .ai { width: 22px; height: 22px; }
+html:not(.cinematic) #app #acts .btn .ai svg { width: 13px; height: 13px; }
+
+html:not(.cinematic).sig #app #acts { display: none; }
+
+html:not(.cinematic).sig #app .sigs {
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  font-size: 12px;
+  gap: 5px 12px;
+}
+
+html:not(.cinematic) #app .sigh { max-width: 180px; }
+html:not(.cinematic) #app #tgtTxt { font-size: 12px; line-height: 1.3; white-space: normal; overflow: visible; }
+html:not(.cinematic) #app .status { min-height: 44px; font-size: 14px; }
+html:not(.cinematic) #app #g-ins .row,
+html:not(.cinematic) #app #g-ez .row { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+html:not(.cinematic) #app #g-ins .btn,
+html:not(.cinematic) #app #g-ez .btn { min-height: 48px; padding-inline: 9px; font-size: 13px; }
+html:not(.cinematic) #app #insNote { font-size: 12px; }
+html:not(.cinematic) #app #count { display: none !important; }
+html:not(.cinematic) #app .hcount.on { display: block; font-size: 11px; padding: 4px 7px; }
+
+/* Results use the clear felt between the hands, not the controls. */
+html:not(.cinematic) #app #msg,
+html:not(.cinematic) #app #roundResult {
+  top: 50%;
+  max-width: min(94%, 580px);
+  padding: 8px 16px;
+}
+
+html:not(.cinematic) #app #roundResult strong { font-size: 28px; }
+html:not(.cinematic) #app #roundResult small { font-size: 12px; line-height: 1.4; }
+html:not(.cinematic) #app #msg { font-size: 18px; }
+
+/* Other players use the same card fan and remain outside the owner's hands. */
+html:not(.cinematic) #app .oside {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+html:not(.cinematic) #app .oside:empty { margin: 0; }
+html:not(.cinematic) #app .opp { --cw: calc(var(--cwb) * .58); gap: 3px; padding: 4px; }
+html:not(.cinematic) #app .opp[data-slot] { margin-bottom: 0; }
+html:not(.cinematic) #app .ohands { gap: 6px; }
+html:not(.cinematic) #app .seat.mini .hand { margin-bottom: 16px; }
+html:not(.cinematic) #app .seat.mini .tot { min-width: 0; padding: 2px 5px; font-size: 11px; bottom: -13px; }
+html:not(.cinematic) #app .seat.mini .amt { font-size: 11px; }
+html:not(.cinematic) #app .otag { max-width: 138px; font-size: 12px; }
+html:not(.cinematic) #app .onote { white-space: normal; text-align: center; }
+
+@media (min-width: 1000px) and (min-height: 700px) {
+  html:not(.cinematic) #app #srow {
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 2fr) minmax(0, 1fr);
+    grid-template-areas: "l s r";
+    column-gap: 22px;
+  }
+  html:not(.cinematic) #app .oside { margin: 0 0 30px; gap: 8px; }
+  html:not(.cinematic) #app .opp[data-slot=L2],
+  html:not(.cinematic) #app .opp[data-slot=R2] { margin-bottom: 68px; }
+  html:not(.cinematic) #app #srow:has(#seats.n3),
+  html:not(.cinematic) #app #srow:has(#seats.n4) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "l r" "s s";
+  }
+}
+
+/* Portrait and tablet: actions span the available width below the chips. */
+@media (max-width: 999px) {
+  html:not(.cinematic) #app {
+    --2d-main-size: 68px;
+    --2d-side-size: 52px;
+    --2d-bet-gap: 18px;
+    --2d-controls-width: 720px;
+    --2d-tray-width: 230px;
+  }
+  html:not(.cinematic) #app > footer {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  html:not(.cinematic) #app footer > .hud { grid-area: 1 / 1; }
+  html:not(.cinematic) #app footer > .rail-tools { grid-area: 1 / 2; max-width: none; }
+  html:not(.cinematic) #app footer > .grp { grid-area: 2 / 1 / auto / -1; max-width: none; }
+  html:not(.cinematic) #app footer > #splitLabel { grid-area: 3 / 1 / auto / -1; }
+  html:not(.cinematic) #app footer .money b { font-size: 22px; }
+  html:not(.cinematic) #app footer .money #betv { font-size: 19px; }
+  html:not(.cinematic) #app #g-bet .row { max-width: none; }
+  html:not(.cinematic) #app #acts { max-width: none; }
+}
+
+@media (max-width: 650px) {
+  html:not(.cinematic) #app {
+    --bw: 9px;
+    --2d-header-height: 52px;
+    --2d-main-size: 62px;
+    --2d-side-size: 48px;
+    --2d-bet-gap: 14px;
+    --2d-chip-size: 48px;
+    --2d-tray-width: 194px;
+  }
+  html:not(.cinematic) #app #tableNav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-inline: calc(var(--bw) + 12px);
+  }
+  html:not(.cinematic) #app #tableNav #tableGlance { width: min(100%, 235px); }
+  html:not(.cinematic) #app #tableNav #bMenu { grid-area: 1 / 2; min-width: 72px; }
+  html:not(.cinematic) #app #tableInfo { display: none; }
+  html:not(.cinematic) #app > #table {
+    padding-inline: calc(var(--il) + var(--bw) + 10px) calc(var(--ir) + var(--bw) + 10px);
+    row-gap: 6px;
+    padding-bottom: 5px;
+  }
+  html:not(.cinematic) #app #table .tray { --cw: 54px; width: 52px; }
+  html:not(.cinematic) #app #table #discard { left: calc(var(--il) + var(--bw) + 15px); }
+  html:not(.cinematic) #app #table #shoe { right: calc(var(--ir) + var(--bw) + 15px); }
+  html:not(.cinematic) #app #table .equipment-captions { margin-bottom: 9px; padding-inline: 0; font-size: 11px; gap: 5px; }
+  html:not(.cinematic) #app #table .equipment-captions #tcode { font-size: 10px; }
+  html:not(.cinematic) #app #table .table-imprint { width: min(88%, 370px); max-height: 95px; }
+  html:not(.cinematic) #app #seats > .seat { padding-inline: 4px; }
+  html:not(.cinematic) #app #seats .spot { --cs: 36px; }
+  html:not(.cinematic) #app #seats .sb { --cs: 29px; }
+  html:not(.cinematic) #app #seats .spot::before,
+  html:not(.cinematic) #app #seats .sb .lab { font-size: 11px; }
+  html:not(.cinematic) #app #seats .sa { font-size: 11px; }
+  html:not(.cinematic) #app #seats .amt { font-size: 13px; min-height: 18px; }
+  html:not(.cinematic) #app #table > .rack { gap: 7px; margin-top: 9px; padding-inline: 0; }
+  html:not(.cinematic) #app #table > .rack .chip { font-size: 12px; }
+  html:not(.cinematic) #app > footer {
+    width: calc(100% - var(--il) - var(--ir) - var(--bw) * 2 - 20px);
+    margin-bottom: calc(max(var(--ib), var(--bw)) + 8px);
+    gap: 4px 8px;
+  }
+  html:not(.cinematic) #app footer .money { gap: 12px; }
+  html:not(.cinematic) #app footer .money small { font-size: 9px; }
+  html:not(.cinematic) #app footer .money b { font-size: 21px; }
+  html:not(.cinematic) #app footer .money #betv { font-size: 18px; }
+  html:not(.cinematic) #app footer > .rail-tools { gap: 0 10px; }
+  html:not(.cinematic) #app footer .rail-tools button { font-size: 11px; min-height: 44px; padding-inline: 0; }
+  html:not(.cinematic) #app #g-bet[data-state=staged] .row { grid-template-columns: repeat(3, 44px) minmax(0, 1fr); gap: 5px; }
+  html:not(.cinematic) #app #g-bet[data-state=short] .row { grid-template-columns: repeat(2, 44px) minmax(0, 1fr); gap: 5px; }
+  html:not(.cinematic) #app #g-bet .row .btn { min-height: 48px; padding-inline: 5px; font-size: 13px; }
+  html:not(.cinematic) #app #acts { grid-template-columns: 1fr 1fr; gap: 7px; }
+  html:not(.cinematic) #app #acts .btn { min-height: 48px; font-size: 14px; }
+  html:not(.cinematic) #app #acts :is([data-a=hit], [data-a=stand]) { min-height: 52px; font-size: 16px; }
+  html:not(.cinematic) #app #srow > #seats:is(.n2, .n3, .n4) { column-gap: 8px; padding-bottom: 96px; }
+  html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) > .seat { padding-inline: 3px; }
+  html:not(.cinematic) #app #seats:is(.n3, .n4) .spot { width: 48px; height: 48px; --cs: 29px; }
+  html:not(.cinematic) #app #seats:is(.n3, .n4) .amt { font-size: 11px; }
+  html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=ll] { left: calc(50% - 94px); }
+  html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=tri] { left: calc(50% + 94px); }
+  html:not(.cinematic) #app .oside { gap: 3px; }
+  html:not(.cinematic) #app .opp { --cw: calc(var(--cwb) * .55); padding: 2px; }
+  html:not(.cinematic) #app .otag { font-size: 10px; padding: 2px 4px; }
+  html:not(.cinematic) #app .otag span { font-size: 10px; }
+  html:not(.cinematic) #app #roundResult strong { font-size: 23px; }
+  html:not(.cinematic) #app #roundResult small { font-size: 11px; }
+  html:not(.cinematic) #app #msg { font-size: 16px; padding: 7px 12px; }
+}
+
+@media (max-width: 359px) {
+  html:not(.cinematic) #app {
+    --2d-main-size: 56px;
+    --2d-side-size: 44px;
+    --2d-bet-gap: 11px;
+    --2d-chip-size: 44px;
+    --2d-tray-width: 176px;
+  }
+  html:not(.cinematic) #app #table > .rack { gap: 3px; }
+  html:not(.cinematic) #app #seats .sb .lab { font-size: 10.5px; }
+  html:not(.cinematic) #app footer .money { gap: 9px; }
+  html:not(.cinematic) #app footer .money b { font-size: 19px; }
+  html:not(.cinematic) #app footer .money #betv { font-size: 17px; }
+  html:not(.cinematic) #app footer > .rail-tools { gap: 0 7px; }
+  html:not(.cinematic) #app footer .rail-tools button { font-size: 10.5px; }
+  html:not(.cinematic) #app #tableNav #tableGlance { width: 100%; }
+  html:not(.cinematic) #app #tableGlance b { font-size: 13px; }
+  html:not(.cinematic) #app #tableGlance small { font-size: 11px; }
+  html:not(.cinematic) #app #srow > #seats:is(.n2, .n3, .n4) { column-gap: 4px; }
+  html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=ll] { left: calc(50% - 86px); }
+  html:not(.cinematic) #app #seats:is(.n2, .n3, .n4) .sb[data-k=tri] { left: calc(50% + 86px); }
+}
+
+/* Short phones keep all four actions in one usable row. Decorative equipment
+   gets smaller before any wager or primary control falls below 44 pixels. */
+html:not(.cinematic).shortm:not(.land) #app {
+  --2d-header-height: 46px;
+  --2d-tray-width: 154px;
+  --2d-main-size: 52px;
+  --2d-side-size: 44px;
+  --2d-bet-gap: 13px;
+  --2d-chip-size: 44px;
+}
+
+html:not(.cinematic).shortm:not(.land).xmas #app { --strand-height: 24px; }
+html:not(.cinematic).shortm:not(.land) #app > #table { row-gap: 4px; padding-top: calc(var(--it) + var(--2d-header-height) + var(--bw) + 4px); }
+html:not(.cinematic).shortm:not(.land) #app #table .tray { --cw: 45px; width: 43px; top: calc(var(--it) + var(--2d-header-height) + var(--bw) + 6px); }
+html:not(.cinematic).shortm:not(.land) #app #table .equipment-captions { margin-bottom: 5px; font-size: 10px; min-height: 13px; }
+html:not(.cinematic).shortm:not(.land) #app #table .dz > .hand { margin-bottom: 17px; }
+html:not(.cinematic).shortm:not(.land) #app #table .mid { min-height: 24px; }
+html:not(.cinematic).shortm:not(.land) #app #table .table-imprint { max-height: 66px; }
+html:not(.cinematic).shortm:not(.land) #app #seats .hand { margin-bottom: 16px; }
+html:not(.cinematic).shortm:not(.land) #app #seats .bets { padding-top: 22px; padding-bottom: 18px; }
+html:not(.cinematic).shortm:not(.land) #app #seats > .seat { gap: 2px; padding-block: 2px; }
+html:not(.cinematic).shortm:not(.land) #app #seats .amt { font-size: 12px; min-height: 16px; }
+html:not(.cinematic).shortm:not(.land) #app #table > .rack { margin-top: 4px; margin-bottom: 0; padding-block: 2px; gap: 5px; }
+html:not(.cinematic).shortm:not(.land) #app > footer { margin-top: 0; padding: 0; gap: 3px 8px; }
+html:not(.cinematic).shortm:not(.land) #app #acts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+html:not(.cinematic).shortm:not(.land) #app #acts .btn,
+html:not(.cinematic).shortm:not(.land) #app #acts :is([data-a=hit], [data-a=stand]) { min-height: 44px; padding: 3px 2px; font-size: 11px; flex-direction: column; gap: 2px; }
+html:not(.cinematic).shortm:not(.land) #app #acts .btn .ai { width: 18px; height: 18px; }
+html:not(.cinematic).shortm:not(.land) #app #acts .btn .ai svg { width: 11px; height: 11px; }
+html:not(.cinematic).shortm:not(.land) #app #g-bet .row .btn { min-height: 44px; }
+html:not(.cinematic).shortm:not(.land) #app #g-bet .row #bDeal,
+html:not(.cinematic).shortm:not(.land) #app #g-bet .row #bBuy { min-height: 44px; }
+html:not(.cinematic).shortm:not(.land) #app #roundResult strong { font-size: 21px; }
+
+/* A genuinely short landscape screen has a compact control rail. The dealer
+   and player use separate columns of felt instead of a squeezed portrait stack. */
+html:not(.cinematic).land #app {
+  --bw: 8px;
+  --2d-header-height: 46px;
+  --2d-tray-width: 145px;
+  --2d-main-size: 54px;
+  --2d-side-size: 44px;
+  --2d-bet-gap: 12px;
+  --2d-chip-size: 44px;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: stretch;
+  height: 100%;
+}
+
+html:not(.cinematic).land.xmas #app { --strand-height: 24px; }
+html:not(.cinematic).land #app > .holiday-lights { position: absolute; inset: 0 var(--bw) auto; margin: 0; }
+
+html:not(.cinematic).land #app #tableNav {
+  max-width: none;
+  right: var(--ir);
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-inline: 18px;
+  gap: 12px;
+}
+
+html:not(.cinematic).land #app #tableNav #tableGlance { width: min(100%, 300px); }
+html:not(.cinematic).land #app #tableNav #bMenu { grid-area: 1 / 2; }
+html:not(.cinematic).land #app #tableInfo { display: none; }
+
+html:not(.cinematic).land #app > #table {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  justify-self: start;
+  width: calc(100% - var(--ir) - var(--2d-land-controls) - 16px);
+  max-width: none;
+  height: 100%;
+  padding: calc(var(--it) + var(--2d-lights-height) + var(--2d-header-height) + var(--bw) + 5px) 8px calc(var(--ib) + var(--bw) + 7px) calc(var(--il) + var(--bw) + 10px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  --cw: var(--cwb);
+}
+
+html:not(.cinematic).land #app #table .dz {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin-top: 0;
+  --cw: var(--cwb);
+}
+
+html:not(.cinematic).land #app #table .dz #tray { width: min(90%, var(--2d-tray-width)); margin-bottom: 6px; }
+html:not(.cinematic).land.xmas #app #table .dz #tray { width: min(100%, calc(var(--2d-tray-width) * 1.14)); }
+/* Keep dealer animation endpoints measurable when the equipment is reduced. */
+html:not(.cinematic).land #app #table .tray { visibility: hidden; }
+html:not(.cinematic).land #app #table .equipment-captions { font-size: 10px; min-height: 13px; margin-bottom: 8px; padding: 0; gap: 4px; }
+html:not(.cinematic).land #app #table .equipment-captions #tcode { font-size: 9px; }
+html:not(.cinematic).land #app #table .dz > .hand { margin-bottom: 17px; }
+html:not(.cinematic).land #app #table .mid { grid-area: 1 / 1; align-self: end; min-height: 40px; height: 46px; margin-top: 8px; }
+html:not(.cinematic).land #app #table .table-imprint { width: 96%; height: 100%; max-height: 54px; opacity: .6; }
+html:not(.cinematic).land #app #srow { grid-area: 1 / 2; align-self: center; display: block; }
+html:not(.cinematic).land #app #srow > #seats { --cw: var(--cwb); }
+html:not(.cinematic).land #app #seats > .seat { padding: 3px 0; gap: 2px; }
+html:not(.cinematic).land #app #seats .hand { margin-bottom: 17px; }
+html:not(.cinematic).land #app #seats .bets { gap: var(--2d-bet-gap); padding: 22px 0 18px; }
+html:not(.cinematic).land #app #seats .spot { --cs: 32px; }
+html:not(.cinematic).land #app #seats .sb { --cs: 28px; }
+html:not(.cinematic).land #app #seats .spot::before,
+html:not(.cinematic).land #app #seats .sb .lab { font-size: 10.5px; }
+html:not(.cinematic).land #app #seats .sa { font-size: 10.5px; }
+html:not(.cinematic).land #app #seats .amt { font-size: 12px; min-height: 16px; }
+html:not(.cinematic).land #app #table > .rack { grid-area: 2 / 1 / auto / -1; gap: 9px; padding: 2px 0; margin: 6px 0 0; }
+
+html:not(.cinematic).land #app > footer {
+  position: absolute;
+  top: calc(var(--it) + var(--2d-lights-height) + var(--2d-header-height) + var(--bw) + 4px);
+  right: calc(var(--ir) + var(--bw) + 10px);
+  bottom: calc(var(--ib) + var(--bw) + 7px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  width: var(--2d-land-controls);
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 10px;
+  gap: 5px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+html:not(.cinematic).land #app footer > .hud { flex: none; margin: 0; justify-content: center; }
+html:not(.cinematic).land #app footer .money { justify-content: center; gap: 22px; }
+html:not(.cinematic).land #app footer .money b { font-size: 22px; }
+html:not(.cinematic).land #app footer .money #betv { font-size: 19px; }
+html:not(.cinematic).land #app footer > .rail-tools { flex: none; justify-content: center; max-width: none; gap: 0 10px; }
+html:not(.cinematic).land #app footer .rail-tools button { flex: 0 1 auto; min-height: 44px; font-size: 11px; }
+html:not(.cinematic).land #app footer > .grp { flex: none; margin: 0; gap: 5px; }
+html:not(.cinematic).land #app #g-bet .row { grid-template-columns: 1fr; gap: 6px; }
+html:not(.cinematic).land #app #g-bet[data-state=staged] .row { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
+html:not(.cinematic).land #app #g-bet[data-state=short] .row { grid-template-columns: repeat(2, minmax(44px, 1fr)); }
+html:not(.cinematic).land #app #g-bet .row :is(#bDeal, #bBuy, #bRebet) { grid-column: 1 / -1; }
+html:not(.cinematic).land #app #g-bet .row .btn { min-height: 44px; }
+html:not(.cinematic).land #app #g-bet .row #bDeal { min-height: 44px !important; }
+html:not(.cinematic).land #app #acts { grid-template-columns: 1fr 1fr; gap: 7px; }
+html:not(.cinematic).land #app #acts .btn,
+html:not(.cinematic).land #app #acts :is([data-a=hit], [data-a=stand]) { flex-direction: row; min-height: 46px; padding: 0 3px; gap: 5px; font-size: 12px; }
+html:not(.cinematic).land #app #acts .btn .ai { width: 20px; height: 20px; }
+html:not(.cinematic).land #app #splitLabel { font-size: 11px; }
+html:not(.cinematic).land.sig #app .sigs { grid-template-columns: 1fr; gap: 4px; font-size: 11px; }
+html:not(.cinematic).land #app #g-ins .row,
+html:not(.cinematic).land #app #g-ez .row { grid-template-columns: 1fr; gap: 6px; }
+html:not(.cinematic).land #app #g-ins .btn,
+html:not(.cinematic).land #app #g-ez .btn { min-height: 44px; }
+html:not(.cinematic).land #app #g-ins #insNote { font-size: 11px; }
+html:not(.cinematic).land #app #roundResult strong { font-size: 20px; }
+html:not(.cinematic).land #app #roundResult small { font-size: 10px; }
+html:not(.cinematic).land #app #msg { font-size: 14px; padding: 6px 8px; }
+html:not(.cinematic).land #app #msg small { font-size: 11px; }
+
+/* Give split hands the wider column while retaining the dealer/result column.
+   Shared play can scroll within the felt if its extra hands need more room. */
+html:not(.cinematic).land #app #table:has(#seats:is(.n2, .n3, .n4)) {
+  grid-template-columns: minmax(100px, .65fr) minmax(0, 1.35fr);
+}
+
+html:not(.cinematic).land.opps #app #srow { display: grid; }
+html:not(.cinematic).land #app #srow > #seats:is(.n2, .n3, .n4) { padding-bottom: 90px; gap: 8px; }
+html:not(.cinematic).land #app #seats:is(.n2, .n3, .n4) .bets { padding-bottom: 0; }
+html:not(.cinematic).land #app #seats:is(.n2, .n3, .n4) .sb[data-k=ll] { left: calc(50% - 94px); }
+html:not(.cinematic).land #app #seats:is(.n2, .n3, .n4) .sb[data-k=tri] { left: calc(50% + 94px); }
+
+/* Logical width is supplied by layout(), so this also applies to Sideways on
+   a short portrait phone. The four wager targets still have a full-width row. */
+html:not(.cinematic).land.landcompact #app {
+  --2d-land-controls: 156px;
+  --2d-header-height: 44px;
+  --2d-tray-width: 118px;
+}
+
+html:not(.cinematic).land.landcompact #app > #table {
+  grid-template-columns: minmax(106px, .55fr) minmax(222px, 1fr);
+  column-gap: 10px;
+  padding-top: calc(var(--it) + var(--2d-lights-height) + var(--2d-header-height) + var(--bw) + 3px);
+  padding-bottom: calc(var(--ib) + var(--bw) + 3px);
+}
+
+html:not(.cinematic).land.landcompact #app #table .dz,
+html:not(.cinematic).land.landcompact #app #srow > #seats {
+  --cw: clamp(40px, calc(var(--cwb) * .76), 48px);
+}
+
+html:not(.cinematic).land.landcompact #app #table .equipment-captions {
+  font-size: 9px;
+  gap: 3px;
+}
+
+html:not(.cinematic).land.landcompact #app #seats .bets { padding-top: 20px; padding-bottom: 16px; }
+html:not(.cinematic).land.landcompact #app #seats > .seat { padding-block: 1px; }
+html:not(.cinematic).land.landcompact #app #seats .amt { font-size: 11px; }
+html:not(.cinematic).land.landcompact #app #table > .rack { gap: 7px; margin-top: 3px; }
+html:not(.cinematic).land.landcompact #app > footer { padding-left: 4px; gap: 4px; }
+html:not(.cinematic).land.landcompact #app footer > .hud { flex-wrap: wrap; gap: 4px; }
+html:not(.cinematic).land.landcompact #app footer .money { gap: 13px; }
+html:not(.cinematic).land.landcompact #app footer .money b { font-size: 19px; }
+html:not(.cinematic).land.landcompact #app footer .money #betv { font-size: 17px; }
+html:not(.cinematic).land.landcompact #app footer :is(#journalLast, #placard) { display: none; }
+html:not(.cinematic).land.landcompact #app footer .rail-tools { gap: 0 8px; }
+html:not(.cinematic).land.landcompact #app footer .rail-tools button { font-size: 11px; }
+html:not(.cinematic).land.landcompact #app #acts { gap: 5px; }
+html:not(.cinematic).land.landcompact #app #acts .btn,
+html:not(.cinematic).land.landcompact #app #acts :is([data-a=hit], [data-a=stand]) {
+  min-height: 44px;
+  padding-inline: 2px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+html:not(.cinematic).land.landcompact #app #acts .btn .ai { width: 18px; height: 18px; }
+html:not(.cinematic).land.landcompact #app #acts .btn .ai svg { width: 11px; height: 11px; }
+html:not(.cinematic).land.landcompact #app #g-bet .row { gap: 4px; }
+html:not(.cinematic).land.landcompact #app #g-bet .row .btn { padding-inline: 3px; font-size: 12px; }
+html:not(.cinematic).land.landcompact #app #tgtTxt { font-size: 10px; }
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  html:not(.cinematic) #app {
+    --2d-table-width: 1380px;
+    --2d-controls-width: 1120px;
+    --2d-tray-width: 310px;
+    --2d-main-size: 82px;
+    --2d-side-size: 62px;
+    --2d-chip-size: 58px;
+  }
+  html:not(.cinematic) #app #table .table-imprint { max-height: 138px; height: min(100%, 138px); width: min(78%, 500px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.cinematic) #app #seats::after,
+  html:not(.cinematic) #app #table > .rack .chip { transition: none; }
+}

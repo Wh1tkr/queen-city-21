@@ -37,7 +37,21 @@ python scripts/check_table_2d.py --root /path/to/pinned-checkout --output /path/
 
 The utility serves only the selected checkout at `http://table.test`, blocks external requests and service workers, disables anonymous hand sharing, and asserts Original 2D with no mounted 3D canvas. It records runtime/build hashes (including any `table-2d.css`), browser version, control reachability, actual text bounds, page/console/local-asset errors and image hashes. No production game state is used or changed. Geometry in a baseline report is an observation, not candidate acceptance, and the images still need visual review.
 
-Progress JSON is saved before every browser operation. The process and CI step have separate deadlines, leaving time for the always-run artifact upload even on failure. Available images and reports are retained for seven days as `table-2d-baseline-desktop` and `table-2d-baseline-phone`. This standalone utility does not change the 98-method browser-test inventory. Candidate geometry and interaction gates are not yet claimed at this baseline checkpoint.
+Progress JSON is saved before every browser operation. The process and CI step have separate deadlines, leaving time for the always-run artifact upload even on failure. Available images and reports are retained for seven days as `table-2d-baseline-desktop` and `table-2d-baseline-phone`. This standalone utility does not change the 98-method browser-test inventory.
+
+### Candidate acceptance
+
+The same workflow runs independent candidate jobs with `--acceptance`. Chromium covers all 12 designs at desktop 1440×900 and phone 390×844, plus representative House Classic, Royal Gold and Christmas designs at 320×568, short 390×667, safe-inset 390×844, landscape 844×390, small landscape 568×320, tablet 1024×768 and wide desktop 1920×1080. WebKit repeats all 12 designs and the gameplay sequence at phone 390×844. The safe-inset fixture uses the existing `window.__ins` test hook with 47px top and 34px bottom insets.
+
+```sh
+python scripts/check_table_2d.py --output /path/to/evidence --label candidate --profile phone --acceptance
+python scripts/check_table_2d.py --output /path/to/evidence --label candidate --profile small-phone --presets representative --acceptance
+python scripts/check_table_2d.py --output /path/to/evidence --label candidate --profile phone --browser webkit --acceptance
+```
+
+Geometry gates use live browser rectangles and text ranges. They require visible controls inside the viewport and reachable at their centers, actionable mobile targets at least 44×44 CSS pixels, no text clipped by the viewport or a scrolling/clipping ancestor, no overlapping labels, no cross-hand or hand/footer overlap, and no horizontal document overflow. Chips that are disabled and wager spots that are only displaying an active hand do not receive an interactive touch-size requirement. Overlap among cards in the same fanned hand remains intentional. Violations accumulate while images are captured, then fail the job; a failed geometry check is never labeled a visual pass.
+
+The candidate uses real mouse clicks on desktop and trusted taps on phone/tablet to wager, undo, clear, Deal, Split, Hit and Stand. Saved-shoe fixtures choose cards without changing production rules. It checks exact bankrolls after a two-hand split, an eight-card hand and a maximum four-hand split; occupied floor/high/custom rule tables; a one-million-dollar isolated test bankroll and actual suited-sevens/TriLux payouts; four computer opponents with long names and a six-card player hand; and active-hand portrait/landscape/portrait plus Sideways on/off preservation. Original 2D/no-canvas assertions remain active throughout. Full-page evidence and progress are always uploaded as `table-2d-{browser}-{profile}`. A successful script still requires image review before publication and does not certify a physical device.
 
 ## Coverage
 

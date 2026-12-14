@@ -1163,8 +1163,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: a95e9eece9586190 -->
+<!-- Scene assets: fc64c53914c853e7 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
+<link rel="stylesheet" href="table-2d.css?v=6cd43fb4bc1a12e5">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1479,7 +1480,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 8e8cff848439';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 545f25fb0913';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1554,8 +1555,8 @@ const cash=n=>Math.round(n*100)/100;
 const fm=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const sg=x=>(x>0?'+':'')+x.toFixed(1);
 /* ---------- layout: portrait, landscape, and a sideways fallback ---------- */
-/* Sizing. The table is designed around a phone-sized canvas. On a tablet or a large window the whole canvas is
-   scaled up (U) so cards, chips and buttons grow with the screen instead of staying phone-sized on a big table. */
+/* Keep table coordinates in CSS pixels. The original table has its own responsive
+   composition; a large screen must not become an enlarged short-phone canvas. */
 let embeddedHeight=0;
 function isStandaloneWindow(){return !!window.webkit?.messageHandlers?.queenCityTable||navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches}
 function tableViewport(width,innerH,topInset){
@@ -1584,19 +1585,32 @@ function tableViewport(width,innerH,topInset){
 /* Size the table to the visible viewport. Its controls reserve the current safe inset once. */
 function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins||[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0);
  const iw=innerWidth,view=tableViewport(iw,innerHeight,st),ih=view.height;DE.style.setProperty('--vh',ih+'px');DE.style.setProperty('--vw',iw+'px');ROT=!!P.set.rot&&ih>iw;const Wp=ROT?ih:iw,Hp=ROT?iw:ih;
- // Keep the 3D canvas and its projected targets in viewport CSS pixels.
- let u=P.set.tableView==='classic'&&!$('#m-look').classList.contains('open')?Math.min(Wp,Hp)/520:1;U=u=u<1.08?1:Math.min(u,2.2);const W=Wp/u,H=Hp/u;LAND=ROT||(W>H&&H<=560);
- const rs=ROOT.style;if(u===1)rs.cssText='';else{rs.cssText=`position:fixed;left:0;top:0;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px;min-height:0;overflow:hidden;transform-origin:0 0;transform:${ROT?`translateX(${iw}px) rotate(90deg) `:''}scale(${u.toFixed(4)})`}
+ // The existing .rot rule handles Sideways; no whole-interface scale is needed.
+ const u=1;U=1;const W=Wp,H=Hp;LAND=ROT||(W>H&&H<=560);
+ ROOT.style.cssText='';
  /* safe margins (notch, home bar, the app's own buttons). The felt ignores them; the contents keep clear. */
  const [it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[Math.max(st,view.top),sr,sb,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
  DE.classList.toggle('rail-tail',view.paintTail&&!LAND&&u===1);
- DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib<660);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
+ const compactHeight=!DE.classList.contains('cinematic')&&W<=650?740:660;
+ DE.classList.toggle('landcompact',!DE.classList.contains('cinematic')&&LAND&&W<720);
+ DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib<compactHeight);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=f.offsetHeight||190;
  if(LAND){show($('#g-bet'));if(f.scrollHeight>f.clientHeight)DE.classList.add('tight');show(on)}
  DE.style.setProperty('--fh',fh+'px');
  const tableH=H-(parseFloat(getComputedStyle(DE).getPropertyValue('--strand-height'))||0);
  const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((tableH-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(tableH-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));
+ // Size the 2D cards from the real space left by the controls. Equipment, bets,
+ // wallet and type have independent CSS bounds instead of growing with cards.
+ if(!DE.classList.contains('cinematic')&&!$('#app').hidden){
+  const usableH=tableH-it-ib,usableW=W-il-ir,short=usableH<compactHeight;
+  if(LAND)CWB=Math.max(42,Math.min(60,(usableH-160)/2.8,(usableW-250)/5.6));
+  else{
+   const cap=W<=600?(short?60:78):96;
+   const fixed=short?238:284;
+   CWB=Math.max(44,Math.min(cap,usableW*(oo?.16:.22),(usableH-fh-fixed-(oo?50:0))/2.8));
+  }
+ }
  // The physical table reserves its rear third for equipment. Size the two hands
  // from the space left above the controls, including their actual safe inset.
  if(DE.classList.contains('cinematic')&&!LAND&&!DE.classList.contains('shortm')&&phase!=='betting'){
@@ -1604,7 +1618,38 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
   CWB=Math.min(CWB,Math.max(44,(handSpace-112-(oo?65:0))/3.56));
  }
  DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
- requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4)})}
+ requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4);fitClassicSpace();fitClassicHands();alignAmt();markActive()})}
+function fitClassicSpace(){
+ if(DE.classList.contains('cinematic')||$('#app').hidden||LAND)return;
+ const table=$('#table');
+ // Wrapping labels, split bets and the current action group have real heights.
+ // Measure those instead of assuming a fixed phone footer or clipping the felt.
+ for(let pass=0;pass<3;pass++){
+  const overflow=table.scrollHeight-table.clientHeight;
+  if(overflow<=2||CWB<=44)break;
+  CWB=Math.max(44,CWB-Math.ceil(overflow/2.8));
+  DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
+ }
+}
+/* Preserve readable corner indices as a hand grows. The same card nodes and
+   animation endpoints remain in use; only their available 2D row is measured. */
+function fitClassicHands(){
+ const classic=!DE.classList.contains('cinematic')&&!$('#app').hidden;
+ for(const box of $$('#app .cards')){
+  box.style.removeProperty('--cw');box.style.removeProperty('--card-step');
+  if(!classic||!box.children.length)continue;
+  const card=box.querySelector('.card');if(!card)continue;
+  const owner=box.closest('.seat')||box.closest('.opp')||box.closest('.dz');
+  if(!owner||!owner.clientWidth)continue;
+  const cs=getComputedStyle(owner),available=owner.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-8;
+  const base=card.offsetWidth,n=box.children.length,side=box.querySelector('.card.side') ? .45 : 0;
+  if(!base||available<32)continue;
+  const width=Math.min(base,available/(1+Math.max(0,n-1)*.245+side));
+  const step=n>1?Math.max(.245,Math.min(.31,(available/width-1-side)/(n-1))):.31;
+  if(width<base-.1)box.style.setProperty('--cw',width.toFixed(1)+'px');
+  box.style.setProperty('--card-step',step.toFixed(3));
+ }
+}
 function diag(){const vv=window.visualViewport,cs=getComputedStyle($('#sa')),f=$('footer').getBoundingClientRect(),t=$('#app').getBoundingClientRect();
  return `screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight} · visible ${vv?Math.round(vv.width)+'×'+Math.round(vv.height):'?'} · safe ${parseFloat(cs.paddingTop)||0}/${parseFloat(cs.paddingBottom)||0} · home app ${navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches?'yes':'no'} · table ${Math.round(t.bottom)} · buttons ${Math.round(f.bottom)} · bottom margin ${Math.round(t.bottom-f.bottom)}`}
 /* centre of an element in the game's own coordinates (they differ from the screen's when the table is scaled or sideways) */
@@ -2059,7 +2104,7 @@ function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main'
  if(phase==='betting'&&NET.readyMe){$('#tgtTxt').innerHTML=`<b>${esc(NET.status||'Waiting for the other players')}${/…$/.test(NET.status||'')?'':'…'}</b>`;return}
  if(phase==='betting'&&NET.host&&NET.ready.size){const r=PLS.filter(p=>p.kind==='net'&&!p.gone&&NET.ready.has(p.id)).map(p=>p.name);if(r.length){$('#tgtTxt').innerHTML=`<b>${esc(andJoin(r))} ${r.length>1?'are':'is'} ready.</b> Place your bet and tap Deal, or tap Sit out.`;return}}
  $('#tgtTxt').innerHTML=[SH.daily&&!SH.daily.done?`Daily shoe: hand ${SH.hands+1} of ${DAILY_N}`:'',target==='main'?'':`${BK[target]} limit ${fm(cap(target))}`,betTip().replace(/^ · /,'')].filter(Boolean).join(' · ')}
-function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length)}
+function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length);fitClassicHands()}
 const RES={win:['Win','win'],bj:['Blackjack','win'],even:['Even money','win'],push:['Push','push'],lose:['Lose','lose'],bust:['Bust','lose']};
 function updSeat(h){const s=h.seat,t=s.querySelector('.tot');t.textContent=h.cards.length?totTxt(h.cards,!h.fromSplit):'';t.classList.toggle('v',!!h.cards.length);
  const lost=h.settled&&h.pay===0,won=h.settled?Math.max(0,h.pay-h.bet):0;spot(s,lost?0:h.bet,won,h.stake);s.classList.toggle('dead',lost);
@@ -2076,7 +2121,7 @@ function markActive(){
    action has its own path. A blackjack peek or a split must never replay a deal. */
 function cardMotion(el,kind,keyframes,options){const animation=el.animate(keyframes,options);animation.id='qc21-card-'+kind;window.QC21Scene?.redraw?.();return animation}
 async function fly(box,c,{down=false,side:sd=false}={}){const n=box.children.length,el=cardEl(c,down),rr=+(Math.random()*2.6-1.3).toFixed(2);el.dataset.r=rr;el.style.setProperty('--i',n);if(sd)el.classList.add('side');el.style.transform=`rotate(${(sd?90:0)+rr}deg)`;
- box.style.setProperty('--n',n+1);box.append(el);const a=sceneOrigin('shoe',$('#shoe .box')),b=ctr(el);
+ box.style.setProperty('--n',n+1);box.append(el);fitClassicHands();const a=sceneOrigin('shoe',$('#shoe .box')),b=ctr(el);
  /* Reduce Motion: the card appears in place with a short fade instead of flying from the shoe */
  if(reduced)cardMotion(el,'deal',[{opacity:0},{opacity:1}],{duration:T(160)});else cardMotion(el,'deal',[{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px) rotate(-28deg) scale(.6)`,opacity:.7},{transform:`rotate(${(sd?90:0)+rr}deg)`,opacity:1}],{duration:T(430),easing:'cubic-bezier(.2,.8,.25,1)'});
  snd('deal');if(!down){rc+=hilo(c);if(cv(c)===10)tensSeen++}trays();await sleep(T(470));return el}
@@ -3031,10 +3076,10 @@ function renderTableGlance(){
   else badge.textContent=glance.badge;
   badge.dataset.value=glance.badge;
  }
- const world=P.set.tableView!=='classic',wager='Bet '+$('#betv').textContent;
- const turn=world&&glance.title.startsWith('Bet ')?glance.detail:glance.title;
- button.querySelector('b').textContent=turn;button.querySelector('small').textContent=world?wager+(phase==='betting'&&!sum(bets)&&!NET.sitOut?' · '+fm(TB.min)+' min':''):glance.detail.replace(' minimum',' min');
- button.setAttribute('aria-label',(world&&!glance.title.startsWith('Bet ')?wager+'. ':'')+glance.title+'. '+glance.detail+'. Open table details');
+ const wager='Bet '+$('#betv').textContent;
+ const turn=glance.title.startsWith('Bet ')?glance.detail:glance.title;
+ button.querySelector('b').textContent=turn;button.querySelector('small').textContent=wager+(phase==='betting'&&!sum(bets)&&!NET.sitOut?' · '+fm(TB.min)+' min':'');
+ button.setAttribute('aria-label',(!glance.title.startsWith('Bet ')?wager+'. ':'')+glance.title+'. '+glance.detail+'. Open table details');
  if($('#m-glance').classList.contains('open')){
   $('#glanceTitle').textContent=glance.title;$('#glanceDetail').textContent=glance.detail;
   $('#glanceLimits').textContent=fm(TB.min)+' minimum · Blackjack '+(TB.bjp===1.5?'3:2':'6:5');
@@ -3092,7 +3137,7 @@ const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??
  if(g==='play'){markActive();const av=avail(hands[active]);const none=!Object.keys(av).length;$$('[data-a]').forEach(b=>{const na=!av[b.dataset.a];b.disabled=busy||none;b.classList.toggle('na',na&&!none);b.setAttribute('aria-disabled',na)});$('#bHint').disabled=busy}
  if(g==='ins'){const h=hands[0],bj=pBJ&&R.bjp===1.5;$('#bInsY').textContent=bj?'Take even money':`Insurance ${fm(h.bet/2)}`;$('#bInsN').textContent=bj?'No, play it':'No insurance';
   $('#bInsY').disabled=!bj&&P.bank<h.bet/2;$('#insNote').textContent=bj?`Even money pays ${fm(h.bet)} now, win or lose.`:(P.bank<h.bet/2?'Not enough chips for insurance.':'Insurance costs half your bet and pays 2 to 1 if the dealer has blackjack.')}
- sitUI();accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;trays();renderTableGlance()}
+ sitUI();accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;fitClassicHands();trays();renderTableGlance()}
 $('#rack').innerHTML=DEN.map(d=>`<button class="chip c${d}" data-v="${d}" aria-label="Add $${d} chip">${d>=1000?'1K':d}</button>`).join('');
 $('#rack').onclick=e=>{if(DRG.skip)return;const b=e.target.closest('.chip');if(b)addChip(+b.dataset.v,b)};
 $('#bDeal').onclick=deal;$('#bClear').onclick=()=>{if(!NET.readyMe&&sum(bets)>0){clearBet();snd('chips')}};$('#bUndo').onclick=undo;$('#bRebet').onclick=rebet;$('#bX2').onclick=x2;

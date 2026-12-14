@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T05:20:25Z (UTC)\
+**Status snapshot:** 2026-12-14T05:26:00Z (UTC)\
 **Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
 **Active feature:** TABLE-2D-001 — comprehensive phone and desktop 2D layout improvement\
 **Current owner:** ChatGPT on `codex/2d-table-layout`\
@@ -23,6 +23,10 @@ Scope: inventory every 2D design and game-table preset; inspect actual phone/des
 Ownership: lead owns `index.html` layout integration and shared handoffs; a layout contributor owns the dedicated 2D styling; a browser contributor owns focused visual/regression tooling and its CI; a packaging contributor owns new dependency caching/stamping/native resource updates and source audit. Intended supporting files include `table-2d.css`, `sw.js`, `scripts/stamp_build.py`, relevant tests/workflows and iOS resource declarations if the dedicated stylesheet is used. Runtime edits start only after this claim. Actual browser acceptance and publication remain required.
 
 Baseline checkpoint: all 12 `STUDIO_THEMES` designs share the current layout. Source inspection and a live cloud-browser desktop view confirm that classic root scaling selects the short-landscape rail on an ordinary desktop, enlarging its controls. A separate bounded GitHub Actions workflow now captures every design at 1440×900 and 390×844 in betting and active-hand states from pinned baseline `7da4446`. The harness passed static syntax/inventory checks; browser results are pending. This checkpoint changes no runtime file and does not publish the planned layout.
+
+Candidate checkpoint, [draft PR #33](https://github.com/Wh1tkr/queen-city-21/pull/33): both baseline jobs in [run 49218730612](https://github.com/Wh1tkr/queen-city-21/actions/runs/49218730612) passed, producing 48 full-page images across every design and both phases. Their desktop/phone ZIP digests are `26881c8e9603978e06bcf2cc8923d156b510a3e1088542c159b5f893f96ca8e2` and `9e84260a9b49c9a03860f5c355ed848ba2259a6be6f8e5e884e59f2060a06959`. The first implementation uses a dedicated classic-only stylesheet, native-pixel table coordinates, bounded desktop composition, readable wager labels, a consistent wager/turn header, responsive action controls and per-hand card fitting. Short and rotated layouts retain dealer animation anchors. New CSS is wired into the build fingerprint, offline cache and native resource copy/checks.
+
+Ten independent candidate jobs now cover Chromium desktop/phone plus narrow, short, safe-inset, landscape, small-landscape, tablet and wide sizes, and WebKit phone. They exercise real wagers, splits, hit/stand, long hands, large payouts, game-table presets and opponents. Candidate visual acceptance and these actual browser results are still pending; static checks alone are not approval to publish. The live build remains unchanged.
 
 The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before both the first Grand Casino pilot and this Christmas lighting correction were published.
 

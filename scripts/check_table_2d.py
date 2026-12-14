@@ -24,14 +24,17 @@ PROFILES = {
     "phone": {"width": 390, "height": 844, "mobile": True, "dpr": 2},
     "small-phone": {"width": 320, "height": 568, "mobile": True, "dpr": 2},
     "short-phone": {"width": 390, "height": 667, "mobile": True, "dpr": 2},
+    "phone-safe": {"width": 390, "height": 844, "mobile": True, "dpr": 2, "insets": [47, 0, 34, 0]},
     "landscape": {"width": 844, "height": 390, "mobile": True, "dpr": 2},
+    "small-landscape": {"width": 568, "height": 320, "mobile": True, "dpr": 2},
     "tablet": {"width": 1024, "height": 768, "mobile": True, "dpr": 2},
     "wide": {"width": 1920, "height": 1080, "mobile": False, "dpr": 1},
 }
 
 GEOMETRY = """() => {
     const visible=el => !!el && el.getClientRects().length>0 &&
-        getComputedStyle(el).visibility!=='hidden' && getComputedStyle(el).display!=='none';
+        getComputedStyle(el).visibility!=='hidden' && getComputedStyle(el).display!=='none' &&
+        getComputedStyle(el).opacity!=='0';
     const rect=el => {
         const r=el.getBoundingClientRect();
         return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};
@@ -47,10 +50,11 @@ GEOMETRY = """() => {
         return {selector:identify(el),text:(el.innerText||el.getAttribute('aria-label')||'').trim(),...r,
             inside:r.x>=-1&&r.y>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
             reachable:hit===el||el.contains(hit),disabled:el.disabled,
+            actionable:!el.disabled&&(!el.matches('#seats .spot,#seats .sb')||__bj.phase==='betting'),
             touch44:r.width>=43.9&&r.height>=43.9};
     });
     const labels=[...document.querySelectorAll(
-        '#seats .lab,#seats .amt,.otag b,.otag .ob,#tableLimits,#dealerPolicy,#bank,#betv,'+
+        '#seats .lab,#seats .sa,#seats .amt,.otag b,.otag .ob,#tableLimits,#dealerPolicy,#bank,#betv,'+
         '#tgtTxt,#tableGlance b,#tableGlance small,#shoeTxt,#discTxt')].filter(visible).map(el=>{
         const lines=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
         for(let node;(node=walker.nextNode());){
@@ -58,9 +62,24 @@ GEOMETRY = """() => {
             const range=document.createRange();range.selectNodeContents(node);
             for(const r of range.getClientRects())lines.push({x:r.x,y:r.y,right:r.right,bottom:r.bottom});
         }
+        const clipping=[];
+        for(let parent=el;parent&&parent!==document.body;parent=parent.parentElement){
+            const s=getComputedStyle(parent),r=rect(parent);
+            const x=['hidden','clip','auto','scroll'].includes(s.overflowX);
+            const y=['hidden','clip','auto','scroll'].includes(s.overflowY);
+            if(lines.some(line=>(x&&(line.x<r.x-1||line.right>r.right+1))||
+                (y&&(line.y<r.y-1||line.bottom>r.bottom+1))))clipping.push(identify(parent));
+        }
         return {selector:identify(el),text:el.textContent.trim(),...rect(el),
-            scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,lines,
+            scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,lines,clipping,
+            fontSize:getComputedStyle(el).fontSize,
             textInsideViewport:lines.every(r=>r.x>=-1&&r.y>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)};
+    });
+    const handGroups=[...document.querySelectorAll('#dhand,#seats .cards,.opp .cards')].filter(visible).map(el=>{
+        const cards=[...el.querySelectorAll('.card')].filter(visible).map(card=>({label:card.getAttribute('aria-label'),...rect(card)}));
+        return {selector:identify(el),owner:el.id==='dhand'?'dealer':el.closest('.opp')?.dataset.id||'me',cards,
+            bounds:cards.length?{x:Math.min(...cards.map(r=>r.x)),y:Math.min(...cards.map(r=>r.y)),
+                right:Math.max(...cards.map(r=>r.right)),bottom:Math.max(...cards.map(r=>r.bottom))}:null};
     });
     const parts={};
     for(const selector of ['#app','#table','.dz','#dhand','#srow','#seats','#rack','footer','#tableNav','#oL','#oR']){
@@ -68,7 +87,7 @@ GEOMETRY = """() => {
     }
     return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
         document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},
-        classes:document.documentElement.className,controls,labels,parts,
+        classes:document.documentElement.className,controls,labels,parts,handGroups,
         cards:[...document.querySelectorAll('#dhand .card,#seats .card,.opp .card')].filter(visible)
             .map(el=>({label:el.getAttribute('aria-label'),...rect(el)}))};
 }"""
@@ -77,6 +96,49 @@ STATE = """() => ({bank:__bj.P.bank,bets:{...__bj.bets},phase:__bj.phase,pos:__b
     hands:__bj.hands.map(h=>({cards:h.cards.map(c=>c.r+c.s),bet:h.bet,done:h.done})),
     dealer:__bj.dealer.cards.map(c=>c.r+c.s),history:localStorage.getItem('qc21-history-v1'),
     table:__bj.P.set.table,mode:__bj.P.set.tableView,theme:__bj.P.set.look.theme})"""
+
+
+def overlaps(a, b, tolerance=1):
+    return min(a["right"], b["right"]) - max(a["x"], b["x"]) > tolerance and \
+        min(a["bottom"], b["bottom"]) - max(a["y"], b["y"]) > tolerance
+
+
+def geometry_violations(row, mobile):
+    """Check measured live rectangles. Card overlap within one fanned hand is allowed."""
+    g, violations = row["geometry"], []
+    width, height = g["viewport"]["width"], g["viewport"]["height"]
+    for control in g["controls"]:
+        if not control["inside"]:
+            violations.append({"kind": "control-outside-viewport", "control": control})
+        if not control["reachable"] and not control["disabled"]:
+            violations.append({"kind": "control-covered", "control": control})
+        if mobile and control["actionable"] and not control["touch44"]:
+            violations.append({"kind": "touch-target-under-44px", "control": control})
+    for label in g["labels"]:
+        if not label["textInsideViewport"]:
+            violations.append({"kind": "text-outside-viewport", "label": label})
+        if label["clipping"]:
+            violations.append({"kind": "text-clipped", "label": label})
+    for i, first in enumerate(g["labels"]):
+        if not first["text"]:
+            continue
+        for second in g["labels"][i + 1:]:
+            if second["text"] and any(overlaps(a, b) for a in first["lines"] for b in second["lines"]):
+                violations.append({"kind": "labels-overlap", "first": first["text"], "second": second["text"]})
+    groups = [hand for hand in g["handGroups"] if hand["bounds"]]
+    for i, hand in enumerate(groups):
+        r = hand["bounds"]
+        if r["x"] < -1 or r["y"] < -1 or r["right"] > width + 1 or r["bottom"] > height + 1:
+            violations.append({"kind": "cards-outside-viewport", "hand": hand})
+        footer = g["parts"].get("footer")
+        if footer and overlaps(r, footer):
+            violations.append({"kind": "cards-overlap-footer", "hand": hand, "footer": footer})
+        for other in groups[i + 1:]:
+            if overlaps(r, other["bounds"]):
+                violations.append({"kind": "hands-overlap", "first": hand, "second": other})
+    if g["document"]["width"] > width + 1:
+        violations.append({"kind": "horizontal-document-overflow", "document": g["document"]})
+    return violations
 
 
 def checkout_info(root):
@@ -97,9 +159,11 @@ class Capture:
         self.report = {
             "label": args.label, "profile": args.profile, "viewport": self.profile,
             "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
-            "mode": "baseline observation", "checkout": checkout_info(self.root),
+            "mode": "candidate acceptance" if args.acceptance else "baseline observation", "checkout": checkout_info(self.root),
+            "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "steps": [], "images": [], "page_errors": [], "console": [],
-            "failed_local_responses": [], "blocked_external_requests": [], "passed": False,
+            "failed_local_responses": [], "blocked_external_requests": [], "geometry_violations": [],
+            "checks": [], "passed": False,
         }
         self.save()
 
@@ -128,6 +192,11 @@ class Capture:
     def tap(self, selector):
         locator = self.page.locator(selector).first
         return self.step("tap " + selector, locator.tap if self.profile["mobile"] else locator.click)
+
+    def check(self, name, condition, details=None):
+        self.report["checks"].append({"name": name, "passed": bool(condition), "details": details})
+        self.save()
+        assert condition, name + ": " + str(details)
 
     def classic(self):
         state = self.step("require Original 2D", lambda: self.page.evaluate("""() => ({
@@ -166,31 +235,210 @@ class Capture:
             path=self.output / filename, full_page=True, animations="disabled", timeout=15000))
         row.update(screenshot=filename, sha256=hashlib.sha256(png).hexdigest(),
                    capture_kind="unmodified full page, all game UI included")
+        if self.args.acceptance:
+            row["geometry_violations"] = geometry_violations(row, self.profile["mobile"])
+            self.report["geometry_violations"].extend({"image": filename, **violation} for violation in row["geometry_violations"])
         self.save()
         print(json.dumps({"profile": self.args.profile, "image": filename, "phase": row["state"]["phase"]}), flush=True)
         return row
 
-    def prepare_hand(self):
+    def stage_shoe(self, sequence, extra=None):
         from test_table import edit_saved_game
-        self.tap('#seats [data-k="main"]')
-        self.tap('#rack [data-v="25"]')
-        self.step("require one actual $25 wager", lambda: self.page.wait_for_function(
-            "__bj.bets.main===25 && __bj.P.bank===975"))
-        self.step("stage deterministic saved shoe", lambda: edit_saved_game(self.page, """({table}) => {
+        self.step("stage deterministic saved shoe", lambda: edit_saved_game(self.page, """({table},fixture) => {
             const cards=table.shoe.match(/../g);
-            ['8S','9D','8H','7C','2S','3D','4H','5C'].forEach((card,offset)=>{
+            fixture.sequence.forEach((card,offset)=>{
                 const to=table.pos+offset,from=cards.indexOf(card,to);
                 if(from<0)throw Error('Fixture card missing: '+card);
                 [cards[to],cards[from]]=[cards[from],cards[to]];
             });table.shoe=cards.join('');
-        }"""))
+            if(fixture.extra==='bots')table.bots.forEach((bot,i)=>{
+                bot.st=0;bot.name=['AlexandriaWest','ChristopherN','MarianneSouth','MaximilianEast'][i];
+            });
+        }""", {"sequence": sequence, "extra": extra}))
         self.step("reload staged hand", lambda: self.page.reload(wait_until="domcontentloaded", timeout=20000))
         self.step("wait for restored game", lambda: self.page.wait_for_function(
             "!!window.__bj && window.QC21Session?.state==='active'"))
         self.tap("#hPlay")
+
+    def deal(self):
         self.tap("#bDeal")
         self.step("wait for real active hand", lambda: self.page.wait_for_function(
             "__bj.phase==='player' && !__bj.busy && __bj.hands[0].cards.length===2"))
+
+    def prepare_hand(self):
+        self.tap('#seats [data-k="main"]')
+        self.tap('#rack [data-v="25"]')
+        self.step("require one actual $25 wager", lambda: self.page.wait_for_function(
+            "__bj.bets.main===25 && __bj.P.bank===975"))
+        self.stage_shoe(['8S', '9D', '8H', '7C', '2S', '3D', '4H', '5C', 'TS'])
+        self.deal()
+
+    def wait_turn(self, predicate="true"):
+        self.step("wait for player decision " + predicate, lambda: self.page.wait_for_function(
+            "__bj.phase==='player' && !__bj.busy && (" + predicate + ")"))
+
+    def wait_betting(self):
+        self.step("wait for completed settlement", lambda: self.page.wait_for_function(
+            "__bj.phase==='betting' && !__bj.busy", timeout=20000))
+
+    def wager(self, key, denomination, count=1):
+        before = self.step("record money before wager", lambda: self.page.evaluate(STATE))
+        self.tap('#seats [data-k="' + key + '"]')
+        for _ in range(count):
+            self.tap('#rack [data-v="' + str(denomination) + '"]')
+        after = self.step("record money after wager", lambda: self.page.evaluate(STATE))
+        expected = denomination * count
+        self.check("actual wager increases only selected spot", after["bets"] == {
+            k: v + (expected if k == key else 0) for k, v in before["bets"].items()}, after)
+        self.check("actual wager spends exactly its amount", after["bank"] == before["bank"] - expected, after)
+
+    def select_game_table(self, key):
+        self.maker()
+        self.tap('[data-studio-jump="studioRules"]')
+        self.step("select game table " + key, lambda: self.page.locator("#oTable").select_option(key))
+        self.tap("#studioDone")
+        self.step("require selected table " + key, lambda: self.page.wait_for_function(
+            "key=>__bj.P.set.table===key && __bj.phase==='betting' && !__bj.busy", arg=key))
+        self.classic()
+
+    def acceptance(self):
+        """Exercise real game handlers; saved-shoe edits only select test cards."""
+        if self.args.profile == "phone":
+            before = self.step("record orientation state", lambda: self.page.evaluate(STATE))
+            for name, size in (("active-landscape", {"width": 844, "height": 390}),
+                               ("active-returned-portrait", {"width": 390, "height": 844})):
+                self.step("resize " + name, lambda size=size: self.page.set_viewport_size(size))
+                row = self.capture(name)
+                self.check("orientation preserves active game " + name, row["state"] == before, row["state"])
+            for sideways in (True, False):
+                self.tap("#bMenu")
+                self.tap('[data-open="m-set"]')
+                control = self.page.locator("#oRot")
+                self.step("set Sideways " + str(sideways), control.check if sideways else control.uncheck)
+                self.tap('#m-set [data-close]')
+                self.step("wait for Sideways " + str(sideways), lambda sideways=sideways: self.page.wait_for_function(
+                    "value=>document.documentElement.classList.contains('rot')===value", arg=sideways))
+                row = self.capture("active-sideways" if sideways else "active-sideways-restored")
+                self.check("Sideways preserves active game " + str(sideways), row["state"] == before, row["state"])
+
+        self.preset("classic")
+        self.tap('#acts [data-a="split"]')
+        self.wait_turn("__bj.hands.length===2 && __bj.hands[0].cards.length===2")
+        row = self.capture("split-first-hand")
+        self.check("split spends one additional $25", row["state"]["bank"] == 950, row["state"])
+        self.tap('#acts [data-a="hit"]')
+        self.wait_turn("__bj.hands[0].cards.length===3")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_turn("__bj.hands[0].done && __bj.hands[1].cards.length===2")
+        self.tap('#acts [data-a="hit"]')
+        self.wait_turn("__bj.hands[1].cards.length===3")
+        self.capture("split-both-hands")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_betting()
+        bank = self.step("read split settlement", lambda: self.page.evaluate("__bj.P.bank"))
+        self.check("split, hit and stand settle exactly once", bank == 1050, {"bank": bank})
+        self.capture("split-settled")
+
+        # Eight cards are dealt through visible Hit buttons, never drawn by a test helper.
+        self.wager("main", 25)
+        self.stage_shoe(['2S', '9D', '2H', '7C', '2D', '2C', '2S', '2H', '2D', '2C', '5S'])
+        self.deal()
+        for count in range(3, 9):
+            self.tap('#acts [data-a="hit"]')
+            self.wait_turn("__bj.hands[0].cards.length===" + str(count))
+        self.capture("eight-card-hand")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_betting()
+        bank = self.step("read long-hand settlement", lambda: self.page.evaluate("__bj.P.bank"))
+        self.check("eight-card hand settles exact $25 loss", bank == 1025, {"bank": bank})
+
+        # Three genuine Split decisions produce the maximum four player hands.
+        self.wager("main", 25)
+        self.stage_shoe(['8S', '9D', '8H', '7C', '8D', '8C', '2S', '3H', '4D', '5C', 'TS'])
+        self.deal()
+        for count in range(2, 5):
+            self.tap('#acts [data-a="split"]')
+            self.wait_turn("__bj.hands.length===" + str(count) + " && __bj.hands[0].cards.length===2")
+        self.capture("four-split-first-hand")
+        for index in range(3):
+            self.tap('#acts [data-a="stand"]')
+            self.wait_turn("__bj.hands[" + str(index) + "].done && __bj.hands[" + str(index + 1) + "].cards.length===2")
+        self.capture("four-split-last-hand")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_betting()
+        bank = self.step("read four-hand settlement", lambda: self.page.evaluate("__bj.P.bank"))
+        self.check("four splits preserve exact accounting", bank == 1125, {"bank": bank})
+
+        # Each rules preset is selected through Casino Maker and wagered at a valid amount.
+        for key, amount in (("floor", 25), ("high", 100), ("custom", 25)):
+            self.select_game_table(key)
+            self.wager("main", amount)
+            for side in ("ll", "bu", "tri"):
+                self.wager(side, 5)
+            self.capture("game-table-" + key + "-occupied")
+            money = self.step("record staged money", lambda: self.page.evaluate(STATE))
+            self.tap("#bUndo")
+            undone = self.step("read undo", lambda: self.page.evaluate(STATE))
+            self.check("undo refunds one chip on " + key,
+                       undone["bank"] == money["bank"] + 5 and undone["bets"]["tri"] == 0, undone)
+            self.tap("#bClear")
+            cleared = self.step("read clear", lambda: self.page.evaluate(STATE))
+            self.check("clear refunds every remaining staged chip on " + key,
+                       cleared["bank"] == money["bank"] + sum(money["bets"].values()) and not any(cleared["bets"].values()), cleared)
+
+        self.large_amounts()
+        self.multiple_players()
+
+    def large_amounts(self):
+        from test_table import edit_saved_game
+        self.select_game_table("high")
+        self.step("prepare isolated large-bank fixture", lambda: edit_saved_game(self.page,
+            "saved=>{saved.profile.bank=1000000;saved.table=null;}"))
+        self.step("reload large-bank fixture", lambda: self.page.reload(wait_until="domcontentloaded"))
+        self.step("wait for large-bank game", lambda: self.page.wait_for_function(
+            "!!window.__bj && window.QC21Session?.state==='active'"))
+        self.tap("#hPlay")
+        self.wager("main", 1000, 5)
+        for side in ("ll", "bu", "tri"):
+            self.wager(side, 500)
+        self.capture("large-bank-all-spots")
+        self.stage_shoe(['7S', '7S', '7S', '9C', '2S', '3H', '5D', '6C', 'TS'])
+        self.deal()
+        row = self.capture("large-side-payouts")
+        self.check("real suited sevens and TriLux payouts are exact", row["state"]["bank"] == 1102000, row["state"])
+        self.tap('#acts [data-a="split"]')
+        self.wait_turn("__bj.hands.length===2 && __bj.hands[0].cards.length===2")
+        self.capture("large-side-payouts-split")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_turn("__bj.hands[1].cards.length===2 && __bj.hands[0].done")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_betting()
+
+    def multiple_players(self):
+        self.select_game_table("floor")
+        self.tap("#bMenu")
+        self.tap('[data-open="m-play"]')
+        self.step("seat four computer players", lambda: self.page.locator("#oBots").select_option("4"))
+        self.tap('#m-play [data-close]')
+        self.step("wait for four seated players", lambda: self.page.wait_for_function(
+            "__bj.PLS.length===5 && __bj.PLS.filter(p=>p.kind==='bot').every(p=>p.bets.main>0)"))
+        self.wager("main", 25)
+        self.stage_shoe(['TS', 'JS', '2S', 'QS', 'KS', '9D',
+                         '9S', '8H', '2H', '7S', '6S', '7C',
+                         '2D', '2C', '3H', '4H', 'TS', '5S'], extra="bots")
+        self.step("wait for restored players to wager", lambda: self.page.wait_for_function(
+            "__bj.PLS.length===5 && __bj.PLS.filter(p=>p.kind==='bot').every(p=>p.bets.main>0)"))
+        self.capture("five-players-betting")
+        self.deal()
+        self.capture("five-players-active")
+        for count in range(3, 7):
+            self.tap('#acts [data-a="hit"]')
+            self.wait_turn("__bj.hands[0].cards.length===" + str(count))
+        self.capture("five-players-long-hand")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_betting()
+        self.check("all five players complete the round", self.step("read player count", lambda: self.page.evaluate(
+            "__bj.PLS.length===5 && __bj.PLS.every(p=>p.hands.length===0)")))
 
     def run(self, browser):
         p = self.profile
@@ -204,6 +452,8 @@ class Capture:
             if(!localStorage.getItem('bj-cincy'))localStorage.setItem('bj-cincy',JSON.stringify({bank:1000,set:{
                 tableView:'classic',table:'floor',rot:false,sound:false,ambience:false,coach:false,speed:3,keep:true
             }}));""")
+        if p.get("insets"):
+            context.add_init_script("window.__ins=" + json.dumps(p["insets"]))
         try:
             self.page = self.step("create page", context.new_page)
             self.page.on("pageerror", lambda error: self.report["page_errors"].append(str(error)))
@@ -223,6 +473,9 @@ class Capture:
                     "els=>els.map(el=>({key:el.dataset.studioPreset,name:el.querySelector('b').textContent}))"))
             assert len(presets) == 12, "The reviewed inventory has 12 Original 2D designs: " + str(presets)
             self.report["design_presets"] = presets
+            if self.args.presets == "representative":
+                presets = [preset for preset in presets if preset["key"] in ("classic", "royal", "christmas")]
+            self.report["captured_design_presets"] = presets
             self.tap('[data-studio-jump="studioRules"]')
             self.report["game_table_presets"] = self.step("inventory game-table presets", lambda: self.page.evaluate("""() => ({
                 options:[...document.querySelector('#oTable').options].map(o=>({key:o.value,name:o.textContent})),
@@ -239,11 +492,18 @@ class Capture:
                 row = self.capture(preset["key"] + "-active")
                 for key in ("bank", "bets", "phase", "pos", "hands", "dealer", "history", "table", "mode"):
                     assert row["state"][key] == hand[key], f"Changing design altered {key}"
+            if self.args.acceptance:
+                self.acceptance()
             assert not self.report["page_errors"], self.report["page_errors"]
             assert not self.report["console"], self.report["console"]
             assert not self.report["failed_local_responses"], self.report["failed_local_responses"]
             self.report["checkout"]["source_unchanged"] = source_hashes(self.root) == self.report["checkout"]["source_sha256"]
             assert self.report["checkout"]["source_unchanged"], "Runtime changed during capture"
+            if self.args.acceptance:
+                self.check("all measured layout gates", not self.report["geometry_violations"], {
+                    "violation_count": len(self.report["geometry_violations"]),
+                    "kinds": sorted({v["kind"] for v in self.report["geometry_violations"]}),
+                })
             self.report["passed"] = True
             self.save()
         finally:
@@ -257,6 +517,8 @@ def main():
     parser.add_argument("--label", default="baseline")
     parser.add_argument("--profile", choices=PROFILES, required=True)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
+    parser.add_argument("--acceptance", action="store_true", help="Require geometry gates and complete actual gameplay/stress checks")
+    parser.add_argument("--presets", choices=("all", "representative"), default="all")
     parser.add_argument("--timeout", type=int, default=240, help="Whole-process deadline, including browser shutdown")
     args = parser.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
