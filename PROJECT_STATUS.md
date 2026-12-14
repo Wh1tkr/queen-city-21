@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T04:46:00Z (UTC)\
+**Status snapshot:** 2026-12-14T04:47:50Z (UTC)\
 **Current public release:** WORLD-001 Grand Casino pilot, build `1bff6179f6ae`\
 **Active feature:** WORLD-001 — Christmas lighting placement follow-up in progress\
 **Current owner:** ChatGPT on `codex/christmas-world-lighting`; prior pilot complete\
@@ -25,6 +25,10 @@ The pilot's implementation and release are complete. The six-world realism goal 
 The owner reports that Christmas lights look out of place in 3D worlds. ChatGPT has claimed a focused correction on `codex/christmas-world-lighting`, starting from freshly checked main `d855400dbf8c5e3f43d9701d7fce1ac7cc8ef498`; no open PRs were present. Intended files: `table-scene.css`, the generated `index.html` build stamp, focused coverage in `tests/test_cinematic_table.py`, and the shared documentation. Supporting validation owns isolated browser checks; supporting review owns only the focused test file.
 
 Source inspection confirms that the flat, screen-attached Christmas strand is exempted from suppression in the ready 3D Lodge, even though the Lodge already has modeled tree lights. The scope is to suppress that overlay in ready 3D while retaining the room's physical tree lights and the Original 2D/lightweight fallback strand. Other worlds already suppress the overlay. No new animation or room redesign is included. Browser acceptance and publication are pending; the live build above has not changed.
+
+Candidate build `8e8cff848439` implements the scoped CSS rule; `index.html` has the matching generated stamp. [Draft PR #32](https://github.com/Wh1tkr/queen-city-21/pull/32) records the claim and review. Independent source/cascade review and two-pass build stamping passed. The focused WebKit regression retains the fallback positive control, fixes its Lighting navigation, and adds a ready-3D on/off/on and 2D-return check. Browser test inventory is 98 (worlds 28, core 37, shared 20, session 13).
+
+The isolated local Chromium launch was blocked before any page opened, and automatic approval review rejected sandbox escalation because `sandbox_approval=false`. No local visual pass is claimed. The repository's separate GitHub Actions Chromium environment will run the focused actual-WebGL check and capture complete page images; no local restriction is being relaxed. Its result and image review are required before publication.
 
 ### What the pilot changes
 

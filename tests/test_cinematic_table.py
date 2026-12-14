@@ -620,6 +620,7 @@ class CinematicTableTests(unittest.TestCase):
                     expect(lights).to_be_hidden()
             self.studio(page, "classic")
             page.locator('[data-studio-preset="christmas"]').click()
+            page.locator('[data-studio-jump="studioLights"]').click()
             expect(page.locator("#m-look #optXmas")).to_be_visible()
             page.locator("#studioDone").click()
             expect(lights).to_be_visible()
@@ -627,6 +628,39 @@ class CinematicTableTests(unittest.TestCase):
             page.locator('[data-studio-preset="classic"]').click()
             page.locator("#studioDone").click()
             expect(lights).to_be_hidden()
+
+    def test_real_christmas_world_keeps_flat_lights_out_of_the_scene(self):
+        page = self.open(1440, 900, no_webgl=False, mobile=False,
+                         profile={"set": {"sound": False, "xmas": True}})
+        self.require_scene(page)
+        lights = page.locator("#app > .holiday-lights")
+        for enabled in (True, False, True):
+            with self.subTest(decorations=enabled):
+                self.studio(page)
+                page.locator('[data-studio-world="christmas"]').click()
+                page.locator('[data-studio-jump="studioLights"]').click()
+                page.locator("#oXmas").set_checked(enabled)
+                page.locator("#studioDone").click()
+                expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready")
+                expect(page.locator("html")).to_have_class(re.compile(r"\bscene3d\b"))
+                self.assertEqual(page.evaluate("__bj.P.set.look.world"), "christmas")
+                self.assertEqual(page.evaluate("document.documentElement.classList.contains('xmas')"),
+                                 enabled)
+                expect(lights).to_be_hidden()
+
+        # Original 2D keeps its strand; returning to the saved Lodge removes it.
+        self.studio(page, "classic")
+        page.locator('[data-studio-preset="christmas"]').click()
+        page.locator("#studioDone").click()
+        expect(page.locator("html")).not_to_have_class(re.compile(r"\bscene3d\b"))
+        expect(lights).to_be_visible()
+        self.studio(page, "cinematic")
+        page.locator("#studioDone").click()
+        expect(page.locator("#tableScene")).to_have_attribute("data-scene", "ready", timeout=30000)
+        expect(page.locator("html")).to_have_class(re.compile(r"\bscene3d\b"))
+        expect(page.locator("html")).to_have_class(re.compile(r"\bxmas\b"))
+        self.assertEqual(page.evaluate("__bj.P.set.look.world"), "christmas")
+        expect(lights).to_be_hidden()
 
     def test_worlds_preserve_active_hand_and_survive_reload(self):
         page = self.open()

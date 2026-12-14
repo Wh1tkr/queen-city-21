@@ -57,7 +57,7 @@ The seated 3D camera stays active throughout the hand. Drag an open part of the 
 
 Choose a world in **Casino Maker → 3D World** without changing the current hand or bankroll. Table styles remain independently customizable, and saved designs retain their world.
 
-Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. **Casino Maker → Lighting** can turn off the extra decorations. The tree and fireplace remain part of the lodge. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
+Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. The ready 3D Lodge uses lights mounted on its tree, with no flat light strand across the screen. Original 2D and the lightweight Lodge fallback retain their table decorations. **Casino Maker → Lighting** can turn off the extra decorations. The tree and fireplace remain part of the lodge. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
 
 After changing the page or runtime assets, run `python scripts/stamp_build.py`. This fingerprints the session guard, scene dependencies, worker and room materials, refreshes the existing HTML build marker, and adds matching content versions to the guard, casino room builder, renderer and stylesheet URLs. The between-hands updater detects changes confined to dependencies, while a newly loaded page requests its matching code and styles even before the offline helper takes control.
 
