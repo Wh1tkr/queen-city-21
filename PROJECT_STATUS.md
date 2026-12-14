@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T05:33:00Z (UTC)\
+**Status snapshot:** 2026-12-14T05:41:00Z (UTC)\
 **Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
 **Active feature:** TABLE-2D-001 — comprehensive phone and desktop 2D layout improvement\
 **Current owner:** ChatGPT on `codex/2d-table-layout`\
@@ -31,6 +31,10 @@ Ten independent candidate jobs now cover Chromium desktop/phone plus narrow, sho
 First candidate `60f2497` / build `545f25fb0913` is **not accepted**. [Run 49219425424](https://github.com/Wh1tkr/queen-city-21/actions/runs/49219425424) produced useful actual-browser images but stopped at a harness omission: the fixture retained completed hands and the helper failed to tap the real Next hand control. Independent visual/geometry review also found genuine layout issues: compressed dealer tracks overlapping hands on small/safe/tablet screens, Christmas landscape controls placed below the viewport, split amount/label collisions, and a stale badge position. Desktop's 26 images had zero reported geometry violations; this does not cancel the other failures.
 
 The next candidate reserves the real height of card rows, keeps Christmas controls in the correct grid area, aligns the main amount with its chip stack, refreshes split fitting, and positions transient notices within a reserved clear-felt area. Short laptop/tablet decoration is reduced before shrinking cards. The harness now follows Next hand, strengthens portrait hand separation and native-badge checks, adds the 1366×768 laptop and Home/Training navigation, and splits the slower WebKit design/play checks into independent bounded jobs. No assertion was removed. Candidate acceptance remains pending; publication is still held.
+
+Second candidate `a25945648bdf5e5a37bafb5689f5ca9f8c584348`, build `40c7e435a761`, is **not accepted**. [Run 49220290249](https://github.com/Wh1tkr/queen-city-21/actions/runs/49220290249) produced 328 candidate images. WebKit passed all 12 ordinary design views. Larger profiles completed the actual wager, split, long-hand, large-payout and five-player flows with expected bankrolls and no page/console/local-asset errors, but crowded layouts still clipped side amounts and wallet chips. On short/narrow screens, tapping a side-circle centre sometimes hit the expanded information icon and opened House rules. The full phone and WebKit play captures also show opponent rows and wrapped footer links pushing the user's wagers below the felt. These are release blockers.
+
+The next correction compacts dense phone layouts, reserves readable payout/result labels, preserves full opponent names through accessible annotations, reduces repeated wager text and makes the wager centre and paytable icon distinct targets. The browser helper now checks the active Home/Training surface instead of the intentionally covered background table, and checks disabled-chip containment, result words, actual paytable open/close and wager-target selection. These are measured failure corrections, with the original gameplay/accounting paths retained. The candidate remains unpublished pending the next browser results.
 
 The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before both the first Grand Casino pilot and this Christmas lighting correction were published.
 

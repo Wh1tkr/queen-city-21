@@ -1163,9 +1163,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: 8cdbd2364a9f74a7 -->
+<!-- Scene assets: 807689e55d087ad4 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
-<link rel="stylesheet" href="table-2d.css?v=5e188a86fd4f7e94">
+<link rel="stylesheet" href="table-2d.css?v=340e285d45b1616c">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1480,7 +1480,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 40c7e435a761';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 54de73cd7386';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1595,6 +1595,7 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
  const compactHeight=!DE.classList.contains('cinematic')&&W<=650?740:660;
  DE.classList.toggle('landcompact',!DE.classList.contains('cinematic')&&LAND&&W<720);
  DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib<compactHeight);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
+ DE.classList.toggle('compact2d',!DE.classList.contains('cinematic')&&!LAND&&W<=650&&(DE.classList.contains('shortm')||DE.classList.contains('opps')||$('#seats').children.length>1));
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=f.offsetHeight||190;
  if(LAND){show($('#g-bet'));if(f.scrollHeight>f.clientHeight)DE.classList.add('tight');show(on)}
  DE.style.setProperty('--fh',fh+'px');
@@ -2079,7 +2080,7 @@ function mkSeat(sides){const s=document.createElement('div');s.className='seat';
  s.onclick=e=>{const inf=e.target.closest('[data-info]');if(inf){e.stopPropagation();return showPaytable(inf.dataset.info)}const b=e.target.closest('[data-k]');if(DRG.skip)return;if(b&&s===seat0()&&phase==='betting'&&!busy&&!NET.readyMe){target=b.dataset.k;markTarget();ui();save()}
  else if(b&&phase!=='betting'&&!P.set.sig&&!s.classList.contains('mini')){const c=b.querySelector('.chips');if(c&&c.children.length){c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');snd('chip')}}};return s}
 function spot(seat,v,pay=0,stake){const sp=seat.querySelector('.spot');sp.querySelector('.b').innerHTML=stackHTML(v,stake);sp.querySelector('.p').innerHTML=pay?stackHTML(pay):'';sp.classList.toggle('paid',!!pay&&!!v);
- seat.querySelector('.amt').textContent=sp.dataset.amount=v?fm(v+pay):'';alignAmt()}
+ const a=seat.querySelector('.amt');a.textContent=sp.dataset.amount=v?fm(v+pay):'';a.removeAttribute('title');a.removeAttribute('aria-label');alignAmt()}
 /* Side circles sit one to the left and two to the right of the main circle, so a centered amount lands off its stack.
    Shift it under the main circle, as far as the seat's edge allows. */
 function alignAmt(){for(const seat of $$('#seats .seat')){const a=seat.querySelector('.amt'),sp=seat.querySelector('.spot');if(!a||!sp)continue;a.style.transform='';
@@ -2101,7 +2102,11 @@ function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main'
   const name=target==='main'?'main bet':BK[target];
   /* with a side circle picked, the main wager still shows under the main circle */
   const main=target!=='main'&&bets.main?'Main '+fm(bets.main)+' · ':'';
-  seat0().querySelector('.amt').textContent=NET.on&&NET.sitOut?'Sitting out':NET.readyMe||P.bank+sum(bets)<TB.min?'':bets[target]?main+BK[target]+(main?' ':' · ')+fm(bets[target]):main+'Tap chips for '+name;
+  const a=seat0().querySelector('.amt'),detail=NET.on&&NET.sitOut?'Sitting out':NET.readyMe||P.bank+sum(bets)<TB.min?'':bets[target]?main+BK[target]+(main?' ':' · ')+fm(bets[target]):main+'Tap chips for '+name;
+  // Each 2D side circle already shows its amount. Keep the main amount under
+  // its own stack; retain the complete selected-wager description for access.
+  a.textContent=!DE.classList.contains('cinematic')&&detail&&detail!=='Sitting out'?(bets.main?fm(bets.main):'Tap chips to bet'):detail;
+  if(a.textContent!==detail){a.title=detail;a.setAttribute('aria-label',detail)}else{a.removeAttribute('title');a.removeAttribute('aria-label')}
  }
  alignAmt();
  if(phase==='betting'&&NET.on&&NET.sitOut){$('#tgtTxt').innerHTML='<b>You’re sitting out.</b> Your seat and chips are kept.';return}
@@ -2112,7 +2117,7 @@ function markTarget(){if(!P.set.side||(NET.legacy&&target==='tri'))target='main'
  if(phase==='betting'&&NET.readyMe){$('#tgtTxt').innerHTML=`<b>${esc(NET.status||'Waiting for the other players')}${/…$/.test(NET.status||'')?'':'…'}</b>`;return}
  if(phase==='betting'&&NET.host&&NET.ready.size){const r=PLS.filter(p=>p.kind==='net'&&!p.gone&&NET.ready.has(p.id)).map(p=>p.name);if(r.length){$('#tgtTxt').innerHTML=`<b>${esc(andJoin(r))} ${r.length>1?'are':'is'} ready.</b> Place your bet and tap Deal, or tap Sit out.`;return}}
  $('#tgtTxt').innerHTML=[SH.daily&&!SH.daily.done?`Daily shoe: hand ${SH.hands+1} of ${DAILY_N}`:'',target==='main'?'':`${BK[target]} limit ${fm(cap(target))}`,betTip().replace(/^ · /,'')].filter(Boolean).join(' · ')}
-function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length);fitClassicHands();if(!DE.classList.contains('cinematic'))requestAnimationFrame(layout)}
+function seatsClass(){const s=$('#seats');s.className='n'+Math.max(1,s.children.length);if(!DE.classList.contains('cinematic')){layout();fitClassicSpace()}fitClassicHands()}
 const RES={win:['Win','win'],bj:['Blackjack','win'],even:['Even money','win'],push:['Push','push'],lose:['Lose','lose'],bust:['Bust','lose']};
 function updSeat(h){const s=h.seat,t=s.querySelector('.tot');t.textContent=h.cards.length?totTxt(h.cards,!h.fromSplit):'';t.classList.toggle('v',!!h.cards.length);
  const lost=h.settled&&h.pay===0,won=h.settled?Math.max(0,h.pay-h.bet):0;spot(s,lost?0:h.bet,won,h.stake);s.classList.toggle('dead',lost);
@@ -2248,7 +2253,7 @@ function newPl(o){return{kind:'bot',bank:START,hands:[],side:{ll:0,tri:0,bu:0},i
 function mkOpp(pl){const e=document.createElement('div');e.className='opp';e.dataset.id=pl.id;
  e.innerHTML=`<div class="otag"><i style="--a:${esc(pl.color)}">${esc((pl.name||'?')[0])}</i><b></b><span class="ob"></span></div><div class="bank-stack opp-stack" aria-hidden="true"></div><div class="ohands"></div><div class="onote"></div>`;pl.el=e;resetOpp(pl);return e}
 function resetOpp(pl){if(!pl.el)mkOpp(pl);const hs=pl.el.querySelector('.ohands');hs.innerHTML='';const s=mkSeat(false);s.classList.add('mini');hs.append(s);pl.seat0=s;pl.hands=[];pl.el.classList.remove('turn');oppNote(pl,'');oppTag(pl)}
-function oppTag(pl){if(!pl.el)return;renderWallet(pl.el.querySelector('.bank-stack'),pl);pl.el.querySelector('.otag b').textContent=pl.name;pl.el.querySelector('.ob').textContent=fm(pl.bank);pl.el.title=pl.kind==='bot'?`${pl.name} (computer player)`:pl.name}
+function oppTag(pl){if(!pl.el)return;renderWallet(pl.el.querySelector('.bank-stack'),pl);const name=pl.el.querySelector('.otag b');name.textContent=pl.name;name.title=pl.name;name.setAttribute('aria-label',pl.name);pl.el.querySelector('.ob').textContent=fm(pl.bank);pl.el.title=pl.kind==='bot'?`${pl.name} (computer player)`:pl.name}
 /* each other player's result shows under their cards once the hand settles */
 function oppResult(pl){if(!pl.hands?.length)return;const n=cash(pl.hands.reduce((a,h)=>a+(h.pay||0)-h.bet,0)),bj=pl.hands.some(h=>h.result==='bj');oppNote(pl,bj?`Blackjack +${fm(n)}`:n>0?`Won ${fm(n)}`:n<0?`Lost ${fm(-n)}`:'Push',n>0?'w':n<0?'l':'')}
 function oppNote(pl,t,cls){if(!pl.el)return;const n=pl.el.querySelector('.onote');n.textContent=t;n.className='onote'+(cls?' '+cls:'')}
@@ -2772,7 +2777,7 @@ async function applyAction(pl,h,{a,automatic}){
  else if(a==='split'){pl.bank-=h.bet;snd('chip');if(pl!==ME)oppTag(pl);const moved=h.cards.pop(),hEl=h.seat.querySelector('.cards'),mEl=hEl.lastElementChild,from=ctr(mEl);
   const ns=mkSeat(false);if(pl!==ME)ns.classList.add('mini');const nh=mkHand(h.bet,ns);nh.cards=[moved];h.fromSplit=nh.fromSplit=true;if(moved.r==='A')h.splitAces=nh.splitAces=true;
   h.seat.after(nh.seat);pl.hands.splice(pl.hands.indexOf(h)+1,0,nh);if(pl===ME)seatsClass();const nEl=nh.seat.querySelector('.cards');mEl.style.setProperty('--i',0);nEl.append(mEl);
-  hEl.style.setProperty('--n',1);nEl.style.setProperty('--n',1);updSeat(h);updSeat(nh);turnOn(pl,h);if(pl===ME)ui();
+  hEl.style.setProperty('--n',1);nEl.style.setProperty('--n',1);updSeat(h);updSeat(nh);turnOn(pl,h);if(pl===ME){ui();if(!DE.classList.contains('cinematic')){fitClassicSpace();fitClassicHands();alignAmt()}}
   const to=ctr(mEl);if(!reduced)cardMotion(mEl,'split',[{transform:`translate(${from[0]-to[0]}px,${from[1]-to[1]}px)`},{transform:'none'}],{duration:T(320),easing:'ease-out'});
   await sleep(T(380));await dealTo(h);if(h.splitAces||hv(h.cards).t===21)h.done=true}
  updSeat(h)}
@@ -4349,7 +4354,7 @@ function setTableView(value){
  if(next!==previous){
   const profile=P.set.casinoLooks[next];P.set.tableView=next;P.set.look=studioNormalize(profile.look);P.set.name=profile.title;P.set.xmas=profile.xmas;
  }
- $('#oName').value=P.set.name||'';applyLook();xmasApply();drawSwatches();save();layout();ui();
+ $('#oName').value=P.set.name||'';applyLook();if(phase==='betting')markTarget();xmasApply();drawSwatches();save();layout();ui();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sceneApply,{once:true});else queueMicrotask(sceneApply);
 new MutationObserver(()=>{layout();sceneMove()}).observe($('#m-look'),{attributes:true,attributeFilter:['class']});

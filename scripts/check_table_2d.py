@@ -32,7 +32,7 @@ PROFILES = {
     "wide": {"width": 1920, "height": 1080, "mobile": False, "dpr": 1},
 }
 
-GEOMETRY = """() => {
+GEOMETRY = r"""() => {
     const visible=el => !!el && el.getClientRects().length>0 &&
         getComputedStyle(el).visibility!=='hidden' && getComputedStyle(el).display!=='none' &&
         getComputedStyle(el).opacity!=='0';
@@ -48,21 +48,44 @@ GEOMETRY = """() => {
         '#bMenu,#tableGlance,#bDeal,#rack .chip,#seats .spot,#seats .sb,#acts button,'+
         '#bClear,#bUndo,#bX2,#bInsY,#bInsN,#nextHand')].filter(visible).map(el=>{
         const r=rect(el),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+        const clipping=[];
+        for(let parent=el.parentElement;parent&&parent!==document.body;parent=parent.parentElement){
+            const s=getComputedStyle(parent),p=rect(parent);
+            const x=['hidden','clip','auto','scroll'].includes(s.overflowX);
+            const y=['hidden','clip','auto','scroll'].includes(s.overflowY);
+            if((x&&(r.x<p.x-1||r.right>p.right+1))||(y&&(r.y<p.y-1||r.bottom>p.bottom+1)))
+                clipping.push(identify(parent));
+        }
         return {selector:identify(el),text:(el.innerText||el.getAttribute('aria-label')||'').trim(),...r,
             inside:r.x>=-1&&r.y>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
             reachable:hit===el||el.contains(hit),disabled:el.disabled,
+            centreHit:hit?identify(hit):null,centreInfo:hit?.closest('[data-info]')?.dataset.info||null,
             actionable:!el.disabled&&(!el.matches('#seats .spot,#seats .sb')||__bj.phase==='betting'),
-            touch44:r.width>=43.9&&r.height>=43.9};
+            touch44:r.width>=43.9&&r.height>=43.9,clipping,wallet:el.matches('#rack .chip')};
     });
     const labels=[...document.querySelectorAll(
-        '#seats .lab,#seats .sa,#seats .amt,.otag b,.otag .ob,#tableLimits,#dealerPolicy,#bank,#betv,'+
+        '#seats .lab,#seats .sa,#seats .amt,#table .res,.otag b,.otag .ob,#tableLimits,#dealerPolicy,#bank,#betv,'+
         '#tgtTxt,#tableGlance b,#tableGlance small,#shoeTxt,#discTxt')].filter(visible).map(el=>{
-        const lines=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+        let lines=[];
+        const brokenWords=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
         for(let node;(node=walker.nextNode());){
             if(!node.textContent.trim())continue;
             const range=document.createRange();range.selectNodeContents(node);
             for(const r of range.getClientRects())lines.push({x:r.x,y:r.y,right:r.right,bottom:r.bottom});
+            if(el.matches('.res'))for(const word of node.textContent.matchAll(/\S+/g)){
+                range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+                const rows=[];
+                for(const r of range.getClientRects())if(!rows.some(y=>Math.abs(y-r.y)<1))rows.push(r.y);
+                if(rows.length>1)brokenWords.push(word[0]);
+            }
         }
+        const style=getComputedStyle(el),bounds=rect(el),rawLines=lines;
+        const fullName=el.getAttribute('aria-label')||el.getAttribute('title')||el.closest('[title]')?.title||'';
+        const intentionalEllipsis=el.matches('.otag b')&&style.textOverflow==='ellipsis'&&
+            style.whiteSpace==='nowrap'&&['hidden','clip'].includes(style.overflowX)&&
+            fullName.includes(el.textContent.trim());
+        if(intentionalEllipsis)lines=lines.map(r=>({x:Math.max(r.x,bounds.x),y:Math.max(r.y,bounds.y),
+            right:Math.min(r.right,bounds.right),bottom:Math.min(r.bottom,bounds.bottom)}));
         const clipping=[];
         for(let parent=el;parent&&parent!==document.body;parent=parent.parentElement){
             const s=getComputedStyle(parent),r=rect(parent);
@@ -71,8 +94,10 @@ GEOMETRY = """() => {
             if(lines.some(line=>(x&&(line.x<r.x-1||line.right>r.right+1))||
                 (y&&(line.y<r.y-1||line.bottom>r.bottom+1))))clipping.push(identify(parent));
         }
-        return {selector:identify(el),text:el.textContent.trim(),...rect(el),
-            scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,lines,clipping,
+        return {selector:identify(el),text:el.textContent.trim(),...bounds,
+            scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,lines,clipping,brokenWords,
+            intentionalEllipsis,fullName:intentionalEllipsis?fullName:null,rawLines:intentionalEllipsis?rawLines:null,
+            wagerAmount:el.matches('#seats .sa,#seats .amt'),
             fontSize:getComputedStyle(el).fontSize,
             textInsideViewport:lines.every(r=>r.x>=-1&&r.y>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)};
     });
@@ -86,7 +111,8 @@ GEOMETRY = """() => {
     for(const selector of ['#app','#table','.dz','#dhand','.mid','#srow','#seats','#rack','footer','#tableNav','#oL','#oR']){
         const el=document.querySelector(selector);if(visible(el))parts[selector]=rect(el);
     }
-    return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
+    return {activeSurface:!document.querySelector('#home').hidden?'home':!document.querySelector('#train').hidden?'training':'table',
+        viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
         document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},
         classes:document.documentElement.className,controls,labels,parts,handGroups,
         toast:document.querySelector('#toast.show')?{text:document.querySelector('#toast').textContent,...rect(document.querySelector('#toast'))}:null,
@@ -108,12 +134,20 @@ def overlaps(a, b, tolerance=1):
 def geometry_violations(row, mobile):
     """Check measured live rectangles. Card overlap within one fanned hand is allowed."""
     g, violations = row["geometry"], []
+    if g.get("activeSurface", "table") != "table":
+        # Home deliberately overlays the inert table without hiding its DOM.
+        # Its own navigation is measured by surface_capture instead.
+        return violations
     width, height = g["viewport"]["width"], g["viewport"]["height"]
     for control in g["controls"]:
         if not control["inside"]:
             violations.append({"kind": "control-outside-viewport", "control": control})
+        if control.get("clipping"):
+            violations.append({"kind": "control-clipped", "control": control})
         if not control["reachable"] and not control["disabled"]:
             violations.append({"kind": "control-covered", "control": control})
+        if control["actionable"] and control.get("centreInfo"):
+            violations.append({"kind": "wager-centre-opens-paytable", "control": control})
         if mobile and control["actionable"] and not control["touch44"]:
             violations.append({"kind": "touch-target-under-44px", "control": control})
     for label in g["labels"]:
@@ -121,6 +155,12 @@ def geometry_violations(row, mobile):
             violations.append({"kind": "text-outside-viewport", "label": label})
         if label["clipping"]:
             violations.append({"kind": "text-clipped", "label": label})
+        if label.get("brokenWords"):
+            violations.append({"kind": "result-word-wrap", "label": label})
+        if label.get("wagerAmount"):
+            for chip in g["controls"]:
+                if chip.get("wallet") and any(overlaps(line, chip) for line in label["lines"]):
+                    violations.append({"kind": "wager-text-overlaps-wallet", "label": label, "control": chip})
     for i, first in enumerate(g["labels"]):
         if not first["text"]:
             continue
@@ -240,7 +280,7 @@ class Capture:
             "key => __bj.P.set.look.theme===key && !document.querySelector('#m-look').classList.contains('open')", arg=key))
         self.classic()
 
-    def capture(self, name, wait_toast=True):
+    def capture(self, name, wait_toast=True, surface="table"):
         self.classic()
         if wait_toast:
             try:
@@ -266,7 +306,9 @@ class Capture:
         png = self.step("full-page screenshot " + name, lambda: self.page.screenshot(
             path=self.output / filename, full_page=True, animations="disabled", timeout=15000))
         row.update(screenshot=filename, sha256=hashlib.sha256(png).hexdigest(),
-                   capture_kind="unmodified full page, all game UI included")
+                   capture_kind="unmodified full page, all game UI included", expected_surface=surface)
+        self.check("capture uses requested surface " + name, row["geometry"]["activeSurface"] == surface,
+                   {"expected": surface, "actual": row["geometry"]["activeSurface"]})
         if self.args.acceptance:
             row["geometry_violations"] = geometry_violations(row, self.profile["mobile"])
             self.report["geometry_violations"].extend({"image": filename, **violation} for violation in row["geometry_violations"])
@@ -311,7 +353,7 @@ class Capture:
             self.check("native first-hand badge captured before expiry", row["toast_visible"], row["geometry"].get("toast"))
 
     def surface_capture(self, name, selector):
-        row = self.capture(name)
+        row = self.capture(name, surface=name)
         controls = self.step("measure " + name + " navigation", lambda: self.page.locator(selector).evaluate_all("""els=>
             els.filter(el=>el.getClientRects().length).map(el=>{
                 const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
@@ -361,6 +403,13 @@ class Capture:
     def wager(self, key, denomination, count=1):
         before = self.step("record money before wager", lambda: self.page.evaluate(STATE))
         self.tap('#seats [data-k="' + key + '"]')
+        selection = self.step("verify selected wager target " + key, lambda: self.page.evaluate("""key => ({
+            key,selected:document.querySelector('#seats [data-k="'+key+'"]').getAttribute('aria-pressed'),
+            openModals:[...document.querySelectorAll('.modal.open')].map(el=>el.id),
+            appInert:document.querySelector('#app').inert
+        })""", key))
+        self.check("centre tap selects wager without opening paytable",
+                   selection["selected"] == "true" and not selection["openModals"] and not selection["appInert"], selection)
         for _ in range(count):
             self.tap('#rack [data-v="' + str(denomination) + '"]')
         after = self.step("record money after wager", lambda: self.page.evaluate(STATE))
@@ -376,6 +425,24 @@ class Capture:
         self.tap("#studioDone")
         self.step("require selected table " + key, lambda: self.page.wait_for_function(
             "key=>__bj.P.set.table===key && __bj.phase==='betting' && !__bj.busy", arg=key))
+        self.classic()
+
+    def paytable_roundtrip(self):
+        before = self.step("record game before info tap", lambda: self.page.evaluate(STATE))
+        selected = self.step("record selected wager before info tap", lambda: self.page.locator(
+            '#seats [data-k][aria-pressed="true"]').get_attribute("data-k"))
+        self.tap('#seats .sinfo[data-info="ll"]')
+        self.step("require real Lucky Lucky paytable", lambda: self.page.wait_for_function(
+            "document.querySelector('#m-rules').classList.contains('open') && document.querySelector('#app').inert"))
+        self.tap('#m-rules [data-close]')
+        self.step("wait for table after paytable", lambda: self.page.wait_for_function(
+            "!document.querySelector('.modal.open') && !document.querySelector('#app').inert"))
+        after = self.step("record game after paytable", lambda: self.page.evaluate(STATE))
+        restored = self.step("record selected wager after paytable", lambda: self.page.locator(
+            '#seats [data-k][aria-pressed="true"]').get_attribute("data-k"))
+        self.check("info paytable opens and closes without changing game or wager target",
+                   after == before and restored == selected, {"state_unchanged": after == before,
+                   "target_before": selected, "target_after": restored})
         self.classic()
 
     def acceptance(self):
@@ -453,6 +520,8 @@ class Capture:
             for side in ("ll", "bu", "tri"):
                 self.wager(side, 5)
             self.capture("game-table-" + key + "-occupied")
+            if key == "floor":
+                self.paytable_roundtrip()
             money = self.step("record staged money", lambda: self.page.evaluate(STATE))
             self.tap("#bUndo")
             undone = self.step("read undo", lambda: self.page.evaluate(STATE))
