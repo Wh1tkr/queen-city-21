@@ -6,13 +6,15 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
-assets = ("session-guard.js", "table-scene.js", "table-scene.css", "vendor/three.module.min.js", "sw.js",
+assets = ("session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css", "vendor/three.module.min.js", "sw.js",
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
           "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp",
           "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",
-          "img/materials/stone_wall_diff_1k.jpg", "img/materials/stone_wall_nor_gl_1k.jpg", "img/materials/stone_wall_rough_1k.jpg")
+          "img/materials/stone_wall_diff_1k.jpg", "img/materials/stone_wall_nor_gl_1k.jpg", "img/materials/stone_wall_rough_1k.jpg",
+          "img/materials/dark_wood_diff_1k.jpg", "img/materials/dark_wood_nor_gl_1k.jpg", "img/materials/dark_wood_rough_1k.jpg",
+          "img/materials/marble_01_diff_1k.jpg", "img/materials/marble_01_nor_gl_1k.jpg", "img/materials/marble_01_rough_1k.jpg")
 fingerprint = hashlib.sha256()
 for name in assets:
     fingerprint.update(name.encode() + b"\0" + (root / name).read_bytes())
@@ -22,9 +24,9 @@ if re.search(rb"<!-- Scene assets: [0-9a-f]+ -->", source):
 else:
     source = re.sub(rb'(<link rel="stylesheet" href="table-scene\.css(?:\?v=[0-9a-f]+)?">)',
                     lambda match: stamp + b"\n" + match[1], source, count=1)
-# A fresh page must also request its matching session guard, renderer and stylesheet when an
+# A fresh page must also request its matching session guard, room builder, renderer and stylesheet when an
 # older browser HTTP cache exists before the offline helper takes control.
-for name in ("session-guard.js", "table-scene.js", "table-scene.css"):
+for name in ("session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css"):
     version = hashlib.sha256((root / name).read_bytes()).hexdigest()[:16].encode()
     pattern = rb'((?:src|href)="' + re.escape(name.encode()) + rb')(?:\?v=[0-9a-f]+)?(")'
     source, count = re.subn(pattern, lambda match: match[1] + b"?v=" + version + match[2], source)

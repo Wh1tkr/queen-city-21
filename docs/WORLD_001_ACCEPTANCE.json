@@ -1,0 +1,350 @@
+{
+  "schema": "qc21-world-001-browser-acceptance-v1",
+  "recorded_at_utc": "2026-12-14T00:25:36.931527+00:00",
+  "accepted_runtime_build": "1bff6179f6ae",
+  "environment": "Chromium 158, ANGLE/SwiftShader, real WebGL; simulated viewports, not physical-device performance measurements",
+  "image_scope": "Native WebGL pixels; page UI excluded from these images. Visible controls used actual mouse/trusted touch input. Separate CI retains full-page renders.",
+  "final_source_sha256": {
+    "index.html": "b67febce8f1052e7bb0ed040d16296cd2f271fed09bea6c44668b82ed50fa231",
+    "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+    "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+    "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+    "sw.js": "c3d2b453875dda4435cde30c2062d58d066856be06bece57a01dc65eb4f433f4",
+    "table-scene.js": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+    "table-scene.css": "54f025b4fd23b19c190d5373d10802b7e0ba4a981bde1108576bf64a3209c280",
+    "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+    "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+    "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+    "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+    "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+    "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+    "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+    "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+    "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+    "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+    "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+  },
+  "source_unchanged": true,
+  "cases": [
+    {
+      "build": "f70212767521",
+      "profile": "desktop",
+      "case": "normal",
+      "passed": true,
+      "observations": [
+        {
+          "label": "occupied",
+          "world": "casino",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 11,
+            "calls": 237,
+            "triangles": 223186,
+            "textures": 48
+          }
+        },
+        {
+          "label": "occupied-grove",
+          "world": "grove",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 21,
+            "calls": 168,
+            "triangles": 158058,
+            "textures": 38
+          }
+        },
+        {
+          "label": "occupied-casino",
+          "world": "casino",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 30,
+            "calls": 238,
+            "triangles": 223186,
+            "textures": 52
+          }
+        }
+      ],
+      "page_errors": [],
+      "console": [],
+      "failed_responses": []
+    },
+    {
+      "build": "f70212767521",
+      "profile": "desktop",
+      "case": "large_payout",
+      "passed": true,
+      "observations": [
+        {
+          "label": "occupied",
+          "world": "casino",
+          "bank": 700,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 10,
+            "calls": 233,
+            "triangles": 222850,
+            "textures": 48
+          }
+        },
+        {
+          "label": "actual-large-payouts",
+          "world": "casino",
+          "bank": 22400,
+          "phase": "player",
+          "rotated": false,
+          "stats": {
+            "models": 6,
+            "frames": 15,
+            "calls": 255,
+            "triangles": 220570,
+            "textures": 52
+          }
+        },
+        {
+          "label": "split-large-payouts",
+          "world": "casino",
+          "bank": 21400,
+          "phase": "player",
+          "rotated": false,
+          "stats": {
+            "models": 9,
+            "frames": 28,
+            "calls": 267,
+            "triangles": 221424,
+            "textures": 55
+          }
+        }
+      ],
+      "page_errors": [],
+      "console": [],
+      "failed_responses": [],
+      "active_context_recovery": {
+        "passed": true,
+        "cards_before": [
+          "7 of spades",
+          "Face-down card",
+          "7 of spades",
+          "7 of spades"
+        ],
+        "cards_after": [
+          "7 of spades",
+          "Face-down card",
+          "7 of spades",
+          "7 of spades"
+        ],
+        "bank_before": 22400,
+        "bank_after": 22400,
+        "stats_before": {
+          "models": 6,
+          "frames": 10,
+          "calls": 255,
+          "triangles": 220570,
+          "textures": 52
+        },
+        "stats_after": {
+          "models": 6,
+          "frames": 14,
+          "calls": 255,
+          "triangles": 220570,
+          "textures": 52
+        }
+      }
+    },
+    {
+      "build": "1bff6179f6ae",
+      "profile": "phone",
+      "case": "normal",
+      "passed": true,
+      "observations": [
+        {
+          "label": "occupied",
+          "world": "casino",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 13,
+            "calls": 232,
+            "triangles": 221682,
+            "textures": 48
+          }
+        },
+        {
+          "label": "occupied-landscape",
+          "world": "casino",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 17,
+            "calls": 225,
+            "triangles": 216370,
+            "textures": 48
+          }
+        },
+        {
+          "label": "occupied-portrait-return",
+          "world": "casino",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 21,
+            "calls": 232,
+            "triangles": 221682,
+            "textures": 48
+          }
+        },
+        {
+          "label": "occupied-grove",
+          "world": "grove",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 31,
+            "calls": 168,
+            "triangles": 158058,
+            "textures": 38
+          }
+        },
+        {
+          "label": "occupied-casino",
+          "world": "casino",
+          "bank": 900,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 40,
+            "calls": 233,
+            "triangles": 221682,
+            "textures": 52
+          }
+        }
+      ],
+      "page_errors": [],
+      "console": [],
+      "failed_responses": [],
+      "caption_orientation": {
+        "sequence": [
+          "portrait",
+          "landscape",
+          "portrait"
+        ],
+        "state_preserved": true,
+        "portrait_pixel_mean_abs_error": 0.0,
+        "portrait_pixel_difference_bounds": null,
+        "passed": true
+      }
+    },
+    {
+      "build": "1bff6179f6ae",
+      "profile": "phone",
+      "case": "large_payout",
+      "passed": true,
+      "observations": [
+        {
+          "label": "occupied",
+          "world": "casino",
+          "bank": 700,
+          "phase": "betting",
+          "rotated": false,
+          "stats": {
+            "models": 4,
+            "frames": 12,
+            "calls": 228,
+            "triangles": 221346,
+            "textures": 48
+          }
+        },
+        {
+          "label": "actual-large-payouts",
+          "world": "casino",
+          "bank": 22400,
+          "phase": "player",
+          "rotated": false,
+          "stats": {
+            "models": 6,
+            "frames": 20,
+            "calls": 250,
+            "triangles": 219066,
+            "textures": 53
+          }
+        },
+        {
+          "label": "split-large-payouts",
+          "world": "casino",
+          "bank": 21400,
+          "phase": "player",
+          "rotated": false,
+          "stats": {
+            "models": 9,
+            "frames": 34,
+            "calls": 262,
+            "triangles": 219920,
+            "textures": 56
+          }
+        }
+      ],
+      "page_errors": [],
+      "console": [],
+      "failed_responses": []
+    }
+  ],
+  "version_boundary": "1bff changes only occupied Casino portrait Lucky Lucky/TriLux text centers/maxWidth and the drawing-cache key relative to f702, plus build stamping. Desktop, room, camera, game, session and graphics recovery paths are unchanged.",
+  "separate_recovery_acceptance": {
+    "build": "a1724de36e19",
+    "clean": true,
+    "source_unchanged": true,
+    "image_delta": {
+      "mean_absolute_rgb_error": 0.0,
+      "pixels_identical": true
+    },
+    "look_preserved_recovery": true,
+    "look_preserved_remount": true,
+    "destroy_errors": []
+  },
+  "limits": [
+    "Long Lucky Lucky split payouts are extremely small and condensed; the final phone split initial L has about one native pixel of left clearance, without a meaningful missing glyph.",
+    "The skyline remains stylized; this is a Grand Casino pilot, not finished photorealism or a redesign of all six worlds.",
+    "CPU projection identifies about 2 CSS pixels of caption overflow at the unusually narrow/tall 320x844 ratio; this ratio is not visually certified.",
+    "Earlier full-document/capture timeouts and the rejected f702 phone image are not counted as passes.",
+    "The separate local phone payout fixture also timed out at DOMContentLoaded. Its cause is unresolved; it is distinct from the baseline-matched screenshot timeout. Only completed cases from separately recorded runs are included here.",
+    "Broader CI failures and intermittent session/native launch observations remain documented separately."
+  ],
+  "independent_visual_review": {
+    "status": "accepted with stated limits",
+    "phone_profile": "390x844 CSS pixels, DPR2",
+    "phone_split_initial_L": "Gold glyph fill begins at native x1-2; faint antialias fringe at column0. No meaningful missing glyph; about one native pixel clearance.",
+    "split_caption_readability": "Long side-result text remains extremely small and condensed."
+  },
+  "successful_phone_fixture_navigation_seconds": {
+    "request": 0.012,
+    "route_completed": 0.074,
+    "http_200_observed": 0.075,
+    "committed": 33.526,
+    "domcontentloaded": 33.584,
+    "load": 33.593,
+    "cause": "Unknown; observer timings do not identify teardown, rendering or event-delivery cause."
+  }
+}

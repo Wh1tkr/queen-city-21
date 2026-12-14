@@ -10,8 +10,9 @@
   const DEFAULT_COLORS = ['#e8e1d1', '#b52e39', '#24765a', '#242b32', '#614082', '#d6a13c'];
   const cleanColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
   let THREE, renderer, scene, camera, host, table, railMat, woodMat, feltMat, trimMat, edgeMat;
-  let feltTexture, leatherTexture, woodTexture, environment, carbonTexture, stoneTexture, feltKind='baize';
-  let key, rim, glow, stitchLines, frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
+  let feltTexture, leatherTexture, woodTexture, environment, environmentSource, environmentTarget, carbonTexture, stoneTexture, feltKind='baize';
+  let key, rim, glow, hemisphere, fill, stitchLines, frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
+  let casinoRoom, casinoReflection, casinoProbeDirty = false;
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
   let shoePile, shoeLip, discardPile, discardTop, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
@@ -69,12 +70,17 @@
     return texture(c, [3, 2]);
   }
   function environmentMap() {
-    const [c, x] = canvas(512, 256);
-    const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#a3aaa8'); g.addColorStop(.45, '#282c2a'); g.addColorStop(1, '#080b0d'); x.fillStyle = g; x.fillRect(0, 0, 512, 256);
-    x.fillStyle = '#ffe7b8'; x.fillRect(60, 40, 100, 28); x.fillStyle = '#dcecff'; x.fillRect(335, 43, 92, 52);
-    const raw = texture(c); raw.mapping = THREE.EquirectangularReflectionMapping;
-    const pmrem = new THREE.PMREMGenerator(renderer); const target = keep(pmrem.fromEquirectangular(raw));
-    pmrem.dispose(); return target.texture;
+    if(!environmentSource){
+      const [c, x] = canvas(512, 256);
+      const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#a3aaa8'); g.addColorStop(.45, '#282c2a'); g.addColorStop(1, '#080b0d'); x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+      x.fillStyle = '#ffe7b8'; x.fillRect(60, 40, 100, 28); x.fillStyle = '#dcecff'; x.fillRect(335, 43, 92, 52);
+      environmentSource=texture(c);environmentSource.mapping=THREE.EquirectangularReflectionMapping;
+    }
+    environmentSource.needsUpdate=true;
+    const pmrem=new THREE.PMREMGenerator(renderer);let target;
+    try{target=keep(pmrem.fromEquirectangular(environmentSource))}finally{pmrem.dispose()}
+    if(environmentTarget){resources.delete(environmentTarget);environmentTarget.dispose()}
+    environmentTarget=target;return target.texture;
   }
   function material(values) { return keep(new THREE.MeshStandardMaterial(values)); }
   function mesh(geometry, mat, parent = scene) { const m = new THREE.Mesh(keep(geometry), mat); parent.add(m); return m; }
@@ -235,11 +241,11 @@
     const arc=[];for(let i=0;i<=80;i++){const a=-1.04+i/80*2.08;arc.push(new THREE.Vector3(Math.sin(a)*6.5,.064,Math.cos(a)*4.6-2.25));}
     table.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(arc)),keep(new THREE.LineBasicMaterial({color:'#cfb779',transparent:true,opacity:.26}))));
     makeEquipment();
-    const hemisphere=new THREE.HemisphereLight('#c4dbe3','#12201d',1.02);scene.add(hemisphere);
+    hemisphere=new THREE.HemisphereLight('#c4dbe3','#12201d',1.02);scene.add(hemisphere);
     key=new THREE.DirectionalLight('#ffdfbe',2.7);key.position.set(-6,10,1);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.camera.near=1;key.shadow.camera.far=32;key.shadow.normalBias=.035;key.shadow.bias=-.0002;key.shadow.radius=3;scene.add(key);
     rim=new THREE.DirectionalLight('#a2cbd9',1.24);rim.position.set(7,6,-8);scene.add(rim);
     glow=new THREE.PointLight('#e7b768',15,15,2);glow.position.set(-1.3,3.3,-.8);scene.add(glow);
-    const fill=new THREE.DirectionalLight('#d2e4e1',.65);fill.position.set(0,4,9);scene.add(fill);
+    fill=new THREE.DirectionalLight('#d2e4e1',.65);fill.position.set(0,4,9);scene.add(fill);
   }
   // Build the printed layer from the game's actual pip positions and symbols.
   // No private card identity is sampled while the dealer's card is down.
@@ -425,7 +431,9 @@
     const {ctx:x,wallet,ink}=item;
     const selected=button.classList.contains('tgt'),hot=focus||button.classList.contains('hov');
     const trim=cleanColor(state.look?.trim,'#ecd28e');
-    const key=[button.dataset.k,amount,selected,hot,trim].join('/');
+    const compactAmount=worldIndex===0;
+    const insetCaption=compactAmount&&width<=height*1.12&&!document.documentElement.classList.contains('land')&&['ll','tri'].includes(button.dataset.k);
+    const key=[button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
     if(key===item.key)return;
     item.key=key;
     x.clearRect(0,0,384,448);
@@ -444,15 +452,21 @@
       circle(156,'#0005',13);circle(156,accent,selected||hot?10:5);
       if(selected||hot)circle(139,accent,3);
       const label={ll:'Lucky Lucky',main:'Main',bu:'Buster',tri:'TriLux'}[button.dataset.k];
-      const text=(s,y,size,w,color)=>{
+      const text=(s,y,size,w,color,center=192)=>{
         x.save();x.translate(0,y);x.scale(1,amount?1.08:1.23);
         x.font='800 '+size+'px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
-        x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,192,0,w);
-        x.fillStyle=color;x.fillText(s,192,0,w);x.restore();
+        x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,center,0,w);
+        x.fillStyle=color;x.fillText(s,center,0,w);x.restore();
       };
       if(amount){
-        text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
-        text(amount,411,68,364,accent);
+        // Keep the Casino amount above the wallet at its lower seated angle.
+        // In portrait, move the two outer captions inward without changing
+        // their circles or hit targets. Keep the text stroke inside its map.
+        if(compactAmount)text(label+' '+amount,306,59,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
+        else{
+          text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
+          text(amount,411,68,364,accent);
+        }
       }else if(button.dataset.k==='ll'){
         text('Lucky',140,66,239,'#fff9e8');text('Lucky',221,66,239,'#fff9e8');
       }else text(label,182,button.dataset.k==='main'?81:69,249,selected?accent:'#fff9e8');
@@ -723,14 +737,17 @@
     if(!mounted||state.preview||!width||!height)return;
     const wide=width>height*1.12;
     const land=document.documentElement.classList.contains('land');
+    const casinoWide=worldIndex===0&&wide&&!land;
+    const casinoPortrait=worldIndex===0&&!wide&&!land;
     const shortWide=land&&width-184>=height*1.12;
-    const home=wide&&!land?16.8:15;
+    const home=wide&&!land&&!casinoWide?16.8:15;
     if(distance===homeDistance)distance=home;
     homeDistance=home;
-    camera.clearViewOffset();camera.fov=shortWide?33:wide?39:45;camera.updateProjectionMatrix();
+    camera.clearViewOffset();camera.fov=shortWide?33:casinoWide?45:wide?39:45;camera.updateProjectionMatrix();
     camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
-    camera.position.setFromSphericalCoords(distance,Math.PI/2-pitch,yaw).add(target);
+    const seatedPitch=Math.max(.22,pitch-(casinoWide?.17:casinoPortrait?.09:0));
+    camera.position.setFromSphericalCoords(distance,Math.PI/2-seatedPitch,yaw).add(target);
     camera.lookAt(target);
     camera.updateMatrixWorld();requestPaint();
   }
@@ -799,7 +816,7 @@
   }
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
-  let globe,scenery,worldIndex=-1,worldResources,facade,brand,rings,panorama;
+  let globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,rings,panorama;
   function makeWorld(){
     // One equirectangular image around the camera. Face its centre toward
     // the dealer (-Z), with increasing longitude to the player's right.
@@ -826,9 +843,10 @@
     disk(8.84,6.94,-.78,.07,trimMat);
     disk(8.67,6.77,-.95,.27,woodMat);
     disk(7.95,6.05,-1.1,.055,edgeMat);
-    disk(6.84,5.06,-1.68,1.12,railMat);
-    disk(6.99,5.21,-2.26,.08,trimMat);
-    disk(7.19,5.41,-2.41,.24,woodMat);
+    cabinet=new THREE.Group();table.add(cabinet);
+    disk(6.84,5.06,-1.68,1.12,railMat,cabinet);
+    disk(6.99,5.21,-2.26,.08,trimMat,cabinet);
+    disk(7.19,5.41,-2.41,.24,woodMat,cabinet);
     // Keep the gold stamp fixed to the felt as the camera moves.
     const [stamp]=canvas(1024,256);
     const ink=texture(stamp);
@@ -894,7 +912,7 @@
   let roomCut;
   // Load complete PBR sets as one material change. Keep the procedural
   // surface until all three maps have decoded, including offline startup.
-  function scanSurface(mat,name,repeat){
+  function scanSurface(mat,name,repeat,finish={}){
     const room=scenery,loader=new THREE.TextureLoader(),maps={};
     let pending=3;
     for(const [slot,suffix] of [['map','diff'],['normalMap','nor_gl'],['roughnessMap','rough']]){
@@ -903,9 +921,11 @@
         if(room!==scenery||disposed||!resources.has(t))return;
         if(--pending)return;
         Object.assign(mat,maps);
-        mat.color.set(name==='stone_wall'?'#dfc6af':'#926a55');
-        mat.normalScale.setScalar(name==='stone_wall'?.76:.46);
-        mat.roughness=.9;mat.bumpMap=null;mat.needsUpdate=true;
+        mat.color.set(finish.color||(name==='stone_wall'?'#dfc6af':'#926a55'));
+        mat.normalScale.setScalar(finish.normal??(name==='stone_wall'?.76:.46));
+        mat.roughness=finish.roughness??.9;mat.bumpMap=null;mat.needsUpdate=true;
+        finish.onReady?.(mat);
+        if(room===scenery&&worldIndex===0)casinoProbeDirty=true;
         requestPaint();
       }));
       if(slot==='map')layer.colorSpace=THREE.SRGBColorSpace;
@@ -913,6 +933,119 @@
       layer.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       maps[slot]=layer;
     }
+  }
+  function casinoMaterials(){
+    // Scanned albedo, surface normals and roughness remain separate. A
+    // metre-scale projection keeps grain from stretching with the joinery.
+    const walnut=keep(new THREE.MeshPhysicalMaterial({color:'#5f4937',roughness:.63,
+      clearcoat:.18,clearcoatRoughness:.48,map:woodTexture}));
+    const walnutFluted=keep(walnut.clone());
+    walnutFluted.onBeforeCompile=shader=>{
+      shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
+        #include <uv_vertex>
+        vec2 fluteUV=vec2(uv.y,uv.x*.07);
+        #ifdef USE_MAP
+          vMapUv=fluteUV;
+        #endif
+        #ifdef USE_NORMALMAP
+          vNormalMapUv=fluteUV;
+        #endif
+        #ifdef USE_ROUGHNESSMAP
+          vRoughnessMapUv=fluteUV;
+        #endif
+      `);
+    };
+    walnutFluted.customProgramCacheKey=()=> 'casino-flute-grain';
+    const stone=material({color:'#c5bba8',roughness:.68});
+    const projectSurface=(mat,scale)=>{
+      mat.onBeforeCompile=shader=>{
+        shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>',`
+          #include <worldpos_vertex>
+          vec4 roomPoint=vec4(transformed,1.0);
+          #ifdef USE_INSTANCING
+            roomPoint=instanceMatrix*roomPoint;
+          #endif
+          vec3 roomP=(modelMatrix*roomPoint).xyz;
+          vec3 roomN=abs(inverseTransformDirection(transformedNormal,viewMatrix));
+          vec2 roomUV=(roomN.y>.65?roomP.xz:(roomN.x>roomN.z?roomP.zy:roomP.xy))/${scale.toFixed(2)};
+          #ifdef USE_MAP
+            vMapUv=roomUV;
+          #endif
+          #ifdef USE_NORMALMAP
+            vNormalMapUv=roomUV;
+          #endif
+          #ifdef USE_ROUGHNESSMAP
+            vRoughnessMapUv=roomUV;
+          #endif
+        `);
+      };
+      mat.customProgramCacheKey=()=>`casino-surface-${scale}`;
+    };
+    projectSurface(walnut,10);projectSurface(stone,10.5);
+    scanSurface(walnut,'dark_wood',1,{color:'#d2bc9f',normal:.12,roughness:.8,onReady:mat=>{
+      walnutFluted.map=mat.map;walnutFluted.normalMap=mat.normalMap;walnutFluted.roughnessMap=mat.roughnessMap;
+      walnutFluted.color.copy(mat.color);walnutFluted.normalScale.setScalar(.09);walnutFluted.roughness=.85;walnutFluted.needsUpdate=true;
+    }});
+    scanSurface(stone,'marble_01',1,{color:'#e5decd',normal:.18,roughness:.8});
+    const textile=fabric('velvet'),hide=fabric('leather');
+    return {walnut,walnutFluted,stone,
+      plaster:material({color:'#c3b8a5',roughness:.96}),
+      velvet:material({color:'#36473d',map:textile,bumpMap:textile,bumpScale:.016,roughness:.98}),
+      upholstery:material({color:'#92735b',map:hide,bumpMap:hide,bumpScale:.018,roughness:.71}),
+      brass:material({color:'#b8a17a',metalness:.82,roughness:.39}),
+      glass:keep(new THREE.MeshPhysicalMaterial({color:'#91a3ad',metalness:.05,roughness:.17,
+        transparent:true,opacity:.09,depthWrite:false,clearcoat:.6,clearcoatRoughness:.16}))};
+  }
+  function worldLighting(index){
+    const casino=index===0,L=state.look||{},strength=Math.max(0,Math.min(100,+L.intensity||35))/100;
+    // The casino's practical lights have warm sources and a cool window fill.
+    // Other worlds retain their existing lighting and appearance controls.
+    hemisphere.color.set(casino?'#d4dce0':'#c4dbe3');
+    hemisphere.groundColor.set(casino?'#54483d':'#12201d');hemisphere.intensity=casino?.72:1.02;
+    key.color.set(casino?'#ffe7ca':'#ffdfbe');key.intensity=casino?1.85:2.7;
+    key.position.set(casino?-4:-6,casino?12:10,casino?3:1);
+    rim.color.set(['aurora','ocean','midnight'].includes(L.room)?cleanColor(L.lightColor,'#a2cbd9'):casino?'#bbcedc':'#a2cbd9');
+    rim.intensity=casino?.68:1.24;
+    fill.color.set(casino?'#e1d8c7':'#d2e4e1');fill.intensity=casino?.46:.65;
+    glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=casino?7+strength*9:10+strength*18;
+    scene.environmentIntensity=casino?.65:1;
+    renderer.toneMappingExposure=casino?1.02:.95;
+    trimMat.roughness=casino?.38:.27;woodMat.roughness=casino?.52:.38;
+    // Keep the one shadow map focused on the playable table. Room furniture
+    // gets its own contact shading without another per-frame shadow render.
+    shadowDirty=true;
+  }
+  function casinoProbe(){
+    if(!casinoProbeDirty||worldIndex!==0||!casinoRoom)return;
+    casinoProbeDirty=false;
+    const room=scenery,probe=new THREE.Scene(),pmrem=new THREE.PMREMGenerator(renderer);
+    const cube= new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType,
+      generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+    probe.background=new THREE.Color('#10151b');probe.environment=environment;probe.environmentIntensity=.5;
+    probe.add(new THREE.HemisphereLight('#d4dce0','#54483d',.72));
+    const lamp=new THREE.DirectionalLight('#ffe7ca',1.85);lamp.position.set(-4,12,3);probe.add(lamp);
+    const windowFill=new THREE.DirectionalLight('#bbcedc',.68);windowFill.position.set(7,6,-8);probe.add(windowFill);
+    const clipping=renderer.localClippingEnabled,shadow=renderer.shadowMap.enabled;
+    let target;
+    try{
+      // Capture the actual stationary room. Cards and chips stay outside this
+      // capture, so a hidden dealer card can never enter the reflection map.
+      renderer.localClippingEnabled=false;renderer.shadowMap.enabled=false;
+      probe.add(room);room.position.set(0,-.5,.5);room.updateMatrixWorld(true);
+      // Capture six independent faces before filtering. Direct fromScene
+      // atlas capture produced invalid radiance with the table supports on
+      // the tested software WebGL driver; the cube capture stays finite.
+      new THREE.CubeCamera(.1,100,cube).update(renderer,probe);
+      target=pmrem.fromCubemap(cube.texture);
+    }finally{
+      room.position.set(0,0,0);scene.add(room);room.updateMatrixWorld(true);
+      renderer.localClippingEnabled=clipping;renderer.shadowMap.enabled=shadow;cube.dispose();pmrem.dispose();
+    }
+    if(casinoReflection){
+      resources.delete(casinoReflection);worldResources=worldResources.filter(r=>r!==casinoReflection);casinoReflection.dispose();
+    }
+    casinoReflection=keep(target);worldResources.push(target);scene.environment=target.texture;
+    shadowDirty=true;
   }
   function furnishing(parent){
     const foliage=worldIndex>=2&&worldIndex<=4;
@@ -1007,35 +1140,37 @@
     for(let i=0;i<45000;i++){
       ctx.fillStyle=random()<.5?'#ffd9ab0e':'#0002';ctx.fillRect(random()*1024,random()*1024,2,2);
     }
-    const floor=mesh(new THREE.CylinderGeometry(indoors?25:11.4,indoors?25:11.4,.45,128),
+    const floor=mesh(index===0?new THREE.BoxGeometry(43,.45,43):new THREE.CylinderGeometry(indoors?25:11.4,indoors?25:11.4,.45,128),
       material({map:texture(surface,indoors?[5,5]:[2,2]),roughness:.8}),scenery);
-    if(indoors)scanSurface(floor.material,'wooden_floor_01',5);
-    floor.position.y=-5.725;floor.receiveShadow=true;
+    if(indoors)scanSurface(floor.material,'wooden_floor_01',index===0?3:5,index===0?{color:'#b8aa95',normal:.2,roughness:.84}:{});
+    floor.position.y=-5.725;floor.receiveShadow=true;floor.userData.keepFloor=true;
     // A full pedestal joins the cabinet to the floor, with contact shade.
-    for(const [r,y,h,m] of [[5.35,-3.72,2.52,railMat],[5.62,-4.93,.14,trimMat],[6.05,-5.21,.56,woodMat]]){
-      disk(r,r*.78,y,h,m,scenery);
+    const supports=index===0?[[3.1,-3.29,4.34,woodMat],[3.94,-5.32,.055,trimMat],[4.05,-5.40,.16,woodMat]]:
+      [[5.35,-3.72,2.52,railMat],[5.62,-4.93,.14,trimMat],[6.05,-5.21,.56,woodMat]];
+    for(const [r,y,h,m] of supports){
+      const support=disk(r,r*.78,y,h,m,scenery);support.castShadow=index===0;support.userData.keepFloor=true;
     }
     const [shade,s]=canvas(256),g=s.createRadialGradient(128,128,52,128,128,128);
     g.addColorStop(0,'#000e');g.addColorStop(.64,'#0009');g.addColorStop(1,'#0000');
     s.fillStyle=g;s.fillRect(0,0,256,256);
     const shadow=mesh(new THREE.PlaneGeometry(23,19),keep(new THREE.MeshBasicMaterial({map:texture(shade),transparent:true,depthWrite:false})),scenery);
-    shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-5.48,-.35);
+    shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-5.48,-.35);shadow.userData.keepFloor=true;
     if(indoors){
       const [rug,x]=canvas(1536),rose=index===5;
       x.translate(768,768);x.fillStyle=rose?'#5b1b1e':'#122b28';x.fillRect(-768,-768,1536,1536);
       for(const [r,w] of [[756,6],[741,3],[716,1],[683,4],[658,2],[605,1],[593,4]]){
-        x.strokeStyle=rose?'#daae76':'#b49763';x.lineWidth=w;x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();
+        x.strokeStyle=rose?'#daae76':'#766c51';x.lineWidth=w;x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();
       }
       for(let i=0;i<144;i++){
-        x.rotate(Math.PI/72);x.strokeStyle='#d7b374b8';x.lineWidth=2;
+        x.rotate(Math.PI/72);x.strokeStyle=rose?'#d7b374b8':'#99896a85';x.lineWidth=2;
         x.beginPath();x.moveTo(0,686);x.lineTo(15,708);x.lineTo(0,735);x.lineTo(-15,708);x.closePath();x.stroke();
-        x.fillStyle='#f1b77795';x.fillRect(-3,705,6,6);
+        x.fillStyle=rose?'#f1b77795':'#a58b6266';x.fillRect(-3,705,6,6);
         if(i%2)continue;
         x.beginPath();x.moveTo(-28,648);x.lineTo(0,616);x.lineTo(28,648);x.stroke();
       }
       const mat=material({map:texture(rug),roughness:1});
       const circle=mesh(new THREE.CircleGeometry(12,144),mat,scenery);
-      circle.rotation.x=-Math.PI/2;circle.position.y=-5.495;circle.receiveShadow=true;
+      circle.rotation.x=-Math.PI/2;circle.position.y=-5.495;circle.receiveShadow=true;circle.userData.keepFloor=true;
     }
   }
   // Bake multi-scale noise once per selected room. The same material is
@@ -1478,6 +1613,8 @@
   }
   function buildWorld(index){
     worldIndex=index;
+    scene.environment=environment;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;
+    cabinet.visible=index!==0;
     if(scenery){
       scenery.removeFromParent();
       for(const item of worldResources){resources.delete(item);item.dispose()}
@@ -1487,29 +1624,39 @@
     scenery=new THREE.Group();scene.add(scenery);
     const random=rng(1951+index),color=worldLights[index];
     scene.background.set(index===1?'#020611':'#070d11');
-    const {part,finishBatches}=furnishing(scenery);
     roomFloor(index,random);
-    if(index===0||index===5)salon(index,random,part);
-    else{
-      if(index===1)orbitalSky(random);
-      else wilds(index,random,part);
-      for(const r of [10.8,11.25]){
-        const rim=mesh(new THREE.TorusGeometry(r,.045,8,144),keep(new THREE.MeshBasicMaterial({color,toneMapped:false})),scenery);
-        rim.rotation.x=Math.PI/2;rim.position.y=-5.47;
+    if(index===0){
+      casinoRoom=window.QC21CasinoRoom.build(THREE,{parent:scenery,keep,materials:casinoMaterials(),texture,floorY:-5.5,requestPaint});
+      for(const anchor of casinoRoom.lightAnchors.filter(a=>a.kind==='pendant').slice(0,3)){
+        const lamp=new THREE.PointLight(anchor.color,20,15,2);lamp.position.set(...anchor.position);scenery.add(lamp);
       }
+      casinoProbeDirty=true;
+    }else{
+      const {part,finishBatches}=furnishing(scenery);
+      if(index===5)salon(index,random,part);
+      else{
+        if(index===1)orbitalSky(random);
+        else wilds(index,random,part);
+        for(const r of [10.8,11.25]){
+          const rim=mesh(new THREE.TorusGeometry(r,.045,8,144),keep(new THREE.MeshBasicMaterial({color,toneMapped:false})),scenery);
+          rim.rotation.x=Math.PI/2;rim.position.y=-5.47;
+        }
+      }
+      finishBatches();
     }
-    finishBatches();
     // Cutaway is confined to the room. Cards, rails, the felt and the
     // camera remain in their own coordinate system and are never clipped.
     roomCut=new THREE.Plane(new THREE.Vector3(0,0,-1),10.35);
     scenery.traverse(o=>{
-      if(o.material&&o.position.y>-5.49&&o.material!==woodMat&&o.material!==railMat&&o.material!==trimMat&&!o.material.isShaderMaterial){
-        o.material.clippingPlanes=[roomCut];
+      if(!o.material||o.userData.keepFloor)return;
+      for(const mat of Array.isArray(o.material)?o.material:[o.material]){
+        if(o.position.y>-5.49&&mat!==woodMat&&mat!==railMat&&mat!==trimMat&&!mat.isShaderMaterial)mat.clippingPlanes=[roomCut];
       }
     });
-    const side=new THREE.PointLight(color,index?55:18,13,2);
-    side.position.set(4.9,2,-3.6);scenery.add(side);
+    if(index!==0){const side=new THREE.PointLight(color,55,13,2);side.position.set(4.9,2,-3.6);scenery.add(side)}
     worldResources=[...resources].filter(item=>!old.has(item));
+    worldLighting(index);
+    view();
     if(index>=2&&index<=4)loadPanorama(index);
     else host.dataset.panorama=worlds[index];
   }
@@ -1521,7 +1668,7 @@
   }
   function paint() {
     frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
-    try { presentWorld();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
+    try { presentWorld();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
       if(!rendered){rendered=true;requestPaint();host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.1.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
@@ -1619,8 +1766,8 @@
     if(!mounted||disposed)return;
     if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;resize()}
     if(state.visible===false||state.preview){cancelGrab();pointers.clear();gesture=null;clearHud()}
-    const L=state.look||{},keyString=JSON.stringify(L);
-    if(keyString!==lastLook){
+    const L=state.look||{},keyString=JSON.stringify(L),lookChanged=keyString!==lastLook;
+    if(lookChanged){
       lastLook=keyString;
       const felt=cleanColor(L.felt,'#14764a');feltMat.color.set(felt).multiplyScalar(1.08);
       const nextTexture=['baize','velvet','linen','diamond','hex','topography','marble'].includes(L.texture)?L.texture:'baize';
@@ -1652,6 +1799,7 @@
     }
     const nextWorld=Math.max(0,worlds.indexOf(L.world));
     if(worldIndex!==nextWorld){buildWorld(nextWorld);shadowDirty=true}
+    else if(lookChanged)worldLighting(nextWorld);
     const stamp=brand.material.map,ctx=stamp.image.getContext('2d');
     if(stamp.userData.name!==state.name||!stamp.userData.painted){
       ctx.clearRect(0,0,1024,256);ctx.fillStyle='#f8d79b';ctx.textAlign='center';ctx.font='bold 96px Georgia,serif';
@@ -1669,6 +1817,30 @@
     clearModels();clearHud();if(host)host.dataset.scene='fallback';document.documentElement.classList.remove('scene3d');
     if(frame)cancelAnimationFrame(frame);frame=0;mounted=false;rendered=false;
   }
+  function releaseLostGraphics(){
+    // Three replaces its GPU managers on restoration. Discharge their old
+    // disposal callbacks while this context is lost, retaining CPU data for
+    // upload by the new managers. Otherwise later cleanup deletes old handles.
+    const owned=new Set(resources);
+    scene?.traverse(object=>{
+      if(object.isInstancedMesh)owned.add(object);
+      if(object.isLight&&object.shadow){
+        for(const field of ['map','mapPass']){
+          if(object.shadow[field])owned.add(object.shadow[field]);
+          object.shadow[field]=null;
+        }
+      }
+    });
+    owned.forEach(resource=>resource.dispose?.());
+    // Generated lighting targets must be rendered again; ordinary geometry,
+    // material and image objects keep their existing ownership and contents.
+    for(const target of [environmentTarget,casinoReflection])if(target){
+      resources.delete(target);
+      if(worldResources)worldResources=worldResources.filter(resource=>resource!==target);
+    }
+    environmentTarget=null;casinoReflection=null;environment=null;
+    if(scene)scene.environment=null;
+  }
   function visibility() { if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;}else requestPaint(); }
   async function mount(element) {
     if(mounted&&host===element)return true;if(mountPromise)return mountPromise;
@@ -1681,8 +1853,17 @@
         renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
-        renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
-        renderer.domElement.addEventListener('webglcontextrestored',()=>{if(disposed||generation!==epoch)return;mounted=true;shadowDirty=true;rendered=false;paint()});
+        renderer.domElement.addEventListener('webglcontextlost',e=>{
+          e.preventDefault();if(disposed||generation!==epoch)return;
+          fail();releaseLostGraphics();
+        });
+        renderer.domElement.addEventListener('webglcontextrestored',()=>{
+          if(disposed||generation!==epoch)return;
+          try{
+            scene.environment=environment=environmentMap();
+            mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint();
+          }catch(error){console.warn(error);fail()}
+        });
         host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);paint();
         if(!mounted)return false;
         resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
@@ -1695,7 +1876,7 @@
   }
   function destroy(){
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;pitch=.62;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
-    samples=null;previewDrag=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
+    samples=null;previewDrag=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,zoomBy,get exploring(){return exploring},
