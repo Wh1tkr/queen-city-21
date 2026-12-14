@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "task": "TABLE-2D-001",
+  "recorded_at_utc": "2026-12-14T06:28:53Z",
+  "status": "Published and public bytes verified",
+  "public_url": "https://wh1tkr.github.io/queen-city-21/",
+  "build": "dcf074d7548a",
+  "source": {
+    "accepted_runtime_commit": "9528c758805a4fed58fab4edfee1a969dba307dc",
+    "accepted_runtime_tree": "ad2f834243c4cb2b74a660a745dccddb62b04599",
+    "ci_merge_checkout": "1e8942bfad7f3cf56f40de90d279fbd150613707",
+    "acceptance_documentation_commit": "d5eb029705c88269e48a6fb2480816981d799708",
+    "accepted_full_tree": "29a12eb308bc8ff78abd87415cf4b2768ffc3036",
+    "pull_request": 33,
+    "pull_request_url": "https://github.com/Wh1tkr/queen-city-21/pull/33",
+    "main_merge_commit": "686d1d9fd54d6c38cfa900b0056808c998c372f5",
+    "merged_tree_matches_accepted_tree": true
+  },
+  "release": {
+    "branch": "gh-pages",
+    "previous_commit": "3ca90893f706eb68808c6e051bd1caba72f84e2e",
+    "previous_tree": "95a27cd04d1d357d141eca08d0f471cdee6c4157",
+    "commit": "e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208",
+    "tree": "4d08033318a7603f61e15ee6215a28a2a29e885e",
+    "changed_existing_paths": [
+      "index.html",
+      "sw.js",
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md"
+    ],
+    "added_paths": [
+      "table-2d.css"
+    ],
+    "deleted_paths": [],
+    "preserved_other_production_blobs": 189,
+    "preserved_other_production_modes": true,
+    "total_blobs": 194,
+    "independent_tree_hash_reconstruction_matches": true,
+    "overlay_blobs": {
+      "index.html": "07ba3020947eff7ed68df189a0c1370d49624c86",
+      "table-2d.css": "83e3899489054e57c872ad1889eb9b0045b58a76",
+      "sw.js": "d30b6012274951aee838dea6d63bb74fb971a432",
+      "PROJECT_STATUS.md": "3a342f322c7586123fcc9b75567c3bdd0def9feb",
+      "docs/WORK_LOG.md": "a730cc2fac2c056b7073332887ed14fabb236bef"
+    },
+    "documentation_note": "Published status/log are the dated acceptance snapshot. This deployment receipt and the completed handoff are committed on main only; no documentation-only production redeployment is required."
+  },
+  "pages": {
+    "run_id": 49226755392,
+    "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49226755392",
+    "head_sha": "e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208",
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at_utc": "2026-12-14T06:24:36Z",
+    "updated_at_utc": "2026-12-14T06:25:47Z"
+  },
+  "public_verification": {
+    "verified_at_utc": "2026-12-14T06:26:06Z",
+    "all_http_200": true,
+    "all_sha256_match": true,
+    "checks": [
+      {
+        "path": "/",
+        "url": "https://wh1tkr.github.io/queen-city-21/",
+        "status": 200,
+        "bytes": 530061,
+        "expected_sha256": "ea4f93f8d05bf21f7936aa231eebe9b8659b0a1ba807473605e93d2782c16ef7",
+        "actual_sha256": "ea4f93f8d05bf21f7936aa231eebe9b8659b0a1ba807473605e93d2782c16ef7",
+        "matches": true,
+        "build": "Queen City 21 · dcf074d7548a"
+      },
+      {
+        "path": "index.html",
+        "url": "https://wh1tkr.github.io/queen-city-21/index.html",
+        "status": 200,
+        "bytes": 530061,
+        "expected_sha256": "ea4f93f8d05bf21f7936aa231eebe9b8659b0a1ba807473605e93d2782c16ef7",
+        "actual_sha256": "ea4f93f8d05bf21f7936aa231eebe9b8659b0a1ba807473605e93d2782c16ef7",
+        "matches": true,
+        "build": "Queen City 21 · dcf074d7548a"
+      },
+      {
+        "path": "table-2d.css",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-2d.css",
+        "status": 200,
+        "bytes": 57242,
+        "expected_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "actual_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "matches": true
+      },
+      {
+        "path": "table-2d.css?v=9745628ce219e064",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-2d.css?v=9745628ce219e064",
+        "status": 200,
+        "bytes": 57242,
+        "expected_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "actual_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "matches": true
+      },
+      {
+        "path": "sw.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/sw.js",
+        "status": 200,
+        "bytes": 4744,
+        "expected_sha256": "5eb47ff02c61ae776aa79381228632cfd38c3acc037a547a01d694747208ca1a",
+        "actual_sha256": "5eb47ff02c61ae776aa79381228632cfd38c3acc037a547a01d694747208ca1a",
+        "matches": true
+      },
+      {
+        "path": "table-scene.css",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css",
+        "status": 200,
+        "bytes": 52064,
+        "expected_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "actual_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "matches": true
+      },
+      {
+        "path": "table-scene.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
+        "status": 200,
+        "bytes": 109863,
+        "expected_sha256": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+        "actual_sha256": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+        "matches": true
+      },
+      {
+        "path": "casino-room.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
+        "status": 200,
+        "bytes": 22345,
+        "expected_sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "actual_sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "matches": true
+      },
+      {
+        "path": "session-guard.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js",
+        "status": 200,
+        "bytes": 18909,
+        "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "actual_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "matches": true
+      },
+      {
+        "path": "PROJECT_STATUS.md",
+        "url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md",
+        "status": 200,
+        "bytes": 45262,
+        "expected_sha256": "0e3b6b9f61431eb65fc4adefb7b85a7432e2b7a189d327d69158cbc507d4d564",
+        "actual_sha256": "0e3b6b9f61431eb65fc4adefb7b85a7432e2b7a189d327d69158cbc507d4d564",
+        "matches": true
+      },
+      {
+        "path": "docs/WORK_LOG.md",
+        "url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md",
+        "status": 200,
+        "bytes": 78476,
+        "expected_sha256": "a64671eb2b46a1711caf9c3d977fcdb3401cc07aaff20cd02d1c7793d547ef5f",
+        "actual_sha256": "a64671eb2b46a1711caf9c3d977fcdb3401cc07aaff20cd02d1c7793d547ef5f",
+        "matches": true
+      }
+    ]
+  },
+  "browser_acceptance": {
+    "completed_before_publication": true,
+    "manifest": "docs/TABLE_2D_ACCEPTANCE.json",
+    "manifest_sha256": "49ba94b9daa50e5fab8b87dc0f1af29ea43ef832dc3e897371f217f4902314e1",
+    "focused_workflow_id": 49225612008,
+    "focused_workflow_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49225612008",
+    "successful_jobs": 15,
+    "layout_gameplay_jobs": 12,
+    "pinned_baseline_jobs": 2,
+    "real_webgl_camera_jobs": 1,
+    "camera_tests_executed": 1,
+    "camera_skips": 0,
+    "designs": [
+      {
+        "key": "classic",
+        "name": "House Classic"
+      },
+      {
+        "key": "royal",
+        "name": "Royal Gold"
+      },
+      {
+        "key": "noir",
+        "name": "High Roller Noir"
+      },
+      {
+        "key": "aurora",
+        "name": "Neon Mirage"
+      },
+      {
+        "key": "emerald",
+        "name": "Midnight Emerald"
+      },
+      {
+        "key": "winter",
+        "name": "Winter Luxe"
+      },
+      {
+        "key": "ember",
+        "name": "Velvet Inferno"
+      },
+      {
+        "key": "ocean",
+        "name": "Ocean After Dark"
+      },
+      {
+        "key": "private",
+        "name": "The Private Club"
+      },
+      {
+        "key": "marble",
+        "name": "Imperial Gallery"
+      },
+      {
+        "key": "eclipse",
+        "name": "Total Eclipse"
+      },
+      {
+        "key": "christmas",
+        "name": "Christmas Table"
+      }
+    ],
+    "candidate_images": 380,
+    "all_candidate_images_hash_verified": true,
+    "all_profiles_zero_geometry_violations": true,
+    "all_profiles_zero_page_console_local_response_errors": true,
+    "visual_review": {
+      "all_12_designs": "Both betting and active phases on desktop 1440x900 and phone 390x844.",
+      "critical_full_size_frames": [
+        "laptop 1366x768 held-result-4",
+        "tablet 1024x768 held-result-4",
+        "small-phone 320x568 five-players-side-stakes-result",
+        "small-landscape 568x320 five-players-side-stakes-result",
+        "desktop 1440x900 full-receipt held-result-4"
+      ],
+      "independent_reviewers": 2,
+      "result": "Accepted; no remaining observed layout blocker.",
+      "wallet_clearance_px": {
+        "laptop_large_split_result": 11,
+        "tablet_large_split_result": 11,
+        "small_phone_original_held_result": 6.33,
+        "small_phone_combined_side_result": 1.92,
+        "small_landscape_combined_result": 13
+      }
+    },
+    "engines": {
+      "chromium": "160.0.8195.19",
+      "webkit": "27.2"
+    },
+    "physical_device_certification": false
+  },
+  "post_deployment_live_browser": {
+    "observed_by_utc": "2026-12-14T06:28:17Z",
+    "environment": "Cloud Chrome desktop browser",
+    "url": "https://wh1tkr.github.io/queen-city-21/",
+    "observations": [
+      "Home opened successfully with House Classic 2D selected and the prior test save accessible.",
+      "Back to your table opened the live betting view.",
+      "Screenshot confirms compact Menu and wager/turn header, distinct side-bet information icons, centered on-felt wallet, and bottom action controls within the table.",
+      "The game tab was marked as the user-facing deliverable."
+    ],
+    "new_hand_played_in_this_post_deployment_check": false,
+    "user_windows_laptop_control_claimed": false
+  },
+  "broader_validation_snapshot": {
+    "observed_at_utc": "2026-12-14T06:28:29Z",
+    "general_run_id": 49225611978,
+    "webkit_save_recovery": {
+      "job_id": 151437170317,
+      "passed": 13,
+      "total": 13,
+      "elapsed_seconds": 95.955
+    },
+    "webkit_worlds": {
+      "job_id": 151437170216,
+      "passed": 27,
+      "total": 28,
+      "errors": 0,
+      "skips": 0,
+      "elapsed_seconds": 483.955,
+      "failure": "Rotation method, both subcases: 0.5394317601386334 not greater than 1; exact recorded baseline value."
+    },
+    "webkit_core": {
+      "job_id": 151437170385,
+      "status": "in_progress"
+    },
+    "webkit_shared": {
+      "job_id": 151437170427,
+      "status": "in_progress"
+    },
+    "chromium_general": {
+      "job_id": 151437169924,
+      "status": "in_progress",
+      "current_step": "Christmas lighting; subsequent save/recovery not yet established."
+    },
+    "native": {
+      "run_id": 49225612009,
+      "job_id": 151437170146,
+      "status": "in_progress",
+      "passed_steps": [
+        "App and Live Activity extension build",
+        "Installed game resources and embedded widget verification",
+        "App launch and game-screen verification"
+      ],
+      "current_step": "Quiet-wager/Home Screen UI test",
+      "complete_workflow_pass_claimed": false,
+      "binary_distributed": false
+    },
+    "earlier_source_core": {
+      "job_id": 151428435148,
+      "passed": 37,
+      "total": 37
+    },
+    "earlier_source_packaging": {
+      "source_commit": "278417d3791d85f73324bdaaa4c710df5df08d50",
+      "native_job_id": 151431844277,
+      "result": "Build, 119 exact-byte resource checks, embedded extension, launch and 1/1 quiet-wager Live Activity UI test passed; no native distribution is included."
+    },
+    "known_or_unresolved": [
+      "Rotation method: two subcases retain exact baseline value 0.5394317601386334; candidate 5 worlds 27/28.",
+      "Coach text assertion remains; candidate 5 shared 19/20.",
+      "Ready snapshot and SitOut/payout-presentation timing failures vary across earlier runs. Candidate 4 extra SitOut and empty-title-after-5s observations did not repeat on candidate 5; cause unproved.",
+      "Candidate 6 session 12/13: post-lock-grant abort/reload/both-passive condition recurred on after-hit takeover. Same condition exists in released-main initial-deal logs; not the same exact method. Candidate 7 session 13/13 does not resolve the underlying condition.",
+      "Candidate 5 core: 36/37; native ambience method timed out waiting for first active Bets open/bridge after Take a seat before media assertions. Candidate 4 core and candidate 5 native passed separately; this timeout has no proven baseline match or established cause."
+    ],
+    "all_repository_tests_claimed_green": false
+  },
+  "scope_and_limits": [
+    "All 12 included 2D designs, floor/high/custom presets and affected table arrangements were covered by the focused browser matrix.",
+    "Actual mouse/touch wager, undo/clear, deal, split, hit, stand and Next hand flows are recorded in the acceptance manifest.",
+    "Rules, settlement/accounting blocks, shared protocol, session guard and all 3D runtime/assets were preserved.",
+    "No native app binary was distributed.",
+    "Simulated browser dimensions and CI GPU software rendering do not certify a physical Windows laptop, iPhone, tablet or device FPS.",
+    "All 380 image hashes were verified; visual review used all-design contact sheets and critical full-size frames, not a claim that each of the 380 images was manually examined.",
+    "Broader baseline and intermittent failures remain open; later passes do not establish their cause or resolution."
+  ],
+  "next_priority": "Resume remaining Grand Casino realism/readability and hosted-table code relocation, with browser acceptance before publication. Account development remains last."
+}
