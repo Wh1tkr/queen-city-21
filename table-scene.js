@@ -8,6 +8,7 @@
   const libraryURL = new URL('./vendor/three.module.min.js', scriptURL).href;
   const DEN = [1, 5, 25, 100, 500, 1000];
   const DEFAULT_COLORS = ['#e8e1d1', '#b52e39', '#24765a', '#242b32', '#614082', '#d6a13c'];
+  const CHIP_THICKNESS = .086, CHIP_STEP = .088;
   const cleanColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
   let THREE, renderer, scene, camera, host, table, railMat, woodMat, feltMat, trimMat, edgeMat;
   let feltTexture, leatherTexture, woodTexture, environment, environmentSource, environmentTarget, carbonTexture, stoneTexture, feltKind='baize';
@@ -98,39 +99,95 @@
     const m = mesh(new THREE.CylinderGeometry(1, 1, depth, 128), mat, parent); m.scale.set(rx, 1, rz); m.position.set(0, y, -.5); m.receiveShadow = true; return m;
   }
   function chipMap(value, color, edge = false) {
-    const [c, x] = canvas(512, edge ? 64 : 512),L=state.look||{},style=L.chipStyle||'photo',edgeStyle=L.chipEdge||'classic',neon=style==='neon',gilt=style==='gilded',dark=style==='obsidian',stripe=gilt?'#d9bc7b':neon?'#dcfff8':'#eaddc3';
-    x.scale(2,2);
-    if (edge) {
-      x.fillStyle = color; x.fillRect(0, 0, 256, 32);
-      const count=edgeStyle==='fine'?16:8,step=256/count;for(let i=0;edgeStyle!=='solid'&&i<count;i++){x.fillStyle=stripe;x.fillRect(i*step+step*.23,0,step*(edgeStyle==='wide'?.55:.34),32);x.fillStyle='#fff5';x.fillRect(i*step+step*.27,0,1,32);}if(gilt){x.fillStyle='#c9aa68';x.fillRect(0,0,256,2);x.fillRect(0,30,256,2);}
-      x.fillStyle = '#0002'; for (let y = 5; y < 32; y += 7) x.fillRect(0, y, 256, 1);
-    } else {
-      x.fillStyle=dark?'#20262a':color;x.fillRect(0,0,256,256);
-      x.strokeStyle=dark?color:stripe;x.lineWidth=19;const count=edgeStyle==='fine'?16:8;
-      for(let i=0;edgeStyle!=='solid'&&i<count;i++){const a=i*Math.PI*2/count;x.beginPath();x.arc(128,128,118,a,a+(edgeStyle==='wide'?.52:.31)*(8/count));x.stroke();}
-      if(gilt||neon){x.strokeStyle=gilt?'#e2c687':color;x.lineWidth=3;x.beginPath();x.arc(128,128,94,0,Math.PI*2);x.stroke();}
-      x.beginPath(); x.arc(128, 128, 83, 0, Math.PI*2); x.fillStyle=dark?'#11181c':neon?'#e8f9f4':'#efe8d7';x.fill();
-      x.strokeStyle = color; x.lineWidth = 3; x.beginPath(); x.arc(128, 128, 75, 0, Math.PI*2); x.stroke();
-      x.fillStyle=dark?'#ecdfc4':'#21292b';x.font = `bold ${value >= 1000 ? 56 : 74}px Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(value >= 1000 ? '1K' : String(value), 128, 132, 135);
-      x.font = 'bold 13px sans-serif'; x.fillText('QUEEN CITY', 128, 86); x.fillText('21', 128, 176);
-      x.strokeStyle=gilt?'#ecc077':'#e9dec4';x.lineWidth=2;x.beginPath();x.arc(128,128,97,0,Math.PI*2);x.stroke();
-      for(let i=0;i<40;i++){
-        const a=Math.PI*i/20;x.fillStyle=gilt?'#f7ce8b':'#fff9dc';
-        x.beginPath();x.arc(128+Math.sin(a)*90,128+Math.cos(a)*90,i%5?1.55:2.7,0,Math.PI*2);x.fill();
-      }
-    }
-    if(!edge){
-      const relief=x.createRadialGradient(128,128,0,128,128,128);
-      for(const [p,tone] of [[0,'#fff1'],[.62,'#0000'],[.65,'#0004'],[.68,'#fff1'],[.91,'#0000'],[.973,'#fff2'],[1,'#0006']])relief.addColorStop(p,tone);
-      x.fillStyle=relief;x.fillRect(0,0,256,256);
-    }
-    return texture(c);
+    const art=window.QCChipArt,L=state.look||{};
+    if(!art)throw new Error('Shared chip artwork is unavailable');
+    // The shared artwork supplies pigment and printing. Room lighting,
+    // beveled normals and real shadows supply depth in the 3D view.
+    const options={color,style:L.chipStyle||'photo',edge:L.chipEdge||'classic',lighting:false};
+    return texture(edge?art.edgeCanvas(value,options):art.faceCanvas(value,options));
+  }
+  function chipAppearance(color) {
+    const L=state.look||{};
+    return [color,L.chipStyle||'photo',L.chipEdge||'classic'].join('|');
+  }
+  function finishChip(mats) {
+    const style=state.look?.chipStyle||'photo';
+    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01]};
+    const [edgeRoughness,faceRoughness,metalness]=finishes[style]||finishes.photo;
+    mats.forEach((m,face)=>{
+      m.roughness=face?faceRoughness:edgeRoughness;
+      m.metalness=metalness;
+      // Even the fluorescent collection is printed pigment, not a light.
+      m.emissive.set(0x000000);m.emissiveIntensity=0;m.needsUpdate=true;
+    });
   }
   function chipMaterialSet(index, color) {
-    const cap = chipMap(DEN[index], color), side = chipMap(DEN[index], color, true);
-    chipTextures[index] = [cap, side];
-    const mats = [material({ map: side, roughness:.61, metalness:.08 }), material({ map: cap, roughness:.65, metalness:.05 }), material({ map: cap, roughness:.65, metalness:.05 })];
-    chipMats[index] = mats; return mats;
+    const cap=chipMap(DEN[index],color),side=chipMap(DEN[index],color,true);
+    chipTextures[index]=[cap,side];
+    const mats=[material({map:side}),material({map:cap}),material({map:cap})];
+    finishChip(mats);mats[0].userData.color=chipAppearance(color);
+    chipMats[index]=mats;return mats;
+  }
+  function chipGeometry(radius, thickness, segments=64) {
+    // One mesh, including softly rounded shoulders. Three material groups
+    // keep the cylindrical insert band separate from the two printed faces.
+    const geo=new THREE.BufferGeometry(),positions=[],normals=[],uvs=[],indices=[];
+    const half=thickness/2,profile=[[.968,-1],[.986,-.92],[1,-.66],[1,.66],[.986,.92],[.968,1]];
+    for(let row=0;row<profile.length;row++){
+      const [r,y]=profile[row],before=profile[Math.max(0,row-1)],after=profile[Math.min(profile.length-1,row+1)];
+      let nr=(after[1]-before[1])*half,ny=(before[0]-after[0])*radius;
+      if(row===0){nr=0;ny=-1}else if(row===profile.length-1){nr=0;ny=1}
+      const length=Math.hypot(nr,ny);nr/=length;ny/=length;
+      for(let i=0;i<=segments;i++){
+        const angle=i/segments*Math.PI*2,sin=Math.sin(angle),cos=Math.cos(angle);
+        positions.push(sin*radius*r,y*half,cos*radius*r);
+        normals.push(sin*nr,ny,cos*nr);
+        // A cap's CanvasTexture angle is -theta. Reverse the band U so
+        // inserts continue through the shoulder without changing direction.
+        uvs.push(1-i/segments,(y+1)/2);
+      }
+    }
+    for(let row=0;row<profile.length-1;row++)for(let i=0;i<segments;i++){
+      const a=row*(segments+1)+i,b=a+1,d=a+segments+1,c=d+1;
+      indices.push(a,b,d,b,c,d);
+    }
+    geo.addGroup(0,indices.length,0);
+    for(const sign of [1,-1]){
+      const start=indices.length;
+      const ring=(fraction,orientation)=>{
+        const first=positions.length/3;
+        for(let i=0;i<=segments;i++){
+          const angle=i/segments*Math.PI*2,sin=Math.sin(angle),cos=Math.cos(angle);
+          positions.push(sin*radius*.968*fraction,sign*half,cos*radius*.968*fraction);
+          normals.push(0,sign,0);uvs.push(.5+.5*cos*fraction,.5+.5*sin*fraction*orientation);
+        }
+        return first;
+      };
+      const disc=(fraction,orientation)=>{
+        const center=positions.length/3;
+        positions.push(0,sign*half,0);normals.push(0,sign,0);uvs.push(.5,.5);
+        const edge=ring(fraction,orientation);
+        for(let i=0;i<segments;i++){
+          if(sign===1)indices.push(center,edge+i,edge+i+1);
+          else indices.push(center,edge+i+1,edge+i);
+        }
+      };
+      if(sign===-1){
+        // Inserts pass straight through the chip, including asymmetric wide
+        // pairs. Keep their angular mapping on both shoulders; only the inner
+        // printed label changes orientation so its underside is readable.
+        // The UV seam follows the shared artwork's circular inlay border.
+        const inlay=160/256,inner=ring(inlay,1),outer=ring(1,1);
+        for(let i=0;i<segments;i++)indices.push(inner+i,inner+i+1,outer+i,inner+i+1,outer+i+1,outer+i);
+        disc(inlay,-1);
+      }else disc(1,1);
+      geo.addGroup(start,indices.length-start,sign===1?1:2);
+    }
+    geo.setIndex(indices);
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+    geo.computeBoundingSphere();return geo;
   }
   function cardStock() {
     const [c, x] = canvas(128, 256); x.fillStyle = '#e8dfcb'; x.fillRect(0,0,128,256);
@@ -155,15 +212,16 @@
     box(4.13,.032,1.62,brass,tray,[0,.219,0]);
     box(4.06,.1,1.55,lacquer,tray,[0,.28,0]);
     box(3.94,.04,1.39,well,tray,[0,.331,0]);
-    const coin=keep(new THREE.CylinderGeometry(.296,.296,.045,36)),dummy=new THREE.Object3D(),noise=rng(288);
+    const diameter=.592,coin=keep(chipGeometry(diameter/2,diameter*CHIP_THICKNESS,32)),dummy=new THREE.Object3D(),noise=rng(288);
     for(let k=0;k<6;k++){
       const xp=(k-2.5)*.65;
       if(k)box(.016,.075,1.38,brass,tray,[xp-.325,.365,0]);
-      const coins=new THREE.InstancedMesh(coin,chipMaterialSet(k,DEFAULT_COLORS[k]),40);
+      const color=cleanColor(state.look?.chipColors?.[DEN[k]],DEFAULT_COLORS[k]);
+      const coins=new THREE.InstancedMesh(coin,chipMaterialSet(k,color),40);
       for(let i=0;i<40;i++){
         const front=i%3===0;
         const tier=front?Math.floor(i/3):i-Math.ceil(i/3);
-        dummy.position.set(xp+.016*(noise()-.5),.37+tier*.047,front?.335:-.335);
+        dummy.position.set(xp+.016*(noise()-.5),.352+diameter*(CHIP_THICKNESS/2+tier*CHIP_STEP),front?.335:-.335);
         dummy.rotation.set(0,Math.PI/2+(noise()-.5)*.85,0);dummy.updateMatrix();coins.setMatrixAt(i,dummy.matrix);
       }
       coins.castShadow=coins.receiveShadow=true;tray.add(coins);rolls.push(coins);
@@ -313,7 +371,7 @@
     controlShade=keep(new THREE.CircleGeometry(.958,48));
     disabledInk=keep(new THREE.MeshBasicMaterial({color:0x090c12,opacity:.58,transparent:true,depthWrite:false}));
     restingInk=keep(disabledInk.clone());restingInk.opacity=.24;
-    coinShape=keep(new THREE.CylinderGeometry(.5,.5,.102,48));
+    coinShape=keep(chipGeometry(.5,CHIP_THICKNESS));
     const [c,x]=canvas(128);x.shadowBlur=9;x.shadowColor='#000';x.fillStyle='#000';x.fillRect(13,13,102,102);
     soft=keep(new THREE.MeshBasicMaterial({map:texture(c),opacity:.63,transparent:true,depthWrite:false}));
     const load=file=>{const img=new Image();img.onload=requestPaint;img.src=new URL('cards/'+file+'.webp',scriptURL).href;return img};
@@ -329,7 +387,7 @@
     field.addEventListener('scroll',requestPaint);
   }
   function dropModel(el,m){
-    m.root.removeFromParent();
+    m.root.removeFromParent();if(m.coin)shadowDirty=true;
     for(const item of [m.face?.material.map,m.face?.material,m.shadow?.material])if(item){item.dispose();resources.delete(item)}
     (el.querySelector('.in')||el).style.removeProperty('opacity');models.delete(el);
   }
@@ -342,7 +400,9 @@
       m.face=mesh(cardShape,keep(new THREE.MeshBasicMaterial({toneMapped:false})),leaf);m.face.position.z=.017;
       m.back=mesh(cardShape,backMat,leaf);m.back.rotation.y=Math.PI;m.back.position.z=-.004;
       m.shadow=mesh(shadowGeo,keep(soft.clone()),root);m.shadow.position.set(.035,-.05,-.003);
-    }else m.coin=mesh(coinShape,chipMats[k],root);
+    }else{
+      m.coin=mesh(coinShape,chipMats[k],root);m.coin.castShadow=m.coin.receiveShadow=true;shadowDirty=true;
+    }
     return m;
   }
   // Table coordinates are independent of the lens. The dealer, split hands,
@@ -403,7 +463,7 @@
   // the table, independent of the current camera and the DOM's layout.
   const controls=new Map();
   function removeControl(button,item){
-    item.root.removeFromParent();
+    item.root.removeFromParent();if(item.wallet)shadowDirty=true;
     for(const resource of [item.ink.material.map,item.ink.material]){
       resources.delete(resource);resource.dispose();
     }
@@ -421,6 +481,7 @@
       const set=chipMats[DEN.indexOf(+button.dataset.v)];
       for(let i=0;i<4;i++){
         const coin=mesh(coinShape,set,root);coin.rotation.y=Math.PI/2;
+        coin.castShadow=coin.receiveShadow=true;shadowDirty=true;
         coins.push(coin);
       }
     }
@@ -488,16 +549,18 @@
         const flip=button.getAnimations().find(a=>a.animationName==='cflip'&&a.playState==='running');
         const u=flip?Math.min(1,flip.currentTime/765):0;
         if(flip)requestPaint();
+        if(flip||item.flipping!==!!flip){item.flipping=!!flip;shadowDirty=true;}
+        if(item.count!==n){item.count=n;shadowDirty=true;}
         for(const [i,coin] of coins.entries()){
           coin.visible=i<n;coin.scale.setScalar(1.91);
-          coin.position.y=.1+i*.198;
+          coin.position.y=(CHIP_THICKNESS/2+i*CHIP_STEP)*1.91;
           coin.rotation.set(0,Math.PI/2+(i===n-1?0:.13*i),0);
           if(i===n-1&&u){
             coin.position.y+=7*u*(1-u);
             coin.rotation.x=u*4*Math.PI;
           }
         }
-        top=n*.198;
+        top=(CHIP_THICKNESS+(n-1)*CHIP_STEP)*1.91;
         // A dark translucent wash over an unavailable denomination keeps
         // its face legible without mutating the dealer's shared materials.
         if(!item.shade){
@@ -706,6 +769,7 @@
         m.shadow.scale.x=Math.max(.08,Math.abs(Math.cos(turn*Math.PI)));
         m.shadow.material.opacity=.63*(1-.78*Math.sin(turn*Math.PI)-.25*check);
       }else if(ghost){
+        shadowDirty=true;
         // The flight follows projected controls. Unproject at the
         // camera's focal distance so the first frame originates at the tap.
         const r=el.getBoundingClientRect(),b=host.getBoundingClientRect();
@@ -719,7 +783,9 @@
         const pile=el.parentElement,k=Number(el.style.getPropertyValue('--k'))||0;
         const dx=(Number(el.style.getPropertyValue('--x'))||0)+(pile.closest('.paid')?(pile.classList.contains('p')?.44:-.44):0);
         progress(pile);
-        m.root.position.set(bet.x+dx*bet.diameter,.063+(.052+k*.105)*bet.diameter,bet.z);
+        const placement=[bet.x,bet.z,bet.diameter,dx,k].join('/');
+        if(placement!==m.chipPlacement){m.chipPlacement=placement;shadowDirty=true;}
+        m.root.position.set(bet.x+dx*bet.diameter,.063+(CHIP_THICKNESS/2+k*CHIP_STEP)*bet.diameter,bet.z);
         m.root.rotation.set(0,Math.PI/2+Math.sin(k*9)*.19,0);
         m.root.scale.setScalar(bet.diameter);
         const control=controls.get(el.closest('.spot,.sb'));
@@ -1669,7 +1735,7 @@
   function paint() {
     frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
     try { presentWorld();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
-      if(!rendered){rendered=true;requestPaint();host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.1.0'}}));}
+      if(!rendered){rendered=true;requestPaint();host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.2.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
   }
@@ -1683,7 +1749,8 @@
       for(let i=0;i<6;i++){
         const coin=mesh(coinShape,chipMats[i],samples);
         coin.scale.setScalar(1.13);coin.rotation.y=Math.PI/2;
-        coin.position.set((i-2.5)*1.37,.12,3.83-.064*(i-2.5)**2);
+        coin.castShadow=coin.receiveShadow=true;
+        coin.position.set((i-2.5)*1.37,.061+CHIP_THICKNESS*1.13/2,3.83-.064*(i-2.5)**2);
       }
       for(let i=0;i<3;i++){
         const card=new THREE.Group();samples.add(card);
@@ -1764,7 +1831,7 @@
   function update(next={}) {
     const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};phase=next.phase||phase;
     if(!mounted||disposed)return;
-    if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;resize()}
+    if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;shadowDirty=true;resize()}
     if(state.visible===false||state.preview){cancelGrab();pointers.clear();gesture=null;clearHud()}
     const L=state.look||{},keyString=JSON.stringify(L),lookChanged=keyString!==lastLook;
     if(lookChanged){
@@ -1783,8 +1850,13 @@
       glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=10+strength*18;
       rim.color.set(['aurora','ocean','midnight'].includes(L.room)?cleanColor(L.lightColor,'#a2cbd9'):'#a2cbd9');
       stitchLines.visible=!!L.stitch;stitchLines.material.color.set(cleanColor(L.stitchColor,'#a98c5c'));
-      DEN.forEach((d,i)=>{const color=cleanColor(L.chipColors?.[d],DEFAULT_COLORS[i]);const appearance=color+'|'+L.chipStyle+'|'+L.chipEdge;if(chipMats[i][0].userData.color===appearance)return;chipMats[i][0].userData.color=appearance;
-        const cap=chipMap(d,color),side=chipMap(d,color,true);chipTextures[i].forEach(t=>{t.dispose();resources.delete(t)});chipTextures[i]=[cap,side];chipMats[i][0].map=side;chipMats[i][1].map=chipMats[i][2].map=cap;chipMats[i].forEach((m,face)=>{m.roughness=L.chipStyle==='gilded'?.37:L.chipStyle==='obsidian'?.3:.65;m.metalness=L.chipStyle==='gilded'?.29:L.chipStyle==='obsidian'?.2:.05;m.emissive.set(color);m.emissiveIntensity=L.chipStyle==='neon'?(face ? .035 : .12):0;m.needsUpdate=true;});
+      DEN.forEach((d,i)=>{
+        const color=cleanColor(L.chipColors?.[d],DEFAULT_COLORS[i]),appearance=chipAppearance(color);
+        if(chipMats[i][0].userData.color===appearance)return;
+        chipMats[i][0].userData.color=appearance;
+        const cap=chipMap(d,color),side=chipMap(d,color,true);
+        chipTextures[i].forEach(t=>{t.dispose();resources.delete(t)});chipTextures[i]=[cap,side];
+        chipMats[i][0].map=side;chipMats[i][1].map=chipMats[i][2].map=cap;finishChip(chipMats[i]);
       });
       const nextBack=BACKS[L.back]?L.back:'red';
       if(nextBack!==lastBack){lastBack=nextBack;const request=++backLoad,generation=epoch;
@@ -1880,7 +1952,7 @@
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,zoomBy,get exploring(){return exploring},
-    get ready(){return mounted&&rendered&&!disposed},get version(){return '2.1.0'},
+    get ready(){return mounted&&rendered&&!disposed},get version(){return '2.2.0'},
     get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},
     pick,

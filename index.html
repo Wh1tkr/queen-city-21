@@ -267,10 +267,10 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .seat.mini .spot{min-width:24px;min-height:24px;width:calc(var(--cw)*.8);height:calc(var(--cw)*.8);border-width:1.5px;cursor:default}
 .seat.mini .amt{font-size:10px;min-height:12px}.seat.mini .tot{font-size:10px;bottom:-8px;padding:0 6px}.seat.mini .res{font-size:10px;padding:2px 5px}
 /* Rows 0–4 are purse stacks, row 5 is a single chip, and row 6 is the dealer roll.
-   Each denomination's edge inserts follow its photographed face around the cylinder. */
+   Each denomination's edge inserts follow its inlay around the cylinder. */
 .c1{--column:0%}.c5{--column:20%}.c25{--column:40%}.c100{--column:60%}.c500{--column:80%}.c1000{--column:100%}
-.rack .chip[data-n],.chip.ghost,.chip.drag,.cx:not(.cchange)::after,.tray-lanes>i::before{
- background-image:url(img/chip-inlays.webp);background-position:var(--column) var(--chip-row,83.333333%);background-size:600% 700%;background-repeat:no-repeat}
+.rack .chip[data-n],.chip.ghost,.chip.drag,.cx:not(.cchange)::after,.tray-lanes>i::before,.studio-tray-lanes>span::before{
+ background-image:var(--qc-chip-sheet,url(img/chip-inlays.webp));background-position:var(--column) var(--chip-row,83.333333%);background-size:600% 700%;background-repeat:no-repeat}
 .chips .cx{position:absolute;left:calc(var(--x,0)*var(--cs) + var(--j,0px));bottom:calc(var(--k)*var(--cs)*.09 + var(--cs)*.14);width:100%;height:calc(var(--cs)*.74)}
 .cx::after{content:'';position:absolute;inset:0;filter:drop-shadow(0 .8px .5px #100b0780)}
 .cx.cchange::after{border-radius:50%;background:radial-gradient(ellipse at 46% 38%,#ebc9bd 0 45%,#a76b59 48% 53%,#dca696 55% 67%,#804d41 70%);box-shadow:0 1px 0 #59372e}
@@ -986,9 +986,16 @@ html[data-studio-font=italic] #feltName{font-family:Georgia,serif;font-style:ita
 html[data-studio-mark]:not([data-studio-mark=bridge]) #studioBridge{display:none}
 html[data-studio-mark]:not([data-studio-mark=bridge]):not([data-studio-mark=none]) #studioImprint{display:block}
 html[data-studio-mark=none] #studioBridge{display:none}
-html[data-studio-equipment=brass] #shoe .rot,html[data-studio-equipment=brass] #discard .rot,html[data-studio-equipment=brass] #tray{filter:sepia(.5) saturate(1.3) drop-shadow(0 3px 5px #0009)}
-html[data-studio-equipment=chrome] #shoe .rot,html[data-studio-equipment=chrome] #discard .rot,html[data-studio-equipment=chrome] #tray{filter:grayscale(1) brightness(1.22) drop-shadow(0 3px 5px #0009)}
-html[data-studio-equipment=smoke] #shoe .rot,html[data-studio-equipment=smoke] #discard .rot,html[data-studio-equipment=smoke] #tray{filter:grayscale(.7) brightness(.72) drop-shadow(0 3px 5px #0009)}
+/* Equipment finishes tint the tray frame while denomination colors stay true. */
+html[data-studio-equipment=brass],.studio-demo[data-studio-equipment=brass]{--equipment-finish:sepia(.5) saturate(1.3)}
+html[data-studio-equipment=chrome],.studio-demo[data-studio-equipment=chrome]{--equipment-finish:grayscale(1) brightness(1.22)}
+html[data-studio-equipment=smoke],.studio-demo[data-studio-equipment=smoke]{--equipment-finish:grayscale(.7) brightness(.72)}
+html[data-studio-equipment=classic],.studio-demo[data-studio-equipment=classic]{--equipment-finish:none}
+html[data-studio-equipment]:not([data-studio-equipment=classic]) #tray{filter:drop-shadow(0 3px 5px #0009)}
+.tray-photo::before,.studio-tray::before{content:"";position:absolute;inset:0;background:inherit;border-radius:inherit;filter:var(--equipment-finish,none);pointer-events:none}
+html[data-studio-equipment=brass] #shoe .rot,html[data-studio-equipment=brass] #discard .rot{filter:sepia(.5) saturate(1.3) drop-shadow(0 3px 5px #0009)}
+html[data-studio-equipment=chrome] #shoe .rot,html[data-studio-equipment=chrome] #discard .rot{filter:grayscale(1) brightness(1.22) drop-shadow(0 3px 5px #0009)}
+html[data-studio-equipment=smoke] #shoe .rot,html[data-studio-equipment=smoke] #discard .rot{filter:grayscale(.7) brightness(.72) drop-shadow(0 3px 5px #0009)}
 html[data-studio-buttons=metal] footer .btn:not(.pri){background:linear-gradient(170deg,#ffffff2b,#101820 47%,#0009),color-mix(in srgb,var(--trim) 20%,#152024);border-color:var(--trimline)}
 html[data-studio-buttons=wood] footer .btn:not(.pri){background:linear-gradient(#ffffff18,#0007),url(img/wood-n.webp) center/180px 100px,var(--rail);background-blend-mode:normal,soft-light,normal;border-color:var(--trimline)}
 html[data-studio-buttons=glass] footer .btn:not(.pri){background:linear-gradient(165deg,#ffffff27,#ffffff07 45%,#0008),#142422;border-color:var(--trimline)}
@@ -1004,17 +1011,6 @@ html[data-studio-buttons]:not([data-studio-buttons=classic]) footer .btn:disable
 [data-studio-chips=gilded]{--studio-chip-accent:#f0d187;--studio-chip-rim:#593b1d}
 [data-studio-chips=neon]{--studio-chip-accent:#e3fcff;--studio-chip-rim:#09111b}
 [data-studio-chips=obsidian]{--studio-chip-accent:#bfc9d3;--studio-chip-rim:#101113}
-[data-studio-chips]:not([data-studio-chips=photo]) :is(.rack .chip,.chip.ghost,.chip.drag,.studio-chip){background:radial-gradient(circle at 48% 42%,var(--studio-chip) 0 43%,#0008 44% 46%,var(--studio-chip-accent) 47% 49%,var(--studio-chip-rim) 50% 57%,transparent 58%),repeating-conic-gradient(from 9deg,var(--studio-chip-accent) 0deg 15deg,var(--studio-chip) 15deg 45deg);border:2px solid var(--studio-chip-rim);border-radius:50%;color:var(--studio-ct);text-shadow:none;box-shadow:0 3px 0 var(--studio-chip-rim),0 5px 5px #0008,inset 0 1px 2px #fff5;filter:none;font-weight:700}
-[data-studio-chips]:not([data-studio-chips=photo]) .chip.ghost::after{content:var(--studio-den);font-size:10px}
-[data-studio-chips]:not([data-studio-chips=photo]) .chip.drag{font-size:12px}
-[data-studio-chips]:not([data-studio-chips=photo]) .rack .chip:disabled{opacity:.48;filter:grayscale(.5)}
-[data-studio-chips=neon] :is(.rack .chip,.studio-chip){box-shadow:0 3px 0 #10131a,0 0 8px var(--studio-chip),inset 0 0 0 1px #ffffff70}
-[data-studio-chips=obsidian] :is(.rack .chip,.studio-chip){background:radial-gradient(circle at 48% 42%,var(--studio-chip) 0 43%,#12151b 44% 51%,var(--studio-chip-accent) 52% 54%,transparent 55%),repeating-conic-gradient(#14181d 0deg 30deg,var(--studio-chip) 30deg 45deg)}
-[data-studio-chips]:not([data-studio-chips=photo]) .cx:not(.cchange)::after{border-radius:50%;background:radial-gradient(ellipse at 50% 38%,var(--studio-chip) 0 46%,var(--studio-chip-accent) 47% 50%,transparent 51%),repeating-conic-gradient(var(--studio-chip-rim) 0deg 22deg,var(--studio-chip) 22deg 45deg);box-shadow:0 2px 0 var(--studio-chip-rim),0 3px 2px #0008;filter:none}
-[data-studio-chips]:not([data-studio-chips=photo]) .tray-lanes>i::before{background:repeating-linear-gradient(0deg,var(--studio-chip) 0 2px,var(--studio-chip-accent) 2px 3px,var(--studio-chip-rim) 3px 4px);filter:none}
-html[data-studio-chips]:not([data-studio-chips=photo]) .rack .chip[data-n="0"]{opacity:.55}
-html[data-studio-chips]:not([data-studio-chips=photo]) .rack .chip[data-n="2"]{box-shadow:0 3px 0 var(--studio-chip-rim),0 5px 0 var(--studio-chip),0 7px 3px #0009}
-html[data-studio-chips]:not([data-studio-chips=photo]) .rack .chip:is([data-n="3"],[data-n="4"]){box-shadow:0 3px 0 var(--studio-chip-rim),0 5px 0 var(--studio-chip),0 7px 0 var(--studio-chip-rim),0 9px 4px #0009}
 
 /* Distinct metal edge finishes, with the selected trim color retained for lettering. */
 [data-studio-metal=brass]{--studio-metal-line:#e9bd73;--studio-metal-sheen:#f5e1a1}
@@ -1026,11 +1022,14 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 .studio-equipment{position:absolute;inset:4% 8% auto;display:flex;align-items:center;justify-content:space-between;height:22%;pointer-events:none}
 .studio-equipment i{display:block;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #0008)}
 .studio-discard{width:10%;background-image:url(img/discard.webp);transform:rotate(-12deg)}
-.studio-tray{width:46%;background-image:url(img/rack.webp)}
+.studio-equipment .studio-tray{position:relative;width:46%;height:auto;aspect-ratio:1000/281;background-image:url(img/rack.webp);background-size:100% 100%}
+.studio-tray-lanes{position:absolute;inset:3% 1.1% 4%;display:flex;gap:1px;padding:1px;background:#211b15;border-radius:2px;overflow:hidden}
+.studio-tray-lanes>span{flex:1;position:relative;overflow:hidden;border-radius:2px;background:linear-gradient(90deg,#59493a,#201b17 14%,#100f0e 45%,#23201b 78%,#66523e)}
+.studio-tray-lanes>span::before{content:"";position:absolute;inset:0;--chip-row:100%;clip-path:inset(2.68% 0 0 round 43% 43% 1px 1px / 5% 5% 1px 1px)}
 .studio-shoe{width:9%;background-image:url(img/shoe.webp);transform:rotate(16deg)}
-.studio-demo[data-studio-equipment=brass] .studio-equipment i{filter:sepia(.5) saturate(1.3) drop-shadow(0 2px 2px #0008)}
-.studio-demo[data-studio-equipment=chrome] .studio-equipment i{filter:grayscale(1) brightness(1.22) drop-shadow(0 2px 2px #0008)}
-.studio-demo[data-studio-equipment=smoke] .studio-equipment i{filter:grayscale(.7) brightness(.72) drop-shadow(0 2px 2px #0008)}
+.studio-demo[data-studio-equipment=brass] .studio-equipment i:not(.studio-tray){filter:sepia(.5) saturate(1.3) drop-shadow(0 2px 2px #0008)}
+.studio-demo[data-studio-equipment=chrome] .studio-equipment i:not(.studio-tray){filter:grayscale(1) brightness(1.22) drop-shadow(0 2px 2px #0008)}
+.studio-demo[data-studio-equipment=smoke] .studio-equipment i:not(.studio-tray){filter:grayscale(.7) brightness(.72) drop-shadow(0 2px 2px #0008)}
 .studio-action{position:absolute;bottom:8%;right:6%;padding:4px 9px;border-radius:5px;border:1px solid var(--trim);background:linear-gradient(#f2d690,#c99a3c);color:#1b1206;font:700 7px Inter,sans-serif;letter-spacing:.08em}
 .studio-demo[data-studio-buttons=metal] .studio-action{background:linear-gradient(165deg,#ffffff65,#ffffff0b 40%,#0007),var(--trim)}
 .studio-demo[data-studio-buttons=wood] .studio-action{background:linear-gradient(#fff2,#0005),url(img/wood-n.webp) center/90px,var(--rail);color:#fff}
@@ -1058,7 +1057,7 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 .studio-ring{position:absolute;bottom:9%;width:12%;aspect-ratio:1;border:1px solid var(--trim);border-radius:50%;background:radial-gradient(var(--studio-light-paint,#0000),transparent 70%);opacity:.7}
 .studio-ring.left{left:14%;transform:rotate(-15deg)}.studio-ring.right{right:25%;transform:rotate(15deg)}
 .studio-demo-chips{position:absolute;bottom:10%;left:6%;display:flex;gap:2px;transform:rotate(-7deg)}
-.studio-chip{display:grid;place-items:center;width:clamp(20px,5vw,36px);aspect-ratio:1;border-radius:50%;background:var(--im) center/100% 100%;font:700 8px Inter,sans-serif;color:transparent;box-shadow:0 2px 2px #0008}
+.studio-chip{display:grid;place-items:center;width:clamp(20px,5vw,36px);aspect-ratio:1;border-radius:50%;background:var(--qc-face,var(--im)) center/100% 100%;font:700 8px Inter,sans-serif;color:transparent;box-shadow:0 2px 2px #0008}
 .studio-demo-chips .studio-chip:nth-child(2){transform:translateY(-4px)}
 .studio-demo[data-studio-chips]:not([data-studio-chips=photo]) .studio-chip{font-size:9px}
 .studio-controls{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 15px 18px;scroll-padding-top:50px}
@@ -1133,11 +1132,6 @@ html[data-studio-buttons]:not([data-studio-buttons=classic]) footer .btn.pri{col
 [data-studio-chip-edge=wide]{--studio-edge-pattern:26deg;--studio-edge-repeat:60deg}
 [data-studio-chip-edge=fine]{--studio-edge-pattern:7deg;--studio-edge-repeat:30deg}
 [data-studio-chip-edge=solid]{--studio-edge-pattern:0deg;--studio-edge-repeat:45deg}
-[data-studio-chips]:not([data-studio-chips=photo]) :is(.rack .chip,.chip.ghost,.chip.drag,.studio-chip){background:radial-gradient(circle at 48% 42%,var(--studio-chip) 0 43%,#0008 44% 46%,var(--studio-chip-accent) 47% 49%,var(--studio-chip-rim) 50% 57%,transparent 58%),repeating-conic-gradient(from 9deg,var(--studio-chip-accent) 0deg var(--studio-edge-pattern),var(--studio-chip) var(--studio-edge-pattern) var(--studio-edge-repeat))}
-[data-studio-chips=obsidian] :is(.rack .chip,.studio-chip){background:radial-gradient(circle at 48% 42%,var(--studio-chip) 0 43%,#12151b 44% 51%,var(--studio-chip-accent) 52% 54%,transparent 55%),repeating-conic-gradient(#14181d 0deg var(--studio-edge-pattern),var(--studio-chip) var(--studio-edge-pattern) var(--studio-edge-repeat))}
-[data-studio-chips]:not([data-studio-chips=photo]) .cx:not(.cchange)::after{background:radial-gradient(ellipse at 50% 38%,var(--studio-chip) 0 46%,var(--studio-chip-accent) 47% 50%,transparent 51%),repeating-conic-gradient(var(--studio-chip-rim) 0deg var(--studio-edge-pattern),var(--studio-chip) var(--studio-edge-pattern) var(--studio-edge-repeat))}
-[data-studio-chips]:not([data-studio-chips=photo]) .bank-stack i{background:repeating-linear-gradient(0deg,#0006 0 1px,transparent 1px 2.7px),linear-gradient(90deg,var(--studio-chip) 0 14%,var(--studio-chip-accent) 14% 27%,var(--studio-chip) 27% 68%,var(--studio-chip-accent) 68% 80%,var(--studio-chip) 80%)}
-[data-studio-chips]:not([data-studio-chips=photo]) .bank-stack i::after{background:radial-gradient(ellipse,var(--studio-chip) 0 53%,var(--studio-chip-rim) 55% 65%,var(--studio-chip-accent) 67%)}
 html[data-studio-motion=true]:is(.athome) #studioAura{animation-play-state:paused}
 html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
 .studio-print{z-index:1}
@@ -1163,12 +1157,26 @@ html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
 html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-print-color)}
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
+
+/* Shared engraved inlays and physical stacks for every chip collection.
+   The element boxes and wager layers retain the accepted responsive layout. */
+.c1{--qc-face:var(--qc-face-1)}.c5{--qc-face:var(--qc-face-5)}.c25{--qc-face:var(--qc-face-25)}.c100{--qc-face:var(--qc-face-100)}.c500{--qc-face:var(--qc-face-500)}.c1000{--qc-face:var(--qc-face-1000)}
+html[data-chip-art] .rack .chip[data-n],html[data-chip-art] :is(.chip.ghost,.chip.drag){border:0;border-radius:12%;box-shadow:none;color:transparent;text-shadow:none;background-color:transparent;filter:drop-shadow(0 1.5px 1px #07100c8c)}
+html[data-chip-art] .rack .chip[data-count="0"]{opacity:.4}
+html[data-chip-art] .rack .chip:disabled{filter:grayscale(.3) brightness(.78) drop-shadow(0 1.5px 1px #07100c8c)}
+html[data-chip-art] .cx:not(.cchange)::after{border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px .65px #07110b80)}
+html[data-chip-art] .bank-stack i{border-radius:0;background-image:var(--qc-chip-sheet);background-position:var(--column) var(--chip-row,66.666667%);background-size:600% 700%;background-repeat:no-repeat;filter:drop-shadow(0 1px .5px #00120a70)}
+html[data-chip-art] .bank-stack i::after{display:none}
+html[data-chip-art] .studio-chip{background:var(--qc-face,var(--im)) center/contain no-repeat;color:transparent!important;text-shadow:none;border:0;box-shadow:none;filter:drop-shadow(0 1.5px 1px #07100c80)}
+html[data-chip-art] .maker-mini-chips i{background-image:var(--qc-face-1)}
+html[data-chip-art] .maker-mini-chips i:nth-child(2){background-image:var(--qc-face-25)}
+html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-face-100)}
 </style>
-<!-- Scene assets: 77dfb34ae4a86ac6 -->
+<!-- Scene assets: 0f096f3dabff9a32 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
-<script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
+<script src="table-scene.js?v=499939308f3e354d" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1317,7 +1325,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
     <button id="studioExploreWorld" type="button" data-maker-only="cinematic" aria-label="Play in this world">Play<span class="maker-play-extra"> in this world</span> <span aria-hidden="true">↗</span></button></div>
    <div class="studio-demo" id="studioDemo" aria-hidden="true"><div class="studio-surface">
     <div class="studio-print"><span id="studioPrintName">Queen City 21</span><small id="studioPrintMark">BLACKJACK</small></div>
-    <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
+    <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"><span class="studio-tray-lanes"><span class="c1"></span><span class="c5"></span><span class="c25"></span><span class="c100"></span><span class="c500"></span><span class="c1000"></span></span></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
     <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c1">1</span><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span><span class="studio-chip c500">500</span><span class="studio-chip c1000">1K</span></div>
    </div></div>
    <p id="sceneViewNote">Changes are saved as you make them.</p>
@@ -1334,9 +1342,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
     <label class="studio-check"><input type="checkbox" data-studio="stitch"> Visible rail stitching</label>
     <p class="note" id="xRailNote" hidden>Christmas table decorations are on. Adjust them under Lighting here in Casino Maker.</p>
    </section>
-   <section class="studio-section" id="studioChips"><h3>Chips &amp; materials</h3><p>Original photographed chips or custom ceramic and metal designs. Denominations never change.</p>
+   <section class="studio-section" id="studioChips"><h3>Chips &amp; materials</h3><p>Detailed clay, ceramic and metal collections with matching inlays and edges. Denominations never change.</p>
     <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
-    <div class="studio-chip-colors" id="studioChipColors"></div><p class="note" style="margin-top:9px">Changing a chip color or edge pattern switches original photo chips to custom ceramic. Chip values and game rules never change.</p>
+    <div class="studio-chip-colors" id="studioChipColors"></div><p class="note" style="margin-top:9px">Changing a chip color or edge pattern switches Original casino to custom ceramic. Chip values and game rules never change.</p>
    </section>
    <section class="studio-section" id="studioCards"><h3>Playing cards</h3><p>Choose a face design and an independent back.</p>
     <div class="optc"><span>Card style</span><div class="sw" id="swDeck"></div></div>
@@ -1426,6 +1434,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
  <div class="row" style="margin-top:12px"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button></div><div class="row"><button class="btn pri" data-close>Done</button></div>
 </div></div>
 </div>
+<script src="chip-art.js?v=af94b6167520778d"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
 <script>
 (async()=>{
@@ -1481,7 +1490,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · dcf074d7548a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · ccbafdba2b1a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2045,7 +2054,7 @@ function renderWallet(el,pl){
  el.dataset.chips=key;el.replaceChildren();
  for(let i=2;i<bag.length;i++)if(bag[i]){
   const pile=document.createElement('i');pile.className='c'+DEN[i-2];
-  pile.style.setProperty('--height',Math.min(18,bag[i])*.55+'px');el.append(pile);
+  pile.style.setProperty('--height',Math.min(18,bag[i])*.55+'px');pile.style.setProperty('--chip-row',Math.min(4,bag[i]-1)*100/6+'%');el.append(pile);
  }
  const change=(bag[0]+50*bag[1])/100;
  el.title=DEN.map((d,i)=>bag[i+2]?bag[i+2]+' × '+fm(d):'').filter(Boolean).concat(change?[fm(change)+' change']:[]).join(' · ');
@@ -3877,8 +3886,7 @@ $('#oBots').onchange=e=>{if(phase!=='betting'||busy||NET.client)return renderPla
 const DRG={on:false,moved:false,skip:false};
 const chipsFree=()=>phase==='betting'&&!busy&&!NET.readyMe&&!NET.sitOut&&!$('#app').inert&&!$('#app').hidden;
 function topChip(v){let d=1;for(const x of[...DEN].reverse())while(v>=x){v-=x;d=x}return d}
-function grab(e,from,d,el){if(!chipsFree()||DRG.on||DRG.lpf||!e.isPrimary||e.button>0)return;Object.assign(DRG,{pointer:e.pointerId,on:true,moved:false,from,d,el,x:e.clientX,y:e.clientY,g:null,hov:null});
- clearTimeout(DRG.lp);DRG.lp=setTimeout(()=>{if(DRG.on&&!DRG.moved&&from==='rack'){DRG.on=false;DRG.skip=DRG.lpf=true;flipChip(el)}},480)}
+function grab(e,from,d,el){if(!chipsFree()||DRG.on||!e.isPrimary||e.button>0)return;Object.assign(DRG,{pointer:e.pointerId,on:true,moved:false,from,d,el,x:e.clientX,y:e.clientY,started:e.timeStamp,g:null,hov:null})}
 function flipChip(el){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');snd('chip');delayedSound('chip',760)}
 function dropAt(x,y){if(DE.classList.contains('scene3d')){
  const b=window.QC21Scene?.pick?.(x,y);
@@ -3886,11 +3894,15 @@ function dropAt(x,y){if(DE.classList.contains('scene3d')){
 }const g=DRG.g;if(g)g.style.display='none';const t=document.elementFromPoint(x,y);if(g)g.style.display='';
  const b=t&&t.closest('#seats [data-k]');return b&&b.closest('.seat')===seat0()&&(b.dataset.k==='main'||P.set.side)?b:null}
 addEventListener('pointermove',e=>{if(!DRG.on||e.pointerId!==DRG.pointer)return;const dx=e.clientX-DRG.x,dy=e.clientY-DRG.y;
- if(!DRG.moved){if(dx*dx+dy*dy<70)return;clearTimeout(DRG.lp);if(!chipsFree()){DRG.on=false;return}DRG.moved=true;
+ if(!DRG.moved){if(dx*dx+dy*dy<70)return;if(!chipsFree()){DRG.on=false;return}DRG.moved=true;
   const g=document.createElement('span');g.className='chip drag c'+DRG.d;g.textContent=DRG.d>=1000?'1K':DRG.d;document.body.append(g);DRG.g=g;snd('chip')}
  DRG.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%) scale(${(U*1.12).toFixed(3)})`;
  const over=dropAt(e.clientX,e.clientY);if(over!==DRG.hov){if(DRG.hov)DRG.hov.classList.remove('hov');if(over)over.classList.add('hov');DRG.hov=over}});
-function endDrag(e,cancel){if(e.pointerId!==DRG.pointer)return;clearTimeout(DRG.lp);if(DRG.lpf){DRG.lpf=false;setTimeout(()=>DRG.skip=false,60)}if(!DRG.on)return;DRG.on=false;if(!DRG.moved)return;DRG.skip=true;setTimeout(()=>DRG.skip=false,60);
+function endDrag(e,cancel){if(e.pointerId!==DRG.pointer||!DRG.on)return;DRG.on=false;
+ // Browser input timestamps preserve the real hold duration even when a busy
+ // renderer delays dispatch. Commit a flip on release, never from a timer.
+ if(!DRG.moved){if(!cancel&&DRG.from==='rack'&&chipsFree()&&e.timeStamp-DRG.started>=480){DRG.skip=true;setTimeout(()=>DRG.skip=false,60);flipChip(DRG.el)}return}
+ DRG.skip=true;setTimeout(()=>DRG.skip=false,60);
  const over=cancel?null:dropAt(e.clientX,e.clientY);if(DRG.hov)DRG.hov.classList.remove('hov');const g=DRG.g;DRG.g=null;
  // Commit at release. A canceled gesture or a rejected destination leaves the original stake intact.
  if(cancel||!chipsFree()||over?.dataset.k===DRG.from){g?.remove();return}
@@ -3907,7 +3919,8 @@ function endDrag(e,cancel){if(e.pointerId!==DRG.pointer)return;clearTimeout(DRG.
  if(g){const r=$(`#rack .chip[data-v="${DRG.d}"]`),b=r&&r.offsetParent?r.getBoundingClientRect():null;
   const to=b?`translate(${b.left+b.width/2}px,${b.top+b.height/2}px) translate(-50%,-50%) scale(${U})`:g.style.transform;
   g.animate([{transform:g.style.transform,opacity:1},{transform:to,opacity:.2}],{duration:220,easing:'ease-in'}).onfinish=()=>g.remove()}}
-addEventListener('pointerup',e=>endDrag(e,false));addEventListener('pointercancel',e=>endDrag(e,true));
+// Classify the release before the scene's capture handler synthesizes a click.
+addEventListener('pointerup',e=>endDrag(e,false),true);addEventListener('pointercancel',e=>endDrag(e,true),true);
 // The 3D renderer picks a physical stack. Use the same gesture and
 // transaction as the overhead view so cancelled drags never debit a wager.
 function grabControl(e,b){
@@ -4201,6 +4214,7 @@ function studioPrintColor(trim,cloth){const t=studioLuminance(trim),f=studioLumi
 function studioAlpha(n){return Math.round(Math.max(0,Math.min(1,n))*255).toString(16).padStart(2,'0')}
 function studioApply(){
  const L=P.set.look=studioNormalize(P.set.look),demo=$('#studioDemo');
+ window.QCChipArt?.apply([DE,demo],L);
  const worldChanged=DE.dataset.world!==L.world;
  for(const el of [DE,demo]){
   if(!el)continue;

@@ -10,6 +10,30 @@ python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
 
+## Chip artwork acceptance
+
+The standalone **Chip realism evidence** workflow runs the selected checkout in fresh, isolated browsers. Chromium covers all five chip collections and all six denominations in Original 2D and actual WebGL at desktop 1366×768 and phone 390×844/DPR2. A 1024×768/DPR2 tablet job checks gilded chips in actual 3D. WebKit checks every collection and the custom materials on the phone layout. Its separately pinned baseline is the prior published runtime from main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`.
+
+The real-WebGL desktop and phone coverage is partitioned into five single-collection cases, one custom-material sequence and three gameplay cases per profile. The gameplay cases cover Undo/drag/refund and saved wagers (`--scope drag`), a split with both hands doubled plus payout/clear/reload (`--scope round`), and all side payouts plus opponent bankrolls (`--scope sides`). Each independent round starts with a real $25 wager and the same saved shoe; `all` and `play` still run the original connected sequence with its carried bankroll. All original assertions and captures are retained.
+
+The workflow has 22 candidate cases and one baseline case, each with a unique artifact name. Measured software-rendered single-collection jobs completed their wager checks but exhausted 480 seconds during the final screenshot. A split-round job completed its payout and clear checks after a 136-second payout-image readback, leaving five seconds for its preserved reload check. Spot and split-round cases therefore have a bounded 600-second process deadline, 630-second outer timeout, 11-minute check step and 20-minute job. Other candidate cases retain the 480/510-second process limits, nine-minute step and 15-minute job. Gameplay was partitioned after both complete sequences reached the final split payout capture at the 480-second deadline. The final acceptance receipt must compare the fetched atlas byte hashes across all five successful collection cases for each profile, require five distinct atlases, and verify matching runtime source hashes throughout. This preserves the cross-collection assertion when browser cases or harness revisions run independently.
+
+The Chromium Original 2D desktop job first runs `node --test tests/chip-gesture.test.cjs` against the extracted production gesture handlers. This focused regression checks native event timing so delayed pointer-up processing cannot turn a short tap into a hold and suppress its wager. The browser cases then exercise the real controls and retain their exact single-activation bankroll checks.
+
+Saved-shoe reloads allow a bounded 150 seconds for navigation commit; settled-payout reloads retain 75 seconds. Both then require the active game/session, actual scene and loaded assets before checking saved state. The allowances follow observed Chromium reloads that returned the local document immediately but committed after 48.7–50.6 seconds for split fixtures and 89.3–100.3 seconds for side-bet fixtures; shorter navigation limits had already failed before those pages initialized normally. All readiness, accounting and whole-case deadlines remain active. Reports record document/script navigation events; failure document, game, control and pointer diagnostics are independent so a missing game object cannot prevent an actual page capture.
+
+```sh
+python scripts/check_chip_art.py --view classic --profile desktop --output /path/to/chip-evidence
+python scripts/check_chip_art.py --view cinematic --profile phone --output /path/to/chip-3d-evidence
+python scripts/check_chip_art.py --view classic --profile phone --browser webkit --scope designs --output /path/to/chip-webkit-evidence
+```
+
+`--executable` selects a separately installed browser; otherwise the utility uses Playwright's installation. Each report records the runtime/build hashes, exact browser, viewport, completed operations, errors and image hashes. The real-WebGL jobs require a ready mounted scene, check GL errors and reject a black table or fallback. Software rendering does not certify physical-device GPU speed. Full-page captures are unmodified game output. The labeled artwork specimen is produced by the same runtime art module and supplements, rather than replaces, the real table images.
+
+Each collection is selected through Casino Maker. The check requires the six denomination samples and wallet controls, occupied wager stacks and dealer lanes, and verifies that the shared artwork reaches the actual surfaces. Every denomination is placed with a real click or tap and cleared with exact bankroll assertions. The customization sequence edits real color inputs, verifies the original-to-ceramic switch, captures all four edge patterns and checks reload persistence. Original 2D frames use the accepted layout helper's actual rectangle, label and control checks.
+
+The full Chromium scenarios also check Undo, canceled and completed refunds, saved wagers, a deterministic split with both hands doubled, one payout and one journal entry, clearing and reloading the payout, exact Lucky Lucky/TriLux/Buster settlements and opponent bankroll stacks. Only the next cards in the saved shoe are selected by fixtures; production settlement functions are unchanged. Mobile Chromium uses trusted touch input for drag/cancel; ordinary pointer input is used on desktop. Any synthetic cancellation coverage is explicitly labeled in its report. Progress and available images are uploaded even when a check fails, and visual review is still required before publication. This utility does not change the existing general test inventory.
+
 ## Parallel CI groups
 
 CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 85 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 98 WebKit tests in total. These are the current counts, not fixed limits in the runner.

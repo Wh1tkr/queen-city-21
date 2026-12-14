@@ -426,3 +426,126 @@ Broader status at 06:28:29 UTC: source-7 WebKit save/recovery is 13/13; worlds i
 Added `docs/TABLE_2D_DEPLOYMENT.json` with source, acceptance, merge, release, deployment, public hashes, preserved scope, browser observations and precise limits. Updated the current shared status to completed and retained the rejected-candidate history here. These final receipt files are main-only; the published handoffs remain the dated acceptance snapshot. Fresh main was `686d1d9fd54d6c38cfa900b0056808c998c372f5` and no open pull requests were present before this documentation update.
 
 Next: claim the remaining Grand Casino realism/readability or hosted-table-code placement scope, preserving the new 2D layout. Account development remains last. No new runtime scope is claimed by this completion record.
+
+## 2026-12-14T13:06:14Z — CHIP-001 claimed: all chip collections and surfaces
+
+The owner rejects the chip appearance in the uploaded screenshot and requests a complete chip review and substantial visual improvement. Fresh main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`, gh-pages `e2f20bdf18d7b3a15adbe4af5ebf8c8243dd1208`, no open pull requests. The isolated `codex/chip-realism` checkout was reconstructed from and hash-checked against all 252 main blobs; the previous dirty checkout is preserved. Current public build remains `dcf074d7548a`.
+
+Source and screenshot review identify broad gold/brown rims, flat colored centers and synthetic shadow stacks in the custom 2D path. Wallet/bet/tray/photo and 3D art currently differ. Claim covers shared physical chip art across five styles, six values, four edge patterns, custom colors and all actual chip surfaces, preserving accounting, saves, controls and layout. Root owns shared art/index and dependency/cache/native packaging; a 3D contributor owns table-scene.js; validation owns the focused helper/workflow/tests README; another contributor reviews visuals independently.
+
+Next: agree the shared canvas/texture API, implement material/inlay/edge/stack improvements, capture all styles in actual phone/desktop and real 3D browser contexts, review the images and affected gameplay, then publish the accepted scope. No runtime or deployment claim is made in this planning commit. Accounts remain last.
+
+
+## 2026-12-14T19:59:06Z — CHIP-001 resumed for completion and publication
+
+The owner explicitly requested picking up the chip redesign and publishing when finished. Refreshed GitHub main, chip branch and gh-pages match the prior recorded SHAs, and there are no open pull requests. The isolated checkout starts at `16afae057426b4eed60fd70c8d8d92edede93ee6`; the only saved chip checkpoint is documentation. No uncommitted prior implementation was recovered here.
+
+Root owns shared chip-art.js, index integration and dependency/offline/native packaging. A supporting contributor owns table-scene.js only; validation owns a new focused browser script/workflow and its tests README section; independent review is read-only. Shared face/edge artwork will cover all five collections and six denominations, four insert patterns and custom colors. Preserve inventory, wagers, payouts, accessible hit areas and the accepted table layout. Browser checks and image review precede publication; the current public build remains dcf074d7548a.
+
+
+## 2026-12-14T20:03:04Z — CHIP-001 first implementation ready for browser review
+
+Implemented shared deterministic high-resolution faces, wrapped edge inserts and perspective stack artwork in chip-art.js. All five collections and six values now use the same designs across 2D wallets, wager layers, dealer tray, movement, mini bankrolls and Maker samples. Thin inlay rings, clay/ceramic grain and contrasting denomination print replace the large dark/gold rings and synthetic shadow slabs. Existing hit boxes, layers, inventory and accounting functions are preserved.
+
+The 3D renderer now uses the shared face/edge textures, softly beveled chip geometry with 0.086 thickness per unit diameter, aligned insert UVs and consistent wallet/tray/wager/preview spacing. Materials have restrained reflectivity and no whole-chip emission. Required loading, fingerprint, offline-core and native resource/CI checks include the new script; Maker wording no longer describes procedural chips as photos.
+
+Completed: all runtime and inline JavaScript syntax checks; 30 existing save/session Node tests; geometry construction and orientation checks reported by the 3D contributor. Focused real-browser matrix and before/after imagery are prepared separately for all styles, denominations, custom edges/colors and wagering/settlement flows. Local browser installation was unavailable and its normal download returned HTTP403; no local browser pass is claimed. GitHub Actions browser evidence is the next gate. This is an implementation checkpoint, not visual acceptance or publication.
+
+Pre-publication source review found clipping in the tallest wallet and single-chip atlas cells and a dealer tray band pitch that did not match the retained inventory mask. The stack baselines now leave positive cell margins, every cell has an explicit clip, and the tray restores the 76% front/1.88% per-chip contract with a visible front inlay. The small $1,000 chip label is now 1K, with larger denomination lettering throughout. No accounting value changes. Actual browser inspection remains pending.
+
+
+## 2026-12-14T21:31:59Z — CHIP-001 underside insert alignment
+
+The first implementation is preserved remotely at fa7502f59e7d47fda54077babce17bc598be7bba. Independent review also found that the asymmetric wide insert pattern on the bottom cap was mirrored against the side band. The underside now uses an aligned outer annulus while retaining the readable inner inlay orientation, with no extra texture or material. Real Three.js geometry checks report all 130 outer-ring UV samples aligned, no invalid normals/UVs or inward/degenerate triangles. Syntax and whitespace checks pass. The fingerprint is regenerated for this exact renderer. Browser visual and gameplay acceptance remain pending; no live change.
+
+
+## 2026-12-14T22:17:57Z — CHIP-001 type clarity and atlas compositing
+
+The first actual source-canvas face review showed the small DOLLARS label crowding the enlarged denomination, so that redundant word is removed. A bounded local native-canvas attempt to generate the first atlas was killed by the host; this is not evidence of browser failure. Review identified approximately 17,000 repeated one-pixel source draw calls in the original atlas path. The revised path samples each side band into one small raster, composites a wallet/single chip once per denomination, then reuses those tiles for stacks. This preserves matching inserts and inventory proportions while avoiding repeated source snapshots. Syntax passes; browser evidence is still pending in draft PR #34. No performance claim is made until measured.
+
+
+## 2026-12-14T22:21:52Z — CHIP-001 first browser findings and correction
+
+Focused candidate 205cfde / run 49407061467 exposed missing computed --qc-chip-sheet despite visible new face previews. The missing computed value is consistent with an oversized CSS variable (the reviewed native PNG encodes to about 2.58 million data-URL characters); artwork now uses local object URLs with explicit revocation on bounded cache eviction. Face URLs use the same short form. Pixel designs are unchanged. The wrapped-edge source context opts into repeated-readback mode to address the Canvas2D warning actually emitted in these reports.
+
+The first 3D harness attempted to use the table-target helper to click Home Play, causing it to wait for a scene that starts only after Home closes. Startup now uses the ordinary visible Home control before requiring ready WebGL. Screenshot capture retains live animations with the existing reduced-motion preference and settled-frame waits; no DOM is hidden or altered. The art assertions now verify actual image loading and content hashes, not randomized object-URL identities. Earlier attempts remain failures, not acceptance.
+
+Independent intrinsic-art review completed one optimized atlas in 888ms on the available native canvas runtime and inspected 44px chips. Those are host artwork measurements, not browser/device performance claims. Actual full-table and gameplay checks are rerun on this correction before publication. Current public release remains dcf074d7548a.
+
+
+## 2026-12-14T22:26:16Z — CHIP-001 preview consistency and browser harness diagnosis
+
+Candidate caafe7413dee45be287d10a6ca213146459cca1c / build 3fac60d3c0f6 delivers the shared atlas through short local image URLs. Standard 2D acceptance run 49407883772 has completed successful desktop, laptop, wide, tablet, small-phone and landscape jobs, plus the existing real-WebGL WebKit camera regression. This is a checkpoint; other jobs are still running. Full-table WebKit images from candidate 205cfde show coherent wallet/wager/dealer chips. They also expose the 2D Maker preview dealer tray still using the old rack photograph. That preview now has six shared-art channels within the existing frame and dimensions; no gameplay tray/inventory logic changes. Independent review also confirmed that existing chrome/brass/smoke equipment filters recolored the entire tray, including chips. Finishes now apply to the tray frame only, preserving denomination colors in gameplay and Maker. The existing custom-color capture uses chrome equipment to review this correction. The resulting runtime fingerprint is 234d358a93ee.
+
+Focused run 49407883995 cannot yet be accepted. WebKit rejects image decoding while the isolated route aborts browser-owned blob requests. Chromium baseline and candidate captures time out after font settling, and 3D Maker selection has an actionability timeout despite the eventual failure image showing the form. The focused harness is being corrected to allow only same-origin browser-owned blob requests, explicitly wait for the visible Maker form, preserve failure diagnostics and use a documented compositor screenshot path if the regular Chromium capture times out. Actual image bytes, real WebGL, geometry, wagering and accounting assertions remain required. No live change has been made.
+
+
+## 2026-12-14T22:30:59Z — CHIP-001 final runtime frozen, native control input follow-up
+
+Runtime commit 65c28b8f351ed45ac3127a1d93be41ebe01c0867 / build 234d358a93ee includes the shared Maker tray and frame-only equipment finishes. Focused run 49408928883 now captures the pinned old-chip baseline successfully. Its 3D desktop control diagnostics record a visible, enabled chipStyle select (263.94 × 44 CSS pixels), open Maker, active Chips section, no blocking hidden/inert ancestor, and ready real WebGL. Nevertheless Playwright select_option stalls at its actionability wait for 30 seconds. The focused harness will use normal keyboard selection on that verified control, with focus and resulting native/game values asserted. This changes input transport only; runtime, visible controls, image decoding, real WebGL, geometry and money assertions stay intact.
+
+The earlier caafe Chromium phone focused job completed successfully: 464 checks and 24 actual browser frames covering all five collections, six denominations, four custom edge patterns, custom colors/reload, trusted touch cancellation/refund, split/double, side payouts and opponents. The completed standard 2D desktop/small-phone artifacts were independently checked (78 image hashes total) and visually accepted. Final runtime 3D/all-collection acceptance and publication remain pending.
+
+
+## 2026-12-14T22:36:33Z — CHIP-001 final 2D accepted; 3D pointer diagnostics
+
+Focused run 49408928883 on frozen runtime 65c28b8 / build 234d358a93ee passes Chromium phone (486 checks, 24 frames) and WebKit phone (414 checks, 15 frames). WebKit records 142 local blob requests handled by the isolated browser route, and all image decoding/content assertions pass. Independent review confirms that the updated Maker tray and gameplay tray match the selected custom colors while chrome stays confined to equipment. Four final Maker/table PNG hashes were verified against those passed reports.
+
+3D is not yet accepted. The phone job spent and refunded $1, $5, $25, $100 and $500, then its $1,000 activation left the bank unchanged. Tablet input timed out at the Clear button. The renderer contributor executed the existing pick implementation with actual Three.js geometry at phone/tablet/desktop cameras; all six anchor rays selected their own denominations. This excludes a static default-camera geometry mismatch but does not prove live event delivery. Playwright already sends touch start/end concurrently, so long RPC duration alone does not establish a long press. The focused harness now checks actual ready/pick identity immediately before a single native tap, checks ordinary controls with measured bounds/DOM hit tests before coordinate input, and records pointer timestamps/state and deferred accounting without retrying a wager. Failed captures use the working unchanged-viewport Chromium transport. Runtime remains frozen and public production unchanged.
+
+
+## 2026-12-14T22:42:28Z — CHIP-001 split the measured slow 3D gate without reducing coverage
+
+Harness-only commit abd9f492930d34e08eea70e1a9f5c19a8c01cfcf / run 49409550193 uses unchanged final runtime. Phone completed photo and ceramic Maker/table captures and all six denomination wagers/refunds, including the earlier $1,000 case. Desktop captured photo, ceramic and gilded tables plus neon Maker. Both combined jobs then exceeded the 480-second whole-process deadline; phone table captures were about 3.5 minutes apart. These partial runs remain failed acceptance attempts. The separately observed missing tap is not described as a fixed production bug.
+
+To preserve the checks within bounded jobs, 3D desktop and phone collection tests are split into five single-collection cases apiece, plus independent custom-look and gameplay cases. The tablet spot check and three 2D profiles stay present. All six real denomination activations/refunds, shared-surface decoding, custom edge/color/reload assertions, and gameplay accounting/drag/payout assertions are retained. Aggregate acceptance must additionally require five distinct collection atlas hashes per 3D profile and matching frozen runtime hashes across every case. The duplicate preflight frame wait is removed; the measured two-paint readiness/hit-test gate remains. Input tracing is retained. No runtime code or production files change.
+
+
+## 2026-12-14T22:49:22Z — CHIP-001 correct delayed quick-tap classification
+
+Partitioned run 49411649962 / b60628 captures a conclusive phone/photo failure: $25 pointerdown at 138540.4ms and pointerup at 138541.6ms are 1.2ms apart, but pointerup is processed at 142820.4ms. The exact c25 pick is ready at both events; the old 480ms timer has already added the flip class and set wager suppression, so the scene's subsequent production click leaves cash at $10,000. This establishes a delayed-input long-press classification defect rather than a geometry/disabled/overlay defect. Earlier timing-only evidence did not establish this cause.
+
+The chip gesture now stores pointerdown.timeStamp and classifies a hold using pointerup.timeStamp. Deliberate holds flip on release; a quick tap cannot become a hold merely because rendering delayed event processing. The window capture release handler runs before the scene's capture handler dispatches its existing synthetic click. Drag/cancel transactions and game rules remain unchanged. Shared art, textures and geometry are byte-identical to 65c28. Build ccbafdba2b1a stamps idempotently. All 15 extracted-production regression tests pass with zero skips, covering delayed taps in both views, the 480ms boundary, missing/reversed timestamps, deliberate hold and next tap, cancellation, drag, one-time refunds, transfers and closed betting. The test detects the original timer bug in both views (two failing controls) and incorrect 3D capture ordering. The focused workflow runs this gate before its desktop browser case. Inline/external JavaScript syntax and whitespace checks pass. The final 19-case browser matrix must accept this runtime before publication. Current public build remains dcf074d7548a.
+
+## 2026-12-14T22:54:37Z — CHIP-001 preserve full gameplay coverage within measured browser budgets
+
+The corrected runtime is committed as 8620ce5dd5e628c1303c4d3d233f0787ad8b8678, build ccbafdba2b1a, and run 49413345649 has started. No further runtime changes are planned. Prior b606 composite gameplay jobs ended at 480.118 seconds (desktop, 43 passing assertions) and 480.184 seconds (phone, 46 passing assertions), both while capturing the settled second Double. No gameplay assertion failed. The clear/reload and later side-payout/opponent checks were not reached; these partial jobs are not passes. Prior photo/neon/tablet cases likewise finished their wager assertions but reached the deadline at the final table capture.
+
+The 3D gameplay sequence is partitioned into three independent cases per profile: drag/Undo/refund with staged-wager reload; split/both Doubles/payment/clear/reload; and all side payouts/opponents. The composite all/play implementation retains the same carried game state and all original assertions. Independent cases use real wager controls and the same deterministic saved-shoe fixtures. The resulting matrix has 22 candidate cases plus the pinned baseline. Single-collection 3D cases receive 600 seconds internally, 630 seconds externally, an 11-minute step and a 20-minute job; other case budgets stay unchanged. This accommodates measured software-render capture time without changing artwork, visibility, input or payment assertions. Final receipts retain source and harness identities and may combine successful cases from runs using the identical frozen runtime.
+
+
+## 2026-12-14T23:07:13Z — CHIP-001 isolate early reload navigation from application readiness
+
+Run 49414691743 / harness71639ed uses the frozen 8620ce5 runtime. Both independent drag cases pass their real cancellation/refund and staged-wager reload checks; WebKit phone and Chromium phone also pass. Both independent round and side-payout cases time out at their first prepared-shoe reload, waiting 30 seconds for DOMContentLoaded. Their initial real wagers and fixture writes pass, and no payout assertion has run. The old failure diagnostic then calls game() without __bj and fails before recording a screenshot, leaving inadequate document evidence.
+
+Saved-shoe and settled-payout reloads now wait for navigation commit and then execute the unchanged active-session readiness, actual WebGL, loaded-assets and exact-bank/wager/history checks. The already-passing custom reload remains unchanged. Read-only navigation events record document/script requests/responses, commits, DOMContentLoaded and load. Document, game, control and pointer failure snapshots are independent, and a missing app no longer prevents failure capture. All 41 existing check call ASTs remain unchanged. This is a targeted navigation/diagnostic correction, not a proven root-cause diagnosis or a runtime change; its affected cases must still pass. Production remains on build dcf074d7548a.
+
+
+## 2026-12-14T23:11:44Z — CHIP-001 accommodate measured reload commit latency
+
+Diagnostic run 49416062877 / harness fe709701520d08045e7b523978da89c866914aba establishes that the observed delay precedes navigation commit: desktop request at 11.607s, HTTP 200 at 11.632s, commit at 62.249s, DOMContentLoaded at 62.324s; phone request at 13.718s, HTTP 200 at 13.753s, commit at 62.443s, DOMContentLoaded at 62.518s. Scripts then return 200 with no JavaScript, console or failed-request error. Failure images show the initialized Home screen with Back to your table; the phone snapshot retains $9,975 cash and a $25 Main wager. The 30-second navigation limit expired before those observed commits.
+
+Only the prepared-shoe and settled-payout reload calls now receive timeout=75000, preserving navigation-commit waiting and all subsequent active-session, actual-WebGL, asset and exact-state checks. Whole-case 480/600-second deadlines are unchanged. The underlying commit-delay cause is not established and this does not certify device reload performance. Runtime stays frozen at 8620ce5 / build ccbafdba2b1a; four remaining round/side scopes must complete before publication.
+
+
+## 2026-12-14T23:19:56Z — CHIP-001 retain side-payout checks through measured navigation latency
+
+The prior fe7097 side cases committed after 91.345 seconds (desktop) and 100.271 seconds (phone), despite immediate HTTP 200. Current run 49416872854 / 0cd0c64 desktop sides confirms the same pattern: all 21 initial wager assertions pass; the 75-second navigation allowance expires, then the document commits after 89.273 seconds, with DOMContentLoaded/load about 75ms later and no application or failed-request errors. These are measured navigation limits, not failed payment assertions.
+
+Only prepared-shoe reload now allows 150 seconds for commit. Settled-payout reload remains at 75 seconds. Every active-session, real-WebGL, asset, saved-wager and payout assertion and the whole-case deadlines are unchanged. No speculative render workaround or runtime change is added. Current successful round/tablet cases can contribute to the final matching-runtime receipt; only the remaining incomplete scopes need another completed pass. The commit-delay cause remains unestablished, and no device performance claim is made.
+
+
+## 2026-12-14T23:27:47Z — CHIP-001 preserve the final settled-hand reload gate
+
+The 0cd0c64 phone round completes Split, both Doubles, all four images, the exact $10,100 bankroll and single journal entry, and Next hand without a second payment. Its payout capture stage runs from 337.974s to 474.249s (136.275s), leaving only 5.27 seconds when settled-payout reload begins at 474.730s. The whole-case deadline then expires; 29 assertions passed with zero assertion/application errors. This partial run does not count as a complete round pass.
+
+The workflow now gives round scopes the same bounded 600-second internal/630-second outer allowance, 11-minute step and 20-minute job as spot scopes. No script, assertion, fixture, image, input or runtime code changes. Other scope budgets remain unchanged. Existing successful matching-runtime cases are retained; the final post-settlement reload check must still complete before acceptance.
+
+
+## 2026-12-14T23:37:12Z — CHIP-001 accepted for web release with explicit tablet limitation
+
+Frozen runtime 8620ce5dd5e628c1303c4d3d233f0787ad8b8678 / build ccbafdba2b1a is accepted for web publication. Reviewed harness head is 83bec135cd0962381709af6a96681736d0d81a51. The completed combined evidence contains 22 of 23 scopes (21 candidate plus pinned baseline), 2,994 passing assertions and 112 hash-verified PNGs. All selected candidate runtime hashes match the frozen source, all recorded error counts are zero, and both profiles have five distinct collection atlas hashes. All 47 selected actual-3D frames and six final-runtime 2D sample frames were independently visually inspected. Both split/double round cases now pass their final settled-payout reload, resolving the previous incomplete gate. Side-payout/opponent cases also pass on desktop and phone.
+
+The full automated aggregate remains false because the supplementary tablet case stopped at its final full-table capture. Its 100 passing assertions include all six real denomination spend/refund cycles and the exact $56 main + $5 each side wager ($9,929 bank). Its actual Gilded Maker PNG is hash-verified and visually reviewed; the second metadata row has no image file/hash and is not counted. No failed functional assertion or recorded application/request/geometry error occurred. Independent release review recommends publication on the sufficient completed scope, shared unchanged layout footprint, and this explicit remaining visual limit. No runtime/assertion weakening or extra optional rerun is included; the later redundant-target harness optimization is deferred.
+
+The acceptance receipt retains exact artifacts, hashes, input/capture provenance, all 15 passing gesture regressions and their negative controls, 120-resource native packaging, broader CI limitations, and this manual release rationale. WebKit core passed 37/37. Worlds and session failures match recorded historical conditions; native OCR failed at an already-loaded table rather than its expected Home label, so no complete native pass is claimed. Fresh refs show main65af03b and gh-pages e2f20bd with only PR34 open. Publication is authorized and now proceeds with the four runtime paths plus dated status/log, preserving all other production assets. Merge, Pages and live-byte/browser verification are still pending at this checkpoint.
