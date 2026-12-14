@@ -119,12 +119,74 @@ class ChipCheck:
 
     def tap(self, selector):
         from test_table import table_tap
+        if self.args.view == "cinematic":
+            return self.step("activate " + selector, lambda: self.cinematic_tap(selector))
         # The scene is deliberately lazy while Home is open. Waiting for 3D
         # before pressing Take a seat would prevent that first real UI action.
         if selector == "#hPlay":
             target = self.page.locator(selector)
             return self.step("activate " + selector, target.tap if self.profile["mobile"] else target.click)
         return self.step("activate " + selector, lambda: table_tap(self.page, selector, self.profile["mobile"]))
+
+    def cinematic_tap(self, selector):
+        target = self.page.locator(selector).first
+        physical = target.evaluate("""el => document.documentElement.classList.contains('scene3d') &&
+            el.matches('#rack .chip, #seats .spot, #seats .sb')""")
+        if physical:
+            self.page.evaluate("""async () => {
+                QC21Scene.redraw();
+                await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+            }""")
+            self.page.wait_for_function("QC21Scene.ready && document.querySelector('#tableScene').dataset.scene==='ready'", timeout=45000)
+        else:
+            target.wait_for(state="visible", timeout=30000)
+            # Native scrolling changes only the view, not styles or visibility.
+            target.evaluate("el=>el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})")
+        before = target.evaluate("""async (el,physical) => {
+            const first=el.getBoundingClientRect();
+            await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+            const r=el.getBoundingClientRect(),s=getComputedStyle(el),host=document.querySelector('#tableScene');
+            const h=host.getBoundingClientRect(),anchor=physical?QC21Scene.anchor(el):null;
+            let x=r.left+r.width/2,y=r.top+r.height/2;
+            if(physical&&anchor){let ax=anchor.x/100,ay=anchor.y/100;
+                if(document.documentElement.classList.contains('rot'))[ax,ay]=[1-ay,ax];
+                x=h.left+ax*h.width;y=h.top+ay*h.height;}
+            const hit=document.elementFromPoint(x,y),picked=physical?QC21Scene.pick(x,y):null;
+            const identify=node=>node?{tag:node.tagName,id:node.id,classes:node.className,
+                value:node.dataset?.v,key:node.dataset?.k}:null;
+            const blocker=hit?.closest('button,a,select,input,textarea,.modal,.sinfo,footer,#rack,.bets,#sceneExploreControls,[role=button]');
+            return {physical,x,y,anchor,ready:!!window.QC21Scene?.ready,scene:host.dataset.scene,
+                rootClasses:document.documentElement.className,rect:{x:r.x,y:r.y,width:r.width,height:r.height},
+                host:{x:h.x,y:h.y,width:h.width,height:h.height},disabled:!!el.disabled||el.getAttribute('aria-disabled')==='true',
+                blockedAncestor:!!el.closest('[inert],[hidden],fieldset[disabled]'),
+                visible:r.width>0&&r.height>0&&s.display!=='none'&&s.visibility==='visible'&&(+s.opacity>0||physical),
+                stable:['x','y','width','height'].every(key=>Math.abs(first[key]-r[key])<.75),
+                inside:x>=0&&y>=0&&x<innerWidth&&y<innerHeight,
+                hit:identify(hit),picked:identify(picked),pickMatches:picked===el,
+                hitMatches:hit===el||el.contains(hit),sceneBlocker:identify(blocker)};
+        }""", physical)
+        action = {"selector": selector, "before": before}
+        self.report.setdefault("input_actions", []).append(action)
+        self.save()
+        valid = before["visible"] and not before["disabled"] and not before["blockedAncestor"] and before["inside"]
+        valid = valid and (before["ready"] and before["pickMatches"] and not before["sceneBlocker"] if physical
+                           else before["stable"] and before["hitMatches"])
+        self.check("actual target is ready and receives the native input", valid, before)
+        self.page.evaluate("window.__chipPointerEvents=[]")
+        try:
+            if self.profile["mobile"]:
+                self.page.touchscreen.tap(before["x"], before["y"])
+            else:
+                self.page.mouse.click(before["x"], before["y"])
+            self.page.wait_for_timeout(250)
+        finally:
+            action["events"] = self.page.evaluate("window.__chipPointerEvents||[]")
+            action["after"] = self.page.evaluate("""() => ({bank:__bj.P.bank,bets:{...__bj.bets},
+                ready:!!window.QC21Scene?.ready,scene:document.querySelector('#tableScene').dataset.scene,
+                drag:typeof DRG==='undefined'?null:{on:DRG.on,moved:DRG.moved,skip:DRG.skip,lpf:DRG.lpf,
+                    pointer:DRG.pointer,from:DRG.from,value:DRG.d},
+                flipped:[...document.querySelectorAll('#rack .chip.flip')].map(el=>el.dataset.v)})""")
+            self.save()
 
     def ready(self):
         self.step("wait for active isolated game", lambda: self.page.wait_for_function(
@@ -173,7 +235,7 @@ class ChipCheck:
         if self.args.view == "cinematic":
             option = target.evaluate("""(el,value) => [...el.options].findIndex(option=>option.value===value && !option.disabled)""", value)
             self.check("requested native select option is available", option >= 0, {"key": key, "value": value, "index": option})
-            self.step("open native " + key + " picker", lambda: target.tap(timeout=30000) if self.profile["mobile"] else target.click(timeout=30000))
+            self.tap('[data-studio="' + key + '"]')
             self.check("native select receives real pointer focus", target.evaluate("el=>document.activeElement===el && !el.disabled"), key)
             def keyboard_selection():
                 self.page.keyboard.press("Home")
@@ -552,6 +614,30 @@ class ChipCheck:
                 tableView:""" + json.dumps(self.args.view) + """,table:'floor',rot:false,sound:false,ambience:false,
                 coach:false,speed:3,keep:true,look:{world:'casino',chipStyle:'gilded'}
             }}));""")
+        if self.args.view == "cinematic":
+            context.add_init_script("""window.__chipPointerEvents=[];
+                const chipIdentify=node=>node?{tag:node.tagName,id:node.id,classes:node.className,
+                    value:node.dataset?.v,key:node.dataset?.k}:null;
+                for(const type of ['pointerdown','pointerup','pointercancel','click','lostpointercapture']){
+                    window.addEventListener(type,e=>{
+                        if(!window.__bj)return;
+                        const h=document.querySelector('#tableScene')?.getBoundingClientRect();
+                        window.__chipPointerEvents.push({type,processing:performance.now(),timestamp:e.timeStamp,
+                            pointer:e.pointerId,pointerType:e.pointerType,isPrimary:e.isPrimary,trusted:e.isTrusted,
+                            x:e.clientX,y:e.clientY,target:chipIdentify(e.target),hit:chipIdentify(document.elementFromPoint(e.clientX,e.clientY)),
+                            picked:chipIdentify(window.QC21Scene?.pick?.(e.clientX,e.clientY)),
+                            ready:!!window.QC21Scene?.ready,scene:document.querySelector('#tableScene')?.dataset.scene,
+                            host:h?{x:h.x,y:h.y,width:h.width,height:h.height}:null,
+                            rootClasses:document.documentElement.className,
+                            drag:typeof DRG==='undefined'?null:{on:DRG.on,moved:DRG.moved,skip:DRG.skip,lpf:DRG.lpf,
+                                pointer:DRG.pointer,from:DRG.from,value:DRG.d},
+                            flipped:[...document.querySelectorAll('#rack .chip.flip')].map(el=>({value:el.dataset.v,
+                                animations:el.getAnimations().map(a=>({time:a.currentTime,state:a.playState}))})),
+                            bank:__bj.P.bank,bets:{...__bj.bets}});
+                        if(window.__chipPointerEvents.length>100)window.__chipPointerEvents.shift();
+                    },true);
+                }
+            """)
         self.page = context.new_page()
         self.page.on("pageerror", lambda e: self.report["page_errors"].append(str(e)))
         self.page.on("console", lambda m: self.report["console"].append({"type": m.type, "text": m.text}) if m.type in ("warning", "error") else None)
@@ -581,11 +667,19 @@ class ChipCheck:
                            {"count": len(self.report["geometry_violations"]), "kinds": sorted({v["kind"] for v in self.report["geometry_violations"]})})
             self.report["passed"] = True
             self.save()
-        except Exception:
+        except Exception as failure:
+            self.report["failure"] = str(failure)
+            self.save()
             try:
                 self.report["failure_state"] = self.game()
                 self.report["failure_controls"] = [self.control_state(key) for key in ("chipStyle", "chipEdge")]
-                png = self.page.screenshot(path=self.output / "failure.png", full_page=True, timeout=5000)
+                self.report["failure_pointer_events"] = self.page.evaluate("window.__chipPointerEvents||[]")
+                self.save()
+                if self.args.browser == "chromium":
+                    self.cdp_captures = True
+                    png, self.report["failure_capture_kind"] = self.screenshot("failure.png")
+                else:
+                    png = self.page.screenshot(path=self.output / "failure.png", full_page=True, timeout=5000)
                 self.report["failure_image_sha256"] = hashlib.sha256(png).hexdigest()
             except Exception as error:
                 self.report["failure_capture_error"] = str(error)
