@@ -16,6 +16,8 @@ The standalone **Chip realism evidence** workflow runs the selected checkout in 
 
 The real-WebGL desktop and phone coverage is partitioned into five single-collection cases, one unchanged custom-material sequence and one unchanged gameplay sequence per profile. This keeps each software-rendered case inside the existing 480-second deadline after measured complete-profile runs exhausted that bound. The workflow has 18 candidate cases and one baseline case; every case has a unique artifact name. The final acceptance receipt must compare the fetched atlas byte hashes across all five successful collection cases for each profile, require five distinct atlases, and verify the same runtime source hashes throughout. This preserves the cross-collection assertion when the browser cases run independently.
 
+The Chromium Original 2D desktop job first runs `node --test tests/chip-gesture.test.cjs` against the extracted production gesture handlers. This focused regression checks native event timing so delayed pointer-up processing cannot turn a short tap into a hold and suppress its wager. The browser cases then exercise the real controls and retain their exact single-activation bankroll checks.
+
 ```sh
 python scripts/check_chip_art.py --view classic --profile desktop --output /path/to/chip-evidence
 python scripts/check_chip_art.py --view cinematic --profile phone --output /path/to/chip-3d-evidence

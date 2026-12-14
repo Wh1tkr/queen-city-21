@@ -1490,7 +1490,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 234d358a93ee';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · ccbafdba2b1a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3886,8 +3886,7 @@ $('#oBots').onchange=e=>{if(phase!=='betting'||busy||NET.client)return renderPla
 const DRG={on:false,moved:false,skip:false};
 const chipsFree=()=>phase==='betting'&&!busy&&!NET.readyMe&&!NET.sitOut&&!$('#app').inert&&!$('#app').hidden;
 function topChip(v){let d=1;for(const x of[...DEN].reverse())while(v>=x){v-=x;d=x}return d}
-function grab(e,from,d,el){if(!chipsFree()||DRG.on||DRG.lpf||!e.isPrimary||e.button>0)return;Object.assign(DRG,{pointer:e.pointerId,on:true,moved:false,from,d,el,x:e.clientX,y:e.clientY,g:null,hov:null});
- clearTimeout(DRG.lp);DRG.lp=setTimeout(()=>{if(DRG.on&&!DRG.moved&&from==='rack'){DRG.on=false;DRG.skip=DRG.lpf=true;flipChip(el)}},480)}
+function grab(e,from,d,el){if(!chipsFree()||DRG.on||!e.isPrimary||e.button>0)return;Object.assign(DRG,{pointer:e.pointerId,on:true,moved:false,from,d,el,x:e.clientX,y:e.clientY,started:e.timeStamp,g:null,hov:null})}
 function flipChip(el){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');snd('chip');delayedSound('chip',760)}
 function dropAt(x,y){if(DE.classList.contains('scene3d')){
  const b=window.QC21Scene?.pick?.(x,y);
@@ -3895,11 +3894,15 @@ function dropAt(x,y){if(DE.classList.contains('scene3d')){
 }const g=DRG.g;if(g)g.style.display='none';const t=document.elementFromPoint(x,y);if(g)g.style.display='';
  const b=t&&t.closest('#seats [data-k]');return b&&b.closest('.seat')===seat0()&&(b.dataset.k==='main'||P.set.side)?b:null}
 addEventListener('pointermove',e=>{if(!DRG.on||e.pointerId!==DRG.pointer)return;const dx=e.clientX-DRG.x,dy=e.clientY-DRG.y;
- if(!DRG.moved){if(dx*dx+dy*dy<70)return;clearTimeout(DRG.lp);if(!chipsFree()){DRG.on=false;return}DRG.moved=true;
+ if(!DRG.moved){if(dx*dx+dy*dy<70)return;if(!chipsFree()){DRG.on=false;return}DRG.moved=true;
   const g=document.createElement('span');g.className='chip drag c'+DRG.d;g.textContent=DRG.d>=1000?'1K':DRG.d;document.body.append(g);DRG.g=g;snd('chip')}
  DRG.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%) scale(${(U*1.12).toFixed(3)})`;
  const over=dropAt(e.clientX,e.clientY);if(over!==DRG.hov){if(DRG.hov)DRG.hov.classList.remove('hov');if(over)over.classList.add('hov');DRG.hov=over}});
-function endDrag(e,cancel){if(e.pointerId!==DRG.pointer)return;clearTimeout(DRG.lp);if(DRG.lpf){DRG.lpf=false;setTimeout(()=>DRG.skip=false,60)}if(!DRG.on)return;DRG.on=false;if(!DRG.moved)return;DRG.skip=true;setTimeout(()=>DRG.skip=false,60);
+function endDrag(e,cancel){if(e.pointerId!==DRG.pointer||!DRG.on)return;DRG.on=false;
+ // Browser input timestamps preserve the real hold duration even when a busy
+ // renderer delays dispatch. Commit a flip on release, never from a timer.
+ if(!DRG.moved){if(!cancel&&DRG.from==='rack'&&chipsFree()&&e.timeStamp-DRG.started>=480){DRG.skip=true;setTimeout(()=>DRG.skip=false,60);flipChip(DRG.el)}return}
+ DRG.skip=true;setTimeout(()=>DRG.skip=false,60);
  const over=cancel?null:dropAt(e.clientX,e.clientY);if(DRG.hov)DRG.hov.classList.remove('hov');const g=DRG.g;DRG.g=null;
  // Commit at release. A canceled gesture or a rejected destination leaves the original stake intact.
  if(cancel||!chipsFree()||over?.dataset.k===DRG.from){g?.remove();return}
@@ -3916,7 +3919,8 @@ function endDrag(e,cancel){if(e.pointerId!==DRG.pointer)return;clearTimeout(DRG.
  if(g){const r=$(`#rack .chip[data-v="${DRG.d}"]`),b=r&&r.offsetParent?r.getBoundingClientRect():null;
   const to=b?`translate(${b.left+b.width/2}px,${b.top+b.height/2}px) translate(-50%,-50%) scale(${U})`:g.style.transform;
   g.animate([{transform:g.style.transform,opacity:1},{transform:to,opacity:.2}],{duration:220,easing:'ease-in'}).onfinish=()=>g.remove()}}
-addEventListener('pointerup',e=>endDrag(e,false));addEventListener('pointercancel',e=>endDrag(e,true));
+// Classify the release before the scene's capture handler synthesizes a click.
+addEventListener('pointerup',e=>endDrag(e,false),true);addEventListener('pointercancel',e=>endDrag(e,true),true);
 // The 3D renderer picks a physical stack. Use the same gesture and
 // transaction as the overhead view so cancelled drags never debit a wager.
 function grabControl(e,b){

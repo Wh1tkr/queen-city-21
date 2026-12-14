@@ -9,6 +9,7 @@ on:
       - 'table-scene.css'
       - 'table-2d.css'
       - 'scripts/check_chip_art.py'
+      - 'tests/chip-gesture.test.cjs'
       - '.github/workflows/chip-art.yml'
   workflow_dispatch:
 
@@ -134,6 +135,13 @@ jobs:
             styles: photo,ceramic,gilded,neon,obsidian
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: matrix.browser == 'chromium' && matrix.view == 'classic' && matrix.profile == 'desktop'
+        with:
+          node-version: '22'
+      - name: Check production chip gestures
+        if: matrix.browser == 'chromium' && matrix.view == 'classic' && matrix.profile == 'desktop'
+        run: node --test tests/chip-gesture.test.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
