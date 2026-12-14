@@ -1,0 +1,174 @@
+name: Original 2D layout evidence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  table-2d-baseline:
+    name: Original 2D baseline (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+      - name: Check out the pinned 2D baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 7da4446557f6d815e9793669c6ebf38d594cf39d
+          path: .ci-baselines/table-2d
+      - name: Capture every Original 2D baseline design
+        timeout-minutes: 5
+        run: >-
+          timeout --signal=TERM --kill-after=10s 270s
+          python scripts/check_table_2d.py
+          --root .ci-baselines/table-2d
+          --profile ${{ matrix.profile }}
+          --label baseline
+          --timeout 240
+          --output "${{ runner.temp }}/table-2d-baseline-${{ matrix.profile }}"
+      - name: Save baseline images and progress
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-2d-baseline-${{ matrix.profile }}
+          path: ${{ runner.temp }}/table-2d-baseline-${{ matrix.profile }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  camera-regression:
+    name: Existing 3D camera regression (WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated WebKit
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps webkit
+      - name: Check the existing live-camera regression with real WebGL
+        timeout-minutes: 6
+        run: |
+          timeout --signal=TERM --kill-after=10s 300s python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import time
+          import unittest
+
+          sys.path.insert(0, str(Path('tests').resolve()))
+          sys.path.insert(0, str(Path('scripts').resolve()))
+          from capture_world import source_hashes
+
+          output = Path(os.environ['RUNNER_TEMP']) / 'table-camera-regression'
+          output.mkdir(parents=True, exist_ok=True)
+          target = 'test_cinematic_table.CinematicTableTests.test_live_camera_keeps_cards_on_the_table_and_split_play_available'
+          started = time.monotonic()
+          report = {
+              'test': target, 'status': 'started', 'commit': os.environ['GITHUB_SHA'],
+              'scope': 'Existing isolated WebKit test; real WebGL required; no skipped fallback accepted.',
+              'test_sha256': hashlib.sha256(Path('tests/test_cinematic_table.py').read_bytes()).hexdigest(),
+              'source_sha256': source_hashes(Path.cwd()),
+          }
+          progress = output / 'camera-regression.json'
+          progress.write_text(json.dumps(report, indent=2) + '\n')
+          suite = unittest.defaultTestLoader.loadTestsFromName(target)
+          with (output / 'unittest.log').open('w') as stream:
+              result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
+          unchanged = source_hashes(Path.cwd()) == report['source_sha256']
+          passed = result.wasSuccessful() and result.testsRun == 1 and not result.skipped and unchanged
+          report.update(status='passed' if passed else 'failed', passed=passed,
+                        tests_run=result.testsRun, skipped=[(test.id(), reason) for test, reason in result.skipped],
+                        errors=[(test.id(), detail) for test, detail in result.errors],
+                        failures=[(test.id(), detail) for test, detail in result.failures],
+                        source_unchanged=unchanged, elapsed_seconds=round(time.monotonic() - started, 3))
+          progress.write_text(json.dumps(report, indent=2) + '\n')
+          print((output / 'unittest.log').read_text(), flush=True)
+          print(json.dumps({'passed': passed, 'tests_run': result.testsRun, 'skips': len(result.skipped)}), flush=True)
+          raise SystemExit(0 if passed else 1)
+          PY
+      - name: Save camera regression progress and result
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-camera-regression-webkit
+          path: ${{ runner.temp }}/table-camera-regression/
+          if-no-files-found: warn
+          retention-days: 7
+
+  table-2d-candidate:
+    name: Original 2D acceptance (${{ matrix.browser }}, ${{ matrix.case || matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {browser: chromium, profile: desktop, presets: all}
+          - {browser: chromium, profile: laptop, presets: representative}
+          - {browser: chromium, profile: phone, presets: all}
+          - {browser: chromium, profile: small-phone, presets: representative}
+          - {browser: chromium, profile: short-phone, presets: representative}
+          - {browser: chromium, profile: phone-safe, presets: representative}
+          - {browser: chromium, profile: landscape, presets: representative}
+          - {browser: chromium, profile: small-landscape, presets: representative}
+          - {browser: chromium, profile: tablet, presets: representative}
+          - {browser: chromium, profile: wide, presets: representative}
+          - {browser: webkit, profile: phone, presets: all, scope: designs, case: phone-designs}
+          - {browser: webkit, profile: phone, presets: representative, scope: all, case: phone-gameplay}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Check 2D geometry and actual play
+        timeout-minutes: 6
+        run: >-
+          timeout --signal=TERM --kill-after=10s 330s
+          python scripts/check_table_2d.py
+          --browser ${{ matrix.browser }}
+          --profile ${{ matrix.profile }}
+          --presets ${{ matrix.presets }}
+          --scope ${{ matrix.scope || 'all' }}
+          --acceptance
+          --label candidate
+          --timeout 300
+          --output "${{ runner.temp }}/table-2d-${{ matrix.browser }}-${{ matrix.case || matrix.profile }}"
+      - name: Save candidate images and progress
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-2d-${{ matrix.browser }}-${{ matrix.case || matrix.profile }}
+          path: ${{ runner.temp }}/table-2d-${{ matrix.browser }}-${{ matrix.case || matrix.profile }}/
+          if-no-files-found: warn
+          retention-days: 7

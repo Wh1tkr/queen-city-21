@@ -6,7 +6,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
-assets = ("session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css", "vendor/three.module.min.js", "sw.js",
+assets = ("session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "sw.js",
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
@@ -24,9 +24,9 @@ if re.search(rb"<!-- Scene assets: [0-9a-f]+ -->", source):
 else:
     source = re.sub(rb'(<link rel="stylesheet" href="table-scene\.css(?:\?v=[0-9a-f]+)?">)',
                     lambda match: stamp + b"\n" + match[1], source, count=1)
-# A fresh page must also request its matching session guard, room builder, renderer and stylesheet when an
+# A fresh page must also request its matching session guard, room builder, renderer and stylesheets when an
 # older browser HTTP cache exists before the offline helper takes control.
-for name in ("session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css"):
+for name in ("session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css"):
     version = hashlib.sha256((root / name).read_bytes()).hexdigest()[:16].encode()
     pattern = rb'((?:src|href)="' + re.escape(name.encode()) + rb')(?:\?v=[0-9a-f]+)?(")'
     source, count = re.subn(pattern, lambda match: match[1] + b"?v=" + version + match[2], source)

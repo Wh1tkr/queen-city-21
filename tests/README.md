@@ -26,6 +26,52 @@ The shared CI job also runs the Node save/ownership tests and the Worker's API t
 
 Every group validates that the manifest in `scripts/run_browser_tests.py` includes every `test*.py` module exactly once and that its test IDs and counts match full `unittest` discovery. Assign new modules to a group in that manifest. To check inventory without launching a browser, run `python scripts/run_browser_tests.py --check` after installing Playwright. Existing full-discovery commands remain available for local use; they skip the service integration test when `QC21_SERVICE` is unset.
 
+## Original 2D baseline inventory and images
+
+The independent `Original 2D layout evidence` workflow runs desktop 1440×900 and phone 390×844 capture jobs in parallel. It is not queued behind the 3D/Christmas capture or the session suite. Each job uses pinned main `7da4446557f6d815e9793669c6ebf38d594cf39d` and records all 12 Original 2D design presets in betting and deterministic active-hand states: 24 full-page images per size. The actual Casino Maker controls select each preset; a real mouse click or touch wager and Deal produce the active hand. Each style change must preserve the hand and bankroll. The report also inventories all game-table rule options from the live UI and game state.
+
+```sh
+python scripts/check_table_2d.py --root /path/to/pinned-checkout --output /path/to/evidence --label baseline --profile desktop
+python scripts/check_table_2d.py --root /path/to/pinned-checkout --output /path/to/evidence --label baseline --profile phone
+```
+
+The utility serves only the selected checkout at `http://table.test`, blocks external requests and service workers, disables anonymous hand sharing, and asserts Original 2D with no mounted 3D canvas. It records runtime/build hashes (including any `table-2d.css`), browser version, control reachability, actual text bounds, page/console/local-asset errors and image hashes. No production game state is used or changed. Geometry in a baseline report is an observation, not candidate acceptance, and the images still need visual review.
+
+Progress JSON is saved before every browser operation. The process and CI step have separate deadlines, leaving time for the always-run artifact upload even on failure. Available images and reports are retained for seven days as `table-2d-baseline-desktop` and `table-2d-baseline-phone`. This standalone utility does not change the 98-method browser-test inventory.
+
+Captures wait up to eight seconds for the game's own transient toast to expire, without hiding or removing it. A toast still present after that bound is recorded as a capture warning and remains in the image. Failures also attempt a bounded screenshot and live state/geometry record before closing the isolated context.
+
+### Candidate acceptance
+
+The same workflow runs independent candidate jobs with `--acceptance`. Chromium covers all 12 designs at desktop 1440×900 and phone 390×844, plus representative House Classic, Royal Gold and Christmas designs at laptop 1366×768, small phone 320×568, short 390×667, safe-inset 390×844, landscape 844×390, small landscape 568×320, tablet 1024×768 and wide desktop 1920×1080. WebKit uses two independent phone 390×844 jobs: all 12 design/geometry captures, and the three representative designs with the complete gameplay/orientation sequence. All assertions and design coverage remain present across the two jobs. The safe-inset fixture uses the existing `window.__ins` test hook with 47px top and 34px bottom insets.
+
+```sh
+python scripts/check_table_2d.py --output /path/to/evidence --label candidate --profile phone --acceptance
+python scripts/check_table_2d.py --output /path/to/evidence --label candidate --profile small-phone --presets representative --acceptance
+python scripts/check_table_2d.py --output /path/to/design-evidence --label candidate --profile phone --browser webkit --scope designs --acceptance
+python scripts/check_table_2d.py --output /path/to/play-evidence --label candidate --profile phone --browser webkit --presets representative --acceptance
+```
+
+Geometry gates use live browser rectangles and text ranges. They require visible controls inside the viewport and reachable at their centers, actionable mobile targets at least 44×44 CSS pixels, no text clipped by the viewport or a scrolling/clipping ancestor, no overlapping labels, no cross-hand or hand/footer overlap, and no horizontal document overflow. Portrait layouts additionally require at least 6px vertical clearance between the dealer cards and every player/opponent hand; landscape and Sideways use separate columns. Chips that are disabled and wager spots that are only displaying an active hand do not receive an interactive touch-size requirement. Overlap among cards in the same fanned hand remains intentional. Violations accumulate while images are captured, then fail the job; a failed geometry check is never labeled a visual pass.
+
+The first native hand badge receives its own capture before expiry. Its real toast must remain in the viewport and clear the cards, wager spots and controls. The ordinary matched views then wait for it to expire. These checks observe the game's existing badge behavior without injecting text or changing its DOM/styles.
+
+Each capture asserts which surface is active. Home and Training use their own navigation reachability checks; the table intentionally remains rendered but inert behind Home, so its covered controls are not treated as active wagers there. Every betting and active-hand capture still requires the table surface and all table geometry gates.
+
+Held-result badges receive the same text-bound and clipping checks as wagers, and individual result words may not split across lines. Opponent names may use deliberate single-line ellipsis only when the full name remains in a title or accessible label; their visible text bounds are then measured while the full text and unclipped ranges are retained in the report. This exception does not apply to bankrolls, wagers or payouts.
+
+The round summary's actually visible text must fit inside its reserved `.mid` region and clear dealer/player hands, wallet chips and other measured labels. Hidden full/compact copies are excluded by their real rendered visibility; native result visibility and animation behavior are preserved. This gate applies to the existing held-result captures and does not add scenarios.
+
+Visible controls, including disabled wallet chips, must fit inside every clipping ancestor. Main/side amounts may not overlap wallet chips. The gameplay sequence also opens Lucky Lucky's paytable through its actual info icon and uses Close to return, requiring identical game state and selected wager before and after. The two compact combined-state rounds repeat this real interaction at the info icon's moved active-list position, where there is no selected wager during play.
+
+The 568×320 and 320×568 profiles retain the original five-player Main-only round, then append one five-player round with Main $25 and $5 on each side bet. They capture occupied bets, the active hand, six cards after four real Hits, and the held result. The fixture loses all four wagers against dealer 21; the bank must move from $1,096,975 to $1,096,935 and exactly one new journal entry must record Main −$25 and each side −$5. This combines the compact layout's occupied-side branch with multiple players without adding a matrix job or replacing the existing accounting checks.
+
+The WebKit split follows measured candidate1 timing in run `49219425424`: its 30 images took about 240 seconds including a 20-second wait caused by the harness failing to use the selected Keep cards setting's Next hand control. That navigation omission was corrected without changing gameplay. Separate design and gameplay jobs preserve coverage and leave margin within each 300-second process deadline; no browser or assertion is skipped. Their artifacts are `table-2d-webkit-phone-designs` and `table-2d-webkit-phone-gameplay`.
+
+The same focused workflow has one independent `Existing 3D camera regression (WebKit)` job for `CinematicTableTests.test_live_camera_keeps_cards_on_the_table_and_split_play_available`. It runs that existing method alone, requires exactly one successful test and zero skips, and always saves `table-camera-regression-webkit` progress/result JSON and its unittest log. A fallback WebGL skip is a failed gate. The final Reset View check waits for a rendered frame and measured DOM-target alignment before retaining its original viewport, picking and accounting assertions; it does not change the renderer or expand the 2D matrix.
+
+The candidate uses real mouse clicks on desktop and trusted taps on phone/tablet to wager, undo, clear, Deal, Split, Hit, Stand and Next hand. Each wager first verifies that its centre tap selected the requested circle without opening a paytable or making the app inert; geometry also records the centre hit target so an overlapping info control cannot count as a reachable wager. Saved-shoe fixtures choose cards without changing production rules. It checks exact bankrolls after a two-hand split, an eight-card hand and a maximum four-hand split; occupied floor/high/custom rule tables; a one-million-dollar isolated test bankroll and actual suited-sevens/TriLux payouts; four computer opponents with long names and a six-card player hand; and active-hand portrait/landscape/portrait plus Sideways on/off preservation. Held result screens are captured before using Next hand. The desktop/laptop/wide jobs also capture Home and Training, verify their navigation, and return to the same game. Original 2D/no-canvas assertions remain active throughout. Full-page evidence and progress are always uploaded as `table-2d-{browser}-{profile}`. A successful script still requires image review before publication and does not certify a physical device.
+
 ## Coverage
 
 WebKit opens the local checkout in a fresh mobile browser context for each test. The card fixtures set the next four cards of a saved eight-deck shoe and use the table controls to play. The suite checks the shoe inventory, hand journal, net payout, blackjack announcement, insurance decision cost and recovery after reloading a settled hand. The portrait status test opens the table details and checks the wager, hand total, dealer upcard and final result. A touch-pointer test checks a canceled chip drag and a completed refund across a reload.

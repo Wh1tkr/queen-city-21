@@ -1,0 +1,1344 @@
+{
+  "schema_version": 1,
+  "task": "TABLE-2D-001",
+  "accepted_at_utc": "2026-12-14T06:20:39Z",
+  "publication_state": "Browser accepted; production publication and served-byte verification pending.",
+  "source_commit": "9528c758805a4fed58fab4edfee1a969dba307dc",
+  "source_tree": "ad2f834243c4cb2b74a660a745dccddb62b04599",
+  "ci_merge_commit": "1e8942bfad7f3cf56f40de90d279fbd150613707",
+  "build": "dcf074d7548a",
+  "focused_workflow": {
+    "id": 49225612008,
+    "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49225612008",
+    "all_jobs_passed": 15,
+    "layout_jobs_passed": 12,
+    "baseline_jobs_passed": 2,
+    "real_webgl_camera_jobs_passed": 1,
+    "jobs": [
+      {
+        "id": 151437170275,
+        "name": "Original 2D baseline (phone)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170642,
+        "name": "Original 2D acceptance (chromium, landscape)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170643,
+        "name": "Original 2D baseline (desktop)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170766,
+        "name": "Original 2D acceptance (chromium, phone-safe)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170768,
+        "name": "Original 2D acceptance (webkit, phone-designs)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170801,
+        "name": "Existing 3D camera regression (WebKit)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170846,
+        "name": "Original 2D acceptance (chromium, wide)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170861,
+        "name": "Original 2D acceptance (chromium, short-phone)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170905,
+        "name": "Original 2D acceptance (chromium, small-phone)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437170975,
+        "name": "Original 2D acceptance (chromium, desktop)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437171041,
+        "name": "Original 2D acceptance (chromium, phone)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437171053,
+        "name": "Original 2D acceptance (chromium, laptop)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437171066,
+        "name": "Original 2D acceptance (webkit, phone-gameplay)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437171096,
+        "name": "Original 2D acceptance (chromium, tablet)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151437171113,
+        "name": "Original 2D acceptance (chromium, small-landscape)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "runtime_sha256": {
+    "index.html": "ea4f93f8d05bf21f7936aa231eebe9b8659b0a1ba807473605e93d2782c16ef7",
+    "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+    "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+    "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+    "sw.js": "5eb47ff02c61ae776aa79381228632cfd38c3acc037a547a01d694747208ca1a",
+    "table-scene.js": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+    "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+    "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+    "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+    "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+    "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+    "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+    "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+    "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+    "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+    "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+    "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+    "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+    "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+  },
+  "release_runtime_blobs": {
+    "index.html": "07ba3020947eff7ed68df189a0c1370d49624c86",
+    "table-2d.css": "83e3899489054e57c872ad1889eb9b0045b58a76",
+    "sw.js": "d30b6012274951aee838dea6d63bb74fb971a432"
+  },
+  "harness_sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+  "total_candidate_images": 380,
+  "all_candidate_image_hashes_verified": true,
+  "all_runtime_hashes_match_frozen_checkout": true,
+  "profiles": [
+    {
+      "artifact_name": "table-2d-chromium-desktop",
+      "artifact_id": 16722868499,
+      "zip_sha256": "4778a523cc463b0d0e19d24fb4d85a3b0ccff2375c756809a0373ef923e4a3e2",
+      "artifact_expires_at": "2026-12-21T06:17:52Z",
+      "profile": "desktop",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "mobile": false,
+        "dpr": 1
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 122,
+      "image_count": 47,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "noir",
+          "name": "High Roller Noir"
+        },
+        {
+          "key": "aurora",
+          "name": "Neon Mirage"
+        },
+        {
+          "key": "emerald",
+          "name": "Midnight Emerald"
+        },
+        {
+          "key": "winter",
+          "name": "Winter Luxe"
+        },
+        {
+          "key": "ember",
+          "name": "Velvet Inferno"
+        },
+        {
+          "key": "ocean",
+          "name": "Ocean After Dark"
+        },
+        {
+          "key": "private",
+          "name": "The Private Club"
+        },
+        {
+          "key": "marble",
+          "name": "Imperial Gallery"
+        },
+        {
+          "key": "eclipse",
+          "name": "Total Eclipse"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-desktop-home.png": "732b66af0724f4483939e72596d65f7ba871ef1fc247d29dc75c7a9327aeffae",
+        "candidate-desktop-training.png": "59b9949ae6e86e80d1a1201f0b2686ac7cadc1b31aea7444dd379ad77dde2326",
+        "candidate-desktop-classic-betting.png": "a55bce3662d49c747182a10e569652a8447560fcc61f5f06cf8a9b8020d678d5",
+        "candidate-desktop-royal-betting.png": "89fa52eb77dfe64124a98496c0d7cf817ebbe19415fdfbbda65c1902c12c8d4c",
+        "candidate-desktop-noir-betting.png": "321b2c47c0b71edcb2c5438de107cbf777b4fa1ced530db7fec6de3f70ee7f0f",
+        "candidate-desktop-aurora-betting.png": "6deb283a776947de5c65f4cd3268b07a9dd610ec7617528db1fa9f8ef74084e4",
+        "candidate-desktop-emerald-betting.png": "badb5ddc0d38e526615adf424b1f7095881ee75098fe4f57d8b95a0960b72efc",
+        "candidate-desktop-winter-betting.png": "5b27961f83fe7fe061d4b8650184f9d374fd0f2d52edf145543075127c42b5fe",
+        "candidate-desktop-ember-betting.png": "b13096637b3c7726127afeb30c5a036fe98424ceb0c983890e7ba2b543e9a342",
+        "candidate-desktop-ocean-betting.png": "0eb0748aff356365404b014a27313c5dc53c1c8e621e353bc247e6b3e3e77dec",
+        "candidate-desktop-private-betting.png": "023ea30b5b0b5f5ee24c6fe632a0ec723ff2b88ebe49e0c5719e7415524b3265",
+        "candidate-desktop-marble-betting.png": "4fc8312588a7a56fa6daa80f2236b28afeacff6dd060ebb06587256ee8bff1ec",
+        "candidate-desktop-eclipse-betting.png": "0fef240d6d5a6798ebba8a21a7da8e0ea84d14baa4f5287c388d5edf93d89d5b",
+        "candidate-desktop-christmas-betting.png": "af0808f2ca8bd3395c52e9e28becdac19d689300adff438e571d1dfdbf108a0c",
+        "candidate-desktop-native-first-hand-badge.png": "16e4b2e027601942a481ed556c50d84e8972ee8dd55fc3a846140330bcefc9d8",
+        "candidate-desktop-classic-active.png": "4c14594d50ff9e965f644890ad232f75c392a7a3fbfae8c26a50a594dd9fa28c",
+        "candidate-desktop-royal-active.png": "9b90bb62fa1dfc1871ca44c5919b442ab20f1730826def1d1675bc6b28f76baa",
+        "candidate-desktop-noir-active.png": "c23bcad94f6033a15f6e8d9f10d89a24c1d460216e8fe5f684de0ec459573616",
+        "candidate-desktop-aurora-active.png": "cc7bdfd017a77cd8f48153b5d051cc4f24b8caffd653597cb824f4b16e42fdbe",
+        "candidate-desktop-emerald-active.png": "fc75d71bbb99186978f71870592093b5e25a5b979451e7e5f4ceb47a8644a0eb",
+        "candidate-desktop-winter-active.png": "e3e6559927d37a05f079b19bbd5f5f84a94671dd6a3b018ec89ad69bc999f855",
+        "candidate-desktop-ember-active.png": "fd05011e9100b7cf538702b0fb36244aa82241b1c9b41bfd870636e07a9c095d",
+        "candidate-desktop-ocean-active.png": "bd8e54d4ddc48f0760947253c8fae0f991a0f83871ea4faef114805234179e83",
+        "candidate-desktop-private-active.png": "89abbca54f21a13ba361828bced680bb893a37f4abf74d8aeb4b2811e1f49e52",
+        "candidate-desktop-marble-active.png": "60a7c3095f6c3fb4bf690ffcc67baf8eb38eb1868e4c71acf300f7b62fd761c8",
+        "candidate-desktop-eclipse-active.png": "4f897cbda5f088c1bc3944d9e94a1368cdfd2b720312021a4a6c2cad8d244d82",
+        "candidate-desktop-christmas-active.png": "cfc91e43be6958d7dead86b70769c77d69df3d9eedf058506e731b9d400871be",
+        "candidate-desktop-split-first-hand.png": "79287af0ff6d77376b9287403c30d7cf83032b49847d98d94d8688fa2b3e4e0d",
+        "candidate-desktop-split-both-hands.png": "94d496d9e35729d624292d6edaf44fff9dc900bc59f4666c76a7c49eebfc1e30",
+        "candidate-desktop-held-result-1.png": "3308453fab960ea0d54ef3b12fbd07b5e3846ca8fd6519449d18412afd331b5d",
+        "candidate-desktop-split-settled.png": "03c68c38a75a5493972353b42406eeeabd3512a6a2099b7c3827f85391b3e278",
+        "candidate-desktop-eight-card-hand.png": "f995f0ecd1173517b440a10c0901a99bcada4ecb411e82a7ae526799dfedd38a",
+        "candidate-desktop-held-result-2.png": "3aefdb2fdb972ad543826479b1caa124ade7bb566c787ab50e859d51d33892f5",
+        "candidate-desktop-four-split-first-hand.png": "e3055b5f3ffdf979322188460d71f9856b383c88e2834e0f34b6e28dd3022f09",
+        "candidate-desktop-four-split-last-hand.png": "06dd2b68ac9f7eea0162b1905d1de44b9378357dced54b43d6f7e682902a5331",
+        "candidate-desktop-held-result-3.png": "dd3c5ed985f809153bbb9a74d7cbee398d66fc9abcc9c4aa454e19402f4bb42d",
+        "candidate-desktop-game-table-floor-occupied.png": "bc51fd9f7f39aad3ad44036c2c1e069f10196ae71caccf87812e530a3991bf5e",
+        "candidate-desktop-game-table-high-occupied.png": "e993b96af73a1cb4c003706ab74522d269a6839d87dbce443ed0433d24935010",
+        "candidate-desktop-game-table-custom-occupied.png": "37580907cfafa0b32932ac2152336aa1b07370a3d8528b709fd348e32e40f089",
+        "candidate-desktop-large-bank-all-spots.png": "609ffea0831522d67a32e696ff8b625b2cf5841a920dbce6c70958836dba3e08",
+        "candidate-desktop-large-side-payouts.png": "405e043140117a8ba9af4b8800c47b49186c9f03c1c2476e40d843f831efd70c",
+        "candidate-desktop-large-side-payouts-split.png": "a0785b2d96ba9a649cbe323a0d16e6db17be5f41087289f6c808bccc5424dc5d",
+        "candidate-desktop-held-result-4.png": "cd6977606a5d1cfe1fca9023edff6d671e8670fb8fa00aca950d36b5790ed1ee",
+        "candidate-desktop-five-players-betting.png": "04dc6bf1c21fbec3aea415184fbe1d6e96e6258e089dd36b5b60099df0c12239",
+        "candidate-desktop-five-players-active.png": "eb55914c43f8ea7cf52e98eb7f26a201079870d93fe8dfa095a49a4fd80036f9",
+        "candidate-desktop-five-players-long-hand.png": "542457a97be53adc252b6372dd8f3125048159208a2d927e534e1153d91acb68",
+        "candidate-desktop-held-result-5.png": "6b193133570262097157a75eee4d965d56501570d3bd830fff70dd9afef3b7a9"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-landscape",
+      "artifact_id": 16723300718,
+      "zip_sha256": "34cc35462718aa0d60287f8cb8c51dd27c092b6a9545866caba0ca37796ffa19",
+      "artifact_expires_at": "2026-12-21T06:17:39Z",
+      "profile": "landscape",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 99,
+      "image_count": 27,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-landscape-classic-betting.png": "ab3fc3dc5f88821223baf39c535a4d3403c855ce36f1b79a6368bed7615e8ff6",
+        "candidate-landscape-royal-betting.png": "e90db2c11c8aa33b5e80849e360655afbbbf30c1feee1e120956c66d0e73537a",
+        "candidate-landscape-christmas-betting.png": "949d6a6860ffe62370180e104a5f6632b6b130dbf1182f062c3b2135e8a7f0eb",
+        "candidate-landscape-native-first-hand-badge.png": "be76cfd4072ea82e8f2df5a5d0c5989234b863c3cd290e41fdc0dd59e41dc6ca",
+        "candidate-landscape-classic-active.png": "d054254981062ca07d58f9cea877778f52adff9695b5b41c909f6787ba7ef0cc",
+        "candidate-landscape-royal-active.png": "cdd7ab9df60c46339b12c050013ebf347cbe78e74af61b7467b233ac6b4a7a23",
+        "candidate-landscape-christmas-active.png": "a568ce6a841976c2b935757057dec9d21ce9f508d2af0e4d625e8a63f3a73c05",
+        "candidate-landscape-split-first-hand.png": "b9593c9829f4d2056e1dad34364b9e0a8b4773c8e5743aa1896d08d949ea13ae",
+        "candidate-landscape-split-both-hands.png": "94997846c84d0d1510542263178e93ba0c06e399763c81ca75935938f781a6d2",
+        "candidate-landscape-held-result-1.png": "84fe8b5d506bca0474490b9bf48c111e1859392e8922293fd7c20a72ac050e96",
+        "candidate-landscape-split-settled.png": "35474fc6b5c8d866cdbc1e4b727e95608b9aba70fa88b80d1a0c4237c60dbabd",
+        "candidate-landscape-eight-card-hand.png": "d529e05034888b401e10425918983618f6a05595bf4a19929255a64736591516",
+        "candidate-landscape-held-result-2.png": "00f57321150304e7f83bbc6aaa2bc8d4a5e513a8b06f65543735f616894aafdd",
+        "candidate-landscape-four-split-first-hand.png": "652e3ec116bcc652b5c93e54e33598a4fb9ecf4cc9324fff20df29da5b46d2cd",
+        "candidate-landscape-four-split-last-hand.png": "73a8c7d23d756f5046f6c963f7c4b8d1a44a9420e0c30908faefddc918434d9a",
+        "candidate-landscape-held-result-3.png": "94e6538ed2e1f2c6d299ee59ad9a63b808e96011c734d940a1a62bbba571c92f",
+        "candidate-landscape-game-table-floor-occupied.png": "970a1a25c39d5199045c11b7ef2278914de23c6aa9387569408e339081e9829c",
+        "candidate-landscape-game-table-high-occupied.png": "26a1df99de4705e8afedee5fe023f4fbf3ebd897bc780c435340fbaa7f5f4045",
+        "candidate-landscape-game-table-custom-occupied.png": "1e3ef5f794a7d4cc321c47c5c683fc361df75692e9bef37b3742e10839619586",
+        "candidate-landscape-large-bank-all-spots.png": "ff790e3be66f30e0512a61efaea59df68c832d0c42307d450827564658ef1668",
+        "candidate-landscape-large-side-payouts.png": "13299f424256cf71ef6281cdbfbcd4cc570c6d63e05d009f285b6d6267f0134e",
+        "candidate-landscape-large-side-payouts-split.png": "789a09c977fff0afdcee88e06c593e14a6a4a0e7236f7b0a0878f899809a983b",
+        "candidate-landscape-held-result-4.png": "47d825c993f01cc49df814dc804a415f99be9e3561fa7b56c912eeaae795ad7c",
+        "candidate-landscape-five-players-betting.png": "f3dec2ea454fc2c6e3df5dd52a2a6568ed09162fbd9e67b925153dbcb75e02fb",
+        "candidate-landscape-five-players-active.png": "103f6b582701eb0437800c246e412e84e4c4fd545dad73c3ffb7eea6991d5d81",
+        "candidate-landscape-five-players-long-hand.png": "e3645d9fff6f9a4aee018f72950d4f26415fc52521f50d40839bfc8a2889bfb2",
+        "candidate-landscape-held-result-5.png": "680cec285210c41fa207a626631d01526c96a05ad96f93eb818e44fd800ab608"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-laptop",
+      "artifact_id": 16721933592,
+      "zip_sha256": "f665930022a486bfc3c79818ea706f47caf0a647dfc80b762d1d58566421c5a3",
+      "artifact_expires_at": "2026-12-21T06:17:26Z",
+      "profile": "laptop",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "mobile": false,
+        "dpr": 1
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 104,
+      "image_count": 29,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-laptop-home.png": "49cd55f85f4ff7507f2a168986bd6620e3b1d25fca0b63b65c550da4fa5ded03",
+        "candidate-laptop-training.png": "d167ab7c199272a3ffeebe56f9b3ed48ea9356a2aaada29ccc07e30823575755",
+        "candidate-laptop-classic-betting.png": "2cedf5e3248ae7668b68ecebbc098d4afb2cc689599cbba5a32bb9d8a564afa1",
+        "candidate-laptop-royal-betting.png": "5593b049adadf4f905ccaf38293c3c119789acb42f23cd9e2325c606a1b961c3",
+        "candidate-laptop-christmas-betting.png": "4ac0f7882deee94d7f27698746e9cd8fedb4f10b42e61103761821ccf65eff51",
+        "candidate-laptop-native-first-hand-badge.png": "7c0526a8264f8e8216e0b200b9223a66a35016d44a33505d6c0835b6a9979a39",
+        "candidate-laptop-classic-active.png": "c3364b06787295ac6e84e55a19c7e9566749d9075a8747b8941ea4f3ff825d31",
+        "candidate-laptop-royal-active.png": "a07a5c5947797383045a73dd5976eddd26ee16ac9e4e12af185933cbf5a2ffb9",
+        "candidate-laptop-christmas-active.png": "af45692a87553b8f54618375fe9ab1ce649fb00199836c3c7dd6978191eb163f",
+        "candidate-laptop-split-first-hand.png": "388acae7cc37ceec16e5cf3f12f416b6b06ba6b671fd534adf65e989e7c77aff",
+        "candidate-laptop-split-both-hands.png": "b74e22e83f88679a5c5b20aa3ef1802fe9375b3b454d86f353c1ddcd2fa9591a",
+        "candidate-laptop-held-result-1.png": "24f0c2d5cb04731671a030f57141ba61620932cb53ff4f5b705ea45da5963e84",
+        "candidate-laptop-split-settled.png": "a5c7ac574e1e85f77d7b182491b2e4a44c787d3c1f444a4210c225f7d0bbce01",
+        "candidate-laptop-eight-card-hand.png": "a9056ffd84050b24db1e849263fd54a4f91124dad51154928a73757eb295b6bc",
+        "candidate-laptop-held-result-2.png": "ee9a14a930a1180893d3137fa2300ab612cb06a3fc316675b712d531cb4d36c9",
+        "candidate-laptop-four-split-first-hand.png": "a3ff1e7f38831a0c2dd3241b7537dff1a29edcf978ed6ace45216a2bb4a6325a",
+        "candidate-laptop-four-split-last-hand.png": "747c1a2d7473f5dd04b0318784e33a088335a4d4593b6dce69eb5e45c07de9b0",
+        "candidate-laptop-held-result-3.png": "20fa0893036fe9784bfb5f2a5524d99003e2c4b59ab4eca12b209d1c1674451b",
+        "candidate-laptop-game-table-floor-occupied.png": "41b09c4bc8420442e4e30ac46d0766b4ed6308d849bd166b9433adc42a3ae9f9",
+        "candidate-laptop-game-table-high-occupied.png": "af60bea755ffe56b762afe92a85d70b7023a5dedd273cd4b1a97001842aef233",
+        "candidate-laptop-game-table-custom-occupied.png": "283ffe72b0cab9df774b5046121b3007f1115e8bb27053e188007e4489450a43",
+        "candidate-laptop-large-bank-all-spots.png": "68bdc16be37ccce0bfdae9010777c423a3f6e831b1e7511ea5f1e344b2290390",
+        "candidate-laptop-large-side-payouts.png": "2c0ffd675458abe1284ca35a359dbf329d6976e951b992f6d1aaa5c2ecf51a9e",
+        "candidate-laptop-large-side-payouts-split.png": "19047fe4bdbeef1894358124ce600549c4f93ce4e1396c67781368fc06e59ee9",
+        "candidate-laptop-held-result-4.png": "a617067bf109f4f29c3d0197bfa4739201522db1a96551c118b0b3569a0c3b66",
+        "candidate-laptop-five-players-betting.png": "316d4b8d7ac00ea835ba15c5bc149d262cde222812645bf0565fc297b8b5c2cc",
+        "candidate-laptop-five-players-active.png": "619ed88f978bc19627cf480570ebc253719461c492737222fc8ea50e32c05b29",
+        "candidate-laptop-five-players-long-hand.png": "ad041bd067008d58cd9c33fc1699dba4f0198d473e0c5b8f16a1b3ad456270ea",
+        "candidate-laptop-held-result-5.png": "58960337c9b0e5b1d32709b9f502d2ea5ffe7f19c554971a13b5da940ad63166"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-phone",
+      "artifact_id": 16721974181,
+      "zip_sha256": "596e151b77bf30d02b756f2c8288210f742e94710c0fc3f03fc6e25be520a659",
+      "artifact_expires_at": "2026-12-21T06:17:56Z",
+      "profile": "phone",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 125,
+      "image_count": 49,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "noir",
+          "name": "High Roller Noir"
+        },
+        {
+          "key": "aurora",
+          "name": "Neon Mirage"
+        },
+        {
+          "key": "emerald",
+          "name": "Midnight Emerald"
+        },
+        {
+          "key": "winter",
+          "name": "Winter Luxe"
+        },
+        {
+          "key": "ember",
+          "name": "Velvet Inferno"
+        },
+        {
+          "key": "ocean",
+          "name": "Ocean After Dark"
+        },
+        {
+          "key": "private",
+          "name": "The Private Club"
+        },
+        {
+          "key": "marble",
+          "name": "Imperial Gallery"
+        },
+        {
+          "key": "eclipse",
+          "name": "Total Eclipse"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-phone-classic-betting.png": "08b96fadae9a72e45884b5236eda758bd1765a979f8f31298d27490d9a2f55fd",
+        "candidate-phone-royal-betting.png": "8e188a67990f97a630755cdd1f83a8dbf174068dbfab1e010763f25dd24ebf76",
+        "candidate-phone-noir-betting.png": "ad7c4a49b37c1162324379394d8ccf83ac2b03d34975bea0ccbe0c05f2d0fc3d",
+        "candidate-phone-aurora-betting.png": "ee7ee442a392741302719f0c981b38e371d21e917bee01657d73ba380688b5ee",
+        "candidate-phone-emerald-betting.png": "2e8612832d6f310bf3413c95ab4ffd8b1d970496f20b5774eccbe49b0feafe8c",
+        "candidate-phone-winter-betting.png": "d99a31cc043b4334b808862909eb80d52e986f0dcd23f1a3ca33e2e537cc47a4",
+        "candidate-phone-ember-betting.png": "edeacd1207f948b66722eb7c3c63634b1356eda1a438cdf924c0c139e283438c",
+        "candidate-phone-ocean-betting.png": "0e700947e174baebbe45f4364ba841ffd40297aeee364230af203572050f457f",
+        "candidate-phone-private-betting.png": "331c936ed2f1393f536736840600f3b13dc491cf4853a43a1a87aa6bb40540cb",
+        "candidate-phone-marble-betting.png": "dab6fa4ed99dc250a5a38b27804bda30dec383bedbdd5293777ace561229b79b",
+        "candidate-phone-eclipse-betting.png": "76e6e5482e066a2b96ae5859a1642933008edd254f5229bcec4f8a3ca2047b24",
+        "candidate-phone-christmas-betting.png": "51da6e3cfa71988144eaf8f78b58b5204023f771f8ee01d13395401b0bf6fd47",
+        "candidate-phone-native-first-hand-badge.png": "06c041ead1939ca3215084fa773c262731d21ff60b4a6394be073f64c6d8edf5",
+        "candidate-phone-classic-active.png": "805696f6f111c8f194989cb34f7eb1ea0c5527c542ba536c736143d1a0d36882",
+        "candidate-phone-royal-active.png": "9b8e9f20a1d84e58be9b984e12590f4bcb5ede9d700bdb3d7943d83bf92249ce",
+        "candidate-phone-noir-active.png": "403a5f1e638808caae99aa4ba28528ce68d23b4b58af402eeded8793206da83c",
+        "candidate-phone-aurora-active.png": "89137a8514c181fba084c89f1702966807dde62ffc4d894cfc9ea394b5075e5e",
+        "candidate-phone-emerald-active.png": "09af7ee392668b23843c1b93c0f4fff595cc1c48bcf3ed93eaede29bf304c933",
+        "candidate-phone-winter-active.png": "5378221a0eaaaa73c96646b5cdb791e3c6f00fb0ceb6ed959b00367dc1efbf28",
+        "candidate-phone-ember-active.png": "20e26574958d6b75e7ea166ee5f379b891f51289f225db089328a6a8a4dd3390",
+        "candidate-phone-ocean-active.png": "effe1574d912e65700f9027407e2e2088ed8502da10d8df45d4faf2f31ee6cd7",
+        "candidate-phone-private-active.png": "8cbe690a65bf43af54257583d9c797e07bd79488314b959e98cccf75562d1736",
+        "candidate-phone-marble-active.png": "85878a6ba716c515f9c82e9842ef0cdc429cc0040e4eda4f14a78427bd0d3b1a",
+        "candidate-phone-eclipse-active.png": "888a952ce4e0f493b0e4247b7959bcd5ef29076780eceb7bacbf0b9298d22dab",
+        "candidate-phone-christmas-active.png": "70aae544a0387f72872cbda0d8434589fa3738edd2c65b9808dabeb7b8eb3d65",
+        "candidate-phone-active-landscape.png": "42f46c6f2f7fca9ab9533cfcf0ddcb8f1f0fe739b1bc85bc309efae6f8cb844e",
+        "candidate-phone-active-returned-portrait.png": "70aae544a0387f72872cbda0d8434589fa3738edd2c65b9808dabeb7b8eb3d65",
+        "candidate-phone-active-sideways.png": "d7a19b83d068f0f9753952ca0e8a1b07c0881565c6c7f428d9d799118de033b5",
+        "candidate-phone-active-sideways-restored.png": "70aae544a0387f72872cbda0d8434589fa3738edd2c65b9808dabeb7b8eb3d65",
+        "candidate-phone-split-first-hand.png": "f935bf5f1846accbab35e598bb474a528658c9e6665d19d17e04264878e05151",
+        "candidate-phone-split-both-hands.png": "38d17cbd35bccfad22be1a724b55c33e9a154a7ed18e63b03eb68abb1d3a257b",
+        "candidate-phone-held-result-1.png": "541815dead625b67066774d17d1a0646c0207a445ff16831c04fd3150132ae41",
+        "candidate-phone-split-settled.png": "68ae3ad5125954903f2bcae50c7d7eddb34241113cce46410a27841692ea2a12",
+        "candidate-phone-eight-card-hand.png": "32c68f4adfd964c0620459e39e4888f9e4fda785624aab371ec1ecfd6dc4f3e3",
+        "candidate-phone-held-result-2.png": "193366e6b4ab6644cb44e11e5ece32bdd0f15b054185da0185713fae58948978",
+        "candidate-phone-four-split-first-hand.png": "320dece62cd528e4a3a41980f76a59a52e5b4244d2677789148e7b5f19b012e4",
+        "candidate-phone-four-split-last-hand.png": "3450fb26faeeb6bc1f6171299726356e2ad2c95761b0197772ac0be3ae10659c",
+        "candidate-phone-held-result-3.png": "76f24c568a69fe031b2567db20a919c48a514f8a58b43c547ae460e0f3697f17",
+        "candidate-phone-game-table-floor-occupied.png": "1588b838199b68405399a30cffd498ed0a66b8a4af8f6e33cb76f24acfad430b",
+        "candidate-phone-game-table-high-occupied.png": "0836adc2e99a449bbf344a7a668313cea4430316a40effb7590c8eee4e01c56d",
+        "candidate-phone-game-table-custom-occupied.png": "98e5832ebeb83c6d9270a3f2c466391ce5b98d3c8998a7eafc45a9be60900919",
+        "candidate-phone-large-bank-all-spots.png": "5b7254552c63995f3f4e645c9590ca3692177d838ff9dc336262e1cc9d5d97ed",
+        "candidate-phone-large-side-payouts.png": "a7f5e3d26968adc8588af6ffd15d4265626c1784348308182791f8237b18ef0c",
+        "candidate-phone-large-side-payouts-split.png": "623e6c1c9ff88e7ea6d5cc56511fe04473a6e74a228c29c905d8d526de4a3dc3",
+        "candidate-phone-held-result-4.png": "7ec66e09f924dba231214500f71e3796bd5d40f1b36c1211770af2d97045f306",
+        "candidate-phone-five-players-betting.png": "e4b7d6982efb518432152ce4d9393c8ae117abe3283518f0e6db7d034ac24bd4",
+        "candidate-phone-five-players-active.png": "051c951423ac6218ced114d72b39aaa55a535ec280af56586df5be5324af7ba9",
+        "candidate-phone-five-players-long-hand.png": "ae7d036e8fa4d2270efd26f9c24fbd1366a9447471637925a7b1f4094ee4a330",
+        "candidate-phone-held-result-5.png": "8c3d30d6349e95ff79603411b960eb4c7a44ef592f1a6473cbfee93db74978fb"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-phone-safe",
+      "artifact_id": 16722379052,
+      "zip_sha256": "a364df6f7a6393a3f9c900aaf1473212020e35337c8c9897809bbc681a172018",
+      "artifact_expires_at": "2026-12-21T06:17:29Z",
+      "profile": "phone-safe",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "dpr": 2,
+        "insets": [
+          47,
+          0,
+          34,
+          0
+        ]
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 99,
+      "image_count": 27,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-phone-safe-classic-betting.png": "06ba381bc13a6c0b7efd614ddf0f1e98cc0fbfa402f0548951bb15bd523e83c2",
+        "candidate-phone-safe-royal-betting.png": "a5f06458b43935d21d528b7c20128819351ed58993a3dd59d00463f8e55a8a53",
+        "candidate-phone-safe-christmas-betting.png": "6cc3ea0bff8721488b70479b8ffc88048cdd6c1e56d7cc671f48af4f122703b3",
+        "candidate-phone-safe-native-first-hand-badge.png": "0b226b28f7832c9850067362e52dbef9fc16487bbbbf93ef28f91c23c87d360c",
+        "candidate-phone-safe-classic-active.png": "ad2e27b9ec030f950c3185b8ae218df22e3c6710c54fc592255672f28748edf0",
+        "candidate-phone-safe-royal-active.png": "5372cac20f7eb014aa62c7353c0c664d85922fd3e0284a1812b51a45707b78f2",
+        "candidate-phone-safe-christmas-active.png": "9c1dfe5e1ac5b80e1be9208f947154b11a15b87d5817caa63b352207bb887f4d",
+        "candidate-phone-safe-split-first-hand.png": "bacf66f84703354428bfb14fb9294d974b8ea4712a370fbcd7b4b7b79535ea85",
+        "candidate-phone-safe-split-both-hands.png": "4338749aa6547676be98a9140e1404ebde873211ec25f76f870309341d1d2865",
+        "candidate-phone-safe-held-result-1.png": "db5141c660af5d720508f7ddaac9a84b15ee4c3cdfbc4bbb77c50cc4f34d94f8",
+        "candidate-phone-safe-split-settled.png": "bf07c85a8be12786698ef103ce949bca12e7ac8deb0b7a40aecaf57156dd7d70",
+        "candidate-phone-safe-eight-card-hand.png": "d5dbecf541766c8f183fd09f905efebd3bd5b7967c18b62947311e12805fd1a1",
+        "candidate-phone-safe-held-result-2.png": "3893422a330c58b95c6c30dba54b4fc2a4fb7d2ffd086d5b215dceb8cffdb6d1",
+        "candidate-phone-safe-four-split-first-hand.png": "ffa6ece490c12022571d111f839390180a56160f44cfc2f5ff787928b71f3922",
+        "candidate-phone-safe-four-split-last-hand.png": "5c5f8ee7633c67fa9f999561be27ef613a8443ccbcb380a02a7151a25b99b24c",
+        "candidate-phone-safe-held-result-3.png": "6572d17b9acdcc74aeb37de391148f22a69b06a006988e179214c59c2719c027",
+        "candidate-phone-safe-game-table-floor-occupied.png": "4c2e40418c8747d7c20ca70fa9cf9e464276db75a0de778218249e168e50adc2",
+        "candidate-phone-safe-game-table-high-occupied.png": "c6614b2f1a36e9c4bdc883d41293bb01a4201cdb51c6a6f84d21e8f46a955d83",
+        "candidate-phone-safe-game-table-custom-occupied.png": "3e17d6cd3ca2303fd8212c6ff6821f17d61791e88f2dac60c4314982390a8e82",
+        "candidate-phone-safe-large-bank-all-spots.png": "71c0c84572e6d750b979e523ce0389d131431c720dcda80a77caf5a61a451e57",
+        "candidate-phone-safe-large-side-payouts.png": "e60d9cf232aa095e61bf186fd862407ba368015005c7945c743109b2a904ec65",
+        "candidate-phone-safe-large-side-payouts-split.png": "4ac76b278bf9ab50c9cf61b4745d216d4b04dd9f618f8b9155b1a994511eb0e4",
+        "candidate-phone-safe-held-result-4.png": "e41f193ac412c5353eeb360ce0354a1c94341d8aab701e54cf3790d7fec92307",
+        "candidate-phone-safe-five-players-betting.png": "545df585d254012cf120ebb30b78b808be9e62ea641f442affac398ddffa955f",
+        "candidate-phone-safe-five-players-active.png": "6834585aa622d6c0789e1b3c719bf738e970597fac9856f65167724cc2958e89",
+        "candidate-phone-safe-five-players-long-hand.png": "9799e84763e0c477a317be95b2b0fc80bd49e34c972dc6684952722c59c9610f",
+        "candidate-phone-safe-held-result-5.png": "070438b93fe9cb86937292140f57fffae0773a99e3acd6ea5fa01ea97fb55918"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-short-phone",
+      "artifact_id": 16721619755,
+      "zip_sha256": "201f58e55c1e665d63b49e3bef975ac76f3f783668587816b10f30b9e8600f73",
+      "artifact_expires_at": "2026-12-21T06:17:22Z",
+      "profile": "short-phone",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 667,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 99,
+      "image_count": 27,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-short-phone-classic-betting.png": "79ec09d5ab2d2a4243d83a5762aa7d397177bec4831829c49cdc6c3314cbc51b",
+        "candidate-short-phone-royal-betting.png": "c413867ddbc3c8ba8c39a685c5bad7cfc42260846e1c27a1b1af83ca16dc6065",
+        "candidate-short-phone-christmas-betting.png": "074ff43fb844ea69e334a3b3e66e3a2852bf55058ac6350518cf3339be309a5d",
+        "candidate-short-phone-native-first-hand-badge.png": "5bdaa7a01d0004acb5dc6ef5f333c72b16f6dbeb1120c2bcbea5eba1c16cbebc",
+        "candidate-short-phone-classic-active.png": "3937d79c7e9013c0ec68f5f7c3db3b67b1587e8dceaf7261e1618b12ae105ad9",
+        "candidate-short-phone-royal-active.png": "0c4827d8aefa25d67417130badfef4af49df78f6cb5fe7bd8cbcb6ad6812235a",
+        "candidate-short-phone-christmas-active.png": "001b73d467656b77c479b6a364bc467cc3b83cba4b796c4c384f0f15b1fb5bef",
+        "candidate-short-phone-split-first-hand.png": "42ba5c84364c47e8500c228631b63c64e26e686a7b9b8fa40cfcc736336a28e8",
+        "candidate-short-phone-split-both-hands.png": "28d77aafcea53542fba713d0492dd80a19dc3f18a03197f9e3d181cdb6c8c5a4",
+        "candidate-short-phone-held-result-1.png": "2acb9917c641c18d1ed61dfc45c6714831b0d6c85c8e7d013b1b5984ffeaf097",
+        "candidate-short-phone-split-settled.png": "ee7e72ca2ee499682c3b9007831897c285e0f7e878f368d252c199220cc8ae6e",
+        "candidate-short-phone-eight-card-hand.png": "975ab88b6c1683bf7d27e96a7fc55aa044bc962f49b80aacf82b8c6bf01fe65f",
+        "candidate-short-phone-held-result-2.png": "efde073e074868ae2bd885154abf6ab810730e986ab4a8663fde0112b0e7fba4",
+        "candidate-short-phone-four-split-first-hand.png": "254e90ad01deae64a0ec5a0bfd968e6fe8db50cacda5f846de3fe764cf74a7a1",
+        "candidate-short-phone-four-split-last-hand.png": "3f5dc645e6a9928c91e19e61366d73f4a746d5f7f5471a0393fef9a4991c97f3",
+        "candidate-short-phone-held-result-3.png": "a0f6a46e02a8bf14e01542248a2c98ff6ce9d2f56f8ca28e4a04540098a6f740",
+        "candidate-short-phone-game-table-floor-occupied.png": "593887ea4fbf3b5efd3f5fab0f498cf4c6d79d1612324f2b34ac960b59919d13",
+        "candidate-short-phone-game-table-high-occupied.png": "f6e9c94baa90603cf77fe1e2eede65410345f6eb16c7a1c23c1a0e5c1eb5702b",
+        "candidate-short-phone-game-table-custom-occupied.png": "4a079148850988a1764e4df7df7b1042452af4800cf01a7bdf78444b9b9fc7fa",
+        "candidate-short-phone-large-bank-all-spots.png": "3f1ffb81f5bfbd93e07c57b6f415aa79d4dfb0ec2bc9a632f11a2fecdb239cd6",
+        "candidate-short-phone-large-side-payouts.png": "9dbda0f14dec2111a108e2e659e1b9efc0271f33005d86f2b505c2b56c9aa2f3",
+        "candidate-short-phone-large-side-payouts-split.png": "645327967e162795ff7fd8d607e8d633fbea30beac79ba7348f0563939a104e1",
+        "candidate-short-phone-held-result-4.png": "e6e8e1fe5cf20a24f82156bb886df7a18ead34284751fdd4b12611c918c6221b",
+        "candidate-short-phone-five-players-betting.png": "add884442ff3fbc4663fa1b2f5db2725f2a9e613d0f66db63991223a433279d7",
+        "candidate-short-phone-five-players-active.png": "e8b06317f467186eed1d2dce2db446fbafcbae2219a11d4ea9b4dae0de72d94d",
+        "candidate-short-phone-five-players-long-hand.png": "f0351a6ef53a174f4e577065d23b69d608610de329cc6507706f60d7209ae501",
+        "candidate-short-phone-held-result-5.png": "652a9bcfc7237fa8eb839817d9b899e6a2bcf737cef9e496b6ba43035fec2cfe"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-small-landscape",
+      "artifact_id": 16722782037,
+      "zip_sha256": "b638639a53f0fbd84c99a4297c26bcfbd2ce54a49deac0ece147ddbeda0f0ccd",
+      "artifact_expires_at": "2026-12-21T06:17:38Z",
+      "profile": "small-landscape",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 568,
+        "height": 320,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 119,
+      "image_count": 31,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-small-landscape-classic-betting.png": "f0ed0bd92d95916cff794f5ed0637e25581f32ff9fdf253f34753aaf1bd03fb6",
+        "candidate-small-landscape-royal-betting.png": "79637a781ab8b6a3b14ce3e20bdec161f46b6b91391237ddfb15369b8219f1e3",
+        "candidate-small-landscape-christmas-betting.png": "992723c4b198c08ae4ffd37794e9b14201a128f99e1dad508efb7ee09ca9a8e2",
+        "candidate-small-landscape-native-first-hand-badge.png": "2c802a1722567df796a49e4566d9ff759df876b024805aca410d1e886164b1ed",
+        "candidate-small-landscape-classic-active.png": "49e539f37abf43263ccfc472b71b31274bd90e7dcd07803a9f1814fd9b56cfe1",
+        "candidate-small-landscape-royal-active.png": "e7deb72219177f14f0a04eeb441c20913a4679c16130d456649a7c44a2880c1f",
+        "candidate-small-landscape-christmas-active.png": "33e39a6ebc464ab3f505266d9df210cc7e79750c28802cf648467e54f4e4966b",
+        "candidate-small-landscape-split-first-hand.png": "00b62af09d795fcf0bf15a076f463e2ea239089d0b73316192bba8e216793aa5",
+        "candidate-small-landscape-split-both-hands.png": "001e0b6636a22a5b5a7d896f1026d8d6bff4d1c638e7469a08d13184d3637f15",
+        "candidate-small-landscape-held-result-1.png": "676de5fc87a237520b782b3665ac221b8db01ec93fa9b8c638382875b6bfbab8",
+        "candidate-small-landscape-split-settled.png": "89a951a8db3c61adbcf8b47dedac8c721d721be328da19fa25ae364cf60c8816",
+        "candidate-small-landscape-eight-card-hand.png": "20d2135281d2146bd7600b2c9cfafde4ac4c4ec6406dc0581733055e1d9b09ef",
+        "candidate-small-landscape-held-result-2.png": "b9075dd8f0738577017b50753ea466444fd3cab869b294b66ede3894b95b5fd7",
+        "candidate-small-landscape-four-split-first-hand.png": "68f9fa5ead181b1c4f93d45c4403202b0a8822b3ce8c1764198932952d44bf5d",
+        "candidate-small-landscape-four-split-last-hand.png": "7d64b223bf870965ad5b6322b8339f973d9048e849810b06e2d266cc3c63f4b3",
+        "candidate-small-landscape-held-result-3.png": "e3297509c8d11c436fb8bd0adf42a177808f4be35cfd42d1e1e0d13abf520eeb",
+        "candidate-small-landscape-game-table-floor-occupied.png": "781275d9b256c6abc50692170aeb3b3f98bf6e968b556c965d84dba9756fa119",
+        "candidate-small-landscape-game-table-high-occupied.png": "4538e6764deed871c980ff91b294fdb2594f7924ac3ad80ae683d75a4ba62d55",
+        "candidate-small-landscape-game-table-custom-occupied.png": "eea001181dd95dfa6c0b0c7cfed8b3661923f18966b2e75d7c0b8c788332958c",
+        "candidate-small-landscape-large-bank-all-spots.png": "ce2eeb783a225983589f9b9141e47bfcadd9b336fa9901dec2b9e7335f56f196",
+        "candidate-small-landscape-large-side-payouts.png": "765ceb015b9cc6e20c91541d4d7749e89bbe06a92e538d8eab20a889b5177d28",
+        "candidate-small-landscape-large-side-payouts-split.png": "10b7b58e98fd7ce64a5599c51a465e85570a0598ca0eb6a48559b02da3aba3a5",
+        "candidate-small-landscape-held-result-4.png": "0fcd61446b325b254317b5422da81cc96c8d72d2fb88a721fb8c96cff5528e20",
+        "candidate-small-landscape-five-players-betting.png": "250cc318685d3336eb63f951b695ba8613dd1d72225e0c800923293292e85bb1",
+        "candidate-small-landscape-five-players-active.png": "7cdab463233b55d2c3819634582adffd72c62cc6c1ae437cf111cf3283a22339",
+        "candidate-small-landscape-five-players-long-hand.png": "25661ccbe623cd9750313319243426bfe2afffe4df5462dd7261eb0758264886",
+        "candidate-small-landscape-held-result-5.png": "ec51f5273dff4d95a3dbd9aa6f53f9d18d4d95ae34e5f77de4708e9391cdaf52",
+        "candidate-small-landscape-five-players-side-stakes-occupied.png": "07b733d9b689cebcccaa791e66bc8cfe7cc6b63793d3ca986f784ad8ef4005ac",
+        "candidate-small-landscape-five-players-side-stakes-active.png": "47805a303a25d55a4052de49ef8d25e09c181214e1e5e125cedc5b6e3dec8c7d",
+        "candidate-small-landscape-five-players-side-stakes-long-hand.png": "2fc6259631b531522650355b90df2864c0c551c792618b169365c1800a7f5cb8",
+        "candidate-small-landscape-five-players-side-stakes-result.png": "071271878cb10181e559d9bda21f48b96f5bbfbd934104c6e5c4b2033760af8e"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-small-phone",
+      "artifact_id": 16722232995,
+      "zip_sha256": "e6761b3795216587dd306d09cbf7905d6f2c912e9aa9ce770ba78011fe92b014",
+      "artifact_expires_at": "2026-12-21T06:17:31Z",
+      "profile": "small-phone",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 568,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 119,
+      "image_count": 31,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-small-phone-classic-betting.png": "32719f430646605c2a2dd93bc319df9fafdbd835c13447407d7102791e71c41c",
+        "candidate-small-phone-royal-betting.png": "c6340a651e6d30cd10972d016004799e82f2cd68beb57d4cf6d174c136b576a4",
+        "candidate-small-phone-christmas-betting.png": "5813353fe33ef8151987e6b2cb5b9429c921d0e00d929067a6a712ef0316507a",
+        "candidate-small-phone-native-first-hand-badge.png": "11fd8c29852def11e01af0fa2bb2dc93f9be576e7488e2ce8f407cc97fa628dc",
+        "candidate-small-phone-classic-active.png": "5db8ea9b60b2dbe9239c57fd425efeb6315d100bf5bf4237c7ed33746c18aacb",
+        "candidate-small-phone-royal-active.png": "69427f62d6d353ebbb08537ff3878aae7e5b3130f70614bab3caea121b74889a",
+        "candidate-small-phone-christmas-active.png": "c35f4093ae750582b53453a611960cee0834708e80fc9871e1094ee6b5c92e7f",
+        "candidate-small-phone-split-first-hand.png": "e812b585c95a5790841642ca3b75fae125efa7443d087b256ae4c14e2e816c1c",
+        "candidate-small-phone-split-both-hands.png": "85e60551bdaa4fdd076733d8fa8cf2202a3f34b085c9a87e52012b93bce3fc0e",
+        "candidate-small-phone-held-result-1.png": "e56171bae9d10654f923c331fee197c40ef3c221500d6c62aa993372b63c9b66",
+        "candidate-small-phone-split-settled.png": "d079bde4f9bd43984b410fe9944d758371a7f3bfa376c0d5c70d9bdba7a777c4",
+        "candidate-small-phone-eight-card-hand.png": "cba092d824e044bd9d063ecd4aee65254f3b43bdc524fd1f93be45c73f41cf67",
+        "candidate-small-phone-held-result-2.png": "8282d9e824056a8d066a73f87cac4ed0485f8eb03acb0033931a0c5d578fc2ee",
+        "candidate-small-phone-four-split-first-hand.png": "95b386527b1fcdbfffa1d5b7dd9ba99acae6455b304e664a757aa4e7f11c3f7a",
+        "candidate-small-phone-four-split-last-hand.png": "e61622af7f46c9e590b4fd24ac4e538015c2e10f0cbc76ce15f0f83a23c8ea23",
+        "candidate-small-phone-held-result-3.png": "f04f29cb220a9097927830aa19b750f7e35fc204a8c3591f3439a66064c4685f",
+        "candidate-small-phone-game-table-floor-occupied.png": "1ea15b6c057a0c4891a6137238e8b74d6828c5a96ba6e218b5d63d478f431aca",
+        "candidate-small-phone-game-table-high-occupied.png": "240c4e021742441239dab4beaa9aa8e9e2acdeed4db1c759574154eabafc82c8",
+        "candidate-small-phone-game-table-custom-occupied.png": "c6bcaf90cc4ff80fa195f7ba58f4865979d6d9274caf1b8fa1a8789c1e54a249",
+        "candidate-small-phone-large-bank-all-spots.png": "22027fcd83d625d0153d50e994793d82e12ccee3eecb88c4feb2600cacdb236c",
+        "candidate-small-phone-large-side-payouts.png": "84e1eb5f28efa8d502457ce686bb5024991405856ca8dcabf41336adb74234f3",
+        "candidate-small-phone-large-side-payouts-split.png": "59740d50c42f4cc041f058201c90eab9af70f68b1f0312084bc24aeba42c7a9c",
+        "candidate-small-phone-held-result-4.png": "9399c74eb6b5d62e485df8ff6b157df7076791e30f411210ea9e106254859529",
+        "candidate-small-phone-five-players-betting.png": "fa959f60226d9a59703ea4b5cdbfa3e39178c956daa6f23acb822b9d6861137e",
+        "candidate-small-phone-five-players-active.png": "9657c9355504eec32e6e1a2d72ac69be5e55c37346aac6e9dacc4dcb3e7e1128",
+        "candidate-small-phone-five-players-long-hand.png": "6a0679a1ef43beabea6fedcec6246339e4089860ab2936bba0dcff8d488f9deb",
+        "candidate-small-phone-held-result-5.png": "7b9667b74a9572474ef7b71c79b8f22032529626e0caffda3f9922b8417177a5",
+        "candidate-small-phone-five-players-side-stakes-occupied.png": "f55c9d62d5545ceabc07a80f9f90a8134c909bb2f0b5d2bd1554e40d74e33713",
+        "candidate-small-phone-five-players-side-stakes-active.png": "0944ebd1c99eaf0ac24711090e35f00c5c6cdcb26d17d2a031eadd1962089d60",
+        "candidate-small-phone-five-players-side-stakes-long-hand.png": "b30457dcda3ad121f196c6a8c7d47bcf0a63281a43b1120e824a22799b44ec31",
+        "candidate-small-phone-five-players-side-stakes-result.png": "bb25a77f95e73d16bd24bf1320ab7fb40b0f893354dc35d170303a6223ed0d6a"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-tablet",
+      "artifact_id": 16722244528,
+      "zip_sha256": "9ead545bcbf44fd5b3037ea2f3da7d30b12298b045fb48930a2c1cbe9ad478b8",
+      "artifact_expires_at": "2026-12-21T06:17:36Z",
+      "profile": "tablet",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 99,
+      "image_count": 27,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-tablet-classic-betting.png": "a8fa4bc84cd908485841046cf84d9989f8f56656f848c864db65c6db5572a635",
+        "candidate-tablet-royal-betting.png": "a584cba9955b3c4ab73b227849557915d25802186a4f70a0b4572613e3adf351",
+        "candidate-tablet-christmas-betting.png": "dc932f1ddf983d4283dd0ac3b66a1846419cf497498d326ee622fcbc6d9e16a2",
+        "candidate-tablet-native-first-hand-badge.png": "19ac826270f9b8652d71c5f443dc056f3e8df569474809a1c6a1f4a4b9a659e3",
+        "candidate-tablet-classic-active.png": "c64cd143127ea0fe65b4188e1749f5a329d85f626546b96b15ad8cbb0b4a0cf9",
+        "candidate-tablet-royal-active.png": "8ba6a4837e982565a3493462bd0bc52931d8c080598de7e47e3a6a8c2a8c917e",
+        "candidate-tablet-christmas-active.png": "eab78799991a7f321cf22eb3ff20eab144c2b102adcbe1f50d56bb59c06402c1",
+        "candidate-tablet-split-first-hand.png": "7e97501b94a0b8ef0a57f1a1cff4b2a387dd00522b370a8a2b4b0244277d1cfb",
+        "candidate-tablet-split-both-hands.png": "aea3633552c01bc7ff8692f3c581836e622484f1cec1e2f9d4756dad97201085",
+        "candidate-tablet-held-result-1.png": "f742b115350e9eb8306d0ffb669d41c9538dc94b7e333139ca0f3db0e7a7022f",
+        "candidate-tablet-split-settled.png": "566cfdbf9b04e6e8f16511797ac00402dcc7ef058169d69515f214e8d5fb1c0c",
+        "candidate-tablet-eight-card-hand.png": "20cce45413f06762e9f05d65b43fcb262f5a86e017969062425b0fec305d67a9",
+        "candidate-tablet-held-result-2.png": "c8721a77c211253ffbd24376176d48df6e5ab4bde774019d6fbe9330721de078",
+        "candidate-tablet-four-split-first-hand.png": "674efaeb8de2b7c7cf4f59fc742eaa65bfe192ae7e1203130c938b7708b0bd47",
+        "candidate-tablet-four-split-last-hand.png": "2fa53e73c86726641cf12dcd0180c9a9fe71534d16a9ed254b3000f4c50f9a8f",
+        "candidate-tablet-held-result-3.png": "75abaf09f7cf39c02d062216c93f55d30f91509fc26fd2edea41449d39f1db3c",
+        "candidate-tablet-game-table-floor-occupied.png": "90e497ba3495b4f30915026a973721307d7db67f75c9859a544d5d73b80b9b5e",
+        "candidate-tablet-game-table-high-occupied.png": "25bb45ecb6a0d50dfc9b257bacf48b783374060a41eb4a2cb287b667a142131f",
+        "candidate-tablet-game-table-custom-occupied.png": "a1a9ded449f501060e077020ce9f71918af0f9b02c93d81ddf2f8ceefe71f934",
+        "candidate-tablet-large-bank-all-spots.png": "b5c40624f27dfc6bd351e9262af015f42341dc70d3556eeb60df098600b0f2e1",
+        "candidate-tablet-large-side-payouts.png": "fac259e0d9b165bb895663b9ce744e9695ff768285a370aa91cbf50e20591c8b",
+        "candidate-tablet-large-side-payouts-split.png": "7df0e7a29650c1def7747c64c2eab5a40019957d7d9521051436746213b51258",
+        "candidate-tablet-held-result-4.png": "0cd6b4fb4556e88d86a5e2bbea7d72a856670fb22a8eb9f6c3ca4df206910633",
+        "candidate-tablet-five-players-betting.png": "da2d02ef4aea04d8a615ac94de1ca0b703be74f56f9bc774dd48fbd895fbb785",
+        "candidate-tablet-five-players-active.png": "b08686a4407f61c574e78314ffbcbde8c6c9125cfd97c32d8b471117f81da8d5",
+        "candidate-tablet-five-players-long-hand.png": "62072352e15521ccadd257378bf68427102d8531ae4e2f86ea252ad8c03502fe",
+        "candidate-tablet-held-result-5.png": "d405cec993215beb16510c28f44ed5f8552ce4239d82ad0788887b34982cbd92"
+      }
+    },
+    {
+      "artifact_name": "table-2d-chromium-wide",
+      "artifact_id": 16722303173,
+      "zip_sha256": "8d490cb212914e17541b499a077a1d37257758987f6eeae43e6d03b762293584",
+      "artifact_expires_at": "2026-12-21T06:17:38Z",
+      "profile": "wide",
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "mobile": false,
+        "dpr": 1
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 104,
+      "image_count": 29,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-wide-home.png": "16273a629bab2dd5f25dd1b34402fc04c9613e0e0b163373c07251b9e2173874",
+        "candidate-wide-training.png": "308478040f31990c294a5773e0a34c21d1b1b3da4828ae5aad311c7b3e43738b",
+        "candidate-wide-classic-betting.png": "013f68b91140c8cca4fb05d56b6a6d0aecbde14b55aa0a8471cb43f2026c981b",
+        "candidate-wide-royal-betting.png": "9c520b45fb5ab86032bb1568c8d75a3e8c88506609d562abd3cd3326499a5da8",
+        "candidate-wide-christmas-betting.png": "22066443e66deb10dd08764855511857407b884c6943dd6121449187ac3263a2",
+        "candidate-wide-native-first-hand-badge.png": "5906a54e003967ea4d9d8c6aa503e493ce0e7c664253835c63c4a68cb66b2469",
+        "candidate-wide-classic-active.png": "cba542b2cd02cdb1984a07f7bf6245e3cf18eefbf5676e8bd170ebc33cc132ca",
+        "candidate-wide-royal-active.png": "93645095481d01c33c49ddd45225d4c3ab01fa680b80bac2ab3837fe4921168b",
+        "candidate-wide-christmas-active.png": "ef0fb7e951b51332db5ce8fa5f78122efc7dabddeee35cc837f906223929114b",
+        "candidate-wide-split-first-hand.png": "05df0da702eedda8495903fce171c9fc2d461855305b90fdcb26f34094904a1c",
+        "candidate-wide-split-both-hands.png": "6ee862a4d7f2de5fd70d72a9f87f42a2a837bcb6121f61dee8fd551a2845d7ac",
+        "candidate-wide-held-result-1.png": "7cbc6a43c1358ad35e7d6bd636fb0b92b2195766a0a35bfa457d948a0db7103b",
+        "candidate-wide-split-settled.png": "88882e72a5f8de1b197aea9cf8c1b9bf86addd885cb22fbaa0d009d6ef170bbf",
+        "candidate-wide-eight-card-hand.png": "f088374874eb70ec5b9694e4ad2b0ca99e714c5d152d9a0bcc2914676169af35",
+        "candidate-wide-held-result-2.png": "4fca0b99fc32a2db80f7227e98f16a15f64e6de4d6d3160de88df3be039d4a8e",
+        "candidate-wide-four-split-first-hand.png": "bb765609cfa921aa4102a69ca9b68fcc2775ac04eeecbacd938183f0330423d7",
+        "candidate-wide-four-split-last-hand.png": "bf74251f49e98c468f698b6b7d53e3847c2942e5d9221b082ebe46218e46d03e",
+        "candidate-wide-held-result-3.png": "df44ab119ce60b6ef66a4c6aab21dc0116d363f58aa50f2990e0a024b4ec1d5e",
+        "candidate-wide-game-table-floor-occupied.png": "35401a7e5d61bcebfa91dc1f2fa2eea4d3314fd7ee1117b12d4b9badc49ed64f",
+        "candidate-wide-game-table-high-occupied.png": "dcd2c23ea1bd3d8bb6531cdd270a61688f9828f5ec69ae6b3a2940142e1975f2",
+        "candidate-wide-game-table-custom-occupied.png": "bc5c1c16b30e8ce1a5a6f26a3d655d1ac2bc6fde4e144e5fc8849255f6277650",
+        "candidate-wide-large-bank-all-spots.png": "3fde93388c11e798f786d6b991bae72bf18388696ed3648b29fac5b44516ca44",
+        "candidate-wide-large-side-payouts.png": "02290a92d0378b31ef9fc751142c4e16913907980718c4c5500523fb5e6ac8d9",
+        "candidate-wide-large-side-payouts-split.png": "5a7475a9ba0ff8953de21e029c7389ea79afd3f570db09274127b31babf8fed4",
+        "candidate-wide-held-result-4.png": "a8457fe87dab3556db218d921c175f627e4b354f500e05db43f053ecac46f497",
+        "candidate-wide-five-players-betting.png": "3d2f9813e834cf26caf8b6d514aee49bc34c0866dda3d8b114d34b3c61a21cae",
+        "candidate-wide-five-players-active.png": "7083c270bc8f2b35fb81d742dddcc3dff3f665375b35645ed4f6ca1d80543ed4",
+        "candidate-wide-five-players-long-hand.png": "f33c813b0b87a47fb8605e0c31b3e20961c1b26e031ded38df5be1f5dd10bd5f",
+        "candidate-wide-held-result-5.png": "9b6495ca2b6ce1d94365964fa9a291efba64aab97a232cee3d4a0db1ec4dc0e8"
+      }
+    },
+    {
+      "artifact_name": "table-2d-webkit-phone-designs",
+      "artifact_id": 16723037480,
+      "zip_sha256": "61b06bc4cd1e44b310664aa0ef6aecc83e68f0e352bb2d61b2935eb570a6b1c7",
+      "artifact_expires_at": "2026-12-21T06:18:55Z",
+      "profile": "phone",
+      "browser": {
+        "engine": "webkit",
+        "version": "27.2"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 27,
+      "image_count": 25,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "noir",
+          "name": "High Roller Noir"
+        },
+        {
+          "key": "aurora",
+          "name": "Neon Mirage"
+        },
+        {
+          "key": "emerald",
+          "name": "Midnight Emerald"
+        },
+        {
+          "key": "winter",
+          "name": "Winter Luxe"
+        },
+        {
+          "key": "ember",
+          "name": "Velvet Inferno"
+        },
+        {
+          "key": "ocean",
+          "name": "Ocean After Dark"
+        },
+        {
+          "key": "private",
+          "name": "The Private Club"
+        },
+        {
+          "key": "marble",
+          "name": "Imperial Gallery"
+        },
+        {
+          "key": "eclipse",
+          "name": "Total Eclipse"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-phone-classic-betting.png": "afd98a406137a3840869d6f75ba394b749e180cb7d19c3a723af88f2d6fe878f",
+        "candidate-phone-royal-betting.png": "f40fe1533b6d4a5098ec9e0fa4a069db9860054f226ab7e2c50bcf652fbd8e96",
+        "candidate-phone-noir-betting.png": "2490a4825be05aafbdd2a8fb2a2c15bcfcffa059f9d7a3f29549f4618d435c77",
+        "candidate-phone-aurora-betting.png": "2394dfad669b6b7865b9a9bc9e0b23fa86d5168dd49aeb373038ec83f2cc9265",
+        "candidate-phone-emerald-betting.png": "a5cb5e88e04c57a55173c529a1749ae2c0d41ad4d14d2b9e919d93512120c862",
+        "candidate-phone-winter-betting.png": "88e668a54e251a24ee3c07cc8ea3b60bfa7753427680b82295b148fef5418e44",
+        "candidate-phone-ember-betting.png": "641e08a91c36de7f821713d9ed52e3183b60aa0cc594d019256175e0d800a14b",
+        "candidate-phone-ocean-betting.png": "7e1ae565c1e266f293a756300f97ff20d6f02f7986ef27a13705a1c7b7d99312",
+        "candidate-phone-private-betting.png": "2a09ffb62a6488cc2d7f0d2395b813f972dc75fbd4663efd97c81fe052b0babf",
+        "candidate-phone-marble-betting.png": "4220bc11aa40b8f74ebd42f9089a7a85ed1fc76c51ccfb901845ee4ba78afba3",
+        "candidate-phone-eclipse-betting.png": "b88b384212438fda400f4514cde17d3882da7de2ad938511125594fbccc8bace",
+        "candidate-phone-christmas-betting.png": "f0e315ee0166207d7d54eb33b5e6cc398929df6075e0fc299fee4cf7b9c2dff3",
+        "candidate-phone-native-first-hand-badge.png": "aba36592b868929d1da1735b1c8a01d25f9b583041ca80bed4fdc89073f51de7",
+        "candidate-phone-classic-active.png": "d791ab42e4570bd54a824eab1fbd99d8117fafe1d1c45436dba9e7b087b2f615",
+        "candidate-phone-royal-active.png": "9b826084d3f905f4f794923d9c2f321ff34caa53a7ebfd119fe333c5579ee034",
+        "candidate-phone-noir-active.png": "60f1233ca6e55ff34f9192aced163147a4833226a897782f9af42d2ebda912f9",
+        "candidate-phone-aurora-active.png": "49aa9db9bfd621e209070656b613153e4150a49b6554236fae824d846b22daf5",
+        "candidate-phone-emerald-active.png": "60c0dacbbd99e7028dca31dd884c315c35e5a37306d7a493c5d58ccb7028f59c",
+        "candidate-phone-winter-active.png": "fe8ac9785c0df0db9ef8c201ed63279d16972af0f3f6c160ecbd8dfa18a08f3c",
+        "candidate-phone-ember-active.png": "ab95a7634004cab795b3cad8f3e54c413ad1eb0c18f2e98bb064d2908f99d6db",
+        "candidate-phone-ocean-active.png": "a7396a60c2c1973987855f7d2800eaa03712f3615771ea34369efdae7ff296c4",
+        "candidate-phone-private-active.png": "2e1deb9cd26ea339f29888f16d1e5d046f592ddf4f0e2c019ffcc2cee16bd6b0",
+        "candidate-phone-marble-active.png": "21e627592348501030c81f44da5596c425a2d7d29c864c98d0014ac7b6e2b3c3",
+        "candidate-phone-eclipse-active.png": "742e6a69f4ff94fc91b31b03b0b10c60bf8930a68253942d00ab4e80f4d212b8",
+        "candidate-phone-christmas-active.png": "aa63081cd5856722f32b6e0f5adbdedbf0b2950b76102f0a614d14e0bbaea64f"
+      }
+    },
+    {
+      "artifact_name": "table-2d-webkit-phone-gameplay",
+      "artifact_id": 16722951633,
+      "zip_sha256": "19d00b64419b5031061268606a3b3973c72f462f1f780d22e8cec507f7436ca5",
+      "artifact_expires_at": "2026-12-21T06:19:43Z",
+      "profile": "phone",
+      "browser": {
+        "engine": "webkit",
+        "version": "27.2"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "dpr": 2
+      },
+      "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
+      "passed": true,
+      "checks_passed": 107,
+      "image_count": 31,
+      "geometry_violations": 0,
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_local_responses": 0,
+      "design_presets_captured": [
+        {
+          "key": "classic",
+          "name": "House Classic"
+        },
+        {
+          "key": "royal",
+          "name": "Royal Gold"
+        },
+        {
+          "key": "christmas",
+          "name": "Christmas Table"
+        }
+      ],
+      "image_sha256": {
+        "candidate-phone-classic-betting.png": "afd98a406137a3840869d6f75ba394b749e180cb7d19c3a723af88f2d6fe878f",
+        "candidate-phone-royal-betting.png": "f40fe1533b6d4a5098ec9e0fa4a069db9860054f226ab7e2c50bcf652fbd8e96",
+        "candidate-phone-christmas-betting.png": "f0e315ee0166207d7d54eb33b5e6cc398929df6075e0fc299fee4cf7b9c2dff3",
+        "candidate-phone-native-first-hand-badge.png": "c1fc1a87c1aa875c3dbf269e63abf53bd317df44bb51189d4797918883360dba",
+        "candidate-phone-classic-active.png": "b76eb5f7779ab60f4426fba9e4ab3c1c2146e235f4cf3945efff77d2ee59f947",
+        "candidate-phone-royal-active.png": "8b13eb54ff8db97945163394555c13373ed4d7fc600d3166d414483fa11eb9d1",
+        "candidate-phone-christmas-active.png": "fac55bb837730a0369e62fc8b5cd39e05aa848b8e05c4b11b227a17636545556",
+        "candidate-phone-active-landscape.png": "449b63430d53b594bca7ddc1a81c36dd6996401bbd0c575f013d0e663dd84338",
+        "candidate-phone-active-returned-portrait.png": "fac55bb837730a0369e62fc8b5cd39e05aa848b8e05c4b11b227a17636545556",
+        "candidate-phone-active-sideways.png": "7ccac0b94310df5092b236932982cb3711ff201f33a99eda420c7fd87accf5f7",
+        "candidate-phone-active-sideways-restored.png": "fac55bb837730a0369e62fc8b5cd39e05aa848b8e05c4b11b227a17636545556",
+        "candidate-phone-split-first-hand.png": "6254b5e67a42125acd3312dc166e5d12e0336589b5912aa0b9de2f44261b6e59",
+        "candidate-phone-split-both-hands.png": "02b5f425d794da438e12ba14d0ebb29f206aaf84b2be87db924482dca5a122a7",
+        "candidate-phone-held-result-1.png": "f9a1a4f8ff5e8f05d08c4040a2f4fc1a62750588fc20ceda649370fe34f25eb4",
+        "candidate-phone-split-settled.png": "31e208745d59626f4b9176e63bb95999efa7b5e35982fe6a381d90b44ea5f494",
+        "candidate-phone-eight-card-hand.png": "b5bd9db99e1d5816d48093f0d6b5218a72e0dda7ee2bf370ef71e73d9a91c574",
+        "candidate-phone-held-result-2.png": "46acba69e8e7a29fbd82bca43d04355be9fdf169afed6b7538d902926f37c466",
+        "candidate-phone-four-split-first-hand.png": "67e0754a23a367608fad740ba6e20f46cd9f658ec00d88e7fd1aabbfbbe4c842",
+        "candidate-phone-four-split-last-hand.png": "12d6033a42e9681337cde9fb8c284e10837e9c6b889e64839b4455cdc7907176",
+        "candidate-phone-held-result-3.png": "71e97967c2b857b019f59dd09c08216bcefec41ea59d78423952c6aa6079823c",
+        "candidate-phone-game-table-floor-occupied.png": "ceab40ac75331293b6637b67cfd899a5e75ed555bbb92223cf54e6db52907b10",
+        "candidate-phone-game-table-high-occupied.png": "70858102398e2ec21992ffb7f98e5bc14ac21ea27f856fe61e32c9b7e5d9043c",
+        "candidate-phone-game-table-custom-occupied.png": "115273b14dcf41013674580f1a8f158ce687e182e781f9c96cf782473cdd3f95",
+        "candidate-phone-large-bank-all-spots.png": "c1174ef513ac1377f699640a85460d2024670a41f28e4af96826b158d4a96dcc",
+        "candidate-phone-large-side-payouts.png": "723ed3f9246e45c8f5add3911e0e709382db1230a14457e971e2b0ef256887f3",
+        "candidate-phone-large-side-payouts-split.png": "c168b85099d0a89c3dddb67c0ef5f2d98814f07abe13a514870ab219aeecfa01",
+        "candidate-phone-held-result-4.png": "635457d177d9340737c219bbb7d46fa6d1e65cc3e292feb31e26aa1b1c924cb5",
+        "candidate-phone-five-players-betting.png": "b76250b1c7adfa3e77cc51a7a31639dd78cbaed80c2721b1d0e6cc882e623af9",
+        "candidate-phone-five-players-active.png": "5fd9b4b03f8af715c7dbe7352c318d20d0c2d3216dfb59010c7fafe4d367bed8",
+        "candidate-phone-five-players-long-hand.png": "dcd9300f58411127bde116432d8f628a7162c64ae2fb0c47f3de95d8ace3277e",
+        "candidate-phone-held-result-5.png": "f92ef25f2b52f7b8fc1aec89f448e25ae816ef5ad47fa8a82fef9799c6c66afe"
+      }
+    }
+  ],
+  "design_presets": [
+    {
+      "key": "classic",
+      "name": "House Classic"
+    },
+    {
+      "key": "royal",
+      "name": "Royal Gold"
+    },
+    {
+      "key": "noir",
+      "name": "High Roller Noir"
+    },
+    {
+      "key": "aurora",
+      "name": "Neon Mirage"
+    },
+    {
+      "key": "emerald",
+      "name": "Midnight Emerald"
+    },
+    {
+      "key": "winter",
+      "name": "Winter Luxe"
+    },
+    {
+      "key": "ember",
+      "name": "Velvet Inferno"
+    },
+    {
+      "key": "ocean",
+      "name": "Ocean After Dark"
+    },
+    {
+      "key": "private",
+      "name": "The Private Club"
+    },
+    {
+      "key": "marble",
+      "name": "Imperial Gallery"
+    },
+    {
+      "key": "eclipse",
+      "name": "Total Eclipse"
+    },
+    {
+      "key": "christmas",
+      "name": "Christmas Table"
+    }
+  ],
+  "game_table_presets": {
+    "options": [
+      {
+        "key": "floor",
+        "name": "Main floor · $15 shoe game"
+      },
+      {
+        "key": "high",
+        "name": "High limit room · $50 shoe game"
+      },
+      {
+        "key": "custom",
+        "name": "Home game · $10 minimum"
+      }
+    ],
+    "rules": {
+      "floor": {
+        "name": "Main floor · $15 shoe game",
+        "decks": 8,
+        "h17": true,
+        "das": true,
+        "bjp": 1.5,
+        "min": 15,
+        "max": 1000,
+        "smax": 100,
+        "edge": "about 0.65%",
+        "bu": "about 5.5%"
+      },
+      "high": {
+        "name": "High limit room · $50 shoe game",
+        "decks": 6,
+        "h17": false,
+        "das": true,
+        "bjp": 1.5,
+        "min": 50,
+        "max": 5000,
+        "smax": 500,
+        "edge": "about 0.4%",
+        "bu": "about 7.5%"
+      },
+      "custom": {
+        "name": "Home game · $10 minimum",
+        "decks": 5,
+        "h17": true,
+        "das": true,
+        "bjp": 1.5,
+        "min": 10,
+        "max": 1000,
+        "smax": 100,
+        "edge": "about 0.60%",
+        "bu": "about 5.5%"
+      }
+    }
+  },
+  "camera": {
+    "artifact_id": 16722327802,
+    "zip_sha256": "d5620dfb645b92ec5b32222de0a1e8a390b3c80521e25e612b2a62a415e605bf",
+    "test": "test_cinematic_table.CinematicTableTests.test_live_camera_keeps_cards_on_the_table_and_split_play_available",
+    "status": "passed",
+    "commit": "1e8942bfad7f3cf56f40de90d279fbd150613707",
+    "scope": "Existing isolated WebKit test; real WebGL required; no skipped fallback accepted.",
+    "test_sha256": "9235b4ba2cbcd14d22e1c2477e763ba586bc96f9af4a784293ffb67a84a92f3a",
+    "source_sha256": {
+      "index.html": "ea4f93f8d05bf21f7936aa231eebe9b8659b0a1ba807473605e93d2782c16ef7",
+      "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+      "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+      "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "sw.js": "5eb47ff02c61ae776aa79381228632cfd38c3acc037a547a01d694747208ca1a",
+      "table-scene.js": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+      "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+      "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+      "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+      "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+      "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+      "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+      "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+      "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+      "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+      "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+      "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+      "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+      "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+      "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+    },
+    "passed": true,
+    "tests_run": 1,
+    "skipped": [],
+    "errors": [],
+    "failures": [],
+    "source_unchanged": true,
+    "elapsed_seconds": 54.495
+  },
+  "visual_review": {
+    "all_12_designs": "Both betting and active phases on desktop 1440x900 and phone 390x844.",
+    "critical_full_size_frames": [
+      "laptop 1366x768 held-result-4",
+      "tablet 1024x768 held-result-4",
+      "small-phone 320x568 five-players-side-stakes-result",
+      "small-landscape 568x320 five-players-side-stakes-result",
+      "desktop 1440x900 full-receipt held-result-4"
+    ],
+    "independent_reviewers": 2,
+    "result": "Accepted; no remaining observed layout blocker.",
+    "wallet_clearance_px": {
+      "laptop_large_split_result": 11,
+      "tablet_large_split_result": 11,
+      "small_phone_original_held_result": 6.33,
+      "small_phone_combined_side_result": 1.92,
+      "small_landscape_combined_result": 13
+    }
+  },
+  "gameplay_coverage": [
+    "Real mouse/touch betting, undo, clear, deal, hit, stand and Next hand",
+    "Two-hand and four-hand splits, eight-card hand and five-player six-card hand",
+    "Large bankroll and large main/side payouts",
+    "Five players with main $25 and three $5 side wagers, exact -$40 and one journal record",
+    "Betting-circle and moved active-list paytable open/Close with exact state retention",
+    "Home/Training navigation, orientation and Sideways retention",
+    "Native first-hand badge visibility and separation"
+  ],
+  "broader_validation": {
+    "current_source_webkit_session": {
+      "job_id": 151437170317,
+      "passed": 13,
+      "total": 13,
+      "elapsed_seconds": 95.955
+    },
+    "earlier_source_packaging": {
+      "source_commit": "278417d3791d85f73324bdaaa4c710df5df08d50",
+      "native_job_id": 151431844277,
+      "result": "Build, 119 exact-byte resource checks, embedded extension, launch and 1/1 quiet-wager Live Activity UI test passed; no native distribution is included."
+    },
+    "earlier_source_core": {
+      "job_id": 151428435148,
+      "passed": 37,
+      "total": 37
+    },
+    "known_or_unresolved": [
+      "Rotation method: two subcases retain exact baseline value 0.5394317601386334; candidate 5 worlds 27/28.",
+      "Coach text assertion remains; candidate 5 shared 19/20.",
+      "Ready snapshot and SitOut/payout-presentation timing failures vary across earlier runs. Candidate 4 extra SitOut and empty-title-after-5s observations did not repeat on candidate 5; cause unproved.",
+      "Candidate 6 session 12/13: post-lock-grant abort/reload/both-passive condition recurred on after-hit takeover. Same condition exists in released-main initial-deal logs; not the same exact method. Candidate 7 session 13/13 does not resolve the underlying condition."
+    ],
+    "all_repository_tests_claimed_green": false
+  },
+  "limits": [
+    "Managed real-browser sessions with simulated viewport/touch/safe-area profiles; no claim of physical Windows, iPhone or GPU performance certification.",
+    "This acceptance covers the recorded 2D states and camera regression, not every possible custom design or multiplayer timing state.",
+    "Accounts and backend hosting changes are outside this release."
+  ],
+  "release_plan": {
+    "branch": "gh-pages",
+    "replace": [
+      "index.html",
+      "sw.js",
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md"
+    ],
+    "add": [
+      "table-2d.css"
+    ],
+    "preserve_other_existing_production_blobs": 189
+  }
+}
