@@ -1,8 +1,8 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T06:14:35Z (UTC)\
+**Status snapshot:** 2026-12-14T06:20:39Z (UTC)\
 **Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
-**Active feature:** TABLE-2D-001 — comprehensive phone and desktop 2D layout improvement\
+**Active feature:** TABLE-2D-001 — browser accepted; publication in progress\
 **Current owner:** ChatGPT on `codex/2d-table-layout`\
 **Claim started:** 2026-12-14T05:17:30Z; prior verified publication below\
 **Review:** [merged PR #32](https://github.com/Wh1tkr/queen-city-21/pull/32), reviewed runtime source `dfaeb28d917adebb0b837d1f3dbd63730ad1b0d6`\
@@ -13,6 +13,16 @@
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. The source branch, main merge, Pages deployment and observed public build are separate states.
 
 ## Current priority and publication state
+
+### Browser acceptance complete — publication pending
+
+Accepted source: `9528c758805a4fed58fab4edfee1a969dba307dc`, build **`dcf074d7548a`**. [Focused run 49225612008](https://github.com/Wh1tkr/queen-city-21/actions/runs/49225612008) completed 15/15 jobs: 12 layout/gameplay profiles, two pinned baselines and one real-WebGL camera regression without a skip. All 380 candidate images and 12 artifact ZIPs have verified hashes. Every profile reports zero geometry violations, page/console errors and failed local assets. The complete [acceptance record](docs/TABLE_2D_ACCEPTANCE.json) records source/runtime identities, image hashes, profiles and limits.
+
+All 12 included 2D designs were reviewed in betting and active-hand states on phone and desktop. Floor, high-limit and custom table presets passed, along with actual wagering, undo/clear, split/hit/stand, long hands, large payouts, five-player side bets, paytable controls, Home/Training and orientation transitions. Final full-size review confirms that the previously failing laptop/tablet payout rows and both compact combined results are clear. Desktop retains the full receipt where it fits; the short result is selected only where required.
+
+The candidate uses native pixel layout, bounded desktop controls, responsive cards and wallet, separate wager/info targets, arrangements for crowded tables, stable Christmas safe-area spacing and measured result/notice space. New CSS is included in offline, build and native resource packaging. Rules, settlement/shared protocol and 3D assets remain unchanged. Current-source WebKit session tests passed 13/13. Broader baseline and intermittent issues remain documented; no all-repository-green claim is made.
+
+The authorized production release will overlay only `index.html`, `table-2d.css`, `sw.js` and this dated status/work log. It must preserve all 189 other production blobs, then verify Pages and public bytes before marking this task live. The last verified public build is still `8e8cff848439`. No new native binary is distributed.
 
 ### Active claim: TABLE-2D-001
 
@@ -117,7 +127,7 @@ The `f702` native job passed build, all 118 assets/extension checks, launch, the
 
 The final phone payout fixture required a separate completed run. Earlier attempts timed out at 45 seconds, once waiting for full load and later at DOMContentLoaded. They are not counted as passes and are distinct from the baseline-matched screenshot stall. The completed fresh run received its local HTML response promptly, then committed navigation about 33.45 seconds later; its cause remains unproven. The fixture preserves the complete shoe and intentionally restores $700 cash from $2,000 funds with $1,300 staged bets. These observations do not establish physical-device load times.
 
-**Next action:** complete TABLE-2D-001's all-table review, implement the responsive improvements, validate actual phone/desktop views and gameplay preservation, then publish and verify the live build. The remaining Grand Casino realism/readability work and hosted-code relocation remain queued. Accounts remain last.
+**Next action:** publish browser-accepted TABLE-2D-001 build `dcf074d7548a` and verify the public bytes. The remaining Grand Casino realism/readability work and hosted-code relocation remain queued. Accounts remain last.
 
 ## Previous release: SAVE-001
 
