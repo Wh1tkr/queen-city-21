@@ -3,8 +3,8 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v7-session-safety';
-const CORE = ['./', 'session-guard.js', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js'];
+const CACHE = 'qc21-shell-v8-casino-realism';
+const CORE = ['./', 'session-guard.js', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'vendor/three.module.min.js'];
 const SHELL = [
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
   'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png',
@@ -12,6 +12,8 @@ const SHELL = [
   'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp',
   'img/materials/wooden_floor_01_diff_1k.jpg', 'img/materials/wooden_floor_01_nor_gl_1k.jpg', 'img/materials/wooden_floor_01_rough_1k.jpg',
   'img/materials/stone_wall_diff_1k.jpg', 'img/materials/stone_wall_nor_gl_1k.jpg', 'img/materials/stone_wall_rough_1k.jpg',
+  'img/materials/dark_wood_diff_1k.jpg', 'img/materials/dark_wood_nor_gl_1k.jpg', 'img/materials/dark_wood_rough_1k.jpg',
+  'img/materials/marble_01_diff_1k.jpg', 'img/materials/marble_01_nor_gl_1k.jpg', 'img/materials/marble_01_rough_1k.jpg',
   'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',
   'cards/court-engraving.webp', 'cards/linen-stock.webp', 'cards/linen-back-classic.webp',
