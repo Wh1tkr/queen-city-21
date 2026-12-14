@@ -181,6 +181,7 @@ These requests remain in the ordered roadmap. SAVE-001 did not change their visu
 | --- | --- | --- |
 | Three native 3D backgrounds | `codex/desktop-world-clarity`, `d16a08c` | Syntax/geometry checks completed; full visual and performance approval incomplete |
 | Player Journey | `codex/return-play-rewards`, `5666595` | Model and responsive-modal checks completed; full integration and account synchronization incomplete |
+| Claude full-screen Customize | `claude/project-thread-s7y1aq`, `6cb4de0` (on GitHub) | Superseded by Casino Maker and predates 3D; do not merge. Its extras (four-colour suits, confetti toggles, bet-stack neatness, lighting sliders) could be rebuilt in Casino Maker later |
 
 These are local-only references from the earlier session, not public releases. Do not merge them into SAVE-001. If a draft is unavailable, use the requirements and repository history rather than assuming its code exists remotely.
 
@@ -192,5 +193,7 @@ These are local-only references from the earlier session, not public releases. D
 - WORLD-001: review `a0964d5`, merged as `a568566`, published as `df1db947`, live build `1bff6179f6ae`. [Pages deployment](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108) succeeded; all 13 changed public files plus the guard matched reviewed blobs at 00:29:44 UTC.
 - GitHub was rechecked for publication: public repository; PR #28, #29 and #30 merged. Refresh refs and open pull requests before new edits or publication. Automatic post-merge CI is separate from the completed candidate checks; the runtime is identical.
 - An earlier graphics-branch publication attempt was rejected by automatic approval review; that draft remains held. This save-only release did not include it or the Journey draft.
+
+- Dec 12–13 releases made before the work log began (PRs #11–#27, Claude and ChatGPT) were backfilled into the work log on 2026-12-14 from their merged PRs and Publish commits.
 
 Use [docs/WORK_LOG.md](docs/WORK_LOG.md) for the decision and checkpoint history. Keep this file concise and current.

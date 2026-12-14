@@ -46,4 +46,6 @@ After runtime changes, run `python scripts/stamp_build.py`. Check the resulting 
 
 ## Leave a usable handoff
 
+**Required for every contributor, ChatGPT and Claude alike:** any commit that changes the game, its tests, its release state or the plan must, in the same branch, append a dated entry to [docs/WORK_LOG.md](docs/WORK_LOG.md) and update [PROJECT_STATUS.md](PROJECT_STATUS.md) where its facts changed (active task, live build, open issues, next action). This includes small fixes and changes published straight to `gh-pages`. Merged work with no log entry is a gap: backfill it with a clearly labeled entry rather than editing earlier entries.
+
 Update PROJECT_STATUS.md and append a dated WORK_LOG entry after a meaningful checkpoint. Record changed behavior, exact branch/commit, tests that completed, tests still pending, known limitations, publication state, and the next concrete action. Keep credentials, private chat contents, personal device paths, and temporary signed URLs out of repository documentation.
