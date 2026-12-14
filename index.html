@@ -1163,9 +1163,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: c2849d1946d48409 -->
+<!-- Scene assets: ccbc3d366f62cf79 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
-<link rel="stylesheet" href="table-2d.css?v=cc21bdfa893cfeda">
+<link rel="stylesheet" href="table-2d.css?v=0868c765c86cc4ac">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1480,7 +1480,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · fa849b068d1b';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 9f018da66af4';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3152,7 +3152,11 @@ const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??
  if(g==='play'){markActive();const av=avail(hands[active]);const none=!Object.keys(av).length;$$('[data-a]').forEach(b=>{const na=!av[b.dataset.a];b.disabled=busy||none;b.classList.toggle('na',na&&!none);b.setAttribute('aria-disabled',na)});$('#bHint').disabled=busy}
  if(g==='ins'){const h=hands[0],bj=pBJ&&R.bjp===1.5;$('#bInsY').textContent=bj?'Take even money':`Insurance ${fm(h.bet/2)}`;$('#bInsN').textContent=bj?'No, play it':'No insurance';
   $('#bInsY').disabled=!bj&&P.bank<h.bet/2;$('#insNote').textContent=bj?`Even money pays ${fm(h.bet)} now, win or lose.`:(P.bank<h.bet/2?'Not enough chips for insurance.':'Insurance costs half your bet and pays 2 to 1 if the dealer has blackjack.')}
- sitUI();accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;fitClassicHands();trays();renderTableGlance()}
+ sitUI();accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;fitClassicHands();
+ // Settled opponent notes and the result banner can grow without a resize.
+ // Refit that final 2D composition before measuring chip animation anchors.
+ if(!DE.classList.contains('cinematic')){fitClassicSpace();fitClassicHands();alignAmt()}
+ trays();renderTableGlance()}
 $('#rack').innerHTML=DEN.map(d=>`<button class="chip c${d}" data-v="${d}" aria-label="Add $${d} chip">${d>=1000?'1K':d}</button>`).join('');
 $('#rack').onclick=e=>{if(DRG.skip)return;const b=e.target.closest('.chip');if(b)addChip(+b.dataset.v,b)};
 $('#bDeal').onclick=deal;$('#bClear').onclick=()=>{if(!NET.readyMe&&sum(bets)>0){clearBet();snd('chips')}};$('#bUndo').onclick=undo;$('#bRebet').onclick=rebet;$('#bX2').onclick=x2;

@@ -1115,6 +1115,135 @@ html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1
   white-space: nowrap;
 }
 
+/* Once betting closes, a cramped single hand keeps its occupied side stakes
+   in a small ledger beside the cards. The real buttons, values, paytable
+   controls and chip-flight anchors remain in place. */
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) > .seat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-rows: auto;
+  align-items: center;
+  justify-items: center;
+  gap: 0 8px;
+  padding: 0;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .hand {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 17px;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .bets {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-rows: 24px;
+  grid-auto-rows: 20px;
+  align-self: start;
+  align-items: center;
+  justify-items: stretch;
+  gap: 1px 4px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .spot {
+  grid-area: 1 / 1;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  --cs: 20px;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .spot::before { display: none; }
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .amt {
+  grid-area: 1 / 2;
+  align-self: start;
+  justify-self: end;
+  max-width: none;
+  min-height: 16px;
+  margin: 3px 21px 0 0;
+  transform: none !important;
+  font-size: 12px;
+  white-space: nowrap;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sb {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 18px;
+  align-items: center;
+  gap: 3px;
+  left: auto;
+  bottom: auto;
+  width: 100%;
+  height: 20px;
+  min-width: 0;
+  min-height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sb:not(.has) { display: none; }
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sb .lab {
+  grid-area: 1 / 1;
+  position: static;
+  width: auto;
+  transform: none;
+  font-size: 10px;
+  line-height: 10px;
+  text-align: left;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sb .sa {
+  grid-area: 1 / 2;
+  position: static;
+  width: max-content;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: right;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sb > .chips { visibility: hidden; }
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sinfo {
+  grid-area: 1 / 3;
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  line-height: 18px;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sinfo::before { inset: -2px; }
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .sb .wager-settlement {
+  top: 0;
+  right: 21px;
+  bottom: auto;
+  left: auto;
+  padding: 0 2px;
+  border: 0;
+  font-size: 11px;
+  line-height: 18px;
+  transform: none;
+}
+html:not(.cinematic):is(.compact2d, .land):not([data-g=bet]) #app #seats.n1:has(.sb.has) .spot .wager-settlement {
+  top: 1px;
+  left: calc(100% + 4px);
+  padding: 0 3px;
+  border: 0;
+  font-size: 12px;
+  line-height: 18px;
+  transform: none;
+}
+
 /* A genuinely short landscape screen has a compact control rail. The dealer
    and player use separate columns of felt instead of a squeezed portrait stack. */
 html:not(.cinematic).land #app {
@@ -1249,6 +1378,8 @@ html:not(.cinematic).land.opps #app .oside:empty { margin: 0; }
 html:not(.cinematic).land.opps #app .opp { gap: 0; padding: 0; }
 html:not(.cinematic).land.opps #app .seat.mini { position: relative; gap: 0; padding: 0; }
 html:not(.cinematic).land.opps #app .onote { font-size: 9.5px; line-height: 12px; }
+html:not(.cinematic).land.opps:not([data-g=bet]) #app #table:has(#seats.n1 .sb.has) .oside { margin-bottom: 0; }
+html:not(.cinematic).land.opps:not([data-g=bet]) #app #table:has(#seats.n1 .sb.has) .otag { padding-block: 1px; }
 /* Keep the hidden miniature chip anchor measurable for dealing and payment.
    The exact stake remains beside its owner's cards as text. */
 html:not(.cinematic).land.opps:not([data-g=bet]) #app .seat.mini .bets {

@@ -385,7 +385,7 @@ class Capture:
         self.step("wait for player decision " + predicate, lambda: self.page.wait_for_function(
             "__bj.phase==='player' && !__bj.busy && (" + predicate + ")"))
 
-    def wait_betting(self):
+    def wait_betting(self, result_name=None):
         # keep:true intentionally preserves the settled cards. Continue through
         # its actual visible Next hand control instead of waiting forever for
         # an automatic collection the user's selected setting does not allow.
@@ -395,7 +395,7 @@ class Capture:
         """, timeout=20000))
         if self.step("read Next hand availability", lambda: self.page.locator("#nextHand").is_visible()):
             count = len([row for row in self.report["images"] if row["name"].startswith("held-result-")]) + 1
-            self.capture("held-result-" + str(count))
+            self.capture(result_name or "held-result-" + str(count))
             self.tap("#nextHand")
         self.step("wait for completed settlement", lambda: self.page.wait_for_function(
             "__bj.phase==='betting' && !__bj.busy", timeout=20000))
@@ -430,7 +430,7 @@ class Capture:
     def paytable_roundtrip(self):
         before = self.step("record game before info tap", lambda: self.page.evaluate(STATE))
         selected = self.step("record selected wager before info tap", lambda: self.page.locator(
-            '#seats [data-k][aria-pressed="true"]').get_attribute("data-k"))
+            '#seats [data-k][aria-pressed="true"]').evaluate_all("els=>els.map(el=>el.dataset.k)"))
         self.tap('#seats .sinfo[data-info="ll"]')
         self.step("require real Lucky Lucky paytable", lambda: self.page.wait_for_function(
             "document.querySelector('#m-rules').classList.contains('open') && document.querySelector('#app').inert"))
@@ -439,10 +439,10 @@ class Capture:
             "!document.querySelector('.modal.open') && !document.querySelector('#app').inert"))
         after = self.step("record game after paytable", lambda: self.page.evaluate(STATE))
         restored = self.step("record selected wager after paytable", lambda: self.page.locator(
-            '#seats [data-k][aria-pressed="true"]').get_attribute("data-k"))
+            '#seats [data-k][aria-pressed="true"]').evaluate_all("els=>els.map(el=>el.dataset.k)"))
         self.check("info paytable opens and closes without changing game or wager target",
                    after == before and restored == selected, {"state_unchanged": after == before,
-                   "target_before": selected, "target_after": restored})
+                   "phase": before["phase"], "target_before": selected, "target_after": restored})
         self.classic()
 
     def acceptance(self):
@@ -534,6 +534,8 @@ class Capture:
 
         self.large_amounts()
         self.multiple_players()
+        if self.args.profile in ("small-landscape", "small-phone"):
+            self.multiple_players_with_side_stakes()
 
     def large_amounts(self):
         from test_table import edit_saved_game
@@ -585,6 +587,51 @@ class Capture:
         self.wait_betting()
         self.check("all five players complete the round", self.step("read player count", lambda: self.page.evaluate(
             "__bj.PLS.length===5 && __bj.PLS.every(p=>p.hands.length===0)")))
+
+    def multiple_players_with_side_stakes(self):
+        """Retain the main-only round, then combine five players with all side wagers."""
+        self.step("wait for five players before occupied-side round", lambda: self.page.wait_for_function(
+            "__bj.phase==='betting' && !__bj.busy && __bj.PLS.length===5 && "
+            "__bj.PLS.filter(p=>p.kind==='bot').every(p=>p.bets.main>0)"))
+        before = self.step("record bank and journal before occupied-side round", lambda: self.page.evaluate(STATE))
+        self.check("main-only five-player settlement has exact bank", before["bank"] == 1096975,
+                   {"bank": before["bank"]})
+        self.wager("main", 25)
+        for side in ("ll", "bu", "tri"):
+            self.wager(side, 5)
+        # Own 2S/4H and dealer 9D lose both opening side bets. Four Hits reach
+        # 15; the remaining computer player busts on TS and dealer draws 5S
+        # to 21, so Main, Lucky Lucky, TriLux and Buster all settle as losses.
+        self.stage_shoe(['TS', 'JS', '2S', 'QS', 'KS', '9D',
+                         '9S', '8H', '4H', '7S', '6S', '7C',
+                         '2D', '2C', '2H', '3H', 'TS', '5S'], extra="bots")
+        self.step("wait for restored occupied-side players", lambda: self.page.wait_for_function(
+            "__bj.PLS.length===5 && __bj.PLS.filter(p=>p.kind==='bot').every(p=>p.bets.main>0)"))
+        self.capture("five-players-side-stakes-occupied")
+        self.deal()
+        self.capture("five-players-side-stakes-active")
+        self.paytable_roundtrip()
+        for count in range(3, 7):
+            self.tap('#acts [data-a="hit"]')
+            self.wait_turn("__bj.hands[0].cards.length===" + str(count))
+        self.capture("five-players-side-stakes-long-hand")
+        self.tap('#acts [data-a="stand"]')
+        self.wait_betting(result_name="five-players-side-stakes-result")
+        after = self.step("read occupied-side settlement", lambda: self.page.evaluate(STATE))
+        history = json.loads(after["history"] or "[]")
+        previous = json.loads(before["history"] or "[]")
+        record = history[0] if history else {}
+        expected = {"net": -40, "main": -25, "lucky": -5, "trilux": -5, "buster": -5,
+                    "initial": 40, "risk": 40, "ll": 5, "tri": 5, "bu": 5, "dealer": "9D7C5S"}
+        self.check("five players and all side stakes settle exactly once",
+                   after["bank"] == 1096935 and after["bank"] == before["bank"] - 40 and
+                   len(history) == len(previous) + 1 and all(record.get(k) == v for k, v in expected.items()),
+                   {"bank_before": before["bank"], "bank_after": after["bank"],
+                    "journal_growth": len(history) - len(previous),
+                    "journal": {k: record.get(k) for k in expected}})
+        self.check("occupied-side five-player round returns to betting", self.step(
+            "read completed occupied-side players", lambda: self.page.evaluate(
+                "__bj.phase==='betting' && __bj.PLS.length===5 && __bj.PLS.every(p=>p.hands.length===0)")))
 
     def run(self, browser):
         p = self.profile
