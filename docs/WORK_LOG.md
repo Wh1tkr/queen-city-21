@@ -216,3 +216,14 @@ Two payout setup reload attempts remain incomplete:45-second full-load and DOMCo
 Completed `f702` CI: WebKit 92/97 (core 37/37, session 13/13, worlds 24/27, shared 18/20), Chromium session 13/13 plus actual desktop/phone render passes, Node 30/30 and Worker API 7/7. The five failed WebKit methods retain the documented Christmas/TriLux/rotation/coach/Ready conditions. Shared also logged six cancelled route callbacks and disposed-context traces. Native build, 118 assets, launch, quiet wager/Live Activity and Activity verification passed; the earlier `a172` launch failure remains open. No assertion was weakened and the suite is not described as all green.
 
 The independently reconstructed 13-path web release tree is `85d7b3041578cb36c5d60b6d822fadc58a07a20f` over current production `ed2ca64b`. It preserves all 178 other production entries, including the session guard. Two-pass stamping reproduces `1bff6179f6ae`; all 30 fingerprint assets and four dependency versions match. Main merge, deployment and served-byte verification are still separate next steps. Accounts remain last; the other worlds and hosted-code relocation are queued.
+
+
+## 2026-12-14T00:29:44Z — WORLD-001 web pilot published and verified
+
+Reviewed source `a0964d562eac66466c7d96bd7dd60fc6d8c63d1f` has the exact local reviewed tree `f0d1f8c1b21510d2b95dc62c3ad0ad4fc4c8b447`. PR #30 was marked ready and merged normally as `a568566080d83ed4180228c17f067e56e0d13fa7`; its tree matches that reviewed source exactly. No failing check was removed. The merge used the normal expected-head API, and the subsequent release ref update used force=false.
+
+A fresh production-head check still found `ed2ca64b`. The 13-path web patch created the independently reconstructed tree `85d7b3041578cb36c5d60b6d822fadc58a07a20f`, preserving all 178 other production entries. Release commit `df1db9473751ebae8695d46309d2626b53799508` advanced `gh-pages` with expected-head verification and force=false. Pages deployment 49185219108 succeeded.
+
+Public verification at 00:29:44 UTC returned HTTP 200 for all 13 changed files plus `session-guard.js`; every Git blob hash matched the reviewed source, and HTML reported `Queen City 21 · 1bff6179f6ae`. The complete record is `docs/WORLD_001_DEPLOYMENT.json`. This is post-deployment byte verification, not an unperformed live-browser playthrough. Browser acceptance occurred before publication on the exact runtime bytes.
+
+The Grand Casino pilot is live; the other five worlds, stylized exterior, tiny/tight split side labels, physical-device performance evidence and separate reliability/native observations remain open. Hosted-code relocation stays in DESKTOP-001 and accounts remain last. No next runtime task has been started.

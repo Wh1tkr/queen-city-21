@@ -2,9 +2,15 @@
 
 This is the first WORLD-001 implementation, not completion of all six environments or a claim of finished photorealism. Accounts remain last in the project roadmap. The owner requires a browser check before publication.
 
+## Published web release
+
+Build `1bff6179f6ae` is live at [Queen City 21](https://wh1tkr.github.io/queen-city-21/). Reviewed source `a0964d562eac66466c7d96bd7dd60fc6d8c63d1f` merged through PR #30 as `a568566080d83ed4180228c17f067e56e0d13fa7`; the scoped web release is `df1db9473751ebae8695d46309d2626b53799508`. [Pages run 49185219108](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108) succeeded.
+
+At 00:29:44 UTC, all 13 changed public paths and the unchanged session guard returned HTTP 200 and matched the reviewed Git blob hashes. [The deployment receipt](WORLD_001_DEPLOYMENT.json) records the responses and hashes. This verifies the served bytes after the prepublication browser checks; it does not claim a separate post-deployment browser playthrough or physical-device performance certification. The following visual, CI and navigation limitations remain open.
+
 ## Candidate and scope
 
-- Baseline runtime: main `c6a35a1736ce69e0d0571926cd2c40f2740fd548`; the public SAVE-001 build is `9b5837a270ee`.
+- Baseline runtime: main `c6a35a1736ce69e0d0571926cd2c40f2740fd548`; the prior public SAVE-001 build was `9b5837a270ee`.
 - Initial corrected review candidate: `30418158c053cc3c7a5aa1f3bc3904c927b92fc1`, build `b25866195227`, [PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30).
 - Accepted web runtime: build `1bff6179f6ae`, with the accepted geometry reduction and an actual rendered Maker preview. It regenerates both lighting maps after WebGL context restoration and releases their previous GPU callbacks during context loss. Reusable scene geometry, materials and images retain their CPU data. [Recovery evidence](WORLD_001_RECOVERY.md) records the rejected cleanup order and successful corrected acceptance. Occupied Casino wager captions share a raised text row so the lower camera does not hide them behind wallet chips. Final desktop large-payout/split captions and active-card graphics recovery passed. The `f702` phone all-four image then clipped the first Lucky Lucky letter at the canvas edge; it was rejected. Current `1bff` fits only the two outer occupied Casino captions inward in portrait and includes the fitting mode in its cache; focused phone normal, orientation/world-return, actual payout and occupied-split checks subsequently passed. Split side text remains small with minimal first-caption edge clearance.
 - Changes are confined to the Grand Casino environment and its packaging, framing and verification. Game rules, payouts, saves and account features are outside this release.

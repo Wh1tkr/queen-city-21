@@ -1,17 +1,24 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T00:25:36Z (UTC)\
-**Current public release:** SAVE-001, build `9b5837a270ee`; public branch `ed2ca64b704b455cbea0f26792d1bb0b29055f77`\
-**Active feature:** WORLD-001 — Grand Casino pilot; browser acceptance complete, web publication next\
-**Owner:** ChatGPT, implementation branch `codex/world-realism`\
-**Claim started:** 2026-12-13T22:30:21Z; latest update above\
-**Review:** [PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30), current local candidate `1bff6179f6ae`; preceding review commit `54dc95cb8ad67cd59107100092a0dbabe2b659a8` contains `f70212767521`
+**Status snapshot:** 2026-12-14T00:29:44Z (UTC)\
+**Current public release:** WORLD-001 Grand Casino pilot, build `1bff6179f6ae`\
+**Active feature:** WORLD-001 — pilot live; further environment work remains\
+**Pilot owner:** ChatGPT; implementation/release complete on `codex/world-realism`\
+**Claim started:** 2026-12-13T22:30:21Z; latest verified publication above\
+**Review:** [merged PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30), reviewed source `a0964d562eac66466c7d96bd7dd60fc6d8c63d1f`\
+**Main merge:** `a568566080d83ed4180228c17f067e56e0d13fa7`\
+**Release branch commit:** `df1db9473751ebae8695d46309d2626b53799508`\
+**Pages deployment:** [run 49185219108](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108), succeeded
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. The source branch, main merge, Pages deployment and observed public build are separate states.
 
 ## Current priority and publication state
 
-The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and then required a browser check before publication. The current release is one Grand Casino pilot. **The world update is not live yet.** Main remains `17b5dc6c33e000690714736c3b0eba9525f1c05d`; the public branch above remains on SAVE-001.
+The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before this first Grand Casino pilot was published.
+
+**Live and verified:** [Queen City 21](https://wh1tkr.github.io/queen-city-21/) reports build `1bff6179f6ae`. At 00:29:44 UTC, all 13 changed public files plus the unchanged session guard returned HTTP 200 and matched their reviewed Git blob hashes exactly. The [deployment receipt](docs/WORLD_001_DEPLOYMENT.json) records each response, hash and source/deployment identity. The release changes 13 paths and preserves all 178 other production blobs. This does not distribute a new native app.
+
+The pilot's implementation and release are complete. The six-world realism goal is not complete. No next runtime scope has been started; refresh refs/open PRs and claim the next scoped task before editing.
 
 ### What the pilot changes
 
@@ -54,7 +61,7 @@ The `f702` native job passed build, all 118 assets/extension checks, launch, the
 
 The final phone payout fixture required a separate completed run. Earlier attempts timed out at 45 seconds, once waiting for full load and later at DOMContentLoaded. They are not counted as passes and are distinct from the baseline-matched screenshot stall. The completed fresh run received its local HTML response promptly, then committed navigation about 33.45 seconds later; its cause remains unproven. The fixture preserves the complete shoe and intentionally restores $700 cash from $2,000 funds with $1,300 staged bets. These observations do not establish physical-device load times.
 
-**Next action:** merge the reviewed source, publish the prepared 13-path web release with a fresh expected branch head, and verify public bytes. Browser acceptance is complete, with the explicit limits above. Accounts remain last. Hosted-table code relocation remains the next desktop phase; it is not implemented in this pilot.
+**Next action:** improve the remaining Grand Casino realism, particularly the stylized exterior, and address the tight/small split captions before extending the same review process to the other worlds. Physical-device Windows/phone performance still needs evidence. Hosted-table code relocation remains DESKTOP-001; it was not implemented in this pilot. Accounts remain last.
 
 ## Previous release: SAVE-001
 
@@ -124,7 +131,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 7. Separate players at a shared table remain independent.
 8. Offline and native packages contain the required session code and can recover saves.
 
-**Current next action:** follow the WORLD-001 publication gate above. The SAVE-001 implementation is already live; its separate reliability follow-ups remain open.
+**Current next action:** follow the current WORLD-001 next action above. The SAVE-001 implementation is already live; its separate reliability follow-ups remain open.
 
 ### Broader findings carried into follow-up work
 
@@ -141,7 +148,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | Order | Task | Release | Completion goal | Status |
 | --- | --- | --- | --- | --- |
 | 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Live; fallback limitation and handoff follow-up documented |
-| 2 | WORLD-001 | Photorealistic 3D environments | Convincing materials, lighting, detail and sharpness; six worlds validated | Active; pilot first |
+| 2 | WORLD-001 | Photorealistic 3D environments | Convincing materials, lighting, detail and sharpness; six worlds validated | Active; Grand Casino pilot live, further work remains |
 | 3 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
 | 4 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
 | 5 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
@@ -182,7 +189,8 @@ These are local-only references from the earlier session, not public releases. D
 - Original runtime baseline: `e94440faf8d97cd8aad8545b2c0f19f6add1812d`. The coordination documents were merged onto it as `14b16cf9ce375fb2878d7eb54d5da344dc0a53a3`.
 - Previous live build: `806a6c998317` at release branch `94c1da018e6e48f259b507ebd112f99ce6ed5e47`.
 - SAVE-001: reviewed head `9ab7983`, merged as `ee0a927`, published as `ed2ca64b`, live build `9b5837a270ee`. Only `index.html`, `sw.js` and `session-guard.js` changed on the release branch. All three public responses matched the reviewed blob hashes.
-- GitHub was rechecked for publication: public repository; PR #28 and PR #29 merged. Refresh refs and open pull requests before new edits or publication. Automatic post-merge CI is separate from the completed candidate checks; the runtime is identical.
+- WORLD-001: review `a0964d5`, merged as `a568566`, published as `df1db947`, live build `1bff6179f6ae`. [Pages deployment](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108) succeeded; all 13 changed public files plus the guard matched reviewed blobs at 00:29:44 UTC.
+- GitHub was rechecked for publication: public repository; PR #28, #29 and #30 merged. Refresh refs and open pull requests before new edits or publication. Automatic post-merge CI is separate from the completed candidate checks; the runtime is identical.
 - An earlier graphics-branch publication attempt was rejected by automatic approval review; that draft remains held. This save-only release did not include it or the Journey draft.
 
 Use [docs/WORK_LOG.md](docs/WORK_LOG.md) for the decision and checkpoint history. Keep this file concise and current.
