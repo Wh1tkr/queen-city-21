@@ -88,6 +88,29 @@ jobs:
           python -m pip install --upgrade pip playwright
           python -m playwright install --with-deps ${{ matrix.browser }}
 
+      - name: Check out the Christmas lighting baseline
+        if: matrix.browser == 'chromium'
+        uses: actions/checkout@v4
+        with:
+          ref: d855400dbf8c5e3f43d9701d7fce1ac7cc8ef498
+          path: .ci-baselines/christmas-lights
+
+      - name: Check actual Christmas lighting (Chromium)
+        if: matrix.browser == 'chromium'
+        run: >-
+          python scripts/check_christmas_lights.py
+          --baseline-root .ci-baselines/christmas-lights
+          --output "${{ runner.temp }}/christmas-lights"
+
+      - name: Save Christmas lighting evidence
+        if: always() && matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: christmas-lights-chromium
+          path: ${{ runner.temp }}/christmas-lights/
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Save reliability tests
         env:
           QC21_SESSION_BROWSER: ${{ matrix.browser }}

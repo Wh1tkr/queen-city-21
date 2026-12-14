@@ -1,0 +1,1427 @@
+{
+  "task": "WORLD-001 Christmas lighting placement",
+  "accepted_at_utc": "2026-12-14T05:09:46Z",
+  "source_branch": "codex/christmas-world-lighting",
+  "reviewed_source_commit": "dfaeb28d917adebb0b837d1f3dbd63730ad1b0d6",
+  "ci_merge_commit": "fefc3079d9f53f940f2d0caaddc6939a30441416",
+  "runtime_build": "8e8cff848439",
+  "baseline": {
+    "commit": "d855400dbf8c5e3f43d9701d7fce1ac7cc8ef498",
+    "build": "Queen City 21 \u00b7 1bff6179f6ae",
+    "source_sha256": {
+      "index.html": "b67febce8f1052e7bb0ed040d16296cd2f271fed09bea6c44668b82ed50fa231",
+      "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+      "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+      "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "sw.js": "c3d2b453875dda4435cde30c2062d58d066856be06bece57a01dc65eb4f433f4",
+      "table-scene.js": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+      "table-scene.css": "54f025b4fd23b19c190d5373d10802b7e0ba4a981bde1108576bf64a3209c280",
+      "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+      "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+      "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+      "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+      "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+      "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+      "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+      "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+      "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+      "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+      "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+      "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+    },
+    "source_unchanged": true
+  },
+  "candidate": {
+    "commit": "fefc3079d9f53f940f2d0caaddc6939a30441416",
+    "build": "Queen City 21 \u00b7 8e8cff848439",
+    "source_sha256": {
+      "index.html": "2e02cae113cacd7bb51af99897eeb5d86b3a019cf96f95bb9453a55d5ad92b1b",
+      "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+      "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+      "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "sw.js": "c3d2b453875dda4435cde30c2062d58d066856be06bece57a01dc65eb4f433f4",
+      "table-scene.js": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+      "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+      "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+      "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+      "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+      "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+      "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+      "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+      "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+      "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+      "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+      "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+      "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+      "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+    },
+    "source_unchanged": true
+  },
+  "artifact": {
+    "run_id": 49214949182,
+    "job_id": 151403114604,
+    "artifact_id": 16718429818,
+    "name": "christmas-lights-chromium",
+    "zip_sha256": "fd35c2e6c017594555f47f587f2a76f335f726a3fe9694b7d0267f9d39f3f829",
+    "size_bytes": 47179308,
+    "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49214949182/artifacts/16718429818"
+  },
+  "browser": "160.0.8195.19",
+  "scope": "Real WebGL2 with ANGLE/Vulkan SwiftShader at simulated desktop/phone/tablet viewports. Full-page screenshots include DOM controls and the light strand. No physical-device performance certification.",
+  "accepted": true,
+  "runs": [
+    {
+      "label": "baseline",
+      "profile": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "mobile": false,
+        "dpr": 1
+      },
+      "passed": true,
+      "intentional_webgl_fallback": false,
+      "page_errors": [],
+      "console": [],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fresh-lodge-on",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 1000,
+          "stats": {
+            "models": 0,
+            "frames": 3,
+            "calls": 166,
+            "triangles": 130132,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 60.09461975097656,
+              "y": 80,
+              "width": 1245.810791015625,
+              "height": 37.66558074951172,
+              "top": 80,
+              "right": 1305.9054107666016,
+              "bottom": 117.66558074951172,
+              "left": 60.09461975097656
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "baseline-desktop-fresh-lodge-on-fullpage.png",
+            "sha256": "0a3b786034bb42031949f2c1d1982211d512af233a69e39a32956905aa31c2db",
+            "bytes": 1410844,
+            "width": 1366,
+            "height": 768
+          }
+        }
+      ]
+    },
+    {
+      "label": "candidate",
+      "profile": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "mobile": false,
+        "dpr": 1
+      },
+      "passed": true,
+      "intentional_webgl_fallback": false,
+      "page_errors": [],
+      "console": [],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fresh-lodge-on",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 1000,
+          "stats": {
+            "models": 0,
+            "frames": 2,
+            "calls": 166,
+            "triangles": 130132,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-fresh-lodge-on-fullpage.png",
+            "sha256": "8b9d37815627828a6b20c99153b68f2b4a2226fe4e5d39b7a1311d003eff49ac",
+            "bytes": 1402089,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "lodge-on-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 4,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-lodge-on-wager-fullpage.png",
+            "sha256": "12d897890bb906fc1af2534f662b94fea8e92cf432e570f0e08df8f5e05c5aa8",
+            "bytes": 1415901,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "lodge-off-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 12,
+            "calls": 167,
+            "triangles": 109416,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": false,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-lodge-off-wager-fullpage.png",
+            "sha256": "7e90809ad1b623eea2af8b664818377f4d7f8380ed07c3473f431b20a58990eb",
+            "bytes": 1410672,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "lodge-on-restored-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 20,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-lodge-on-restored-wager-fullpage.png",
+            "sha256": "12d897890bb906fc1af2534f662b94fea8e92cf432e570f0e08df8f5e05c5aa8",
+            "bytes": 1415901,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "lodge-camera-drag",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 25,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-lodge-camera-drag-fullpage.png",
+            "sha256": "a93ff78ec96beaa5c501f4544040b788dda422a75dee1d320dc359f2305c230e",
+            "bytes": 1455503,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "lodge-camera-reset",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 27,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-lodge-camera-reset-fullpage.png",
+            "sha256": "12d897890bb906fc1af2534f662b94fea8e92cf432e570f0e08df8f5e05c5aa8",
+            "bytes": 1415901,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "world-casino",
+          "scene": "ready",
+          "world": "casino",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 37,
+            "calls": 229,
+            "triangles": 222610,
+            "textures": 52
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "casino",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-world-casino-fullpage.png",
+            "sha256": "1eef2d47fd5ddd5709b77d5d79c0d0c79fae0221a4e4b4698dcc3dfdd6beabcc",
+            "bytes": 999989,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "world-orbital",
+          "scene": "ready",
+          "world": "orbital",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 45,
+            "calls": 155,
+            "triangles": 98554,
+            "textures": 38
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "orbital",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-world-orbital-fullpage.png",
+            "sha256": "ad9521c7b5527888289780a7f056de37fcf1178c898cd0d4c6452b5b88339842",
+            "bytes": 875861,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "world-grove",
+          "scene": "ready",
+          "world": "grove",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 54,
+            "calls": 159,
+            "triangles": 157482,
+            "textures": 39
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "grove",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-world-grove-fullpage.png",
+            "sha256": "6d7baaa07b816ee6a0410e4494a041327d44a0e2e46c566f9535df3397d795b3",
+            "bytes": 1155497,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "world-abyss",
+          "scene": "ready",
+          "world": "abyss",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 62,
+            "calls": 159,
+            "triangles": 166986,
+            "textures": 39
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "abyss",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-world-abyss-fullpage.png",
+            "sha256": "10a366a624216d0a642e8001db7c2540886138adbf3a1d8cbd2b79581822c092",
+            "bytes": 1246946,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "world-volcanic",
+          "scene": "ready",
+          "world": "volcanic",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 71,
+            "calls": 156,
+            "triangles": 117234,
+            "textures": 40
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "volcanic",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-world-volcanic-fullpage.png",
+            "sha256": "4911d6749f6f18cdde3bd78ecc41954451190adf6b9b598b5bac3ac4ff649cfe",
+            "bytes": 1118856,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "world-christmas",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 80,
+            "calls": 171,
+            "triangles": 130372,
+            "textures": 51
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-world-christmas-fullpage.png",
+            "sha256": "330eb7a8cb6ab9dd9f4ddd5ed90e1e4ff35cc778fc9dec3bfee14c1cb3c148be",
+            "bytes": 1301137,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "original-2d-christmas-on",
+          "scene": "off",
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 14.769000053405762,
+              "y": 0,
+              "width": 1336.432861328125,
+              "height": 44.30699920654297,
+              "top": 0,
+              "right": 1351.2018613815308,
+              "bottom": 44.30699920654297,
+              "left": 14.769000053405762
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": false
+          },
+          "screenshot": {
+            "name": "candidate-desktop-original-2d-christmas-on-fullpage.png",
+            "sha256": "c9847475532d0ea535c0fd48662c81fed9e3fac8fb9740eb94f43eb535f5bdae",
+            "bytes": 1670636,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "original-2d-christmas-off",
+          "scene": "off",
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": false,
+            "world": "christmas",
+            "scene3d": false
+          },
+          "screenshot": {
+            "name": "candidate-desktop-original-2d-christmas-off-fullpage.png",
+            "sha256": "636fda75ca89f184d54983b4c975a8145ced5dddbff0a40816b4a813514b9e91",
+            "bytes": 1671911,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "original-2d-christmas-restored",
+          "scene": "off",
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 14.769000053405762,
+              "y": 0,
+              "width": 1336.432861328125,
+              "height": 44.30699920654297,
+              "top": 0,
+              "right": 1351.2018613815308,
+              "bottom": 44.30699920654297,
+              "left": 14.769000053405762
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": false
+          },
+          "screenshot": {
+            "name": "candidate-desktop-original-2d-christmas-restored-fullpage.png",
+            "sha256": "717df5ffacaac93cf91770158e17c07108a726ba57e0b4fb7d7d09824a1232d3",
+            "bytes": 1671536,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "returned-to-3d-lodge",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 90,
+            "calls": 171,
+            "triangles": 130372,
+            "textures": 49
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-desktop-returned-to-3d-lodge-fullpage.png",
+            "sha256": "330eb7a8cb6ab9dd9f4ddd5ed90e1e4ff35cc778fc9dec3bfee14c1cb3c148be",
+            "bytes": 1301137,
+            "width": 1366,
+            "height": 768
+          }
+        }
+      ]
+    },
+    {
+      "label": "baseline",
+      "profile": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "dpr": 2
+      },
+      "passed": true,
+      "intentional_webgl_fallback": false,
+      "page_errors": [],
+      "console": [],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fresh-lodge-on",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 1000,
+          "stats": {
+            "models": 0,
+            "frames": 3,
+            "calls": 166,
+            "triangles": 130132,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 17.158226013183594,
+              "y": 80,
+              "width": 355.68353271484375,
+              "height": 37.66558074951172,
+              "top": 80,
+              "right": 372.84175872802734,
+              "bottom": 117.66558074951172,
+              "left": 17.158226013183594
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "baseline-phone-fresh-lodge-on-fullpage.png",
+            "sha256": "2284cd9c917642096b1da22e4717fce1ab0ae6e0a0bc30b2c66f3849f4a8444c",
+            "bytes": 1208876,
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ]
+    },
+    {
+      "label": "candidate",
+      "profile": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "dpr": 2
+      },
+      "passed": true,
+      "intentional_webgl_fallback": false,
+      "page_errors": [],
+      "console": [],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fresh-lodge-on",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 1000,
+          "stats": {
+            "models": 0,
+            "frames": 3,
+            "calls": 166,
+            "triangles": 130132,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-phone-fresh-lodge-on-fullpage.png",
+            "sha256": "89af7cfedb98c8941621a10580582d96e2cbdee7bc50904bea7d8e173e0c239f",
+            "bytes": 1196446,
+            "width": 780,
+            "height": 1688
+          }
+        },
+        {
+          "stage": "lodge-on-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 4,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-phone-lodge-on-wager-fullpage.png",
+            "sha256": "435451b6afb1f603f9edfecd3184ac1b424be0a5a6308d14c1698b48126d8004",
+            "bytes": 1244414,
+            "width": 780,
+            "height": 1688
+          }
+        },
+        {
+          "stage": "lodge-off-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 12,
+            "calls": 167,
+            "triangles": 109416,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": false,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-phone-lodge-off-wager-fullpage.png",
+            "sha256": "435451b6afb1f603f9edfecd3184ac1b424be0a5a6308d14c1698b48126d8004",
+            "bytes": 1244414,
+            "width": 780,
+            "height": 1688
+          }
+        },
+        {
+          "stage": "lodge-on-restored-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 20,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-phone-lodge-on-restored-wager-fullpage.png",
+            "sha256": "435451b6afb1f603f9edfecd3184ac1b424be0a5a6308d14c1698b48126d8004",
+            "bytes": 1244414,
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ]
+    },
+    {
+      "label": "baseline",
+      "profile": "tablet",
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "mobile": true,
+        "dpr": 2
+      },
+      "passed": true,
+      "intentional_webgl_fallback": false,
+      "page_errors": [],
+      "console": [],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fresh-lodge-on",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 1000,
+          "stats": {
+            "models": 0,
+            "frames": 2,
+            "calls": 166,
+            "triangles": 130132,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 45.038673400878906,
+              "y": 80,
+              "width": 933.922607421875,
+              "height": 37.66558074951172,
+              "top": 80,
+              "right": 978.9612808227539,
+              "bottom": 117.66558074951172,
+              "left": 45.038673400878906
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "baseline-tablet-fresh-lodge-on-fullpage.png",
+            "sha256": "50a0a19d5d8140239c2dac900f383a5ea6867605d407ce2ded013fabf17fdd0d",
+            "bytes": 3023850,
+            "width": 2048,
+            "height": 1536
+          }
+        }
+      ]
+    },
+    {
+      "label": "candidate",
+      "profile": "tablet",
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "mobile": true,
+        "dpr": 2
+      },
+      "passed": true,
+      "intentional_webgl_fallback": false,
+      "page_errors": [],
+      "console": [],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fresh-lodge-on",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 1000,
+          "stats": {
+            "models": 0,
+            "frames": 2,
+            "calls": 166,
+            "triangles": 130132,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-tablet-fresh-lodge-on-fullpage.png",
+            "sha256": "cf0650b44e4398ac6b738ed3167b70dd25e4f0dbcdb4fcd977e80f78e7346991",
+            "bytes": 2998686,
+            "width": 2048,
+            "height": 1536
+          }
+        },
+        {
+          "stage": "lodge-on-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 4,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 45
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-tablet-lodge-on-wager-fullpage.png",
+            "sha256": "c396b1feb352eb882737e268729b05b36339b91feb3f1c24593ba323e5d968ae",
+            "bytes": 3050269,
+            "width": 2048,
+            "height": 1536
+          }
+        },
+        {
+          "stage": "lodge-off-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 12,
+            "calls": 167,
+            "triangles": 109416,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": false,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-tablet-lodge-off-wager-fullpage.png",
+            "sha256": "7f3bcbc09d4997fadab76e31aecc2d47ed1a43999278a7e45fd2bf1f0d406358",
+            "bytes": 3032590,
+            "width": 2048,
+            "height": 1536
+          }
+        },
+        {
+          "stage": "lodge-on-restored-wager",
+          "scene": "ready",
+          "world": "christmas",
+          "phase": "betting",
+          "bank": 975,
+          "stats": {
+            "models": 1,
+            "frames": 20,
+            "calls": 170,
+            "triangles": 130372,
+            "textures": 47
+          },
+          "graphics": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "errors": []
+          },
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": true
+          },
+          "screenshot": {
+            "name": "candidate-tablet-lodge-on-restored-wager-fullpage.png",
+            "sha256": "c396b1feb352eb882737e268729b05b36339b91feb3f1c24593ba323e5d968ae",
+            "bytes": 3050269,
+            "width": 2048,
+            "height": 1536
+          }
+        }
+      ]
+    },
+    {
+      "label": "candidate-fallback",
+      "profile": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "mobile": false,
+        "dpr": 1
+      },
+      "passed": true,
+      "intentional_webgl_fallback": true,
+      "page_errors": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "THREE.WebGLRenderer: Error creating WebGL context."
+        },
+        {
+          "type": "warning",
+          "text": "Error: Error creating WebGL context.\n    at new ec (http://table.test/vendor/three.module.min.js:6:439722)\n    at http://table.test/table-scene.js?v=e1df860bca0b01bc:1852:18"
+        }
+      ],
+      "failed_local_responses": [],
+      "observations": [
+        {
+          "stage": "fallback-on",
+          "scene": "fallback",
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 60.09461975097656,
+              "y": 80,
+              "width": 1245.810791015625,
+              "height": 37.66558074951172,
+              "top": 80,
+              "right": 1305.9054107666016,
+              "bottom": 117.66558074951172,
+              "left": 60.09461975097656
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": false
+          },
+          "screenshot": {
+            "name": "candidate-fallback-desktop-fallback-on-fullpage.png",
+            "sha256": "ebe27a2d47cc6354b8c4a739bffc5d91728e78cb6fbefbe5a61d441dda12a380",
+            "bytes": 984710,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "fallback-off",
+          "scene": "fallback",
+          "holiday": {
+            "visible": false,
+            "display": "none",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "xmas": false,
+            "world": "christmas",
+            "scene3d": false
+          },
+          "screenshot": {
+            "name": "candidate-fallback-desktop-fallback-off-fullpage.png",
+            "sha256": "ec1b9c8fc06e12587f379e055f3e91ff104739edfedd21a3108dfc6a670114ea",
+            "bytes": 952421,
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "stage": "fallback-on-restored",
+          "scene": "fallback",
+          "holiday": {
+            "visible": true,
+            "display": "flex",
+            "box": {
+              "x": 60.09461975097656,
+              "y": 80,
+              "width": 1245.810791015625,
+              "height": 37.66558074951172,
+              "top": 80,
+              "right": 1305.9054107666016,
+              "bottom": 117.66558074951172,
+              "left": 60.09461975097656
+            },
+            "xmas": true,
+            "world": "christmas",
+            "scene3d": false
+          },
+          "screenshot": {
+            "name": "candidate-fallback-desktop-fallback-on-restored-fullpage.png",
+            "sha256": "ebe27a2d47cc6354b8c4a739bffc5d91728e78cb6fbefbe5a61d441dda12a380",
+            "bytes": 984710,
+            "width": 1366,
+            "height": 768
+          }
+        }
+      ]
+    }
+  ],
+  "manual_review": {
+    "desktop": "Flat cross-screen strand removed; physical tree bulbs remain and visibly toggle on/off/on; camera drag/reset keeps lighting attached to the room. 2D/fallback strand retained.",
+    "phone": "Flat strand removed with stable framing and controls; wager UI preserved. The seated frame excludes the tree, so it does not visually establish the physical tree-light toggle.",
+    "tablet": "Flat strand removed; tree bulbs visibly turn off and return; ornaments, tree and fireplace retained.",
+    "other_worlds": "All five other 3D worlds visibly contain no screen-attached strand; returning to 3D Lodge preserves the lit tree and wager."
+  },
+  "automated_checks": {
+    "focused_preflight": "7 of 7 runs passed; 30 complete page screenshots",
+    "webkit_christmas_methods": "Both fallback/calendar and ready-3D methods passed; the ready-3D case did not skip",
+    "webkit_core": "37 of 37 passed",
+    "webkit_session": "13 of 13 passed",
+    "webkit_worlds": "27 of 28 methods passed; one rotated-Maker method failed both subcases",
+    "webkit_shared": "18 of 20 passed; coach-note and Ready cash snapshot assertions failed",
+    "native_workflow": "Build-and-launch job succeeded; no native app distribution",
+    "chromium_session": "Still running at acceptance checkpoint; separate from completed Christmas preflight"
+  },
+  "known_test_failures": {
+    "rotation": "Exact 0.5394317601386334 not greater than 1 reproduced in unchanged-runtime baseline run49214600883.",
+    "coach_note": "Exact expected coach-is-off text mismatch reproduced in baseline run49214600883.",
+    "ready_cash_snapshot": "2475 != 2500 matches prior released-pilot run49182464955/job151298368272; it passed the fresh baseline run, so the observation remains intermittent. No accounting fix is claimed.",
+    "trilux": "Passed this candidate run after failing fresh baseline; no TriLux correction is claimed."
+  },
+  "publication": "Pending; this receipt is pre-publication browser acceptance."
+}
