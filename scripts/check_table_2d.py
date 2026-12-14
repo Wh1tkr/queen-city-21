@@ -111,10 +111,23 @@ GEOMETRY = r"""() => {
     for(const selector of ['#app','#table','.dz','#dhand','.mid','#srow','#seats','#rack','footer','#tableNav','#oL','#oR']){
         const el=document.querySelector(selector);if(visible(el))parts[selector]=rect(el);
     }
+    let roundResult=null;
+    const result=document.querySelector('#roundResult');
+    if(visible(result)){
+        const textRuns=[],walker=document.createTreeWalker(result,NodeFilter.SHOW_TEXT);
+        for(let node;(node=walker.nextNode());){
+            if(!node.textContent.trim()||!visible(node.parentElement))continue;
+            const range=document.createRange();range.selectNodeContents(node);
+            for(const r of range.getClientRects())if(r.width>0&&r.height>0)textRuns.push({
+                text:node.textContent.trim(),x:r.x,y:r.y,right:r.right,bottom:r.bottom,
+                fontSize:getComputedStyle(node.parentElement).fontSize});
+        }
+        roundResult={...rect(result),textRuns,accessibleLabel:result.getAttribute('aria-label'),title:result.title};
+    }
     return {activeSurface:!document.querySelector('#home').hidden?'home':!document.querySelector('#train').hidden?'training':'table',
         viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
         document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},
-        classes:document.documentElement.className,controls,labels,parts,handGroups,
+        classes:document.documentElement.className,controls,labels,parts,handGroups,roundResult,
         toast:document.querySelector('#toast.show')?{text:document.querySelector('#toast').textContent,...rect(document.querySelector('#toast'))}:null,
         cards:[...document.querySelectorAll('#dhand .card,#seats .card,.opp .card')].filter(visible)
             .map(el=>({label:el.getAttribute('aria-label'),...rect(el)}))};
@@ -185,6 +198,22 @@ def geometry_violations(row, mobile):
         for other in groups[i + 1:]:
             if overlaps(r, other["bounds"]):
                 violations.append({"kind": "hands-overlap", "first": hand, "second": other})
+    result = g.get("roundResult")
+    if result:
+        region = g["parts"].get(".mid")
+        for run in result["textRuns"]:
+            if not region or run["x"] < region["x"] - 1 or run["y"] < region["y"] - 1 or \
+                    run["right"] > region["right"] + 1 or run["bottom"] > region["bottom"] + 1:
+                violations.append({"kind": "result-text-outside-reserved-region", "text": run, "region": region})
+            for hand in groups:
+                if overlaps(run, hand["bounds"]):
+                    violations.append({"kind": "result-text-overlaps-hand", "text": run, "hand": hand})
+            for control in g["controls"]:
+                if control.get("wallet") and overlaps(run, control):
+                    violations.append({"kind": "result-text-overlaps-wallet", "text": run, "control": control})
+            for label in g["labels"]:
+                if any(overlaps(run, line) for line in label["lines"]):
+                    violations.append({"kind": "result-text-overlaps-label", "text": run, "label": label})
     toast = g.get("toast")
     if toast:
         if toast["x"] < -1 or toast["y"] < -1 or toast["right"] > width + 1 or toast["bottom"] > height + 1:

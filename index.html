@@ -484,6 +484,7 @@ html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;mar
 #roundResult[data-outcome=win] strong{color:#d5edbc;text-shadow:0 0 18px #9fd27a40}
 #roundResult[data-outcome=loss] strong{color:#ffd0bf}
 #roundResult small{display:block;margin-top:3px;color:#dfdccd;font:550 11px/1.25 system-ui}
+#roundResult .round-result-compact{display:none}
 .mid:has(#roundResult:not([hidden])) .table-imprint{opacity:.12}
 .mid:has(#msg.show) #roundResult{visibility:hidden}
 /* Both ends of the table are cut from a single piece of baize inside one rail. */
@@ -1163,9 +1164,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: ccbc3d366f62cf79 -->
+<!-- Scene assets: ef82b8dd047e6870 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
-<link rel="stylesheet" href="table-2d.css?v=0868c765c86cc4ac">
+<link rel="stylesheet" href="table-2d.css?v=02937958ced73871">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1242,7 +1243,7 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
    <text id="bjTxt" x="310" y="154" text-anchor="middle"></text>
   </svg>
 
-  <div id="roundResult" role="status" aria-live="polite" aria-atomic="true" hidden><strong></strong><small></small></div>
+  <div id="roundResult" role="status" aria-live="polite" aria-atomic="true" hidden><strong></strong><small></small><div class="round-result-compact" aria-hidden="true"><span class="round-result-amount"></span><span class="round-result-verdict"></span></div></div>
   <div id="msg" role="status" aria-live="polite"></div>
  </div>
  <div id="srow"><div class="oside" id="oL"></div><div id="seats"></div><div class="oside" id="oR"></div></div>
@@ -1480,7 +1481,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 9f018da66af4';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 697364f8a27a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1620,7 +1621,13 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
   CWB=Math.min(CWB,Math.max(44,(handSpace-112-(oo?65:0))/3.56));
  }
  DE.style.setProperty('--cwb',CWB.toFixed(1)+'px');
- requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4);fitClassicHands();fitClassicSpace();fitClassicHands();alignAmt();markActive();if($('#toast').classList.contains('show'))placeToast($('#toast'))})}
+ requestAnimationFrame(()=>{const sr=$('#srow');DE.classList.toggle('btnup',!LAND&&DE.classList.contains('opps')&&!!sr&&it+CWB*.95+54+64>sr.getBoundingClientRect().top/U-4);fitClassicHands();sizeClassicResult();fitClassicSpace();fitClassicHands();alignAmt();markActive();if($('#toast').classList.contains('show'))placeToast($('#toast'))})}
+function sizeClassicResult(){
+ const app=$('#app'),result=$('#roundResult');
+ if(DE.classList.contains('cinematic')||app.hidden||result.hidden){app.style.removeProperty('--2d-result-height');return}
+ // Logical height remains correct when Sideways rotates the entire table.
+ app.style.setProperty('--2d-result-height',Math.ceil(result.offsetHeight+2)+'px');
+}
 function fitClassicSpace(){
  if(DE.classList.contains('cinematic')||$('#app').hidden||LAND)return;
  const table=$('#table');
@@ -2872,15 +2879,26 @@ let resultTimeout;
 function hideRoundResult(){
  clearTimeout(resultTimeout);
  $('#roundResult').hidden=true;
+ $('#app').style.removeProperty('--2d-result-height');
 }
 function showRoundResult(net,entry,blackjack){
  clearTimeout(resultTimeout);resultTimeout=setTimeout(hideRoundResult,3200);
  const result=$('#roundResult'),verdict=roundVerdict(entry,blackjack);
  result.dataset.outcome=net>0?'win':net<0?'loss':'even';
- result.querySelector('strong').textContent=net>0?'You won '+fm(net):net<0?'You lost '+fm(-net):'Broke even · '+fm(0);
+ const title=net>0?'You won '+fm(net):net<0?'You lost '+fm(-net):'Broke even · '+fm(0);
  const line=entry&&(entry.ll||entry.bu||entry.tri||entry.ezStake||entry.insurance)?verdict+' · '+receipt(entry):verdict;
+ // Small 2D tables have a reserved result row. Keep its visible summary short;
+ // the original receipt remains available to assistive reading and in history.
+ const compactVerdict=entry?.hands?.length>1?entry.hands.length+' split hands':verdict
+  .replace(/^Your (\d+) · Dealer (\d+)$/,'$1 vs $2').replace(/^You busted with /,'Bust ')
+  .replace(/^Dealer busted with /,'Dealer bust ').replace('Both have blackjack · Push','Blackjack push')
+  .replace('Blackjack · Even money','Even money').replace('Net for this round','Round total');
+ result.querySelector('strong').textContent=title;
  result.querySelector('small').textContent=line.split(' · ').map(x=>x.replace(/ /g,'\u00a0')).join('\u00a0· ');/* wrap only after a dot, between items, never inside "Buster −$5" */
- const fresh=result.hidden;result.hidden=false;if(fresh)studioRoundCue();
+ result.querySelector('.round-result-amount').textContent=net>0?'+'+fm(net):net<0?'−'+fm(-net):fm(0)+' net';
+ result.querySelector('.round-result-verdict').textContent=compactVerdict;
+ result.setAttribute('aria-label',title+' · '+line);result.title=title+' · '+line;
+ const fresh=result.hidden;result.hidden=false;sizeClassicResult();if(fresh)studioRoundCue();
  if(fresh&&!reduced&&result.animate)result.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 /* Book the settled round in one step, with no animation: stats, the shoe report, hand history, hand sharing and the saved
@@ -3155,7 +3173,7 @@ const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??
  sitUI();accUI();$('#bjTxt').textContent='BLACKJACK PAYS '+bjWords(TB).toUpperCase();$('#tableLimits').textContent=TB.decks+' decks · '+fm(TB.min)+' minimum';$('#dealerPolicy').textContent=TB.h17?'Dealer hits soft 17':'Dealer stands on all 17s';$('#tblName').textContent=TB.name;fitClassicHands();
  // Settled opponent notes and the result banner can grow without a resize.
  // Refit that final 2D composition before measuring chip animation anchors.
- if(!DE.classList.contains('cinematic')){fitClassicSpace();fitClassicHands();alignAmt()}
+ if(!DE.classList.contains('cinematic')){sizeClassicResult();fitClassicSpace();fitClassicHands();alignAmt()}
  trays();renderTableGlance()}
 $('#rack').innerHTML=DEN.map(d=>`<button class="chip c${d}" data-v="${d}" aria-label="Add $${d} chip">${d>=1000?'1K':d}</button>`).join('');
 $('#rack').onclick=e=>{if(DRG.skip)return;const b=e.target.closest('.chip');if(b)addChip(+b.dataset.v,b)};
