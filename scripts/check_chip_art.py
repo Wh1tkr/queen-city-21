@@ -170,8 +170,22 @@ class ChipCheck:
         self.save()
         self.step("wait for visible " + key, lambda: target.wait_for(state="visible", timeout=30000))
         self.step("scroll to " + key, lambda: target.scroll_into_view_if_needed(timeout=30000))
-        self.step("select " + key + " " + value, lambda: target.select_option(value, timeout=30000))
-        self.page.wait_for_function("([key,value])=>__bj.P.set.look[key]===value", arg=[key, value])
+        if self.args.view == "cinematic":
+            option = target.evaluate("""(el,value) => [...el.options].findIndex(option=>option.value===value && !option.disabled)""", value)
+            self.check("requested native select option is available", option >= 0, {"key": key, "value": value, "index": option})
+            self.step("open native " + key + " picker", lambda: target.tap(timeout=30000) if self.profile["mobile"] else target.click(timeout=30000))
+            self.check("native select receives real pointer focus", target.evaluate("el=>document.activeElement===el && !el.disabled"), key)
+            def keyboard_selection():
+                self.page.keyboard.press("Home")
+                for _ in range(option):
+                    self.page.keyboard.press("ArrowDown")
+                self.page.keyboard.press("Enter")
+            self.step("keyboard select " + key + " " + value, keyboard_selection)
+        else:
+            self.step("select " + key + " " + value, lambda: target.select_option(value, timeout=30000))
+        self.page.wait_for_function("""([key,value]) =>
+            document.querySelector('[data-studio="'+key+'"]').value===value && __bj.P.set.look[key]===value
+        """, arg=[key, value])
 
     def control_state(self, key):
         return self.page.locator('[data-studio="' + key + '"]').evaluate("""el => {
