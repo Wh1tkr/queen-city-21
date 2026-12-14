@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 from capture_world import (PROFILES, local_route, require_lit_table, settle_world,
                            source_hashes, table_luminance, world_snapshot)
@@ -32,11 +32,11 @@ GAME = """() => ({bank:__bj.P.bank,bets:{...__bj.bets},phase:__bj.phase,pos:__bj
     history:JSON.parse(localStorage.getItem('qc21-history-v1')||'[]')})"""
 SURFACES = r"""async () => {
     const paths={wallet:'#rack .chip',wagers:'#seats .cx:not(.cchange)',
-        dealer:'.tray-lanes>i',bankroll:'.bank-stack i',
+        dealer:'#tray .tray-lanes>i',previewDealer:'#studioDemo .studio-tray-lanes>span',bankroll:'.bank-stack i',
         preview:'#studioDemo .studio-chip',samples:'#studioChipColors .studio-chip'};
     const surfaces={},images=new Map();
     for(const [name,selector] of Object.entries(paths))surfaces[name]=[...document.querySelectorAll(selector)].map(el=>{
-        const r=el.getBoundingClientRect(),pseudo=name==='wagers'?'::after':name==='dealer'?'::before':null;
+        const r=el.getBoundingClientRect(),pseudo=name==='wagers'?'::after':['dealer','previewDealer'].includes(name)?'::before':null;
         const background=getComputedStyle(el,pseudo).backgroundImage;
         const urls=[...background.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1])
             .filter(url=>url.startsWith('blob:'+location.origin+'/'));
@@ -69,6 +69,7 @@ class ChipCheck:
         self.output = args.output.resolve()
         self.output.mkdir(parents=True, exist_ok=True)
         self.profile = PROFILES[args.profile]
+        self.cdp_captures = False
         self.started = time.monotonic()
         self.report = {
             "label": args.label, "view": args.view, "profile": args.profile,
@@ -81,7 +82,8 @@ class ChipCheck:
             "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "styles": args.styles.split(","), "denominations": DENOMINATIONS,
             "steps": [], "checks": [], "images": [], "page_errors": [],
-            "console": [], "failed_local_responses": [], "geometry_violations": [], "passed": False,
+            "console": [], "failed_local_responses": [], "failed_requests": [], "routed_local_blobs": 0,
+            "geometry_violations": [], "passed": False,
         }
         self.save()
 
@@ -147,7 +149,15 @@ class ChipCheck:
         self.tap("#bMenu")
         self.tap('[data-open="m-look"]')
         self.tap('[data-maker-view="' + self.args.view + '"]')
+        self.settle()
         self.tap('[data-studio-jump="studioChips"]')
+        self.step("wait for the actual Chips section", lambda: self.page.wait_for_function("""() =>
+            document.querySelector('#m-look').classList.contains('open') &&
+            document.querySelector('#m-look').dataset.makerStep==='edit' &&
+            !document.querySelector('#studioChips').hidden &&
+            document.querySelector('[data-studio-jump="studioChips"]').getAttribute('aria-pressed')==='true'
+        """, timeout=30000))
+        self.settle()
 
     def close_maker(self):
         self.tap("#studioDone")
@@ -155,9 +165,48 @@ class ChipCheck:
         self.settle()
 
     def select(self, key, value):
-        self.step("select " + key + " " + value, lambda: self.page.locator(
-            '[data-studio="' + key + '"]').select_option(value))
+        target = self.page.locator('[data-studio="' + key + '"]')
+        self.report.setdefault("select_controls", []).append(self.control_state(key))
+        self.save()
+        self.step("wait for visible " + key, lambda: target.wait_for(state="visible", timeout=30000))
+        self.step("scroll to " + key, lambda: target.scroll_into_view_if_needed(timeout=30000))
+        self.step("select " + key + " " + value, lambda: target.select_option(value, timeout=30000))
         self.page.wait_for_function("([key,value])=>__bj.P.set.look[key]===value", arg=[key, value])
+
+    def control_state(self, key):
+        return self.page.locator('[data-studio="' + key + '"]').evaluate("""el => {
+            const r=el.getBoundingClientRect(),s=getComputedStyle(el),maker=document.querySelector('#m-look');
+            const blocked=el.closest('[inert],[hidden],fieldset[disabled],[aria-disabled="true"]');
+            return {key:el.dataset.studio,value:el.value,disabled:el.disabled,
+                display:s.display,visibility:s.visibility,opacity:s.opacity,
+                rect:{x:r.x,y:r.y,width:r.width,height:r.height},
+                visible:el.checkVisibility?el.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):r.width>0&&r.height>0,
+                blockedAncestor:blocked?{tag:blocked.tagName,id:blocked.id,hidden:blocked.hidden,inert:blocked.inert}:null,
+                sectionHidden:document.querySelector('#studioChips').hidden,
+                makerOpen:maker.classList.contains('open'),makerStep:maker.dataset.makerStep,
+                scene:document.querySelector('#tableScene')?.dataset.scene};
+        }""")
+
+    def screenshot(self, filename):
+        path = self.output / filename
+        if not self.cdp_captures:
+            try:
+                return self.page.screenshot(path=path, full_page=True, animations="allow", timeout=20000), "Unmodified full page with actual table and UI"
+            except PlaywrightTimeoutError as error:
+                if self.args.browser != "chromium":
+                    raise
+                self.report.setdefault("capture_fallbacks", []).append({"file": filename, "reason": str(error),
+                    "method": "Chromium Page.captureScreenshot of the unchanged viewport"})
+                self.cdp_captures = True
+                self.save()
+        cdp = self.page.context.new_cdp_session(self.page)
+        try:
+            data = cdp.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False, "fromSurface": True})
+            png = base64.b64decode(data["data"])
+            path.write_bytes(png)
+            return png, "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+        finally:
+            cdp.detach()
 
     def atlas_hash(self):
         details = self.page.evaluate(r"""() => {
@@ -204,17 +253,17 @@ class ChipCheck:
             row["geometry"] = self.page.evaluate(GEOMETRY)
             row["geometry_violations"] = geometry_violations(row, self.profile["mobile"])
             self.report["geometry_violations"].extend({"image": name, **v} for v in row["geometry_violations"])
+        self.report["images"].append(row)
+        self.save()
         filename = name + ".png"
         # Capture the live compositor. Fast-forwarding CSS animations can fire
         # game transition callbacks while Playwright is waiting for a frame.
-        png = self.step("capture " + name, lambda: self.page.screenshot(
-            path=self.output / filename, full_page=True, animations="allow", timeout=20000))
+        png, capture_kind = self.step("capture " + name, lambda: self.screenshot(filename))
         row.update(file=filename, sha256=hashlib.sha256(png).hexdigest(),
-                   capture_kind="Unmodified full page with actual table and UI")
+                   capture_kind=capture_kind)
         if self.args.view == "cinematic" and not maker:
             row["luminance"] = table_luminance(self.page, png)
             require_lit_table(row["luminance"])
-        self.report["images"].append(row)
         self.save()
         print(json.dumps({"view": self.args.view, "profile": self.args.profile, "image": filename}), flush=True)
         return row
@@ -268,7 +317,8 @@ class ChipCheck:
             self.check("all six wallet denominations exist", [int(v["denomination"]) for v in inventory["wallet"]] == list(DENOMINATIONS))
             self.check("dealer tray and actual wagers are present", len(inventory["dealer"]) == 6 and bool(inventory["wagers"]))
             if not self.args.baseline:
-                for surface in ("wallet", "wagers", "dealer", "bankroll", "preview", "samples"):
+                self.check("Maker dealer tray has six denominations", len(inventory["previewDealer"]) == 6)
+                for surface in ("wallet", "wagers", "dealer", "previewDealer", "bankroll", "preview", "samples"):
                     self.check("shared artwork reaches " + surface,
                                bool(inventory[surface]) and all(v["sharedArt"] and v["decodedArt"] for v in inventory[surface]),
                                [{k: v for k, v in item.items() if k != "backgroundPrefix"} for item in inventory[surface]])
@@ -283,6 +333,7 @@ class ChipCheck:
         self.step("set custom $25 chip color", lambda: self.page.locator('[data-studio-den="25"]').fill("#1287c2"))
         self.page.wait_for_function("__bj.P.set.look.chipColors[25]==='#1287c2' && __bj.P.set.look.chipStyle==='ceramic'")
         self.step("set light $100 chip color", lambda: self.page.locator('[data-studio-den="100"]').fill("#f2e8d5"))
+        self.select("equipment", "chrome")
         hashes = []
         for edge in EDGES:
             self.select("chipEdge", edge)
@@ -472,7 +523,16 @@ class ChipCheck:
                                       reduced_motion="reduce", service_workers="block")
         context.set_default_timeout(15000)
         context.set_default_navigation_timeout(30000)
-        context.route("**/*", local_route(self.root))
+        serve_checkout = local_route(self.root)
+        def route_local(route):
+            # WebKit routes object URLs through its request interception hook.
+            # These bytes belong to this isolated page, not an external server.
+            if route.request.url.startswith("blob:http://table.test/"):
+                self.report["routed_local_blobs"] += 1
+                route.continue_()
+            else:
+                serve_checkout(route)
+        context.route("**/*", route_local)
         context.add_init_script("""localStorage.setItem('qc21-share-rounds','off');
             if(!localStorage.getItem('bj-cincy'))localStorage.setItem('bj-cincy',JSON.stringify({bank:10000,set:{
                 tableView:""" + json.dumps(self.args.view) + """,table:'floor',rot:false,sound:false,ambience:false,
@@ -483,6 +543,7 @@ class ChipCheck:
         self.page.on("console", lambda m: self.report["console"].append({"type": m.type, "text": m.text}) if m.type in ("warning", "error") else None)
         self.page.on("response", lambda r: self.report["failed_local_responses"].append(
             {"url": r.url, "status": r.status}) if r.url.startswith("http://table.test") and r.status >= 400 else None)
+        self.page.on("requestfailed", lambda r: self.report["failed_requests"].append({"url": r.url, "error": r.failure}))
         try:
             self.step("open isolated checkout", lambda: self.page.goto("http://table.test", wait_until="domcontentloaded"))
             self.ready()
@@ -509,6 +570,7 @@ class ChipCheck:
         except Exception:
             try:
                 self.report["failure_state"] = self.game()
+                self.report["failure_controls"] = [self.control_state(key) for key in ("chipStyle", "chipEdge")]
                 png = self.page.screenshot(path=self.output / "failure.png", full_page=True, timeout=5000)
                 self.report["failure_image_sha256"] = hashlib.sha256(png).hexdigest()
             except Exception as error:

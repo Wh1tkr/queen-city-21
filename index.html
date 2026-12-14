@@ -267,9 +267,9 @@ html.land .opp{--cw:calc(var(--cwb)*.54);max-width:none}
 .seat.mini .spot{min-width:24px;min-height:24px;width:calc(var(--cw)*.8);height:calc(var(--cw)*.8);border-width:1.5px;cursor:default}
 .seat.mini .amt{font-size:10px;min-height:12px}.seat.mini .tot{font-size:10px;bottom:-8px;padding:0 6px}.seat.mini .res{font-size:10px;padding:2px 5px}
 /* Rows 0–4 are purse stacks, row 5 is a single chip, and row 6 is the dealer roll.
-   Each denomination's edge inserts follow its photographed face around the cylinder. */
+   Each denomination's edge inserts follow its inlay around the cylinder. */
 .c1{--column:0%}.c5{--column:20%}.c25{--column:40%}.c100{--column:60%}.c500{--column:80%}.c1000{--column:100%}
-.rack .chip[data-n],.chip.ghost,.chip.drag,.cx:not(.cchange)::after,.tray-lanes>i::before{
+.rack .chip[data-n],.chip.ghost,.chip.drag,.cx:not(.cchange)::after,.tray-lanes>i::before,.studio-tray-lanes>span::before{
  background-image:var(--qc-chip-sheet,url(img/chip-inlays.webp));background-position:var(--column) var(--chip-row,83.333333%);background-size:600% 700%;background-repeat:no-repeat}
 .chips .cx{position:absolute;left:calc(var(--x,0)*var(--cs) + var(--j,0px));bottom:calc(var(--k)*var(--cs)*.09 + var(--cs)*.14);width:100%;height:calc(var(--cs)*.74)}
 .cx::after{content:'';position:absolute;inset:0;filter:drop-shadow(0 .8px .5px #100b0780)}
@@ -986,9 +986,16 @@ html[data-studio-font=italic] #feltName{font-family:Georgia,serif;font-style:ita
 html[data-studio-mark]:not([data-studio-mark=bridge]) #studioBridge{display:none}
 html[data-studio-mark]:not([data-studio-mark=bridge]):not([data-studio-mark=none]) #studioImprint{display:block}
 html[data-studio-mark=none] #studioBridge{display:none}
-html[data-studio-equipment=brass] #shoe .rot,html[data-studio-equipment=brass] #discard .rot,html[data-studio-equipment=brass] #tray{filter:sepia(.5) saturate(1.3) drop-shadow(0 3px 5px #0009)}
-html[data-studio-equipment=chrome] #shoe .rot,html[data-studio-equipment=chrome] #discard .rot,html[data-studio-equipment=chrome] #tray{filter:grayscale(1) brightness(1.22) drop-shadow(0 3px 5px #0009)}
-html[data-studio-equipment=smoke] #shoe .rot,html[data-studio-equipment=smoke] #discard .rot,html[data-studio-equipment=smoke] #tray{filter:grayscale(.7) brightness(.72) drop-shadow(0 3px 5px #0009)}
+/* Equipment finishes tint the tray frame while denomination colors stay true. */
+html[data-studio-equipment=brass],.studio-demo[data-studio-equipment=brass]{--equipment-finish:sepia(.5) saturate(1.3)}
+html[data-studio-equipment=chrome],.studio-demo[data-studio-equipment=chrome]{--equipment-finish:grayscale(1) brightness(1.22)}
+html[data-studio-equipment=smoke],.studio-demo[data-studio-equipment=smoke]{--equipment-finish:grayscale(.7) brightness(.72)}
+html[data-studio-equipment=classic],.studio-demo[data-studio-equipment=classic]{--equipment-finish:none}
+html[data-studio-equipment]:not([data-studio-equipment=classic]) #tray{filter:drop-shadow(0 3px 5px #0009)}
+.tray-photo::before,.studio-tray::before{content:"";position:absolute;inset:0;background:inherit;border-radius:inherit;filter:var(--equipment-finish,none);pointer-events:none}
+html[data-studio-equipment=brass] #shoe .rot,html[data-studio-equipment=brass] #discard .rot{filter:sepia(.5) saturate(1.3) drop-shadow(0 3px 5px #0009)}
+html[data-studio-equipment=chrome] #shoe .rot,html[data-studio-equipment=chrome] #discard .rot{filter:grayscale(1) brightness(1.22) drop-shadow(0 3px 5px #0009)}
+html[data-studio-equipment=smoke] #shoe .rot,html[data-studio-equipment=smoke] #discard .rot{filter:grayscale(.7) brightness(.72) drop-shadow(0 3px 5px #0009)}
 html[data-studio-buttons=metal] footer .btn:not(.pri){background:linear-gradient(170deg,#ffffff2b,#101820 47%,#0009),color-mix(in srgb,var(--trim) 20%,#152024);border-color:var(--trimline)}
 html[data-studio-buttons=wood] footer .btn:not(.pri){background:linear-gradient(#ffffff18,#0007),url(img/wood-n.webp) center/180px 100px,var(--rail);background-blend-mode:normal,soft-light,normal;border-color:var(--trimline)}
 html[data-studio-buttons=glass] footer .btn:not(.pri){background:linear-gradient(165deg,#ffffff27,#ffffff07 45%,#0008),#142422;border-color:var(--trimline)}
@@ -1015,11 +1022,14 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 .studio-equipment{position:absolute;inset:4% 8% auto;display:flex;align-items:center;justify-content:space-between;height:22%;pointer-events:none}
 .studio-equipment i{display:block;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #0008)}
 .studio-discard{width:10%;background-image:url(img/discard.webp);transform:rotate(-12deg)}
-.studio-tray{width:46%;background-image:url(img/rack.webp)}
+.studio-equipment .studio-tray{position:relative;width:46%;height:auto;aspect-ratio:1000/281;background-image:url(img/rack.webp);background-size:100% 100%}
+.studio-tray-lanes{position:absolute;inset:3% 1.1% 4%;display:flex;gap:1px;padding:1px;background:#211b15;border-radius:2px;overflow:hidden}
+.studio-tray-lanes>span{flex:1;position:relative;overflow:hidden;border-radius:2px;background:linear-gradient(90deg,#59493a,#201b17 14%,#100f0e 45%,#23201b 78%,#66523e)}
+.studio-tray-lanes>span::before{content:"";position:absolute;inset:0;--chip-row:100%;clip-path:inset(2.68% 0 0 round 43% 43% 1px 1px / 5% 5% 1px 1px)}
 .studio-shoe{width:9%;background-image:url(img/shoe.webp);transform:rotate(16deg)}
-.studio-demo[data-studio-equipment=brass] .studio-equipment i{filter:sepia(.5) saturate(1.3) drop-shadow(0 2px 2px #0008)}
-.studio-demo[data-studio-equipment=chrome] .studio-equipment i{filter:grayscale(1) brightness(1.22) drop-shadow(0 2px 2px #0008)}
-.studio-demo[data-studio-equipment=smoke] .studio-equipment i{filter:grayscale(.7) brightness(.72) drop-shadow(0 2px 2px #0008)}
+.studio-demo[data-studio-equipment=brass] .studio-equipment i:not(.studio-tray){filter:sepia(.5) saturate(1.3) drop-shadow(0 2px 2px #0008)}
+.studio-demo[data-studio-equipment=chrome] .studio-equipment i:not(.studio-tray){filter:grayscale(1) brightness(1.22) drop-shadow(0 2px 2px #0008)}
+.studio-demo[data-studio-equipment=smoke] .studio-equipment i:not(.studio-tray){filter:grayscale(.7) brightness(.72) drop-shadow(0 2px 2px #0008)}
 .studio-action{position:absolute;bottom:8%;right:6%;padding:4px 9px;border-radius:5px;border:1px solid var(--trim);background:linear-gradient(#f2d690,#c99a3c);color:#1b1206;font:700 7px Inter,sans-serif;letter-spacing:.08em}
 .studio-demo[data-studio-buttons=metal] .studio-action{background:linear-gradient(165deg,#ffffff65,#ffffff0b 40%,#0007),var(--trim)}
 .studio-demo[data-studio-buttons=wood] .studio-action{background:linear-gradient(#fff2,#0005),url(img/wood-n.webp) center/90px,var(--rail);color:#fff}
@@ -1315,7 +1325,7 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
     <button id="studioExploreWorld" type="button" data-maker-only="cinematic" aria-label="Play in this world">Play<span class="maker-play-extra"> in this world</span> <span aria-hidden="true">↗</span></button></div>
    <div class="studio-demo" id="studioDemo" aria-hidden="true"><div class="studio-surface">
     <div class="studio-print"><span id="studioPrintName">Queen City 21</span><small id="studioPrintMark">BLACKJACK</small></div>
-    <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
+    <div class="studio-equipment" aria-hidden="true"><i class="studio-discard"></i><i class="studio-tray"><span class="studio-tray-lanes"><span class="c1"></span><span class="c5"></span><span class="c25"></span><span class="c100"></span><span class="c500"></span><span class="c1000"></span></span></i><i class="studio-shoe"></i></div><div class="studio-back"></div><div class="studio-cards"><div class="studio-card"><div class="face front" id="studioCardA"></div></div><div class="studio-card"><div class="face front" id="studioCardB"></div></div></div>
     <div class="studio-ring left"></div><div class="studio-ring right"></div><span class="studio-action">DEAL</span><div class="studio-demo-chips"><span class="studio-chip c1">1</span><span class="studio-chip c5">5</span><span class="studio-chip c25">25</span><span class="studio-chip c100">100</span><span class="studio-chip c500">500</span><span class="studio-chip c1000">1K</span></div>
    </div></div>
    <p id="sceneViewNote">Changes are saved as you make them.</p>
@@ -1480,7 +1490,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 3fac60d3c0f6';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 234d358a93ee';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
