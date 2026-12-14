@@ -1163,9 +1163,9 @@ html[data-studio-active=true]:not(.xmas) #app .table-imprint{color:var(--studio-
 @media(max-width:400px){.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chip-colors label{grid-template-columns:28px 1fr 32px}}
 @media(prefers-reduced-motion:reduce){.studio-demo[data-studio-motion=true] .studio-surface::after{animation:none!important}}
 </style>
-<!-- Scene assets: 807689e55d087ad4 -->
+<!-- Scene assets: c2849d1946d48409 -->
 <link rel="stylesheet" href="table-scene.css?v=77bc5ff07e19d794">
-<link rel="stylesheet" href="table-2d.css?v=340e285d45b1616c">
+<link rel="stylesheet" href="table-2d.css?v=cc21bdfa893cfeda">
 <script src="casino-room.js?v=9485183310a184cc" defer></script>
 <script src="table-scene.js?v=e1df860bca0b01bc" defer></script>
 </head>
@@ -1480,7 +1480,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 54de73cd7386';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · fa849b068d1b';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1592,14 +1592,15 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
  const [it,ir,ib,il]=(ROT?[sr,sb,sl,st]:[Math.max(st,view.top),sr,sb,sl]).map(v=>v/u);
  const live=u===1&&!ROT&&!window.__ins,EK={it:'top',ir:'right',ib:'bottom',il:'left'};for(const[k,v]of Object.entries({it,ir,ib,il}))DE.style.setProperty('--'+k,live?`max(${v.toFixed(1)}px, env(safe-area-inset-${EK[k]}))`:v.toFixed(1)+'px');DE.style.setProperty('--rad',Math.max(st,sr,sb,sl)>=20&&u===1?'46px':'26px');
  DE.classList.toggle('rail-tail',view.paintTail&&!LAND&&u===1);
- const compactHeight=!DE.classList.contains('cinematic')&&W<=650?740:660;
+ const classic2d=!DE.classList.contains('cinematic'),compactHeight=classic2d&&W<=650?740:660;
+ const lightReserve=classic2d?(parseFloat(getComputedStyle($('#app')).getPropertyValue('--2d-lights-reserve'))||0):0;
  DE.classList.toggle('landcompact',!DE.classList.contains('cinematic')&&LAND&&W<720);
- DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib<compactHeight);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
+ DE.classList.toggle('rot',ROT);DE.classList.toggle('land',LAND);DE.classList.toggle('fit',u>1);DE.classList.toggle('shortm',!LAND&&H-it-ib-lightReserve<compactHeight);DE.classList.toggle('narrow',!LAND&&W<=600);DE.classList.toggle('nototals',!P.set.totals);DE.classList.remove('tight');
  DE.classList.toggle('compact2d',!DE.classList.contains('cinematic')&&!LAND&&W<=650&&(DE.classList.contains('shortm')||DE.classList.contains('opps')||$('#seats').children.length>1));
  const f=$('footer'),on=$('.grp.on'),show=g=>$$('.grp').forEach(x=>x.classList.toggle('on',x===g));let fh=f.offsetHeight||190;
  if(LAND){show($('#g-bet'));if(f.scrollHeight>f.clientHeight)DE.classList.add('tight');show(on)}
  DE.style.setProperty('--fh',fh+'px');
- const tableH=H-(parseFloat(getComputedStyle(DE).getPropertyValue('--strand-height'))||0);
+ const tableH=H-(parseFloat(getComputedStyle(classic2d?$('#app'):DE).getPropertyValue(classic2d?'--2d-lights-height':'--strand-height'))||0);
  const oo=DE.classList.contains('opps');CWB=LAND?Math.max(34,Math.min((tableH-ib-110)/4.55,(W-il-ir-190)*.14,84)):Math.max(oo?34:40,Math.min((W-il-ir)*(oo?.17:.22),(tableH-it-ib-fh-164-(oo?40:0))/(4.55+(oo?.75:0)),80));
  // Size the 2D cards from the real space left by the controls. Equipment, bets,
  // wallet and type have independent CSS bounds instead of growing with cards.
@@ -1642,7 +1643,8 @@ function fitClassicHands(){
   const card=box.querySelector('.card');if(!card)continue;
   const owner=box.closest('.seat')||box.closest('.opp')||box.closest('.dz');
   if(!owner||!owner.clientWidth)continue;
-  const cs=getComputedStyle(owner),available=owner.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-8;
+  const cs=getComputedStyle(owner);let available=owner.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-8;
+  const handWidth=box.closest('.hand')?.clientWidth||0;if(handWidth>=32)available=Math.min(available,handWidth);
   const base=card.offsetWidth,n=box.children.length,side=box.querySelector('.card.side') ? .45 : 0;
   if(!base||available<32)continue;
   const width=Math.min(base,available/(1+Math.max(0,n-1)*.245+side));

@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T05:41:00Z (UTC)\
+**Status snapshot:** 2026-12-14T05:52:00Z (UTC)\
 **Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
 **Active feature:** TABLE-2D-001 — comprehensive phone and desktop 2D layout improvement\
 **Current owner:** ChatGPT on `codex/2d-table-layout`\
@@ -35,6 +35,10 @@ The next candidate reserves the real height of card rows, keeps Christmas contro
 Second candidate `a25945648bdf5e5a37bafb5689f5ca9f8c584348`, build `40c7e435a761`, is **not accepted**. [Run 49220290249](https://github.com/Wh1tkr/queen-city-21/actions/runs/49220290249) produced 328 candidate images. WebKit passed all 12 ordinary design views. Larger profiles completed the actual wager, split, long-hand, large-payout and five-player flows with expected bankrolls and no page/console/local-asset errors, but crowded layouts still clipped side amounts and wallet chips. On short/narrow screens, tapping a side-circle centre sometimes hit the expanded information icon and opened House rules. The full phone and WebKit play captures also show opponent rows and wrapped footer links pushing the user's wagers below the felt. These are release blockers.
 
 The next correction compacts dense phone layouts, reserves readable payout/result labels, preserves full opponent names through accessible annotations, reduces repeated wager text and makes the wager centre and paytable icon distinct targets. The browser helper now checks the active Home/Training surface instead of the intentionally covered background table, and checks disabled-chip containment, result words, actual paytable open/close and wager-target selection. These are measured failure corrections, with the original gameplay/accounting paths retained. The candidate remains unpublished pending the next browser results.
+
+Third candidate `911d2fda06dad9e5eca3568a9aa2cb338ee015d3`, build `54de73cd7386`, remains **unpublished and not fully accepted**. [Run 49221847702](https://github.com/Wh1tkr/queen-city-21/actions/runs/49221847702) completed all 12 candidate jobs and 372 images. Seven passed: Chromium desktop, laptop, phone, tablet and wide; WebKit phone designs and gameplay. All five remaining jobs finished the complete play and paytable flows before reporting only layout violations. Short-phone's remaining failure is a 6.86px wallet clip at a five-player held result; safe-phone's Christmas wallet clip is 12.80px. Narrow portrait and both landscape sizes still need occupied-table composition changes. No accounting or interaction gate was bypassed.
+
+The fourth correction is restricted to those measured cases: count the Christmas strand consistently in classic height decisions, pair the active hand with its main wager on compact occupied tables, compact opponent metadata and unused decoration, reserve split payout space, and fit long hands to their actual column. Separately, a new broader-suite camera failure was traced exactly to a stale pre-reset DOM position. The unchanged renderer updates the camera before its queued paint pins the DOM. The camera test now waits for a rendered frame and DOM/anchor agreement before the same strict reachability assertion; a focused real-WebGL run is required. The previous rotation-test baseline failures remain open. Candidate 2's core 37/37 and WebKit save 13/13 passed; these are explicitly earlier-source results, not final acceptance.
 
 The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before both the first Grand Casino pilot and this Christmas lighting correction were published.
 

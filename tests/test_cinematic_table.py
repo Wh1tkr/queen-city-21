@@ -963,9 +963,27 @@ class CinematicTableTests(unittest.TestCase):
         # Physical chips move with the table. Return through the actual camera
         # control before requiring every betting target to fit on this phone.
         self.assert_reachable(page, "#sceneResetView", 440, 956)
+        frames_before_reset = page.evaluate("QC21Scene.stats.frames")
         page.locator("#sceneResetView").click()
         page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
             return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=grove_home)
+        # Camera anchors update synchronously; the native hit targets follow
+        # during the next rendered frame. Check their actual alignment too.
+        page.wait_for_function("""frames => {
+            if (!QC21Scene.ready || QC21Scene.stats.frames <= frames) return false;
+            const host = document.querySelector('#tableScene').getBoundingClientRect();
+            const rotated = document.documentElement.classList.contains('rot');
+            const controls = [...document.querySelectorAll('#rack button, #seats .spot, #seats .sb')];
+            return controls.length > 0 && controls.every(el => {
+                const point = QC21Scene.anchor(el);
+                if (!point) return false;
+                let x = point.x / 100, y = point.y / 100;
+                if (rotated) [x, y] = [1 - y, x];
+                const r = el.getBoundingClientRect();
+                return Math.abs(r.x + r.width / 2 - (host.x + x * host.width)) < 1 &&
+                    Math.abs(r.y + r.height / 2 - (host.y + y * host.height)) < 1;
+            });
+        }""", arg=frames_before_reset)
         self.assert_reachable(page, "#bDeal, #rack button, #seats .spot, #seats .sb", 440, 956)
 
 

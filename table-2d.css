@@ -15,6 +15,7 @@ html:not(.cinematic) #app {
   --2d-chip-size: 54px;
   --2d-land-controls: 238px;
   --2d-lights-height: 0px;
+  --2d-lights-reserve: 0px;
   --2d-message-height: 42px;
   display: flex;
   flex-direction: column;
@@ -27,6 +28,7 @@ html:not(.cinematic) #app {
 html:not(.cinematic).xmas #app {
   --strand-height: 30px;
   --2d-lights-height: var(--strand-height);
+  --2d-lights-reserve: 30px;
 }
 
 html:not(.cinematic):has(#toast.show) #app {
@@ -326,6 +328,8 @@ html:not(.cinematic) #app #table .res {
   text-align: center;
   overflow-wrap: normal;
 }
+
+html:not(.cinematic) #app #seats.n4 .res { max-width: 100%; }
 
 /* One player's cards, wager and amount read as a single vertical group. */
 html:not(.cinematic) #app #srow {
@@ -1023,13 +1027,13 @@ html:not(.cinematic).compact2d:not(.land) #app #g-bet .row .btn,
 html:not(.cinematic).compact2d:not(.land) #app #g-bet .row #bDeal,
 html:not(.cinematic).compact2d:not(.land) #app #g-bet .row #bBuy { min-height: 44px; }
 
-html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #srow > #seats:is(.n2, .n3, .n4) { padding-bottom: 90px; }
+html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #srow > #seats:is(.n2, .n3, .n4) { padding-bottom: 84px; }
 html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #srow > #seats:is(.n2, .n3, .n4):not(:has(.sb.has)) { padding-bottom: 0; }
 html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .bets { padding: 5px 0 0; }
 html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .spot { width: 44px; height: 44px; }
 html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .spot::before { display: none; }
 html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .sb {
-  bottom: 24px;
+  bottom: 20px;
   width: 32px;
   height: 32px;
   min-width: 32px;
@@ -1037,48 +1041,78 @@ html:not(.cinematic).compact2d:not(.land):not([data-g=bet]) #app #seats:is(.n2, 
   --cs: 24px;
 }
 
-@media (max-width: 650px) {
-  html:not(.cinematic):not(.land) #app .oside { gap: 4px; margin-bottom: 6px; }
-  html:not(.cinematic):not(.land) #app .oside:empty { margin: 0; }
-  html:not(.cinematic):not(.land) #app .opp {
-    --cw: clamp(30px, calc(var(--cwb) * .48), 38px);
-    flex: 1;
-    width: calc(50% - 2px);
-    max-width: 50%;
-    gap: 2px;
-    padding: 2px;
-  }
-  html:not(.cinematic):not(.land) #app .opp-stack { display: none; }
-  html:not(.cinematic):not(.land) #app .otag {
-    display: grid;
-    grid-template-columns: 14px minmax(0, 1fr);
-    grid-template-rows: 15px 13px;
-    column-gap: 3px;
-    width: 100%;
-    max-width: 100%;
-    padding: 2px 3px;
-    border-radius: 6px;
-  }
-  html:not(.cinematic):not(.land) #app .otag i { grid-area: 1 / 1; width: 14px; height: 14px; font-size: 9px; }
-  html:not(.cinematic):not(.land) #app .otag b {
-    grid-area: 1 / 2;
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 10px;
-    line-height: 15px;
-    text-align: left;
-  }
-  html:not(.cinematic):not(.land) #app .otag .ob {
-    grid-area: 2 / 1 / 3 / -1;
-    font-size: 10px;
-    line-height: 13px;
-    white-space: nowrap;
-  }
-  html:not(.cinematic):not(.land) #app .seat.mini .hand { margin-bottom: 11px; }
-  html:not(.cinematic):not(.land) #app .seat.mini .amt { font-size: 10px; line-height: 12px; }
-  html:not(.cinematic):not(.land) #app .onote:empty { display: none; }
+/* Compact shared tables keep names, bankrolls, cards and stakes together. */
+html:not(.cinematic):is(.compact2d, .land) #app .oside { gap: 4px; margin-bottom: 6px; }
+html:not(.cinematic):is(.compact2d, .land) #app .oside:empty { margin: 0; }
+html:not(.cinematic):is(.compact2d, .land) #app .opp {
+  --cw: clamp(30px, calc(var(--cwb) * .48), 38px);
+  flex: 1;
+  width: calc(50% - 2px);
+  max-width: 50%;
+  gap: 2px;
+  padding: 2px;
+}
+html:not(.cinematic):is(.compact2d, .land) #app .opp-stack { display: none; }
+html:not(.cinematic):is(.compact2d, .land) #app .otag {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  grid-template-rows: 15px 13px;
+  column-gap: 3px;
+  width: 100%;
+  max-width: 100%;
+  padding: 2px 3px;
+  border-radius: 6px;
+}
+html:not(.cinematic):is(.compact2d, .land) #app .otag i { grid-area: 1 / 1; width: 14px; height: 14px; font-size: 9px; }
+html:not(.cinematic):is(.compact2d, .land) #app .otag b {
+  grid-area: 1 / 2;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: left;
+}
+html:not(.cinematic):is(.compact2d, .land) #app .otag .ob {
+  grid-area: 2 / 1 / 3 / -1;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+html:not(.cinematic):is(.compact2d, .land) #app .seat.mini .hand { margin-bottom: 13px; }
+html:not(.cinematic):is(.compact2d, .land) #app #table .seat.mini .tot { min-width: 24px; padding: 1px 4px; bottom: -13px; font-size: 10px; }
+html:not(.cinematic):is(.compact2d, .land) #app .seat.mini .amt { font-size: 10px; line-height: 12px; }
+html:not(.cinematic):is(.compact2d, .land) #app .onote:empty { display: none; }
+
+/* With a full table, an unshared main stake fits beside the owner's cards.
+   This preserves the readable card size and leaves the wallet in view. */
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) > .seat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: 2px 10px;
+  padding: 2px 4px;
+}
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) .hand {
+  grid-area: 1 / 1 / 3 / 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 17px;
+}
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) .bets { grid-area: 1 / 2; align-self: end; padding: 0; }
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) .spot { width: 44px; height: 44px; }
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) .spot::before,
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) .sb { display: none; }
+html:not(.cinematic):is(.compact2d, .land).opps:not([data-g=bet]) #app #seats.n1:not(:has(.sb.has)) .amt {
+  grid-area: 2 / 2;
+  align-self: start;
+  max-width: none;
+  transform: none !important;
+  white-space: nowrap;
 }
 
 /* A genuinely short landscape screen has a compact control rail. The dealer
@@ -1210,10 +1244,63 @@ html:not(.cinematic).land #app #table:has(#seats:is(.n2, .n3, .n4)) {
 }
 
 html:not(.cinematic).land.opps #app #srow { display: grid; }
+html:not(.cinematic).land.opps #app .oside { gap: 2px; margin-bottom: 4px; }
+html:not(.cinematic).land.opps #app .oside:empty { margin: 0; }
+html:not(.cinematic).land.opps #app .opp { gap: 0; padding: 0; }
+html:not(.cinematic).land.opps #app .seat.mini { position: relative; gap: 0; padding: 0; }
+html:not(.cinematic).land.opps #app .onote { font-size: 9.5px; line-height: 12px; }
+/* Keep the hidden miniature chip anchor measurable for dealing and payment.
+   The exact stake remains beside its owner's cards as text. */
+html:not(.cinematic).land.opps:not([data-g=bet]) #app .seat.mini .bets {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
 html:not(.cinematic).land #app #srow > #seats:is(.n2, .n3, .n4) { padding-bottom: 90px; gap: 8px; }
 html:not(.cinematic).land #app #seats:is(.n2, .n3, .n4) .bets { padding-bottom: 0; }
 html:not(.cinematic).land #app #seats:is(.n2, .n3, .n4) .sb[data-k=ll] { left: calc(50% - 94px); }
 html:not(.cinematic).land #app #seats:is(.n2, .n3, .n4) .sb[data-k=tri] { left: calc(50% + 94px); }
+
+/* Settled side stakes are display-only. Their compact row has its own label
+   and payout space; the active betting targets retain their larger size. */
+html:not(.cinematic).land:not([data-g=bet]) #app #srow > #seats:is(.n2, .n3, .n4) { padding-bottom: 80px; }
+html:not(.cinematic).land:not([data-g=bet]) #app #srow > #seats:is(.n2, .n3, .n4):not(:has(.sb.has)) { padding-bottom: 0; }
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .bets { padding: 0; }
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .spot {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  --cs: 24px;
+}
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .spot::before { display: none; }
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3, .n4) .sb {
+  bottom: 20px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  --cs: 24px;
+}
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3) > .seat {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  gap: 2px 4px;
+  padding-inline: 0;
+}
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3) .hand { grid-area: 1 / 1 / 2 / -1; }
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3) .bets { grid-area: 2 / 1; }
+html:not(.cinematic).land:not([data-g=bet]) #app #seats:is(.n2, .n3) .amt {
+  grid-area: 2 / 2;
+  transform: none !important;
+  white-space: nowrap;
+}
 
 /* Logical width is supplied by layout(), so this also applies to Sideways on
    a short portrait phone. The four wager targets still have a full-width row. */
