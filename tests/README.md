@@ -14,6 +14,8 @@ QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_sessi
 
 The standalone **Chip realism evidence** workflow runs the selected checkout in fresh, isolated browsers. Chromium covers all five chip collections and all six denominations in Original 2D and actual WebGL at desktop 1366×768 and phone 390×844/DPR2. A 1024×768/DPR2 tablet job checks gilded chips in actual 3D. WebKit checks every collection and the custom materials on the phone layout. Its separately pinned baseline is the prior published runtime from main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`.
 
+The real-WebGL desktop and phone coverage is partitioned into five single-collection cases, one unchanged custom-material sequence and one unchanged gameplay sequence per profile. This keeps each software-rendered case inside the existing 480-second deadline after measured complete-profile runs exhausted that bound. The workflow has 18 candidate cases and one baseline case; every case has a unique artifact name. The final acceptance receipt must compare the fetched atlas byte hashes across all five successful collection cases for each profile, require five distinct atlases, and verify the same runtime source hashes throughout. This preserves the cross-collection assertion when the browser cases run independently.
+
 ```sh
 python scripts/check_chip_art.py --view classic --profile desktop --output /path/to/chip-evidence
 python scripts/check_chip_art.py --view cinematic --profile phone --output /path/to/chip-3d-evidence

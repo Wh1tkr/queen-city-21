@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   chips:
-    name: Chips (${{ matrix.browser }} / ${{ matrix.view }} / ${{ matrix.profile }})
+    name: Chips (${{ matrix.browser }} / ${{ matrix.view }} / ${{ matrix.profile }} / ${{ matrix.case }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -27,31 +27,109 @@ jobs:
           - browser: chromium
             view: classic
             profile: desktop
+            case: all
             scope: all
             styles: photo,ceramic,gilded,neon,obsidian
           - browser: chromium
             view: classic
             profile: phone
+            case: all
             scope: all
             styles: photo,ceramic,gilded,neon,obsidian
           - browser: chromium
             view: cinematic
             profile: desktop
-            scope: all
-            styles: photo,ceramic,gilded,neon,obsidian
+            case: photo
+            scope: spot
+            styles: photo
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: ceramic
+            scope: spot
+            styles: ceramic
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: gilded
+            scope: spot
+            styles: gilded
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: neon
+            scope: spot
+            styles: neon
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: obsidian
+            scope: spot
+            styles: obsidian
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: custom
+            scope: custom
+            styles: photo
+          - browser: chromium
+            view: cinematic
+            profile: desktop
+            case: play
+            scope: play
+            styles: gilded
           - browser: chromium
             view: cinematic
             profile: phone
-            scope: all
-            styles: photo,ceramic,gilded,neon,obsidian
+            case: photo
+            scope: spot
+            styles: photo
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: ceramic
+            scope: spot
+            styles: ceramic
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: gilded
+            scope: spot
+            styles: gilded
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: neon
+            scope: spot
+            styles: neon
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: obsidian
+            scope: spot
+            styles: obsidian
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: custom
+            scope: custom
+            styles: photo
+          - browser: chromium
+            view: cinematic
+            profile: phone
+            case: play
+            scope: play
+            styles: gilded
           - browser: chromium
             view: cinematic
             profile: tablet
+            case: gilded
             scope: spot
             styles: gilded
           - browser: webkit
             view: classic
             profile: phone
+            case: designs
             scope: designs
             styles: photo,ceramic,gilded,neon,obsidian
     steps:
@@ -75,14 +153,14 @@ jobs:
           --scope ${{ matrix.scope }}
           --styles ${{ matrix.styles }}
           --timeout 480
-          --output "${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}"
+          --output "${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.case }}"
       - name: Save images and progress
         if: always()
         timeout-minutes: 2
         uses: actions/upload-artifact@v4
         with:
-          name: chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}
-          path: ${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}/
+          name: chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.case }}
+          path: ${{ runner.temp }}/chip-${{ matrix.browser }}-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.case }}/
           if-no-files-found: warn
           retention-days: 7
 

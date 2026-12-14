@@ -133,10 +133,7 @@ class ChipCheck:
         physical = target.evaluate("""el => document.documentElement.classList.contains('scene3d') &&
             el.matches('#rack .chip, #seats .spot, #seats .sb')""")
         if physical:
-            self.page.evaluate("""async () => {
-                QC21Scene.redraw();
-                await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-            }""")
+            self.page.evaluate("QC21Scene.redraw()")
             self.page.wait_for_function("QC21Scene.ready && document.querySelector('#tableScene').dataset.scene==='ready'", timeout=45000)
         else:
             target.wait_for(state="visible", timeout=30000)
@@ -651,10 +648,10 @@ class ChipCheck:
             self.settle()
             if self.args.profile == "desktop" and self.args.view == "classic":
                 self.specimens()
-            if self.args.scope != "play":
+            if self.args.scope not in ("play", "custom"):
                 self.designs()
-                if self.args.scope != "spot":
-                    self.custom()
+            if self.args.scope not in ("spot", "play"):
+                self.custom()
             if self.args.scope in ("all", "play"):
                 self.gameplay()
             self.check("no page or JavaScript errors", not self.report["page_errors"], self.report["page_errors"])
@@ -699,7 +696,7 @@ def main():
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--executable", help="Optional separately installed executable for the selected browser")
     parser.add_argument("--styles", default=",".join(STYLES))
-    parser.add_argument("--scope", choices=("all", "designs", "play", "spot"), default="all")
+    parser.add_argument("--scope", choices=("all", "designs", "play", "spot", "custom"), default="all")
     parser.add_argument("--baseline", action="store_true", help="Record old-art observations without candidate shared-art assertions")
     parser.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
