@@ -260,6 +260,9 @@ html.cinematic.shortm #app #seats .sb .lab{font-size:10px}
   html.cinematic #app #seats.n1 .tot,html.cinematic #app #dtot{font-size:13px;padding:3px 8px}
 }
 html.cinematic.scene3d:not([data-world=christmas]) #app :is(.holiday-engraving,.holiday-lights){display:none}
+/* Ready 3D uses the Lodge's room-mounted tree lights. Keep the flat strand
+   for Original 2D and the lightweight fallback, where it belongs to the table. */
+html.cinematic.scene3d #app > .holiday-lights{display:none}
 html.cinematic.scene3d:not([data-world=christmas]) #app .imprint-rule{display:inline}
 #studioExploreWorld{display:none}
 html.cinematic.scene3d #studioExploreWorld:not([hidden]){

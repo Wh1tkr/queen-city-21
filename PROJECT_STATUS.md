@@ -1,0 +1,219 @@
+# Queen City 21 — project status
+
+**Status snapshot:** 2026-12-14T05:10:36Z (UTC)\
+**Current public release:** WORLD-001 Grand Casino pilot, build `1bff6179f6ae`\
+**Active feature:** WORLD-001 — Christmas lighting accepted; publication in progress\
+**Current owner:** ChatGPT on `codex/christmas-world-lighting`; prior pilot complete\
+**Claim started:** 2026-12-14T04:46:00Z; latest verified publication below\
+**Review:** [merged PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30), reviewed source `a0964d562eac66466c7d96bd7dd60fc6d8c63d1f`\
+**Main merge:** `a568566080d83ed4180228c17f067e56e0d13fa7`\
+**Release branch commit:** `df1db9473751ebae8695d46309d2626b53799508`\
+**Pages deployment:** [run 49185219108](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108), succeeded
+
+This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. The source branch, main merge, Pages deployment and observed public build are separate states.
+
+## Current priority and publication state
+
+The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before this first Grand Casino pilot was published.
+
+**Live and verified:** [Queen City 21](https://wh1tkr.github.io/queen-city-21/) reports build `1bff6179f6ae`. At 00:29:44 UTC, all 13 changed public files plus the unchanged session guard returned HTTP 200 and matched their reviewed Git blob hashes exactly. The [deployment receipt](docs/WORLD_001_DEPLOYMENT.json) records each response, hash and source/deployment identity. The release changes 13 paths and preserves all 178 other production blobs. This does not distribute a new native app.
+
+The pilot's implementation and release are complete. The six-world realism goal is not complete.
+
+### Active follow-up: Christmas lighting placement
+
+The owner reports that Christmas lights look out of place in 3D worlds. ChatGPT has claimed a focused correction on `codex/christmas-world-lighting`, starting from freshly checked main `d855400dbf8c5e3f43d9701d7fce1ac7cc8ef498`; no open PRs were present. Intended files: `table-scene.css`, the generated `index.html` build stamp, focused coverage in `tests/test_cinematic_table.py`, and the shared documentation. Supporting validation owns isolated browser checks; supporting review owns only the focused test file.
+
+Source inspection confirmed that the flat, screen-attached Christmas strand was exempted from suppression in the ready 3D Lodge, even though the Lodge already has modeled tree lights. The correction suppresses that overlay in ready 3D while retaining the room's physical tree lights and the Original 2D/lightweight fallback strand. Other worlds already suppressed the overlay. No new animation or room redesign is included. Browser acceptance is complete; publication is pending and the verified live build above has not changed.
+
+Accepted build `8e8cff848439` implements the scoped CSS rule; `index.html` has the matching generated stamp. [PR #32](https://github.com/Wh1tkr/queen-city-21/pull/32) records the claim and review. Independent source/cascade review and two-pass build stamping passed. The focused WebKit regression retains the fallback positive control, fixes its Lighting navigation, and adds a ready-3D on/off/on and 2D-return check. Both Christmas methods passed, including the ready-3D case without a skip. Browser test inventory is 98 (worlds 28, core 37, shared 20, session 13).
+
+The isolated local Chromium launch was blocked before any page opened, and automatic approval review rejected sandbox escalation because `sandbox_approval=false`. No local visual pass is claimed. The repository's separate GitHub Actions Chromium environment supplied the required actual-WebGL evidence without relaxing the local restriction.
+
+**Completed browser acceptance:** [run 49214949182](https://github.com/Wh1tkr/queen-city-21/actions/runs/49214949182), reviewed source `dfaeb28d917adebb0b837d1f3dbd63730ad1b0d6`, CI merge `fefc3079d9f53f940f2d0caaddc6939a30441416`. Chromium 160.0.8195.19 / ANGLE Vulkan SwiftShader passed all seven focused runs and produced 30 complete page images. The [acceptance receipt](docs/CHRISTMAS_LIGHTING_ACCEPTANCE.json) records runtime and image hashes, exact observations and [artifact 16718429818](https://github.com/Wh1tkr/queen-city-21/actions/runs/49214949182/artifacts/16718429818).
+
+- Matched desktop 1366×768, phone 390×844/DPR2 and tablet 1024×768/DPR2 images confirm that the cross-screen strand is removed without moving the table or controls. All six 3D worlds were inspected.
+- Desktop/tablet images show warm tree bulbs turning off and returning. All three candidate profiles record draws 170→167→170 and preserve a real staged $25 wager, $975 cash, shoe and history. The phone's seated frame excludes the tree; it proves stable layout, not a visible bulb toggle.
+- Camera drag/reset, Original 2D on/off/on, intentional fallback on/off/on and return to ready 3D passed. All six real-WebGL contexts have no page, console, local-asset or GL errors. The forced fallback has only its two expected context-creation messages.
+- Candidate WebKit: core 37/37, session 13/13, worlds 27/28 methods, shared 18/20; 95/98 methods overall. One rotation method fails both subcases, plus coach-note and Ready cash-snapshot failures. Rotation and coach match the fresh unchanged-runtime baseline run 49214600883; Ready matches the earlier released-pilot run 49182464955 and remains intermittent. The candidate TriLux pass does not establish a fix. No assertion was removed or weakened.
+- Native build-and-launch job succeeded. Chromium session checks were still running at this acceptance checkpoint; their separate status does not replace the completed Christmas visual gate. This release does not distribute a native app and does not certify physical-device GPU performance.
+
+**Release scope:** publish only the accepted `index.html` and `table-scene.css` runtime blobs, plus the required dated `PROJECT_STATUS.md` and `docs/WORK_LOG.md` handoff on `gh-pages`. Preserve all other production blobs. This is a pre-publication snapshot; the actual deployment SHA, Pages outcome and public-byte verification will be appended on main after publication.
+
+### What the pilot changes
+
+- A modeled salon with walnut joinery, stone surrounds, windows, bar, shaped stools, lounge furniture, ceiling detail and furniture contact shading.
+- Six locally bundled scanned material maps, with source/license/hash records. The actual renderer supplies the Maker preview.
+- Lower, wider Casino desktop framing and a separately checked portrait camera. The other five worlds keep their current design.
+- Stationary-room reflections, excluding live cards/chips, and corrected graphics recovery. Context loss releases old GPU callbacks while preserving CPU scene data; restoration regenerates lighting and shadow targets.
+- Raised, combined occupied Casino bet captions so wallet chips do not cover their amounts. Betting circles, chips, hit targets and other worlds' caption layout are unchanged.
+
+This is a more detailed pilot toward believable environments, not finished photorealism. The skyline is still visibly stylized. Long Lucky Lucky payouts become small and condensed in split layouts. In the accepted phone split image, the initial L remains present but has only about one native pixel of left clearance. These are remaining readability/layout limitations, not claims of comfortable text at every size.
+
+### Browser evidence
+
+Actual 3D checks use isolated Chromium 158 with ANGLE/SwiftShader and mouse or trusted touch input. They are real WebGL checks at simulated viewport sizes, not physical Windows/phone/tablet GPU certification. An interactive cloud-browser fallback hand also passed, but is explicitly excluded from 3D evidence.
+
+| Check | Confirmed result and version |
+| --- | --- |
+| Initial matched rendering | Baseline and corrected candidate at laptop, wide desktop, phone and tablet sizes; actual orbit/Maker views inspected |
+| Final room geometry | Desktop/phone/Maker renders accepted; desktop scene reduced from 354,722 to 222,370 triangles and 236 to 224 calls **within the new pilot**. This is not an FPS claim or a reduction relative to the simpler public room |
+| Mouse play, camera and worlds | Wager/deal, visible camera controls, left/right/rear views, and 13 world changes preserving the active cards and bankroll |
+| Lifecycle and settlement | Warmed texture returns 44/44, two remounts 42/42, exact active-hand reload, split settlement/clearing at $950 and idle rendering; desktop `e739`, complete phone `a172` |
+| Corrected graphics recovery | `a172`: uninstrumented loss/restore with pixel-identical images, clean GL/console/page/asset lists, clean Grove/Casino changes and 2D/3D destruction/remount; bank/phase/look preserved |
+| Phone orientation and touch | `a172`: landscape, Sideways, explicit portrait restoration; one trusted touch creates exactly one $25 Main wager, bank $1,000 → $975, side bets zero |
+| Final occupied desktop captions | `f702`: four actual wagers, Casino/Grove/Casino cache transition, large side payouts and occupied split views inspected; no chip/card/wallet occlusion |
+| Active-card graphics recovery | `f702`: actual $22,400 bank, exact normalized cards/wagers/bank, four card labels, model count and selected look preserved; clean GL/console status |
+| Final phone normal/caching | `1bff`: full names/amounts fit; actual touch wagers and $900 bank survive portrait/landscape/portrait and Grove/Casino changes. Returned portrait pixels are identical, with no errors |
+| Final phone large payouts/split | `1bff`: actual touch stakes, exact $22,400 payout bank and $21,400 after split/first Stand; all names/amounts remain present and unoccluded. Final split side text is very small and the first L has minimal edge clearance. Source unchanged; no GL/console/page/HTTP/request errors |
+
+The `f702` runtime moved the Casino caption row from y342 to y306 relative to the checked `a172` recovery/phone implementation. Accepted build `1bff6179f6ae` additionally fits the two outer occupied Casino captions inward in portrait: Lucky Lucky center 220/maxWidth 320, TriLux center 164/maxWidth 320 within their 384 px texture. Font, vertical position, Main/Buster and desktop captions are preserved; the cache includes the portrait fitting flag. Both changes include build stamping. The final room module is unchanged. Source hashes remained fixed during the completed runs. The initial black-reflection candidate, the old-context cleanup failure, and the first partly obscured Lucky Lucky row were rejected and corrected before publication.
+
+See [the review](docs/WORLD_001_REVIEW.md), [graphics recovery evidence](docs/WORLD_001_RECOVERY.md) and [geometry review](docs/WORLD_001_GEOMETRY.md). A whole-page capture timeout also reproduced on the baseline. The focused helper therefore exports explicitly labeled native canvas pixels during paint; visible controls and state/error assertions remain real, while separate CI retains fresh whole-page captures. Readback time is not a device FPS measurement.
+
+### CI and open limitations
+
+The complete [f702 web CI run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49182464955) passed core 37/37, both 13-test session groups, actual desktop/phone render capture, 30 Node tests and 7 Worker API tests. Worlds passed 24/27 and shared passed 18/20: overall WebKit 92/97, with the five documented failed methods (Christmas navigation, TriLux reachability, rotated Maker projection, coach-note and Ready cash snapshot). Worlds/shared reported zero unittest errors; the shared log additionally contains six cancelled Playwright route callbacks and disposed-request-context traces, so the log is not described as clean. No failing assertion was removed. These full-suite checks predate only the portrait-specific caption inset in `1bff`; its affected views passed the focused checks recorded in [the acceptance receipt](docs/WORLD_001_ACCEPTANCE.json).
+
+The `f702` native job passed build, all 118 assets/extension checks, launch, the quiet-wager/Live Activity XCTest and Activity-log verification. The earlier `a172` native run built successfully but failed its simulator loopback document launch, skipping subsequent checks. A later success does not explain that failure; [native launch follow-up](docs/native-launch-followup.md) remains open. This pilot publishes web assets and does not distribute or certify a new native app build.
+
+[Session handoff follow-up](docs/session-handoff-followup.md) also remains open: an intermittent double-passive condition is confirmed in released-main and candidate CI; later missing-game-instance and settlement-wait failures have no established earlier match. Three initial shared-game timing failures remain unexplained. Subsequent passes do not explain or fix those observations. Session code and tests are unchanged by this world update.
+
+The final phone payout fixture required a separate completed run. Earlier attempts timed out at 45 seconds, once waiting for full load and later at DOMContentLoaded. They are not counted as passes and are distinct from the baseline-matched screenshot stall. The completed fresh run received its local HTML response promptly, then committed navigation about 33.45 seconds later; its cause remains unproven. The fixture preserves the complete shoe and intentionally restores $700 cash from $2,000 funds with $1,300 staged bets. These observations do not establish physical-device load times.
+
+**Next action:** publish the accepted Christmas lighting build `8e8cff848439` under the existing authorization, then verify Pages and served bytes. After that, improve the remaining Grand Casino realism, particularly the stylized exterior, and address the tight/small split captions before extending the same review process to the other worlds. Physical-device Windows/phone performance still needs evidence. Hosted-table code relocation remains DESKTOP-001; it was not implemented in this pilot. Accounts remain last.
+
+## Previous release: SAVE-001
+
+The confirmed defect was an older tab's settings write rolling a newer $1,050 test bankroll back to $1,025 after two $25 wins while history retained both wins. SAVE-001 was merged, deployed and checked against served runtime bytes. The following records describe that prior release.
+
+### SAVE-001 scope and ownership
+
+| Work | Owner and scope |
+| --- | --- |
+| Save and session behavior | ChatGPT implementation owner: `session-guard.js`, `index.html` |
+| Regression checks | Coordinated test work in `tests/`, including session ownership, atomic save storage, and existing save fixtures |
+| Release packaging | Coordinated work in `sw.js`, `scripts/stamp_build.py`, `.github/workflows/`, native resource configuration, and test documentation |
+| Shared handoff documentation | DOCS-001 established on main in [PR #28](https://github.com/Wh1tkr/queen-city-21/pull/28), merge `14b16cf`; update these records as SAVE-001 progresses |
+
+These supporting tasks were completed within one feature release. No account, world or rewards feature was included.
+
+### Implementation state
+
+- Review checkpoint: `9ab7983cafb09bca6810424e2989ac129281231c` on `codex/desktop-session-safety`; remote trees were verified against the reviewed local source. This adds the confirmed late-owner-release correction to the earlier save implementation.
+- Released build: `9b5837a270ee`; final dependency versions and stamp idempotence passed.
+- The implementation adds cooperative tab ownership, guarded saves and actions, and a canonical checkpoint in `qc21-save-v1` containing version, revision, profile, table, and history.
+- The existing profile/table/history storage keys are compatibility mirrors; they must not override a newer canonical checkpoint.
+- Existing deterministic test fixtures edit the canonical checkpoint as well as its mirrors.
+- Offline caching, content fingerprints, native resources, and CI coverage have been prepared for the session guard.
+- CI runs independent worlds, core, shared/service and two session-browser groups. `scripts/run_browser_tests.py` verifies that all 97 WebKit methods remain assigned exactly once; the same 13 session methods also run in Chromium.
+- The fixture follow-up is committed: wait for initialized game state after asynchronous startup, an actual completed history entry, and the old tab's passive replacement document after handoff. Gameplay assertions and existing operation limits are preserved. Current main handoff instructions were also merged into the review branch.
+- Bounded failure diagnostics proved that the requester's deadline cancelled its queue just before the original owner released. The correction retains the latest explicit transfer intent after the five-second visible deadline. Late release completes the original request; newer requests, shared denial, storage blocking and destruction cancel it. Passive bystanders stay passive. Storage fallback stops frequent polling after the deadline.
+- Five deterministic regressions cover late release and cancellation/ordering; a new browser case holds the owner through the real deadline, then verifies one-click continuation and exact settlement. All 55 earlier browser assertions remain, with 10 new assertions added.
+- **Merged and live:** main `ee0a92778a25c53782f169f782bb7e7e9a92e9db`; release branch `ed2ca64b704b455cbea0f26792d1bb0b29055f77`. The [Pages deployment](https://github.com/Wh1tkr/queen-city-21/actions/runs/49171206230) succeeded. At 22:16:11 UTC, the public HTML, guard and service worker all returned HTTP 200 and matched the reviewed Git blob hashes exactly; the page reported build `9b5837a270ee`.
+
+### Completed checks and remaining evidence
+
+| Check | Latest known result |
+| --- | --- |
+| Node save-store tests | 13 passed in the current implementation session |
+| Node session-guard tests | 17 passed on the corrected implementation; 30 Node tests total |
+| Packaging syntax/configuration checks | Passed; final source build stamp was idempotent; native resource references checked |
+| Existing fixture maintenance | Reload-readiness errors and guest-double history-read error are confirmed resolved in completed prior CI; current correction has an additional delayed-owner case |
+| Earlier complete local Chromium recovery suite | 12 passed, 0 failed, 0 skipped; 382.707 seconds, before the new delayed-owner regression |
+| Malformed-profile browser reproduction | Passed after validation fix: original saved bytes preserved, play blocked, no profile reset |
+| Deliberate late-owner browser regression | Passed 1/1 in 44.051 seconds on local Chromium158; exact cards, wager, one payout/history entry and reload stability verified |
+| Focused WebKit session/recovery CI | Corrected `9ab7983` passed all 13 tests in 89.322 seconds; [job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208030/job/151255809029) |
+| Backend API tests | All 7 passed on corrected `9ab7983` |
+| Chromium session CI | Corrected `9ab7983` passed all 13 tests in 323.113 seconds on Chromium160, including both transfer cases; [job](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208030/job/151255809255) |
+| Core/platform CI | Corrected `9ab7983` passed all 37 tests in 611.723 seconds |
+| Broader browser CI | Corrected worlds group completed 27 tests with only baseline Christmas/rotation failure events; no errors. Shared/service completed 20 tests in 845.747 seconds: 19 passed, one baseline coach-note assertion failed. Ready, shared payout/reload and guest-double checks passed; no test errors/skips. A route callback reported a disposed request context during service-test cleanup; that test passed |
+| Native iPhone build, launch, wager and Live Activity | Corrected `9ab7983` completed [native CI](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169208034) successfully, including build, resources, launch, quiet wager/Home Screen and Live Activity |
+| Public deployment of SAVE-001 | Succeeded for `ed2ca64b`; public HTML, guard and service-worker bytes matched the reviewed source, build `9b5837a270ee`, at 22:16:11 UTC |
+| Post-deployment browser startup | Local direct browser navigation was unavailable (`ERR_EMPTY_RESPONSE`), so no additional live startup/reload pass is claimed. The first attempt also found a missing system browser binary. CI tested the exact deployed runtime; physical-device and Windows Edge checks remain unverified |
+
+The results above are pinned to the reviewed runtime and observed deployment. Earlier interrupted browser runs do not count as passes.
+
+Latest completed logic command: `node --test tests/session-guard.test.cjs tests/save-store.test.cjs` — **30 passed, 0 failed**. The earlier complete local browser suite ran `python -u tests/test_session_safety.py -v` with a separately installed Chromium executable and a 480-second outer timeout. The correction's focused late-owner case also passed. Isolated saves use Original 2D with WebGL disabled; these checks do not establish 3D performance, Windows Edge behavior, or physical-device behavior. Remote CI verifies the pinned review commit.
+
+Known released limitation: if Web Locks are unavailable and a tab is killed without cleanup, its storage-only ownership record can leave the game blocked. The fallback deliberately does not force a takeover that could race an unfinished save. Do not describe this fallback as complete crash recovery.
+
+The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49162124204) and [unchanged-baseline workflow](https://github.com/Wh1tkr/queen-city-21/actions/runs/49161745646) reached the 30-minute job limit. Neither was a complete browser-suite pass. Both emitted some interface-test failures before cancellation; the parallel groups are intended to produce complete failure traces and preserve all coverage, not suppress those failures.
+
+### Acceptance criteria
+
+1. Two tabs cannot reproduce the confirmed bankroll/history rollback.
+2. A staged wager survives takeover and reload exactly once.
+3. A hand interrupted during deal, decision, dealer reveal, or payout resumes consistently without a second deduction, payout, or history entry.
+4. The sole active tab reloads normally.
+5. Unavailable/full storage and unavailable/rejected Web Locks cannot silently permit unsafe saves.
+6. Holding a hand-action key does not make an unintended second decision.
+7. Separate players at a shared table remain independent.
+8. Offline and native packages contain the required session code and can recover saves.
+
+**Current next action:** follow the current WORLD-001 next action above. The SAVE-001 implementation is already live; its separate reliability follow-ups remain open.
+
+### Broader findings carried into follow-up work
+
+- **Session handoff:** an intermittent double-passive condition is confirmed in both released-main and World-candidate CI. A later candidate also lost its game instance after the takeover readiness check; that failure location has no established earlier match. The session code and tests are unchanged, but the cause remains open. [Detailed evidence and next investigation](docs/session-handoff-followup.md).
+- **Existing TriLux clipping:** an isolated branch based on unchanged runtime ran the original live-camera test twice. Both failed with the same TriLux right edge at 548.18 pixels, beyond the 441-pixel allowance. [Baseline run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49169838367), branch `codex/save-baseline-camera-check`, head `6bdfd108`; only its test workflow differs from main. This establishes a pre-existing layout issue, whose cause and correction remain DESKTOP-001 work.
+- **Christmas test navigation:** the test checks a Lighting control while still in Table styles. Correct the navigation before judging the lights.
+- **Rotated Maker projection:** both orientations fail the same projected-motion threshold. The stronger orientation and live-camera restoration checks are not reached; diagnose the measure and rendering before changing an assertion.
+- **Shared Ready assertion:** Cancel Ready keeps the staged wager. A production-handler replay showed host cash changing from $2,500 to $2,475 when the retained $25 wager message arrives, while authoritative funds and cash plus wager remain $2,500. These handlers are unchanged from baseline. The test races the two valid states; its failed CI snapshot did not capture every funds field. A stable check should wait for matching staged bets and assert total funds.
+- **Shared coach note:** the expected explanatory text differs from current Settings text, also observed on baseline.
+- **Native startup timing:** earlier runs sometimes failed the Take a seat window, also seen on baseline. The corrected candidate passed the complete native job; earlier timing evidence remains in the log.
+
+## Agreed roadmap
+
+| Order | Task | Release | Completion goal | Status |
+| --- | --- | --- | --- | --- |
+| 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Live; fallback limitation and handoff follow-up documented |
+| 2 | WORLD-001 | Photorealistic 3D environments | Convincing materials, lighting, detail and sharpness; six worlds validated | Active; Grand Casino pilot live, further work remains |
+| 3 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
+| 4 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
+| 5 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
+| 6 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
+
+Testing applies to each release. Phase 6 is not a reason to postpone verification.
+
+### Latest owner feedback
+
+- **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
+- **DESKTOP-001 — camera reachability:** fix the confirmed pre-existing camera/layout case that places the TriLux target beyond the viewport, and check other betting targets across supported layouts.
+- **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. The Grand Casino pilot has actual render evidence above; it is not a completed six-world redesign.
+
+A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
+
+These requests remain in the ordered roadmap. SAVE-001 did not change their visual or layout behavior.
+
+### Decisions carried forward
+
+- Keep GitHub as the source-code home and the existing public host during the account prototype. A hosting move alone does not synchronize saves.
+- Reuse the existing Cloudflare backend where suitable; select a managed authentication provider during the account phase. No provider purchase or hosting migration has been selected here.
+- Account continuity includes unfinished-game recovery and explicit device handoff. Shared-table/host-device transfer needs its own implementation milestone before claiming every mode continues seamlessly.
+- Preserve existing local saves during account migration. Do not sum independent device bankrolls or duplicate allowances and history.
+- Keep anonymous hand sharing separate from account identity and backup.
+- Reward learning, exploration, and customization; Journey points do not change blackjack payouts or bankroll.
+
+## Held drafts
+
+| Draft | Local branch/checkpoint | Evidence limit |
+| --- | --- | --- |
+| Three native 3D backgrounds | `codex/desktop-world-clarity`, `d16a08c` | Syntax/geometry checks completed; full visual and performance approval incomplete |
+| Player Journey | `codex/return-play-rewards`, `5666595` | Model and responsive-modal checks completed; full integration and account synchronization incomplete |
+| Claude full-screen Customize | `claude/project-thread-s7y1aq`, `6cb4de0` (on GitHub) | Superseded by Casino Maker and predates 3D; do not merge. Its extras (four-colour suits, confetti toggles, bet-stack neatness, lighting sliders) could be rebuilt in Casino Maker later |
+
+These are local-only references from the earlier session, not public releases. Do not merge them into SAVE-001. If a draft is unavailable, use the requirements and repository history rather than assuming its code exists remotely.
+
+## Repository and publication evidence
+
+- Original runtime baseline: `e94440faf8d97cd8aad8545b2c0f19f6add1812d`. The coordination documents were merged onto it as `14b16cf9ce375fb2878d7eb54d5da344dc0a53a3`.
+- Previous live build: `806a6c998317` at release branch `94c1da018e6e48f259b507ebd112f99ce6ed5e47`.
+- SAVE-001: reviewed head `9ab7983`, merged as `ee0a927`, published as `ed2ca64b`, live build `9b5837a270ee`. Only `index.html`, `sw.js` and `session-guard.js` changed on the release branch. All three public responses matched the reviewed blob hashes.
+- WORLD-001: review `a0964d5`, merged as `a568566`, published as `df1db947`, live build `1bff6179f6ae`. [Pages deployment](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108) succeeded; all 13 changed public files plus the guard matched reviewed blobs at 00:29:44 UTC.
+- GitHub was rechecked for publication: public repository; PR #28, #29 and #30 merged. Refresh refs and open pull requests before new edits or publication. Automatic post-merge CI is separate from the completed candidate checks; the runtime is identical.
+- An earlier graphics-branch publication attempt was rejected by automatic approval review; that draft remains held. This save-only release did not include it or the Journey draft.
+
+- Dec 12–13 releases made before the work log began (PRs #11–#27, Claude and ChatGPT) were backfilled into the work log on 2026-12-14 from their merged PRs and Publish commits.
+
+Use [docs/WORK_LOG.md](docs/WORK_LOG.md) for the decision and checkpoint history. Keep this file concise and current.
