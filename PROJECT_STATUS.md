@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** undefined (UTC)\
+**Status snapshot:** 2026-12-14T23:07:13Z (UTC)\
 **Current public release:** TABLE-2D-001 responsive 2D overhaul, build `dcf074d7548a`\
 **Active feature:** CHIP-001 — all chip collections and rendering surfaces\
 **Current owner:** ChatGPT on `codex/chip-realism`\
@@ -28,7 +28,7 @@ CHIP-001 implementation checkpoint: shared 512px faces and wrapped side artwork 
 
 The partitioned run 49411649962 establishes the missing-tap cause: in phone/photo, pointer timestamps show a 1.2ms press, while pointerup processing was delayed 4.28 seconds and the old 480ms timer had already flipped the $25 chip and suppressed its wager. The correction classifies a hold by the actual pointer timestamp interval, commits a deliberate flip on release, and handles release in window capture before the 3D synthetic click. Artwork/geometry/accounting are unchanged. Runtime is now frozen at 8620ce5dd5e628c1303c4d3d233f0787ad8b8678 / build ccbafdba2b1a. All 15 focused production-source gesture tests pass, including the delayed tap in 2D/3D, deliberate hold, cancellation, drag and exact refund. The same regression fails against the original timer implementation in both views and detects wrong capture ordering. Final browser acceptance is pending. This is not yet published.
 
-The earlier desktop/phone composite gameplay cases reached 480 seconds after 43/46 passing assertions and before completing their payout screenshot; neither recorded a failed assertion. Their remaining checks are preserved in three independent 3D scopes (drag/refund/reload, split/double/payment/reload, and side payouts/opponents). The composite 2D sequence remains intact. Single-collection 3D cases receive a bounded 600-second deadline because earlier cases completed wager checks but expired on their final full-table capture. The matrix now has 22 candidate cases plus the pinned baseline. Acceptance may combine successful matching-runtime cases across the final runs, with each source/harness/artifact identity retained.
+The earlier desktop/phone composite gameplay cases reached 480 seconds after 43/46 passing assertions and before completing their payout screenshot; neither recorded a failed assertion. Their remaining checks are preserved in three independent 3D scopes (drag/refund/reload, split/double/payment/reload, and side payouts/opponents). The composite 2D sequence remains intact. Single-collection 3D cases receive a bounded 600-second deadline because earlier cases completed wager checks but expired on their final full-table capture. The matrix now has 22 candidate cases plus the pinned baseline. Acceptance may combine successful matching-runtime cases across the final runs, with each source/harness/artifact identity retained. The new independent drag cases and WebKit phone already pass. Round and side-payout cases timed out at their first fixture reload while waiting for DOMContentLoaded, before any payout assertion. Those fixture and settled-payout navigations now wait for document commit, followed by the unchanged active-session, real-WebGL, asset and exact-state gates. Independent navigation/failure diagnostics remain available if initialization fails. This harness change has not yet established the navigation cause or a pass.
 
 ### TABLE-2D-001 completed — published and verified
 

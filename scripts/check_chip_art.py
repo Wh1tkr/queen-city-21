@@ -83,6 +83,7 @@ class ChipCheck:
             "styles": args.styles.split(","), "denominations": DENOMINATIONS,
             "steps": [], "checks": [], "images": [], "page_errors": [],
             "console": [], "failed_local_responses": [], "failed_requests": [], "routed_local_blobs": 0,
+            "navigation_events": [],
             "geometry_violations": [], "passed": False,
         }
         self.save()
@@ -438,7 +439,7 @@ class ChipCheck:
                 [cards[to],cards[from]]=[cards[from],cards[to]];
             });table.shoe=cards.join('');
         }""", sequence))
-        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="domcontentloaded"))
+        self.step("restore prepared shoe", lambda: self.page.reload(wait_until="commit"))
         self.ready()
         self.tap("#hPlay")
         self.settle()
@@ -536,7 +537,7 @@ class ChipCheck:
                    {"bank": result["bank"], "history_count": len(result["history"]), "hands": result["hands"]})
         self.next_hand()
         self.check("clearing paid chips does not repeat payment", self.game()["bank"] == result["bank"])
-        self.step("reload settled payout", lambda: self.page.reload(wait_until="domcontentloaded"))
+        self.step("reload settled payout", lambda: self.page.reload(wait_until="commit"))
         self.ready()
         self.tap("#hPlay")
         self.settle()
@@ -649,6 +650,19 @@ class ChipCheck:
                 }
             """)
         self.page = context.new_page()
+        def navigation_event(kind, url=None, **details):
+            self.report["navigation_events"].append({"kind": kind, "url": url,
+                "seconds": round(time.monotonic() - self.started, 3), **details})
+            self.report["navigation_events"] = self.report["navigation_events"][-100:]
+        self.page.on("framenavigated", lambda frame: navigation_event("commit", frame.url)
+                     if frame == self.page.main_frame else None)
+        self.page.on("domcontentloaded", lambda: navigation_event("domcontentloaded", self.page.url))
+        self.page.on("load", lambda: navigation_event("load", self.page.url))
+        self.page.on("request", lambda request: navigation_event("request", request.url, resource=request.resource_type)
+                     if request.resource_type in ("document", "script") else None)
+        self.page.on("response", lambda response: navigation_event("response", response.url,
+                     status=response.status, resource=response.request.resource_type)
+                     if response.request.resource_type in ("document", "script") else None)
         self.page.on("pageerror", lambda e: self.report["page_errors"].append(str(e)))
         self.page.on("console", lambda m: self.report["console"].append({"type": m.type, "text": m.text}) if m.type in ("warning", "error") else None)
         self.page.on("response", lambda r: self.report["failed_local_responses"].append(
@@ -686,11 +700,25 @@ class ChipCheck:
         except Exception as failure:
             self.report["failure"] = str(failure)
             self.save()
-            try:
-                self.report["failure_state"] = self.game()
-                self.report["failure_controls"] = [self.control_state(key) for key in ("chipStyle", "chipEdge")]
-                self.report["failure_pointer_events"] = self.page.evaluate("window.__chipPointerEvents||[]")
+            def diagnose(name, read):
+                try:
+                    self.report[name] = read()
+                except Exception as error:
+                    self.report.setdefault("failure_diagnostic_errors", []).append({"name": name, "error": str(error)})
                 self.save()
+            diagnose("failure_document", lambda: self.page.evaluate("""() => ({
+                url:location.href,readyState:document.readyState,title:document.title,
+                session:window.QC21Session?.state,hasGame:!!window.__bj,
+                scene:document.querySelector('#tableScene')?.dataset.scene,
+                scripts:[...document.scripts].map(s=>({src:s.src,type:s.type,defer:s.defer,async:s.async})),
+                resources:performance.getEntriesByType('resource').slice(-20).map(r=>({
+                    name:r.name,duration:r.duration,responseEnd:r.responseEnd,transferSize:r.transferSize}))
+            })"""))
+            diagnose("failure_state", self.game)
+            diagnose("failure_controls", lambda: [self.control_state(key) for key in ("chipStyle", "chipEdge")
+                     if self.page.locator('[data-studio="' + key + '"]').count()])
+            diagnose("failure_pointer_events", lambda: self.page.evaluate("window.__chipPointerEvents||[]"))
+            try:
                 if self.args.browser == "chromium":
                     self.cdp_captures = True
                     png, self.report["failure_capture_kind"] = self.screenshot("failure.png")

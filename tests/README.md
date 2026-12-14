@@ -20,6 +20,8 @@ The workflow has 22 candidate cases and one baseline case, each with a unique ar
 
 The Chromium Original 2D desktop job first runs `node --test tests/chip-gesture.test.cjs` against the extracted production gesture handlers. This focused regression checks native event timing so delayed pointer-up processing cannot turn a short tap into a hold and suppress its wager. The browser cases then exercise the real controls and retain their exact single-activation bankroll checks.
 
+Saved-shoe and settled-payout reloads wait for the browser's navigation commit, then require the active game/session, actual scene and loaded assets before checking saved state. This preserves the readiness and accounting gates while separating them from a stalled DOMContentLoaded wait seen in independent saved-shoe fixtures. Reports record document/script navigation events; failure document, game, control and pointer diagnostics are independent so a missing game object cannot prevent an actual page capture.
+
 ```sh
 python scripts/check_chip_art.py --view classic --profile desktop --output /path/to/chip-evidence
 python scripts/check_chip_art.py --view cinematic --profile phone --output /path/to/chip-3d-evidence
