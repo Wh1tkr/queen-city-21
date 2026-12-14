@@ -1,0 +1,227 @@
+/* Queen City 21 chip artwork. One inlay and insert design follows each chip
+   through the 2D table, wallet, dealer tray, movement and real 3D renderer.
+   Artwork has no dependency on game state, random deals or loaded web fonts. */
+(function () {
+  'use strict';
+  const DEN = [1, 5, 25, 100, 500, 1000];
+  const COLORS = ['#ece8de', '#c62828', '#1f7a3a', '#191919', '#5b2a86', '#dfa225'];
+  const TAU = Math.PI * 2;
+  const faces = new Map(), edges = new Map(), sheets = new Map(), previews = new Map();
+  const canvas = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  function keep(cache, key, create, limit) {
+    if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
+    const value = create(); cache.set(key, value);
+    while (cache.size > limit) {
+      const oldest = cache.keys().next().value, retired = cache.get(oldest);
+      if (typeof retired === 'string' && retired.startsWith('blob:')) URL.revokeObjectURL(retired);
+      cache.delete(oldest);
+    }
+    return value;
+  }
+  function imageURL(c) {
+    // Large inline PNG values can exceed a browser's CSS custom-property limit.
+    // A local object URL keeps CSS small; bounded cache eviction releases it.
+    const data = atob(c.toDataURL('image/png').split(',')[1]);
+    const bytes = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i++) bytes[i] = data.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+  }
+  function options(value, input = {}) {
+    const d = DEN.includes(+value) ? +value : 1;
+    return { value: d, color: /^#[0-9a-f]{6}$/i.test(input.color) ? input.color.toLowerCase() : COLORS[DEN.indexOf(d)],
+      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian'].includes(input.style) ? input.style : 'photo',
+      edge: ['classic', 'wide', 'fine', 'solid'].includes(input.edge) ? input.edge : 'classic', lighting: input.lighting !== false };
+  }
+  const keyOf = o => [o.value, o.color, o.style, o.edge, +o.lighting].join('|');
+  function mix(a, b, f) {
+    const rgb = s => s.slice(1).match(/../g).map(v => parseInt(v, 16));
+    const x = rgb(a), y = rgb(b);
+    return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, '0')).join('');
+  }
+  function luminance(c) { const a = c.slice(1).match(/../g).map(v => parseInt(v, 16) / 255); return a[0] * .2126 + a[1] * .7152 + a[2] * .0722; }
+  function palette(o) {
+    const dark = o.style === 'obsidian', neon = o.style === 'neon', gilt = o.style === 'gilded';
+    const base = dark ? '#262c32' : neon ? mix(o.color, '#102028', .72) : o.color;
+    const accent = dark || neon ? mix(o.color, '#f7faf4', .28) : gilt ? '#d9bf80' : '#f1eddf';
+    const secondary = o.value === 1 ? '#264c75' : o.value === 1000 ? '#704d30' : mix(o.color, '#f2d49c', .53);
+    const paper = dark ? '#171e25' : neon ? '#142329' : o.style === 'ceramic' ? '#f6f3e9' : '#eee8d9';
+    const ink = dark || neon ? '#f1f0e5' : '#222c32';
+    return { base, accent, secondary, paper, ink, line: gilt ? '#b99a54' : dark ? '#8396a2' : neon ? accent : mix(o.color, '#172329', .52) };
+  }
+  function segments(input = {}) {
+    const o = options(input.value || 1, input), p = palette(o), out = [];
+    if (o.edge === 'solid') return out;
+    const count = o.edge === 'wide' ? 4 : o.edge === 'fine' ? 12 : 6;
+    for (let i = 0; i < count; i++) {
+      const a = i * TAU / count;
+      if (o.edge === 'classic') {
+        out.push({ center: a - .115, width: .095, color: p.accent }, { center: a, width: .095, color: p.secondary }, { center: a + .115, width: .095, color: p.accent });
+      } else if (o.edge === 'wide') {
+        out.push({ center: a - .13, width: .23, color: p.accent }, { center: a + .13, width: .23, color: p.secondary });
+      } else out.push({ center: a, width: .075, color: p.accent });
+    }
+    return out;
+  }
+  function circle(x, r, fill, stroke, width = 1) {
+    x.beginPath(); x.arc(0, 0, r, 0, TAU); if (fill) { x.fillStyle = fill; x.fill(); }
+    if (stroke) { x.strokeStyle = stroke; x.lineWidth = width; x.stroke(); }
+  }
+  function grain(x, size, seed, strength) {
+    const tile = canvas(96), t = tile.getContext('2d'), pixels = t.createImageData(96, 96);
+    let n = seed >>> 0;
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      n = (Math.imul(n, 1664525) + 1013904223) >>> 0;
+      const v = n >>> 24; pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = v > 127 ? 255 : 0;
+      pixels.data[i + 3] = Math.abs(v - 127) * strength;
+    }
+    t.putImageData(pixels, 0, 0); x.fillStyle = x.createPattern(tile, 'repeat'); x.fillRect(-size / 2, -size / 2, size, size);
+  }
+  function arcText(x, text, r, centre, spacing, bottom = false) {
+    const a = centre - (text.length - 1) * spacing / 2;
+    for (let i = 0; i < text.length; i++) {
+      const theta = bottom ? centre + (text.length - 1) * spacing / 2 - i * spacing : a + i * spacing;
+      x.save(); x.translate(Math.cos(theta) * r, Math.sin(theta) * r); x.rotate(theta + (bottom ? -Math.PI / 2 : Math.PI / 2));
+      x.fillText(text[i], 0, 0); x.restore();
+    }
+  }
+  function crown(x, y, color) {
+    x.save(); x.translate(0, y); x.fillStyle = color; x.beginPath();
+    x.moveTo(-24, 8); x.lineTo(-29, -13); x.lineTo(-13, -4); x.lineTo(0, -23); x.lineTo(13, -4); x.lineTo(29, -13); x.lineTo(24, 8); x.closePath(); x.fill();
+    x.fillRect(-23, 12, 46, 4); x.restore();
+  }
+  function faceCanvas(value, input) {
+    const o = options(value, input), key = keyOf(o);
+    return keep(faces, key, () => {
+      const c = canvas(512), x = c.getContext('2d'), p = palette(o), r = 256;
+      x.translate(256, 256); x.save(); circle(x, r, p.base); x.clip();
+      // Inserted clay reaches the actual edge; every side band uses these same angles.
+      for (const s of segments(o)) {
+        x.save(); x.rotate(s.center); x.fillStyle = s.color;
+        x.fillRect(173, -Math.tan(s.width / 2) * r, 85, Math.tan(s.width / 2) * r * 2); x.restore();
+      }
+      grain(x, 512, 1781 + o.value, o.style === 'ceramic' ? .055 : .13);
+      x.restore();
+      circle(x, 253, null, '#10182048', 2);
+      circle(x, 248, null, '#fff7e932', 2);
+      circle(x, 182, null, '#0d1c283b', 2.4);
+      circle(x, 178, null, '#fffce03b', 1.2);
+      // Small molded pips are a material detail, kept out of the clean denomination label.
+      x.fillStyle = '#0d172023';
+      for (let i = 0; i < 60; i++) { const a = i * TAU / 60; x.beginPath(); x.arc(Math.cos(a) * 195, Math.sin(a) * 195, 1.6, 0, TAU); x.fill(); }
+      circle(x, 164, '#10161e3d'); circle(x, 160, p.paper, '#ffffff70', 1.6);
+      x.save(); circle(x, 158); x.clip(); grain(x, 512, 7919 + o.value, .055); x.restore();
+      circle(x, 150, null, p.line, o.style === 'gilded' ? 2.7 : 1.5);
+      if (o.style === 'ceramic') circle(x, 143, null, mix(o.color, '#f6f2e8', .64), 2);
+      if (o.style === 'neon') {
+        x.strokeStyle = p.accent; x.lineWidth = 2;
+        for (let i = 0; i < 8; i++) { x.save(); x.rotate(i * TAU / 8); x.beginPath(); x.moveTo(202, -8); x.lineTo(217, -8); x.lineTo(226, 0); x.lineTo(234, 0); x.stroke(); x.restore(); }
+      }
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = p.ink;
+      x.font = '600 20px Georgia, serif'; arcText(x, 'QUEEN CITY', 126, -Math.PI / 2, .139);
+      x.font = '600 15px Arial, sans-serif'; arcText(x, 'TWENTY ONE', 126, Math.PI / 2, .12, true);
+      crown(x, -55, p.line);
+      const label = o.value === 1000 ? '1K' : String(o.value), size = label.length > 2 ? 116 : 140;
+      x.fillStyle = p.ink; x.font = 'bold ' + size + 'px Georgia, serif'; x.fillText(label, 0, 35);
+      if (o.lighting) {
+        const light = x.createLinearGradient(-170, -230, 170, 240); light.addColorStop(0, '#ffffff20'); light.addColorStop(.45, '#ffffff00'); light.addColorStop(1, '#000b172c');
+        circle(x, 255, light);
+        x.beginPath(); x.arc(0, 0, 253, Math.PI * 1.03, Math.PI * 1.81); x.strokeStyle = '#fff9e68a'; x.lineWidth = 2.3; x.stroke();
+      }
+      return c;
+    }, 18);
+  }
+  function edgeCanvas(value, input) {
+    const o = options(value, input), key = keyOf(o);
+    return keep(edges, key, () => {
+      const c = canvas(1024, 128), x = c.getContext('2d', { willReadFrequently: true }), p = palette(o);
+      x.fillStyle = p.base; x.fillRect(0, 0, 1024, 128);
+      for (const s of segments(o)) for (let wrap = -1; wrap <= 1; wrap++) {
+        x.fillStyle = s.color; x.fillRect((s.center / TAU + wrap - s.width / TAU / 2) * 1024, 0, s.width / TAU * 1024, 128);
+      }
+      x.save(); x.translate(512, 64); grain(x, 1024, 5227 + o.value, .1); x.restore();
+      // Narrow mold seams and bevels, with no thick black separator painted on the side.
+      x.fillStyle = '#08151c2a'; x.fillRect(0, 0, 1024, 4); x.fillRect(0, 124, 1024, 4);
+      x.fillStyle = '#fff9e51f'; x.fillRect(0, 5, 1024, 3); x.fillRect(0, 118, 1024, 2);
+      if (o.lighting) {
+        const g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#ffffff30'); g.addColorStop(.2, '#ffffff00'); g.addColorStop(.85, '#07131a20'); g.addColorStop(1, '#000a1445'); x.fillStyle = g; x.fillRect(0, 0, 1024, 128);
+      }
+      return c;
+    }, 12);
+  }
+  function oneChip(x, value, o, cx, cy, diameter, ratio, thickness, rotation = 0) {
+    const face = faceCanvas(value, o), side = edgeCanvas(value, o), rx = diameter / 2, ry = rx * ratio;
+    // Unwrap the visible half-cylinder through perspective, so edge spots line up
+    // with the face rather than turning into straight repeated CSS stripes.
+    const width = Math.ceil(diameter), height = Math.ceil(2 * ry + thickness + 2);
+    const band = canvas(width, height), bx = band.getContext('2d');
+    const pixels = bx.createImageData(width, height), source = side.getContext('2d').getImageData(0, 0, 1024, 128).data;
+    for (let col = 0; col < width; col++) {
+      const dx = Math.min(1, Math.max(-1, (col + .5 - rx) / rx));
+      const a = Math.acos(dx), front = ry + Math.sqrt(Math.max(0, 1 - dx * dx)) * ry;
+      const u = Math.floor(((((a - rotation) / TAU) % 1 + 1) % 1) * 1024);
+      for (let row = Math.max(0, Math.floor(front - 1)); row < Math.min(height, Math.ceil(front + thickness)); row++) {
+        const v = Math.max(0, Math.min(127, Math.floor((row - front) / thickness * 128)));
+        const from = (v * 1024 + u) * 4, to = (row * width + col) * 4;
+        pixels.data[to] = source[from]; pixels.data[to + 1] = source[from + 1]; pixels.data[to + 2] = source[from + 2]; pixels.data[to + 3] = source[from + 3];
+      }
+    }
+    bx.putImageData(pixels, 0, 0); x.drawImage(band, cx - rx, cy - ry);
+    x.save(); x.translate(cx, cy); x.scale(1, ratio); x.rotate(rotation); x.drawImage(face, -rx, -rx, diameter, diameter); x.restore();
+    x.beginPath(); x.ellipse(cx, cy + thickness, rx - .5, ry, 0, 0, Math.PI); x.strokeStyle = '#07141b50'; x.lineWidth = .65; x.stroke();
+  }
+  function spriteURL(look = {}) {
+    const opt = value => options(value, { color: look.chipColors?.[value], style: look.chipStyle, edge: look.chipEdge, lighting: true });
+    const key = DEN.map(d => keyOf(opt(d))).join(';');
+    return keep(sheets, key, () => {
+      const cell = 192, c = canvas(cell * 6, cell * 7), x = c.getContext('2d');
+      for (let col = 0; col < DEN.length; col++) {
+        const d = DEN[col], o = opt(d);
+        // Composite each physical chip once. Stacking reuses a small tile,
+        // instead of unwrapping the same half-cylinder for every layer.
+        const walletTile = canvas(cell), singleTile = canvas(cell);
+        oneChip(walletTile.getContext('2d'), d, o, 96, 96, 177, .67, 177 * .075);
+        oneChip(singleTile.getContext('2d'), d, o, 96, 96, 184, .89, 184 * .075);
+        for (let row = 0; row < 6; row++) {
+          x.save(); x.translate(col * cell, row * cell); x.beginPath(); x.rect(0, 0, cell, cell); x.clip();
+          const count = row < 5 ? row + 1 : 1, diameter = row === 5 ? 184 : 177, ratio = row === 5 ? .89 : .67, thickness = diameter * .075;
+          const bottom = row === 5 ? 184 : 186, cy = bottom - diameter / 2 * ratio - thickness;
+          for (let k = 0; k < count; k++) x.drawImage(row === 5 ? singleTile : walletTile, k ? Math.sin(k * 1.9) * .8 : 0, cy - 96 - k * (thickness - .8));
+          x.restore();
+        }
+        // Keep the inventory clip contract: the last chip starts at 76%,
+        // and each additional chip exposes another 1.88% of this cell.
+        x.save(); x.translate(col * cell, 6 * cell); x.beginPath(); x.rect(0, 0, cell, cell); x.clip();
+        const side = edgeCanvas(d, o), pitch = cell * .0188, front = cell * .76;
+        for (let k = 39; k >= 0; k--) {
+          const y = front - k * pitch;
+          x.drawImage(side, 0, 0, 512, 128, 7, y, 178, pitch + .3);
+          const gl = x.createLinearGradient(7, y, 185, y); gl.addColorStop(0, '#02101b4d'); gl.addColorStop(.3, '#fff6dd18'); gl.addColorStop(1, '#02101b55'); x.fillStyle = gl; x.fillRect(7, y, 178, pitch);
+          x.fillStyle = '#08101848'; x.fillRect(7, y + pitch - .5, 178, .5);
+        }
+        // The front inlay makes a short roll still read as a physical chip.
+        x.drawImage(faceCanvas(d, o), 7, front + pitch - 1, 178, 39);
+        x.restore();
+      }
+      return imageURL(c);
+    }, 2);
+  }
+  function faceURL(value, input) {
+    const o = options(value, input), key = keyOf(o);
+    return keep(previews, key, () => imageURL(faceCanvas(value, o)), 12);
+  }
+  let lastLook = '';
+  function apply(elements, look = {}) {
+    const k = [look.chipStyle, look.chipEdge, ...DEN.map(d => look.chipColors?.[d] || COLORS[DEN.indexOf(d)])].join('|');
+    // Color sliders do not retain unbounded canvases or object URLs. Both the table
+    // and the independent Maker container receive the same current artwork.
+    for (const el of elements.filter(Boolean)) {
+      if (el.dataset.chipArtKey === k) continue;
+      el.style.setProperty('--qc-chip-sheet', 'url("' + spriteURL(look) + '")');
+      for (const d of DEN) el.style.setProperty('--qc-face-' + d, 'url("' + faceURL(d, { color: look.chipColors?.[d], style: look.chipStyle, edge: look.chipEdge }) + '")');
+      el.dataset.chipArtKey = k; el.dataset.chipArt = '1';
+    }
+    lastLook = k;
+  }
+  window.QCChipArt = Object.freeze({ faceCanvas, edgeCanvas, spriteURL, faceURL, segments, apply,
+    cacheInfo: () => ({ faces: faces.size, edges: edges.size, sheets: sheets.size, previews: previews.size, look: lastLook }) });
+})();
