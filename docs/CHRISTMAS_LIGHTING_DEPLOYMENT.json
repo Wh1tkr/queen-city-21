@@ -1,0 +1,100 @@
+{
+  "verified_at_utc": "2026-12-14T05:13:16Z",
+  "verified": true,
+  "runtime_build": "8e8cff848439",
+  "reviewed_source_commit": "dfaeb28d917adebb0b837d1f3dbd63730ad1b0d6",
+  "acceptance_commit": "4d8d3dc0260c51deb16c9d921a52a6fcc1823c19",
+  "main_merge": "7b488b76b911f1376e95bab9a32c398573cb070f",
+  "previous_release": "df1db9473751ebae8695d46309d2626b53799508",
+  "release_commit": "3ca90893f706eb68808c6e051bd1caba72f84e2e",
+  "release_tree": "95a27cd04d1d357d141eca08d0f471cdee6c4157",
+  "pages_run": 49217593771,
+  "pages_result": "success",
+  "changed_runtime_paths": [
+    "index.html",
+    "table-scene.css"
+  ],
+  "added_handoff_paths": [
+    "PROJECT_STATUS.md",
+    "docs/WORK_LOG.md"
+  ],
+  "preserved_existing_blobs": 189,
+  "total_release_blobs": 193,
+  "checks": [
+    {
+      "path": "./",
+      "url": "https://wh1tkr.github.io/queen-city-21/?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "2e02cae113cacd7bb51af99897eeb5d86b3a019cf96f95bb9453a55d5ad92b1b",
+      "expected_sha256": "2e02cae113cacd7bb51af99897eeb5d86b3a019cf96f95bb9453a55d5ad92b1b",
+      "git_blob": "1854c126abb0e603f987ed812bcaf40ae2fc3209",
+      "matches": true,
+      "build": "Queen City 21 \u00b7 8e8cff848439"
+    },
+    {
+      "path": "index.html",
+      "url": "https://wh1tkr.github.io/queen-city-21/index.html?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "2e02cae113cacd7bb51af99897eeb5d86b3a019cf96f95bb9453a55d5ad92b1b",
+      "expected_sha256": "2e02cae113cacd7bb51af99897eeb5d86b3a019cf96f95bb9453a55d5ad92b1b",
+      "git_blob": "1854c126abb0e603f987ed812bcaf40ae2fc3209",
+      "matches": true,
+      "build": "Queen City 21 \u00b7 8e8cff848439"
+    },
+    {
+      "path": "table-scene.css",
+      "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+      "expected_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+      "git_blob": "83897c166ef313dd940467d14f5cae1afe59d67f",
+      "matches": true
+    },
+    {
+      "path": "table-scene.js",
+      "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+      "expected_sha256": "e1df860bca0b01bcab884a49dbfaa08c662e746847cc3d22c66ab35b896e944a",
+      "git_blob": "801a67b77cf573486560e4b2a68d33d49fd4dcb7",
+      "matches": true
+    },
+    {
+      "path": "session-guard.js",
+      "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "git_blob": "dca3439bd605ac9ad15cf4cf8e4b8e4e20930b98",
+      "matches": true
+    },
+    {
+      "path": "sw.js",
+      "url": "https://wh1tkr.github.io/queen-city-21/sw.js?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "c3d2b453875dda4435cde30c2062d58d066856be06bece57a01dc65eb4f433f4",
+      "expected_sha256": "c3d2b453875dda4435cde30c2062d58d066856be06bece57a01dc65eb4f433f4",
+      "git_blob": "5c9e2e1f15da8be8e5eedaa8971c349b6b9e81a3",
+      "matches": true
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "973a2bd546e8c1d852bbe16db5bdaf48a7c784ff634473857a454b19241894ab",
+      "expected_sha256": "973a2bd546e8c1d852bbe16db5bdaf48a7c784ff634473857a454b19241894ab",
+      "git_blob": "a9927f14dda9ff4a5d0f5b7eb655795bf4d25742",
+      "matches": true
+    },
+    {
+      "path": "docs/WORK_LOG.md",
+      "url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md?verify=8e8cff848439-2026-12-14T05:13:12Z",
+      "status": 200,
+      "sha256": "052bfe3304b87e85919f0f9557dec03a3547409573dea211d9ff857b656ad27a",
+      "expected_sha256": "052bfe3304b87e85919f0f9557dec03a3547409573dea211d9ff857b656ad27a",
+      "git_blob": "755e54b74718e0f7ff9af73bfdef0a624af6ae52",
+      "matches": true
+    }
+  ],
+  "note": "The first probe started before Pages completed and saw the older index/stylesheet. These checks were repeated after successful deployment. gh-pages handoff files intentionally record the pre-verification snapshot; final deployment facts are on main."
+}

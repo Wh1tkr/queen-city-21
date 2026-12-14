@@ -1,30 +1,30 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T05:10:36Z (UTC)\
-**Current public release:** WORLD-001 Grand Casino pilot, build `1bff6179f6ae`\
-**Active feature:** WORLD-001 — Christmas lighting accepted; publication in progress\
-**Current owner:** ChatGPT on `codex/christmas-world-lighting`; prior pilot complete\
+**Status snapshot:** 2026-12-14T05:13:16Z (UTC)\
+**Current public release:** WORLD-001 Christmas lighting correction, build `8e8cff848439`\
+**Active feature:** WORLD-001 — lighting correction live; broader realism remains\
+**Current owner:** ChatGPT; correction complete on `codex/christmas-world-lighting`\
 **Claim started:** 2026-12-14T04:46:00Z; latest verified publication below\
-**Review:** [merged PR #30](https://github.com/Wh1tkr/queen-city-21/pull/30), reviewed source `a0964d562eac66466c7d96bd7dd60fc6d8c63d1f`\
-**Main merge:** `a568566080d83ed4180228c17f067e56e0d13fa7`\
-**Release branch commit:** `df1db9473751ebae8695d46309d2626b53799508`\
-**Pages deployment:** [run 49185219108](https://github.com/Wh1tkr/queen-city-21/actions/runs/49185219108), succeeded
+**Review:** [merged PR #32](https://github.com/Wh1tkr/queen-city-21/pull/32), reviewed runtime source `dfaeb28d917adebb0b837d1f3dbd63730ad1b0d6`\
+**Main merge:** `7b488b76b911f1376e95bab9a32c398573cb070f`\
+**Release branch commit:** `3ca90893f706eb68808c6e051bd1caba72f84e2e`\
+**Pages deployment:** [run 49217593771](https://github.com/Wh1tkr/queen-city-21/actions/runs/49217593771), succeeded
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. The source branch, main merge, Pages deployment and observed public build are separate states.
 
 ## Current priority and publication state
 
-The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before this first Grand Casino pilot was published.
+The owner authorized continuing work and pushing updates live, moved accounts to last, selected photorealistic environments first, and required a browser check before publication. That browser gate completed before both the first Grand Casino pilot and this Christmas lighting correction were published.
 
-**Live and verified:** [Queen City 21](https://wh1tkr.github.io/queen-city-21/) reports build `1bff6179f6ae`. At 00:29:44 UTC, all 13 changed public files plus the unchanged session guard returned HTTP 200 and matched their reviewed Git blob hashes exactly. The [deployment receipt](docs/WORLD_001_DEPLOYMENT.json) records each response, hash and source/deployment identity. The release changes 13 paths and preserves all 178 other production blobs. This does not distribute a new native app.
+**Live and verified:** [Queen City 21](https://wh1tkr.github.io/queen-city-21/) reports build `8e8cff848439`. At 05:13:16 UTC, the home URL and seven checked public paths returned HTTP 200 and matched the accepted bytes exactly: the page, stylesheet, unchanged renderer/session guard/service worker, and published status/work log. The [lighting deployment receipt](docs/CHRISTMAS_LIGHTING_DEPLOYMENT.json) records hashes, source/merge/release identities and Pages success. The release changes two runtime paths, adds the required two handoff files, and preserves all 189 other existing production blobs. This does not distribute a new native app. The earlier Grand Casino pilot remains documented in [its deployment receipt](docs/WORLD_001_DEPLOYMENT.json).
 
 The pilot's implementation and release are complete. The six-world realism goal is not complete.
 
-### Active follow-up: Christmas lighting placement
+### Completed follow-up: Christmas lighting placement
 
 The owner reports that Christmas lights look out of place in 3D worlds. ChatGPT has claimed a focused correction on `codex/christmas-world-lighting`, starting from freshly checked main `d855400dbf8c5e3f43d9701d7fce1ac7cc8ef498`; no open PRs were present. Intended files: `table-scene.css`, the generated `index.html` build stamp, focused coverage in `tests/test_cinematic_table.py`, and the shared documentation. Supporting validation owns isolated browser checks; supporting review owns only the focused test file.
 
-Source inspection confirmed that the flat, screen-attached Christmas strand was exempted from suppression in the ready 3D Lodge, even though the Lodge already has modeled tree lights. The correction suppresses that overlay in ready 3D while retaining the room's physical tree lights and the Original 2D/lightweight fallback strand. Other worlds already suppressed the overlay. No new animation or room redesign is included. Browser acceptance is complete; publication is pending and the verified live build above has not changed.
+Source inspection confirmed that the flat, screen-attached Christmas strand was exempted from suppression in the ready 3D Lodge, even though the Lodge already has modeled tree lights. The published correction suppresses that overlay in ready 3D while retaining the room's physical tree lights and the Original 2D/lightweight fallback strand. Other worlds already suppressed the overlay. No new animation or room redesign is included. Browser acceptance, publication and served-byte verification are complete.
 
 Accepted build `8e8cff848439` implements the scoped CSS rule; `index.html` has the matching generated stamp. [PR #32](https://github.com/Wh1tkr/queen-city-21/pull/32) records the claim and review. Independent source/cascade review and two-pass build stamping passed. The focused WebKit regression retains the fallback positive control, fixes its Lighting navigation, and adds a ready-3D on/off/on and 2D-return check. Both Christmas methods passed, including the ready-3D case without a skip. Browser test inventory is 98 (worlds 28, core 37, shared 20, session 13).
 
@@ -38,7 +38,7 @@ The isolated local Chromium launch was blocked before any page opened, and autom
 - Candidate WebKit: core 37/37, session 13/13, worlds 27/28 methods, shared 18/20; 95/98 methods overall. One rotation method fails both subcases, plus coach-note and Ready cash-snapshot failures. Rotation and coach match the fresh unchanged-runtime baseline run 49214600883; Ready matches the earlier released-pilot run 49182464955 and remains intermittent. The candidate TriLux pass does not establish a fix. No assertion was removed or weakened.
 - Native build-and-launch job succeeded. Chromium session checks were still running at this acceptance checkpoint; their separate status does not replace the completed Christmas visual gate. This release does not distribute a native app and does not certify physical-device GPU performance.
 
-**Release scope:** publish only the accepted `index.html` and `table-scene.css` runtime blobs, plus the required dated `PROJECT_STATUS.md` and `docs/WORK_LOG.md` handoff on `gh-pages`. Preserve all other production blobs. This is a pre-publication snapshot; the actual deployment SHA, Pages outcome and public-byte verification will be appended on main after publication.
+**Release scope verified:** only the accepted `index.html` and `table-scene.css` runtime blobs changed. The dated `PROJECT_STATUS.md` and `docs/WORK_LOG.md` were added on `gh-pages`; all 189 other production blobs were preserved. Those published handoff files are the explicitly dated pre-verification snapshot. The final deployment receipt and current handoff live on main, avoiding a documentation-only redeployment loop. No next runtime scope has been claimed.
 
 ### What the pilot changes
 
@@ -81,7 +81,7 @@ The `f702` native job passed build, all 118 assets/extension checks, launch, the
 
 The final phone payout fixture required a separate completed run. Earlier attempts timed out at 45 seconds, once waiting for full load and later at DOMContentLoaded. They are not counted as passes and are distinct from the baseline-matched screenshot stall. The completed fresh run received its local HTML response promptly, then committed navigation about 33.45 seconds later; its cause remains unproven. The fixture preserves the complete shoe and intentionally restores $700 cash from $2,000 funds with $1,300 staged bets. These observations do not establish physical-device load times.
 
-**Next action:** publish the accepted Christmas lighting build `8e8cff848439` under the existing authorization, then verify Pages and served bytes. After that, improve the remaining Grand Casino realism, particularly the stylized exterior, and address the tight/small split captions before extending the same review process to the other worlds. Physical-device Windows/phone performance still needs evidence. Hosted-table code relocation remains DESKTOP-001; it was not implemented in this pilot. Accounts remain last.
+**Next action:** refresh refs/open PRs and claim the next focused realism improvement. The remaining Grand Casino priorities are the stylized exterior and tight/small split captions before extending the same review process to the other worlds. Physical-device Windows/phone performance still needs evidence. Hosted-table code relocation remains DESKTOP-001; it was not implemented in this pilot or lighting correction. Accounts remain last.
 
 ## Previous release: SAVE-001
 
