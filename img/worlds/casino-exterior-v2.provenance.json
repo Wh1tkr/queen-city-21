@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-12-15T01:58:00+00:00",
+  "generated_source": {
+    "filename": "exec-90600c1e-62de-4129-bfa4-c4d9d34d2ae1.png",
+    "format": "PNG",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "bytes": 2219944,
+    "sha256": "76f612c328f59421f13cd9629164ebce334279e98a654f45f241a1aa4e8796ea"
+  },
+  "runtime_asset": {
+    "path": "img/worlds/casino-exterior-v2.webp",
+    "format": "WEBP",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "bytes": 286876,
+    "sha256": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+    "conversion": {
+      "tool": "Pillow",
+      "quality": 92,
+      "method": 6,
+      "resized": false,
+      "cropped": false
+    }
+  },
+  "generator": {
+    "tool": "Built-in image_gen.imagegen",
+    "kind": "AI-generated bitmap",
+    "transparent_background": false,
+    "prompt": "Use case: photorealistic-natural.\nAsset type: a single seamless 360-degree cylindrical exterior panorama texture for a 3D room, native 2:1 landscape aspect ratio at the highest available native detail.\nPrimary request: a convincing photographic generic city at night, seen from an elevated eye-level viewpoint through imaginary upper-floor windows. Show only the exterior city, with the level horizon near the vertical middle of the image. Varied believable mid-rise office and apartment blocks, a few restrained taller towers, roof terraces and mechanical roof details create several distinct depth layers. Naturally irregular warm occupied windows mixed with truly dark unoccupied areas, subdued cool blue-hour sky, atmospheric depth, realistic restrained exposure and fine architectural texture. Real photographic light and material behavior; subtle detail, no fantasy glow.\nComposition: uninterrupted full 360-degree view; the far left and far right are adjacent directions and must join continuously in skyline, buildings, sky brightness and lighting, with no mirrored or repeated sections. Keep all buildings upright with a level horizon. This will wrap around the outside of modeled glazing; there is no foreground window frame or interior in the image.\nAvoid: recognizable city or landmark, logos, brands, text, signs, people, casino table, indoor scene, window frame, collage, split panels, borders, watermarks, repeated identical towers, mirror symmetry, dramatic neon, oversaturated colors, painterly or computer-game appearance. One coherent panorama only."
+  },
+  "intended_use": "World-fixed distant city exterior, viewed through the modeled Grand Casino glazing. The runtime renderer owns projection and seam treatment.",
+  "review": {
+    "visually_inspected": true,
+    "observations": [
+      "Generic night city with layered office and apartment buildings, rooftop detail, warm occupied windows, darker unlit areas and cool sky.",
+      "No visible readable text, logo, person, interior or casino table.",
+      "Native aspect ratio is exactly 2:1; the runtime asset preserves the generated pixel dimensions."
+    ],
+    "limitations": [
+      "Generated imagery, not a photograph of a real city.",
+      "The requested 360-degree continuity is not a guarantee of a mathematically seamless or surveyed panorama. Inspect the actual wrapped scene and seam before acceptance."
+    ]
+  }
+}

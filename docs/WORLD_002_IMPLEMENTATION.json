@@ -1,0 +1,495 @@
+{
+  "recorded_at_utc": "2026-12-15T02:07:34Z",
+  "status": "Implemented; actual browser candidate and publication pending",
+  "branch": "codex/world-002-realism",
+  "parent_and_harness": "c52f61141b18c4d3dceadece1f905a9ad9a64e25",
+  "published_baseline": "5343649f2063f316e6dcbddc533f427b8742d833",
+  "baseline_workflow": 49443335522,
+  "static_scope": {
+    "build": "Queen City 21 \u00b7 f70efd7afb9f",
+    "stamp_idempotent": true,
+    "page_behavior_unchanged": true,
+    "renderer_outside_environment_block_unchanged": true,
+    "runtime_sha256": {
+      "index.html": "a6e0ca7fde6f9f545e0a49803b13de5acd4843f4feeade23e39adf47e584f15e",
+      "table-scene.js": "578e16a7fbcaadcfdd24d1dd1102f94fc96108b9442364e86446ed8169f9f687",
+      "casino-room.js": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+      "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+      "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+      "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+      "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+      "img/worlds/casino-exterior-v2.webp": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c"
+    }
+  },
+  "room_geometry": {
+    "baseline_commit": "6032b2b160e5a1f13f7bf340ce1f4ab0942bbba3",
+    "baseline_sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+    "candidate_sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+    "scope": "CPU construction and topology only, not a rendered visual or GPU performance pass",
+    "baseline": {
+      "resourceInfo": {
+        "batches": 78,
+        "instances": 2734,
+        "geometries": 58
+      },
+      "triangles": 150780,
+      "shadowTriangles": 45848,
+      "meshes": 79,
+      "instances": 2735,
+      "nonFinite": 0,
+      "contacts": 33,
+      "lightAnchors": 19,
+      "chair": null,
+      "types": {
+        "CylinderGeometry": 28592,
+        "BoxGeometry": 19272,
+        "PlaneGeometry": 68,
+        "ExtrudeGeometry": 59488,
+        "LatheGeometry": 31072,
+        "TorusGeometry": 10368,
+        "TubeGeometry": 1920
+      }
+    },
+    "fallback": {
+      "resourceInfo": {
+        "batches": 80,
+        "instances": 2766,
+        "geometries": 59
+      },
+      "triangles": 149084,
+      "shadowTriangles": 44408,
+      "meshes": 81,
+      "instances": 2767,
+      "nonFinite": 0,
+      "contacts": 33,
+      "lightAnchors": 19,
+      "chair": {
+        "triangles": 820,
+        "instances": 4,
+        "signedVolume": 4.115032831529078,
+        "boundaryOrNonManifoldEdges": 0,
+        "degenerateTriangles": 0,
+        "bounds": {
+          "min": [
+            -1.7785099744796753,
+            0,
+            -1.7799999713897705
+          ],
+          "max": [
+            1.7785099744796753,
+            2.740000009536743,
+            0.38844871520996094
+          ]
+        }
+      },
+      "types": {
+        "CylinderGeometry": 28592,
+        "BoxGeometry": 19272,
+        "PlaneGeometry": 132,
+        "ExtrudeGeometry": 54768,
+        "LatheGeometry": 31072,
+        "TorusGeometry": 10368,
+        "BufferGeometry": 3280,
+        "TubeGeometry": 1600
+      }
+    },
+    "panorama": {
+      "resourceInfo": {
+        "batches": 77,
+        "instances": 1622,
+        "geometries": 59
+      },
+      "triangles": 135356,
+      "shadowTriangles": 44408,
+      "meshes": 78,
+      "instances": 1623,
+      "nonFinite": 0,
+      "contacts": 33,
+      "lightAnchors": 19,
+      "chair": {
+        "triangles": 820,
+        "instances": 4,
+        "signedVolume": 4.115032831529078,
+        "boundaryOrNonManifoldEdges": 0,
+        "degenerateTriangles": 0,
+        "bounds": {
+          "min": [
+            -1.7785099744796753,
+            0,
+            -1.7799999713897705
+          ],
+          "max": [
+            1.7785099744796753,
+            2.740000009536743,
+            0.38844871520996094
+          ]
+        }
+      },
+      "types": {
+        "CylinderGeometry": 28592,
+        "PlaneGeometry": 132,
+        "ExtrudeGeometry": 54768,
+        "BoxGeometry": 5544,
+        "LatheGeometry": 31072,
+        "TorusGeometry": 10368,
+        "BufferGeometry": 3280,
+        "TubeGeometry": 1600
+      }
+    },
+    "cylinderSamples": [
+      {
+        "position": [
+          0,
+          36.5,
+          42
+        ],
+        "uv": [
+          0,
+          1
+        ]
+      },
+      {
+        "position": [
+          42,
+          36.5,
+          2.5717582580799545e-15
+        ],
+        "uv": [
+          0.25,
+          1
+        ]
+      },
+      {
+        "position": [
+          5.143516516159909e-15,
+          36.5,
+          -42
+        ],
+        "uv": [
+          0.5,
+          1
+        ]
+      },
+      {
+        "position": [
+          -42,
+          36.5,
+          -7.7152749859981e-15
+        ],
+        "uv": [
+          0.75,
+          1
+        ]
+      },
+      {
+        "position": [
+          -1.0287033032319818e-14,
+          36.5,
+          42
+        ],
+        "uv": [
+          1,
+          1
+        ]
+      },
+      {
+        "position": [
+          0,
+          -18.5,
+          42
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "position": [
+          -1.0287033032319818e-14,
+          -18.5,
+          42
+        ],
+        "uv": [
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "casino_source_review": {
+    "reviewer": "/root/chip_3d",
+    "recorded_at_utc": "2026-12-15T02:06:14+00:00",
+    "source_review_passed": true,
+    "scope": "Casino branches of table-scene.js: scanSurface, casinoMaterials, worldLighting, casinoProbe, roomFloor, buildWorld, and their existing disposal/context recovery paths. Non-Casino furnishing bodies were outside this review.",
+    "reviewed_executable_scope_sha256": "2860356e983a08e72a8d9a4ce8f09a51159c38a119385871ab70aad88fbc5bc2",
+    "executable_scope": "Unmodified production text from function scanSurface through the end of worldLighting.",
+    "method": "Executed production-extracted functions using the bundled Three.js module with controlled TextureLoader callbacks. Inspected actual shader hook output and cache keys. Read through remaining ownership, reflection, cleanup and packaging paths.",
+    "executed_assertions": {
+      "passed": 24,
+      "failed": 0,
+      "checks": [
+        "Six scanned PBR map callbacks plus one exterior callback are registered.",
+        "Exterior texture and sky material are owned resources.",
+        "Exterior uses sRGB, horizontal RepeatWrapping and offset.x=0.5.",
+        "Sky faces inward and disables tone mapping and fog.",
+        "A current-world decode applies its exterior texture and selected tint.",
+        "Decode callbacks allocate no additional owned resources.",
+        "Wood variants share the same loaded color map.",
+        "Wood variants share the loaded normal and roughness data maps.",
+        "A decoded Casino material invalidates the reflection.",
+        "Horizontal walnut installs projected world UVs.",
+        "Horizontal walnut retains its horizontal grain orientation.",
+        "Vertical walnut installs projected world UVs.",
+        "Vertical walnut swaps grain orientation.",
+        "Slab material installs projected world UVs.",
+        "Slab material retains its unswapped UV orientation.",
+        "Vertical and horizontal grain use distinct shader cache keys.",
+        "Delayed callbacks reject a replaced world.",
+        "Delayed callbacks reject a destroyed renderer.",
+        "Delayed callbacks reject resources removed from ownership.",
+        "Retained CPU textures can finish decoding after lost-context disposal.",
+        "Initial captured lighting rig marks the Casino reflection dirty.",
+        "A chip-only appearance change does not recapture the reflection.",
+        "A same-world captured-light color change recaptures the reflection.",
+        "An identical repeated lighting rig remains idle."
+      ]
+    },
+    "resolved_finding": "A same-world captured-light change initially left the Casino reflection stale. The owner added reflectionRig comparison; executed checks confirm invalidation for captured rig changes without extra capture for chip-only or identical updates.",
+    "read_only_findings": [
+      "New materials/textures are registered before worldResources is captured; map sharing introduces no separate texture ownership.",
+      "World switching disposes old world resources, and callbacks reject old scenery, disposed renderers and removed resources.",
+      "Existing lost-context cleanup retains CPU resources; restoration regenerates generic and Casino environment targets.",
+      "Reflection capture contains scenery only. Temporary cube/PMREM resources and scene/render flags use the existing finally cleanup.",
+      "Floor roughness calibration remains within a valid range. Scanned color is sRGB while normal and roughness maps stay data textures.",
+      "The exterior is included in the service-worker shell and build fingerprint. Native img-folder copying and recursive byte verification cover the new asset."
+    ],
+    "recorded_file_sha256": {
+      "table-scene.js": "3872f9ae7c2acff5a076db83b02be420f6d881322fc772a5d977587fcb9c885b",
+      "casino-room.js": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+      "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+      "scripts/stamp_build.py": "6844773c5f918124eead279288cedd14bd4e8f34a3dd8377df3698fee5801d9e",
+      ".github/workflows/ios.yml": "4467c1ea83f77078c075448c428041129101b94c3e0396a69c83d28270e47a95",
+      "ios/QueenCity21.xcodeproj/project.pbxproj": "7e520350aed940165110bca08567017ab05ce06ffccf04f462a0989d43e22308",
+      "img/worlds/casino-exterior-v2.webp": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+      "img/worlds/casino-exterior-v2.provenance.json": "faa1017fbbccce1744c463def58c6cffb39985ecd57e24bfc551cccca5eafdcf"
+    },
+    "limits": [
+      "Source and CPU verification only; no actual WebGL, offline startup, native build or physical-device performance acceptance is implied.",
+      "Image captures must settle after asynchronous exterior loading and visibly show the city through modeled glazing.",
+      "Full renderer hash records the snapshot at receipt creation; the executed review is explicitly limited to the hashed function scope and named read-through paths."
+    ],
+    "runtime_edited_during_review": false
+  },
+  "non_casino_geometry": {
+    "scope": "CPU construction of the exact assigned non-Casino sections using bundled Three and actual Canvas2D. No browser, shader compilation, frame-time or visual acceptance claim. The existing scanned masonry/wood loaders are held as shared placeholders in both variants.",
+    "source_sha256": "578e16a7fbcaadcfdd24d1dd1102f94fc96108b9442364e86446ed8169f9f687",
+    "baseline_renderer_sha256": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+    "worlds": {
+      "orbital": {
+        "before": {
+          "construction_ms": 21.86,
+          "mesh_batches": 1,
+          "instanced_objects": 0,
+          "triangles": 20224,
+          "points": 8200,
+          "lights": 0,
+          "resources": 9,
+          "geometries": 2,
+          "materials": 7,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 9,
+          "geometry_instance_sha256": "4c6d3409173cef6b4c3e4e47f33b41b9fd47835eeeb3c8a9b4ce4f90baaca30f",
+          "festive_groups": 0
+        },
+        "after": {
+          "construction_ms": 8.08,
+          "mesh_batches": 4,
+          "instanced_objects": 112,
+          "triangles": 13320,
+          "points": 4200,
+          "lights": 0,
+          "resources": 22,
+          "geometries": 4,
+          "materials": 15,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 22,
+          "geometry_instance_sha256": "402ccafde5830dd21b03e67446095d912e292bd302b92a93e247c791c92e249d",
+          "festive_groups": 0
+        },
+        "deterministic": true
+      },
+      "grove": {
+        "before": {
+          "construction_ms": 10.56,
+          "mesh_batches": 3,
+          "instanced_objects": 1171,
+          "triangles": 70128,
+          "points": 840,
+          "lights": 0,
+          "resources": 15,
+          "geometries": 4,
+          "materials": 8,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 15,
+          "geometry_instance_sha256": "468802d7efd9eb4a460f709c94e6a4495003b55c322f6a26403bd39e63025477",
+          "festive_groups": 0
+        },
+        "after": {
+          "construction_ms": 6.72,
+          "mesh_batches": 7,
+          "instanced_objects": 225,
+          "triangles": 22008,
+          "points": 94,
+          "lights": 0,
+          "resources": 26,
+          "geometries": 8,
+          "materials": 11,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 26,
+          "geometry_instance_sha256": "42f5d9f2af2935f7141eb53bab6b5f57118e065a71d55c0ae3bd308431b12ee4",
+          "festive_groups": 0
+        },
+        "deterministic": true
+      },
+      "abyss": {
+        "before": {
+          "construction_ms": 7.9,
+          "mesh_batches": 4,
+          "instanced_objects": 1888,
+          "triangles": 79632,
+          "points": 840,
+          "lights": 0,
+          "resources": 16,
+          "geometries": 5,
+          "materials": 7,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 16,
+          "geometry_instance_sha256": "0a2697d3833e384143122d467272fcc3118efaae6c9d05ec0d2042991d3a3ac9",
+          "festive_groups": 0
+        },
+        "after": {
+          "construction_ms": 14.13,
+          "mesh_batches": 11,
+          "instanced_objects": 580,
+          "triangles": 30004,
+          "points": 126,
+          "lights": 0,
+          "resources": 33,
+          "geometries": 11,
+          "materials": 11,
+          "textures": 1,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 33,
+          "geometry_instance_sha256": "14b677f42213519b0edeb7a044a2fe10ac7fe6a58ef63ba2b3c22c4720959a6e",
+          "festive_groups": 0
+        },
+        "deterministic": true
+      },
+      "volcanic": {
+        "before": {
+          "construction_ms": 2.76,
+          "mesh_batches": 1,
+          "instanced_objects": 166,
+          "triangles": 29880,
+          "points": 840,
+          "lights": 0,
+          "resources": 10,
+          "geometries": 2,
+          "materials": 7,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 10,
+          "geometry_instance_sha256": "a486e53cec7c84cbc5150c31d3beb2bc3002012b84cd94d5754d1e9f8fd87091",
+          "festive_groups": 0
+        },
+        "after": {
+          "construction_ms": 2.15,
+          "mesh_batches": 5,
+          "instanced_objects": 60,
+          "triangles": 10464,
+          "points": 74,
+          "lights": 0,
+          "resources": 19,
+          "geometries": 6,
+          "materials": 10,
+          "textures": 0,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 19,
+          "geometry_instance_sha256": "2e0f6b0ab790140888d5c5ebf251e7db4d83470355726f4e5b25ad90271cafaf",
+          "festive_groups": 0
+        },
+        "deterministic": true
+      },
+      "christmas": {
+        "before": {
+          "construction_ms": 168.9,
+          "mesh_batches": 15,
+          "instanced_objects": 2126,
+          "triangles": 56166,
+          "points": 4400,
+          "lights": 1,
+          "resources": 47,
+          "geometries": 12,
+          "materials": 17,
+          "textures": 5,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 47,
+          "geometry_instance_sha256": "d8e35b023ef8e29ac68301ee9b93ea8491f0550e4cd0b8102edd00b04d07da7d",
+          "festive_groups": 1
+        },
+        "after": {
+          "construction_ms": 158.85,
+          "mesh_batches": 17,
+          "instanced_objects": 1707,
+          "triangles": 35608,
+          "points": 1250,
+          "lights": 0,
+          "resources": 57,
+          "geometries": 14,
+          "materials": 21,
+          "textures": 7,
+          "invalid_values_or_indices": 0,
+          "untracked_render_resources": 0,
+          "disposal_events": 57,
+          "geometry_instance_sha256": "630695e049af0d331ded67304cf8baea803d993fcc106f7a1931c75c2dc700bb",
+          "festive_groups": 1
+        },
+        "deterministic": true
+      }
+    }
+  },
+  "integration": {
+    "offline_cache": "qc21-shell-v11-worlds",
+    "city_in_offline_shell": true,
+    "city_in_build_fingerprint": true,
+    "native_copy": "Existing recursive img folder copy and recursive source-byte check include the new asset; no native build was run for this checkpoint."
+  },
+  "acceptance_pending": [
+    "Actual candidate phone/desktop/tablet rendered image review",
+    "Native camera/state preservation",
+    "World switches, Original2D/remount and graphics context recovery",
+    "Actual Maker-derived thumbnail refresh",
+    "Production overlay, Pages and live-byte verification"
+  ],
+  "limits": [
+    "CPU geometry counts are selected room/helper construction, not total frame counts or physical-device speed.",
+    "Distant panoramas keep native1774x887 resolution.",
+    "Baseline visual findings are observations, not candidate acceptance.",
+    "Existing unrelated broad/native limitations remain separate."
+  ]
+}

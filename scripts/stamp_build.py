@@ -9,6 +9,7 @@ source = page.read_bytes().replace(b"\r\n", b"\n")
 assets = ("chip-art.js", "session-guard.js", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "sw.js",
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
+          "img/worlds/casino-exterior-v2.webp",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
           "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp",
           "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",
