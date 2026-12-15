@@ -1,10 +1,10 @@
 {
   "task": "DESKTOP-001",
   "acceptance": "pending",
-  "candidate_source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
-  "build": "6f5677e87cab",
+  "candidate_source": "pending commit: retained startup hook",
+  "build": "b09bb9726282",
   "runtime_sha256": {
-    "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+    "index.html": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
     "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
     "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
   },
@@ -534,19 +534,34 @@
       "asset_errors": []
     }
   ],
-  "source_applicability": "Earlier accepted Original2D, empty-side fallback and guest cases retain exact2b7b67d provenance. The final6f5677e87cab change affects only occupied fallback row insets/short-screen equipment space plus generated index stamps; those three earlier scenarios do not match its new occupied-short-fallback condition. The renderer is identical.",
+  "source_applicability": "Earlier accepted Original2D, empty-side fallback and guest cases retain exact2b7b67d provenance. The final6f5677e87cab change affects only occupied fallback row insets/short-screen equipment space plus generated index stamps; those three earlier scenarios do not match its new occupied-short-fallback condition. The renderer is identical. The b09bb9726282 correction changes only index startup scheduling and generated stamp, preserving all post-mount layout/gameplay code. Earlier images remain attached to their actual builds; targeted candidate startup and tablet evidence are required separately.",
   "pending_completion": {
     "profiles": [
-      "tablet",
       "tablet-portrait"
     ],
     "device_scale_factor": 1,
-    "changes": [
-      "Wait for DOMContentLoaded after fixture reload within unchanged45s.",
-      "Require scene API in pre-render Home check.",
-      "Reduce recorded tablet raster density; preserve CSS viewports, touch mode and all functional checks/deadlines."
-    ]
+    "startup_cases": [
+      "candidate: held deferred renderer then actual3D readiness",
+      "exact8c6bbfac index: held renderer reproduces missing mount"
+    ],
+    "runtime_change": "Retain one-shot DOMContentLoaded startup hook plus immediate attempt after parsing; pending/mount guards prevent duplicate work."
   },
   "accepted_checks_so_far": 893,
-  "accepted_captures_so_far": 30
+  "accepted_captures_so_far": 30,
+  "prior_candidate_source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+  "startup_followup": {
+    "run_id": 49677696698,
+    "source": "cb53440d55e5229323946ee3b5e0aa0a6182c5a7",
+    "portrait": {
+      "passed": false,
+      "artifact_id": 16943453482,
+      "archive_sha256": "f0f4660adc567f7ff43a602c1dc5348e784d27f1fed64ecf4aa763d7a2882ab1",
+      "observation": "After fixture reload: document complete, API loaded, canvasCount0, sceneState null, ready false, frames0. First actual3D readiness exceeded45s."
+    },
+    "tablet": {
+      "passed": true,
+      "artifact_id": 16943454079,
+      "visual_review": "pending original capture inspection"
+    }
+  }
 }

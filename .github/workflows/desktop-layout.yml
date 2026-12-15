@@ -18,16 +18,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - case: tablet
-            profile: tablet
-            view: cinematic
-            scope: round
           - case: tablet-portrait
             profile: tablet-portrait
             view: cinematic
             scope: round
+          - case: startup-candidate
+            profile: tablet-portrait
+            view: cinematic
+            scope: startup
+          - case: startup-old-control
+            profile: tablet-portrait
+            view: cinematic
+            scope: startup
+            extra: --startup-reference 8c6bbfac75f2afd7868deb00b5169f3219648d9f --expect-startup-blocked
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,6 +50,7 @@ jobs:
           python scripts/check_desktop_layout.py
           --profile "${{ matrix.profile }}" --view "${{ matrix.view }}"
           --scope "${{ matrix.scope }}" --device-scale-factor 1
+          ${{ matrix.extra }}
           --output "${{ runner.temp }}/desktop-layout-${{ matrix.case }}"
       - name: Save layout and gameplay evidence
         if: always()

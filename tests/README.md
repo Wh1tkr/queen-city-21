@@ -22,7 +22,9 @@ python scripts/check_desktop_layout.py --profile phone --scope split-sides --out
 python scripts/check_desktop_layout.py --profile small-phone --view fallback --scope split-sides --output /tmp/qc21-desktop-fallback-sides
 ```
 
-The **Hosted table layout evidence** workflow records representative phone, narrow-phone, landscape, tablet and laptop cases across its dated runs. Its current matrix completes the two tablet cases at DPR 1; other completed cases retain their original reports. `--device-scale-factor` changes raster density only, and reports record requested/observed DPR and canvas/CSS dimensions. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.
+The **Hosted table layout evidence** workflow records representative phone, narrow-phone, landscape, tablet and laptop cases across its dated runs. Its current matrix completes the portrait tablet case at DPR 1 and checks the startup loading order against the candidate and an exact old-index negative control; other completed cases retain their original reports. `--device-scale-factor` changes raster density only, and reports record requested/observed DPR and canvas/CSS dimensions. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.
+
+`--scope startup` holds delivery of the actual deferred renderer until the inline game has initialized with an active session while the document is interactive. After release, the candidate must mount real WebGL and preserve the untouched game. The paired `--startup-reference <40-character-SHA> --expect-startup-blocked` control serves that commit's exact index while retaining current asset bytes; it must reproduce an available renderer API with no mount or frames after load. Reports distinguish the served index from checkout source hashes. This checks a startup-order correction, not physical tablet performance.
 
 ## Chip artwork acceptance
 

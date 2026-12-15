@@ -4,12 +4,14 @@
 The relay and clipboard are local test doubles. Cards, wagers, the scene and
 all UI actions use the shipped game. A cinematic case must render real WebGL;
 fallback is a failure, and software rendering is not a device-speed result.
+Only the explicit old-source startup negative control expects no mounted scene.
 """
 import argparse
 import hashlib
 import json
 import math
 import signal
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -430,8 +432,8 @@ class Check:
         self.layout("occupied-splits-after-maker")
         self.check("returning from Maker preserves the complete hand", self.state() == before)
 
-    def terminal(self):
-        if self.args.view == "cinematic":
+    def terminal(self, require_scene=True):
+        if self.args.view == "cinematic" and require_scene:
             self.report["graphics"] = world_snapshot(self.page)
         self.check("no page errors", not self.report["page_errors"], self.report["page_errors"])
         self.check("all local assets load", not self.report["asset_errors"], self.report["asset_errors"])
@@ -445,6 +447,90 @@ class Check:
             self.capture("failure")
         except Exception as diagnostic:
             self.report["diagnostic_failure"] = str(diagnostic)
+
+    def run_startup(self, browser):
+        reference = self.args.startup_reference
+        served_index = subprocess.check_output(["git", "show", reference + ":index.html"], cwd=ROOT) \
+            if reference else (ROOT / "index.html").read_bytes()
+        served_hashes = {**self.report["source_sha256"], "index.html": hashlib.sha256(served_index).hexdigest()}
+        self.report["startup"] = {"reference_commit": reference, "expect_blocked": self.args.expect_startup_blocked,
+                                  "served_index_sha256": served_hashes["index.html"], "served_source_sha256": served_hashes}
+        original_route, held = relay_room(), []
+
+        def route_startup(route):
+            url = urlsplit(route.request.url)
+            if url.netloc == "table.test" and url.path == "/table-scene.js":
+                held.append(route)
+            elif url.netloc == "table.test" and url.path in ("", "/", "/index.html"):
+                route.fulfill(body=served_index, content_type="text/html")
+            else:
+                original_route(route)
+
+        def snapshot():
+            return self.page.evaluate("""() => ({documentReadyState:document.readyState,
+              sceneApiLoaded:!!window.QC21Scene,sceneState:document.querySelector('#tableScene').dataset.scene||null,
+              ready:!!window.QC21Scene?.ready,frames:window.QC21Scene?.stats?.frames||0,
+              canvasCount:document.querySelectorAll('#tableScene canvas').length,
+              scene3d:document.documentElement.classList.contains('scene3d'),
+              athome:document.documentElement.classList.contains('athome'),session:window.QC21Session?.state,
+              sceneApplyQueues:window.__desktopSceneApplyQueues||[]})""")
+
+        self.route = route_startup
+        context, self.page = self.context(browser, "cinematic")
+        # Observe the native queue without changing its callback or ordering.
+        # The fixture must actually exercise interactive startup, rather than
+        # infer when initialization ran from a later document-state snapshot.
+        self.page.add_init_script("""(() => {
+          const nativeQueue=window.queueMicrotask;window.__desktopSceneApplyQueues=[];
+          window.queueMicrotask=function(callback){
+            if(callback.name==='sceneApply')window.__desktopSceneApplyQueues.push({
+              documentReadyState:document.readyState,sceneApiLoaded:!!window.QC21Scene});
+            return nativeQueue.call(window,callback);
+          };
+        })();""")
+        try:
+            self.page.goto("https://table.test", wait_until="commit", timeout=45000)
+            self.page.wait_for_function("""document.readyState==='interactive'&&!!window.__bj&&
+                window.QC21Session?.state==='active'&&!window.QC21Scene""", timeout=45000)
+            before = snapshot()
+            self.report["startup"]["held"] = before
+            self.check("held renderer exercises inline startup before the deferred API", len(held) == 1 and
+                       before["athome"] and not before["sceneApiLoaded"] and before["canvasCount"] == 0 and
+                       any(q["documentReadyState"] == "interactive" and not q["sceneApiLoaded"]
+                           for q in before["sceneApplyQueues"]), before)
+            # Release the original file unchanged: only delivery order differs.
+            held.pop().fulfill(path=ROOT / "table-scene.js")
+            self.page.wait_for_load_state("domcontentloaded", timeout=45000)
+            wait_for_game(self.page)
+            self.check("released renderer exports its actual API", self.page.evaluate("!!window.QC21Scene"))
+            before_game = self.state()
+            self.tap("#hPlay")
+            if self.args.expect_startup_blocked:
+                # The old source is a negative control. Observe its completed
+                # load and settled paints directly, without waiting out a
+                # synthetic 45-second scene-readiness failure.
+                self.page.wait_for_load_state("networkidle", timeout=45000)
+                self.page.evaluate("""async()=>{await document.fonts.ready;
+                  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));}""")
+                after = snapshot()
+                self.report["startup"]["released"] = after
+                self.check("old source reproduces the missed renderer startup", after["sceneApiLoaded"] and
+                           not after["ready"] and not after["scene3d"] and after["frames"] == 0 and
+                           after["canvasCount"] == 0 and after["sceneState"] is None and not after["athome"], after)
+                self.report["layouts"].append({"name": "startup-old-blocked", **self.page.evaluate(LAYOUT)})
+                self.capture("startup-old-blocked")
+            else:
+                self.layout("startup-candidate-ready", hosted=False)
+                self.report["startup"]["released"] = snapshot()
+                self.capture("startup-candidate-ready")
+            self.check("startup ordering preserves the untouched game", self.state() == before_game)
+            self.terminal(require_scene=not self.args.expect_startup_blocked)
+        except Exception as error:
+            self.failure(error)
+            raise
+        finally:
+            self.save()
+            context.close()
 
     def run_guest(self, browser):
         self.route = RotatingRelay()
@@ -619,11 +705,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=PROFILES, default="phone")
     parser.add_argument("--view", choices=("cinematic", "classic", "fallback"), default="cinematic")
-    parser.add_argument("--scope", choices=("round", "guest", "split-sides", "fallback-sides"), default="round")
+    parser.add_argument("--scope", choices=("round", "guest", "split-sides", "fallback-sides", "startup"), default="round")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--executable")
     parser.add_argument("--device-scale-factor", type=float,
                         help="Browser pixel density; defaults to 2 for touch profiles and 1 for laptop")
+    parser.add_argument("--startup-reference", help="Exact old commit whose index is served only for the startup negative control")
+    parser.add_argument("--expect-startup-blocked", action="store_true")
     parser.add_argument("--timeout", type=int, default=480)
     args = parser.parse_args()
     if args.device_scale_factor is not None and (not math.isfinite(args.device_scale_factor) or args.device_scale_factor <= 0):
@@ -632,6 +720,13 @@ def main():
         parser.error("--scope fallback-sides requires --view fallback")
     if args.scope == "split-sides" and args.view == "classic":
         parser.error("--scope split-sides requires --view cinematic or fallback")
+    if args.scope == "startup" and args.view != "cinematic":
+        parser.error("--scope startup requires --view cinematic")
+    if args.startup_reference or args.expect_startup_blocked:
+        if args.scope != "startup" or not args.startup_reference or not args.expect_startup_blocked:
+            parser.error("the old startup reference and --expect-startup-blocked must be used together with --scope startup")
+        if len(args.startup_reference) != 40 or any(c not in "0123456789abcdef" for c in args.startup_reference):
+            parser.error("--startup-reference must be an exact lowercase 40-character commit SHA")
     check = Check(args)
 
     def deadline(signum, frame):
@@ -647,7 +742,12 @@ def main():
             browser = playwright.chromium.launch(**options)
             check.report["browser"] = {"engine": "chromium", "version": browser.version}
             try:
-                check.run_guest(browser) if args.scope == "guest" else check.run(browser)
+                if args.scope == "startup":
+                    check.run_startup(browser)
+                elif args.scope == "guest":
+                    check.run_guest(browser)
+                else:
+                    check.run(browser)
             finally:
                 browser.close()
     finally:
