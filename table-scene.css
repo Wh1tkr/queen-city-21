@@ -76,6 +76,19 @@ html.cinematic #table .tgt{outline:none;box-shadow:0 0 0 2px #efd49a90,inset 0 0
 html.cinematic #app #seats button[aria-pressed=true]{outline:1px solid #ead39a;outline-offset:3px}
 html.cinematic #app .sinfo{width:15px;height:15px;font-size:10px;line-height:15px;background:#d7caac;color:#17372b;box-shadow:0 2px 3px #0004}
 html.cinematic #app #seats .amt{margin-top:4px;font:600 12px Inter,sans-serif;color:#fff2d5;text-shadow:0 1px 3px #000;min-height:18px}
+/* The lightweight view gives every split hand its own column. Side wagers
+   belong to the round and use a separate row when they are occupied. */
+html.cinematic:not(.scene3d) #app #seats.n2{--fallback-hands:2}
+html.cinematic:not(.scene3d) #app #seats.n3{--fallback-hands:3}
+html.cinematic:not(.scene3d) #app #seats.n4{--fallback-hands:4}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4){display:grid;grid-template-columns:repeat(var(--fallback-hands),minmax(0,1fr));gap:8px}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4)>.seat{width:100%;min-width:0}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .bets{gap:0}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb[data-k=ll]{left:calc(50% - 86px)}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb[data-k=tri]{left:calc(50% + 86px)}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4):has(.sb.has){padding-bottom:88px}
+html.cinematic:not(.scene3d):not([data-g=bet]) #app #seats:is(.n2,.n3,.n4) .sb:not(.has){display:none}
 html.cinematic #app #table>.rack{position:relative;z-index:4;gap:clamp(4px,calc(8vw - 22px),11px);margin:13px 0 3px;padding:5px 0 3px;overflow:visible;justify-content:center;flex-wrap:nowrap}
 html.cinematic #app #table>.rack::before{content:"";position:absolute;inset:0 -3px -4px;z-index:-1;border-radius:100px;border:1px solid #e5c2808c;background:linear-gradient(180deg,#050605ef,#161412ed 65%,#29201cee);box-shadow:inset 0 5px 6px #000e,inset 0 -1px 1px #ffe9ae44,0 2px 0 #120f0c,0 3px 0 #966834,0 7px 12px #000c}
 html.cinematic #app #table>.rack .chip{width:clamp(44px,11.7vw,56px);height:auto;aspect-ratio:1;filter:drop-shadow(0 7px 4px #0009);transition:translate .18s ease,filter .18s ease;transform-origin:50% 75%}

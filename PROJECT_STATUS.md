@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T21:44:37Z (UTC)\
+**Status snapshot:** 2026-12-15T23:06:56Z (UTC)\
 **Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
 **Active feature:** DESKTOP-001 — hosted-table header and responsive gameplay usability\
-**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T21:44:37Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T23:06:56Z\
 **Active branch:** `codex/desktop-001-table-layout`\
 **Live build:** `99a9d15c0ae2` — Pages succeeded; public bytes verified\
 **Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
@@ -17,11 +17,15 @@ Justin authorized the next queued feature. Fresh remote main is `bacefd9507e224e
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-### Implementation checkpoint — browser acceptance pending
+### Browser review checkpoint — follow-up in progress
 
-Candidate build `1f79a01fa205` adds a compact `Table` code button beside Menu in the 3D header. It opens the existing Players sheet, uses the current shared-table code and disappears on leaving. The original equipment-row code remains for 2D and is hidden in cinematic presentation. Shared-header columns keep status, full code and Menu separate with 44px controls; camera exploration follows the existing header visibility. Runtime changes are confined to `index.html` and `table-scene.css`.
+PR41 source `d5856c80b35e6700ed91cc98922c74af3c659dc4`, build `1f79a01fa205`, moves the complete hosted code beside Menu in an accessible 44px button. It opens the existing Players/invitation sheet, reflects code changes, and hides on leaving or during camera exploration. Original 2D keeps its existing code placement and compact-hand suppression rule.
 
-Independent source review found no blocking runtime, CSS or accessibility issue. Inline JavaScript syntax, focused Python compilation, the unchanged 98-test inventory and whitespace checks pass. The focused nine-case browser workflow covers six real-WebGL sizes, Original 2D, deliberate no-WebGL fallback and a guest/code-replacement lifecycle; the landscape case includes 568×320, and the guest case checks a wide six-character code at 320px. Actual browser results and screenshots are pending. Local Chromium was absent and its official download was blocked; the cloud browser could not reach the local preview, so validation runs in isolated GitHub Actions browsers. No visual acceptance or public deployment is claimed yet.
+[First browser run 49668258400](https://github.com/Wh1tkr/queen-city-21/actions/runs/49668258400) completed the real-WebGL phone, narrow-phone and guest lifecycles. The fallback assertions passed, but visual review rejected its crowded side labels. Original 2D stopped on an incorrect harness expectation about an existing hidden code; tablet portrait stalled during fixture reload, laptop/tablet did not finish split rendering, and landscape failed during browser installation. Those raw failures remain failures. No public deployment is claimed.
+
+Review confirmed a related renderer issue: the first split hand shared its slot with three empty side circles, shrinking its Main wager. Follow-up build `a28c2a5dd1e8` gives each 3D split hand a consistent Main ring and groups occupied side bets in the gap between dealer and player. The table imprint gives that row space while occupied. The lightweight fallback uses equal hand columns and a separate occupied side row. Wagers, rules and settlement are unchanged. Runtime scope is now `index.html`, `table-scene.css` and `table-scene.js`.
+
+The follow-up harness seeds the deterministic shoe on Home before WebGL mounts, checks the exact existing compact 2D rule, and adds clipping/overlap guards plus occupied-side settlement cases in both renderers. The real 3D occupied case also checks Maker preview and return. Browser screenshots and results for the refined source remain pending. Local Chromium is unavailable; isolated GitHub Actions supplies actual browser evidence. Software-WebGL viewport coverage does not certify physical iPhone/Safari performance.
 
 ## CAMERA-003 complete — two-finger movement published
 

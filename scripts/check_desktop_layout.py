@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from test_multiplayer_relay import BLOCK_PEER, relay_room
 from test_table import edit_saved_game, table_tap, wait_for_game
+from test_cinematic_table import CinematicTableTests
 
 
 PROFILES = {
@@ -32,6 +33,7 @@ PROFILES = {
     "tablet-portrait": (768, 1024, True),
     "laptop": (1366, 768, False),
 }
+SPLIT_SHOE = ['8S', '9D', '8H', '7C', '8D', '8C', '2S', '3H', '4D', '5C', 'TS']
 
 NO_WEBGL = """const getContext=HTMLCanvasElement.prototype.getContext;
 HTMLCanvasElement.prototype.getContext=function(kind,...args){
@@ -78,6 +80,16 @@ LAYOUT = r"""() => {
   const rect=el=>{const r=el.getBoundingClientRect();return {
     x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
   const inside=r=>r.x>=-.5&&r.y>=-.5&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5;
+  const clipped=(el,r=rect(el))=>{
+    const clips=[];
+    for(let p=el.parentElement;p;p=p.parentElement){
+      const css=getComputedStyle(p),b=rect(p),x=/hidden|clip|auto|scroll/.test(css.overflowX),
+        y=/hidden|clip|auto|scroll/.test(css.overflowY);
+      if((x&&(r.x<b.x-1||r.right>b.right+1))||(y&&(r.y<b.y-1||r.bottom>b.bottom+1)))
+        clips.push({ancestor:p.id||p.className,x,y,...b});
+    }
+    return clips;
+  };
   const measure=el=>{
     const r=rect(el),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
     const runs=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
@@ -98,27 +110,44 @@ LAYOUT = r"""() => {
   const screen=p=>{let x=p.x/100,y=p.y/100;if(rotated)[x,y]=[1-y,x];
     return {x:box.x+x*box.width,y:box.y+y*box.height}};
   const physical=[...document.querySelectorAll('#rack .chip,#seats .spot,#seats .sb')]
-    .filter(el=>!!el.getClientRects().length).map(el=>{
+    .filter(el=>scene||!!el.getClientRects().length).map(el=>{
       if(!scene)return {...measure(el),id:el.dataset.v||el.dataset.k};
-      const anchor=QC21Scene.anchor(el);if(!anchor)return {id:el.dataset.v||el.dataset.k,anchor:null};
+      const meta={id:el.dataset.v||el.dataset.k,side:el.matches('.sb'),occupied:el.classList.contains('has'),
+        disabled:!!el.disabled,seat:[...document.querySelectorAll('#seats>.seat')].indexOf(el.closest('.seat'))};
+      const anchor=QC21Scene.anchor(el);if(!anchor)return {...meta,anchor:null};
       const p=screen(anchor),hit=document.elementFromPoint(p.x,p.y);
       const blocker=hit?.closest('button,a,select,input,textarea,.modal,.sinfo,footer,#rack,.bets,#sceneExploreControls,[role=button]');
-      return {id:el.dataset.v||el.dataset.k,anchor,disabled:!!el.disabled,
+      return {...meta,anchor,
         inside:p.x>=0&&p.y>=0&&p.x<innerWidth&&p.y<innerHeight,pick:QC21Scene.pick(p.x,p.y)===el,
         blocker:blocker?.id||blocker?.className||null,...p};
     });
   const cards=[...document.querySelectorAll('#dhand .card,#seats .card')].map(el=>{
-    if(!scene)return {label:el.getAttribute('aria-label'),...rect(el),inside:inside(rect(el))};
+    if(!scene){
+      const face=el.querySelector(el.classList.contains('down')?'.face.back':'.face.front')||el,
+        r=rect(face),seat=el.closest('.seat');
+      return {label:el.getAttribute('aria-label'),...r,inside:inside(r),clipped:clipped(face),
+        group:seat?[...document.querySelectorAll('#seats>.seat')].indexOf(seat):'dealer'};
+    }
     const anchor=QC21Scene.anchor(el),p=anchor?screen(anchor):null;
     return {label:el.getAttribute('aria-label'),anchor,...p,
       inside:!!p&&p.x>=0&&p.y>=0&&p.x<innerWidth&&p.y<innerHeight};
   });
-  return {head,actions,physical,cards,scene,sceneState:host.dataset.scene,rotated,
+  const wagers=[],sideLabels=[];
+  if(!scene)for(const el of [...document.querySelectorAll('#seats .spot,#seats .sb')].filter(visible)){
+    const id=wagers.length+':'+el.dataset.k;
+    wagers.push({...measure(el),id,side:el.matches('.sb'),occupied:el.classList.contains('has'),clipped:clipped(el)});
+    if(el.matches('.sb'))for(const label of [...el.querySelectorAll('.lab,.sa')].filter(visible))
+      for(const run of measure(label).runs)sideLabels.push({...run,owner:id,inside:inside(run),clipped:clipped(label,run)});
+  }
+  return {head,actions,physical,cards,wagers,sideLabels,scene,sceneState:host.dataset.scene,rotated,
     nav:rect(document.querySelector('#tableNav')),code:measure(document.querySelector('#tcode')),
+    legacyCodeHidden:document.querySelector('#tcode').hidden,
+    legacyCodeSuppressed:document.documentElement.matches(':not(.cinematic).compact2d:not(.land):not([data-g=bet])'),
+    rootClasses:document.documentElement.className,gameLayout:document.documentElement.dataset.g,
     codeInEquipment:document.querySelector('.equipment-captions').contains(document.querySelector('#tcode')),
     codeInHeader:document.querySelector('#tableNav').contains(document.querySelector('#tableCodeButton')),
     viewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.scrollWidth,
-    phase:__bj.phase,codeText:__bj.NET.code,
+    phase:__bj.phase,handCount:__bj.hands.length,codeText:__bj.NET.code,
     flashing:document.querySelectorAll('#acts button').length&&[...document.querySelectorAll('#acts button')]
       .some(el=>el.getAnimations().some(a=>a.effect.getTiming().iterations===Infinity))};
 }"""
@@ -137,6 +166,7 @@ class Check:
         self.mobile = PROFILES[args.profile][2]
         self.report = {"task": "DESKTOP-001", "profile": args.profile, "view": args.view,
                        "scope": args.scope,
+                       "legacy_code_rule": "Unchanged table-2d.css:1027 on bacefd9507e224e95e6f488815980bea0f115146 hides the equipment code only in compact portrait active play; Menu → Players retains code/invite access.",
                        "source_sha256": source_hashes(ROOT), "checks": [], "layouts": [],
                        "captures": [], "page_errors": [], "asset_errors": [], "passed": False}
 
@@ -191,9 +221,14 @@ class Check:
         shown = [r for r in row["head"] if r["visible"]]
         code = next(r for r in row["head"] if r["id"] == "tableCodeButton")
         cinematic = self.args.view != "classic"
+        # Preserve the existing compact-active 2D behavior, rather than demand
+        # a new layout: table-2d.css:1027 already hides this decorative code.
+        # The crowded classic case separately proves Menu → Players access.
+        expected_legacy = hosted and not cinematic and not row["legacyCodeSuppressed"]
         self.check(name + ": correct code presentation", code["visible"] == (hosted and cinematic) and
-                   row["code"]["visible"] == (hosted and not cinematic) and row["codeInEquipment"] and
-                   row["codeInHeader"], {"header": code, "original": row["code"]})
+                   row["code"]["visible"] == expected_legacy and row["legacyCodeHidden"] != hosted and row["codeInEquipment"] and
+                   row["codeInHeader"], {"header": code, "original": row["code"],
+                   "legacy_compact_suppression": row["legacyCodeSuppressed"], "expected_legacy_visible": expected_legacy})
         self.check(name + ": header controls fit and receive input", all(r["inside"] and r["hit"] for r in shown)
                    and row["documentWidth"] <= row["viewport"]["width"] + 1, shown)
         self.check(name + ": header controls do not overlap", all(not overlap(a, b)
@@ -223,6 +258,37 @@ class Check:
                 self.check(name + ": header stays above card positions", all(
                     not (h["x"] <= card["x"] <= h["right"] and h["y"] <= card["y"] <= h["bottom"])
                     for h in shown for card in row["cards"]), row["cards"])
+            else:
+                self.check(name + ": DOM card faces stay within clipping ancestors", all(
+                    not card["clipped"] for card in row["cards"]), row["cards"])
+        if row["scene"] and row["handCount"] > 1:
+            main = [r for r in row["physical"] if r["id"] == "main"]
+            sides = [r for r in row["physical"] if r["side"]]
+            self.check(name + ": all split Main anchors stay visible and pickable", len(main) == row["handCount"] and
+                       all(r.get("anchor") and r["inside"] and r["pick"] and not r["blocker"] for r in main), main)
+            # The public anchor API reports positions, not radii. Mirror pairs
+            # can prove row placement; equal printed ring sizes require image
+            # review and the production tableLayout calculation.
+            self.check(name + ": split Main positions mirror across the row", all(
+                abs(a["anchor"]["world"][0] + b["anchor"]["world"][0]) < .0001 and
+                abs(a["anchor"]["world"][2] - b["anchor"]["world"][2]) < .0001
+                for a, b in zip(main, reversed(main))), main)
+            self.check(name + ": split side anchors match occupied wagers", len(sides) == 3 and all(
+                bool(r.get("anchor")) == r["occupied"] and (not r["occupied"] or
+                r["inside"] and r["pick"] and not r["blocker"]) for r in sides), sides)
+        if not row["scene"] and row["handCount"] > 1:
+            wagers, labels = row["wagers"], row["sideLabels"]
+            self.check(name + ": split wager circles stay visible and separate", bool(wagers) and
+                       all(w["inside"] and not w["clipped"] for w in wagers) and
+                       all(not overlap(a, b) for i, a in enumerate(wagers) for b in wagers[i + 1:]), wagers)
+            self.check(name + ": split side-bet labels stay visible and clear of other circles", all(
+                label["inside"] and not label["clipped"] and
+                all(w["id"] == label["owner"] or not overlap(w, label) for w in wagers)
+                for label in labels) and all(not overlap(a, b)
+                for i, a in enumerate(labels) for b in labels[i + 1:] if a["owner"] != b["owner"]), labels)
+            self.check(name + ": cards from separate split hands do not overlap", all(
+                not overlap(a, b) for i, a in enumerate(row["cards"]) for b in row["cards"][i + 1:]
+                if a["group"] != b["group"]), row["cards"])
         return row
 
     def capture(self, name):
@@ -269,9 +335,29 @@ class Check:
                      if response.status >= 400 and urlsplit(response.url).netloc == "table.test" else None)
         return context, page
 
-    def open_page(self):
+    def open_page(self, prepare_shoe=False):
         self.page.goto("https://table.test", wait_until="domcontentloaded", timeout=45000)
         wait_for_game(self.page)
+        if prepare_shoe:
+            # Arrange the saved shoe while Home keeps WebGL unmounted. Reloading
+            # a live software-rendered scene adds teardown cost unrelated to
+            # layout or input; all wagers still use the mounted game's controls.
+            self.check("shoe fixture starts on Home before scene mount", self.page.locator("#hPlay").is_visible()
+                       and self.page.locator("#tableScene canvas").count() == 0)
+            edit_saved_game(self.page, """({table},sequence)=>{
+              const cards=table.shoe.match(/../g);
+              sequence.forEach((card,offset)=>{const to=table.pos+offset,from=cards.indexOf(card,to);
+                if(from<0)throw Error('Missing fixture card '+card);
+                [cards[to],cards[from]]=[cards[from],cards[to]]});table.shoe=cards.join('');
+            }""", SPLIT_SHOE)
+            self.page.reload(wait_until="commit", timeout=45000)
+            wait_for_game(self.page)
+            self.check("Home reload preserves the fixture and untouched bankroll", self.page.evaluate("""sequence=>{
+              const table=JSON.parse(localStorage.getItem('qc21-save-v1')).table;
+              return table.shoe.slice(table.pos*2,(table.pos+sequence.length)*2)===sequence.join('')&&
+                __bj.P.bank===1000&&Object.values(__bj.bets).every(value=>value===0)&&
+                !document.querySelector('#tableScene canvas');
+            }""", SPLIT_SHOE) and self.page.locator("#hPlay").is_visible())
         self.tap("#hPlay")
 
     def host(self):
@@ -293,6 +379,24 @@ class Check:
         self.tap("#sceneBackToPlay")
         self.layout("camera-controls-closed")
         self.check("Reset and Done preserve the staged wager", self.state() == before)
+
+    def occupied_maker_preview(self):
+        before = self.state()
+        # Reuse the established native Maker navigation helper; no test-suite
+        # browser setup or alternative scene is created by this helper.
+        CinematicTableTests().studio(self.page)
+        self.page.locator("#studioDemo > #tableScene canvas").wait_for(state="visible")
+        self.settle()
+        self.check("occupied splits enter the actual Maker 3D preview", self.page.evaluate("""() =>
+          document.documentElement.classList.contains('scene-preview')&&
+          document.querySelector('#studioPreview .studio-preview-head').textContent.includes('Live 3D table')
+        """))
+        self.check("Maker preview preserves the occupied split hand", self.state() == before)
+        self.capture("occupied-splits-maker-preview")
+        self.tap("#studioDone")
+        self.page.locator("#app > #tableScene canvas").wait_for(state="visible")
+        self.layout("occupied-splits-after-maker")
+        self.check("returning from Maker preserves the complete hand", self.state() == before)
 
     def terminal(self):
         if self.args.view == "cinematic":
@@ -358,10 +462,11 @@ class Check:
 
     def run(self, browser):
         width, height, mobile = PROFILES[self.args.profile]
+        occupied_sides = self.args.scope in ("split-sides", "fallback-sides")
         self.route = relay_room()
         context, self.page = self.context(browser, self.args.view)
         try:
-            self.open_page()
+            self.open_page(prepare_shoe=True)
             self.layout("solo", hosted=False)
             # Native side-target/denomination input before the hosted hand.
             for key in ("main", "ll", "bu", "tri"):
@@ -375,16 +480,13 @@ class Check:
                 "__bj.P.bank===1000&&Object.values(__bj.bets).every(value=>value===0)"))
             self.tap('#seats [data-k="main"]')
             self.tap('#rack [data-v="25"]')
-            edit_saved_game(self.page, """({table},sequence)=>{
-              const cards=table.shoe.match(/../g);
-              sequence.forEach((card,offset)=>{const to=table.pos+offset,from=cards.indexOf(card,to);
-                if(from<0)throw Error('Missing fixture card '+card);
-                [cards[to],cards[from]]=[cards[from],cards[to]]});table.shoe=cards.join('');
-            }""", ['8S', '9D', '8H', '7C', '8D', '8C', '2S', '3H', '4D', '5C', 'TS'])
-            self.page.reload(wait_until="commit", timeout=150000)
-            wait_for_game(self.page)
-            self.tap("#hPlay")
-            self.settle()
+            if occupied_sides:
+                for key in ("ll", "bu", "tri"):
+                    self.tap(f'#seats [data-k="{key}"]')
+                    self.tap('#rack [data-v="5"]')
+                    self.page.wait_for_function("key=>__bj.bets[key]===5", arg=key)
+                self.check("occupied split fixture stages all three side wagers natively", self.page.evaluate(
+                    "__bj.P.bank===960&&__bj.bets.main===25&&['ll','bu','tri'].every(k=>__bj.bets[k]===5)"))
             self.host()
             self.layout("hosted-betting")
             self.capture("hosted-betting")
@@ -413,9 +515,26 @@ class Check:
             for count in range(2, 5):
                 self.tap('#acts [data-a="split"]')
                 self.page.wait_for_function("n=>__bj.phase==='player'&&!__bj.busy&&__bj.hands.length===n&&__bj.hands[0].cards.length===2", arg=count)
-            self.layout("four-split-first-hand")
+            crowded = self.layout("four-split-first-hand")
+            if self.args.view != "classic":
+                sides = [w for w in crowded["physical"] if w["side"] and w.get("anchor")] \
+                    if crowded["scene"] else [w for w in crowded["wagers"] if w["side"]]
+                self.check("split layout retains occupied side wagers and removes empty circles", len(sides) ==
+                           (3 if occupied_sides else 0) and all(w["occupied"] for w in sides), sides)
+            if self.args.view == "classic" and crowded["legacyCodeSuppressed"]:
+                before = self.state()
+                self.sheet()
+                self.page.evaluate("window.__copiedInvite=null")
+                self.tap("#bInvite")
+                self.check("crowded classic layout retains code and invite access in Players", self.page.evaluate(
+                    "window.__copiedInvite==='https://wh1tkr.github.io/queen-city-21/?join=ABC234&room=4'"))
+                self.close_sheet()
+                self.check("crowded classic table details preserve the full hand", self.state() == before)
             self.capture("four-split-first-hand")
-            self.check("three splits add exactly three matching wagers", self.page.evaluate("__bj.P.bank===900"))
+            self.check("three splits add exactly three matching wagers", self.page.evaluate(
+                "bank=>__bj.P.bank===bank", 885 if occupied_sides else 900))
+            if occupied_sides and self.args.view == "cinematic":
+                self.occupied_maker_preview()
             if self.args.profile in ("phone", "landscape"):
                 before = self.state()
                 other = {"width": 844, "height": 390} if self.args.profile == "phone" else {"width": 568, "height": 320}
@@ -441,6 +560,12 @@ class Check:
                 row.dealer==='9D7CTS'&&row.hands.map(h=>h.cards).join(',')==='8S2S,8C3H,8D4D,8H5C'&&
                 row.hands.every(h=>h.bet===25&&h.result==='win');
             }"""))
+            if occupied_sides:
+                self.check("occupied side wagers settle once with the exact published payouts", self.page.evaluate("""() => {
+                  const row=JSON.parse(localStorage.getItem('qc21-history-v1'))[0];
+                  return row.ll===5&&row.tri===5&&row.bu===5&&row.lucky===-5&&row.trilux===-5&&
+                    row.buster===10&&row.initial===40&&row.risk===115;
+                }"""))
             self.layout("hosted-round-cleared")
             self.sheet()
             self.tap("#bCloseT")
@@ -462,11 +587,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=PROFILES, default="phone")
     parser.add_argument("--view", choices=("cinematic", "classic", "fallback"), default="cinematic")
-    parser.add_argument("--scope", choices=("round", "guest"), default="round")
+    parser.add_argument("--scope", choices=("round", "guest", "split-sides", "fallback-sides"), default="round")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--executable")
     parser.add_argument("--timeout", type=int, default=480)
     args = parser.parse_args()
+    if args.scope == "fallback-sides" and args.view != "fallback":
+        parser.error("--scope fallback-sides requires --view fallback")
+    if args.scope == "split-sides" and args.view == "classic":
+        parser.error("--scope split-sides requires --view cinematic or fallback")
     check = Check(args)
 
     def deadline(signum, frame):

@@ -12,12 +12,14 @@ QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_sessi
 
 ## Hosted-table layout acceptance
 
-`scripts/check_desktop_layout.py` uses the production page and actual Chromium WebGL in an isolated browser, with the existing local relay fixture and an intercepted clipboard. It checks the hosted code's readable header placement and Players/invite access, native wagers, action reachability and a crowded four-hand split. It also checks phone orientation changes and Original 2D compatibility. Screenshots and JSON reports record the observed layout and runtime hashes; software rendering does not establish physical-device frame rate.
+`scripts/check_desktop_layout.py` uses the production page and actual Chromium WebGL in an isolated browser, with the existing local relay fixture and an intercepted clipboard. It checks the hosted code's readable header placement and Players/invite access, native wagers, action reachability and a crowded four-hand split. It also checks phone orientation changes, Original 2D compatibility, deliberate no-WebGL fallback, and occupied side wagers through split settlement. The deterministic shoe is prepared while Home is open, before mounting the renderer. Screenshots and JSON reports record the observed layout and runtime hashes; software rendering does not establish physical-device frame rate.
 
 ```sh
 python scripts/check_desktop_layout.py --profile phone --output /tmp/qc21-desktop-phone
 python scripts/check_desktop_layout.py --profile laptop --output /tmp/qc21-desktop-laptop
 python scripts/check_desktop_layout.py --profile phone --view classic --output /tmp/qc21-desktop-2d
+python scripts/check_desktop_layout.py --profile phone --scope split-sides --output /tmp/qc21-desktop-sides
+python scripts/check_desktop_layout.py --profile small-phone --view fallback --scope split-sides --output /tmp/qc21-desktop-fallback-sides
 ```
 
 The **Hosted table layout evidence** workflow runs the representative phone, narrow phone, landscape, tablet and laptop cases. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.

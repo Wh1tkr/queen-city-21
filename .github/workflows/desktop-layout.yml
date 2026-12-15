@@ -54,6 +54,14 @@ jobs:
             profile: phone
             view: cinematic
             scope: guest
+          - case: occupied-sides
+            profile: small-phone
+            view: cinematic
+            scope: split-sides
+          - case: fallback-sides
+            profile: small-phone
+            view: fallback
+            scope: split-sides
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
