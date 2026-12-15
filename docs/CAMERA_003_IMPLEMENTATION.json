@@ -224,7 +224,7 @@
     "World geometry, room source, artwork, chips, cards, blackjack rules, accounting, save implementation, 2D table styles and offline helper are unchanged."
   ],
   "native_browser_gate": {
-    "state": "pending",
+    "state": "in progress",
     "workflow": ".github/workflows/camera-move.yml",
     "cases": [
       "casino-phone",
@@ -233,7 +233,9 @@
       "pinned-current-release-phone-negative"
     ],
     "max_case_seconds": 600,
-    "requires": "Trusted input, actual WebGL matrices/images, useful moved-view wager and hand, full camera save preservation, contact recovery, Reset/Maker and independent image review."
+    "requires": "Trusted input, actual WebGL matrices/images, useful moved-view wager and hand, full camera save preservation, contact recovery, Reset/Maker and independent image review.",
+    "run_id": 49548052525,
+    "run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49548052525"
   },
   "limits": [
     "No physical iPhone/Safari or device frame-rate claim.",
@@ -245,5 +247,6 @@
     "scripts/check_camera_move.py": "ddadab66950ce11654d5db4c2d11073c22671f53cdea42eaa1b73c7c38138726",
     "scripts/check_camera_move_source.mjs": "5a3af2ded7072a4b7f53b0d239243d4fb898ffac308ed171a111766d917c5761",
     ".github/workflows/camera-move.yml": "247c1470eee03e844c3ba3ae30c8668aacd10420c6f386afd208c5450a07120f"
-  }
+  },
+  "candidate_source_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd"
 }

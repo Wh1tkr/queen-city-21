@@ -1,11 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T13:09:36Z (UTC)\
+**Status snapshot:** 2026-12-15T13:14:33Z (UTC)\
 **Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
 **Active feature:** CAMERA-003 — move toward and over the table\
 **Current owner:** ChatGPT\
 **Active branch:** `codex/camera-003-table-position`\
 **Candidate build:** `99a9d15c0ae2` — source verified; native browser acceptance pending\
+**Native candidate:** `f6facc27a7a222c3a4516823f0db2cada0a91ccd` — [run 49548052525](https://github.com/Wh1tkr/queen-city-21/actions/runs/49548052525) in progress\
 **Implementation:** [CAMERA_003_IMPLEMENTATION.json](docs/CAMERA_003_IMPLEMENTATION.json)\
 **Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
@@ -20,7 +21,7 @@ Build `99a9d15c0ae2` adds a two-finger slide and desktop Shift-drag. Downward fi
 
 Executed source proof passes **21 checks**, including five exact baseline/default/look/zoom/Reset profile comparisons, eight extreme-distance configurations, input ownership/transitions and a negative control reproducing the omitted look-angle anchor. Root reran the portable proof. Independent source/algebra review confirms that horizontal radius never exceeds the existing seated orbit and eye height is unchanged. Renderer/inline syntax, whitespace and idempotent stamping pass. These source/stub checks do not replace native browser or gameplay evidence. Runtime scope is `table-scene.js`, camera UI/key branches and generated stamps in `index.html`, and five camera-hint style lines. World art/geometry, rules, accounting, chips/cards, saved-game implementation and 2D behavior are unchanged.
 
-Ownership: runtime contributor owns renderer and portable source proof; native validation contributor owns `scripts/check_camera_move.py`; root owns UI/styles, workflow, READMEs, stamps and handoff; independent reviewer owns source/bounds/visual review. The four-case gate covers phone, rotated tablet, desktop and pinned current-release phone. It must show actual moved-view betting and a played hand, camera save preservation, pinch/look and interrupted-contact recovery, bounds, Reset and Maker. Review every retained PNG before acceptance. No new browser pass or publication is claimed yet. The next step is the focused native gate, then the owner's standing live-publication instruction if accepted.
+Ownership: runtime contributor owns renderer and portable source proof; native validation contributor owns `scripts/check_camera_move.py`; root owns UI/styles, workflow, READMEs, stamps and handoff; independent reviewer owns source/bounds/visual review. The four-case gate covers phone, rotated tablet, desktop and pinned current-release phone. It must show actual moved-view betting and a played hand, camera save preservation, pinch/look and interrupted-contact recovery, bounds, Reset and Maker. Review every retained PNG before acceptance. No new browser pass or publication is claimed yet. The four native jobs are running against exact source `f6facc27a7a222c3a4516823f0db2cada0a91ccd`; their harness and source identities are fixed. Review the completed reports/images next, then follow the owner's standing live-publication instruction if accepted.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 
