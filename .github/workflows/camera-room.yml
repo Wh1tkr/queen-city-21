@@ -1,0 +1,64 @@
+name: Indoor room coverage evidence
+
+on:
+  push:
+    branches: [codex/camera-002-room-coverage]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  room:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[room-review]') || contains(github.event.head_commit.message, '[room-baseline]') || contains(github.event.head_commit.message, '[room-candidate]') || contains(github.event.head_commit.message, '[room-lodge]')
+    name: Room (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include: >-
+          ${{ fromJSON(contains(github.event.head_commit.message, '[room-lodge]') &&
+          '[{"case":"lodge-phone","world":"christmas","profile":"phone","negative":false},{"case":"lodge-desktop","world":"christmas","profile":"desktop","negative":false},{"case":"occluded-lodge-desktop","world":"christmas","profile":"desktop","negative":false,"occluded":true}]' ||
+          contains(github.event.head_commit.message, '[room-baseline]') &&
+          '[{"case":"old-phone","world":"casino","profile":"phone","negative":true}]' ||
+          contains(github.event.head_commit.message, '[room-candidate]') &&
+          '[{"case":"casino-phone","world":"casino","profile":"phone","negative":false},{"case":"casino-desktop","world":"casino","profile":"desktop","negative":false},{"case":"lodge-phone","world":"christmas","profile":"phone","negative":false},{"case":"lodge-desktop","world":"christmas","profile":"desktop","negative":false}]' ||
+          '[{"case":"old-phone","world":"casino","profile":"phone","negative":true},{"case":"casino-phone","world":"casino","profile":"phone","negative":false},{"case":"casino-desktop","world":"casino","profile":"desktop","negative":false},{"case":"lodge-phone","world":"christmas","profile":"phone","negative":false},{"case":"lodge-desktop","world":"christmas","profile":"desktop","negative":false},{"case":"occluded-lodge-desktop","world":"christmas","profile":"desktop","negative":false,"occluded":true}]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.negative
+        with:
+          ref: 940fd8d18dc5739a43b815317485fe6069fa2880
+          path: .ci-baselines/camera-room
+      - uses: actions/checkout@v4
+        if: matrix.occluded
+        with:
+          ref: 59eb5cad735208ee80fac67ced04401068e4745a
+          path: .ci-baselines/occluded-lodge
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Verify native maximum-distance room views
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_camera_room.py
+          ${{ matrix.negative && '--root .ci-baselines/camera-room --negative-control' || '' }}
+          ${{ matrix.occluded && '--root .ci-baselines/occluded-lodge --occluded-lodge-control' || '' }}
+          --profile "${{ matrix.profile }}" --world "${{ matrix.world }}" --timeout 600
+          --output "${{ runner.temp }}/room-${{ matrix.case }}"
+      - name: Save source, surface, Reset and Maker evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: room-${{ matrix.case }}
+          path: ${{ runner.temp }}/room-${{ matrix.case }}/
+          if-no-files-found: warn
+          retention-days: 7

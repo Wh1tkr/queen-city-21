@@ -1,10 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:16:40Z (UTC)\
+**Status snapshot:** 2026-12-15T04:49:25Z (UTC)\
 **Current public release:** CAMERA-001 — published and verified, build `4d468ac933ca`\
-**Active feature:** None — CAMERA-001 complete\
-**Current owner:** Unclaimed; ready for the next task\
-**Active branch:** None; completion recorded on `main`\
+**Active feature:** CAMERA-002 — indoor room coverage while zoomed out\
+**Current owner:** ChatGPT, isolated continuation\
+**Active branch:** `codex/camera-002-room-coverage`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
 **Review:** [merged PR #38](https://github.com/Wh1tkr/queen-city-21/pull/38)\
 **Accepted source:** `84ac09bc5b8119015fc133971cec856934b199ae`\
@@ -16,6 +16,22 @@
 **Final receipt:** [CAMERA_001_DEPLOYMENT.json](docs/CAMERA_001_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## CAMERA-002 accepted — publish and verify the reviewed room correction
+
+Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:49:25Z**. Owner: ChatGPT, isolated continuation on `codex/camera-002-room-coverage`. Publication after browser review is already authorized.
+
+Final runtime **`835256d1471ce53a2bdbcd7b47f78f85fc2dcebb`**, build **`75a86dd0320e`**, is accepted in [CAMERA_002_ACCEPTANCE.json](docs/CAMERA_002_ACCEPTANCE.json). Casino floor and ceiling cover the maximum-distance near-vertical view. Lodge timber remains visible beneath the viewer; only overlapping near-side snow is cut away. Far/outer snow, normal composition and wood-grain scale remain intact.
+
+Selected actual-WebGL evidence is **four candidate cases plus two pinned controls, 1,473 assertion executions and 33 PNG captures**. [Run 49463239638](https://github.com/Wh1tkr/queen-city-21/actions/runs/49463239638) supplies Casino phone/desktop and old Casino control with their original source identities. [Run 49464773570](https://github.com/Wh1tkr/queen-city-21/actions/runs/49464773570) completes corrected Lodge phone/desktop and the first-candidate Lodge negative. Both runs succeeded. Exact committed-source mapping preserves Casino evidence: only fourteen Lodge-specific lines and generated stamps change between candidates.
+
+Every candidate surface has 169/169 sampled intersections and zero clear-background pixels. Lodge has 91/91 phone and 102/102 desktop first-visible wood and warm-pixel samples; the rejected Lodge source has 0/102 of each despite passing structural coverage. All eight normal Lodge images are byte-identical across source versions. Within-case Reset/Maker images are identical. Complete saved state is preserved apart from two exact existing Maker revision increments. Selected application/console/request/GL error lists are empty.
+
+Original Lodge cases remain visually rejected history: snow sat above the wood, which a backing-only oracle missed. Eight raw reports, 1,905 technical assertions and 43 individually reviewed PNG captures are retained. Ten images belong to those historical cases; two were individually rejected. No raw verdict is rewritten. The original 82-check proof, 24-check snow refinement and 28-check committed-source audit are recorded.
+
+Camera/input/Maker, rules, accounting, chips, cards, styles, session guard, the other four worlds and assets are preserved. No new geometry, material, texture, light, instance or triangle is added. Next: main merge, minimal release overlay, successful Pages deployment and exact public-byte verification. Public remains **`4d468ac933ca`** until verified.
+
+Evidence uses simulated phone/desktop Chromium WebGL, not physical iPhone/Safari or frame-rate evidence. Panorama softness, simplified scenery and coffer aliasing remain limits. DESKTOP-001 stays queued; accounts stay last.
 
 ## CAMERA-001 complete — full phone look-around published
 
@@ -288,7 +304,7 @@ Testing applies to each release. Deferring accounts is not a reason to postpone 
 - **TABLE-2D-001 — all 2D tables:** completed and live. All 12 designs received the responsive overhaul described above; full approval and pre-publication browser review were honored.
 
 - **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
-- **DESKTOP-001 — camera reachability:** fix the confirmed pre-existing camera/layout case that places the TriLux target beyond the viewport, and check other betting targets across supported layouts.
+- **DESKTOP-001 — camera reachability:** the specific historical post-Reset TriLux failure was resolved by commit `71dbf3f9d45fbf1b9e06c5024ac995a466a9c70a`: camera matrices update immediately, while DOM targets align on the next painted frame. The preserved bounds/accounting test passed without a skip in runs 49222907591 and the final TABLE-2D acceptance. Retain that post-render check; investigate any new layout failure from current evidence before changing the renderer.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. WORLD-002 now publishes the reviewed six-world improvement above; remaining panorama resolution, simple terrain and procedural vegetation are explicitly documented. Future art work should use actual rendered comparisons and preserve that acceptance standard.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
