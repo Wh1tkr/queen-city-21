@@ -1,0 +1,3605 @@
+{
+  "schema_version": 1,
+  "task": "CHIP-003",
+  "state": "accepted for authorized web publication",
+  "recorded_at_utc": "2026-12-15T01:26:28.936390+00:00",
+  "build": "a95553da47dd",
+  "runtime_commit": "f609d6f1971673182fcc425c5818ccf7a4881b5c",
+  "harness_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+  "baseline_commit": "316f6a3d5258fec66dc7cbfdda582ab17644e61e",
+  "problem": "The 3D renderer removed zero-count denomination selectors outside betting, leaving an empty $500 slot.",
+  "change": "Remove that visibility guard; retain all six selectors with existing position, disabled wash and input guards.",
+  "runtime_scope": [
+    "table-scene.js visibility guard and comment",
+    "index.html three generated build/dependency markers"
+  ],
+  "unchanged": "Inventory, bankroll, wagers, rules, settlement, chip artwork, materials, geometry, styles and 2D behavior.",
+  "workflow": {
+    "run": {
+      "id": 49436420376,
+      "head_sha": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376",
+      "created_at": "2026-12-15T01:14:20Z",
+      "completed_at": "2026-12-15T01:24:19Z"
+    },
+    "jobs": [
+      {
+        "id": 152174455346,
+        "name": "Wallet visibility (candidate)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152174455512,
+        "name": "Wallet visibility (published-negative-control)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16831549210,
+        "name": "wallet-visibility-candidate",
+        "size_in_bytes": 2469134,
+        "digest": "sha256:3f0ee08707b3a2d8190ec821367247af74e50159eb710fe921b3f9a88ae3db25",
+        "url": "https://api.github.com/repos/Wh1tkr/queen-city-21/actions/artifacts/16831549210"
+      },
+      {
+        "id": 16830988411,
+        "name": "wallet-visibility-published-negative-control",
+        "size_in_bytes": 2467179,
+        "digest": "sha256:69eccc8191648d83d2e16807fc2b57f3b9c798125ed801f1a588c4bac4d11c89",
+        "url": "https://api.github.com/repos/Wh1tkr/queen-city-21/actions/artifacts/16830988411"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "group": "candidate",
+      "fixture": "zero-500",
+      "source_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+      "build": "Queen City 21 \u00b7 a95553da47dd",
+      "report_sha256": "a37670bb9d1b99199335e08f8ae9c411736eafd3022846c22b9c024af28809bb",
+      "passed_checks": 81,
+      "elapsed_seconds": 239.966,
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "canvas": {
+        "width": 780,
+        "height": 1688,
+        "cssWidth": 390,
+        "cssHeight": 844
+      },
+      "graphics": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "errors": []
+      },
+      "source_sha256": {
+        "index.html": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "world_asset_sha256": {
+        "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+        "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+      },
+      "images": [
+        {
+          "name": "before-deal",
+          "file": "before-deal.png",
+          "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "during-hand",
+          "file": "during-hand.png",
+          "sha256": "6ad64ea27a658d498d152a2109c5e5d063352a7dde2f450d9c83a2b759b91225",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "after-round",
+          "file": "after-round.png",
+          "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        }
+      ],
+      "states": [
+        {
+          "phase": "betting",
+          "bank": 7644.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            16,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 16,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "player",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "done",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        }
+      ],
+      "no_recorded_errors": true,
+      "native_disabled_500_tap_preserved_complete_state": true,
+      "negative_missing_target_explained": false
+    },
+    {
+      "group": "candidate",
+      "fixture": "held-500",
+      "source_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+      "build": "Queen City 21 \u00b7 a95553da47dd",
+      "report_sha256": "63f0cf8c163e70b7e4ef02da187a3d9502815933e8024e3f4529a9ce1e634016",
+      "passed_checks": 81,
+      "elapsed_seconds": 232.847,
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "canvas": {
+        "width": 780,
+        "height": 1688,
+        "cssWidth": 390,
+        "cssHeight": 844
+      },
+      "graphics": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "errors": []
+      },
+      "source_sha256": {
+        "index.html": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "world_asset_sha256": {
+        "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+        "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+      },
+      "images": [
+        {
+          "name": "before-deal",
+          "file": "before-deal.png",
+          "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "during-hand",
+          "file": "during-hand.png",
+          "sha256": "61ab5597c3597dbe282cf65cae2c490d007817c05839de65e6573c8e393157c8",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "after-round",
+          "file": "after-round.png",
+          "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        }
+      ],
+      "states": [
+        {
+          "phase": "betting",
+          "bank": 7644.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            11,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 11,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "player",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "done",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        }
+      ],
+      "no_recorded_errors": true,
+      "native_disabled_500_tap_preserved_complete_state": true,
+      "negative_missing_target_explained": false
+    },
+    {
+      "group": "baseline",
+      "fixture": "zero-500",
+      "source_commit": "316f6a3d5258fec66dc7cbfdda582ab17644e61e",
+      "build": "Queen City 21 \u00b7 bf0225ef1ec0",
+      "report_sha256": "39b648178d32a1b831554406a209e59a49964649d7e48b223c4868c5a3b934b3",
+      "passed_checks": 81,
+      "elapsed_seconds": 281.988,
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "canvas": {
+        "width": 780,
+        "height": 1688,
+        "cssWidth": 390,
+        "cssHeight": 844
+      },
+      "graphics": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "errors": []
+      },
+      "source_sha256": {
+        "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "world_asset_sha256": {
+        "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+        "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+      },
+      "images": [
+        {
+          "name": "before-deal",
+          "file": "before-deal.png",
+          "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "during-hand",
+          "file": "during-hand.png",
+          "sha256": "b4d64bfe3e0d1a364b052358bc59e120c102e8d40e3ff31940fcba880b6cc790",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "after-round",
+          "file": "after-round.png",
+          "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        }
+      ],
+      "states": [
+        {
+          "phase": "betting",
+          "bank": 7644.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            16,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 16,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "player",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [
+            500
+          ],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": true,
+              "present": false,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "done",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [
+            500
+          ],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": true,
+              "present": false,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            14,
+            0,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 14,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 0,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        }
+      ],
+      "no_recorded_errors": true,
+      "native_disabled_500_tap_preserved_complete_state": false,
+      "negative_missing_target_explained": true
+    },
+    {
+      "group": "baseline",
+      "fixture": "held-500",
+      "source_commit": "316f6a3d5258fec66dc7cbfdda582ab17644e61e",
+      "build": "Queen City 21 \u00b7 bf0225ef1ec0",
+      "report_sha256": "089af6415fb037924e69534ebad698caa061ecc315af5eb4a820f957fb815ed2",
+      "passed_checks": 81,
+      "elapsed_seconds": 274.823,
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "canvas": {
+        "width": 780,
+        "height": 1688,
+        "cssWidth": 390,
+        "cssHeight": 844
+      },
+      "graphics": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "errors": []
+      },
+      "source_sha256": {
+        "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "world_asset_sha256": {
+        "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+        "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+      },
+      "images": [
+        {
+          "name": "before-deal",
+          "file": "before-deal.png",
+          "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "during-hand",
+          "file": "during-hand.png",
+          "sha256": "8c7c809e68166335a11d5c543c48dac1225a0c6faae0b2bc0186e61b854e449e",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        },
+        {
+          "name": "after-round",
+          "file": "after-round.png",
+          "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+          "capture_kind": "Unmodified full visible viewport (Chromium CDP)"
+        }
+      ],
+      "states": [
+        {
+          "phase": "betting",
+          "bank": 7644.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            11,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 11,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "player",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "done",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": true,
+              "present": true,
+              "picked": null
+            }
+          ]
+        },
+        {
+          "phase": "betting",
+          "bank": 7444.5,
+          "wallet": [
+            0,
+            1,
+            4,
+            3,
+            1,
+            9,
+            1,
+            6
+          ],
+          "missing": [],
+          "controls": [
+            {
+              "value": 1,
+              "count": 4,
+              "disabled": false,
+              "present": true,
+              "picked": "1"
+            },
+            {
+              "value": 5,
+              "count": 3,
+              "disabled": false,
+              "present": true,
+              "picked": "5"
+            },
+            {
+              "value": 25,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "25"
+            },
+            {
+              "value": 100,
+              "count": 9,
+              "disabled": false,
+              "present": true,
+              "picked": "100"
+            },
+            {
+              "value": 500,
+              "count": 1,
+              "disabled": false,
+              "present": true,
+              "picked": "500"
+            },
+            {
+              "value": 1000,
+              "count": 6,
+              "disabled": false,
+              "present": true,
+              "picked": "1000"
+            }
+          ]
+        }
+      ],
+      "no_recorded_errors": true,
+      "native_disabled_500_tap_preserved_complete_state": true,
+      "negative_missing_target_explained": false
+    }
+  ],
+  "totals": {
+    "cases": 4,
+    "passed_checks": 324,
+    "images": 12
+  },
+  "source_sha256": {
+    "index.html": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+    "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+    "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+    "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+    "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+    "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+    "table-scene.js": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+    "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+    "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+    "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+    "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+    "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+    "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+    "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+    "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+    "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+    "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+    "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+    "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+    "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+  },
+  "reviews": [
+    {
+      "file": "candidate-report-review.json",
+      "sha256": "183d6e93c96bdd452035759be5fb13e4b95bdfa7bb2df6d612ce4449573e33e4",
+      "accepted": true,
+      "review": {
+        "task": "CHIP-003 candidate report audit",
+        "workflow_run_id": 49436420376,
+        "workflow_head": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+        "job_id": 152174455346,
+        "artifact_id": 16831549210,
+        "artifact_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376/artifacts/16831549210",
+        "candidate_runtime_commit": "f609d6f1971673182fcc425c5818ccf7a4881b5c",
+        "build": "a95553da47dd",
+        "archive": {
+          "path": "candidate.zip",
+          "sha256": "3f0ee08707b3a2d8190ec821367247af74e50159eb710fe921b3f9a88ae3db25",
+          "verified": true
+        },
+        "summary": {
+          "path": "candidate/summary.json",
+          "sha256": "be19d9989bc11c41ac98ab80aec5b51a8b975e2e05b336251567e094c4380281",
+          "passed": true
+        },
+        "accepted_report_and_hash_audit": true,
+        "scope": "Two synthetic Grove phone inventories in actual Chromium software WebGL. This receipt audits data, source and image identities; independent image review supplies visual acceptance.",
+        "totals": {
+          "fixtures": 2,
+          "passed_checks": 162,
+          "verified_full_viewport_pngs": 6,
+          "errors": 0
+        },
+        "fixtures": [
+          {
+            "fixture": "zero-500",
+            "verified": true,
+            "report": {
+              "path": "candidate/zero-500/report.json",
+              "sha256": "a37670bb9d1b99199335e08f8ae9c411736eafd3022846c22b9c024af28809bb"
+            },
+            "checks": 81,
+            "passed_checks": 81,
+            "elapsed_seconds": 239.966,
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "harness_verified": true,
+            "runtime_sources": [
+              {
+                "path": "index.html",
+                "sha256": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+                "verified": true
+              },
+              {
+                "path": "vendor/three.module.min.js",
+                "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/casino-preview.webp",
+                "sha256": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+                "verified": true
+              },
+              {
+                "path": "casino-room.js",
+                "sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+                "verified": true
+              },
+              {
+                "path": "chip-art.js",
+                "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+                "verified": true
+              },
+              {
+                "path": "session-guard.js",
+                "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+                "verified": true
+              },
+              {
+                "path": "sw.js",
+                "sha256": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+                "verified": true
+              },
+              {
+                "path": "table-scene.js",
+                "sha256": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+                "verified": true
+              },
+              {
+                "path": "table-2d.css",
+                "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+                "verified": true
+              },
+              {
+                "path": "table-scene.css",
+                "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_diff_1k.jpg",
+                "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+                "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_rough_1k.jpg",
+                "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_diff_1k.jpg",
+                "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_nor_gl_1k.jpg",
+                "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_rough_1k.jpg",
+                "sha256": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_diff_1k.jpg",
+                "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+                "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_rough_1k.jpg",
+                "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+                "sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+                "sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+                "sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+                "verified": true
+              }
+            ],
+            "grove_sources": [
+              {
+                "path": "img/worlds/grove.png",
+                "sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/grove-preview.webp",
+                "sha256": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2",
+                "verified": true
+              }
+            ],
+            "helpers": [
+              {
+                "path": "scripts/check_chip_art.py",
+                "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+                "verified": true
+              },
+              {
+                "path": "scripts/capture_world.py",
+                "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+                "verified": true
+              },
+              {
+                "path": "tests/test_table.py",
+                "sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+                "verified": true
+              }
+            ],
+            "source_unchanged": true,
+            "errors": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0,
+              "geometry_violations": 0,
+              "webgl": 0
+            },
+            "actual_webgl": true,
+            "images": [
+              {
+                "path": "candidate/zero-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 1,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  14,
+                  0,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "candidate/zero-500/during-hand.png",
+                "sha256": "6ad64ea27a658d498d152a2109c5e5d063352a7dde2f450d9c83a2b759b91225",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "player",
+                "bank": 7444.5,
+                "pos": 5,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  14,
+                  0,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "candidate/zero-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 6,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  14,
+                  0,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              }
+            ],
+            "initial_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              16,
+              0,
+              6
+            ],
+            "wagered_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              14,
+              0,
+              6
+            ],
+            "inventory_verified": true,
+            "all_six_present_at_all_five_observations": true,
+            "disabled_and_unpickable_during_player_and_held_result": true,
+            "disabled_native_500_tap_preserved_complete_state": true,
+            "exact_native_wager_and_loss_verified": true,
+            "phases": [
+              "betting",
+              "betting",
+              "player",
+              "done",
+              "betting"
+            ],
+            "counts_500": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bankrolls": [
+              7644.5,
+              7444.5,
+              7444.5,
+              7444.5,
+              7444.5
+            ],
+            "journal_net": -200,
+            "journal_entries_added": 1,
+            "shoe_positions": [
+              1,
+              5,
+              6
+            ],
+            "all_native_input_preflights_passed": true
+          },
+          {
+            "fixture": "held-500",
+            "verified": true,
+            "report": {
+              "path": "candidate/held-500/report.json",
+              "sha256": "63f0cf8c163e70b7e4ef02da187a3d9502815933e8024e3f4529a9ce1e634016"
+            },
+            "checks": 81,
+            "passed_checks": 81,
+            "elapsed_seconds": 232.847,
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "harness_verified": true,
+            "runtime_sources": [
+              {
+                "path": "index.html",
+                "sha256": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+                "verified": true
+              },
+              {
+                "path": "vendor/three.module.min.js",
+                "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/casino-preview.webp",
+                "sha256": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+                "verified": true
+              },
+              {
+                "path": "casino-room.js",
+                "sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+                "verified": true
+              },
+              {
+                "path": "chip-art.js",
+                "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+                "verified": true
+              },
+              {
+                "path": "session-guard.js",
+                "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+                "verified": true
+              },
+              {
+                "path": "sw.js",
+                "sha256": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+                "verified": true
+              },
+              {
+                "path": "table-scene.js",
+                "sha256": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+                "verified": true
+              },
+              {
+                "path": "table-2d.css",
+                "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+                "verified": true
+              },
+              {
+                "path": "table-scene.css",
+                "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_diff_1k.jpg",
+                "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+                "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_rough_1k.jpg",
+                "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_diff_1k.jpg",
+                "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_nor_gl_1k.jpg",
+                "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_rough_1k.jpg",
+                "sha256": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_diff_1k.jpg",
+                "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+                "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_rough_1k.jpg",
+                "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+                "sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+                "sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+                "sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+                "verified": true
+              }
+            ],
+            "grove_sources": [
+              {
+                "path": "img/worlds/grove.png",
+                "sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/grove-preview.webp",
+                "sha256": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2",
+                "verified": true
+              }
+            ],
+            "helpers": [
+              {
+                "path": "scripts/check_chip_art.py",
+                "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+                "verified": true
+              },
+              {
+                "path": "scripts/capture_world.py",
+                "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+                "verified": true
+              },
+              {
+                "path": "tests/test_table.py",
+                "sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+                "verified": true
+              }
+            ],
+            "source_unchanged": true,
+            "errors": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0,
+              "geometry_violations": 0,
+              "webgl": 0
+            },
+            "actual_webgl": true,
+            "images": [
+              {
+                "path": "candidate/held-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 1,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  9,
+                  1,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "candidate/held-500/during-hand.png",
+                "sha256": "61ab5597c3597dbe282cf65cae2c490d007817c05839de65e6573c8e393157c8",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "player",
+                "bank": 7444.5,
+                "pos": 5,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  9,
+                  1,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "candidate/held-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 6,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  9,
+                  1,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              }
+            ],
+            "initial_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              11,
+              1,
+              6
+            ],
+            "wagered_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              9,
+              1,
+              6
+            ],
+            "inventory_verified": true,
+            "all_six_present_at_all_five_observations": true,
+            "disabled_and_unpickable_during_player_and_held_result": true,
+            "disabled_native_500_tap_preserved_complete_state": true,
+            "exact_native_wager_and_loss_verified": true,
+            "phases": [
+              "betting",
+              "betting",
+              "player",
+              "done",
+              "betting"
+            ],
+            "counts_500": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "bankrolls": [
+              7644.5,
+              7444.5,
+              7444.5,
+              7444.5,
+              7444.5
+            ],
+            "journal_net": -200,
+            "journal_entries_added": 1,
+            "shoe_positions": [
+              1,
+              5,
+              6
+            ],
+            "all_native_input_preflights_passed": true
+          }
+        ],
+        "timing_note": "Both fixtures completed within the shared600s process budget. The zero-500 fixture records14.754s between fixture reload start and game readiness,62.132s from second100-tap start to Deal start,56.279s from player-wait start to Stand, and94.266s from Next start to report completion. The last three intervals include normal-paint observation and full-viewport capture; exact individual readback duration was not instrumented. No navigation or accounting failure occurred."
+      }
+    },
+    {
+      "file": "candidate-visual-review.json",
+      "sha256": "5e1b5c4e6a7cc28ee6b195650d63aff9b698068fec24500ffa1f90345de0a705",
+      "accepted": true,
+      "review": {
+        "reviewer": "verify_live_status",
+        "reviewed_at_utc": "2026-12-15T01:24:39.302996+00:00",
+        "accepted": true,
+        "scope": "Candidate actual-3D Grove phone evidence only, both zero-$500 and held-$500 inventories. Six individual full-viewport PNGs were visually reviewed; the old-renderer negative control is a separate gate.",
+        "workflow_run_id": 49436420376,
+        "workflow_job_id": 152174455346,
+        "runtime_commit": "f609d6f1971673182fcc425c5818ccf7a4881b5c",
+        "build": "a95553da47dd",
+        "zip_sha256": "3f0ee08707b3a2d8190ec821367247af74e50159eb710fe921b3f9a88ae3db25",
+        "zip_hash_matches_expected": true,
+        "reviewed_png_count": 6,
+        "passed_assertion_count": 162,
+        "fixtures": [
+          {
+            "fixture": "zero-500",
+            "report_path": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/report.json",
+            "report_sha256": "a37670bb9d1b99199335e08f8ae9c411736eafd3022846c22b9c024af28809bb",
+            "harness_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+            "passed_assertions": 81,
+            "source_sha256": {
+              "index.html": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+              "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+              "table-scene.js": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "world_asset_sha256": {
+              "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+              "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+            },
+            "all_22_runtime_and_2_grove_asset_hashes_match_frozen_and_current": true,
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "helper_sha256": {
+              "check_chip_art.py": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+              "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64"
+            },
+            "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+            "harness_and_helper_provenance_verified": true,
+            "source_unchanged": true,
+            "files": [
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 0,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "finding": "All six faces including $500 are visible before Deal. Main $200 and bankroll $7,444.50 are readable; dealer equipment and action controls remain in frame."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/during-hand.png",
+                "sha256": "6ad64ea27a658d498d152a2109c5e5d063352a7dde2f450d9c83a2b759b91225",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "player",
+                "bank": 7444.5,
+                "inventory_500": 0,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "finding": "All six faces including $500 are visible in the active hand. Player 8S/8H totals 16; dealer 9D/upcard is visible. Main $200 and bankroll $7,444.50 are readable. Wallet selectors have the expected muted resting appearance."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 0,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "finding": "All six faces including $500 remain visible after betting reopens. Main betting circle is empty; header reports Bet $0; bankroll remains $7,444.50."
+              }
+            ],
+            "recorded_wallet_states": [
+              {
+                "phase": "betting",
+                "bank": 7644.5,
+                "observed_missing": [],
+                "all_disabled": false,
+                "all_unpickable": false
+              },
+              {
+                "phase": "betting",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": false,
+                "all_unpickable": false
+              },
+              {
+                "phase": "player",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": true,
+                "all_unpickable": true
+              },
+              {
+                "phase": "done",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": true,
+                "all_unpickable": true
+              },
+              {
+                "phase": "betting",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": false,
+                "all_unpickable": false
+              }
+            ],
+            "disabled_native_tap_preserves_complete_state": true,
+            "error_counts": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0
+            }
+          },
+          {
+            "fixture": "held-500",
+            "report_path": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/report.json",
+            "report_sha256": "63f0cf8c163e70b7e4ef02da187a3d9502815933e8024e3f4529a9ce1e634016",
+            "harness_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+            "passed_assertions": 81,
+            "source_sha256": {
+              "index.html": "fbcc2d1b81d93d8910025fdbe25f8ca8a58b8ce939cc06b5c7ea90cae8fdcc71",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+              "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+              "table-scene.js": "d7c331d8e12eccad3ed37d06b69c997d5e3a73b4dc7cdfa6ec001a360a1861c2",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "world_asset_sha256": {
+              "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+              "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+            },
+            "all_22_runtime_and_2_grove_asset_hashes_match_frozen_and_current": true,
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "helper_sha256": {
+              "check_chip_art.py": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+              "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64"
+            },
+            "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+            "harness_and_helper_provenance_verified": true,
+            "source_unchanged": true,
+            "files": [
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 1,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "finding": "All six faces including $500 are visible before Deal. Main $200 and bankroll $7,444.50 are readable; dealer equipment and action controls remain in frame."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/during-hand.png",
+                "sha256": "61ab5597c3597dbe282cf65cae2c490d007817c05839de65e6573c8e393157c8",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "player",
+                "bank": 7444.5,
+                "inventory_500": 1,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "finding": "All six faces including $500 are visible in the active hand. Player 8S/8H totals 16; dealer 9D/upcard is visible. Main $200 and bankroll $7,444.50 are readable. Wallet selectors have the expected muted resting appearance."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 1,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "finding": "All six faces including $500 remain visible after betting reopens. Main betting circle is empty; header reports Bet $0; bankroll remains $7,444.50."
+              }
+            ],
+            "recorded_wallet_states": [
+              {
+                "phase": "betting",
+                "bank": 7644.5,
+                "observed_missing": [],
+                "all_disabled": false,
+                "all_unpickable": false
+              },
+              {
+                "phase": "betting",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": false,
+                "all_unpickable": false
+              },
+              {
+                "phase": "player",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": true,
+                "all_unpickable": true
+              },
+              {
+                "phase": "done",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": true,
+                "all_unpickable": true
+              },
+              {
+                "phase": "betting",
+                "bank": 7444.5,
+                "observed_missing": [],
+                "all_disabled": false,
+                "all_unpickable": false
+              }
+            ],
+            "disabled_native_tap_preserves_complete_state": true,
+            "error_counts": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0
+            }
+          }
+        ],
+        "findings": "All six denomination faces are visibly present before Deal, during the active hand, and after reopening betting in both fixtures. The purple $500 face remains clear in its second-from-right slot while inventory is zero and while one $500 chip is held. The $200 wager and $7,444.50 bankroll are coherent. No broken table composition or new chip clipping is visible.",
+        "limits": [
+          "Visual acceptance is based on the six named full-viewport PNGs, not inferred from anchors.",
+          "The done/held-result phase has recorded disabled and visibility assertions but no separate reviewed PNG in this candidate artifact.",
+          "Synthetic isolated saved fixtures and software WebGL establish the tested behavior; no physical-device performance claim.",
+          "Candidate acceptance does not establish the pending negative control, complete-repository-green status, or live publication."
+        ]
+      }
+    },
+    {
+      "file": "baseline-report-review.json",
+      "sha256": "d794ef280949151d79bc097a22925fd003f3aa61b4eefcad3bef30d00d616856",
+      "accepted": true,
+      "review": {
+        "task": "CHIP-003 published negative-control report audit",
+        "workflow_run_id": 49436420376,
+        "workflow_head": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+        "job_id": 152174455512,
+        "artifact_id": 16830988411,
+        "artifact_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376/artifacts/16830988411",
+        "pinned_runtime_commit": "316f6a3d5258fec66dc7cbfdda582ab17644e61e",
+        "build": "Queen City 21 \u00b7 bf0225ef1ec0",
+        "archive": {
+          "path": "baseline.zip",
+          "sha256": "69eccc8191648d83d2e16807fc2b57f3b9c798125ed801f1a588c4bac4d11c89",
+          "verified": true
+        },
+        "summary": {
+          "path": "baseline/summary.json",
+          "sha256": "c6782d8539a37a814775303db60485feb343e76951eedaebfe751b645d67e58b",
+          "passed": true
+        },
+        "accepted_expected_negative_report_and_hash_audit": true,
+        "scope": "Expected published-renderer visibility defect only. The zero-$500 physical target is absent during player/held-result phases, so no native tap is claimed on that missing target. The held-$500 control receives the native disabled tap and preserves the complete game/save. Independent image review supplies visual proof.",
+        "totals": {
+          "fixtures": 2,
+          "passed_expected_negative_checks": 162,
+          "verified_full_viewport_pngs": 6,
+          "errors": 0
+        },
+        "fixtures": [
+          {
+            "fixture": "zero-500",
+            "verified_expected_negative": true,
+            "report": {
+              "path": "baseline/zero-500/report.json",
+              "sha256": "39b648178d32a1b831554406a209e59a49964649d7e48b223c4868c5a3b934b3"
+            },
+            "checks": 81,
+            "passed_checks": 81,
+            "elapsed_seconds": 281.988,
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "harness_verified": true,
+            "runtime_sources": [
+              {
+                "path": "index.html",
+                "sha256": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+                "verified": true
+              },
+              {
+                "path": "vendor/three.module.min.js",
+                "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/casino-preview.webp",
+                "sha256": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+                "verified": true
+              },
+              {
+                "path": "casino-room.js",
+                "sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+                "verified": true
+              },
+              {
+                "path": "chip-art.js",
+                "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+                "verified": true
+              },
+              {
+                "path": "session-guard.js",
+                "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+                "verified": true
+              },
+              {
+                "path": "sw.js",
+                "sha256": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+                "verified": true
+              },
+              {
+                "path": "table-scene.js",
+                "sha256": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+                "verified": true
+              },
+              {
+                "path": "table-2d.css",
+                "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+                "verified": true
+              },
+              {
+                "path": "table-scene.css",
+                "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_diff_1k.jpg",
+                "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+                "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_rough_1k.jpg",
+                "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_diff_1k.jpg",
+                "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_nor_gl_1k.jpg",
+                "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_rough_1k.jpg",
+                "sha256": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_diff_1k.jpg",
+                "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+                "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_rough_1k.jpg",
+                "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+                "sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+                "sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+                "sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+                "verified": true
+              }
+            ],
+            "grove_sources": [
+              {
+                "path": "img/worlds/grove.png",
+                "sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/grove-preview.webp",
+                "sha256": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2",
+                "verified": true
+              }
+            ],
+            "helpers": [
+              {
+                "path": "scripts/check_chip_art.py",
+                "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+                "verified": true
+              },
+              {
+                "path": "scripts/capture_world.py",
+                "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+                "verified": true
+              },
+              {
+                "path": "tests/test_table.py",
+                "sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+                "verified": true
+              }
+            ],
+            "source_unchanged": true,
+            "errors": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0,
+              "geometry_violations": 0,
+              "webgl": 0
+            },
+            "actual_webgl": true,
+            "images": [
+              {
+                "path": "baseline/zero-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 1,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  14,
+                  0,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "baseline/zero-500/during-hand.png",
+                "sha256": "b4d64bfe3e0d1a364b052358bc59e120c102e8d40e3ff31940fcba880b6cc790",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "player",
+                "bank": 7444.5,
+                "pos": 5,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  14,
+                  0,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "baseline/zero-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 6,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  14,
+                  0,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              }
+            ],
+            "initial_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              16,
+              0,
+              6
+            ],
+            "wagered_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              14,
+              0,
+              6
+            ],
+            "inventory_verified": true,
+            "only_declared_empty_500_disappearance_observed": true,
+            "missing_by_observation": [
+              {
+                "phase": "betting",
+                "missing": []
+              },
+              {
+                "phase": "betting",
+                "missing": []
+              },
+              {
+                "phase": "player",
+                "missing": [
+                  500
+                ]
+              },
+              {
+                "phase": "done",
+                "missing": [
+                  500
+                ]
+              },
+              {
+                "phase": "betting",
+                "missing": []
+              }
+            ],
+            "disabled_and_unpickable_during_player_and_held_result": true,
+            "native_disabled_500_tap_performed": false,
+            "native_tap_or_missing_target_evidence_valid": true,
+            "exact_native_wager_and_loss_verified": true,
+            "phases": [
+              "betting",
+              "betting",
+              "player",
+              "done",
+              "betting"
+            ],
+            "counts_500": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bankrolls": [
+              7644.5,
+              7444.5,
+              7444.5,
+              7444.5,
+              7444.5
+            ],
+            "journal_net": -200,
+            "journal_entries_added": 1,
+            "shoe_positions": [
+              1,
+              5,
+              6
+            ]
+          },
+          {
+            "fixture": "held-500",
+            "verified_expected_negative": true,
+            "report": {
+              "path": "baseline/held-500/report.json",
+              "sha256": "089af6415fb037924e69534ebad698caa061ecc315af5eb4a820f957fb815ed2"
+            },
+            "checks": 81,
+            "passed_checks": 81,
+            "elapsed_seconds": 274.823,
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "harness_verified": true,
+            "runtime_sources": [
+              {
+                "path": "index.html",
+                "sha256": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+                "verified": true
+              },
+              {
+                "path": "vendor/three.module.min.js",
+                "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/casino-preview.webp",
+                "sha256": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+                "verified": true
+              },
+              {
+                "path": "casino-room.js",
+                "sha256": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+                "verified": true
+              },
+              {
+                "path": "chip-art.js",
+                "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+                "verified": true
+              },
+              {
+                "path": "session-guard.js",
+                "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+                "verified": true
+              },
+              {
+                "path": "sw.js",
+                "sha256": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+                "verified": true
+              },
+              {
+                "path": "table-scene.js",
+                "sha256": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+                "verified": true
+              },
+              {
+                "path": "table-2d.css",
+                "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+                "verified": true
+              },
+              {
+                "path": "table-scene.css",
+                "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_diff_1k.jpg",
+                "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+                "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+                "verified": true
+              },
+              {
+                "path": "img/materials/dark_wood_rough_1k.jpg",
+                "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_diff_1k.jpg",
+                "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_nor_gl_1k.jpg",
+                "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+                "verified": true
+              },
+              {
+                "path": "img/materials/marble_01_rough_1k.jpg",
+                "sha256": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_diff_1k.jpg",
+                "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+                "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+                "verified": true
+              },
+              {
+                "path": "img/materials/stone_wall_rough_1k.jpg",
+                "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+                "sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+                "sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+                "verified": true
+              },
+              {
+                "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+                "sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+                "verified": true
+              }
+            ],
+            "grove_sources": [
+              {
+                "path": "img/worlds/grove.png",
+                "sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+                "verified": true
+              },
+              {
+                "path": "img/worlds/grove-preview.webp",
+                "sha256": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2",
+                "verified": true
+              }
+            ],
+            "helpers": [
+              {
+                "path": "scripts/check_chip_art.py",
+                "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+                "verified": true
+              },
+              {
+                "path": "scripts/capture_world.py",
+                "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+                "verified": true
+              },
+              {
+                "path": "tests/test_table.py",
+                "sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+                "verified": true
+              }
+            ],
+            "source_unchanged": true,
+            "errors": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0,
+              "geometry_violations": 0,
+              "webgl": 0
+            },
+            "actual_webgl": true,
+            "images": [
+              {
+                "path": "baseline/held-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 1,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  9,
+                  1,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "baseline/held-500/during-hand.png",
+                "sha256": "8c7c809e68166335a11d5c543c48dac1225a0c6faae0b2bc0186e61b854e449e",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "player",
+                "bank": 7444.5,
+                "pos": 5,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  9,
+                  1,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              },
+              {
+                "path": "baseline/held-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "verified": true,
+                "pixel_size": [
+                  390,
+                  844
+                ],
+                "phase": "betting",
+                "bank": 7444.5,
+                "pos": 6,
+                "bag": [
+                  0,
+                  1,
+                  4,
+                  3,
+                  1,
+                  9,
+                  1,
+                  6
+                ],
+                "graphics": {
+                  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "errors": []
+                },
+                "scene": "ready",
+                "capture": "Unmodified full visible viewport (Chromium CDP)"
+              }
+            ],
+            "initial_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              11,
+              1,
+              6
+            ],
+            "wagered_wallet": [
+              0,
+              1,
+              4,
+              3,
+              1,
+              9,
+              1,
+              6
+            ],
+            "inventory_verified": true,
+            "only_declared_empty_500_disappearance_observed": true,
+            "missing_by_observation": [
+              {
+                "phase": "betting",
+                "missing": []
+              },
+              {
+                "phase": "betting",
+                "missing": []
+              },
+              {
+                "phase": "player",
+                "missing": []
+              },
+              {
+                "phase": "done",
+                "missing": []
+              },
+              {
+                "phase": "betting",
+                "missing": []
+              }
+            ],
+            "disabled_and_unpickable_during_player_and_held_result": true,
+            "native_disabled_500_tap_performed": true,
+            "native_tap_or_missing_target_evidence_valid": true,
+            "exact_native_wager_and_loss_verified": true,
+            "phases": [
+              "betting",
+              "betting",
+              "player",
+              "done",
+              "betting"
+            ],
+            "counts_500": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "bankrolls": [
+              7644.5,
+              7444.5,
+              7444.5,
+              7444.5,
+              7444.5
+            ],
+            "journal_net": -200,
+            "journal_entries_added": 1,
+            "shoe_positions": [
+              1,
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "baseline-visual-review.json",
+      "sha256": "dd9d53991b192c4efbda2f38099e20ed5993ba052b9dd2b6033213bdb62b7569",
+      "accepted": true,
+      "review": {
+        "reviewer": "verify_live_status",
+        "reviewed_at_utc": "2026-12-15T01:26:03.570480+00:00",
+        "accepted": true,
+        "negative_control": true,
+        "scope": "Expected-negative old-renderer visual review. All six baseline full-viewport PNGs were individually opened; candidate zero-$500 active-hand PNG was reopened for direct comparison. Passing this control confirms the old defect was reproduced, not that the old renderer meets candidate visibility requirements.",
+        "workflow_run_id": 49436420376,
+        "workflow_job_id": 152174455512,
+        "artifact_id": 16830988411,
+        "runtime_commit": "316f6a3d5258fec66dc7cbfdda582ab17644e61e",
+        "build": "bf0225ef1ec0",
+        "zip_sha256": "69eccc8191648d83d2e16807fc2b57f3b9c798125ed801f1a588c4bac4d11c89",
+        "zip_hash_matches_expected": true,
+        "reviewed_baseline_png_count": 6,
+        "passed_expected_negative_assertion_count": 162,
+        "fixtures": [
+          {
+            "fixture": "zero-500",
+            "report_path": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/zero-500/report.json",
+            "report_sha256": "39b648178d32a1b831554406a209e59a49964649d7e48b223c4868c5a3b934b3",
+            "source_sha256": {
+              "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+              "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+              "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "world_asset_sha256": {
+              "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+              "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+            },
+            "all_22_runtime_and_2_world_asset_hashes_match_pinned_old_release": true,
+            "source_unchanged": true,
+            "harness_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "helper_sha256": {
+              "check_chip_art.py": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+              "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64"
+            },
+            "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+            "harness_and_helper_provenance_verified": true,
+            "passed_assertions": 81,
+            "files": [
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/zero-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted_as_expected_control": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 0,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "visually_missing_denominations": [],
+                "candidate_counterpart": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/before-deal.png",
+                "candidate_sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "byte_identical_to_candidate": true,
+                "finding": "All six denominations, including $500, are visibly present; no missing slot or broken table composition is apparent."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/zero-500/during-hand.png",
+                "sha256": "b4d64bfe3e0d1a364b052358bc59e120c102e8d40e3ff31940fcba880b6cc790",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted_as_expected_control": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "player",
+                "bank": 7444.5,
+                "inventory_500": 0,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  1000
+                ],
+                "visually_missing_denominations": [
+                  500
+                ],
+                "candidate_counterpart": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/during-hand.png",
+                "candidate_sha256": "6ad64ea27a658d498d152a2109c5e5d063352a7dde2f450d9c83a2b759b91225",
+                "byte_identical_to_candidate": false,
+                "finding": "The purple $500 is absent: a clear empty wallet slot remains between $100 and $1K. Five other denominations are visible; the same $200/16-vs-9 active hand and $7,444.50 bank remain coherent."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/zero-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted_as_expected_control": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 0,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "visually_missing_denominations": [],
+                "candidate_counterpart": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/after-round.png",
+                "candidate_sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "byte_identical_to_candidate": true,
+                "finding": "All six denominations, including $500, are visibly present; no missing slot or broken table composition is apparent."
+              }
+            ],
+            "error_counts": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0
+            }
+          },
+          {
+            "fixture": "held-500",
+            "report_path": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/held-500/report.json",
+            "report_sha256": "089af6415fb037924e69534ebad698caa061ecc315af5eb4a820f957fb815ed2",
+            "source_sha256": {
+              "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+              "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+              "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "world_asset_sha256": {
+              "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+              "img/worlds/grove-preview.webp": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2"
+            },
+            "all_22_runtime_and_2_world_asset_hashes_match_pinned_old_release": true,
+            "source_unchanged": true,
+            "harness_commit": "6903a71c235e87faf94c9b98cf137e033d108ab3",
+            "harness_sha256": "a00ecee9a5a636b0d72892d230fbf0a3782b44d03634d687b1e2265dde6da0d6",
+            "helper_sha256": {
+              "check_chip_art.py": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+              "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64"
+            },
+            "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+            "harness_and_helper_provenance_verified": true,
+            "passed_assertions": 81,
+            "files": [
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/held-500/before-deal.png",
+                "sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted_as_expected_control": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 1,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "visually_missing_denominations": [],
+                "candidate_counterpart": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/before-deal.png",
+                "candidate_sha256": "386e3fe43e1717c7333a3cff54220ae1f31977cd62ae032efc8eb4c508ca2018",
+                "byte_identical_to_candidate": true,
+                "finding": "All six denominations, including $500, are visibly present; no missing slot or broken table composition is apparent."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/held-500/during-hand.png",
+                "sha256": "8c7c809e68166335a11d5c543c48dac1225a0c6faae0b2bc0186e61b854e449e",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted_as_expected_control": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "player",
+                "bank": 7444.5,
+                "inventory_500": 1,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "visually_missing_denominations": [],
+                "candidate_counterpart": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/during-hand.png",
+                "candidate_sha256": "61ab5597c3597dbe282cf65cae2c490d007817c05839de65e6573c8e393157c8",
+                "byte_identical_to_candidate": false,
+                "finding": "All six denominations, including $500, are visibly present; no missing slot or broken table composition is apparent."
+              },
+              {
+                "file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/held-500/after-round.png",
+                "sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "hash_matches_report": true,
+                "visually_reviewed": true,
+                "accepted_as_expected_control": true,
+                "pixel_size": {
+                  "width": 390,
+                  "height": 844
+                },
+                "phase": "betting",
+                "bank": 7444.5,
+                "inventory_500": 1,
+                "visible_denominations": [
+                  1,
+                  5,
+                  25,
+                  100,
+                  500,
+                  1000
+                ],
+                "visually_missing_denominations": [],
+                "candidate_counterpart": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/held-500/after-round.png",
+                "candidate_sha256": "87e02580c0e3d319e22815128031dc1de5ae241163b8e2dd8c741fc55d677073",
+                "byte_identical_to_candidate": true,
+                "finding": "All six denominations, including $500, are visibly present; no missing slot or broken table composition is apparent."
+              }
+            ],
+            "error_counts": {
+              "page_errors": 0,
+              "console": 0,
+              "failed_requests": 0,
+              "failed_local_responses": 0
+            }
+          }
+        ],
+        "candidate_comparison": {
+          "candidate_visual_review": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate-visual-review.json",
+          "candidate_visual_review_sha256": "5e1b5c4e6a7cc28ee6b195650d63aff9b698068fec24500ffa1f90345de0a705",
+          "before_after_pairs_byte_identical": 4,
+          "old_zero_500_active_file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/baseline/zero-500/during-hand.png",
+          "candidate_zero_500_active_file": "/workspace/scratch/d7360a65b4e9/wallet-visibility-evidence/candidate/zero-500/during-hand.png",
+          "old_missing_500_visually_confirmed": true,
+          "candidate_visible_500_visually_confirmed": true,
+          "held_500_control_visually_preserved": true
+        },
+        "findings": "The old zero-$500 active hand visibly has an empty slot between $100 and $1K. The candidate renders the purple $500 face in that same slot. The old held-$500 active hand retains all six values, and both old fixtures show all six before Deal and after betting reopens. All four before/after PNGs are byte-identical to their candidate counterparts. The $200 wager, $7,444.50 bankroll, cards, action controls and Grove composition remain coherent.",
+        "limits": [
+          "The old active-hand absence is verified in actual image pixels, separately from recorded anchor assertions.",
+          "The done/held-result state is assertion coverage only; no separate done-phase PNG was captured.",
+          "Active-hand card placement can differ between isolated fixtures; no claim that the entire active-hand images differ only in the $500 pixels.",
+          "Synthetic isolated fixtures and software WebGL are not physical-device performance evidence.",
+          "This receipt does not assert public deployment or unrelated repository workflow status."
+        ]
+      }
+    }
+  ],
+  "fixture_scope": "Synthetic wallets matching a $200 wager/$7,444.50 remaining bank; not recovered user data. Fresh isolated contexts, no production service or save access.",
+  "findings": [
+    "Corrected zero-$500 and held-$500 wallets visibly retain every denomination before, during and after a hand.",
+    "Pinned old renderer visibly loses only the zero-$500 selector during play; its held-$500 control remains visible.",
+    "Every wallet control is disabled/unpickable during player/done; native $500 taps preserve the complete game/save.",
+    "Each round settles one $200 loss and one history entry; Next does not repay or alter inventory.",
+    "Actual WebGL, stable mounted canvas and normal application phase paints; no forced redraw after Deal/Stand/Next."
+  ],
+  "static_checks": [
+    "Independent narrow source/harness review",
+    "node --check table-scene.js",
+    "Repeat build stamping byte-identical",
+    "Python compilation, harness JavaScript grammar, fixture arithmetic and workflow matrix checks"
+  ],
+  "limits": [
+    "Phone390x844/DPR2 using Chromium160/ANGLE/SwiftShader; no physical-device GPU or frame-rate claim.",
+    "Full visible screenshots cover betting/player/returned betting; held result has inventory/input assertions, not a separate PNG.",
+    "The focused Chromium harness ran; the amended legacy WebKit method and unrelated broad/native suites were not re-run.",
+    "Historical broader CI/native limits remain in earlier acceptance records. This is not an all-repository-green claim.",
+    "Pages and public HTTP/browser verification remain pending at acceptance. No new native binary is distributed."
+  ]
+}
