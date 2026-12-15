@@ -571,21 +571,22 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#bDeal").tap()
         page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         page.wait_for_function("""[...document.querySelectorAll('#rack .chip')]
-            .filter(el => +el.dataset.count > 0).every(el => QC21Scene.anchor(el))""")
+            .every(el => QC21Scene.anchor(el))""")
         wallets = page.evaluate("""() => {
             const r = document.querySelector('#tableScene').getBoundingClientRect();
             return [...document.querySelectorAll('#rack .chip')].map(el => {
                 const p = QC21Scene.anchor(el);
-                return {count:+el.dataset.count, disabled:el.disabled, present:!!p,
+                return {value:+el.dataset.v,count:+el.dataset.count, disabled:el.disabled, present:!!p,
                     x:p ? r.x+p.x/100*r.width : null, y:p ? r.y+p.y/100*r.height : null,
                     hit:p ? !!QC21Scene.pick(r.x+p.x/100*r.width, r.y+p.y/100*r.height) : false};
             });
         }""")
         self.assertTrue(any(wallet["count"] > 0 for wallet in wallets))
+        self.assertEqual(next(wallet["count"] for wallet in wallets if wallet["value"] == 500), 0)
         before = self.game_state(page)
         for wallet in wallets:
             self.assertTrue(wallet["disabled"])
-            self.assertEqual(wallet["present"], wallet["count"] > 0)
+            self.assertTrue(wallet["present"])
             self.assertFalse(wallet["hit"])
             if wallet["present"]:
                 page.touchscreen.tap(wallet["x"], wallet["y"])
