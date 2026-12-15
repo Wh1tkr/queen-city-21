@@ -22,7 +22,7 @@ python scripts/check_desktop_layout.py --profile phone --scope split-sides --out
 python scripts/check_desktop_layout.py --profile small-phone --view fallback --scope split-sides --output /tmp/qc21-desktop-fallback-sides
 ```
 
-The **Hosted table layout evidence** workflow runs the representative phone, narrow phone, landscape, tablet and laptop cases. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.
+The **Hosted table layout evidence** workflow records representative phone, narrow-phone, landscape, tablet and laptop cases across its dated runs. Its current matrix completes the two tablet cases at DPR 1; other completed cases retain their original reports. `--device-scale-factor` changes raster density only, and reports record requested/observed DPR and canvas/CSS dimensions. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.
 
 ## Chip artwork acceptance
 

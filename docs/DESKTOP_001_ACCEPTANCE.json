@@ -1,7 +1,7 @@
 {
   "task": "DESKTOP-001",
   "acceptance": "pending",
-  "candidate_source": "pending next commit",
+  "candidate_source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
   "build": "6f5677e87cab",
   "runtime_sha256": {
     "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
@@ -164,19 +164,389 @@
     }
   },
   "final_run": {
+    "id": 49675973865,
+    "status": "completed: six accepted cases, two tablet cases incomplete"
+  },
+  "limitations": [
+    "Chromium software WebGL with simulated viewport sizes, not physical-device frame rate or Safari certification.",
+    "Local browser unavailable; screenshots are actual isolated GitHub Actions browser captures."
+  ],
+  "prior_followup": {
     "id": 49672282792,
     "status": "partly complete; not final acceptance",
     "accepted_cases": [
       "original-2d",
-      "fallback"
+      "fallback",
+      "guest"
     ],
     "failed_cases": {
       "cinematic_rounds": "Incorrect Home fixture guard required absent canvas; canvas exists but has not rendered.",
       "fallback-sides": "Occupied row extends below table clipping boundary."
     }
   },
-  "limitations": [
-    "Chromium software WebGL with simulated viewport sizes, not physical-device frame rate or Safari certification.",
-    "Local browser unavailable; screenshots are actual isolated GitHub Actions browser captures."
-  ]
+  "accepted_cases": [
+    {
+      "case": "original-2d",
+      "run_id": 49672282792,
+      "artifact_id": 16942336803,
+      "source": "2b7b67d176cda548979c45ab581acb728ad5fb90",
+      "profile": "phone",
+      "view": "classic",
+      "scope": "round",
+      "checks": 106,
+      "report_sha256": "72c1c035be8e4d959e8b0912d5cf5529d483a6e82953b25560e211d41d106481",
+      "archive_sha256": "fb15c7b22e45102d8434010adcb8845322062a91450e7860c4b56f10501a5d59",
+      "runtime_sha256": {
+        "index.html": "8300281d1982ea7a302d0e366594cdb723b7c9cd5060f8070f23ee84cb0dd2be",
+        "table-scene.css": "5b46c54772ae619e921c39c1d5aef5a355ba15d7c317e771c6b4e53742618ad3",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "dba0f58b4c34fad322ff81f5b2f541f40e235d57c85d4db9bcc8cc8699ca1092"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "f4d53a53eadd616c86d0d0a89372c7669461241ff7e781f0948c2105c0c406ff"
+        },
+        {
+          "name": "rotated-active-hand",
+          "file": "rotated-active-hand.png",
+          "sha256": "530c58d4e3499a5d6cf7c2a608c5b07cf59c3f17d2240c4b2df5708727cd22a3"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "ba5b2b9643edf04b621b12d69579ee776442896028b3ce995cf82f163de49af2"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "fallback",
+      "run_id": 49672282792,
+      "artifact_id": 16942086373,
+      "source": "2b7b67d176cda548979c45ab581acb728ad5fb90",
+      "profile": "small-phone",
+      "view": "fallback",
+      "scope": "round",
+      "checks": 91,
+      "report_sha256": "dc9de59198035e08f3834e05d756a2de7e5e906aab86d0cc3ad9a33b218d32d4",
+      "archive_sha256": "fc9b266b25f4ba2d203228f52eacd776c47559da742e7860b02a2fdf8c887fb8",
+      "runtime_sha256": {
+        "index.html": "8300281d1982ea7a302d0e366594cdb723b7c9cd5060f8070f23ee84cb0dd2be",
+        "table-scene.css": "5b46c54772ae619e921c39c1d5aef5a355ba15d7c317e771c6b4e53742618ad3",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "e84fec1caa1cee2753b9ededb24daddc2ca10b09c5239ffe03e3137da136945d"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "eb613f7cdbdfc3781706f7e6320fdb2c6f8a4865c5d302412516ddfee34197e0"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "4280152291c20c4d6e5558a81b6f236d44d600f163a13f873ad96c9c6577845c"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "guest",
+      "run_id": 49672282792,
+      "artifact_id": 16942901201,
+      "source": "2b7b67d176cda548979c45ab581acb728ad5fb90",
+      "profile": "phone",
+      "view": "cinematic",
+      "scope": "guest",
+      "checks": 45,
+      "report_sha256": "189ec3ee0f82506fe083cd1badf770ae75247374eaf3a00f4aa98370e2288f0d",
+      "archive_sha256": "c01af1cfde06f4ca6679c78773b4bde13b30ca39ca5d3a1014ade2f3554fcf1a",
+      "runtime_sha256": {
+        "index.html": "8300281d1982ea7a302d0e366594cdb723b7c9cd5060f8070f23ee84cb0dd2be",
+        "table-scene.css": "5b46c54772ae619e921c39c1d5aef5a355ba15d7c317e771c6b4e53742618ad3",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "guest-joined",
+          "file": "guest-joined.png",
+          "sha256": "344e6bb007ad5f3287195df9911270a7d82691d751eb2eb15461e0fb31cdcd0f"
+        },
+        {
+          "name": "guest-wide-code-small-phone",
+          "file": "guest-wide-code-small-phone.png",
+          "sha256": "e78017ceb94fe3454b04bea7f08701c4302f3b148549fc4d1d755baefefc6d11"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "fallback-sides",
+      "run_id": 49675973865,
+      "artifact_id": 16944315573,
+      "source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+      "profile": "small-phone",
+      "view": "fallback",
+      "scope": "split-sides",
+      "checks": 93,
+      "report_sha256": "ba730fb33adf29a9a8b84dc2d2d64087da7e2547ca1754b67dbaa007ecec7edc",
+      "archive_sha256": "460147cb4ea3d6cfc69c85bbd3dd582f46562f708e62e84f5415d3075cc098ee",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "83107db5d7271352dbcbb50dc3e35d7661cc734bd70c6062a42c7115a14830ff"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "3780993dbacebfabccf1ae31dc5827ff8f026cb9b8b3e048bbb582b8ee43ab7a"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "497f9d3627810e37762486e81618178998982d239afdd09591100b075e8da403"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "phone",
+      "run_id": 49675973865,
+      "artifact_id": 16945075937,
+      "source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+      "profile": "phone",
+      "view": "cinematic",
+      "scope": "round",
+      "checks": 125,
+      "report_sha256": "483f6347048b4e39bbc846c6b802e80d29502982a9fca4e49e7a89c688af6b78",
+      "archive_sha256": "539c29fcc90aae7b216b422e1cbb04c85104b61218400c9f2bfe8b0b500e46c1",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "5a103654ee9355849da5a1d2576bab4ab0045fb1668655a4f208db8c91e6af14"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "e8e0cdd3660f0c0e0629b8f477b0354ceb997a2e0e172a5562e7aa4e0feb2b78"
+        },
+        {
+          "name": "rotated-active-hand",
+          "file": "rotated-active-hand.png",
+          "sha256": "aa7ef454892d44346673d00c85c7b8b1f0ccd98e12bac718fccd6b7c7c812a79"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "8c9ea17b07f445a29d036797b6295a833bb0730c226143076d86277ea6c1debd"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted. Occupied3D secondary side captions are compact at320px; Main wagers, cards and controls remain readable.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "small-phone",
+      "run_id": 49675973865,
+      "artifact_id": 16943437820,
+      "source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+      "profile": "small-phone",
+      "view": "cinematic",
+      "scope": "round",
+      "checks": 99,
+      "report_sha256": "5685630d2216f2bd7df047c60d1848381220fbf7a9fb662be34a4e2cd2ca729b",
+      "archive_sha256": "e0eddaa01c22294a29fab406419e9e25378036d6a2c869ae9aba7a615bdea8ce",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "fc199db0e144237bd8e17a2a4d85124aa6ad0d82f13287e9c0adbb4d43d3e482"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "4df28116a10baadba9100c16ba69f8a32b6a275ab0ac3a6064c9802150e28fb9"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "f9b8bdfdb698f2b8ba00ee9bdf62b1a025e3591a1100620b35b351ddc3502123"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted. Occupied3D secondary side captions are compact at320px; Main wagers, cards and controls remain readable.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "landscape",
+      "run_id": 49675973865,
+      "artifact_id": 16942788660,
+      "source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+      "profile": "landscape",
+      "view": "cinematic",
+      "scope": "round",
+      "checks": 125,
+      "report_sha256": "55269a659a161bd5f050fc04a0823bef14e725f61285fd55e5ad244d50d85d7a",
+      "archive_sha256": "0f9c48594d888d97e6517144b81bdb0096808bc7e66f923b5eb35fb47d5a3114",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "131717a4b9b646f89f122bc14cd4a168a13bb32cdf6b3d34161c10e55a022574"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "83b2031ec66f73fb35518719a14321ea7edaff821d1b84cf048959b7a081214c"
+        },
+        {
+          "name": "small-landscape-active-hand",
+          "file": "small-landscape-active-hand.png",
+          "sha256": "dbb4a38eb4e7d84ffb583a055d511554187e9702fc062fbea61b54e2ffc6e156"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "cb58e0e87e9828479c4d5142501ac192f6ca8186d28d5ffb097ceb775f91ceb6"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted. Occupied3D secondary side captions are compact at320px; Main wagers, cards and controls remain readable.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "laptop",
+      "run_id": 49675973865,
+      "artifact_id": 16944276398,
+      "source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+      "profile": "laptop",
+      "view": "cinematic",
+      "scope": "round",
+      "checks": 93,
+      "report_sha256": "1a35ab215c4914031d8f41304365aa30315b7497456ff32a918aa9c05671622d",
+      "archive_sha256": "ac6939d670c63539bc33e66a7bfa1425811773ce2c0554557199178db42193f8",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "704258d723d0391091f3e77fa3bd0a26bcd83a3317196d208624d740a27c3c75"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "f37e0cabb7f2af397cc411e1c918388c93662d1e0cf2b765ab227558dc033232"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "ec96ca8f33f9ddc62b722604bf958daa2baa6577a767aa66dccde47ceffdca5b"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted. Occupied3D secondary side captions are compact at320px; Main wagers, cards and controls remain readable.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "occupied-sides",
+      "run_id": 49675973865,
+      "artifact_id": 16944008142,
+      "source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+      "profile": "small-phone",
+      "view": "cinematic",
+      "scope": "split-sides",
+      "checks": 116,
+      "report_sha256": "4631d70662589a4b07eda15a00fb0b896a28c1390bb8be99dd5b94df29d8a9ed",
+      "archive_sha256": "197dc9a6fa4acf90530a755b6559635092ab55d801201243cdbe93a8fc36c3e3",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "4e7f2efecb13e1f35bc698d8815714a6cbbeaecd9028fdf9936b0a2eef2b6aef"
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "145618d87b91dbbfd22fc7746cf42d5adb7e4cabf33cb1200be5f5176d8366cf"
+        },
+        {
+          "name": "occupied-splits-maker-preview",
+          "file": "occupied-splits-maker-preview.png",
+          "sha256": "3ef75f23c13353decf2ae17cb87ce6ab1c646db668f23e51cc158878fd7b3396"
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "5f14213b8336ad10db559b58bb4e6a3fa71768563eba96b2e06236567f3dea76"
+        }
+      ],
+      "visual_review": "All original captures individually inspected and accepted. Occupied3D secondary side captions are compact at320px; Main wagers, cards and controls remain readable.",
+      "page_errors": [],
+      "asset_errors": []
+    }
+  ],
+  "source_applicability": "Earlier accepted Original2D, empty-side fallback and guest cases retain exact2b7b67d provenance. The final6f5677e87cab change affects only occupied fallback row insets/short-screen equipment space plus generated index stamps; those three earlier scenarios do not match its new occupied-short-fallback condition. The renderer is identical.",
+  "pending_completion": {
+    "profiles": [
+      "tablet",
+      "tablet-portrait"
+    ],
+    "device_scale_factor": 1,
+    "changes": [
+      "Wait for DOMContentLoaded after fixture reload within unchanged45s.",
+      "Require scene API in pre-render Home check.",
+      "Reduce recorded tablet raster density; preserve CSS viewports, touch mode and all functional checks/deadlines."
+    ]
+  },
+  "accepted_checks_so_far": 893,
+  "accepted_captures_so_far": 30
 }

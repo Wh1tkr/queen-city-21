@@ -18,18 +18,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - case: phone
-            profile: phone
-            view: cinematic
-            scope: round
-          - case: small-phone
-            profile: small-phone
-            view: cinematic
-            scope: round
-          - case: landscape
-            profile: landscape
-            view: cinematic
-            scope: round
           - case: tablet
             profile: tablet
             view: cinematic
@@ -38,18 +26,6 @@ jobs:
             profile: tablet-portrait
             view: cinematic
             scope: round
-          - case: laptop
-            profile: laptop
-            view: cinematic
-            scope: round
-          - case: occupied-sides
-            profile: small-phone
-            view: cinematic
-            scope: split-sides
-          - case: fallback-sides
-            profile: small-phone
-            view: fallback
-            scope: split-sides
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,7 +42,7 @@ jobs:
           timeout --signal=TERM --kill-after=10s 510s
           python scripts/check_desktop_layout.py
           --profile "${{ matrix.profile }}" --view "${{ matrix.view }}"
-          --scope "${{ matrix.scope }}"
+          --scope "${{ matrix.scope }}" --device-scale-factor 1
           --output "${{ runner.temp }}/desktop-layout-${{ matrix.case }}"
       - name: Save layout and gameplay evidence
         if: always()

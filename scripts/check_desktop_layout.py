@@ -8,6 +8,7 @@ fallback is a failure, and software rendering is not a device-speed result.
 import argparse
 import hashlib
 import json
+import math
 import signal
 import sys
 from pathlib import Path
@@ -105,7 +106,7 @@ LAYOUT = r"""() => {
   const head=['#bMenu','#tableCodeButton','#tableGlance'].map(s=>measure(document.querySelector(s)));
   const actions=[...document.querySelectorAll('#bDeal,#bClear,#bUndo,#bX2,#acts button,#nextHand')]
     .filter(visible).map(measure);
-  const host=document.querySelector('#tableScene'),scene=!!window.QC21Scene?.ready,
+  const host=document.querySelector('#tableScene'),canvas=host.querySelector('canvas'),scene=!!window.QC21Scene?.ready,
     rotated=document.documentElement.classList.contains('rot'),box=rect(host);
   const screen=p=>{let x=p.x/100,y=p.y/100;if(rotated)[x,y]=[1-y,x];
     return {x:box.x+x*box.width,y:box.y+y*box.height}};
@@ -147,6 +148,8 @@ LAYOUT = r"""() => {
     codeInEquipment:document.querySelector('.equipment-captions').contains(document.querySelector('#tcode')),
     codeInHeader:document.querySelector('#tableNav').contains(document.querySelector('#tableCodeButton')),
     viewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.scrollWidth,
+    devicePixelRatio:window.devicePixelRatio,
+    canvas:canvas?{width:canvas.width,height:canvas.height,cssWidth:canvas.clientWidth,cssHeight:canvas.clientHeight}:null,
     phase:__bj.phase,handCount:__bj.hands.length,codeText:__bj.NET.code,
     flashing:document.querySelectorAll('#acts button').length&&[...document.querySelectorAll('#acts button')]
       .some(el=>el.getAnimations().some(a=>a.effect.getTiming().iterations===Infinity))};
@@ -164,8 +167,11 @@ class Check:
         self.output = args.output.resolve()
         self.output.mkdir(parents=True, exist_ok=True)
         self.mobile = PROFILES[args.profile][2]
+        self.device_scale_factor = args.device_scale_factor if args.device_scale_factor is not None else 2 if self.mobile else 1
         self.report = {"task": "DESKTOP-001", "profile": args.profile, "view": args.view,
                        "scope": args.scope,
+                       "requested_device_scale_factor": self.device_scale_factor,
+                       "device_scale_override": args.device_scale_factor,
                        "legacy_code_rule": "Unchanged table-2d.css:1027 on bacefd9507e224e95e6f488815980bea0f115146 hides the equipment code only in compact portrait active play; Menu → Players retains code/invite access.",
                        "source_sha256": source_hashes(ROOT), "checks": [], "layouts": [],
                        "captures": [], "page_errors": [], "asset_errors": [], "passed": False}
@@ -295,7 +301,13 @@ class Check:
         self.page.wait_for_function("!document.querySelector('#toast.show')", timeout=10000)
         path = self.output / (name + ".png")
         image = self.page.screenshot(path=path, timeout=90000)
-        self.report["captures"].append({"name": name, "file": path.name, "sha256": hashlib.sha256(image).hexdigest()})
+        surface = self.page.evaluate("""() => {
+          const canvas=document.querySelector('#tableScene canvas');
+          return {devicePixelRatio:window.devicePixelRatio,viewport:{width:innerWidth,height:innerHeight},
+            canvas:canvas?{width:canvas.width,height:canvas.height,cssWidth:canvas.clientWidth,cssHeight:canvas.clientHeight}:null};
+        }""")
+        self.report["captures"].append({"name": name, "file": path.name, "sha256": hashlib.sha256(image).hexdigest(),
+                                        "render_surface": surface})
         self.save()
 
     def sheet(self):
@@ -314,7 +326,7 @@ class Check:
     def context(self, browser, view):
         width, height, mobile = PROFILES[self.args.profile]
         context = browser.new_context(viewport={"width": width, "height": height},
-                                      is_mobile=mobile, has_touch=mobile, device_scale_factor=2 if mobile else 1,
+                                      is_mobile=mobile, has_touch=mobile, device_scale_factor=self.device_scale_factor,
                                       reduced_motion="reduce", service_workers="block")
         context.route("**/*", self.route)
         context.add_init_script(BLOCK_PEER)
@@ -329,6 +341,7 @@ class Check:
           Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__copiedInvite=text}}});
         """)
         page = context.new_page()
+        self.report["actual_device_scale_factor"] = page.evaluate("window.devicePixelRatio")
         page.set_default_timeout(30000)
         page.on("pageerror", lambda error: self.report["page_errors"].append(str(error)))
         page.on("response", lambda response: self.report["asset_errors"].append({"url": response.url, "status": response.status})
@@ -347,6 +360,7 @@ class Check:
                   athome:document.documentElement.classList.contains('athome'),
                   canvasCount:document.querySelectorAll('#tableScene canvas').length,
                   sceneState:document.querySelector('#tableScene').dataset.scene,
+                  documentReadyState:document.readyState,sceneApiLoaded:!!window.QC21Scene,
                   ready:!!window.QC21Scene?.ready,frames:window.QC21Scene?.stats?.frames||0
                 })""")
                 row["homeVisible"] = self.page.locator("#home").is_visible()
@@ -355,7 +369,8 @@ class Check:
 
             def before_render(row):
                 return row["athome"] and row["homeVisible"] and row["takeSeatVisible"] and \
-                    not row["ready"] and row["frames"] == 0
+                    not row["ready"] and row["frames"] == 0 and \
+                    (self.args.view == "classic" or row["sceneApiLoaded"])
 
             home = home_snapshot()
             self.check("shoe fixture starts on Home before the first scene render", before_render(home), home)
@@ -365,7 +380,9 @@ class Check:
                 if(from<0)throw Error('Missing fixture card '+card);
                 [cards[to],cards[from]]=[cards[from],cards[to]]});table.shoe=cards.join('');
             }""", SPLIT_SHOE)
-            self.page.reload(wait_until="commit", timeout=45000)
+            # Like the initial navigation, finish deferred scene-script loading
+            # before using inline/session readiness to enter the actual table.
+            self.page.reload(wait_until="domcontentloaded", timeout=45000)
             wait_for_game(self.page)
             home = home_snapshot()
             self.check("Home reload preserves the fixture and untouched bankroll", self.page.evaluate("""sequence=>{
@@ -605,8 +622,12 @@ def main():
     parser.add_argument("--scope", choices=("round", "guest", "split-sides", "fallback-sides"), default="round")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--executable")
+    parser.add_argument("--device-scale-factor", type=float,
+                        help="Browser pixel density; defaults to 2 for touch profiles and 1 for laptop")
     parser.add_argument("--timeout", type=int, default=480)
     args = parser.parse_args()
+    if args.device_scale_factor is not None and (not math.isfinite(args.device_scale_factor) or args.device_scale_factor <= 0):
+        parser.error("--device-scale-factor must be a finite positive number")
     if args.scope == "fallback-sides" and args.view != "fallback":
         parser.error("--scope fallback-sides requires --view fallback")
     if args.scope == "split-sides" and args.view == "classic":
