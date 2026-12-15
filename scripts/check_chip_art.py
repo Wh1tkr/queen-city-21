@@ -129,6 +129,11 @@ class ChipCheck:
             return self.step("activate " + selector, target.tap if self.profile["mobile"] else target.click)
         return self.step("activate " + selector, lambda: table_tap(self.page, selector, self.profile["mobile"]))
 
+    def native_touch_tap(self, x, y):
+        # Specialized input checks may use their persistent browser session;
+        # every existing harness retains the identical Playwright touch call.
+        return self.page.touchscreen.tap(x, y)
+
     def cinematic_tap(self, selector):
         target = self.page.locator(selector).first
         physical = target.evaluate("""el => document.documentElement.classList.contains('scene3d') &&
@@ -173,7 +178,7 @@ class ChipCheck:
         self.page.evaluate("window.__chipPointerEvents=[]")
         try:
             if self.profile["mobile"]:
-                self.page.touchscreen.tap(before["x"], before["y"])
+                self.native_touch_tap(before["x"], before["y"])
             else:
                 self.page.mouse.click(before["x"], before["y"])
             self.page.wait_for_timeout(250)

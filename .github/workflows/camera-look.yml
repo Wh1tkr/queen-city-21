@@ -74,7 +74,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip playwright Pillow
           python -m playwright install --with-deps chromium
-      - name: Record unchanged native input and menu activation
+      - name: Record native input and menu activation
         timeout-minutes: 11
         run: >-
           timeout --signal=TERM --kill-after=10s 630s

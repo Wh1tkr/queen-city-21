@@ -1465,8 +1465,12 @@
   function lodgeRoof(radius,bays){
     // A complete downward-facing shell closes the newly reachable upper
     // view. Its finish is private: the window posts keep their cutaway.
-    const timber=material({color:'#89694b',map:woodTexture,roughness:.91});
+    // Existing room lights point toward the table. A restrained baked fill
+    // keeps the downward wood legible without changing that lighting rig.
+    const timber=material({color:'#89694b',map:woodTexture,roughness:.91,
+      emissive:'#b99a7a',emissiveMap:woodTexture,emissiveIntensity:.38});
     timber.userData.keepRoomShell=true;
+    const beamTimber=keep(timber.clone());beamTimber.color.set('#705039');beamTimber.emissiveIntensity=.22;
     const roof=mesh(new THREE.CircleGeometry(20,64),timber,scenery);
     roof.name='lodge-roof';roof.rotation.x=Math.PI/2;roof.position.y=14.4;
     const step=Math.PI*2/bays,dx=radius*Math.tan(step/2),z=radius-.1,posts=[];
@@ -1481,7 +1485,7 @@
       for(let i=group.start;i<group.start+group.count;i++)indices.push(beamGeometry.index.array[i]);
     }
     beamGeometry.setIndex(indices);beamGeometry.clearGroups();
-    const beams=keep(new THREE.InstancedMesh(keep(beamGeometry),timber,bays*2));
+    const beams=keep(new THREE.InstancedMesh(keep(beamGeometry),beamTimber,bays*3));
     beams.name='lodge-roof-beams';
     const dummy=new THREE.Object3D(),direction=new THREE.Vector3(),center=new THREE.Vector3(),tint=new THREE.Color('#b9a28d');
     const beam=(from,to,i)=>{
@@ -1489,9 +1493,11 @@
       dummy.rotation.set(0,Math.atan2(direction.x,direction.z),0);dummy.scale.set(.38,.4,direction.length()+.06);dummy.updateMatrix();
       beams.setMatrixAt(i,dummy.matrix);beams.setColorAt(i,tint);
     };
+    const tie=point=>new THREE.Vector3(point.x,0,point.z).setLength(12.2).setY(14.1);
     posts.forEach((post,i)=>{
       center.copy(post);const inner=.65/Math.hypot(post.x,post.z);center.x*=inner;center.z*=inner;
       beam(center,post,i);beam(post,posts[(i+1)%bays],bays+i);
+      beam(tie(post),tie(posts[(i+1)%bays]),bays*2+i);
     });
     scenery.add(beams);
   }
@@ -1724,7 +1730,10 @@
     }
     const geo=keep(new THREE.BufferGeometry());
     geo.setAttribute('position',new THREE.Float32BufferAttribute(stars,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));
-    scenery.add(new THREE.Points(geo,keep(new THREE.PointsMaterial({size:.075,vertexColors:true,toneMapped:false,fog:false}))));
+    const starMaterial=keep(new THREE.PointsMaterial({size:.075,vertexColors:true,toneMapped:false,fog:false}));
+    // Distant sky surrounds the room; only its foreground frame is cut away.
+    starMaterial.userData.keepRoomShell=true;
+    scenery.add(new THREE.Points(geo,starMaterial));
   }
   function observationBatch(name,geometry,mat,items){
     const ends=new Float32Array(items.length*4);

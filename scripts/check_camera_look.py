@@ -6,6 +6,7 @@ changes a matrix, calls the camera API, or substitutes input events in the DOM.
 """
 import argparse
 import hashlib
+import io
 import json
 import math
 import signal
@@ -15,14 +16,15 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
+from PIL import Image, ImageStat
 
-from capture_world import local_route, source_hashes
+from capture_world import capture_canvas, local_route, source_hashes
 from check_world_realism import WorldCheck, WORLDS, hashes, world_assets
 
 
 OLD_SOURCE = "51bc4e348369bb9de01811eaeeaa8775b416665e"
 OBSERVER = r"""(() => {
-  const evidence=window.__cameraEvidence={draws:0,viewDraws:0,uploads:0,last:null,events:[],nativeEvents:[],active:[],programs:0};
+  const evidence=window.__cameraEvidence={draws:0,viewDraws:0,pointDraws:0,uploads:0,last:null,lastPointDraw:null,events:[],nativeEvents:[],active:[],programs:0};
   const contexts=new WeakMap(),locations=new WeakMap(),active=new Set();
   const context=gl=>{let s=contexts.get(gl);if(!s){s={program:null,framebuffer:null,programs:new WeakMap()};contexts.set(gl,s)}return s};
   const program=(gl,p)=>{const s=context(gl);let v=s.programs.get(p);if(!v){v={id:++evidence.programs};s.programs.set(p,v)}return v};
@@ -43,11 +45,17 @@ OBSERVER = r"""(() => {
       if(matrix.length!==16||!matrix.every(Number.isFinite))return;
       program(gl,entry.program)[entry.name]={matrix,upload:++evidence.uploads};
     });
-    const draw=gl=>{
+    const draw=(gl,args,kind)=>{
       const s=context(gl);
       if(s.framebuffer!==null||!s.program||!gl.canvas.closest?.('#tableScene'))return;
       evidence.draws++;
       const p=program(gl,s.program),v=p.viewMatrix,projection=p.projectionMatrix;
+      if(args[0]===gl.POINTS){
+        const count=kind.startsWith('drawArrays')?args[2]:args[1];
+        const instances=kind==='drawArraysInstanced'?args[3]:kind==='drawElementsInstanced'?args[4]:1;
+        evidence.lastPointDraw={serial:++evidence.pointDraws,draw:evidence.draws,program:p.id,count,instances,
+          kind,frameBefore:window.QC21Scene?.stats.frames??null,time:performance.now()};
+      }
       if(!v||!projection)return;
       const m=v.matrix,forward=[-m[2],-m[6],-m[10]],length=Math.hypot(...forward);
       if(!Number.isFinite(length)||Math.abs(length-1)>.001)return;
@@ -60,7 +68,7 @@ OBSERVER = r"""(() => {
         radius:Math.hypot(eye[0],eye[1]-.025,eye[2]),
         frameBefore:window.QC21Scene?.stats.frames??null,time:performance.now()};
     };
-    for(const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced'])wrap(name,draw);
+    for(const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced'])wrap(name,(gl,args)=>draw(gl,args,name));
   }
   for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
     addEventListener(type,event=>{
@@ -127,6 +135,7 @@ class CameraCheck(WorldCheck):
             helper_sha256={name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                            for name in ("check_world_realism.py", "check_chip_art.py", "capture_world.py", "check_table_2d.py")},
             camera_poses=[], gestures=[], vertical_contract=[],
+            input_transport="One persistent CDP input session for touch paths and browser-native 50ms single taps; desktop retains native mouse input.",
             oracle="Observation-only visible/default-framebuffer draw using that program's uploaded view/projection matrices; no camera mutation or stale-program substitute.",
             scope="Isolated software WebGL and trusted native camera input. Synthetic game state; no production data or physical-device performance claim.")
         self.save()
@@ -143,6 +152,69 @@ class CameraCheck(WorldCheck):
 
     def marker(self):
         return self.page.evaluate("({serial:__cameraEvidence.last?.serial||0,frames:QC21Scene.stats.frames,event:__cameraEvidence.events.length})")
+
+    def native_touch_tap(self, x, y):
+        return self.input_session.send("Input.synthesizeTapGesture", {
+            "x": x, "y": y, "duration": 50, "tapCount": 1, "gestureSourceType": "touch"})
+
+    def capture(self, name, canvas=False):
+        if self.args.world != "orbital" or name != "look-up":
+            return super().capture(name, canvas=canvas)
+        # Astral's true-up view is intentionally a sparse starfield. Retain the
+        # generic standard-deviation gate for every other image, including all
+        # indoor ceilings. These fixed thresholds precede the corrected render.
+        assert canvas, "Astral true-up evidence must use the actual canvas"
+        render = self.observe(name)
+        self.step("wait for the native toast", lambda: self.page.wait_for_function("!document.querySelector('#toast.show')", timeout=9000))
+        before = self.page.evaluate("({serial:__cameraEvidence.pointDraws,frames:QC21Scene.stats.frames})")
+        path = self.output / (name + ".png")
+        png, metadata = self.step("read actual canvas " + name, lambda: capture_canvas(self.page, path))
+        draw = self.page.evaluate("({point:__cameraEvidence.lastPointDraw,view:__cameraEvidence.last,frames:QC21Scene.stats.frames})")
+        pixels = Image.open(io.BytesIO(png)).convert("RGB")
+        statistics = ImageStat.Stat(pixels)
+        background = (2, 6, 17)  # buildWorld's source background, #020611.
+        background_pixels = bright_pixels = 0
+        quadrants = [0, 0, 0, 0]
+        colors = pixels.getcolors(pixels.width * pixels.height)
+        dominant_count, dominant = max(colors, key=lambda item: item[0])
+        for index, rgb in enumerate(pixels.getdata()):
+            if all(abs(a-b) <= 2 for a,b in zip(rgb, background)):
+                background_pixels += 1
+            if min(rgb) < 32:
+                continue
+            bright_pixels += 1
+            x, y = index % pixels.width, index // pixels.width
+            side = 0 if x < pixels.width*.45 else 1 if x >= pixels.width*.55 else None
+            half = 0 if y < pixels.height*.45 else 1 if y >= pixels.height*.55 else None
+            if side is not None and half is not None:
+                quadrants[half*2+side] += 1
+        metrics = {"kind": "source-specific sparse Astral true-up star coverage",
+            "thresholds": {"background_rgb": list(background), "background_channel_tolerance": 2,
+                "background_fraction_above": .9, "bright_minimum_each_channel": 32,
+                "minimum_bright_pixels": 16, "minimum_bright_pixels_per_outer_quadrant": 1,
+                "excluded_central_cross_fraction": .1, "minimum_nonzero_stddev": 0, "source_star_count": 4200},
+            "dominant_rgb": dominant, "dominant_pixels": dominant_count,
+            "background_fraction": background_pixels/(pixels.width*pixels.height),
+            "bright_pixels": bright_pixels, "outer_quadrants_top_left_top_right_bottom_left_bottom_right": quadrants,
+            "rgb_mean": statistics.mean, "rgb_stddev": statistics.stddev,
+            "rgb_extrema": statistics.extrema, "generic_stddev_gate_passed": max(statistics.stddev) > 3,
+            "point_draw_before": before, "actual_draw": draw}
+        row = {"name": name, "file": path.name, "sha256": hashlib.sha256(png).hexdigest(),
+            "capture": metadata, "pixel_size": {"width": pixels.width, "height": pixels.height},
+            "renderer": render, "state": self.state(), "star_coverage": metrics}
+        self.report["images"].append(row)
+        self.save()
+        point = draw["point"]
+        self.check("Astral star geometry is submitted in a fresh actual visible camera frame", bool(point) and
+                   point["count"] == 4200 and point["instances"] == 1 and point["serial"] > before["serial"] and
+                   point["frameBefore"] >= before["frames"] and point["frameBefore"] >= draw["frames"]-1 and
+                   point["frameBefore"] == draw["view"]["frameBefore"], metrics)
+        self.check("Astral sky retains its source dark background", all(abs(a-b) <= 2 for a,b in zip(dominant, background)) and
+                   metrics["background_fraction"] > .9, metrics)
+        self.check("Astral bright stars span every outer image quadrant", bright_pixels >= 16 and all(q >= 1 for q in quadrants), metrics)
+        self.check("Astral sky contains nonuniform rendered signal", max(statistics.stddev) > 0, metrics)
+        print(json.dumps({"world": self.args.world, "profile": self.args.profile, "image": path.name}), flush=True)
+        return row, pixels
 
     def install_menu_observer(self):
         result = self.page.evaluate("""() => {
@@ -169,7 +241,8 @@ class CameraCheck(WorldCheck):
             return super().tap(selector)
         before = self.page.evaluate("""() => ({pointer:__cameraEvidence.events.length,
           native:__cameraEvidence.nativeEvents.length,calls:__cameraMenu.calls.length,mutations:__cameraMenu.mutations.length})""")
-        row = {"selector": selector, "before": before, "transport": "unchanged Playwright native touchscreen.tap/mouse.click"}
+        row = {"selector": selector, "before": before, "transport":
+            "persistent-CDP browser-native touch tap,50ms,one activation" if self.profile["mobile"] else "native Playwright mouse.click"}
         self.report.setdefault("menu_activation_traces", []).append(row)
         try:
             result = super().tap(selector)
@@ -256,13 +329,10 @@ class CameraCheck(WorldCheck):
         self.report["gestures"].append(row)
         self.save()
         if self.profile["mobile"]:
-            session = self.page.context.new_cdp_session(self.page)
-            try:
-                self.step(label + " touch start", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{**start, "id": 1}]}))
-                self.step(label + " touch move", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{**end, "id": 1}]}))
-                self.step(label + " touch release", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchCancel" if cancel else "touchEnd", "touchPoints": []}))
-            finally:
-                session.detach()
+            session = self.input_session
+            self.step(label + " touch start", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{**start, "id": 1}]}))
+            self.step(label + " touch move", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{**end, "id": 1}]}))
+            self.step(label + " touch release", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchCancel" if cancel else "touchEnd", "touchPoints": []}))
         else:
             self.step(label + " mouse drag", lambda: (self.page.mouse.move(**start), self.page.mouse.down(),
                                                       self.page.mouse.move(**end, steps=2), self.page.mouse.up()))
@@ -356,24 +426,21 @@ class CameraCheck(WorldCheck):
         }""")
         self.check("pinch begins on an actual enabled $25 chip with a safe second finger", bool(points) and points["chipPicked"] and not points["disabled"], points)
         before = self.marker()
-        session = self.page.context.new_cdp_session(self.page)
+        session = self.input_session
         send = lambda kind, values: session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{**p, "id": i+1} for i,p in enumerate(values)]})
-        try:
-            self.step("reserve chip with first native finger", lambda: send("touchStart", points["start"][:1]))
-            grab = self.page.evaluate("({last:__cameraOwnership.grabs.at(-1),active:__cameraOwnership.active,cancellations:__cameraOwnership.cancellations.length})")
-            self.check("first finger reserves chip ownership", bool(grab["last"]) and bool(grab["active"]) and grab["last"]["returned"] is True and
-                       grab["last"]["trusted"] is True and grab["last"]["value"] == "25" and
-                       grab["active"]["pointer"] == grab["last"]["pointer"], grab)
-            self.step("add second native finger", lambda: send("touchStart", points["start"]))
-            canceled = self.page.evaluate("""start=>({active:__cameraOwnership.active,
-              cancellations:__cameraOwnership.cancellations.slice(start),ghosts:document.querySelectorAll('.chip.drag').length})""", grab["cancellations"])
-            self.check("second finger cancels the same owned chip pointer before camera pinch", canceled["active"] is None and
-                       canceled["ghosts"] == 0 and any(c["matched"] and c["pointer"] == grab["last"]["pointer"]
-                                                    for c in canceled["cancellations"]), canceled)
-            self.step("native pinch outward", lambda: send("touchMove", points["end"]))
-            self.step("release both fingers", lambda: send("touchEnd", []))
-        finally:
-            session.detach()
+        self.step("reserve chip with first native finger", lambda: send("touchStart", points["start"][:1]))
+        grab = self.page.evaluate("({last:__cameraOwnership.grabs.at(-1),active:__cameraOwnership.active,cancellations:__cameraOwnership.cancellations.length})")
+        self.check("first finger reserves chip ownership", bool(grab["last"]) and bool(grab["active"]) and grab["last"]["returned"] is True and
+                   grab["last"]["trusted"] is True and grab["last"]["value"] == "25" and
+                   grab["active"]["pointer"] == grab["last"]["pointer"], grab)
+        self.step("add second native finger", lambda: send("touchStart", points["start"]))
+        canceled = self.page.evaluate("""start=>({active:__cameraOwnership.active,
+          cancellations:__cameraOwnership.cancellations.slice(start),ghosts:document.querySelectorAll('.chip.drag').length})""", grab["cancellations"])
+        self.check("second finger cancels the same owned chip pointer before camera pinch", canceled["active"] is None and
+                   canceled["ghosts"] == 0 and any(c["matched"] and c["pointer"] == grab["last"]["pointer"]
+                                                for c in canceled["cancellations"]), canceled)
+        self.step("native pinch outward", lambda: send("touchMove", points["end"]))
+        self.step("release both fingers", lambda: send("touchEnd", []))
         events = self.event_check("two-finger pinch", before, True, fingers=2)
         zoom = self.pose("pinch-zoom-in", before)
         self.check("native pinch changes camera distance without changing gaze", zoom["radius"] < home["radius"] * .9 and
@@ -381,13 +448,9 @@ class CameraCheck(WorldCheck):
         self.preserve("pinch handoff and zoom", expected, appearance=True)
         self.report["gestures"].append({"label": "pinch", "points": points, "events": events, "after": zoom})
         before = self.marker()
-        session = self.page.context.new_cdp_session(self.page)
-        try:
-            for kind,values in (("touchStart",points["end"]),("touchMove",points["start"]),("touchEnd",[])):
-                self.step("reverse pinch " + kind, lambda k=kind,v=values: session.send("Input.dispatchTouchEvent", {
-                    "type":k,"touchPoints":[{**p,"id":i+1} for i,p in enumerate(v)]}))
-        finally:
-            session.detach()
+        for kind,values in (("touchStart",points["end"]),("touchMove",points["start"]),("touchEnd",[])):
+            self.step("reverse pinch " + kind, lambda k=kind,v=values: session.send("Input.dispatchTouchEvent", {
+                "type":k,"touchPoints":[{**p,"id":i+1} for i,p in enumerate(v)]}))
         self.event_check("reverse pinch", before, True, fingers=2)
         restored = self.pose("pinch-zoom-out", before)
         self.check("reverse pinch restores camera distance", abs(restored["radius"]-home["radius"]) < .01, restored)
@@ -417,10 +480,11 @@ class CameraCheck(WorldCheck):
             self.observe("fixture-restored")
         self.maker()
         self.choose_world(self.args.world)
-        if self.args.world == "christmas" and self.args.scope == "world":
+        if (self.args.world == "christmas" and self.args.scope == "world") or (
+                self.args.world == "casino" and self.args.profile == "phone" and not self.args.negative_control):
             preview_state = self.state()
             self.capture("maker", canvas=True)
-            self.preserve("Lodge Maker capture", preview_state, appearance=True)
+            self.preserve(self.args.world + " Maker capture", preview_state, appearance=True)
         self.close_maker()
         self.wager(25)
         self.observe("native-wager")
@@ -537,6 +601,7 @@ class CameraCheck(WorldCheck):
         context.add_init_script(OBSERVER)
         context.add_init_script("localStorage.setItem('qc21-share-rounds','off');if(!localStorage.getItem('bj-cincy'))localStorage.setItem('bj-cincy',JSON.stringify("+json.dumps(seed)+"));")
         self.page=context.new_page()
+        self.input_session=context.new_cdp_session(self.page) if profile["mobile"] else None
         self.page.on("pageerror",lambda e:self.report["page_errors"].append(str(e)))
         self.page.on("console",lambda m:self.report["console"].append({"type":m.type,"text":m.text}) if m.type in ("warning","error") else None)
         self.page.on("response",lambda r:self.report["failed_local_responses"].append({"url":r.url,"status":r.status}) if r.url.startswith("http://table.test") and r.status>=400 else None)
