@@ -1,0 +1,4174 @@
+{
+  "task": "WORLD-002",
+  "state": "published and verified",
+  "recorded_at_utc": "2026-12-15T02:39:25Z",
+  "url": "https://wh1tkr.github.io/queen-city-21/",
+  "live_build": "3a42cdf6afc2",
+  "accepted_head": "fe0137452c1fd5872ef4beb15221dd762d986cbc",
+  "capture_sources": {
+    "casino_visuals": "94fe5b2545365b2d00f2858612592efa0a475c19",
+    "other_worlds_and_lifecycle": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+  },
+  "pr": {
+    "number": 37,
+    "url": "https://github.com/Wh1tkr/queen-city-21/pull/37",
+    "merged": true,
+    "merge_commit": "38913600e2b04ce5d167b78b7d7912d68a63b90d"
+  },
+  "release_commit": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+  "release_parent": "5343649f2063f316e6dcbddc533f427b8742d833",
+  "release_tree": "71e3eb1c82979fe988e010611ac09ba560d774ae",
+  "acceptance": {
+    "path": "docs/WORLD_002_ACCEPTANCE.json",
+    "sha256": "9a4a43236af7a94c6a36c892022f9524031a59f87d4bc58ca821cd276082adbd",
+    "render_cases": 13,
+    "render_checks": 1004,
+    "lifecycle_cases": 1,
+    "lifecycle_checks": 248,
+    "checks_total": 1252,
+    "reviewed_pngs": 34,
+    "actual_maker_thumbnails": 6
+  },
+  "pages": {
+    "run": {
+      "id": 49448132104,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+      "created_at": "2026-12-15T02:36:18Z",
+      "updated_at": "2026-12-15T02:36:47Z",
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49448132104"
+    },
+    "jobs": [
+      {
+        "id": 152214519267,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-15T02:36:22Z",
+        "completed_at": "2026-12-15T02:36:32Z"
+      },
+      {
+        "id": 152214618948,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-15T02:36:37Z",
+        "completed_at": "2026-12-15T02:36:46Z"
+      },
+      {
+        "id": 152214618989,
+        "name": "report-build-status",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-15T02:36:35Z",
+        "completed_at": "2026-12-15T02:36:39Z"
+      }
+    ]
+  },
+  "public_http": {
+    "utc": "2026-12-15T02:37:42.766369+00:00",
+    "url": "https://wh1tkr.github.io/queen-city-21/",
+    "build": "3a42cdf6afc2",
+    "accepted_head": "fe0137452c1fd5872ef4beb15221dd762d986cbc",
+    "release_commit": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+    "all_http_200": true,
+    "all_bytes_match": true,
+    "results": [
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/",
+        "path": "index.html",
+        "expected_sha256": "de989cc2f0f771250f569e3598dc33359bfb1c41acd70d5ae98efcffe9d0f354",
+        "checked_at_utc": "2026-12-15T02:37:25.031151+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/",
+        "bytes": 529639,
+        "sha256": "de989cc2f0f771250f569e3598dc33359bfb1c41acd70d5ae98efcffe9d0f354",
+        "content_type": "text/html; charset=utf-8",
+        "etag": "\"6b20a7ba-814e7\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true,
+        "build_matches": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/index.html",
+        "path": "index.html",
+        "expected_sha256": "de989cc2f0f771250f569e3598dc33359bfb1c41acd70d5ae98efcffe9d0f354",
+        "checked_at_utc": "2026-12-15T02:37:25.032354+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/index.html",
+        "bytes": 529639,
+        "sha256": "de989cc2f0f771250f569e3598dc33359bfb1c41acd70d5ae98efcffe9d0f354",
+        "content_type": "text/html; charset=utf-8",
+        "etag": "\"6b20a7ba-814e7\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true,
+        "build_matches": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/chip-art.js",
+        "path": "chip-art.js",
+        "expected_sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "checked_at_utc": "2026-12-15T02:37:25.034787+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/chip-art.js",
+        "bytes": 14506,
+        "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-38aa\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/chip-art.js?v=af94b6167520778d",
+        "path": "chip-art.js",
+        "expected_sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "checked_at_utc": "2026-12-15T02:37:25.036157+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/chip-art.js?v=af94b6167520778d",
+        "bytes": 14506,
+        "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-38aa\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js",
+        "path": "session-guard.js",
+        "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "checked_at_utc": "2026-12-15T02:37:25.037725+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/session-guard.js",
+        "bytes": 18909,
+        "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-49dd\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js?v=43479568a1d36002",
+        "path": "session-guard.js",
+        "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "checked_at_utc": "2026-12-15T02:37:25.038542+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/session-guard.js?v=43479568a1d36002",
+        "bytes": 18909,
+        "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-49dd\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
+        "path": "casino-room.js",
+        "expected_sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+        "checked_at_utc": "2026-12-15T02:37:29.500953+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
+        "bytes": 25514,
+        "sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-63aa\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js?v=06ac3e3505456337",
+        "path": "casino-room.js",
+        "expected_sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+        "checked_at_utc": "2026-12-15T02:37:29.529087+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/casino-room.js?v=06ac3e3505456337",
+        "bytes": 25514,
+        "sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-63aa\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
+        "path": "table-scene.js",
+        "expected_sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+        "checked_at_utc": "2026-12-15T02:37:29.532898+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
+        "bytes": 136104,
+        "sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-213a8\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js?v=d28e32ec20fb1405",
+        "path": "table-scene.js",
+        "expected_sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+        "checked_at_utc": "2026-12-15T02:37:29.568875+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.js?v=d28e32ec20fb1405",
+        "bytes": 136104,
+        "sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-213a8\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css",
+        "path": "table-scene.css",
+        "expected_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "checked_at_utc": "2026-12-15T02:37:29.713757+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.css",
+        "bytes": 52064,
+        "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "content_type": "text/css; charset=utf-8",
+        "etag": "\"6b20a7ba-cb60\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css?v=77bc5ff07e19d794",
+        "path": "table-scene.css",
+        "expected_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "checked_at_utc": "2026-12-15T02:37:29.722318+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.css?v=77bc5ff07e19d794",
+        "bytes": 52064,
+        "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "content_type": "text/css; charset=utf-8",
+        "etag": "\"6b20a7ba-cb60\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/table-2d.css",
+        "path": "table-2d.css",
+        "expected_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "checked_at_utc": "2026-12-15T02:37:32.923096+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/table-2d.css",
+        "bytes": 57242,
+        "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "content_type": "text/css; charset=utf-8",
+        "etag": "\"6b20a7ba-df9a\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/table-2d.css?v=9745628ce219e064",
+        "path": "table-2d.css",
+        "expected_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "checked_at_utc": "2026-12-15T02:37:32.938678+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/table-2d.css?v=9745628ce219e064",
+        "bytes": 57242,
+        "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "content_type": "text/css; charset=utf-8",
+        "etag": "\"6b20a7ba-df9a\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/sw.js",
+        "path": "sw.js",
+        "expected_sha256": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+        "checked_at_utc": "2026-12-15T02:37:32.981155+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/sw.js",
+        "bytes": 4797,
+        "sha256": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-12bd\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/vendor/three.module.min.js",
+        "path": "vendor/three.module.min.js",
+        "expected_sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "checked_at_utc": "2026-12-15T02:37:32.997282+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/vendor/three.module.min.js",
+        "bytes": 691648,
+        "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "content_type": "application/javascript; charset=utf-8",
+        "etag": "\"6b20a7ba-a8dc0\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/casino-exterior-v2.webp",
+        "path": "img/worlds/casino-exterior-v2.webp",
+        "expected_sha256": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+        "checked_at_utc": "2026-12-15T02:37:32.998600+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/casino-exterior-v2.webp",
+        "bytes": 286876,
+        "sha256": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-4609c\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/casino-exterior-v2.provenance.json",
+        "path": "img/worlds/casino-exterior-v2.provenance.json",
+        "expected_sha256": "faa1017fbbccce1744c463def58c6cffb39985ecd57e24bfc551cccca5eafdcf",
+        "checked_at_utc": "2026-12-15T02:37:33.005093+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/casino-exterior-v2.provenance.json",
+        "bytes": 3262,
+        "sha256": "faa1017fbbccce1744c463def58c6cffb39985ecd57e24bfc551cccca5eafdcf",
+        "content_type": "application/json; charset=utf-8",
+        "etag": "\"6b20a7ba-cbe\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md",
+        "path": "PROJECT_STATUS.md",
+        "expected_sha256": "66f5aedee86ba84afba38ed1952520d6ea3325d4f2d4f26c22c5f8c9bc7f9d01",
+        "checked_at_utc": "2026-12-15T02:37:35.903588+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md",
+        "bytes": 52819,
+        "sha256": "66f5aedee86ba84afba38ed1952520d6ea3325d4f2d4f26c22c5f8c9bc7f9d01",
+        "content_type": "text/markdown; charset=utf-8",
+        "etag": "\"6b20a7ba-ce53\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md",
+        "path": "docs/WORK_LOG.md",
+        "expected_sha256": "c87f17d152600577218859ceb2851441cf98a904619803bb88014b22dd3d8dd3",
+        "checked_at_utc": "2026-12-15T02:37:36.027174+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md",
+        "bytes": 147849,
+        "sha256": "c87f17d152600577218859ceb2851441cf98a904619803bb88014b22dd3d8dd3",
+        "content_type": "text/markdown; charset=utf-8",
+        "etag": "\"6b20a7ba-24189\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/casino-preview.webp",
+        "path": "img/worlds/casino-preview.webp",
+        "expected_sha256": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+        "checked_at_utc": "2026-12-15T02:37:36.051441+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/casino-preview.webp",
+        "bytes": 54354,
+        "sha256": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-d452\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/grove-preview.webp",
+        "path": "img/worlds/grove-preview.webp",
+        "expected_sha256": "8d42d22c3032fba9cad8689bc757d89e938e3c81037ea8858f6cdabe97023753",
+        "checked_at_utc": "2026-12-15T02:37:36.057508+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/grove-preview.webp",
+        "bytes": 48480,
+        "sha256": "8d42d22c3032fba9cad8689bc757d89e938e3c81037ea8858f6cdabe97023753",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-bd60\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/abyss-preview.webp",
+        "path": "img/worlds/abyss-preview.webp",
+        "expected_sha256": "fecb26c4080eaf818fbd5bf71c1936b423d078fb95c3da38eab0a4c67fe9210c",
+        "checked_at_utc": "2026-12-15T02:37:36.101049+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/abyss-preview.webp",
+        "bytes": 51094,
+        "sha256": "fecb26c4080eaf818fbd5bf71c1936b423d078fb95c3da38eab0a4c67fe9210c",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-c796\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/volcanic-preview.webp",
+        "path": "img/worlds/volcanic-preview.webp",
+        "expected_sha256": "cda9d6ea551c575bb75cfe603d3f0712682b8dc48a5d1bc1b639717187418b35",
+        "checked_at_utc": "2026-12-15T02:37:36.234031+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/volcanic-preview.webp",
+        "bytes": 46850,
+        "sha256": "cda9d6ea551c575bb75cfe603d3f0712682b8dc48a5d1bc1b639717187418b35",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-b702\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/orbital-preview.webp",
+        "path": "img/worlds/orbital-preview.webp",
+        "expected_sha256": "cf694e3279817502acb3a21fafc975d5ac68f46743abcff1a293c6c894ec670f",
+        "checked_at_utc": "2026-12-15T02:37:39.451798+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/orbital-preview.webp",
+        "bytes": 39922,
+        "sha256": "cf694e3279817502acb3a21fafc975d5ac68f46743abcff1a293c6c894ec670f",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-9bf2\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      },
+      {
+        "url": "https://wh1tkr.github.io/queen-city-21/img/worlds/christmas-preview.webp",
+        "path": "img/worlds/christmas-preview.webp",
+        "expected_sha256": "01619e1a075b995444907d9ab45c641195726d2e0f0270bf6d7d4906f1c3ca43",
+        "checked_at_utc": "2026-12-15T02:37:39.466732+00:00",
+        "status": 200,
+        "final_url": "https://wh1tkr.github.io/queen-city-21/img/worlds/christmas-preview.webp",
+        "bytes": 65384,
+        "sha256": "01619e1a075b995444907d9ab45c641195726d2e0f0270bf6d7d4906f1c3ca43",
+        "content_type": "image/webp",
+        "etag": "\"6b20a7ba-ff68\"",
+        "last_modified": "Tue, 15 Dec 2026 02:36:42 GMT",
+        "exact_match": true
+      }
+    ]
+  },
+  "production_preservation": {
+    "reviewer": "/root/chip_3d",
+    "scope": "Fresh GitHub production ref/tree preservation and accepted/tested runtime identity; no Pages or public HTTP check",
+    "accepted": true,
+    "repository": "Wh1tkr/queen-city-21",
+    "remote_observations_completed_at_utc": "2026-12-15 02:37:51 UTC",
+    "remote_snapshot": {
+      "path": "production-github-snapshot.json",
+      "sha256": "71bdd5300b64d40ea904b4d564013e6f77eda0d14679f74215fd40cd4fcc06b1"
+    },
+    "release": {
+      "commit": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+      "tree": "71e3eb1c82979fe988e010611ac09ba560d774ae",
+      "parent": "5343649f2063f316e6dcbddc533f427b8742d833",
+      "parent_tree": "1e3df87cfc575dd16f4c183c718e8219c6028fee",
+      "file_count": 197,
+      "prior_file_count": 195
+    },
+    "accepted_source": {
+      "commit": "fe0137452c1fd5872ef4beb15221dd762d986cbc",
+      "merge": "38913600e2b04ce5d167b78b7d7912d68a63b90d",
+      "tree": "e1244728101dd2b8ec5df6fcf934ef68ae4c3d3c",
+      "acceptance_blob": "5823cf42451fbcb12ffd40193d9133d32d402ce5",
+      "acceptance_sha256": "9a4a43236af7a94c6a36c892022f9524031a59f87d4bc58ca821cd276082adbd",
+      "tested_refinement": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+      "final_build": "3a42cdf6afc2"
+    },
+    "preservation": {
+      "overlaid_paths": 14,
+      "runtime_asset_overlay_paths": 12,
+      "added": [
+        "img/worlds/casino-exterior-v2.provenance.json",
+        "img/worlds/casino-exterior-v2.webp"
+      ],
+      "modified": [
+        "PROJECT_STATUS.md",
+        "casino-room.js",
+        "docs/WORK_LOG.md",
+        "img/worlds/abyss-preview.webp",
+        "img/worlds/casino-preview.webp",
+        "img/worlds/christmas-preview.webp",
+        "img/worlds/grove-preview.webp",
+        "img/worlds/orbital-preview.webp",
+        "img/worlds/volcanic-preview.webp",
+        "index.html",
+        "sw.js",
+        "table-scene.js"
+      ],
+      "removed": [],
+      "preserved_entries": 183,
+      "preserved": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82c554406d2e1163543ab2b0014b03587e7c98ac"
+        },
+        {
+          "path": ".nojekyll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "59356a4e0eae4cad32fd0a4e408d3df7e159fc66"
+        },
+        {
+          "path": "art/cards-unused/10C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ad8443966fb7d1bbed11e135f1fdc97e6191207e"
+        },
+        {
+          "path": "art/cards-unused/10D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "621f787a9605e631f7229beaf145a33a2b75d13e"
+        },
+        {
+          "path": "art/cards-unused/10H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "36dad07ab51983d877d767281b7526203fc6082a"
+        },
+        {
+          "path": "art/cards-unused/10S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb9722939cc346306101d9f37f58b43afd5fc821"
+        },
+        {
+          "path": "art/cards-unused/2C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7e84939d2c1ffd61807981b13ff9a7774eedec3d"
+        },
+        {
+          "path": "art/cards-unused/2D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ce175f8bcb3c5f95f4536215239fa9eea55977e"
+        },
+        {
+          "path": "art/cards-unused/2H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2a1ee0663190bd364b4ce5763374d50ed094f5fe"
+        },
+        {
+          "path": "art/cards-unused/2S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8fb9cbc457e799eca49b9b6ef1bef67a2b26f363"
+        },
+        {
+          "path": "art/cards-unused/3C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac19e82ae3391e31be62ec958ad7be195222fa4f"
+        },
+        {
+          "path": "art/cards-unused/3D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1fda4c82ba47d6896710dab8a0386ac77f16a931"
+        },
+        {
+          "path": "art/cards-unused/3H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "97c498134bf6d1a8a7e48f4311ece837a660fcb1"
+        },
+        {
+          "path": "art/cards-unused/3S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1c78c751fd7a99d0df11a714b3e8dcf36633532c"
+        },
+        {
+          "path": "art/cards-unused/4C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8e607d623364b92f2c0933e0957dfb7b195daf05"
+        },
+        {
+          "path": "art/cards-unused/4D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17da9c6fac51f51f4efd25806110c7bc98d660b6"
+        },
+        {
+          "path": "art/cards-unused/4H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2ff1da0ad02cbe95ecc929f16b38bc9eba092fb1"
+        },
+        {
+          "path": "art/cards-unused/4S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d7187955db5213c426476551895656fa2b7b1dd"
+        },
+        {
+          "path": "art/cards-unused/5C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f85d6aff154ddd732c6205d9ab3f266f6199cea5"
+        },
+        {
+          "path": "art/cards-unused/5D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b439510479f207b563f66a2476b9deedf8620ef6"
+        },
+        {
+          "path": "art/cards-unused/5H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fba1ade72dc9023d8efa55e060966b77b3be10fd"
+        },
+        {
+          "path": "art/cards-unused/5S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29bddb5d9421ea779632862e925ba0361b5a373f"
+        },
+        {
+          "path": "art/cards-unused/6C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f29cef5fc51ad22b9b749c38dcacc0ca39315f74"
+        },
+        {
+          "path": "art/cards-unused/6D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52ba2dbcaf13d0b96c8cca33ba58db8dcc89f95a"
+        },
+        {
+          "path": "art/cards-unused/6H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9a08ee4ed86c02951f540ef5036788067528fb8d"
+        },
+        {
+          "path": "art/cards-unused/6S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6651eb21704b36c81baa3d7aeacdda1b3bc68626"
+        },
+        {
+          "path": "art/cards-unused/7C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc137a5c59e1473d50f52f40234c40eeaa67eedb"
+        },
+        {
+          "path": "art/cards-unused/7D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5dc989ef653bd5f158238dedf4a0decf2de5c41"
+        },
+        {
+          "path": "art/cards-unused/7H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2fb5400b59ba546eb31b3fe1c97c70a1fa5f891"
+        },
+        {
+          "path": "art/cards-unused/7S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "63aed97704f65090c59d00f2603c9b38748e3e2b"
+        },
+        {
+          "path": "art/cards-unused/8C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "361b01a7b87f2c6aca1eaa6541e94073c2f9c2c4"
+        },
+        {
+          "path": "art/cards-unused/8D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eef8e8809d422703359b0d7cf6b66e4c83b75743"
+        },
+        {
+          "path": "art/cards-unused/8H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c0b971819ea0b349761dc409a5a7bad5f3f789e5"
+        },
+        {
+          "path": "art/cards-unused/8S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "581a7bf41e06b0ffa6a50d60627495c139400c35"
+        },
+        {
+          "path": "art/cards-unused/9C.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "99e7045440772c658833cb64f1eeba37fccfd255"
+        },
+        {
+          "path": "art/cards-unused/9D.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "21ef2f627c38bdf9aa7e2150a1e1054eb16c8914"
+        },
+        {
+          "path": "art/cards-unused/9H.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91bf8f615ae404637b10775f764796fa33e71b1a"
+        },
+        {
+          "path": "art/cards-unused/9S.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "463f102886ee46ecadc380b74c3a1b7130a84043"
+        },
+        {
+          "path": "art/cards-unused/AC.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "626636b7633a917f2e4b75da11ace0334e828cea"
+        },
+        {
+          "path": "art/cards-unused/AD.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8bed76109ed9238e54de14dfff0bed765721c6e2"
+        },
+        {
+          "path": "art/cards-unused/AH.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "90679725ef61334e7945dafe5a12e4828529f61a"
+        },
+        {
+          "path": "art/cards-unused/AS.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42f01beef565acb917e36be9210e30e713f36b82"
+        },
+        {
+          "path": "art/cards-unused/JC.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a05e157a2020256bc744f5aa4b155f2b576af679"
+        },
+        {
+          "path": "art/cards-unused/JD.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "034384f604bfcec2c97a05421dd91914b1afeaa8"
+        },
+        {
+          "path": "art/cards-unused/JH.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f14e1605fa5b879ac3c0a70dcb01b2476d2c6942"
+        },
+        {
+          "path": "art/cards-unused/JS.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dcc51eb009abba46b70fe0ebd29e228c9448a6e6"
+        },
+        {
+          "path": "art/cards-unused/KC.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1e2ec737f9c091e3c04c6d3bab7383c028a36c90"
+        },
+        {
+          "path": "art/cards-unused/KD.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ccf8fa24950e12dff594b3d8b654093ec487f4c5"
+        },
+        {
+          "path": "art/cards-unused/KH.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a50d30b570a2badd7cdc8cd4ca773d6e4206459a"
+        },
+        {
+          "path": "art/cards-unused/KS.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9771867cae640b3ce6d3cc6e6d84c89816350451"
+        },
+        {
+          "path": "art/cards-unused/QC.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8fa5283d5ff6ef97439f14dc4c3a18d37ee1d09"
+        },
+        {
+          "path": "art/cards-unused/QD.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de0aa834d79917ff85c579455d3b81f23ae76df7"
+        },
+        {
+          "path": "art/cards-unused/QH.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9de3b7168eacd94ec4a20974b93bded0b8a2d8c"
+        },
+        {
+          "path": "art/cards-unused/QS.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d117b30b519578bf71f35f27ca1e10efffeed8d6"
+        },
+        {
+          "path": "art/cards-unused/back-black.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0e88897a9ce793261af2c222d2fbec4100c205ba"
+        },
+        {
+          "path": "art/cards-unused/back-blue.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fbcc0ff16389a5b1dddd66a969d21be7defcd0b4"
+        },
+        {
+          "path": "art/cards-unused/back-green.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4e7cee071b1a17828460730bdf0c0172a6769118"
+        },
+        {
+          "path": "art/cards-unused/back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f66f8503a9cb3d285beeb7224a1bd22c42ea56b"
+        },
+        {
+          "path": "art/cards-unused/queen-city-back.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d9fc691b8764b85b165d505d663ea32983783601"
+        },
+        {
+          "path": "cards/court-engraving.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d33ace7306668d478b29079ddda4b4479f756aef"
+        },
+        {
+          "path": "cards/gold-back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64566de0bc1eecb8b98ce43e23fe49c632034b22"
+        },
+        {
+          "path": "cards/linen-back-black.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1e39885835019e0533de244a46f6aaf405c8c6d7"
+        },
+        {
+          "path": "cards/linen-back-blue.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33de53d60a13dfe9f5a7081fa02b0922c4533130"
+        },
+        {
+          "path": "cards/linen-back-bridge.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "290cf459b6046145f7aa678752faa4346fc1083f"
+        },
+        {
+          "path": "cards/linen-back-classic.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "61185311327a45605aa26f5b05269fa5cb0d378b"
+        },
+        {
+          "path": "cards/linen-back-green.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d42173f5acae2744a4d0217777c179b0ab1a171c"
+        },
+        {
+          "path": "cards/linen-stock.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ffd223154d1a27315db0254abc0e4f55672ba50f"
+        },
+        {
+          "path": "cards/modern-back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3b726dedab69018e3abffce68801e79ca423f9cf"
+        },
+        {
+          "path": "cards/worn-back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52d3acbb0992a5a842fc60177b683cad81e11c6d"
+        },
+        {
+          "path": "cards/worn-face.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "543f0d6754f48059f4a490a19a4bd1554c1d08e2"
+        },
+        {
+          "path": "chip-art.js",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88484d3a3ac1733f374a2c4fc7cec0a366745e74"
+        },
+        {
+          "path": "favicon-32.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7b01e8550e19ff9ef6ba2c0a892fe1a2d6d45c6d"
+        },
+        {
+          "path": "fonts/Cinzel-OFL.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "afdfd1412be934fe7cc40a5a2c5e06e354c44dcf"
+        },
+        {
+          "path": "fonts/Inter-OFL.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "21f6aff961064c2e429f570995e446bcdd555422"
+        },
+        {
+          "path": "fonts/cinzel-latin.woff2",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ae41e54db229abcb0b7734a9804dbabe800a0cbe"
+        },
+        {
+          "path": "fonts/inter-latin.woff2",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91dc3e8529921cabc74fb1dacf5253260b9c8cca"
+        },
+        {
+          "path": "icon-180.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "db193954e4af1c4f99f7bd09cd8fa41949908ba6"
+        },
+        {
+          "path": "icon-192.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fbacce11d5bdcdc2ce12d84dd03c02c62c04e403"
+        },
+        {
+          "path": "icon-512.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e3636888f1b76bd90235c98d6a99f789b40e800"
+        },
+        {
+          "path": "icon-maskable-512.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8b4bc0d8fba961aa5c85c9ac9a311e8fd512c6d0"
+        },
+        {
+          "path": "img/badge.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6cb8a5f30e7460385a63f4460a565e031ca91b23"
+        },
+        {
+          "path": "img/baize.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3b5d130478fe30a2a85ddbc6c24ec2f46f380867"
+        },
+        {
+          "path": "img/btn-double.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f259275e645fdb33c8fa99b4b0d07ad496a270b7"
+        },
+        {
+          "path": "img/btn-hint.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bdd07d18c0254704825c07cea8d1f17ab22d232a"
+        },
+        {
+          "path": "img/btn-hit.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "519b69cc0ef3d2f62570d7b383ae6053a0ad8a86"
+        },
+        {
+          "path": "img/btn-split.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "039e3209fea78aec7067871f8b3f10d23b6f680e"
+        },
+        {
+          "path": "img/btn-stand.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b88cbc89fe3308aa66a40914bd1bc8c90931ec35"
+        },
+        {
+          "path": "img/c1.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cb27a91317a3580321e3b829cc0ecc1bd3eb20b2"
+        },
+        {
+          "path": "img/c100.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d1083dff2cdd8defc9c226f0cb5294fb1189f95"
+        },
+        {
+          "path": "img/c1000.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b9d2bed59f5acecd61c74ff9edfaa4bafbe717c2"
+        },
+        {
+          "path": "img/c25.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "16f458bdd54c2b271a7fb6897b4767a325d3a315"
+        },
+        {
+          "path": "img/c5.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dd5944e4d3dad786374d7855220b76d0aca1d4be"
+        },
+        {
+          "path": "img/c500.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3e5bbf21c3a347588fa021f02748772f5113692b"
+        },
+        {
+          "path": "img/casino-environment.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3d622af06e03cbcfbf6f69c1f415fc27b468ed55"
+        },
+        {
+          "path": "img/chip-inlays.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ba930824241c43150174b12cad7a86ef88a702f7"
+        },
+        {
+          "path": "img/christmas-environment.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33be08e4392efb183d0f4d4ac894a98a2972e739"
+        },
+        {
+          "path": "img/christmas-evergreen.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ee7eaa3ab187e0f9d7d63a98f929abe7dcebfaf"
+        },
+        {
+          "path": "img/christmas-float.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c2464a506880ade6aacd49bdaae969260218bc13"
+        },
+        {
+          "path": "img/christmas-string.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "847cc0fd74413da97ada1593aabf7838f473dd47"
+        },
+        {
+          "path": "img/christmas-tray-sprig.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e83db961e586ae518b604d002796d8d6ea9d7f5a"
+        },
+        {
+          "path": "img/discard.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26fbb5a1e904a5a17f3726381f5bdbc423edb136"
+        },
+        {
+          "path": "img/felt-n.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11ab491487b65aff098e329ea0cb0a3cede7d5fc"
+        },
+        {
+          "path": "img/lobby-riverfront.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0246fdf303eebd3a2e089c70aca0e85b9873a7e3"
+        },
+        {
+          "path": "img/materials/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "78df77fc6a048abf017044fd0eb75ac2b1d2ecae"
+        },
+        {
+          "path": "img/materials/casino-sources.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7fc34901957cf759a58b2282bc27e630afea0360"
+        },
+        {
+          "path": "img/materials/dark_wood_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a8eaf5cb75628ecc49105be3f3e65e45c5fbb4b"
+        },
+        {
+          "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac6ac8de4dffec662b13138b6b0c9f8149641fa1"
+        },
+        {
+          "path": "img/materials/dark_wood_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "31dee09e6e682a7fbdd34928cc4a9edcbc0dbd10"
+        },
+        {
+          "path": "img/materials/marble_01_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7df6f1d2df4fdae7ab2c0491a3af93b37cbfa870"
+        },
+        {
+          "path": "img/materials/marble_01_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a5b674566e0a21825430560a9d2fbface233da07"
+        },
+        {
+          "path": "img/materials/marble_01_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d122b4d803da4cd5a9cfc535a4f3bbe61df2bdbe"
+        },
+        {
+          "path": "img/materials/stone_wall_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "854b40d2620f72cea6e91cc8d89c27cf96353dff"
+        },
+        {
+          "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8d8ed1015a2057f54521f57c67dd0a07ab5d27a"
+        },
+        {
+          "path": "img/materials/stone_wall_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "63def17841250b1fee611b30470c7dba4459faba"
+        },
+        {
+          "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a895c398777b0433f5889bd834f432351af986c0"
+        },
+        {
+          "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6245b6fe5d2dd5b752e829a207e178527f1e2e33"
+        },
+        {
+          "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "691d143ffeca1ed89682caade767da2b3ed28383"
+        },
+        {
+          "path": "img/rack.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4c7dd85c48d0ea23ee8bec917fa58c061ce6dab8"
+        },
+        {
+          "path": "img/shoe.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5d31ceb38439e781f1528fdb629bf2a40a0be9a1"
+        },
+        {
+          "path": "img/studio-scenes.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4c5aba041b91c8dc0d8b2ed4c64821fff63fbeba"
+        },
+        {
+          "path": "img/tray-champagne-fir.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "96b56c48282da5c0a8859cdb0b13a707dea0faac"
+        },
+        {
+          "path": "img/tray-velvet-fir.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3aab20f964d0d146c11afb87d035bbb69659d9f8"
+        },
+        {
+          "path": "img/walnut-keys.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d61cfa799f5aa8869f1d9bc181c578e73b76ea88"
+        },
+        {
+          "path": "img/wood-n.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89df32bfe22c4d0ae777187733f1c9fb8d7c8ba2"
+        },
+        {
+          "path": "img/world-environments.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "54ad6c1f31eba34ef58a3d60f0a0eb7a4b10e80e"
+        },
+        {
+          "path": "img/worlds/abyss.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5d8dac3aa3cf25180860643e26c0f1f022e98142"
+        },
+        {
+          "path": "img/worlds/casino.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "118822e58fc384d2d8c73e64d32412a4da5d4e7f"
+        },
+        {
+          "path": "img/worlds/christmas.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d08d920b7bf20efaa7396e4d389bb4bb75d57d5"
+        },
+        {
+          "path": "img/worlds/grove.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5d61832081a7e8eaef89f4a612c77ac059bd0da6"
+        },
+        {
+          "path": "img/worlds/orbital.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3034749ac3c69d72d55750d5e504fb7355d857ce"
+        },
+        {
+          "path": "img/worlds/volcanic.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "487bb17075f80e09c1c1a2d336ce3aac65189e8b"
+        },
+        {
+          "path": "manifest.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "80c5d5864857589c4ed9af92e6b4e547aa37d2e3"
+        },
+        {
+          "path": "og.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cde83aa3ec541d44bd725adc0db74590ba95017"
+        },
+        {
+          "path": "session-guard.js",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dca3439bd605ac9ad15cf4cf8e4b8e4e20930b98"
+        },
+        {
+          "path": "snd/collide1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3efcf7e4ad7e2438e0a6852c6aaa0822fa8f48ae"
+        },
+        {
+          "path": "snd/collide2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9261dad44b75dd4a646f0f29563409ec9313e326"
+        },
+        {
+          "path": "snd/collide3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "984aa0c21d591d569c8fd4cd5e0bc6da28ec47e8"
+        },
+        {
+          "path": "snd/collide4.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3967458a63883b4ea485bd5f71d9416a8fa9e0ab"
+        },
+        {
+          "path": "snd/handle1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "48e144d3d0781465f09b821290b52f130c6f0396"
+        },
+        {
+          "path": "snd/handle2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4200578a06a006ac0ea09f516731fbbb9cd0a5c2"
+        },
+        {
+          "path": "snd/handle3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06d6f0284837697563115297e4235c314235ddf7"
+        },
+        {
+          "path": "snd/handle4.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88b2112c62ce821aea41ad163679c7005d219fde"
+        },
+        {
+          "path": "snd/handle5.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5c7486166cea59990aa53633d5eef591844f3e91"
+        },
+        {
+          "path": "snd/handle6.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc4de497bd15aaa74f8d3810c7c5b13d3d4d697a"
+        },
+        {
+          "path": "snd/lay1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38a6eb77d97f3003e40f3256009799a8a154374f"
+        },
+        {
+          "path": "snd/lay2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e013a7a24b4568b7eaf0400f4a08e6c045610e98"
+        },
+        {
+          "path": "snd/lay3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "90e3ac8ff61714de0c9d24ef48462127d394611d"
+        },
+        {
+          "path": "snd/place1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11291d98e778625f8f85da678f635340d47c9950"
+        },
+        {
+          "path": "snd/place2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6322dad11a46dfebd7ed85ac111ca58990aeefa1"
+        },
+        {
+          "path": "snd/place3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "70ae795653ffd49a9f5f1de75c521448edd9b311"
+        },
+        {
+          "path": "snd/place4.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "12102b7f5a83ed3f0b516bb063f5c5168d5d12dc"
+        },
+        {
+          "path": "snd/shove1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6b2acf20ea4876bca74938ab96f14bfc2ffba3d8"
+        },
+        {
+          "path": "snd/shove2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82bd8cc0a0e0156530a02ec63b659fa8bd1ef757"
+        },
+        {
+          "path": "snd/shove3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64695967bcfdd2b06da6cae48541d1092c51fbb0"
+        },
+        {
+          "path": "snd/shove4.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9106ee2a052a707d5f6867b331feb23383da462"
+        },
+        {
+          "path": "snd/shuffle.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "20d9c516d5cc8727ea4855442d58c20c609f72a1"
+        },
+        {
+          "path": "snd/slide1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17a74e3e650940c6153d9525c50c7456cd6adb20"
+        },
+        {
+          "path": "snd/slide2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "324b26497911dcee2beb3de17d08e9cc5995696b"
+        },
+        {
+          "path": "snd/slide3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c15caee41df9f6c4250fbb54c16a4c928025bbb3"
+        },
+        {
+          "path": "snd/slide4.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eae08f581e6642d88142a37295d26a7d3aee6076"
+        },
+        {
+          "path": "snd/slide5.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac4870630482b1140102f8c4a7b1ed1c510c1df4"
+        },
+        {
+          "path": "snd/slide6.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "741c92d3f99c0c6e1ca8e6ab6b6f56095f1dbb5c"
+        },
+        {
+          "path": "snd/slide7.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7b7b500737b80bee3394cb37bec42d139ad11507"
+        },
+        {
+          "path": "snd/slide8.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "199ffcca63a2889afeb3e7c531616ab9bddbcb13"
+        },
+        {
+          "path": "snd/stack1.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a3356e34329e4dacafe84323363a5e5084cee938"
+        },
+        {
+          "path": "snd/stack2.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a0affb14bba8a2445225a0b0844afe0eeb8de939"
+        },
+        {
+          "path": "snd/stack3.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d1d1315c0f494381f9546f38b005bbab6e7b113"
+        },
+        {
+          "path": "snd/stack4.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a44c4c1a29a47238a55a590eb9e13c6f0b1950ff"
+        },
+        {
+          "path": "snd/stack5.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bca23932452437a533e1efe493ef62870697c7eb"
+        },
+        {
+          "path": "snd/stack6.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b07c400c2ff43c52fed365abec66f75bc899930b"
+        },
+        {
+          "path": "snd/table-ambience.mp3",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6af949d94b2a7f91d458069888cb345d3d9ff523"
+        },
+        {
+          "path": "table-2d.css",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "83e3899489054e57c872ad1889eb9b0045b58a76"
+        },
+        {
+          "path": "table-scene.css",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "83897c166ef313dd940467d14f5cae1afe59d67f"
+        },
+        {
+          "path": "tests/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "adfe4a717a808944056e97bec9077f087572f2ac"
+        },
+        {
+          "path": "tests/test_ios_bridge.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "596e31b313ce07fa1b15c5146cbed9033e4d651f"
+        },
+        {
+          "path": "tests/test_now_playing.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "51b7084c13b00ffc0d0469b9ce0ec2f8d0580a19"
+        },
+        {
+          "path": "tests/test_round_collection.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ccb65080d47ce3fdc20620108acbdd69305abd6f"
+        },
+        {
+          "path": "tests/test_sound.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2a94a36e271317a84082dca41f5200a7d1281deb"
+        },
+        {
+          "path": "tests/test_table.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce249064355cb74276f10148fdbd2ab119ef5d44"
+        },
+        {
+          "path": "tests/test_viewport.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "769eeae2f7512e35e52b6ff8aaa30a1f2d06f9a7"
+        },
+        {
+          "path": "vendor/three-LICENSE.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d33709fbf00f10b928bae20baf72a5c6da92d03a"
+        },
+        {
+          "path": "vendor/three.module.min.js",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "282d1087068fab752a7e59b65aaa61c8b0a4be8c"
+        }
+      ],
+      "overlay_entries": [
+        {
+          "path": "PROJECT_STATUS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d828251415b77360c8306d565c90c611cbc68b0"
+        },
+        {
+          "path": "casino-room.js",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e3b8b82bb461755fdb5726185e5207955f65d07c"
+        },
+        {
+          "path": "docs/WORK_LOG.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "affc1cbc990e0322b7b6ccb966b864e0df7b105e"
+        },
+        {
+          "path": "img/worlds/abyss-preview.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fed32f6e71e44314a9e50d3050a4b51d5f26c573"
+        },
+        {
+          "path": "img/worlds/casino-exterior-v2.provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7494aa1d0d6922a067b9127eb58e0dcb88ecd1f2"
+        },
+        {
+          "path": "img/worlds/casino-exterior-v2.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a6379e909677254b6c802c99ae2d8ab1b1852ab7"
+        },
+        {
+          "path": "img/worlds/casino-preview.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "261813c2fd73b3c6e918365d005beb30bf9e2535"
+        },
+        {
+          "path": "img/worlds/christmas-preview.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d0238a79fd645ff1341210b74058514da52f477"
+        },
+        {
+          "path": "img/worlds/grove-preview.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1a8b266d4cf04b75a6ffce3f1230286d2a45412e"
+        },
+        {
+          "path": "img/worlds/orbital-preview.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2685fecf494d7f5db1778bef4eb9f7f9161d8dc2"
+        },
+        {
+          "path": "img/worlds/volcanic-preview.webp",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bbe3d455bea287af46e03d1cd282908e587ab8ad"
+        },
+        {
+          "path": "index.html",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9178a701e0c3c691bf0b718687772f64077b7562"
+        },
+        {
+          "path": "sw.js",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f559f7b6d6d11e6c63c8373cb5cfba493f170aec"
+        },
+        {
+          "path": "table-scene.js",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bf6d1c416dcc4f572b00bad59563e544413f507e"
+        }
+      ]
+    },
+    "runtime_asset_overlay_equals_accepted_source": [
+      "casino-room.js",
+      "img/worlds/abyss-preview.webp",
+      "img/worlds/casino-exterior-v2.provenance.json",
+      "img/worlds/casino-exterior-v2.webp",
+      "img/worlds/casino-preview.webp",
+      "img/worlds/christmas-preview.webp",
+      "img/worlds/grove-preview.webp",
+      "img/worlds/orbital-preview.webp",
+      "img/worlds/volcanic-preview.webp",
+      "index.html",
+      "sw.js",
+      "table-scene.js"
+    ],
+    "final_page_sha256": "de989cc2f0f771250f569e3598dc33359bfb1c41acd70d5ae98efcffe9d0f354",
+    "renderer_sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+    "captured_dependencies": {
+      "verified_source_file_records": 125,
+      "unchanged_unique_runtime_paths": 60,
+      "unchanged": [
+        {
+          "path": "cards/court-engraving.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d33ace7306668d478b29079ddda4b4479f756aef",
+          "sha256": "ead03be4b6eb1424cbff4942ee728d20abf2b9e78caa398fed394ae7114bedea",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/gold-back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "64566de0bc1eecb8b98ce43e23fe49c632034b22",
+          "sha256": "8e5dfe3091e32a6af7358c639a28f143fb495f0d3d3a324765a2f42855182d3a",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/linen-back-black.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1e39885835019e0533de244a46f6aaf405c8c6d7",
+          "sha256": "fb6af6024fe4bb171de69a1dcc60dd30868fea24c230346e8f6c5e987bd4a3ba",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/linen-back-blue.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "33de53d60a13dfe9f5a7081fa02b0922c4533130",
+          "sha256": "098a9202109045292e3c9bd5ad55e7c848cb5452abf461d270fc2b9607f577d2",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/linen-back-bridge.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "290cf459b6046145f7aa678752faa4346fc1083f",
+          "sha256": "9822779e60ffc47e699006b89b99e0ee60f99722d566b55f975cd74542cebf25",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/linen-back-classic.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "61185311327a45605aa26f5b05269fa5cb0d378b",
+          "sha256": "0f44b6546e995f28ae501277ae58830073f2ddd3d2e0bf12e764dc21587acfb6",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/linen-back-green.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d42173f5acae2744a4d0217777c179b0ab1a171c",
+          "sha256": "97cea3ac9b7bb4ad2a50088d0e1870df5bd75c179a47be89a1f43e7a2f581d2b",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/linen-stock.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ffd223154d1a27315db0254abc0e4f55672ba50f",
+          "sha256": "8fb0cab65dcacd77b8e70f7672db34a7cdd6ec21d67a0751b284846f85a778e4",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/modern-back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3b726dedab69018e3abffce68801e79ca423f9cf",
+          "sha256": "06fdd867eefb245cd890d6594c74a628222230806de058ea4b1524992b2a52c9",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/worn-back.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "52d3acbb0992a5a842fc60177b683cad81e11c6d",
+          "sha256": "a4adfebd2f708382fbfd1bbc5f9f5f9fa6287d3996d365a10c5e91b50a6eb938",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "cards/worn-face.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "543f0d6754f48059f4a490a19a4bd1554c1d08e2",
+          "sha256": "52d08e2964a7e7f1672068f022c724c185f352424a76438efb50b0ae316d2814",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "casino-room.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e3b8b82bb461755fdb5726185e5207955f65d07c",
+          "sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "chip-art.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "88484d3a3ac1733f374a2c4fc7cec0a366745e74",
+          "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "fonts/cinzel-latin.woff2",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ae41e54db229abcb0b7734a9804dbabe800a0cbe",
+          "sha256": "ef95296c778719c3d658a8284d65078100450948851b9114485ada01d9d3d3f8",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "fonts/inter-latin.woff2",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "91dc3e8529921cabc74fb1dacf5253260b9c8cca",
+          "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/baize.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3b5d130478fe30a2a85ddbc6c24ec2f46f380867",
+          "sha256": "34470baf3c4cfdd30123fd7a1f672e097e9812c295c2055b5ff45197bf6e41ee",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/chip-inlays.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ba930824241c43150174b12cad7a86ef88a702f7",
+          "sha256": "5198f5b3fed889dd072ba23f5fe67ab3285ee57f9399610d3a8598db94a1db43",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/discard.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "26fbb5a1e904a5a17f3726381f5bdbc423edb136",
+          "sha256": "cbb6921b76331bbf45a081fcf46afd48e4b9954bdbc397a5be7558db53a5606f",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/lobby-riverfront.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0246fdf303eebd3a2e089c70aca0e85b9873a7e3",
+          "sha256": "d1ca511ae34b7757dea5fdc5c8a244a5513e0494f4221aa44159fbec11a5879a",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/casino-sources.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7fc34901957cf759a58b2282bc27e630afea0360",
+          "sha256": "f2545896fe6ffb3833f596a586e65f48217831cdce40d0d517755e857d1c82fb",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/dark_wood_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6a8eaf5cb75628ecc49105be3f3e65e45c5fbb4b",
+          "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ac6ac8de4dffec662b13138b6b0c9f8149641fa1",
+          "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/dark_wood_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "31dee09e6e682a7fbdd34928cc4a9edcbc0dbd10",
+          "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/marble_01_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7df6f1d2df4fdae7ab2c0491a3af93b37cbfa870",
+          "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/marble_01_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a5b674566e0a21825430560a9d2fbface233da07",
+          "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/marble_01_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d122b4d803da4cd5a9cfc535a4f3bbe61df2bdbe",
+          "sha256": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/stone_wall_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "854b40d2620f72cea6e91cc8d89c27cf96353dff",
+          "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a8d8ed1015a2057f54521f57c67dd0a07ab5d27a",
+          "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/stone_wall_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "63def17841250b1fee611b30470c7dba4459faba",
+          "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a895c398777b0433f5889bd834f432351af986c0",
+          "sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6245b6fe5d2dd5b752e829a207e178527f1e2e33",
+          "sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "691d143ffeca1ed89682caade767da2b3ed28383",
+          "sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/rack.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4c7dd85c48d0ea23ee8bec917fa58c061ce6dab8",
+          "sha256": "c807ee7f4a957562bbdf6c9f1625f1a81a274a278cb2f320f372aca8fcaa4dcb",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/shoe.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5d31ceb38439e781f1528fdb629bf2a40a0be9a1",
+          "sha256": "1e3dbad36b816e411a816fd72ecb7537d31efc9aa5d006b00d5408388fc9c71c",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/studio-scenes.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4c5aba041b91c8dc0d8b2ed4c64821fff63fbeba",
+          "sha256": "42e82c368d12e1234b3bef65a6b2ebc7ca46f5707a1633e15f14273a13bcebf8",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/walnut-keys.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d61cfa799f5aa8869f1d9bc181c578e73b76ea88",
+          "sha256": "cc074c417efc05da092b8832c9144382a1f53ebd60cec94a862d9eac1b1324db",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/wood-n.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "89df32bfe22c4d0ae777187733f1c9fb8d7c8ba2",
+          "sha256": "9185a91ebb24899c405ee315b8e8f95d025cb5a343fa5641219f76b66c9deebf",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/abyss.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5d8dac3aa3cf25180860643e26c0f1f022e98142",
+          "sha256": "74e7c3d989748a7fe410abdc69e423f6749f6741bdf008507e1c14fde575f7d0",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/casino-exterior-v2.provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7494aa1d0d6922a067b9127eb58e0dcb88ecd1f2",
+          "sha256": "faa1017fbbccce1744c463def58c6cffb39985ecd57e24bfc551cccca5eafdcf",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/casino-exterior-v2.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a6379e909677254b6c802c99ae2d8ab1b1852ab7",
+          "sha256": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/casino.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "118822e58fc384d2d8c73e64d32412a4da5d4e7f",
+          "sha256": "3b70956f12e4a62fcd007aa514476822c0bd1ebbd48a8d9f6cebaa95f149b412",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/christmas.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6d08d920b7bf20efaa7396e4d389bb4bb75d57d5",
+          "sha256": "18330f833e671f4fa07c07db8eccc61f9ed7143d4a71c9edeabfe3d68556e0af",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/grove.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5d61832081a7e8eaef89f4a612c77ac059bd0da6",
+          "sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/orbital.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3034749ac3c69d72d55750d5e504fb7355d857ce",
+          "sha256": "06bd2fdc6b815e9e6a7740e17561ccc8dd344745a2b60e627bac422663f186e0",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/worlds/volcanic.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "487bb17075f80e09c1c1a2d336ce3aac65189e8b",
+          "sha256": "8faced65c90a74e0df4dbe9af0cece8958cedfb92355354266541d07dd3b3c6c",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "session-guard.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "dca3439bd605ac9ad15cf4cf8e4b8e4e20930b98",
+          "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "sw.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f559f7b6d6d11e6c63c8373cb5cfba493f170aec",
+          "sha256": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "table-2d.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "83e3899489054e57c872ad1889eb9b0045b58a76",
+          "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "table-scene.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "83897c166ef313dd940467d14f5cae1afe59d67f",
+          "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "vendor/three.module.min.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "282d1087068fab752a7e59b65aaa61c8b0a4be8c",
+          "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "capture_sources": [
+            "94fe5b2545365b2d00f2858612592efa0a475c19",
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/c1.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "cb27a91317a3580321e3b829cc0ecc1bd3eb20b2",
+          "sha256": "0ab88519f4d76dc0ea31d71a78e029c4207f1f82966c32f0c5c40e1c8eeffb63",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/c100.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1d1083dff2cdd8defc9c226f0cb5294fb1189f95",
+          "sha256": "68dd096f75b0db5389f7daf954b8ed41e9ea0a16033b1a8dd4ac7676d6c44fd2",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/c1000.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b9d2bed59f5acecd61c74ff9edfaa4bafbe717c2",
+          "sha256": "249786a89b0f1504cf4790204ed8a3436fdf583ce58c56010df6d158f3fc90ee",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/c25.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "16f458bdd54c2b271a7fb6897b4767a325d3a315",
+          "sha256": "24495f89c5f491e080b4f89a8826e3011564e979ec1b3460eb0e870563b35c5f",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/c5.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "dd5944e4d3dad786374d7855220b76d0aca1d4be",
+          "sha256": "348b600d6b060c186ff623840769b6763f1bb6fc0018832b2e241a6cb685064d",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/c500.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3e5bbf21c3a347588fa021f02748772f5113692b",
+          "sha256": "06f9ea200b57fc916507d4cd4e964bd87ea79e181e6efd7fea67cda1bdfb9e0a",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/christmas-string.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "847cc0fd74413da97ada1593aabf7838f473dd47",
+          "sha256": "a981496016cb0c8b49fd7dd780b9f0544b5cacf4569631bd178d9e6ecd8cf91e",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/tray-champagne-fir.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "96b56c48282da5c0a8859cdb0b13a707dea0faac",
+          "sha256": "d9bd1647876ae587d9faf611b6a16dd252abd8176ed89e0d1d782ac1ecaae226",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "img/tray-velvet-fir.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3aab20f964d0d146c11afb87d035bbb69659d9f8",
+          "sha256": "7cc55e6c9d5fba0d7abc65e9aceaec700bcd5703e70f49cfe948fb83ab325f8e",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        },
+        {
+          "path": "table-scene.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bf6d1c416dcc4f572b00bad59563e544413f507e",
+          "sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+          "capture_sources": [
+            "7a0e1243c74aa56f8f3c93917d894e1daa4f9399"
+          ]
+        }
+      ],
+      "explicit_changes": [
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/abyss-preview.webp",
+          "captured_sha256": "93398fc0d789cd34ac5e1c8041ffda00716facca53fbf47a41a0f43234184c80",
+          "production_blob": "fed32f6e71e44314a9e50d3050a4b51d5f26c573",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/casino-preview.webp",
+          "captured_sha256": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+          "production_blob": "261813c2fd73b3c6e918365d005beb30bf9e2535",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/christmas-preview.webp",
+          "captured_sha256": "38b0567c8cd065b4633c060ae96cec936173f09671923dd0facc2ccd72c498a5",
+          "production_blob": "6d0238a79fd645ff1341210b74058514da52f477",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/grove-preview.webp",
+          "captured_sha256": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2",
+          "production_blob": "1a8b266d4cf04b75a6ffce3f1230286d2a45412e",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/orbital-preview.webp",
+          "captured_sha256": "c3c3796b8586e11e104db13b553811c3bbe0f3dcae1c0be3ff9e6b49784c258a",
+          "production_blob": "2685fecf494d7f5db1778bef4eb9f7f9161d8dc2",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/volcanic-preview.webp",
+          "captured_sha256": "ccb7a1860706093024e4bb517ebe2e7bc04ef30a0f6a69bc0b9792ece9b9e0a1",
+          "production_blob": "bbe3d455bea287af46e03d1cd282908e587ab8ad",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "index.html",
+          "captured_sha256": "a6e0ca7fde6f9f545e0a49803b13de5acd4843f4feeade23e39adf47e584f15e",
+          "production_blob": "9178a701e0c3c691bf0b718687772f64077b7562",
+          "basis": "Generated-marker applicability"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "table-scene.js",
+          "captured_sha256": "578e16a7fbcaadcfdd24d1dd1102f94fc96108b9442364e86446ed8169f9f687",
+          "production_blob": "bf6d1c416dcc4f572b00bad59563e544413f507e",
+          "basis": "Separate nine-comparison Casino source-applicability audit"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/abyss-preview.webp",
+          "captured_sha256": "93398fc0d789cd34ac5e1c8041ffda00716facca53fbf47a41a0f43234184c80",
+          "production_blob": "fed32f6e71e44314a9e50d3050a4b51d5f26c573",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/casino-preview.webp",
+          "captured_sha256": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+          "production_blob": "261813c2fd73b3c6e918365d005beb30bf9e2535",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/christmas-preview.webp",
+          "captured_sha256": "38b0567c8cd065b4633c060ae96cec936173f09671923dd0facc2ccd72c498a5",
+          "production_blob": "6d0238a79fd645ff1341210b74058514da52f477",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/grove-preview.webp",
+          "captured_sha256": "9ff198a1ffa41b0cb6170141360d00173e527e6842e7d71e525e80985e96a4e2",
+          "production_blob": "1a8b266d4cf04b75a6ffce3f1230286d2a45412e",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/orbital-preview.webp",
+          "captured_sha256": "c3c3796b8586e11e104db13b553811c3bbe0f3dcae1c0be3ff9e6b49784c258a",
+          "production_blob": "2685fecf494d7f5db1778bef4eb9f7f9161d8dc2",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/volcanic-preview.webp",
+          "captured_sha256": "ccb7a1860706093024e4bb517ebe2e7bc04ef30a0f6a69bc0b9792ece9b9e0a1",
+          "production_blob": "bbe3d455bea287af46e03d1cd282908e587ab8ad",
+          "basis": "Accepted actual Maker preview import"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "index.html",
+          "captured_sha256": "ab1d934bd4dc81cfb16a8cb9bee1aa8fd94a7399a66ece78521a2408b901149d",
+          "production_blob": "9178a701e0c3c691bf0b718687772f64077b7562",
+          "basis": "Generated-marker applicability"
+        }
+      ],
+      "excluded_source_inventory_documentation": [
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/materials/README.md",
+          "reason": "Captured source inventory metadata, not a runtime dependency"
+        },
+        {
+          "source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+          "path": "img/worlds/README.md",
+          "reason": "Captured source inventory metadata, not a runtime dependency"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/materials/README.md",
+          "reason": "Captured source inventory metadata, not a runtime dependency"
+        },
+        {
+          "source": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+          "path": "img/worlds/README.md",
+          "reason": "Captured source inventory metadata, not a runtime dependency"
+        }
+      ]
+    },
+    "accepted_vs_tested_changed_paths": [
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md",
+      "docs/WORLD_002_ACCEPTANCE.json",
+      "img/worlds/README.md",
+      "img/worlds/abyss-preview.webp",
+      "img/worlds/casino-preview.webp",
+      "img/worlds/christmas-preview.webp",
+      "img/worlds/grove-preview.webp",
+      "img/worlds/orbital-preview.webp",
+      "img/worlds/volcanic-preview.webp",
+      "index.html"
+    ],
+    "checks": [
+      {
+        "name": "Live production ref matches release",
+        "passed": true
+      },
+      {
+        "name": "Live main ref matches accepted merge",
+        "passed": true
+      },
+      {
+        "name": "PR37 merged the accepted source",
+        "passed": true
+      },
+      {
+        "name": "Release parent and tree match expected production overlay",
+        "passed": true
+      },
+      {
+        "name": "All remote trees were complete",
+        "passed": true
+      },
+      {
+        "name": "Merge preserved the entire accepted source tree",
+        "passed": true
+      },
+      {
+        "name": "Accepted source is based on tested refinement",
+        "passed": true
+      },
+      {
+        "name": "Production has 197 files and preserves 183 prior entries",
+        "passed": true
+      },
+      {
+        "name": "Only the intended 14 paths changed",
+        "passed": true
+      },
+      {
+        "name": "Only the two city asset files were added",
+        "passed": true
+      },
+      {
+        "name": "Every overlay blob, type and mode matches release input",
+        "passed": true
+      },
+      {
+        "name": "No existing file type or mode changed",
+        "passed": true
+      },
+      {
+        "name": "All 12 runtime/asset overlay entries equal accepted source and merge",
+        "passed": true
+      },
+      {
+        "name": "Local acceptance bytes equal the actual accepted remote blob",
+        "passed": true
+      },
+      {
+        "name": "Final renderer equals tested refinement and release",
+        "passed": true
+      },
+      {
+        "name": "All six production previews equal accepted capture imports",
+        "passed": true
+      },
+      {
+        "name": "Final page bytes and build match accepted record and release",
+        "passed": true
+      },
+      {
+        "name": "Final page preserves tested behavior except generated markers",
+        "passed": true
+      },
+      {
+        "name": "Other accepted-source differences are documentation only",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/court-engraving.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/court-engraving.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/gold-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/gold-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/linen-back-black.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-black.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/linen-back-blue.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-blue.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/linen-back-bridge.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-bridge.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/linen-back-classic.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-classic.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/linen-back-green.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-green.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/linen-stock.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-stock.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/modern-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/modern-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/worn-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/worn-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 cards/worn-face.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/worn-face.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 casino-room.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production casino-room.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 chip-art.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production chip-art.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 fonts/cinzel-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production fonts/cinzel-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 fonts/inter-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production fonts/inter-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/baize.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/baize.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/chip-inlays.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/chip-inlays.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/discard.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/discard.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/lobby-riverfront.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/lobby-riverfront.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/README.md",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/casino-sources.json",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/casino-sources.json",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/dark_wood_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/dark_wood_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/dark_wood_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/dark_wood_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/dark_wood_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/dark_wood_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/marble_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/marble_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/marble_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/marble_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/marble_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/marble_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/stone_wall_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/stone_wall_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/stone_wall_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/stone_wall_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/stone_wall_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/stone_wall_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/wooden_floor_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/wooden_floor_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/wooden_floor_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/wooden_floor_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/materials/wooden_floor_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/wooden_floor_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/rack.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/rack.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/shoe.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/shoe.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/studio-scenes.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/studio-scenes.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/walnut-keys.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/walnut-keys.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/wood-n.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/wood-n.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/README.md",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/abyss-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/abyss-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/abyss-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/abyss.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/abyss.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/casino-exterior-v2.provenance.json",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino-exterior-v2.provenance.json",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/casino-exterior-v2.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino-exterior-v2.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/casino-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/casino-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/casino.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/christmas-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/christmas-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/christmas-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/christmas.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/christmas.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/grove-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/grove-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/grove-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/grove.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/grove.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/orbital-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/orbital-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/orbital-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/orbital.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/orbital.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/volcanic-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/volcanic-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/volcanic-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 img/worlds/volcanic.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/volcanic.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 index.html",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production index.html",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability index.html",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 session-guard.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production session-guard.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 sw.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production sw.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 table-2d.css",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production table-2d.css",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 table-scene.css",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production table-scene.css",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 table-scene.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production table-scene.js",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability table-scene.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 94fe5b2 vendor/three.module.min.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production vendor/three.module.min.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/court-engraving.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/court-engraving.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/gold-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/gold-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/linen-back-black.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-black.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/linen-back-blue.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-blue.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/linen-back-bridge.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-bridge.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/linen-back-classic.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-classic.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/linen-back-green.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-back-green.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/linen-stock.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/linen-stock.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/modern-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/modern-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/worn-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/worn-back.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 cards/worn-face.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production cards/worn-face.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 casino-room.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production casino-room.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 chip-art.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production chip-art.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 fonts/cinzel-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production fonts/cinzel-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 fonts/inter-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production fonts/inter-latin.woff2",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/baize.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/baize.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/c1.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/c1.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/c100.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/c100.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/c1000.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/c1000.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/c25.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/c25.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/c5.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/c5.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/c500.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/c500.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/chip-inlays.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/chip-inlays.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/christmas-string.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/christmas-string.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/discard.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/discard.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/lobby-riverfront.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/lobby-riverfront.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/README.md",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/casino-sources.json",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/casino-sources.json",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/dark_wood_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/dark_wood_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/dark_wood_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/dark_wood_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/dark_wood_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/dark_wood_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/marble_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/marble_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/marble_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/marble_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/marble_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/marble_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/stone_wall_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/stone_wall_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/stone_wall_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/stone_wall_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/stone_wall_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/stone_wall_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/wooden_floor_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/wooden_floor_01_diff_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/wooden_floor_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/wooden_floor_01_nor_gl_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/materials/wooden_floor_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/materials/wooden_floor_01_rough_1k.jpg",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/rack.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/rack.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/shoe.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/shoe.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/studio-scenes.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/studio-scenes.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/tray-champagne-fir.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/tray-champagne-fir.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/tray-velvet-fir.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/tray-velvet-fir.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/walnut-keys.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/walnut-keys.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/wood-n.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/wood-n.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/README.md",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/abyss-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/abyss-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/abyss-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/abyss.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/abyss.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/casino-exterior-v2.provenance.json",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino-exterior-v2.provenance.json",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/casino-exterior-v2.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino-exterior-v2.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/casino-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/casino-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/casino.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/casino.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/christmas-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/christmas-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/christmas-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/christmas.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/christmas.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/grove-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/grove-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/grove-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/grove.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/grove.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/orbital-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/orbital-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/orbital-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/orbital.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/orbital.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/volcanic-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/volcanic-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability img/worlds/volcanic-preview.webp",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 img/worlds/volcanic.png",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production img/worlds/volcanic.png",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 index.html",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production index.html",
+        "passed": true
+      },
+      {
+        "name": "Captured dependency change has explicit applicability index.html",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 session-guard.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production session-guard.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 sw.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production sw.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 table-2d.css",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production table-2d.css",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 table-scene.css",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production table-scene.css",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 table-scene.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production table-scene.js",
+        "passed": true
+      },
+      {
+        "name": "Captured source hash 7a0e124 vendor/three.module.min.js",
+        "passed": true
+      },
+      {
+        "name": "Captured runtime dependency exists in production vendor/three.module.min.js",
+        "passed": true
+      },
+      {
+        "name": "Casino applicability retains its explicit original capture identity",
+        "passed": true
+      }
+    ],
+    "limits": [
+      "The release status and work log are deliberate publication-checkpoint overlays from release-input.json; they are not claimed byte-identical to the accepted main-branch documentation.",
+      "Casino visual captures retain source 94fe5b2, and refined non-Casino/lifecycle captures retain 7a0e124. Approved final previews and page stamps are explicit changes, not relabeled captures.",
+      "This receipt uses actual GitHub refs, commit metadata and complete recursive trees. It does not duplicate Pages timing, public URL checks or browser verification.",
+      "No repository or remote files were edited."
+    ]
+  },
+  "final_preview_stamp_review": {
+    "reviewer": "/root/chip_3d",
+    "scope": "Independent final preview import, tested-source applicability and read-only build-stamp fixed-point check",
+    "accepted": true,
+    "tested_runtime": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+    "final_build": "3a42cdf6afc2",
+    "index_sha256": "de989cc2f0f771250f569e3598dc33359bfb1c41acd70d5ae98efcffe9d0f354",
+    "renderer_sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+    "input_receipts": [
+      {
+        "path": "final-source-applicability.json",
+        "sha256": "953a13efe482cc582a86152f4466b15a93e9e3f777ad33591ad2ab26b95d7825"
+      },
+      {
+        "path": "final-preview-import.json",
+        "sha256": "a8920817388ae5486ea16f1c983c02ac654e89403ae99183625ea3094215f0d7"
+      }
+    ],
+    "checks": [
+      {
+        "name": "casino: imported preview equals verified capture bytes",
+        "passed": true
+      },
+      {
+        "name": "casino: dimensions, bytes and Git blob match",
+        "passed": true
+      },
+      {
+        "name": "casino: Maker PNG and capture source match",
+        "passed": true
+      },
+      {
+        "name": "casino: accepted visual review matches imported bytes",
+        "passed": true
+      },
+      {
+        "name": "grove: imported preview equals verified capture bytes",
+        "passed": true
+      },
+      {
+        "name": "grove: dimensions, bytes and Git blob match",
+        "passed": true
+      },
+      {
+        "name": "grove: Maker PNG and capture source match",
+        "passed": true
+      },
+      {
+        "name": "grove: accepted visual review matches imported bytes",
+        "passed": true
+      },
+      {
+        "name": "abyss: imported preview equals verified capture bytes",
+        "passed": true
+      },
+      {
+        "name": "abyss: dimensions, bytes and Git blob match",
+        "passed": true
+      },
+      {
+        "name": "abyss: Maker PNG and capture source match",
+        "passed": true
+      },
+      {
+        "name": "abyss: accepted visual review matches imported bytes",
+        "passed": true
+      },
+      {
+        "name": "volcanic: imported preview equals verified capture bytes",
+        "passed": true
+      },
+      {
+        "name": "volcanic: dimensions, bytes and Git blob match",
+        "passed": true
+      },
+      {
+        "name": "volcanic: Maker PNG and capture source match",
+        "passed": true
+      },
+      {
+        "name": "volcanic: accepted visual review matches imported bytes",
+        "passed": true
+      },
+      {
+        "name": "orbital: imported preview equals verified capture bytes",
+        "passed": true
+      },
+      {
+        "name": "orbital: dimensions, bytes and Git blob match",
+        "passed": true
+      },
+      {
+        "name": "orbital: Maker PNG and capture source match",
+        "passed": true
+      },
+      {
+        "name": "orbital: accepted visual review matches imported bytes",
+        "passed": true
+      },
+      {
+        "name": "christmas: imported preview equals verified capture bytes",
+        "passed": true
+      },
+      {
+        "name": "christmas: dimensions, bytes and Git blob match",
+        "passed": true
+      },
+      {
+        "name": "christmas: Maker PNG and capture source match",
+        "passed": true
+      },
+      {
+        "name": "christmas: accepted visual review matches imported bytes",
+        "passed": true
+      },
+      {
+        "name": "Exactly six expected worlds",
+        "passed": true
+      },
+      {
+        "name": "No other tracked runtime path changed",
+        "passed": true
+      },
+      {
+        "name": "No untracked runtime additions",
+        "passed": true
+      },
+      {
+        "name": "Only actual scene fingerprint and BUILD declaration changed",
+        "passed": true
+      },
+      {
+        "name": "Final applicability matches current page",
+        "passed": true
+      },
+      {
+        "name": "Production stamp script unchanged",
+        "passed": true
+      },
+      {
+        "name": "chip-art.js: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "session-guard.js: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "casino-room.js: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "table-scene.js: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "table-scene.css: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "table-2d.css: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "vendor/three.module.min.js: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "sw.js: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/casino.png: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/orbital.png: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/grove.png: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/abyss.png: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/volcanic.png: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/christmas.png: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/worlds/casino-exterior-v2.webp: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/wooden_floor_01_diff_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/wooden_floor_01_nor_gl_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/wooden_floor_01_rough_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/stone_wall_diff_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/stone_wall_nor_gl_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/stone_wall_rough_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/dark_wood_diff_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/dark_wood_nor_gl_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/dark_wood_rough_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/marble_01_diff_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/marble_01_nor_gl_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "img/materials/marble_01_rough_1k.jpg: tested runtime asset byte-identical",
+        "passed": true
+      },
+      {
+        "name": "One production file write redirected to memory",
+        "passed": true
+      },
+      {
+        "name": "Production stamp pass 1 preserves page bytes",
+        "passed": true
+      },
+      {
+        "name": "Production stamp pass 2 preserves page bytes",
+        "passed": true
+      },
+      {
+        "name": "Both computations produce final build",
+        "passed": true
+      },
+      {
+        "name": "Project page untouched by audit",
+        "passed": true
+      }
+    ],
+    "previews": [
+      {
+        "world": "casino",
+        "path": "img/worlds/casino-preview.webp",
+        "sha256": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+        "bytes": 54354,
+        "dimensions": [
+          640,
+          400
+        ],
+        "capture_source_commit": "94fe5b2545365b2d00f2858612592efa0a475c19",
+        "capture_run": 49444275586,
+        "capture_webp": "run-49444275586/world-casino-desktop/casino-preview.webp",
+        "source_png_sha256": "fdc28c1b8b468fe61e284f74548a4aadb8f0292797451f7826b8efa509f82986",
+        "accepted_visual_identity_matches": true
+      },
+      {
+        "world": "grove",
+        "path": "img/worlds/grove-preview.webp",
+        "sha256": "8d42d22c3032fba9cad8689bc757d89e938e3c81037ea8858f6cdabe97023753",
+        "bytes": 48480,
+        "dimensions": [
+          640,
+          400
+        ],
+        "capture_source_commit": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+        "capture_run": 49446281347,
+        "capture_webp": "run-49446281347/world-grove-desktop/grove-preview.webp",
+        "source_png_sha256": "57fa554506747f4956a0ae3d733341844397460d4c6eb49d656bb38b06eab7d9",
+        "accepted_visual_identity_matches": true
+      },
+      {
+        "world": "abyss",
+        "path": "img/worlds/abyss-preview.webp",
+        "sha256": "fecb26c4080eaf818fbd5bf71c1936b423d078fb95c3da38eab0a4c67fe9210c",
+        "bytes": 51094,
+        "dimensions": [
+          640,
+          400
+        ],
+        "capture_source_commit": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+        "capture_run": 49446281347,
+        "capture_webp": "run-49446281347/world-abyss-desktop/abyss-preview.webp",
+        "source_png_sha256": "e9d79df77c2c6a52fea3c951a3e50f9eeeaa6a724c8c987d344e28e37825d0e6",
+        "accepted_visual_identity_matches": true
+      },
+      {
+        "world": "volcanic",
+        "path": "img/worlds/volcanic-preview.webp",
+        "sha256": "cda9d6ea551c575bb75cfe603d3f0712682b8dc48a5d1bc1b639717187418b35",
+        "bytes": 46850,
+        "dimensions": [
+          640,
+          400
+        ],
+        "capture_source_commit": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+        "capture_run": 49446281347,
+        "capture_webp": "run-49446281347/world-volcanic-desktop/volcanic-preview.webp",
+        "source_png_sha256": "56324bf54d16f68910192cca9b6bf81993c8589e3ff746c8beee3e53785cd95e",
+        "accepted_visual_identity_matches": true
+      },
+      {
+        "world": "orbital",
+        "path": "img/worlds/orbital-preview.webp",
+        "sha256": "cf694e3279817502acb3a21fafc975d5ac68f46743abcff1a293c6c894ec670f",
+        "bytes": 39922,
+        "dimensions": [
+          640,
+          400
+        ],
+        "capture_source_commit": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+        "capture_run": 49446281347,
+        "capture_webp": "run-49446281347/world-orbital-desktop/orbital-preview.webp",
+        "source_png_sha256": "d18c452c52f5da77913c31799fdb1b4921b63d42106061012a69cbb89c407564",
+        "accepted_visual_identity_matches": true
+      },
+      {
+        "world": "christmas",
+        "path": "img/worlds/christmas-preview.webp",
+        "sha256": "01619e1a075b995444907d9ab45c641195726d2e0f0270bf6d7d4906f1c3ca43",
+        "bytes": 65384,
+        "dimensions": [
+          640,
+          400
+        ],
+        "capture_source_commit": "7a0e1243c74aa56f8f3c93917d894e1daa4f9399",
+        "capture_run": 49446281347,
+        "capture_webp": "run-49446281347/world-christmas-desktop/christmas-preview.webp",
+        "source_png_sha256": "b4f6de20e9a396be236b6fec0c77431200aae72f46b77073a52ff607b7d0c1b8",
+        "accepted_visual_identity_matches": true
+      }
+    ],
+    "changed_tracked_paths": [
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md",
+      "docs/WORLD_002_ACCEPTANCE.json",
+      "img/worlds/README.md",
+      "img/worlds/abyss-preview.webp",
+      "img/worlds/casino-preview.webp",
+      "img/worlds/christmas-preview.webp",
+      "img/worlds/grove-preview.webp",
+      "img/worlds/orbital-preview.webp",
+      "img/worlds/volcanic-preview.webp",
+      "index.html"
+    ],
+    "additional_documentation_changes": [
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md",
+      "docs/WORLD_002_ACCEPTANCE.json"
+    ],
+    "unchanged_fingerprinted_assets": [
+      {
+        "path": "chip-art.js",
+        "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469"
+      },
+      {
+        "path": "session-guard.js",
+        "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b"
+      },
+      {
+        "path": "casino-room.js",
+        "sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63"
+      },
+      {
+        "path": "table-scene.js",
+        "sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c"
+      },
+      {
+        "path": "table-scene.css",
+        "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2"
+      },
+      {
+        "path": "table-2d.css",
+        "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523"
+      },
+      {
+        "path": "vendor/three.module.min.js",
+        "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+      },
+      {
+        "path": "sw.js",
+        "sha256": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc"
+      },
+      {
+        "path": "img/worlds/casino.png",
+        "sha256": "3b70956f12e4a62fcd007aa514476822c0bd1ebbd48a8d9f6cebaa95f149b412"
+      },
+      {
+        "path": "img/worlds/orbital.png",
+        "sha256": "06bd2fdc6b815e9e6a7740e17561ccc8dd344745a2b60e627bac422663f186e0"
+      },
+      {
+        "path": "img/worlds/grove.png",
+        "sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee"
+      },
+      {
+        "path": "img/worlds/abyss.png",
+        "sha256": "74e7c3d989748a7fe410abdc69e423f6749f6741bdf008507e1c14fde575f7d0"
+      },
+      {
+        "path": "img/worlds/volcanic.png",
+        "sha256": "8faced65c90a74e0df4dbe9af0cece8958cedfb92355354266541d07dd3b3c6c"
+      },
+      {
+        "path": "img/worlds/christmas.png",
+        "sha256": "18330f833e671f4fa07c07db8eccc61f9ed7143d4a71c9edeabfe3d68556e0af"
+      },
+      {
+        "path": "img/worlds/casino-exterior-v2.webp",
+        "sha256": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c"
+      },
+      {
+        "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+        "sha256": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc"
+      },
+      {
+        "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+        "sha256": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a"
+      },
+      {
+        "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+        "sha256": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      {
+        "path": "img/materials/stone_wall_diff_1k.jpg",
+        "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87"
+      },
+      {
+        "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+        "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e"
+      },
+      {
+        "path": "img/materials/stone_wall_rough_1k.jpg",
+        "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd"
+      },
+      {
+        "path": "img/materials/dark_wood_diff_1k.jpg",
+        "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+      },
+      {
+        "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+        "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+      },
+      {
+        "path": "img/materials/dark_wood_rough_1k.jpg",
+        "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+      },
+      {
+        "path": "img/materials/marble_01_diff_1k.jpg",
+        "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"
+      },
+      {
+        "path": "img/materials/marble_01_nor_gl_1k.jpg",
+        "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0"
+      },
+      {
+        "path": "img/materials/marble_01_rough_1k.jpg",
+        "sha256": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5"
+      }
+    ],
+    "stamp_verification": {
+      "script_sha256": "6844773c5f918124eead279288cedd14bd4e8f34a3dd8377df3698fee5801d9e",
+      "method": "Execute the unchanged production stamp AST twice with its sole page.write_bytes call replaced by an in-memory assignment; compare both proposed byte strings to the existing page. No project write occurs.",
+      "outputs": [
+        "Queen City 21 \u00b7 3a42cdf6afc2",
+        "Queen City 21 \u00b7 3a42cdf6afc2"
+      ],
+      "idempotent_fixed_point": true
+    },
+    "limits": [
+      "This verifies the local final package against tested source and accepted captures; it does not claim publication, remote-tree preservation or a live-browser check.",
+      "Casino preview pixels retain capture source 94fe5b2; the other five previews retain capture source 7a0e124.",
+      "Changed previews and generated page markers are explicit byte-identity exceptions; other fingerprinted runtime assets and tracked runtime paths are unchanged.",
+      "No runtime files were edited and no new browser run was started."
+    ]
+  },
+  "verification_scope": "Actual WebGL rendering/state/lifecycle verified in isolated Chromium160/ANGLE/SwiftShader at simulated desktop/phone/tablet viewports. Final public serving verified by exact26-URL HTTP200/byte/build checks; no new live-user wager or preference change was made.",
+  "limits": [
+    "Bounded environment realism improvement; broad/simple terrain, procedural vegetation and soft1774x887 panorama artwork remain.",
+    "Camera captures do not establish every possible angle or physical-device GPU frame rates.",
+    "No new native binary is distributed; existing unrelated broad-suite/session/native follow-ups remain recorded in the project status."
+  ],
+  "documentation_policy": "Final completion receipt/status/log are stored on main. gh-pages retains its explicitly dated publication checkpoint without a receipt-only redeployment.",
+  "next_queued_task": "DESKTOP-001: move hosted-table code out of central playing area; accounts remain last."
+}
