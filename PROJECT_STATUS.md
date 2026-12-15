@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:02:01Z (UTC)\
+**Status snapshot:** 2026-12-15T04:03:52Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
 **Active feature:** CAMERA-001 — full phone look around\
 **Current owner:** ChatGPT\
@@ -18,7 +18,7 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 
 ## CAMERA-001 final camera completion — not yet published
 
-Full phone look-around remains active and publication is already authorized. Public release stays `51bc4e348369bb9de01811eaeeaa8775b416665e` / `3a42cdf6afc2`. The camera supports±88.5676° independent gaze, continuous yaw, balanced phone sensitivity, original Reset projection, retained Done direction and independent Maker. Runtime buildabcba42a5403 is a candidate, not an accepted release.
+Full phone look-around remains active and publication is already authorized. Public release stays `51bc4e348369bb9de01811eaeeaa8775b416665e` / `3a42cdf6afc2`. The camera supports±88.5676° independent gaze, continuous yaw, balanced phone sensitivity, original Reset projection, retained Done direction and independent Maker. Runtime build4d468ac933ca is a candidate, not an accepted release.
 
 Corrected desktop passes345 checks/four reviewed images. The pinned old-source phone control passes378 checks/four negative images and reproduces the original vertical limitation. Grove, Ember and Lodge pass452 checks/ten accepted images. Their captured source, build and harness identities remain distinct; scoped source mapping preserves unaffected evidence.
 
@@ -26,7 +26,7 @@ The e036 Casino phone/tablet jobs hit their600-second process deadlines after291
 
 Three independently initialized bounded scopes now complete exactly the unfinished obligations: phone active-hand tail; tablet pinch/reverse/cancel/recovery followed by native Deal; tablet active-hand tail. They retain the same prepared shoe, native $25 wager, all46 original assertion ASTs, exact driver/oracle/Reset methods, and600/630s limits. Only two missing reset-active-hand images are added. The full original core sequence remains AST-identical after helper expansion. Touch-only scope records vertical coverage as unexercised. See [completion scopes](docs/CAMERA_001_COMPLETION_SCOPES.json) for every obligation and the retained deadline diagnosis.
 
-The expanded Astral/Ocean floors pass299 technical checks and fix both down views, but actual seated images obscure the planet/reef. These successor cases remain visually rejected. A bounded camera-facing floor extension is being refined to preserve the original far-side scenery. Earlier rejected edge and oversized-floor images remain historical evidence. Only those two world cases will rerun after the correction; all other runtime paths are retained.
+The earlier expanded Astral/Ocean floors pass299 technical checks but their seated images obscure the planet/reef; those cases stay rejected. Final candidate **4d468ac933ca** retains the original11.4-radius disk and clips only the added outer floor on the far side, using the existing roomCut normal in a dedicated floor-material shader. Camera/view/input functions are untouched. The36-check bounded proof preserves all sampled near-down corners with minimum1.642824 cut-plane clearance and reopens1599 sampled original seated far-side rays. Geometry, UV scale/phase, texture/material/light/resource counts and RNG are unchanged. The fresh two-world run uses the exact existing harness/thresholds and600s bound. [Cutaway source evidence](docs/CAMERA_001_DECK_CUTAWAY.json) retains the rejected predecessor.
 
 After complete composed camera evidence and accepted two-deck visuals, publish under existing authorization and verify Pages/public bytes. Hosted-code work stays queued; accounts remain last.
 

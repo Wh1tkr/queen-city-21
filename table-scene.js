@@ -1326,6 +1326,22 @@
     }
     const floor=mesh(natural?terrainGeometry(index):index===0?new THREE.BoxGeometry(43,.45,43):new THREE.CylinderGeometry(radius,radius,.45,96),
       material({map:ground,bumpMap:ground,bumpScale:natural?.038:.012,roughness:natural?.97:index===1?.77:.83}),scenery);
+    if(index===1||index===3){
+      // The added floor stays beneath the viewer; the original deck is
+      // complete, and the far-side planet or reef keeps its open view.
+      floor.material.onBeforeCompile=shader=>{
+        shader.uniforms.deckCutNormal={value:roomCut.normal};
+        shader.vertexShader='varying vec2 deckWorldXZ;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`
+          #include <worldpos_vertex>
+          deckWorldXZ=(modelMatrix*vec4(transformed,1.)).xz;
+        `);
+        shader.fragmentShader='uniform vec3 deckCutNormal;\nvarying vec2 deckWorldXZ;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+          #include <clipping_planes_fragment>
+          if(dot(deckWorldXZ,deckWorldXZ)>129.96&&dot(deckWorldXZ,deckCutNormal.xz)>0.)discard;
+        `);
+      };
+      floor.material.customProgramCacheKey=()=> 'viewer-side-deck-v1';
+    }
     if(indoors){
       // This scan's dark roughness values previously made the floor look
       // wet. Preserve its variation inside a satin, rather than mirror, range.
