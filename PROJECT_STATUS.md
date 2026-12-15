@@ -1,30 +1,34 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T01:26:28Z (UTC)\
-**Current public release:** CHIP-002 — build `bf0225ef1ec0`\
-**Active feature:** CHIP-003 — accepted; authorized publication pending\
-**Current owner:** ChatGPT\
-**Active branch:** `codex/wallet-chip-visibility`\
-**Candidate build:** `a95553da47dd`\
+**Status snapshot:** 2026-12-15T01:31:32Z (UTC)\
+**Current public release:** CHIP-003 — published and verified, build `a95553da47dd`\
+**Active feature:** none — wallet chip visibility correction complete\
+**Current owner:** ChatGPT, completed handoff\
+**Review:** [merged PR #36](https://github.com/Wh1tkr/queen-city-21/pull/36)\
 **Accepted runtime:** `f609d6f1971673182fcc425c5818ccf7a4881b5c`\
-**Browser gate:** [run 49436420376](https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376), both jobs succeeded\
-**Main merge / new release:** pending\
-**Current release branch:** `316f6a3d5258fec66dc7cbfdda582ab17644e61e`\
+**Main merge:** `c7130ae2edff0fdfa6de745a07313b5e3d701f92`\
+**Release branch commit:** `5343649f2063f316e6dcbddc533f427b8742d833`\
+**Pages deployment:** [run 49438529714](https://github.com/Wh1tkr/queen-city-21/actions/runs/49438529714), succeeded\
+**Final receipt:** [WALLET_VISIBILITY_DEPLOYMENT.json](docs/WALLET_VISIBILITY_DEPLOYMENT.json)\
 **Acceptance:** [WALLET_VISIBILITY_ACCEPTANCE.json](docs/WALLET_VISIBILITY_ACCEPTANCE.json)
 
-This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states.
+This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CHIP-003 accepted — all six wallet denominations stay visible
+## CHIP-003 complete — the $500 denomination stays visible during play
 
-**Claim/start:** 2026-12-15T01:09:32Z. **Latest update:** 2026-12-15T01:26:28Z. The owner reported a missing $500 wallet chip during active hands. The 3D renderer explicitly removed zero-count denomination controls outside betting. The accepted correction removes that single visibility guard and updates its comment; `index.html` contains only three generated build/dependency markers. Existing position, minimum-one-chip selector art, disabled wash and input guards remain. Inventory, bankroll, rules, wagers, settlement, chip art, materials, geometry and styles are unchanged. README now describes the all-six behavior.
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves build **`a95553da47dd`**. Pages deployment completed successfully at **01:28:58 UTC on 2026-12-15**. At 01:29:42 UTC, all 17 checked public URLs returned HTTP 200 and exactly matched the accepted release bytes: root/index, plain/versioned renderer and chip art, service worker, unchanged layout/session/room files, preview asset and dated status/log. The subsequent live Chrome reload visibly restored House Classic and Settings showed **Queen City 21 · a95553da47dd**. Displayed bankroll remained $1,025, wager $0, five discards and 7.9 decks left. No new wager, round or preference change was made.
 
-Frozen runtime `f609d6f` / build `a95553da47dd` passes the focused actual-3D phone gate at harness/source head `6903a71c235e87faf94c9b98cf137e033d108ab3`. Both workflow jobs succeed: two candidate and two pinned-published-baseline cases, **324 passing checks and 12 individually reviewed full visible PNGs**. Each source uses equal-value synthetic wallets with zero or one $500 chip, native $200 wagering, a prepared loss, a held result and reopened betting. These fixtures reproduce the $7,444.50 remaining bank; they are not recovered user data.
+The confirmed defect was an explicit renderer rule that removed zero-count denominations outside betting. The fix retains all six denomination selectors in their existing positions with their normal disabled shading. Their actual inventory counts and active-hand input guards remain intact. The runtime change is limited to the renderer guard/comment and three generated page markers. Inventory, bankroll, betting, rules, settlement, chip artwork, materials, geometry and styles are unchanged.
 
-Candidate images visibly retain all six denominations during play. The old renderer visibly leaves only the zero-$500 slot empty; its held-$500 control remains present. All four corresponding before/after PNG pairs are byte-identical. Counts and exact cents remain consistent. Every wallet control stays disabled/unpickable during player/done; native taps on the visible $500 preserve the complete game/save. Each round records one $200 loss and one history entry, with no repeated payout or inventory change on Next. No application, console, request or WebGL errors are recorded.
+**Completed acceptance:** [focused run 49436420376](https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376) passes both jobs, all four cases and **324 assertions**, with **12 individually reviewed full visible PNGs**. Corrected zero-$500 and held-$500 wallets show all six denominations before, during and after the hand. The pinned old renderer reproduces exactly the zero-$500 active-hand gap; the held-$500 control remains visible. All four corresponding before/after image pairs are byte-identical. Every runtime, Grove-asset, helper, report, archive and PNG identity is verified.
 
-All archive, report, PNG, 22 runtime-file, two Grove-asset and harness/helper hashes are verified. Actual Chromium160/ANGLE/SwiftShader uses a 390x844/DPR2 phone viewport, the same mounted scene and normal phase paints without a forced redraw after Deal/Stand/Next. Full images cover betting/player/returned betting; held-result visibility/input checks have no separate PNG. This does not certify physical-device frame rates, rerun the amended legacy WebKit method or the unrelated broad/native suites. Earlier broad CI/native limits remain separately recorded.
+Both sources use isolated synthetic wallets at $7,644.50 and two native $100 taps, reproducing a $200 wager/$7,444.50 bank. Every wallet control remains disabled and unpickable during player/done. Native taps on visible $500 controls preserve complete game/save state. Each prepared round settles exactly one $200 loss and one history entry; returning to betting does not repay or change inventory. No application, console, request or WebGL errors are recorded. These are test fixtures, not recovered user data.
 
-Independent source, report and pixel reviews accept the correction. JavaScript syntax, repeat stamping, Python/harness grammar, fixture arithmetic and workflow checks pass. Existing user authorization covers merge and publication. Freshly checked main remains `a825f93cdfa1f134b6109b22a8b85a04863dc04f`, production remains `316f6a3d5258fec66dc7cbfdda582ab17644e61e`, and no PR was open before acceptance. Next: merge and overlay only `index.html`, `table-scene.js` and dated status/log on production, preserving the other191 blobs/modes and195-file tree; verify Pages, served bytes and the visible live version. The candidate is not yet published at this checkpoint. Environment work remains queued and accounts stay last.
+Actual-3D evidence uses Chromium160/ANGLE/SwiftShader, 390x844/DPR2 and normal phase paints in the same mounted scene. PNGs cover betting/player/reopened betting; held result has state/input assertions. This focused release does not certify physical-device frame rates, rerun the amended legacy WebKit method or unrelated broad/native suites, or distribute a native binary. Historical broader CI/native limits remain recorded separately.
+
+Independent actual-remote-tree review confirms precisely four changed production paths: the accepted page/renderer and dated status/log. **All other 191 blobs, types and modes are preserved**, with no additions/deletions and 195 files total. All 22 accepted runtime files and both Grove assets match the actual merge and release. The final receipt and completed handoff live on main; the production docs remain their explicitly dated publication checkpoint to avoid a receipt-only redeployment.
+
+CHIP-001, CHIP-002 and CHIP-003 are complete. Environment realism and hosted-code placement remain queued; account development stays last. Refresh refs and claim the next feature separately.
 
 ## CHIP-002 complete — Maker options verified and equipment finish fixed
 
