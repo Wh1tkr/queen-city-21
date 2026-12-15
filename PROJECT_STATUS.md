@@ -1,10 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T12:46:07Z (UTC)\
+**Status snapshot:** 2026-12-15T12:53:34Z (UTC)\
 **Current public release:** CAMERA-002 — published and verified, build `75a86dd0320e`\
-**Active feature:** None — CAMERA-002 complete\
-**Current owner:** Unclaimed; ready for the next task\
-**Active branch:** None; completion recorded on `main`\
+**Active feature:** CAMERA-003 — reposition the gameplay camera with two fingers\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/camera-003-table-position`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
 **Review:** [merged PR #39](https://github.com/Wh1tkr/queen-city-21/pull/39)\
 **Accepted source:** `80e3becd77ba13d133245148dec78f818210c9e0`\
@@ -16,6 +16,14 @@
 **Final receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## CAMERA-003 claimed — move toward and over the table for gameplay
+
+Claim/start and latest update: **2026-12-15T12:53:34Z**. The owner wants to move toward or over the table more effectively and suggests a two-finger gesture. This camera work takes priority over queued DESKTOP-001. Fresh remote main is `869bceeb0d356938a073c791012ceafa4fb8e2f2`, public is `61539141ad1a93a59f282c537e06f5116704e63e` / build `75a86dd0320e`, and no open PR is present.
+
+Work is isolated on `codex/camera-003-table-position`. Planned ownership: runtime contributor owns `table-scene.js`; validation contributor owns focused camera-movement harness/workflow and tests README; root owns any necessary camera hint/controls in `index.html`, stamps, README and shared handoff; independent review owns read-only interaction, bounds and visual review. Implement a distinct two-finger slide while retaining pinch zoom, one-finger look, chip input ownership, interrupted-gesture recovery, full saved-game equality, default seated framing and Maker independence. Reset must restore the exact original seat. Desktop should have an equivalent gesture without changing ordinary betting clicks. Camera movement stays bounded within safe room space and must be usable during a hand.
+
+Review the movement contract and exposed view bounds, then verify native gestures with actual WebGL phone/rotated-tablet/desktop evidence and a pinned current-release negative. Keep tests focused and bounded; do not repeat unrelated gameplay or all-world rendering unless the movement exposes a concrete risk. The prior live release remains unchanged until this feature is reviewed and published under the owner's existing update instructions.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 
