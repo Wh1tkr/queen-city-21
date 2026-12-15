@@ -52,6 +52,10 @@
     finish.walnutFluted=materials.walnutFluted||finish.walnut;
     finish.walnutVertical=materials.walnutVertical||finish.walnut;
     finish.slab=materials.slab||finish.stone;
+    // The roof stays complete when the seated camera looks up. Keep its
+    // finish separate so the front cutaway still applies to the wall plaster.
+    finish.ceiling=keep(finish.plaster.clone());
+    finish.ceiling.userData.keepRoomShell=true;
 
     function geometry(key, make) {
       if (!geometries.has(key)) geometries.set(key, keep(make()));
@@ -173,7 +177,7 @@
     // Face the ceiling into the room. Its back face disappears from the
     // overhead Maker camera, while ordinary play sees a complete interior.
     add(geometry('ceiling',()=>new THREE.PlaneGeometry(42,42)),
-      'plaster',[0,13.6,0],[Math.PI/2,0,0]);
+      'ceiling',[0,13.6,0],[Math.PI/2,0,0]);
     for(let side=0;side<4;side++) {
       panel(side,0,floorY+.34,0,42.3,.68,.64,'stone');
       panel(side,0,floorY+1.75,-.03,42.3,2.2,.45,'walnut');

@@ -819,7 +819,7 @@
     pinHud(layout);
     return moving;
   }
-  let exploring=false,yaw=0,pitch=.62,distance=15,homeDistance=15,gesture,inputHost;
+  let exploring=false,yaw=0,lookTilt=0,distance=15,homeDistance=15,gesture,inputHost;
   const pointers=new Map();
   function view(){
     if(!mounted||state.preview||!width||!height)return;
@@ -834,22 +834,27 @@
     camera.clearViewOffset();camera.fov=shortWide?33:casinoWide?45:wide?39:45;camera.updateProjectionMatrix();
     camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
-    const seatedPitch=Math.max(.22,pitch-(casinoWide?.17:casinoPortrait?.09:0));
+    // Keep the eye on its seated orbit. Looking up/down rotates the gaze,
+    // instead of lifting the eye through a ceiling or below the ground.
+    const seatedPitch=.62-(casinoWide?.17:casinoPortrait?.09:0);
+    const limit=Math.PI/2-.025;
+    lookTilt=Math.max(seatedPitch-limit,Math.min(seatedPitch+limit,lookTilt));
     camera.position.setFromSphericalCoords(distance,Math.PI/2-seatedPitch,yaw).add(target);
     camera.lookAt(target);
+    if(lookTilt)camera.rotateX(lookTilt);
     camera.updateMatrixWorld();requestPaint();
   }
   function zoomBy(factor){if(mounted&&!state.preview&&Number.isFinite(factor)&&factor>0){distance=Math.min(exploring?23:19,Math.max(exploring?7:11.8,distance*factor));view()}}
   function orbitBy(dx,dy){
     if(!mounted||state.preview||!Number.isFinite(dx)||!Number.isFinite(dy))return;
-    yaw+=dx*Math.PI/180;pitch=Math.max(exploring?.22:.39,Math.min(exploring?1.38:1.07,pitch+dy*Math.PI/180));view();
+    yaw+=dx*Math.PI/180;lookTilt+=dy*Math.PI/180;view();
   }
   function resetView(){
-    yaw=0;pitch=.62;distance=homeDistance;view();
+    yaw=0;lookTilt=0;distance=homeDistance;view();
   }
   function setExplore(value){
     exploring=!!value&&!state.preview&&mounted;cancelGrab();gesture=null;pointers.clear();
-    if(!exploring){distance=Math.max(11.8,Math.min(19,distance));pitch=Math.max(.39,Math.min(1.07,pitch));view()}
+    if(!exploring){distance=Math.max(11.8,Math.min(19,distance));view()}
     requestPaint();return exploring;
   }
   let tap,grabId;
@@ -890,7 +895,7 @@
     const [[x,y],second]=pointers.values(),d=second?Math.hypot(second[0]-x,second[1]-y):0;
     if(gesture&&gesture.n===pointers.size){
       if(d&&gesture.d)zoomBy(gesture.d/d);
-      else orbitBy((gesture.x-x)*180/width,(y-gesture.y)*95/height);
+      else orbitBy((gesture.x-x)*180/width,(y-gesture.y)*180/Math.min(width,height));
     }
     gesture={x,y,d,n:pointers.size};
   }
@@ -1457,14 +1462,47 @@
     });
     parent.add(halos);
   }
+  function lodgeRoof(radius,bays){
+    // A complete downward-facing shell closes the newly reachable upper
+    // view. Its finish is private: the window posts keep their cutaway.
+    const timber=material({color:'#89694b',map:woodTexture,roughness:.91});
+    timber.userData.keepRoomShell=true;
+    const roof=mesh(new THREE.CircleGeometry(20,64),timber,scenery);
+    roof.name='lodge-roof';roof.rotation.x=Math.PI/2;roof.position.y=14.4;
+    const step=Math.PI*2/bays,dx=radius*Math.tan(step/2),z=radius-.1,posts=[];
+    for(let j=0;j<bays;j++){
+      const a=j*step;
+      posts.push(new THREE.Vector3(dx*Math.cos(a)-z*Math.sin(a),14.16,-z*Math.cos(a)-dx*Math.sin(a)));
+    }
+    // Only the underside and sides of the joinery are modeled. The absent
+    // top faces preserve the roof's open back from an overhead Maker view.
+    const beamGeometry=new THREE.BoxGeometry(),indices=[];
+    for(const group of beamGeometry.groups)if(group.materialIndex!==2){
+      for(let i=group.start;i<group.start+group.count;i++)indices.push(beamGeometry.index.array[i]);
+    }
+    beamGeometry.setIndex(indices);beamGeometry.clearGroups();
+    const beams=keep(new THREE.InstancedMesh(keep(beamGeometry),timber,bays*2));
+    beams.name='lodge-roof-beams';
+    const dummy=new THREE.Object3D(),direction=new THREE.Vector3(),center=new THREE.Vector3(),tint=new THREE.Color('#b9a28d');
+    const beam=(from,to,i)=>{
+      direction.subVectors(to,from);dummy.position.copy(from).add(to).multiplyScalar(.5);
+      dummy.rotation.set(0,Math.atan2(direction.x,direction.z),0);dummy.scale.set(.38,.4,direction.length()+.06);dummy.updateMatrix();
+      beams.setMatrixAt(i,dummy.matrix);beams.setColorAt(i,tint);
+    };
+    posts.forEach((post,i)=>{
+      center.copy(post);const inner=.65/Math.hypot(post.x,post.z);center.x*=inner;center.z*=inner;
+      beam(center,post,i);beam(post,posts[(i+1)%bays],bays+i);
+    });
+    scenery.add(beams);
+  }
   function salon(index,random,part){
     const winter=index===5,brass='#c89954',walnut='#79412a';
     const wallRadius=18.5,bays=16,step=Math.PI*2/bays;
     // Glass looks into a night skyline or a snow-covered fir forest. These
     // silhouettes, individual windows and snowflakes are geometry at depth.
-    const wall=mesh(new THREE.CylinderGeometry(winter?40:24,winter?40:24,30,96,1,true),
+    const wall=mesh(new THREE.CylinderGeometry(winter?40:24,winter?40:24,30,96,1,!winter),
       keep(new THREE.MeshBasicMaterial({color:winter?'#243d54':'#0f1b35',side:THREE.BackSide})),scenery);
-    if(winter)snowyPines(random);
+    if(winter){wall.material.userData.keepRoomShell=true;snowyPines(random)}
     else for(let j=0;j<130;j++){
       const a=random()*Math.PI*2,r=20+random()*3.25;
       const px=Math.sin(a)*r,pz=Math.cos(a)*r,h=1+random()*9;
@@ -1500,13 +1538,14 @@
       }
       panel(0,1.1,r,width,.09,.16,walnut);
       panel(width/2,.3,r-.1,.68,11.6,.78,winter?walnut:'#172828');
+      if(winter)panel(width/2,10.13,r-.1,.68,8.22,.78,walnut);
       for(const dx of [.17,-.17])panel(width/2+dx,.23,r-.5,.035,11.38,.034,brass,'brass');
       for(const y of [-4.8,-3,2.2,3.65])panel(width/2,y,r-.1,.94,.14,.94,brass,'brass');
       // Milk glass sconces and stepped brass fittings.
       panel(width/2,.2,r-.61,.36,1.36,.24,'#ffe0aa','lamp');
       for(const y of [-.52,.92])panel(width/2,y,r-.61,.5,.1,.36,brass,'brass');
     }
-    if(winter)lodge(random,part);
+    if(winter){lodgeRoof(wallRadius,bays);lodge(random,part)}
     else cocktailBar(random,part);
   }
   function cocktailBar(random,part){
@@ -2066,6 +2105,7 @@
     scenery.traverse(o=>{
       if(!o.material||o.userData.keepFloor||o.userData.wholeBayCutaway)return;
       for(const mat of Array.isArray(o.material)?o.material:[o.material]){
+        if(mat.userData.keepRoomShell)continue;
         if(o.position.y>-5.49&&mat!==woodMat&&mat!==railMat&&mat!==trimMat&&!mat.isShaderMaterial)mat.clippingPlanes=[roomCut];
       }
     });
@@ -2307,7 +2347,7 @@
     return mountPromise;
   }
   function destroy(){
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;pitch=.62;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;lookTilt=0;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }

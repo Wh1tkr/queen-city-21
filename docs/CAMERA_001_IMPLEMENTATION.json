@@ -1,0 +1,826 @@
+{
+  "task": "CAMERA-001",
+  "checkpoint": "implementation complete; actual browser input and visual acceptance pending",
+  "recorded_at_utc": "2026-12-15T02:57:11Z",
+  "branch": "codex/camera-001-free-look",
+  "claim_commit": "2d3552b8c8e1997daec5457841d30cf547827988",
+  "baseline_main": "48b21a9544205585a6f70db69ca9dd57064ef509",
+  "baseline_release": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+  "baseline_build": "3a42cdf6afc2",
+  "candidate_build": "57dbe5f42577",
+  "changes": [
+    "Independent gaze at a fixed seated eye with absolute elevation limits \u00b188.5676055 degrees and continuous horizontal orbit.",
+    "Vertical touch gain uses the shorter logical screen dimension and honors existing rotation mapping.",
+    "Native Reset preserves the original seat/projection; Done keeps gaze; Maker camera is unchanged.",
+    "Camera menu and visible drag/reset hint clarify access.",
+    "Grand Casino ceiling receives a separately owned cutaway-exempt plaster material.",
+    "Lodge gains the bounded missing ceiling/beam/post enclosure; dedicated winter backdrop is capped and retained."
+  ],
+  "preservation": [
+    "No blackjack, bankroll, wager, inventory, chip artwork, game-state or settings changes.",
+    "Existing gesture ownership and release ordering, signal-mode priority, settled-result tap guard and Maker transitions are byte-preserved.",
+    "Original 2D, styles, session guard, vendor runtime, service worker and all image assets are unchanged."
+  ],
+  "source_evidence": {
+    "implementation-scope.json": {
+      "sha256": "b36a7ee6ff44d2bf9a7d24f3500db11aabac0a9cb952d38be973ced8d3b313ef",
+      "report": {
+        "baseline": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+        "build": "57dbe5f42577",
+        "source_sha256": {
+          "index.html": "e91b34cd369c003dab77d669593e3537f1a46cb0ce8719150133b66bca8f33e4",
+          "table-scene.js": "becaf928b83296bf2111d18914aa440ec02a03e04e9ce923f6021643e59d3c79",
+          "casino-room.js": "bb674aed63b511177e25ac903ae041f1a85ac38e4b55211fab4b845fcab8bdcc",
+          "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+          "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+          "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+          "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+          "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+          "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+        },
+        "page_changes": [
+          "camera menu label",
+          "camera drag/reset hint",
+          "generated runtime fingerprints/build"
+        ],
+        "page_scope_verified": true,
+        "unchanged": {
+          "chip-art.js": true,
+          "session-guard.js": true,
+          "sw.js": true,
+          "table-scene.css": true,
+          "table-2d.css": true,
+          "vendor/three.module.min.js": true
+        }
+      }
+    },
+    "camera-source-review.json": {
+      "sha256": "1278a5ec575ad70beedfbaa9d5d7b1830ed17f45a116ab1e31492d35fdeb5453",
+      "report": {
+        "reviewer": "/root/chip_3d",
+        "recorded_at_utc": "2026-12-15T02:56:33.027Z",
+        "accepted": true,
+        "scope": "Production-extracted camera math with bundled Three.js; source ownership and Casino clipping integration. CPU only; actual input and rendered high-angle acceptance remain pending.",
+        "baseline_ref": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+        "source_sha256": "becaf928b83296bf2111d18914aa440ec02a03e04e9ce923f6021643e59d3c79",
+        "baseline_renderer_sha256": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+        "casino_room_sha256": "bb674aed63b511177e25ac903ae041f1a85ac38e4b55211fab4b845fcab8bdcc",
+        "page_sha256": "e91b34cd369c003dab77d669593e3537f1a46cb0ce8719150133b66bca8f33e4",
+        "executed_camera_scope_sha256": "cb5330203ea47fe3db6ceaf31936db989c74a534545294feaa1ee5396455a4b9",
+        "assertions_passed": 515,
+        "assertions_failed": 0,
+        "case_count": 36,
+        "source_and_integration_checks": [
+          "Pinned baseline renderer matches the reviewed live hash",
+          "Gesture handler changes only the intended vertical angular gain",
+          "Pointer listener ordering and ownership unchanged",
+          "Maker camera, gesture and resize logic unchanged",
+          "Game chip drag, hold classification and captured release ordering unchanged",
+          "Game settled-hand tap and signal ownership unchanged",
+          "Existing camera controls and Maker transition handlers unchanged",
+          "Destroy resets independent look tilt",
+          "Room clipping exemption is a material property",
+          "Executed production clipping loop leaves the complete kept ceiling uncut",
+          "Executed production clipping loop still clips ordinary room plaster"
+        ],
+        "camera_categories": [
+          {
+            "name": "Default camera position, orientation and projection exactly match production",
+            "cases": 36
+          },
+          {
+            "name": "Positive vertical input reaches the upper absolute gaze limit",
+            "cases": 36
+          },
+          {
+            "name": "Upper gaze keeps the seated eye fixed and upright",
+            "cases": 36
+          },
+          {
+            "name": "Negative vertical input reaches the lower absolute gaze limit",
+            "cases": 36
+          },
+          {
+            "name": "Lower gaze keeps the seated eye fixed and upright",
+            "cases": 36
+          },
+          {
+            "name": "Reset reproduces the exact original seated matrices",
+            "cases": 36
+          },
+          {
+            "name": "A full horizontal revolution returns to the same pose without roll",
+            "cases": 36
+          },
+          {
+            "name": "Explore maximum zoom is 23 and the eye remains above the floor",
+            "cases": 36
+          },
+          {
+            "name": "Maximum Casino eye stays below the existing ceiling",
+            "cases": 36
+          },
+          {
+            "name": "Done preserves gaze while retaining the existing distance clamp",
+            "cases": 36
+          },
+          {
+            "name": "Maker preview ignores live camera controls and restores the exact prior live gaze",
+            "cases": 36
+          },
+          {
+            "name": "Non-finite and invalid input leaves the view unchanged",
+            "cases": 36
+          },
+          {
+            "name": "Both extreme gaze directions remain finite and above floor at minimum zoom",
+            "cases": 36
+          },
+          {
+            "name": "Reset after zoom and full movement is exact",
+            "cases": 36
+          }
+        ],
+        "cases": [
+          {
+            "world": "casino",
+            "mode": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "upper_elevation": 1.5457963267948938,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 3.563733388433929,
+            "maximum_eye_y": 11.652266847711482,
+            "passed": true
+          },
+          {
+            "world": "casino",
+            "mode": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "upper_elevation": 1.5457963267948938,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 3.563733388433929,
+            "maximum_eye_y": 11.652266847711482,
+            "passed": true
+          },
+          {
+            "world": "casino",
+            "mode": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "upper_elevation": 1.5457963267948982,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 3.0697587387786114,
+            "maximum_eye_y": 10.029207284558296,
+            "passed": true
+          },
+          {
+            "world": "casino",
+            "mode": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "casino",
+            "mode": "landscape wider than tall without short-wide offset",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "casino",
+            "mode": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "orbital",
+            "mode": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "orbital",
+            "mode": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "orbital",
+            "mode": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "orbital",
+            "mode": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "orbital",
+            "mode": "landscape wider than tall without short-wide offset",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "orbital",
+            "mode": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "grove",
+            "mode": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "grove",
+            "mode": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "grove",
+            "mode": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "grove",
+            "mode": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "grove",
+            "mode": "landscape wider than tall without short-wide offset",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "grove",
+            "mode": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "abyss",
+            "mode": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "abyss",
+            "mode": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "abyss",
+            "mode": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "abyss",
+            "mode": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "abyss",
+            "mode": "landscape wider than tall without short-wide offset",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "abyss",
+            "mode": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "volcanic",
+            "mode": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "volcanic",
+            "mode": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "volcanic",
+            "mode": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "volcanic",
+            "mode": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "volcanic",
+            "mode": "landscape wider than tall without short-wide offset",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "volcanic",
+            "mode": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "christmas",
+            "mode": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "christmas",
+            "mode": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "christmas",
+            "mode": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "christmas",
+            "mode": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "christmas",
+            "mode": "landscape wider than tall without short-wide offset",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          },
+          {
+            "world": "christmas",
+            "mode": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "upper_elevation": 1.5457963267949026,
+            "lower_elevation": -1.5457963267948982,
+            "minimum_eye_y": 4.092246123761136,
+            "maximum_eye_y": 13.388808692358017,
+            "passed": true
+          }
+        ],
+        "maximum_casino_eye_y": 13.388808692358017,
+        "ceiling_y": 13.6,
+        "minimum_ceiling_clearance": 0.21119130764198246,
+        "gaze_limit_radians": 1.5457963267948966,
+        "gaze_limit_degrees": 88.56760551217295
+      }
+    },
+    "ceiling-source-review.json": {
+      "sha256": "60ec09b4c3e8376bf53204781063a55bb698b4fd4400725bda51dea363c1c306",
+      "report": {
+        "reviewer": "/root/chip_3d",
+        "scope": "Dedicated Casino ceiling material only; CPU construction and source review, no rendered high-look acceptance.",
+        "accepted": true,
+        "source_sha256": "bb674aed63b511177e25ac903ae041f1a85ac38e4b55211fab4b845fcab8bdcc",
+        "baseline_sha256": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+        "assertions_passed": 19,
+        "checks": [
+          "Source differs only by dedicated ceiling finish and existing finish reference",
+          "module fallback: geometry, placements, instance transforms and shadow flags unchanged",
+          "module fallback: batch, instance and geometry counts unchanged",
+          "module fallback: complete ceiling remains in the captured scenery group",
+          "module fallback: ceiling material is independently owned",
+          "module fallback: original plaster visual properties preserved",
+          "module fallback: only ceiling material opts out of the room cutaway",
+          "module fallback: clone starts without cutaway clipping planes",
+          "module fallback: wall plaster retains normal cutaway eligibility",
+          "module fallback: normal owned-resource cleanup disposes ceiling once",
+          "supplied production plaster/sky: geometry, placements, instance transforms and shadow flags unchanged",
+          "supplied production plaster/sky: batch, instance and geometry counts unchanged",
+          "supplied production plaster/sky: complete ceiling remains in the captured scenery group",
+          "supplied production plaster/sky: ceiling material is independently owned",
+          "supplied production plaster/sky: original plaster visual properties preserved",
+          "supplied production plaster/sky: only ceiling material opts out of the room cutaway",
+          "supplied production plaster/sky: clone starts without cutaway clipping planes",
+          "supplied production plaster/sky: wall plaster retains normal cutaway eligibility",
+          "supplied production plaster/sky: normal owned-resource cleanup disposes ceiling once"
+        ],
+        "scenarios": [
+          {
+            "name": "module fallback",
+            "resource_info": {
+              "batches": 80,
+              "instances": 2766,
+              "geometries": 59
+            },
+            "owned_resource_delta": 1
+          },
+          {
+            "name": "supplied production plaster/sky",
+            "resource_info": {
+              "batches": 76,
+              "instances": 1622,
+              "geometries": 59
+            },
+            "owned_resource_delta": 1
+          }
+        ],
+        "reflection_review": "casinoProbe captures scenery containing the ceiling, with local clipping disabled; no separate reflection material list is required.",
+        "integration_requirement": "table-scene.js material clipping loop must skip materials where userData.keepRoomShell is true."
+      }
+    },
+    "lodge-enclosure-source-review.json": {
+      "sha256": "4622d5b57569f5dcd50ed56fc8e1f07dfb31e4d8e57ae3792330f097c48eceec",
+      "report": {
+        "passed": true,
+        "scope": "CPU construction, geometry, source-preservation and resource ownership for the bounded CAMERA-001 Lodge enclosure only. Actual browser appearance, shaders and physical-device performance remain pending.",
+        "baseline_commit": "2d3552b8c8e1997daec5457841d30cf547827988",
+        "candidate_renderer_sha256": "becaf928b83296bf2111d18914aa440ec02a03e04e9ce923f6021643e59d3c79",
+        "before": {
+          "triangles": 35842,
+          "draws": 18,
+          "instances": 1728,
+          "points": 1250,
+          "invalid": 0,
+          "untracked": 0,
+          "lights": 0,
+          "resources": 60,
+          "geometries": 15,
+          "materials": 22,
+          "textures": [
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 256,
+              "height": 256,
+              "sha256": "2752ef1119f4a43359d2affcd5f7d328ab586a8769fda3203566e98167f45788"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "419c4e20d851f4051916c038491ed5f416c41abbc52e709088043b7cce88d79e"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "75b89b70e4628580a600bec7343f2cc90a83287f1315398a4869eee5afc49c1a"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "afb742db166519d87606f3fec55151fb8871445a373ac611df493ca4421e96e3"
+            },
+            {
+              "width": 512,
+              "height": 384,
+              "sha256": "da8547007dd5166367e3d5d1febff93b2d187466ef562470dd137ddaa0191c23"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "sha256": "8361d5b2b08120871bd3ac22327973b3cbeecc6d52df2228f0b827ee4de29c7c"
+            }
+          ],
+          "nextRandom": 0.11454709665849805,
+          "construction_ms": 205.43
+        },
+        "after": {
+          "triangles": 36610,
+          "draws": 20,
+          "instances": 1776,
+          "points": 1250,
+          "invalid": 0,
+          "untracked": 0,
+          "lights": 0,
+          "resources": 64,
+          "geometries": 17,
+          "materials": 23,
+          "textures": [
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 256,
+              "height": 256,
+              "sha256": "2752ef1119f4a43359d2affcd5f7d328ab586a8769fda3203566e98167f45788"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "419c4e20d851f4051916c038491ed5f416c41abbc52e709088043b7cce88d79e"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "75b89b70e4628580a600bec7343f2cc90a83287f1315398a4869eee5afc49c1a"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "afb742db166519d87606f3fec55151fb8871445a373ac611df493ca4421e96e3"
+            },
+            {
+              "width": 512,
+              "height": 384,
+              "sha256": "da8547007dd5166367e3d5d1febff93b2d187466ef562470dd137ddaa0191c23"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "sha256": "8361d5b2b08120871bd3ac22327973b3cbeecc6d52df2228f0b827ee4de29c7c"
+            }
+          ],
+          "nextRandom": 0.11454709665849805,
+          "construction_ms": 192.56
+        },
+        "delta": {
+          "triangles": 768,
+          "mesh_batches": 2,
+          "instances": 48,
+          "resources": 4,
+          "geometries": 2,
+          "materials": 1,
+          "textures": 0,
+          "lights": 0
+        },
+        "existing_geometry_transform_color_material_records_preserved": true,
+        "existing_procedural_texture_pixels_preserved": true,
+        "random_consumption_identical": true,
+        "new_ordinary_cutaway_post_instances": 16,
+        "roof": {
+          "height": 14.4,
+          "radius": 20,
+          "downward_normal": [
+            0,
+            -1,
+            2.220446049250313e-16
+          ],
+          "retained_beam_instances": 32,
+          "beam_upward_faces": 0,
+          "backface_ray_clear": true,
+          "max_eye": {
+            "radius": 18.71920450323828,
+            "y": 13.388808692358017
+          },
+          "shadow_cast_receive": false
+        },
+        "private_retained_material_count": 2,
+        "disposal": {
+          "before": {
+            "resources": 60,
+            "events": 60
+          },
+          "after": {
+            "resources": 64,
+            "events": 64
+          }
+        },
+        "limits": [
+          "Existing scanned masonry loader is a shared placeholder for both CPU constructions.",
+          "The shared wood texture is an unchanged placeholder; no texture mutation is performed by the implementation.",
+          "No camera/input functions, generic clipping loop or existing object transforms are edited by this patch.",
+          "Actual seated, Maker and true-up images remain the visual gate."
+        ]
+      }
+    }
+  },
+  "completed_local_checks": [
+    "Node syntax for both edited JavaScript modules",
+    "Whitespace/diff check",
+    "Idempotent two-pass build stamp",
+    "515 camera math/source checks across36 world/layout combinations",
+    "19 Casino ceiling ownership/construction checks",
+    "Lodge source/geometry/resource/RNG preservation and disposal checks"
+  ],
+  "pending": [
+    "Nine actual-browser cases with observed GPU view/projection matrices, trusted touch/mouse/keyboard and pinned old-source negative.",
+    "Individual up/down/home image review across all six worlds, rotated tablet and desktop; Lodge Maker visual check.",
+    "Acceptance, main merge, minimal production overlay, Pages and exact live HTTP bytes."
+  ],
+  "limits": [
+    "CPU geometry/math evidence is not a rendered or physical-device result.",
+    "No native app binary is distributed in this web release."
+  ]
+}
