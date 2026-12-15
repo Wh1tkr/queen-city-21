@@ -224,7 +224,7 @@
     "World geometry, room source, artwork, chips, cards, blackjack rules, accounting, save implementation, 2D table styles and offline helper are unchanged."
   ],
   "native_browser_gate": {
-    "state": "Original run incomplete; completed prefixes retained with bounded completion pending",
+    "state": "Nine completion capsules passed; tablet input prefix retained; two final tablet capsules pending",
     "workflow": ".github/workflows/camera-move.yml",
     "cases": [
       "casino-phone",
@@ -237,7 +237,8 @@
     "run_id": 49548052525,
     "run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49548052525",
     "completion_plan": "docs/CAMERA_003_COMPLETION_SCOPES.json",
-    "prefix_visual_review": "docs/CAMERA_003_VISUAL_REVIEW.json"
+    "prefix_visual_review": "docs/CAMERA_003_VISUAL_REVIEW.json",
+    "completion_run_id": 49551810673
   },
   "limits": [
     "No physical iPhone/Safari or device frame-rate claim.",
@@ -254,5 +255,9 @@
   "completion_validation_source_sha256": {
     "scripts/check_camera_move.py": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
     ".github/workflows/camera-move.yml": "93795246dee02c6b42fbf0480fee9769a4d02bc0437686c2f53349fb54a87fad"
+  },
+  "final_tablet_validation_source_sha256": {
+    "scripts/check_camera_move.py": "a97d89ec3d8f5c9ea8f0b21425815d69ef64c4b11c3b5534bd4c2f1b373be626",
+    ".github/workflows/camera-move.yml": "1e1850b7c85f68c9fe820f8940713a84892658383f9d030c464f2068282229ce"
   }
 }

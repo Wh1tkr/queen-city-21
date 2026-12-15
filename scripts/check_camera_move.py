@@ -45,7 +45,9 @@ MOVE_PATH = r"""({dx,dy,scale,touch,chip}) => {
   const candidates=[];
   if(chip){const el=document.querySelector('#rack [data-v="25"]'),a=QC21Scene.anchor(el);
     if(a)candidates.push([a.x*width/100,a.y*height/100]);}
-  else for(const v of [.30,.40,.20,.50,.60,.15,.70])for(const u of [.5,.35,.65,.25,.75])
+  // A long rotated-tablet approach can start higher while retaining the same
+  // native endpoint, viewport and UI-exclusion checks below.
+  else for(const v of [.30,.40,.20,.50,.60,.15,.70,...(touch&&rotated&&dy>=.75?[.10]:[])])for(const u of [.5,.35,.65,.25,.75])
     candidates.push([u*width,v*height]);
   for(const [cx,cy] of candidates){
     const gap=touch?m*.20:0;
@@ -193,8 +195,9 @@ class PositionCheck(CameraCheck):
             "position":"Original complete position case; retained prefix reports can be composed with bounded tails.",
             "play-tail":"Same-run active-hand seated/Reset images, exact wallet and phase UI, native useful movement, Stand/Next and desktop modified keys. Completed input/Maker/max prefixes are separate evidence.",
             "maker-tail":"Same-run Maker comparison around native movement and Reset in a fresh betting fixture with no wager or active cards. Original prefix reports retain the completed active-hand Maker state checks.",
-            "maximum-only":"Phone known active hand and native maximum approach image; original prefix retains pinch/look/moderate framing checks.",
-            "input-tail":"Rotated tablet known active hand, moved framing image, ordinary look/reversal, contact transitions/cancel and maximum approach image; Reset/gameplay/Maker tails are separate evidence."
+            "maximum-only":"Phone or rotated-tablet known active hand and native maximum approach image; original prefixes retain completed pinch/look/moderate framing checks.",
+            "input-tail":"Rotated tablet known active hand, moved framing image, ordinary look/reversal, contact transitions/cancel and maximum approach image; Reset/gameplay/Maker tails are separate evidence.",
+            "recovery-tail":"Rotated tablet known active hand, native contact transitions/cancellation and a fully released new pair with fresh rendered movement and strict save/ownership preservation. No image capture; earlier input-tail retains its completed moved image/look/contact prefix."
         }[args.scope]
         self.save()
 
@@ -474,10 +477,28 @@ class PositionCheck(CameraCheck):
     def maximum_only(self):
         self.setup(include_prefix=False,warm_maker=False)
         active=self.prepared_hand()
-        maximum=self.slide("bounded-maximum-approach",0,.9,active)
+        if self.args.profile=="tablet":
+            self.check("saved hand signals remain enabled before camera controls",self.page.evaluate("__bj.P.set.sig===true"))
+            self.controls(True)
+            direct=self.page.evaluate(MOVE_PATH,{"dx":0,"dy":.78,"scale":1,"touch":True,"chip":False})
+            self.report["maximum_approach_path"]={"direct_fraction":.78,"direct_safe_path":direct,
+                "selected_fractions":[.78] if direct else [.3,.6]}
+            if direct:maximum=self.slide("bounded-maximum-approach",0,.78,active)
+            else:
+                self.slide("moderate-position-before-maximum",0,.3,active)
+                maximum=self.slide("bounded-maximum-approach",0,.6,active)
+        else:maximum=self.slide("bounded-maximum-approach",0,.9,active)
         self.check("maximum approach stops three units before the table center",abs(maximum["eye"][2]-3)<.025,maximum)
         self.active_capture("maximum-closeup",maximum)
         self.preserve("maximum approach capture",active,appearance=True)
+
+    def recovery_tail(self):
+        self.setup(include_prefix=False,warm_maker=False)
+        active=self.prepared_hand()
+        self.check("saved hand signals remain enabled before camera controls",self.page.evaluate("__bj.P.set.sig===true"))
+        self.controls(True)
+        self.contact_recovery(active)
+        self.preserve("fully released new pair after cancellation",active,appearance=True)
 
     def input_tail(self):
         self.setup(include_prefix=False,warm_maker=False)
@@ -576,7 +597,7 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--profile",choices=("phone","tablet","desktop"),default="phone")
     parser.add_argument("--negative-control",action="store_true")
-    parser.add_argument("--scope",choices=("position","play-tail","maker-tail","maximum-only","input-tail"),default="position")
+    parser.add_argument("--scope",choices=("position","play-tail","maker-tail","maximum-only","input-tail","recovery-tail"),default="position")
     parser.add_argument("--audit-printed-report",type=Path,help="Offline immutable-PNG printed-index audit; no browser is launched")
     parser.add_argument("--timeout",type=int,default=600)
     parser.add_argument("--executable")
@@ -585,8 +606,8 @@ def main():
         audit_printed_report(args.audit_printed_report,args.output);return
     if not 0<args.timeout<=600:parser.error("The whole-case timeout must be 1–600 seconds")
     if args.negative_control and args.profile!="phone":parser.error("The pinned old control is phone only")
-    if args.scope=="maximum-only" and (args.profile!="phone" or args.negative_control):parser.error("maximum-only is candidate phone only")
-    if args.scope=="input-tail" and (args.profile!="tablet" or args.negative_control):parser.error("input-tail is candidate rotated tablet only")
+    if args.scope=="maximum-only" and (args.profile not in ("phone","tablet") or args.negative_control):parser.error("maximum-only is candidate phone or rotated tablet only")
+    if args.scope in ("input-tail","recovery-tail") and (args.profile!="tablet" or args.negative_control):parser.error(args.scope+" is candidate rotated tablet only")
     args.world,args.view,args.browser,args.styles,args.baseline="casino","cinematic","chromium","photo",False
     args.label="old-position-negative" if args.negative_control else "candidate-position"
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))

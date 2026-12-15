@@ -1,12 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T13:27:11Z (UTC)\
+**Status snapshot:** 2026-12-15T13:46:30Z (UTC)\
 **Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
 **Active feature:** CAMERA-003 — move toward and over the table\
 **Current owner:** ChatGPT\
 **Active branch:** `codex/camera-003-table-position`\
 **Candidate build:** `99a9d15c0ae2` — source verified; native browser acceptance pending\
-**Native candidate:** `f6facc27a7a222c3a4516823f0db2cada0a91ccd` — [run 49548052525](https://github.com/Wh1tkr/queen-city-21/actions/runs/49548052525) retained as incomplete prefix evidence\
+**Native candidate:** `d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c` — [completion run 49551810673](https://github.com/Wh1tkr/queen-city-21/actions/runs/49551810673): nine passed; tablet input retained as a timed-out prefix\
 **Implementation:** [CAMERA_003_IMPLEMENTATION.json](docs/CAMERA_003_IMPLEMENTATION.json)\
 **Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
@@ -15,7 +15,7 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 
 ## CAMERA-003 implemented — bounded native completion in progress
 
-Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:27:11Z**. The owner requests easier movement toward/over the table with two fingers; this takes priority over queued DESKTOP-001. Claim `9ded05757cb4ea5661c58812001267a3154766e4` is published on the isolated feature branch, based on main `869bceeb0d356938a073c791012ceafa4fb8e2f2`. Live remains the accepted CAMERA-002 release.
+Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:46:30Z**. The owner requests easier movement toward/over the table with two fingers; this takes priority over queued DESKTOP-001. Claim `9ded05757cb4ea5661c58812001267a3154766e4` is published on the isolated feature branch, based on main `869bceeb0d356938a073c791012ceafa4fb8e2f2`. Live remains the accepted CAMERA-002 release.
 
 Build `99a9d15c0ae2` adds a two-finger slide and desktop Shift-drag. Downward finger motion moves the eye toward the felt at its existing height, producing a steeper table-centered view. Lateral movement is bounded; pinch and one-finger look remain distinct. Position, zoom and gaze use gesture-start anchors to avoid drift from interleaved finger events. A second finger cancels chip ownership; contact-count changes rebase. Reset clears movement and input, and Maker remains independent. The compact camera controls now show input-specific hints; modified arrow keys provide keyboard movement. The existing Done zoom clamp is preserved.
 
@@ -23,7 +23,7 @@ Executed source proof passes **21 checks**, including five exact baseline/defaul
 
 Ownership: runtime contributor owns renderer and portable source proof; native validation contributor owns `scripts/check_camera_move.py`; root owns UI/styles, workflow, READMEs, stamps and handoff; independent reviewer owns source/bounds/visual review. The four-case gate covers phone, rotated tablet, desktop and pinned current-release phone. It must show actual moved-view betting and a played hand, camera save preservation, pinch/look and interrupted-contact recovery, bounds, Reset and Maker. Review every retained PNG before acceptance. Run49548052525 retains four raw `passed:false` reports: phone/tablet reached the600-second bound during screenshot readback; old-phone used a betting-only UI assertion in an active hand; desktop sampled blank stock at the center of its maximum-view cards. Its961 completed passing assertions and12 report-listed PNGs remain scoped prefix evidence; two additional diagnostic PNGs duplicate completed frames. All14 originals have individual visual decisions, with no observed card-rendering defect. Candidate moderate card-center separation increases25.96% on phone and28.37% on desktop; pinned public source has no change. Rotated-tablet movement pixels remain pending. No raw failure is relabeled.
 
-Ten bounded completion capsules partition the remaining obligations of the same four logical cases: active Reset/native Stand/Next and independent Maker pairs for each source/profile, one phone maximum image and rotated-tablet input/visual recovery. The active UI oracle must check current hand controls; printed-card evidence must cover projected printed indices instead of an arbitrary blank center. The600-second bound stays. [Completion plan and original identities](docs/CAMERA_003_COMPLETION_SCOPES.json) and [individual prefix visual review](docs/CAMERA_003_VISUAL_REVIEW.json) retain the limitations. No native feature acceptance or CAMERA-003 publication is claimed yet. Review completed scopes next, then follow the owner's standing publication instruction if accepted.
+Ten bounded completion capsules partition the remaining obligations of the same four logical cases: active Reset/native Stand/Next and independent Maker pairs for each source/profile, one phone maximum image and rotated-tablet input/visual recovery. The active UI oracle must check current hand controls; printed-card evidence must cover projected printed indices instead of an arbitrary blank center. The600-second bound stays. [Completion plan and original identities](docs/CAMERA_003_COMPLETION_SCOPES.json) and [individual prefix visual review](docs/CAMERA_003_VISUAL_REVIEW.json) retain the limitations. Nine completion capsules passed1,179 assertions and17 PNGs. All four active Reset pairs and four Maker pairs are byte-identical, native Stand/Next settles exactly once, and complete state/source/served-byte/error checks pass. The tablet input capsule completed173 assertions and its useful moved image (+23.06% card-center separation), including3-to-2-to-1 contact/cancel/Reset checks, then reached600seconds during release of the next fresh pair. Its movement step alone took138.202seconds in software WebGL. That raw timeout remains failed. Two smaller capsules now finish the exact gaps: contact recovery through a fully released fresh pair with no image work, and one tablet maximum-closeup image. The reviewed runtime is unchanged. No native feature acceptance or CAMERA-003 publication is claimed yet. Review the two remaining scopes, then follow the owner's standing publication instruction if accepted.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 

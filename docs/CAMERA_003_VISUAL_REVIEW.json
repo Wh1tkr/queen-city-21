@@ -2,13 +2,13 @@
   "schema_version": 1,
   "feature": "CAMERA-003",
   "reviewer": "camera_visual_review",
-  "status": "prefix-only; completion evidence pending",
+  "status": "prefix and partial completion reviewed; final gate pending",
   "feature_release_accepted": false,
   "run_id": 49548052525,
   "candidate_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
   "candidate_build": "99a9d15c0ae2",
   "candidate_runtime_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
-  "original_pngs_individually_viewed": 14,
+  "original_pngs_individually_viewed": 32,
   "method": "Opened every available original PNG with view_image; independently hashed files and compared report-listed dimensions and SHA256 identities. No test or browser actions were performed by this reviewer.",
   "raw_results_preserved": "All four raw reports remain passed:false. Visual judgments on available images do not replace or complete their failed/timed-out cases.",
   "cases": [
@@ -341,5 +341,595 @@
     "The sampled phone moved view is accepted for active-hand play despite cropped outer betting controls; the desktop maximum-closeup is judged as an intentional extreme.",
     "The desktop patch-detail assertion is retained as a raw failure even though its captured cards are visibly legible.",
     "Native gameplay completion, Reset/Maker return and recovery acceptance remain outside this partial visual record until completed evidence is reviewed."
+  ],
+  "completion_reviews": [
+    {
+      "run_id": 49551810673,
+      "case": "old-phone-maker-tail",
+      "artifact": "16885312445-camera-completion-old-phone-maker",
+      "artifact_id": 16885312445,
+      "role": "pinned published runtime; bounded Maker completion",
+      "case_scope": "maker-tail",
+      "runtime_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+      "build": "Queen City 21 \u00b7 75a86dd0320e",
+      "raw_report_sha256": "ae5fe9c782ad226004776b345e634f07ace90f035a04d817347057766698a277",
+      "raw_report_passed": true,
+      "raw_check_count": 114,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "old-phone-maker-tail",
+          "filename": "maker-before.png",
+          "sha256": "dc3f51729434d6611a6f5fd389a03943b62482f756d2646e20f0ebcde5f3a247",
+          "dimensions": {
+            "width": 728,
+            "height": 418
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas retains the unobstructed table, sample cards, chips, rug, wood floor, bar and windows.",
+            "The before and after originals are byte-identical; the preview returns to its exact captured composition."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "old-phone-maker-tail",
+          "filename": "maker-after.png",
+          "sha256": "dc3f51729434d6611a6f5fd389a03943b62482f756d2646e20f0ebcde5f3a247",
+          "dimensions": {
+            "width": 728,
+            "height": 418
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas retains the unobstructed table, sample cards, chips, rug, wood floor, bar and windows.",
+            "The before and after originals are byte-identical; the preview returns to its exact captured composition."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        }
+      ],
+      "byte_identical_images": [
+        "maker-before.png",
+        "maker-after.png"
+      ],
+      "limitations": [
+        "This accepts only the two captured Maker canvases and their exact before/after return. It does not convert any failed prefix report into a completed passing case."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "phone-maker-tail",
+      "artifact": "16885288382-camera-completion-phone-maker",
+      "artifact_id": 16885288382,
+      "role": "candidate; bounded completion",
+      "case_scope": "maker-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "2cc130b13e5e757d07aa5cb1d9bc8689dc439ec7c3df18c7ca0fa1402ddb6372",
+      "raw_report_passed": true,
+      "raw_check_count": 113,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "phone-maker-tail",
+          "filename": "maker-before.png",
+          "sha256": "dc3f51729434d6611a6f5fd389a03943b62482f756d2646e20f0ebcde5f3a247",
+          "dimensions": {
+            "width": 728,
+            "height": 418
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas retains the unobstructed table, sample cards, chips, rug, timber floor, bar and windows.",
+            "The before and after canvases are byte-identical, and also byte-identical to the corresponding pinned-old Maker tail images."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "phone-maker-tail",
+          "filename": "maker-after.png",
+          "sha256": "dc3f51729434d6611a6f5fd389a03943b62482f756d2646e20f0ebcde5f3a247",
+          "dimensions": {
+            "width": 728,
+            "height": 418
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas retains the unobstructed table, sample cards, chips, rug, timber floor, bar and windows.",
+            "The before and after canvases are byte-identical, and also byte-identical to the corresponding pinned-old Maker tail images."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        }
+      ],
+      "limitations": [
+        "Acceptance is confined to the enumerated captured composition and this bounded completion report; original prefix failures remain unchanged."
+      ],
+      "byte_identical_images": [
+        "maker-before.png",
+        "maker-after.png"
+      ],
+      "byte_identical_pinned_old_artifact": "16885312445-camera-completion-old-phone-maker"
+    },
+    {
+      "run_id": 49551810673,
+      "case": "phone-maximum-tail",
+      "artifact": "16884627923-camera-completion-phone-maximum",
+      "artifact_id": 16884627923,
+      "role": "candidate; bounded completion",
+      "case_scope": "maximum-only",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "5364aa13f18f1c20ef3c975e5b64e36c84404e7698b159cbc4da697ce2c634d4",
+      "raw_report_passed": true,
+      "raw_check_count": 85,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "phone-maximum-tail",
+          "filename": "maximum-closeup.png",
+          "sha256": "2c763dab3fc048df989c5d072ce0e08e0fb4a2c555a2314a56e0be9486b106a9",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-deliberate-closeup",
+          "observations": [
+            "The extreme phone view shows large, legible dealer 9 of diamonds, dealer hole card, player 8 of spades and 8 of hearts, and both totals. Menu and all four native action controls remain visible.",
+            "Outer betting areas, wallet and part of the table branding are cropped as expected for this deliberate maximum close-up. The remaining lower betting artwork extends behind the fixed HUD; the active-hand actions remain readable."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "limitations": [
+        "Acceptance is confined to the enumerated captured composition and this bounded completion report; original prefix failures remain unchanged."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "desktop-play-tail",
+      "artifact": "16885880636-camera-completion-desktop-play",
+      "artifact_id": 16885880636,
+      "role": "candidate; bounded completion",
+      "case_scope": "play-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "6ef19f62d722dece11bdcf989faee2faf818721572466a9c2798be273c9b3ba7",
+      "raw_report_passed": true,
+      "raw_check_count": 180,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "desktop-play-tail",
+          "filename": "seated.png",
+          "sha256": "50b3563de17cbb18062e8ae632fe3f5adac690d8b7f21c579929dc7a3f9dd9fc",
+          "dimensions": {
+            "width": 1366,
+            "height": 768
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "Both hands and totals, all wallet denominations and side-bet positions, Menu, bankroll and all four native action controls are visible and legible.",
+            "Reset returns to the byte-identical seated original."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "desktop-play-tail",
+          "filename": "reset-active-hand.png",
+          "sha256": "50b3563de17cbb18062e8ae632fe3f5adac690d8b7f21c579929dc7a3f9dd9fc",
+          "dimensions": {
+            "width": 1366,
+            "height": 768
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "Both hands and totals, all wallet denominations and side-bet positions, Menu, bankroll and all four native action controls are visible and legible.",
+            "Reset returns to the byte-identical seated original."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "byte_identical_images": [
+        "seated.png",
+        "reset-active-hand.png"
+      ],
+      "limitations": [
+        "This visual verdict covers the enumerated original images and their exact return composition. Raw prefix failures remain unchanged; final feature acceptance belongs to the root release gate."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "phone-play-tail",
+      "artifact": "16885643139-camera-completion-phone-play",
+      "artifact_id": 16885643139,
+      "role": "candidate; bounded completion",
+      "case_scope": "play-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "1484d79cf898fafe5352d65c1f7265adbfa8536e87ebf7ea955e80a3be178e43",
+      "raw_report_passed": true,
+      "raw_check_count": 152,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "phone-play-tail",
+          "filename": "seated.png",
+          "sha256": "89b2a3e43bdd3035d40e7943eb5c71939b8ad2d0d61f337f7dc11ffd824b3d7c",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "Both hands and totals, all wallet denominations and side-bet positions, Menu, bankroll and all four native action controls are visible and legible.",
+            "Reset returns to the byte-identical seated original."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "phone-play-tail",
+          "filename": "reset-active-hand.png",
+          "sha256": "89b2a3e43bdd3035d40e7943eb5c71939b8ad2d0d61f337f7dc11ffd824b3d7c",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "Both hands and totals, all wallet denominations and side-bet positions, Menu, bankroll and all four native action controls are visible and legible.",
+            "Reset returns to the byte-identical seated original."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "byte_identical_images": [
+        "seated.png",
+        "reset-active-hand.png"
+      ],
+      "limitations": [
+        "This visual verdict covers the enumerated original images and their exact return composition. Raw prefix failures remain unchanged; final feature acceptance belongs to the root release gate."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "tablet-play-tail",
+      "artifact": "16885568472-camera-completion-tablet-play",
+      "artifact_id": 16885568472,
+      "role": "candidate; bounded completion",
+      "case_scope": "play-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "7d669eaab889f8a75f6997f09c41fff4c2aefe136ea1de67054f98d227feec8b",
+      "raw_report_passed": true,
+      "raw_check_count": 155,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "tablet-play-tail",
+          "filename": "seated.png",
+          "sha256": "b6e616a96fd800d9ee790d082c604d68623375ef4548293a0ba0559fac58d6c6",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "The rotated view retains both legible hands and totals, all wallet denominations, Menu, bankroll, hand-signal instructions and Hint.",
+            "Reset returns to the byte-identical seated original. The visible saved hand-signal layout is preserved."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "tablet-play-tail",
+          "filename": "reset-active-hand.png",
+          "sha256": "b6e616a96fd800d9ee790d082c604d68623375ef4548293a0ba0559fac58d6c6",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "The rotated view retains both legible hands and totals, all wallet denominations, Menu, bankroll, hand-signal instructions and Hint.",
+            "Reset returns to the byte-identical seated original. The visible saved hand-signal layout is preserved."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "byte_identical_images": [
+        "seated.png",
+        "reset-active-hand.png"
+      ],
+      "limitations": [
+        "This visual verdict covers the enumerated original images and their exact return composition. Raw prefix failures remain unchanged; final feature acceptance belongs to the root release gate."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "tablet-maker-tail",
+      "artifact": "16885008825-camera-completion-tablet-maker",
+      "artifact_id": 16885008825,
+      "role": "candidate; bounded completion",
+      "case_scope": "maker-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "3b3cd765cade7a28105741882cc7daafbf13182a0bdaca8c1227012a507e9484",
+      "raw_report_passed": true,
+      "raw_check_count": 113,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "tablet-maker-tail",
+          "filename": "maker-before.png",
+          "sha256": "38d1beb6df50c3d08e60f76c565fc3fd62a3fbd2bae0399f5cbe9ee657fb3b0a",
+          "dimensions": {
+            "width": 1002,
+            "height": 726
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas shows the table, sample cards, chips, rug, timber floor, bar and windows without obstruction.",
+            "Before and after originals are byte-identical, preserving the complete captured preview composition. Page UI outside the canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "tablet-maker-tail",
+          "filename": "maker-after.png",
+          "sha256": "38d1beb6df50c3d08e60f76c565fc3fd62a3fbd2bae0399f5cbe9ee657fb3b0a",
+          "dimensions": {
+            "width": 1002,
+            "height": 726
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas shows the table, sample cards, chips, rug, timber floor, bar and windows without obstruction.",
+            "Before and after originals are byte-identical, preserving the complete captured preview composition. Page UI outside the canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        }
+      ],
+      "byte_identical_images": [
+        "maker-before.png",
+        "maker-after.png"
+      ],
+      "limitations": [
+        "This visual verdict covers the enumerated original images and their exact return composition. Raw prefix failures remain unchanged; final feature acceptance belongs to the root release gate."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "desktop-maker-tail",
+      "artifact": "16884587976-camera-completion-desktop-maker",
+      "artifact_id": 16884587976,
+      "role": "candidate; bounded completion",
+      "case_scope": "maker-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "a213bf3d594cbc8d41b7bf2f96f1d8f2da32c2384c1aedcff4b47e1edf7e6fdb",
+      "raw_report_passed": true,
+      "raw_check_count": 114,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "desktop-maker-tail",
+          "filename": "maker-before.png",
+          "sha256": "cff0e02cb7f7058756a6339d54e3848fc641e734056c7e1128baf17e33e3bed4",
+          "dimensions": {
+            "width": 657,
+            "height": 389
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas shows the table, sample cards, chips, rug, timber floor, bar and windows without obstruction.",
+            "Before and after originals are byte-identical, preserving the complete captured preview composition. Page UI outside the canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "desktop-maker-tail",
+          "filename": "maker-after.png",
+          "sha256": "cff0e02cb7f7058756a6339d54e3848fc641e734056c7e1128baf17e33e3bed4",
+          "dimensions": {
+            "width": 657,
+            "height": 389
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-Maker-composition",
+          "observations": [
+            "Normal Maker canvas shows the table, sample cards, chips, rug, timber floor, bar and windows without obstruction.",
+            "Before and after originals are byte-identical, preserving the complete captured preview composition. Page UI outside the canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        }
+      ],
+      "byte_identical_images": [
+        "maker-before.png",
+        "maker-after.png"
+      ],
+      "limitations": [
+        "This visual verdict covers the enumerated original images and their exact return composition. Raw prefix failures remain unchanged; final feature acceptance belongs to the root release gate."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "old-phone-play-tail",
+      "artifact": "16884419044-camera-completion-old-phone-play",
+      "artifact_id": 16884419044,
+      "role": "pinned published runtime; bounded play completion",
+      "case_scope": "play-tail",
+      "runtime_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+      "build": "Queen City 21 \u00b7 75a86dd0320e",
+      "raw_report_sha256": "0c3b64477aecaec4ccaf6796e4cbeb6243a62bd90bb8744c7a16b39c486a1087",
+      "raw_report_passed": true,
+      "raw_check_count": 153,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "old-phone-play-tail",
+          "filename": "seated.png",
+          "sha256": "0faaef98702ba78a80ac5f832b6617754d8dd27380f6b53299099276bfcf2553",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "Both hands and totals, all wallet denominations and side-bet positions, Menu, bankroll and all four native action controls are visible and legible.",
+            "Reset returns to the byte-identical seated original."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "old-phone-play-tail",
+          "filename": "reset-active-hand.png",
+          "sha256": "0faaef98702ba78a80ac5f832b6617754d8dd27380f6b53299099276bfcf2553",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-seated-active-hand-composition",
+          "observations": [
+            "Both hands and totals, all wallet denominations and side-bet positions, Menu, bankroll and all four native action controls are visible and legible.",
+            "Reset returns to the byte-identical seated original."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "byte_identical_images": [
+        "seated.png",
+        "reset-active-hand.png"
+      ],
+      "limitations": [
+        "This visual verdict covers the enumerated original images and their exact return composition. Raw prefix failures remain unchanged; final feature acceptance belongs to the root release gate."
+      ]
+    },
+    {
+      "run_id": 49551810673,
+      "case": "tablet-input-tail-prefix",
+      "artifact": "16886100283-camera-completion-tablet-input",
+      "artifact_id": 16886100283,
+      "role": "candidate; incomplete bounded input completion",
+      "case_scope": "input-tail",
+      "runtime_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "harness_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "d2aab55d6c9417678d55f238a7a89d08239c6f52d6e391c03c325492683a576d",
+      "raw_report_passed": false,
+      "raw_check_count": 173,
+      "raw_failed_assertions": [],
+      "raw_current_step": "first-new-pair-after-cancel native release",
+      "raw_failure": "Camera movement exceeded its 600-second whole-case bound",
+      "prefix_only": true,
+      "visual_scope_accepted": true,
+      "completed_case_accepted": false,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "tablet-input-tail-prefix",
+          "filename": "moved-active-hand.png",
+          "sha256": "1dc3c489eb61171088677324dffa353625a1ce83d57f88afefd8ab8dbe7f9efc",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-active-hand-composition",
+          "observations": [
+            "The rotated moved view makes both hands and totals larger and legible. Reset, Done and all four native action controls remain inside the viewport.",
+            "The camera toolbar overlaps decorative dealer chip stacks, without obscuring either hand. Portions of the near-edge wallet stacks crop in this closer view; main wager and side-bet labels remain readable."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "limitations": [
+        "This image is accepted only for its captured active-hand composition. The input case remains timed out and incomplete despite all 173 recorded assertions passing.",
+        "No verdict is assigned to an uncaptured maximum or recovery image."
+      ]
+    }
+  ],
+  "prefix_original_pngs_individually_viewed": 14,
+  "completion_run_ids": [
+    49551810673
   ]
 }
