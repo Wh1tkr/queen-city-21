@@ -144,6 +144,32 @@ class OptionCheck(ChipCheck):
     def digest(value):
         return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
+    @staticmethod
+    def state_diff(before, after, path=()):
+        if isinstance(before, dict) and isinstance(after, dict):
+            changes = []
+            for key in sorted(before.keys() | after.keys()):
+                current = path + (key,)
+                if key not in before:
+                    changes.append({"path": ".".join(current), "kind": "added", "after": after[key]})
+                elif key not in after:
+                    changes.append({"path": ".".join(current), "kind": "removed", "before": before[key]})
+                else:
+                    changes.extend(OptionCheck.state_diff(before[key], after[key], current))
+            return changes
+        if type(before) is not type(after) or before != after:
+            return [{"path": ".".join(path), "kind": "changed", "before": before, "after": after}]
+        return []
+
+    def preserve_state(self, name, option=None):
+        current = self.state()
+        changes = self.state_diff(self.stable_state, current)
+        if changes:
+            self.report.setdefault("state_failures", []).append({
+                "check": name, "option": option, "differences": changes,
+                "before": self.stable_state, "after": current})
+        self.check(name, not changes, {"option": option, "differences": changes})
+
     def select(self, key, value):
         before = self.page.evaluate("window.QC21Scene?.stats?.frames||0")
         previous = self.page.locator('[data-studio="' + key + '"]').input_value()
@@ -155,7 +181,7 @@ class OptionCheck(ChipCheck):
         }""", arg=[key, value])
         if self.args.view == "cinematic" and previous != value:
             self.page.wait_for_function("before => QC21Scene.stats.frames>before", arg=before, timeout=45000)
-        self.check("option changes preserve money, shoe, rules and history", self.state() == self.stable_state, key)
+        self.preserve_state("option changes preserve money, shoe, rules and history", key)
 
     def screenshot(self, filename, clip=None):
         cdp = self.page.context.new_cdp_session(self.page)
@@ -260,9 +286,23 @@ class OptionCheck(ChipCheck):
             self.wager(25)
             self.page.mouse.move(0, 0)
             before_table = self.frame("table-before", maker=False)
-        self.stable_state = self.state()
-        self.report["preserved_state_sha256"] = self.digest(self.stable_state)
+        before_open = self.state()
         self.maker()
+        after_open = self.state()
+        initialization = self.state_diff(before_open, after_open)
+        # Existing studioProfiles() creates the empty appearance library on its
+        # first UI visit. Keep that exact initialization observable, then retain
+        # the complete field throughout every later option/state comparison.
+        permitted = not initialization or initialization == [{
+            "path": "profile.set.studioLooks", "kind": "added", "after": []}]
+        self.report["maker_initialization"] = {
+            "differences": initialization, "permitted": permitted,
+            "before": before_open, "after": after_open}
+        self.check("opening Maker preserves state apart from its existing empty-library initialization",
+                   permitted, initialization)
+        self.stable_state = after_open
+        self.report["pre_maker_state_sha256"] = self.digest(before_open)
+        self.report["preserved_state_sha256"] = self.digest(self.stable_state)
         self.select("chipStyle", "neon")
         self.select("chipEdge", "wide")
         self.select("equipment", "classic")
@@ -307,7 +347,7 @@ class OptionCheck(ChipCheck):
         self.check("all three saved options return to the observed starting look",
                    self.page.evaluate("__bj.P.set.look") == original_look)
         self.close_maker()
-        self.check("closing Maker preserves the committed game", self.state() == self.stable_state)
+        self.preserve_state("closing Maker preserves the committed game")
         if not negative:
             self.page.mouse.move(0, 0)
             after_table = self.frame("table-after", maker=False)

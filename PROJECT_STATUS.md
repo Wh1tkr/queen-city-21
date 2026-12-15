@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T00:27:17Z (UTC)\
+**Status snapshot:** 2026-12-15T00:30:35Z (UTC)\
 **Current public release:** CHIP-001 — published and verified, build `ccbafdba2b1a`\
 **Active feature:** CHIP-002 — verify Maker chip options and repair 3D equipment finish\
 **Current owner:** ChatGPT on `codex/chip-options`\
@@ -27,6 +27,8 @@ Scope: verify all three controls in Maker and on the table, repair confirmed no-
 A live cloud-browser check visibly confirmed collection and edge changes in the same lightweight preview, plus the existing 2D equipment filters. That browser explicitly used the fallback and is not actual-3D evidence. Its original House Classic profile and 2D mode were restored without a wager or round. Focused actual-3D before/after/restoration checks, an old-renderer negative control, and publication are still pending. The public build remains `ccbafdba2b1a`.
 
 **CHIP-002 focused browser gate:** runtime is frozen at `c35c9f72b95d49e0ede749d894fbb11afbb59e12`. The new `scripts/check_chip_options.py` reuses the isolated boot/native-input helpers and compares unmodified visible pixels from one mounted scene. It measures unchanged-frame noise, requires collection/edge changes and restoration, verifies distinct equipment finishes and Original restoration, and preserves the complete saved game plus the other view's appearance. Real 3D requires a ready WebGL canvas, the same retained canvas and native frame advancement; it never invokes a redraw hook. Existing wallet/wager artwork is also compared after Maker closes. Four bounded branch-push jobs cover 2D phone, actual-3D phone/desktop, and the pinned old production renderer as the equipment no-op negative control. Python/import/CLI, embedded JavaScript and workflow structure checks pass; rendered results are pending. The earlier broad CHIP-001 matrices are not rerun or re-certified by this focused material-only correction.
+
+First focused run `49429316375` stopped its 2D phone case at saved-state equality after opening Maker, before visual comparisons. The initial report did not include the full state diff. Source confirms that first opening Maker initializes its missing appearance library to `[]`. The corrected harness records complete before/after snapshots and permits only this exact initialization (or no change), then retains the complete post-open state, including that library, for all option checks. Any other change fails with recursive diagnostics. Pixel, native-input, actual-3D and game-preservation gates are unchanged; rendered acceptance remains pending.
 
 ## CHIP-001 complete — redesigned chips are live
 
