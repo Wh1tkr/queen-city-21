@@ -1,0 +1,679 @@
+{
+  "feature": "CAMERA-003",
+  "kind": "Independent committed source mapping",
+  "recorded_at_utc": "2026-12-15T13:34:17Z",
+  "status": "UNPUBLISHED",
+  "outcome": "Source mapping passed for native-evidence review; this record does not accept pending browser completion scopes or authorize, perform, or claim publication.",
+  "repository": "Wh1tkr/queen-city-21",
+  "method": {
+    "remote": "Fresh GitHub Git-ref, Git-commit and recursive Git-tree GET responses; every recursive response reported truncated:false.",
+    "local": "Read committed Git objects, SHA256 the runtime bytes and original artifact source/served maps, and recompute the existing stamp algorithm entirely in memory.",
+    "behavior_tests_executed_for_this_audit": false,
+    "runtime_modified": false,
+    "refs_updated": false
+  },
+  "sources": {
+    "first_native": {
+      "commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "tree": "63c1a74ecc1a4af1e3c1a7d8ebe0c1154bb174c1",
+      "leaf_entries": 293,
+      "native_run": 49548052525
+    },
+    "completion": {
+      "commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "tree": "4a490e303552978f4730bed49b8acfef8f6d10cd",
+      "leaf_entries": 295,
+      "native_run": 49551810673,
+      "native_run_state_at_audit": "in progress"
+    },
+    "main": {
+      "commit": "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+      "tree": "1d233b8bd73540493ea70ca7a514f469e0b21a0f",
+      "leaf_entries": 289
+    },
+    "public_release_ref": {
+      "commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+      "tree": "13d85aab21db6337a684b419e44f5d2abb20dc25",
+      "leaf_entries": 197
+    }
+  },
+  "observed_remote_refs": {
+    "refs/heads/main": "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+    "refs/heads/gh-pages": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "refs/heads/codex/camera-003-table-position": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c"
+  },
+  "runtime": [
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "first_native_and_completion": {
+        "git_blob": "9b9813aba1a0c1bef6d45244bb1312ef8aa89d3a",
+        "sha256": "e47b2c1f5b8e13618591d41981d26689205c3256be2b14661afbc92ce751fbbe"
+      },
+      "main_and_public": {
+        "git_blob": "58773f12f942598e6d557bef87e4df723d328d1c",
+        "sha256": "51d054c86c93b9f55c77d2c04fd8150c33056841fac6e6e26c0849bee6f16daf"
+      },
+      "first_native_equals_completion": true,
+      "main_equals_public": true
+    },
+    {
+      "path": "table-scene.js",
+      "mode": "100644",
+      "type": "blob",
+      "first_native_and_completion": {
+        "git_blob": "e5c30b8f8f34f8de8a49a3d20c5236da936f0b37",
+        "sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f"
+      },
+      "main_and_public": {
+        "git_blob": "a825965af19894271405c365863e42fbbf5974e2",
+        "sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21"
+      },
+      "first_native_equals_completion": true,
+      "main_equals_public": true
+    },
+    {
+      "path": "table-scene.css",
+      "mode": "100644",
+      "type": "blob",
+      "first_native_and_completion": {
+        "git_blob": "8acd434995596fe3d023ed65818bc0aa4676957d",
+        "sha256": "3e63fba2fcb72c759cfd28cda7157265ae2de75b250df0cdf09cd16bb61ebc16"
+      },
+      "main_and_public": {
+        "git_blob": "83897c166ef313dd940467d14f5cae1afe59d67f",
+        "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2"
+      },
+      "first_native_equals_completion": true,
+      "main_equals_public": true
+    }
+  ],
+  "build": {
+    "first_native_and_completion": "99a9d15c0ae2",
+    "main_and_public": "75a86dd0320e",
+    "scene_asset_fingerprint": "0619368269e01514",
+    "stamped_asset_count": 33,
+    "first_native_stamp_idempotent": true,
+    "completion_stamp_idempotent": true,
+    "method": "Recomputed asset fingerprint, six dependency versions and BUILD digest from each immutable commit; resulting index bytes exactly equal committed bytes. No stamp script write was executed.",
+    "dependency_versions": {
+      "chip-art.js": "af94b6167520778d",
+      "session-guard.js": "43479568a1d36002",
+      "casino-room.js": "9ac5cdc5e9406fcd",
+      "table-scene.js": "5e8e5415c37e06f1",
+      "table-scene.css": "3e63fba2fcb72c75",
+      "table-2d.css": "9745628ce219e064"
+    }
+  },
+  "first_native_to_completion": {
+    "added": [
+      "docs/CAMERA_003_COMPLETION_SCOPES.json",
+      "docs/CAMERA_003_VISUAL_REVIEW.json"
+    ],
+    "changed": [
+      ".github/workflows/camera-move.yml",
+      "PROJECT_STATUS.md",
+      "docs/CAMERA_003_IMPLEMENTATION.json",
+      "docs/WORK_LOG.md",
+      "scripts/check_camera_move.py",
+      "tests/README.md"
+    ],
+    "deleted": [],
+    "unchanged": 287,
+    "scope": "Only the reviewed native harness, workflow and documentation changed. No runtime, art/resource, shared helper or portable source-proof change."
+  },
+  "main_to_completion": {
+    "added": [
+      ".github/workflows/camera-move.yml",
+      "docs/CAMERA_003_COMPLETION_SCOPES.json",
+      "docs/CAMERA_003_IMPLEMENTATION.json",
+      "docs/CAMERA_003_VISUAL_REVIEW.json",
+      "scripts/check_camera_move.py",
+      "scripts/check_camera_move_source.mjs"
+    ],
+    "changed": [
+      "PROJECT_STATUS.md",
+      "README.md",
+      "docs/WORK_LOG.md",
+      "index.html",
+      "table-scene.css",
+      "table-scene.js",
+      "tests/README.md"
+    ],
+    "deleted": [],
+    "unchanged": 282,
+    "runtime_scope": "Only index.html camera UI/key branches and generated stamps, table-scene.js camera/input/API, and five camera-hint style lines in table-scene.css."
+  },
+  "preservation": {
+    "public_existing_paths_present_in_completion": 197,
+    "public_existing_paths_byte_mode_type_identical_to_completion": 184,
+    "public_existing_paths_different_in_completion": [
+      "PROJECT_STATUS.md",
+      "README.md",
+      "docs/WORK_LOG.md",
+      "index.html",
+      "table-scene.css",
+      "table-scene.js",
+      "tests/README.md",
+      "tests/test_ios_bridge.py",
+      "tests/test_now_playing.py",
+      "tests/test_round_collection.py",
+      "tests/test_sound.py",
+      "tests/test_table.py",
+      "tests/test_viewport.py"
+    ],
+    "resource_scope": "All existing public img/ and vendor/ leaves; all other preserved public leaves are also covered by the full tree comparison.",
+    "public_img_vendor_resource_entries": 61,
+    "public_img_vendor_resource_entries_unchanged": 61,
+    "source_only_differences_to_keep_from_public_at_release": [
+      "README.md",
+      "tests/README.md",
+      "tests/test_ios_bridge.py",
+      "tests/test_now_playing.py",
+      "tests/test_round_collection.py",
+      "tests/test_sound.py",
+      "tests/test_table.py",
+      "tests/test_viewport.py"
+    ],
+    "casino_room": {
+      "git_blob": "6dfa29f18df81aa601a65e959d89ddea5507310a",
+      "sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+      "same_in_all_four_sources": true
+    },
+    "shared_helpers": [
+      {
+        "path": "scripts/check_camera_look.py",
+        "sha256": "0373ec43f7f9894ba560da8affbe79d5a0c0278a17d600b29930f04fb2e53b64",
+        "git_blob": "46c2c99fa37723d4aac2298e5cf900fccff48a9a",
+        "same_in_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_camera_room.py",
+        "sha256": "ab791752314ff18177a844ade40adbf5519b608f4df07955adac82ba46cdf03a",
+        "git_blob": "4083e2e6e40078ab829c70f901531c4799975657",
+        "same_in_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_world_realism.py",
+        "sha256": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+        "git_blob": "459b6841e7982633a5cca99d860f22d915cef93f",
+        "same_in_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_chip_art.py",
+        "sha256": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+        "git_blob": "f07aa9c919c30949bc811ae5d5431d616c1430fd",
+        "same_in_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/capture_world.py",
+        "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+        "git_blob": "91405878023dca79ac3aacabb42c024275663b63",
+        "same_in_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_table_2d.py",
+        "sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+        "git_blob": "2110053e272195ef16a88e863191cf0f9046d503",
+        "same_in_main_first_native_and_completion": true
+      }
+    ],
+    "portable_source_proof": {
+      "path": "scripts/check_camera_move_source.mjs",
+      "sha256": "5a3af2ded7072a4b7f53b0d239243d4fb898ffac308ed171a111766d917c5761",
+      "same_in_first_native_and_completion": true,
+      "rerun_for_this_audit": false
+    },
+    "native_harness": {
+      "path": "scripts/check_camera_move.py",
+      "first_native_sha256": "ddadab66950ce11654d5db4c2d11073c22671f53cdea42eaa1b73c7c38138726",
+      "completion_sha256": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b"
+    }
+  },
+  "original_artifact_source_mapping": {
+    "run": 49548052525,
+    "reports": [
+      {
+        "artifact_name": "camera-move-old-phone",
+        "artifact_id": 16883691417,
+        "report_sha256": "3775e3b142fa198e1856acdb6ae237ce75d56a26263b11a45e65df9f1427193b",
+        "commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+        "raw_passed": false,
+        "runtime_source_hash_entries_matched": 22,
+        "served_asset_hash_entries_matched": 46,
+        "mismatches": []
+      },
+      {
+        "artifact_name": "camera-move-rotated-tablet",
+        "artifact_id": 16883836735,
+        "report_sha256": "7d4b8851098b621c6e16af04ad67c8a4e875d9da913ae2ac28f5892beff99f53",
+        "commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+        "raw_passed": false,
+        "runtime_source_hash_entries_matched": 22,
+        "served_asset_hash_entries_matched": 46,
+        "mismatches": []
+      },
+      {
+        "artifact_name": "camera-move-desktop",
+        "artifact_id": 16884381252,
+        "report_sha256": "6b9ffcbe156203d0539d5c9f40f5ec4258d76e782a0320afcfaca1a650c65064",
+        "commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+        "raw_passed": false,
+        "runtime_source_hash_entries_matched": 22,
+        "served_asset_hash_entries_matched": 46,
+        "mismatches": []
+      },
+      {
+        "artifact_name": "camera-move-phone",
+        "artifact_id": 16885665195,
+        "report_sha256": "2301f71617acf7fec43068c728d9a6cda26c75c9870355661f9220f968cb1fc9",
+        "commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+        "raw_passed": false,
+        "runtime_source_hash_entries_matched": 22,
+        "served_asset_hash_entries_matched": 46,
+        "mismatches": []
+      }
+    ],
+    "matched_source_hash_entries_total": 88,
+    "matched_served_asset_hash_entries_total": 184,
+    "mismatch_count": 0,
+    "note": "Counts are checked hash-map entries, not distinct files or behavioral assertions. Each raw report remains passed:false. The three candidate reports map to first_native; the pinned control maps to public_release_ref. The exact candidate runtime is preserved in completion."
+  },
+  "release_projection": {
+    "state": "UNPUBLISHED projection only; no prepared release commit/tree was inspected or created by this audit.",
+    "required_base_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "required_base_tree": "13d85aab21db6337a684b419e44f5d2abb20dc25",
+    "overlay_paths": [
+      "index.html",
+      "table-scene.js",
+      "table-scene.css",
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md"
+    ],
+    "expected_existing_entries": 197,
+    "expected_changed_entries": 5,
+    "expected_preserved_entries": 192,
+    "expected_additions": 0,
+    "expected_deletions": 0,
+    "expected_mode_or_type_changes": 0,
+    "note": "Calculated from the actual remote public tree and source overlay paths. Preserve the eight additional README/test differences from public instead of copying the source tree wholesale. Dated status/log may advance before release; audit the actual prepared release tree separately."
+  },
+  "final_tablet_source_mapping": {
+    "recorded_at_utc": "2026-12-15T13:47:44Z",
+    "status": "UNPUBLISHED_SOURCE_REVIEW",
+    "commit": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+    "tree": "b02fd41ef4bd3bba7b44e9812997269a901d26f0",
+    "parent_commit": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+    "parent_tree": "4a490e303552978f4730bed49b8acfef8f6d10cd",
+    "remote_recursive_tree_truncated": false,
+    "leaf_entries": 295,
+    "prior_source_audit_sha256": "3ffe7d43b04b4415e2ab6bfb56d36fc40b646131d4250fce5080b35ad6de6ddd",
+    "compared_with_completion": {
+      "changed": [
+        ".github/workflows/camera-move.yml",
+        "PROJECT_STATUS.md",
+        "docs/CAMERA_003_COMPLETION_SCOPES.json",
+        "docs/CAMERA_003_IMPLEMENTATION.json",
+        "docs/CAMERA_003_VISUAL_REVIEW.json",
+        "docs/WORK_LOG.md",
+        "scripts/check_camera_move.py",
+        "tests/README.md"
+      ],
+      "added": [],
+      "deleted": [],
+      "unchanged": 287,
+      "changed_scope": "Eight reviewed test/workflow/documentation paths only; no runtime or resource changes."
+    },
+    "runtime": [
+      {
+        "path": "index.html",
+        "git_blob": "9b9813aba1a0c1bef6d45244bb1312ef8aa89d3a",
+        "sha256": "e47b2c1f5b8e13618591d41981d26689205c3256be2b14661afbc92ce751fbbe",
+        "same_as_first_native_and_completion": true
+      },
+      {
+        "path": "table-scene.js",
+        "git_blob": "e5c30b8f8f34f8de8a49a3d20c5236da936f0b37",
+        "sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+        "same_as_first_native_and_completion": true
+      },
+      {
+        "path": "table-scene.css",
+        "git_blob": "8acd434995596fe3d023ed65818bc0aa4676957d",
+        "sha256": "3e63fba2fcb72c759cfd28cda7157265ae2de75b250df0cdf09cd16bb61ebc16",
+        "same_as_first_native_and_completion": true
+      }
+    ],
+    "build": "99a9d15c0ae2",
+    "stamp_evidence": "The committed index and all stamped dependencies are identical to the two previously recomputed, idempotent candidates. No stamp write or behavioral rerun was performed.",
+    "native_harness": {
+      "path": "scripts/check_camera_move.py",
+      "git_blob": "788db598ca010f7c8e3bc473fedc83e06df29ee1",
+      "sha256": "a97d89ec3d8f5c9ea8f0b21425815d69ef64c4b11c3b5534bd4c2f1b373be626"
+    },
+    "shared_helpers": [
+      {
+        "path": "scripts/check_camera_look.py",
+        "git_blob": "46c2c99fa37723d4aac2298e5cf900fccff48a9a",
+        "sha256": "0373ec43f7f9894ba560da8affbe79d5a0c0278a17d600b29930f04fb2e53b64",
+        "same_as_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_camera_room.py",
+        "git_blob": "4083e2e6e40078ab829c70f901531c4799975657",
+        "sha256": "ab791752314ff18177a844ade40adbf5519b608f4df07955adac82ba46cdf03a",
+        "same_as_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_world_realism.py",
+        "git_blob": "459b6841e7982633a5cca99d860f22d915cef93f",
+        "sha256": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+        "same_as_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_chip_art.py",
+        "git_blob": "f07aa9c919c30949bc811ae5d5431d616c1430fd",
+        "sha256": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+        "same_as_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/capture_world.py",
+        "git_blob": "91405878023dca79ac3aacabb42c024275663b63",
+        "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+        "same_as_main_first_native_and_completion": true
+      },
+      {
+        "path": "scripts/check_table_2d.py",
+        "git_blob": "2110053e272195ef16a88e863191cf0f9046d503",
+        "sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+        "same_as_main_first_native_and_completion": true
+      }
+    ],
+    "portable_source_proof_unchanged": true,
+    "public_img_vendor_entries_unchanged": 61,
+    "source_identity_mapping": "Original candidate prefixes at f6facc and completion capsules at d12 retain exactly the same runtime at 9da. The test-harness revisions remain separately identified; missing native results are not inferred from source identity.",
+    "release_projection_unchanged": {
+      "overlay_paths": [
+        "index.html",
+        "table-scene.js",
+        "table-scene.css",
+        "PROJECT_STATUS.md",
+        "docs/WORK_LOG.md"
+      ],
+      "existing_entries": 197,
+      "changed_entries": 5,
+      "preserved_entries": 192,
+      "additions": 0,
+      "deletions": 0,
+      "mode_or_type_changes": 0
+    },
+    "limits": "This extension audits committed source only. The final two tablet capsules and any later prepared production tree require their own result review; no deployment or public-serving claim is made."
+  },
+  "automatic_ci_triage": {
+    "recorded_at_utc": "2026-12-15T13:56:41Z",
+    "scope": "Read existing automatic-CI metadata, failed logs and the two failed chip report artifacts. No new test execution, rerun, runtime edit or assertion change.",
+    "source": {
+      "requested_head": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "actual_pull_request_merge_checkout": "e18cdf7804a40905bf2cbc277f2d8df423b4523d",
+      "merge_parents": [
+        "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+        "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c"
+      ],
+      "merge_tree": "4a490e303552978f4730bed49b8acfef8f6d10cd",
+      "exact_tree_match_to_completion": true,
+      "build": "99a9d15c0ae2"
+    },
+    "chip_workflow": {
+      "run": 49551819931,
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49551819931",
+      "workflow": ".github/workflows/chip-art.yml",
+      "conclusion": "failure",
+      "jobs_total": 23,
+      "jobs_successful": 21,
+      "jobs_failed": 2,
+      "unchanged_from_pre_camera003": {
+        "scripts/check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+        ".github/workflows/chip-art.yml": "c5da3453283c9aae88b830fc4e1a81456a6c4f119b9521f1179a2fbc1fb95dbe"
+      },
+      "limits": {
+        "internal_seconds": 600,
+        "outer_shell_seconds": 630,
+        "kill_after_seconds": 10
+      },
+      "failed_cases": [
+        {
+          "job_id": 152567824234,
+          "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49551819931/job/152567824234",
+          "artifact_id": 16884489890,
+          "artifact_name": "chip-chromium-cinematic-tablet-gilded",
+          "archive_sha256": "37ba1b93886546f7d73b0a603bae16128ff3b197db0927fa5e3505b6f68b768a",
+          "report_sha256": "60921fdb0f3742f8fe7e65ecfc287ac5cafa18a39f17028b5348988058f1c62c",
+          "raw_passed": false,
+          "failure": "Chip acceptance exceeded its whole-process deadline",
+          "current_step": "activate #rack [data-v=\"5\"]",
+          "elapsed_seconds": 600.213,
+          "outer_shell_exit_code": 124,
+          "completed_assertions": 84,
+          "failed_assertions": 0,
+          "source_hash_entries_matched": 22,
+          "source_mismatches": [],
+          "page_errors": [],
+          "console_errors_or_warnings": [],
+          "failed_requests": [],
+          "failed_local_responses": [],
+          "completed_pngs": [
+            {
+              "file": "gilded-maker.png",
+              "sha256": "d2abb8bd82c967ac0092da022354c8a55249ad231fef3f0fab16179a1fe68ada"
+            }
+          ],
+          "failure_state": {
+            "bank": 9944,
+            "bets": {
+              "main": 56,
+              "ll": 0,
+              "tri": 0,
+              "bu": 0
+            },
+            "phase": "betting"
+          },
+          "recorded_native_primary_pointerdowns": 35,
+          "all_recorded_pointerdowns_primary": true,
+          "maximum_recorded_pointerdown_queue_delay_ms": 13398.4,
+          "precise_interruption": "Pending $5 Lucky Lucky activation began at 573.560 s but never recorded its target-readiness/input-action row or a dispatched chip pointer event. Last completed action selected Lucky Lucky, after all six denomination activation/refund checks and the main mixed wager. Recorded bank 9,944, main wager 56 and side wagers 0 are consistent; no failed debit or duplicate activation is observed.",
+          "incomplete_obligations": [
+            "Pending side-chip activation and remaining side wagers",
+            "Final table capture/surface assertions",
+            "Final Clear and terminal suite checks"
+          ]
+        },
+        {
+          "job_id": 152567825271,
+          "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49551819931/job/152567825271",
+          "artifact_id": 16886965421,
+          "artifact_name": "chip-chromium-cinematic-phone-ceramic",
+          "archive_sha256": "2a9d564df1d889098547e205429c9c98fda8f407eb222cbdf4e09ac604ba647b",
+          "report_sha256": "7a8289ac883edaf0087899c470e4acb4cecb0ce9d0213856b0235fbe63e6d7a9",
+          "raw_passed": false,
+          "failure": "Chip acceptance exceeded its whole-process deadline",
+          "current_step": "capture ceramic-table",
+          "elapsed_seconds": 600.309,
+          "outer_shell_exit_code": 124,
+          "completed_assertions": 100,
+          "failed_assertions": 0,
+          "source_hash_entries_matched": 22,
+          "source_mismatches": [],
+          "page_errors": [],
+          "console_errors_or_warnings": [],
+          "failed_requests": [],
+          "failed_local_responses": [],
+          "completed_pngs": [
+            {
+              "file": "ceramic-maker.png",
+              "sha256": "5cf10bc7c42c3e176acaac795702909d3f3da62d739e643014e9e74b387cdd04"
+            }
+          ],
+          "failure_state": {
+            "bank": 9929,
+            "bets": {
+              "main": 56,
+              "ll": 5,
+              "tri": 5,
+              "bu": 5
+            },
+            "phase": "betting"
+          },
+          "recorded_native_primary_pointerdowns": 40,
+          "all_recorded_pointerdowns_primary": true,
+          "maximum_recorded_pointerdown_queue_delay_ms": 17769.4,
+          "precise_interruption": "All six denomination activation/refund checks and the main wager of 56 plus three side wagers of 5 completed, with bank 9,929. The final ceramic-table capture began at 527.972 s, hit the existing 20-second Playwright screenshot timeout, fell back to Chromium CDP, and was interrupted at the 600-second whole-case deadline. No final table PNG exists.",
+          "incomplete_obligations": [
+            "Final table PNG and post-capture surface assertions",
+            "Final Clear and terminal suite checks"
+          ]
+        }
+      ],
+      "relation_to_camera_change": "These cases exercise native single-contact chip taps and collection controls, not the new two-finger/Shift movement. Every recorded functional assertion passed. The phone interruption is screenshot readback; the tablet interruption precedes the pending chip's recorded readiness/dispatch. This is incomplete bounded CI evidence, not a demonstrated chip-accounting or camera-ownership regression.",
+      "unresolved_limit": "The underlying cause of the observed long browser/input/readback delays was not isolated. This audit does not call the timing pre-existing, certify performance, or count either failed job as a pass."
+    },
+    "game_workflow": {
+      "run": 49551819838,
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49551819838",
+      "status_method": "One job-status snapshot only; then inspected logs for the three already-completed failures.",
+      "jobs_at_snapshot": [
+        {
+          "job_id": 152567822969,
+          "name": "WebKit (core)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "job_id": 152567823424,
+          "name": "Save reliability (webkit)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "job_id": 152567823447,
+          "name": "Save reliability (chromium)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152567823460,
+          "name": "WebKit (shared)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "job_id": 152567823545,
+          "name": "WebKit (worlds)",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ],
+      "completed_failures": [
+        {
+          "job_id": 152567823424,
+          "name": "Save reliability (webkit)",
+          "tests_run": 13,
+          "errors": 1,
+          "method": "test_stale_tab_cannot_replace_two_completed_wins",
+          "source_location": "tests/test_session_safety.py:246",
+          "observed_error": "Page.evaluate: ReferenceError: Can't find variable: __bj",
+          "observation": "The first tab completed two wins and its bankroll assertion of 1,050. The takeover helper returned; the immediate second-tab bankroll read errored because the game instance was absent. This is not a recorded bankroll-value mismatch.",
+          "prior_exact_match": {
+            "run": 49176433582,
+            "job_id": 151278918345,
+            "source": "f0eaee9d0a69a816231f45743e59e654c1e2f797",
+            "same_method_and_line": true,
+            "same_error": true,
+            "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49176433582/job/151278918345"
+          },
+          "relationship": "The session fixture explicitly selects classic 2D and disables WebGL. Its test file and session-guard.js are byte-identical to pre-CAMERA-003 main. The failure predates this camera feature.",
+          "limitation": "Historical session-handoff reliability issue remains open; the log does not identify the intervening ownership/navigation cause or prove recovery completed."
+        },
+        {
+          "job_id": 152567823460,
+          "name": "WebKit (shared)",
+          "tests_run": 20,
+          "failures": 1,
+          "method": "test_no_coach_hints_at_a_shared_table",
+          "source_location": "tests/test_coach_shared.py:73",
+          "observed_error": "AssertionError: 'coach is off' not found in 'You can change table rules between hands.'",
+          "prior_exact_match": {
+            "run": 49214600883,
+            "job_id": 151401977794,
+            "source": "543ec19e305223a0a4d3cd2d8e617b5cea5d4491",
+            "same_method_and_line": true,
+            "same_error": true,
+            "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49214600883/job/151401977794"
+          },
+          "relationship": "The test and settings-note paths are unchanged by CAMERA-003. The same expected/actual text mismatch is present in the inspected pre-feature baseline log.",
+          "additional_log_observation": "The service test also emitted Route.fetch: Request context disposed during outstanding local /table/poll callbacks. The unittest summary lists one assertion failure and no test errors; the full log is not described as clean.",
+          "limitation": "The historical coach-note assertion remains failing; this audit does not amend it or claim the complete shared suite passes."
+        },
+        {
+          "job_id": 152567823545,
+          "name": "WebKit (worlds)",
+          "tests_run": 28,
+          "subtest_failures": 2,
+          "method": "test_rotated_maker_gestures_match_landscape_and_preserve_the_live_camera",
+          "source_location": "tests/test_cinematic_table.py:801",
+          "observed_error": "AssertionError: 0.5394317601386334 not greater than 1",
+          "failed_rotations": [
+            false,
+            true
+          ],
+          "prior_exact_match": {
+            "run": 49214600883,
+            "job_id": 151401977606,
+            "source": "543ec19e305223a0a4d3cd2d8e617b5cea5d4491",
+            "prior_source_location": "tests/test_cinematic_table.py:766",
+            "same_method_and_both_rotations": true,
+            "same_measured_value_and_threshold": true,
+            "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49214600883/job/151401977606"
+          },
+          "relationship": "previewCamera, turnPreview, localPoint and listener registration are byte-identical to pre-CAMERA-003 main. The modified gameplay-input handler exits while state.preview is true. The exact observed threshold failure in both rotations predates this feature.",
+          "limitation": "The legacy Maker gesture test remains failing. This is separate from the focused native Maker/save/pixel evidence and is not relabeled as a pass."
+        }
+      ],
+      "unchanged_source_paths": [
+        {
+          "path": "tests/test_cinematic_table.py",
+          "sha256": "c989cc2a430e414709ed7b628b7d0482eee007f1b4cd599af5854a3c464e94e8"
+        },
+        {
+          "path": "tests/test_session_safety.py",
+          "sha256": "7096b3300fb3a3d0dab47babc3fb14e65ff37af4594dce2e10bec0b588cb3547"
+        },
+        {
+          "path": "tests/test_coach_shared.py",
+          "sha256": "a631ed5dc3ca764653846ce2c75b97c41e200da6a3ae7cf4dc33ee274b478a55"
+        },
+        {
+          "path": "session-guard.js",
+          "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b"
+        }
+      ],
+      "unchanged_preview_function_sha256": {
+        "localPoint": "55cc3b0e5350a996f4a6653c3271f74ff9ed8b65b90fbbe803eabdbde902377a",
+        "listen": "64c927e752cfd6bb01f5f8b2ef01e868b4ed8f7cf4e5fa186d6b1c17261120d6",
+        "previewCamera": "3ae9ef615662126be411c218eafc306ea9311ff363d71b62f0694aee4aa8050d",
+        "turnPreview": "af39981b0749227abc44fbf5fde5a2c2c1c3c3d9d35e33624e66e5259feef091"
+      },
+      "comparison_base": "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+      "comparison_candidate": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+      "conclusion": "All three completed Game/table failure signatures are directly matched in inspected pre-CAMERA-003 logs and their relevant source paths are unchanged. No new camera regression is identified by these failures. The broad workflow is not accepted as passing; the core job was still in progress at the sole status snapshot."
+    },
+    "release_interpretation": "These results preserve focused CAMERA-003 acceptance as a separately scoped decision. Existing session/coach/Maker failures and incomplete chip jobs remain explicit limitations. They are neither silently waived as passes nor claimed fixed by the camera change."
+  },
+  "limits": [
+    "This proves committed source identity and scope, not completion or visual acceptance of run49551810673.",
+    "No raw failed or timed-out report is relabeled as passing.",
+    "No website, Pages deployment, native binary, physical device or browser-performance verification is claimed.",
+    "Remote refs are observations at the recorded time; recheck the public parent and actual release tree before publication.",
+    "The projected five-file overlay is an expected packaging contract, not evidence that publication occurred."
+  ]
+}

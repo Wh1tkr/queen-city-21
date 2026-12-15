@@ -1,0 +1,266 @@
+{
+  "feature": "CAMERA-003",
+  "recorded_at_utc": "2026-12-15T13:09:36Z",
+  "state": "Accepted source/native/visual evidence; publication pending",
+  "base_main": "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+  "base_public_release": "61539141ad1a93a59f282c537e06f5116704e63e",
+  "claim_commit": "9ded05757cb4ea5661c58812001267a3154766e4",
+  "branch": "codex/camera-003-table-position",
+  "candidate_build": "99a9d15c0ae2",
+  "runtime_sha256": {
+    "index.html": "e47b2c1f5b8e13618591d41981d26689205c3256be2b14661afbc92ce751fbbe",
+    "table-scene.js": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+    "table-scene.css": "3e63fba2fcb72c759cfd28cda7157265ae2de75b250df0cdf09cd16bb61ebc16"
+  },
+  "behavior": {
+    "touch": "One finger looks. Two-finger centroid motion repositions the eye: down approaches the table, up retreats, horizontal motion shifts the viewpoint. Span controls pinch zoom.",
+    "desktop": "Shift at mouse-down latches movement until release. Plain drag looks; wheel zooms. In camera controls, Shift+arrows move, plain arrows look.",
+    "framing": "Eye height stays at the existing seated height for the zoom. The camera aims toward the table center plus the existing look adjustment, giving a steeper default view as it approaches.",
+    "gain": "12 scene units per shorter logical viewport dimension; keyboard step .08 gives .96 units before clamping.",
+    "bounds": "Yaw-local lateral offset is within +/-3; the forward component stays at least 3; total horizontal radius is no larger than the seated orbit at the current zoom.",
+    "anchor": "Position, centroid, span, distance and look angle come from the gesture-start snapshot. Interleaved contact events cannot accumulate final centered-pinch drift.",
+    "ownership": "A second contact cancels a held chip through the existing cancellation path. Shift-drag bypasses physical chip pick/grab/tap. Three contacts pause movement; contact-count changes establish a fresh baseline.",
+    "lifecycle": "Reset cancels input and restores original seat/zoom/look. Destroy clears new offsets. Maker preview remains separate. Done retains the existing normal-play zoom clamp."
+  },
+  "independent_bounds_review": {
+    "method": "Read-only source and algebra review, separate from the implementation contributor.",
+    "proof": [
+      "Let r=d*cos(seatedPitch), X=slideX and Z=r-slideZ before yaw rotation.",
+      "The minimum r is 7*cos(.62)=5.697149196637737, greater than sqrt(3^2+3^2).",
+      "The implementation gives abs(X)<=3 and 3<=Z<=sqrt(r^2-X^2), hence X^2+Z^2<=r^2.",
+      "Y remains .025+d*sin(seatedPitch), the previous seated height. Yaw preserves the horizontal norm.",
+      "The eye envelope is not expanded, and the room-cut direction stays nonzero."
+    ],
+    "limit": "This is a position-envelope argument, not new all-world/all-angle pixel certification."
+  },
+  "source_proof": {
+    "script": "scripts/check_camera_move_source.mjs",
+    "receipt_sha256": "1e414a849b5e84a95b44ce590a75a240a528516be4d94bb7176187bc87a05603",
+    "receipt": {
+      "feature": "CAMERA-003",
+      "recorded_at_utc": "2026-12-15T13:10:08.358Z",
+      "baseline_ref": "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+      "source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "baseline_source_sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+      "proof_script_sha256": "5a3af2ded7072a4b7f53b0d239243d4fb898ffac308ed171a111766d917c5761",
+      "assertions_passed": 21,
+      "assertions_failed": 0,
+      "checks": [
+        {
+          "name": "All source outside camera/input, destroy reset and API export is byte-identical",
+          "passed": true
+        },
+        {
+          "name": "Original seat, zero-slide look/zoom and Reset matrices are exactly preserved",
+          "passed": true,
+          "details": {
+            "profiles": [
+              "casino-phone",
+              "casino-desktop",
+              "lodge-phone",
+              "lodge-desktop",
+              "rotated-tablet"
+            ]
+          }
+        },
+        {
+          "name": "moveBy uses the agreed sign and 12-unit normalized gain",
+          "passed": true
+        },
+        {
+          "name": "Slide preserves exact eye height and looks at the table center",
+          "passed": true
+        },
+        {
+          "name": "Yaw rotates the moved position without changing its height or radius",
+          "passed": true
+        },
+        {
+          "name": "Extreme moves stay within side, forward, old-radius and unchanged-height bounds",
+          "passed": true,
+          "details": {
+            "poses": [
+              {
+                "profile": "casino-phone",
+                "distance": 7,
+                "original_radius": 6.039649493603327
+              },
+              {
+                "profile": "casino-phone",
+                "distance": 23,
+                "original_radius": 19.844562621839504
+              },
+              {
+                "profile": "casino-desktop",
+                "distance": 7,
+                "original_radius": 6.303129716468738
+              },
+              {
+                "profile": "casino-desktop",
+                "distance": 23,
+                "original_radius": 20.710283354111567
+              },
+              {
+                "profile": "lodge-phone",
+                "distance": 7,
+                "original_radius": 5.697149196637737
+              },
+              {
+                "profile": "lodge-phone",
+                "distance": 23,
+                "original_radius": 18.71920450323828
+              },
+              {
+                "profile": "lodge-desktop",
+                "distance": 7,
+                "original_radius": 5.697149196637737
+              },
+              {
+                "profile": "lodge-desktop",
+                "distance": 23,
+                "original_radius": 18.71920450323828
+              }
+            ]
+          }
+        },
+        {
+          "name": "Parallel native-event-shaped pointer moves translate without changing final zoom or height",
+          "passed": true
+        },
+        {
+          "name": "Interleaved centered vertical pinch has no position-offset or extreme-gaze drift",
+          "passed": true
+        },
+        {
+          "name": "Centered pinch round trip restores the exact original pose",
+          "passed": true
+        },
+        {
+          "name": "Focused negative control detects the omitted gaze anchor",
+          "passed": true,
+          "details": {
+            "unanchored_gaze_drift_radians": 0.026745390104476297
+          }
+        },
+        {
+          "name": "Final anchored slide/pinch is independent of which finger event arrives first",
+          "passed": true
+        },
+        {
+          "name": "Shift at mouse-down locks movement and bypasses chip pick/grab/tap",
+          "passed": true
+        },
+        {
+          "name": "Second contact cancels the original chip pointer and never completes a tap",
+          "passed": true
+        },
+        {
+          "name": "Three contacts freeze the transform",
+          "passed": true
+        },
+        {
+          "name": "Returning from three to two contacts establishes a fresh baseline",
+          "passed": true
+        },
+        {
+          "name": "Returning from two to one contact establishes a fresh baseline",
+          "passed": true
+        },
+        {
+          "name": "Reset clears held-pointer anchors and restores the exact seat",
+          "passed": true
+        },
+        {
+          "name": "Done retains moved framing within the normal zoom range",
+          "passed": true
+        },
+        {
+          "name": "Done retains the existing normal-play distance clamp",
+          "passed": true
+        },
+        {
+          "name": "Gameplay camera APIs cannot change the stored pose while Maker preview is active",
+          "passed": true
+        },
+        {
+          "name": "Production localPoint agrees across rotation within floating-point round-trip tolerance",
+          "passed": true,
+          "details": {
+            "tolerance": 1e-12,
+            "maximum_errors": [
+              {
+                "key": "eye",
+                "maximum": 1.7763568394002505e-15
+              },
+              {
+                "key": "matrix",
+                "maximum": 1.7763568394002505e-15
+              },
+              {
+                "key": "projection",
+                "maximum": 0
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "Production camera/input functions executed with bundled Three.js and minimal event/DOM stubs; exact source and numeric identities, not a browser or gameplay integration result.",
+      "limitations": [
+        "Native trusted-input ownership, actual visible cards/buttons, saved-game equality and rendered visual acceptance remain the focused browser gates.",
+        "Bounds preserve the existing horizontal eye envelope and height; this receipt does not certify every world at every oblique gaze."
+      ]
+    }
+  },
+  "other_local_checks": {
+    "renderer_node_syntax": "passed",
+    "inline_script_node_syntax": "passed, one script",
+    "build_stamp_idempotence": "passed",
+    "git_diff_check": "passed"
+  },
+  "preserved_scope": [
+    "All renderer source outside camera/input, destroy reset and API export is byte-identical to the base.",
+    "Game-page changes are camera hints/menu text, four modified-arrow branches and generated dependency/build stamps.",
+    "Styles add only pointer-specific camera-hint visibility.",
+    "World geometry, room source, artwork, chips, cards, blackjack rules, accounting, save implementation, 2D table styles and offline helper are unchanged."
+  ],
+  "native_browser_gate": {
+    "state": "All composed obligations verified",
+    "workflow": ".github/workflows/camera-move.yml",
+    "cases": [
+      "casino-phone",
+      "rotated-tablet-with-saved-signals",
+      "desktop",
+      "pinned-current-release-phone-negative"
+    ],
+    "max_case_seconds": 600,
+    "requires": "Trusted input, actual WebGL matrices/images, useful moved-view wager and hand, full camera save preservation, contact recovery, Reset/Maker and independent image review.",
+    "run_id": 49548052525,
+    "run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49548052525",
+    "completion_plan": "docs/CAMERA_003_COMPLETION_SCOPES.json",
+    "prefix_visual_review": "docs/CAMERA_003_VISUAL_REVIEW.json",
+    "completion_run_id": 49551810673,
+    "final_run_id": 49554854074,
+    "final_source": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+    "acceptance_record": "docs/CAMERA_003_ACCEPTANCE.json"
+  },
+  "limits": [
+    "No physical iPhone/Safari or device frame-rate claim.",
+    "The most inward close-up can put outer wallet chips outside the viewport; normal camera recovery remains required.",
+    "Done can adjust eye position/base pitch when bringing Explore zoom outside 11.8-19 back into normal play bounds.",
+    "No new native binary is distributed by this web change."
+  ],
+  "validation_source_sha256": {
+    "scripts/check_camera_move.py": "ddadab66950ce11654d5db4c2d11073c22671f53cdea42eaa1b73c7c38138726",
+    "scripts/check_camera_move_source.mjs": "5a3af2ded7072a4b7f53b0d239243d4fb898ffac308ed171a111766d917c5761",
+    ".github/workflows/camera-move.yml": "247c1470eee03e844c3ba3ae30c8668aacd10420c6f386afd208c5450a07120f"
+  },
+  "candidate_source_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+  "completion_validation_source_sha256": {
+    "scripts/check_camera_move.py": "141e7701710c37b01163d40bdf1413b5827e44113036f028bcbcdb4eeddad32b",
+    ".github/workflows/camera-move.yml": "93795246dee02c6b42fbf0480fee9769a4d02bc0437686c2f53349fb54a87fad"
+  },
+  "final_tablet_validation_source_sha256": {
+    "scripts/check_camera_move.py": "a97d89ec3d8f5c9ea8f0b21425815d69ef64c4b11c3b5534bd4c2f1b373be626",
+    ".github/workflows/camera-move.yml": "1e1850b7c85f68c9fe820f8940713a84892658383f9d030c464f2068282229ce"
+  }
+}

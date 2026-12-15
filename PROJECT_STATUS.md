@@ -1,21 +1,35 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T12:46:07Z (UTC)\
-**Current public release:** CAMERA-002 — published and verified, build `75a86dd0320e`\
-**Active feature:** None — CAMERA-002 complete\
-**Current owner:** Unclaimed; ready for the next task\
-**Active branch:** None; completion recorded on `main`\
-**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
-**Review:** [merged PR #39](https://github.com/Wh1tkr/queen-city-21/pull/39)\
-**Accepted source:** `80e3becd77ba13d133245148dec78f818210c9e0`\
-**Tested runtime:** `835256d1471ce53a2bdbcd7b47f78f85fc2dcebb`\
-**Main merge:** `9166a96a1ff3c40dd60c29844e39ba140b5a7cbf`\
-**Release branch commit:** `61539141ad1a93a59f282c537e06f5116704e63e`\
-**Pages deployment:** [run 49542924139](https://github.com/Wh1tkr/queen-city-21/actions/runs/49542924139), succeeded\
-**Acceptance:** [CAMERA_002_ACCEPTANCE.json](docs/CAMERA_002_ACCEPTANCE.json)\
-**Final receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)
+**Status snapshot:** 2026-12-15T13:57:55Z (UTC)\
+**Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
+**Active feature:** CAMERA-003 — accepted; publication pending\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/camera-003-table-position`\
+**Accepted candidate build:** `99a9d15c0ae2` — source, native input/gameplay and visual review complete\
+**Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
+**Acceptance:** [CAMERA_003_ACCEPTANCE.json](docs/CAMERA_003_ACCEPTANCE.json)\
+**Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
+**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## CAMERA-003 accepted — publish the reviewed camera controls
+
+Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:57:55Z**. The owner requests easier movement toward/over the table with two fingers and has authorized publication. The isolated feature preserves main `869bceeb0d356938a073c791012ceafa4fb8e2f2`; the public parent remains `61539141ad1a93a59f282c537e06f5116704e63e` until the explicit release update and HTTP verification.
+
+Build `99a9d15c0ae2` lets two fingers move toward/over the felt or sideways while pinch still zooms and one finger looks around. Downward motion gives a steeper view from the existing eye height. On desktop, Shift-drag and modified arrows move the viewpoint. Menu → Move and look around provides input-specific hints, Reset and Done. Gesture-start position/zoom/gaze anchors prevent interleaved-contact drift; a second finger cancels chip ownership, and contact-count changes rebase. Reset restores the original seat and clears held input. The existing Done zoom clamp and independent Maker preview remain.
+
+**Accepted evidence:** four logical source/profile cases composed from16 raw reports, with **2,531 passing assertion executions** (2,007 candidate and524 pinned-negative) and **31 registered PNG captures plus two diagnostic duplicates**, all33 individually reviewed. Eleven bounded capsules completed successfully. Five earlier raw reports remain failed: three deadlines and two unsuitable UI/pixel oracles; only their completed observations are reused. [The acceptance receipt](docs/CAMERA_003_ACCEPTANCE.json) maps every source, harness, run, artifact, report, image and obligation without relabeling a failure. The first run is49548052525, completion run49551810673, and final tablet run49554854074. All three candidate sources have identical runtime bytes.
+
+Native phone, rotated tablet with saved hand signals, desktop and pinned public phone checks cover moved-view wagers, larger card framing, one-finger look, pinch/chip ownership, Shift over a physical chip,3-to-2-to-1 contact recovery, a fully released new pair after cancellation, bounds, Reset and native Stand/Next. Each deliberate round settles exactly once, draws one extra dealer card and records one history entry; Next preserves the settled result. All four Reset pairs and four Maker pairs are byte-identical, with exact recorded camera matrix comparisons. Completed terminal page/console/request/source/served-byte checks pass. The source proof separately passes21 checks, including the anchored-look negative control and safe-position envelope.
+
+**Maker scope:** completed prefixes verify active-hand Maker save preservation, its existing revision increment and return pose. New same-run pixel pairs use fresh betting fixtures. This is the documented bounded composition, not an uninterrupted original active-hand Maker pixel pair. Closer phone/tablet views intentionally crop some outer chips and betting artwork; the cards, relevant play actions and recovery controls remain clear, and Reset restores the full seated layout.
+
+[Independent source mapping](docs/CAMERA_003_SOURCE_AUDIT.json) verifies the three runtime files, build/dependency stamps, unchanged helpers/resources and the final test-only commits. Runtime changes are restricted to camera/input in table-scene.js, camera UI/key branches and generated stamps in index.html, and five hint-style lines in table-scene.css. Worlds, artwork, rules, accounting, chip/card rendering, save/session code and 2D behavior remain unchanged. The planned public overlay is exactly those three runtime files plus this dated status and WORK_LOG:197 entries total, five changes,192 preserved, no additions/deletions/mode changes.
+
+Automatic 2D and iPhone simulator workflows also passed. The broader chip workflow has21 successful jobs and two incomplete deadlines, without a failed functional assertion. General WebKit takeover, shared-coach wording and rotated-Maker threshold failures have exact earlier-run matches and unchanged relevant source; they remain documented limitations, not fixed or passing results. These are separate from the completed focused camera acceptance. Evidence uses simulated browser sizes and software WebGL; it does not certify physical iPhone/Safari gesture performance or frame rate.
+
+**Next action:** merge reviewed PR40, prepare and independently compare the exact five-file production overlay against the current public parent, publish under the owner's existing authorization, and verify Pages plus public bytes/build. Only then mark CAMERA-003 live and release ownership. DESKTOP-001 remains queued; account development stays last.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 

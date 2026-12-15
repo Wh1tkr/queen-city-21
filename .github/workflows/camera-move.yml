@@ -1,0 +1,189 @@
+name: Gameplay camera movement evidence
+
+on:
+  push:
+    branches: [codex/camera-003-table-position]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Evidence scope
+        type: choice
+        options: [completion, full, tablet]
+        default: completion
+
+permissions:
+  contents: read
+
+jobs:
+  movement:
+    if: (github.event_name == 'workflow_dispatch' && inputs.suite == 'full') || contains(github.event.head_commit.message, '[camera-move-candidate]')
+    name: Camera movement (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: phone
+            profile: phone
+            negative: false
+          - case: rotated-tablet
+            profile: tablet
+            negative: false
+          - case: desktop
+            profile: desktop
+            negative: false
+          - case: old-phone
+            profile: phone
+            negative: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.negative
+        with:
+          ref: 61539141ad1a93a59f282c537e06f5116704e63e
+          path: .ci-baselines/camera-move
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Verify native camera movement and gameplay
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_camera_move.py
+          ${{ matrix.negative && '--root .ci-baselines/camera-move --negative-control' || '' }}
+          --profile "${{ matrix.profile }}" --timeout 600
+          --output "${{ runner.temp }}/camera-move-${{ matrix.case }}"
+      - name: Save movement, gameplay, Reset and Maker evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-move-${{ matrix.case }}
+          path: ${{ runner.temp }}/camera-move-${{ matrix.case }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  completion:
+    if: (github.event_name == 'workflow_dispatch' && inputs.suite == 'completion') || contains(github.event.head_commit.message, '[camera-move-completion]')
+    name: Camera completion (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: phone-play
+            profile: phone
+            scope: play-tail
+            negative: false
+          - case: tablet-play
+            profile: tablet
+            scope: play-tail
+            negative: false
+          - case: desktop-play
+            profile: desktop
+            scope: play-tail
+            negative: false
+          - case: old-phone-play
+            profile: phone
+            scope: play-tail
+            negative: true
+          - case: phone-maker
+            profile: phone
+            scope: maker-tail
+            negative: false
+          - case: tablet-maker
+            profile: tablet
+            scope: maker-tail
+            negative: false
+          - case: desktop-maker
+            profile: desktop
+            scope: maker-tail
+            negative: false
+          - case: old-phone-maker
+            profile: phone
+            scope: maker-tail
+            negative: true
+          - case: phone-maximum
+            profile: phone
+            scope: maximum-only
+            negative: false
+          - case: tablet-input
+            profile: tablet
+            scope: input-tail
+            negative: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.negative
+        with:
+          ref: 61539141ad1a93a59f282c537e06f5116704e63e
+          path: .ci-baselines/camera-move
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Complete the recorded camera obligations
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_camera_move.py
+          ${{ matrix.negative && '--root .ci-baselines/camera-move --negative-control' || '' }}
+          --profile "${{ matrix.profile }}" --scope "${{ matrix.scope }}" --timeout 600
+          --output "${{ runner.temp }}/camera-completion-${{ matrix.case }}"
+      - name: Save completed scope and original pixel evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-completion-${{ matrix.case }}
+          path: ${{ runner.temp }}/camera-completion-${{ matrix.case }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  tablet-recovery:
+    if: (github.event_name == 'workflow_dispatch' && inputs.suite == 'tablet') || contains(github.event.head_commit.message, '[camera-move-tablet]')
+    name: Camera final tablet (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: tablet-recovery
+            scope: recovery-tail
+          - case: tablet-maximum
+            scope: maximum-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Finish the two remaining tablet obligations
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_camera_move.py
+          --profile tablet --scope "${{ matrix.scope }}" --timeout 600
+          --output "${{ runner.temp }}/camera-final-${{ matrix.case }}"
+      - name: Save completed tablet evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-final-${{ matrix.case }}
+          path: ${{ runner.temp }}/camera-final-${{ matrix.case }}/
+          if-no-files-found: warn
+          retention-days: 7

@@ -9,7 +9,7 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 - Play with friends: one phone hosts a table and friends join with a six-character code or an invite link
 - Training room: dealer-led lessons, a basic strategy drill, a Hi-Lo card counting drill and a strategy chart
 - Six immersive 3D worlds: Grand Casino, Astral Station, Everdawn Grove, Ocean Observatory, Ember Citadel, and Christmas Lodge
-- Physical table equipment, playing cards and wager chips, with camera orbit and zoom throughout normal play
+- Physical table equipment, playing cards and wager chips, with camera look, position and zoom controls throughout normal play
 - Casino Maker: one editor for 2D tables and 3D worlds, with live previews, presets, saved designs, materials, lighting, chips, cards and table rules
 - Portrait and landscape layouts
 
@@ -59,7 +59,7 @@ The 3D header shows **Menu** and a compact status with the current wager and tur
 
 A result appears briefly at settlement and clears before betting reopens. **Hand history** keeps the details available. With **Leave the cards out until I tap** enabled in solo play, the cards stay in place after the result disappears. Select **Next hand** or tap the table to continue.
 
-The 3D camera stays active throughout the hand. Drag an open area up, down or sideways to look around the whole world, including toward the ceiling or sky and down toward the floor. Pinch or scroll to zoom. **Menu → Look around and reset view** opens the camera controls; the arrow keys look around and **+** or **−** zoom. **Reset** returns to your seat. **Done** closes the controls and keeps your viewing direction. When hand signals are enabled, open these camera controls first: regular action buttons temporarily return so looking around does not signal a play. The saved hand-signal preference is preserved. Casino Maker keeps its own table-focused preview; **Explore world** opens the full world camera.
+The 3D camera stays active throughout the hand. Drag one finger in an open area to look around, including toward the ceiling or sky and down toward the floor. Drag two fingers down to move closer and over the felt, up to move back, or sideways to shift your viewpoint. From the default view, moving closer gives a steeper view over the felt. Movement stays above the table and within the existing room boundaries. Pinch to zoom. On a computer, drag to look, **Shift-drag** to move, and scroll to zoom. **Menu → Move and look around** opens the camera controls; arrow keys look around, **Shift + arrow keys** move, and **+** or **−** zoom. **Reset** returns to your original seat. **Done** closes the camera controls without resetting your view. When hand signals are enabled, open these camera controls first: regular action buttons temporarily return so moving the camera does not signal a play. The saved hand-signal preference is preserved. Casino Maker keeps its own table-focused preview; **Explore world** opens the full world camera.
 
 Choose a world in **Casino Maker → 3D World** without changing the current hand or bankroll. Table styles remain independently customizable, and saved designs retain their world.
 
