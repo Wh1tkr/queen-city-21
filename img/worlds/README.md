@@ -9,17 +9,17 @@ These six original PNGs were created on 2026-12-13 with the built-in `image_gen.
 Each world has a single 360° coordinate system. The six 640 × 400 `-preview.webp` files are captures of the Casino Maker display table using the same renderer as play. They include two sample faces, one back and six chip denominations. These display pieces are independent of the active hand.
 
 * **Grand Casino** has modeled windows, illuminated bar shelves, brass fittings, curved upholstered seating, a satin wood floor and a woven rug. The city exterior wraps once around a world-fixed cylinder beyond the glazing; its image join is aligned behind the solid back-bar wall. Tall joinery uses vertical wood grain, while counters use continuous slab material. Shared static light spill and contact shading add depth without per-object lights.
-* **Christmas Lodge** has a stone hearth with distinct flame tongues and restrained glow, timber paneling, bookshelves, three exterior fir silhouettes, an irregular decorated tree and gifts. Its light switch controls the decorative bulbs. The tree and ornaments belong only to this room.
+* **Christmas Lodge** has a stone hearth with turbulent flame edges and restrained glow, timber paneling, bookshelves, layered exterior fir silhouettes, an irregular decorated tree and gifts. Its light switch controls the decorative bulbs. The tree and ornaments belong only to this room.
 * **Astral Station** has a dry coated-panel deck with structural window bays around a single spherical planet, procedural terrain, clouds and atmosphere. The star positions are generated from a fixed seed.
-* **Everdawn Grove** has broad soil and moss ground, asymmetric banks, partly buried roots, curved fern fronds and a few embedded crystal clusters.
-* **Ocean Observatory** has a dry stone deck and structural glazing. The layered reef, kelp, coral and two fish schools sit outside the observation boundary.
-* **Ember Citadel** has broad rough basalt ground with a few connected lava channels. Most rocks are dark; sparse embers remain near the hot channels.
+* **Everdawn Grove** has uneven soil and moss terrain, asymmetric banks, partly buried roots, crooked trunks, curved fern fronds and a few embedded crystal clusters.
+* **Ocean Observatory** has a dry stone deck and structural glazing. The lower seabed, layered reef, kelp, coral and two fish schools sit outside the observation boundary.
+* **Ember Citadel** has uneven rough basalt terrain with a few jagged, varying-width lava fissures. Most rocks are dark; sparse embers remain near the hot channels.
 
 Grove, Ocean and Ember keep one copy of the matching PNG as distant scenery. A narrow crossfade joins its rear edges. The midpoint faces the dealer at −Z. No section is repeated or mirrored. Rock surfaces, plants, crystals, fish, corals and lava fissures use in-engine geometry or shaders as appropriate to each world. The distant images retain their original resolution and can look soft on large screens. Each setting has a lighting profile for its surroundings and a comparatively neutral fill for the playable table. The old common luminous platform rings are removed.
 
 The indoor floor and fireplace use scanned diffuse, OpenGL normal and roughness maps in `../materials/`. The renderer uses procedural surfaces while the files load and swaps in a complete material only after all three images decode. Indoor floor roughness is calibrated to a satin range while retaining the scan's variation. The original casino, Christmas and orbital PNGs are retained as source artwork. They do not appear behind the corresponding 3D rooms. The new Casino exterior is used only outside its modeled room.
 
-Only the selected room is built at runtime. Repeated objects use instanced draws, and materials and geometry owned by a room are released on a switch. The camera can spin all the way around the table. A cutaway removes room surfaces between the camera and the near rail when zoomed out. Preview rotation has its own orientation and does not rotate the active game.
+Only the selected room is built at runtime. Repeated objects use instanced draws, and materials and geometry owned by a room are released on a switch. The camera can spin all the way around the table. A cutaway removes room surfaces between the camera and the near rail when zoomed out. Ocean and Astral frames remove complete supported members so their beams and panes do not end in clipped wedges. Preview rotation has its own orientation and does not rotate the active game.
 
 ## Generation prompts
 
