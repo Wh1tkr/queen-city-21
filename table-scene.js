@@ -819,7 +819,7 @@
     pinHud(layout);
     return moving;
   }
-  let exploring=false,yaw=0,lookTilt=0,distance=15,homeDistance=15,gesture,inputHost;
+  let exploring=false,yaw=0,lookTilt=0,distance=15,homeDistance=15,slideX=0,slideZ=0,gesture,inputHost;
   const pointers=new Map();
   function view(){
     if(!mounted||state.preview||!width||!height)return;
@@ -834,12 +834,21 @@
     camera.clearViewOffset();camera.fov=shortWide?33:casinoWide?45:wide?39:45;camera.updateProjectionMatrix();
     camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
-    // Keep the eye on its seated orbit. Looking up/down rotates the gaze,
-    // instead of lifting the eye through a ceiling or below the ground.
+    // Slide toward/over the felt at the existing eye height. Keep the
+    // entire position inside the seated orbit and on its side of the table.
     const seatedPitch=.62-(casinoWide?.17:casinoPortrait?.09:0);
-    const limit=Math.PI/2-.025;
-    lookTilt=Math.max(seatedPitch-limit,Math.min(seatedPitch+limit,lookTilt));
+    const radius=distance*Math.cos(seatedPitch);
+    slideX=Math.max(-3,Math.min(3,slideX));
+    const inset=slideX?radius-Math.sqrt(radius*radius-slideX*slideX):0;
+    slideZ=Math.max(inset,Math.min(radius-3,slideZ));
     camera.position.setFromSphericalCoords(distance,Math.PI/2-seatedPitch,yaw).add(target);
+    if(slideX||slideZ){
+      camera.position.x+=Math.cos(yaw)*slideX-Math.sin(yaw)*slideZ;
+      camera.position.z-=Math.sin(yaw)*slideX+Math.cos(yaw)*slideZ;
+    }
+    const pitch=slideX||slideZ?Math.atan2(camera.position.y-target.y,Math.hypot(camera.position.x,camera.position.z)):seatedPitch;
+    const limit=Math.PI/2-.025;
+    lookTilt=Math.max(pitch-limit,Math.min(pitch+limit,lookTilt));
     camera.lookAt(target);
     if(lookTilt)camera.rotateX(lookTilt);
     camera.updateMatrixWorld();requestPaint();
@@ -849,8 +858,13 @@
     if(!mounted||state.preview||!Number.isFinite(dx)||!Number.isFinite(dy))return;
     yaw+=dx*Math.PI/180;lookTilt+=dy*Math.PI/180;view();
   }
+  function moveBy(dx,dy){
+    if(!mounted||state.preview||!Number.isFinite(dx)||!Number.isFinite(dy))return;
+    slideX-=dx*12;slideZ+=dy*12;view();
+  }
   function resetView(){
-    yaw=0;lookTilt=0;distance=homeDistance;view();
+    cancelGrab();gesture=null;pointers.clear();
+    yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance;view();
   }
   function setExplore(value){
     exploring=!!value&&!state.preview&&mounted;cancelGrab();gesture=null;pointers.clear();
@@ -872,10 +886,11 @@
       const delta=e.deltaY*(e.deltaMode===1?24:e.deltaMode===2?100:1);
       zoomBy(Math.exp(Math.max(-.112,Math.min(.112,.00075*delta))));return;
     }
+    const moving=e.type==='pointerdown'?e.pointerType==='mouse'&&e.shiftKey:pointers.get(id)?.[2];
     if(e.type==='pointerdown'){
       if(e.button!==0)return;
       inputHost.setPointerCapture(id);
-      if(pointers.size)cancelGrab();
+      if(pointers.size||moving)cancelGrab();
       else{
         const button=pick(e.clientX,e.clientY);
         tap={id,button,x:e.clientX,y:e.clientY};
@@ -890,12 +905,28 @@
       if(e.type==='pointerup'&&phase==='betting'&&button&&!button.disabled&&button===pick(e.clientX,e.clientY))button.click();
       return;
     }
-    pointers.set(id,localPoint(e.clientX,e.clientY));
+    pointers.set(id,[...localPoint(e.clientX,e.clientY),moving]);
     if(grabId!=null||tap&&e.type==='pointermove')return;
-    const [[x,y],second]=pointers.values(),d=second?Math.hypot(second[0]-x,second[1]-y):0;
+    if(pointers.size>2){gesture=null;return;}
+    const [first,second]=pointers.values();
+    const x=second?(first[0]+second[0])/2:first[0],y=second?(first[1]+second[1])/2:first[1];
+    const d=second?Math.hypot(second[0]-first[0],second[1]-first[1]):0;
+    if(second||first[2]){
+      // Recompute from one gesture anchor: browsers deliver each finger's
+      // move separately, so incremental pinch/slide clamps would drift.
+      if(!gesture||gesture.n!==pointers.size){
+        gesture={x,y,d,n:pointers.size,slideX,slideZ,distance,lookTilt,scale:12/Math.min(width,height)};
+      }else{
+        slideX=gesture.slideX-(x-gesture.x)*gesture.scale;
+        slideZ=gesture.slideZ+(y-gesture.y)*gesture.scale;
+        lookTilt=gesture.lookTilt;
+        if(d&&gesture.d)distance=Math.min(exploring?23:19,Math.max(exploring?7:11.8,gesture.distance*gesture.d/d));
+        view();
+      }
+      return;
+    }
     if(gesture&&gesture.n===pointers.size){
-      if(d&&gesture.d)zoomBy(gesture.d/d);
-      else orbitBy((gesture.x-x)*180/width,(y-gesture.y)*180/Math.min(width,height));
+      orbitBy((gesture.x-x)*180/width,(y-gesture.y)*180/Math.min(width,height));
     }
     gesture={x,y,d,n:pointers.size};
   }
@@ -2414,11 +2445,11 @@
     return mountPromise;
   }
   function destroy(){
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;lookTilt=0;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
-  window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,zoomBy,get exploring(){return exploring},
+  window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},
     get ready(){return mounted&&rendered&&!disposed},get version(){return '2.2.0'},
     get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},

@@ -1,29 +1,26 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T12:53:34Z (UTC)\
-**Current public release:** CAMERA-002 — published and verified, build `75a86dd0320e`\
-**Active feature:** CAMERA-003 — reposition the gameplay camera with two fingers\
+**Status snapshot:** 2026-12-15T13:09:36Z (UTC)\
+**Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
+**Active feature:** CAMERA-003 — move toward and over the table\
 **Current owner:** ChatGPT\
 **Active branch:** `codex/camera-003-table-position`\
-**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
-**Review:** [merged PR #39](https://github.com/Wh1tkr/queen-city-21/pull/39)\
-**Accepted source:** `80e3becd77ba13d133245148dec78f818210c9e0`\
-**Tested runtime:** `835256d1471ce53a2bdbcd7b47f78f85fc2dcebb`\
-**Main merge:** `9166a96a1ff3c40dd60c29844e39ba140b5a7cbf`\
-**Release branch commit:** `61539141ad1a93a59f282c537e06f5116704e63e`\
-**Pages deployment:** [run 49542924139](https://github.com/Wh1tkr/queen-city-21/actions/runs/49542924139), succeeded\
-**Acceptance:** [CAMERA_002_ACCEPTANCE.json](docs/CAMERA_002_ACCEPTANCE.json)\
-**Final receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)
+**Candidate build:** `99a9d15c0ae2` — source verified; native browser acceptance pending\
+**Implementation:** [CAMERA_003_IMPLEMENTATION.json](docs/CAMERA_003_IMPLEMENTATION.json)\
+**Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
+**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-003 claimed — move toward and over the table for gameplay
+## CAMERA-003 implemented — native movement and gameplay review next
 
-Claim/start and latest update: **2026-12-15T12:53:34Z**. The owner wants to move toward or over the table more effectively and suggests a two-finger gesture. This camera work takes priority over queued DESKTOP-001. Fresh remote main is `869bceeb0d356938a073c791012ceafa4fb8e2f2`, public is `61539141ad1a93a59f282c537e06f5116704e63e` / build `75a86dd0320e`, and no open PR is present.
+Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:09:36Z**. The owner requests easier movement toward/over the table with two fingers; this takes priority over queued DESKTOP-001. Claim `9ded05757cb4ea5661c58812001267a3154766e4` is published on the isolated feature branch, based on main `869bceeb0d356938a073c791012ceafa4fb8e2f2`. Live remains the accepted CAMERA-002 release.
 
-Work is isolated on `codex/camera-003-table-position`. Planned ownership: runtime contributor owns `table-scene.js`; validation contributor owns focused camera-movement harness/workflow and tests README; root owns any necessary camera hint/controls in `index.html`, stamps, README and shared handoff; independent review owns read-only interaction, bounds and visual review. Implement a distinct two-finger slide while retaining pinch zoom, one-finger look, chip input ownership, interrupted-gesture recovery, full saved-game equality, default seated framing and Maker independence. Reset must restore the exact original seat. Desktop should have an equivalent gesture without changing ordinary betting clicks. Camera movement stays bounded within safe room space and must be usable during a hand.
+Build `99a9d15c0ae2` adds a two-finger slide and desktop Shift-drag. Downward finger motion moves the eye toward the felt at its existing height, producing a steeper table-centered view. Lateral movement is bounded; pinch and one-finger look remain distinct. Position, zoom and gaze use gesture-start anchors to avoid drift from interleaved finger events. A second finger cancels chip ownership; contact-count changes rebase. Reset clears movement and input, and Maker remains independent. The compact camera controls now show input-specific hints; modified arrow keys provide keyboard movement. The existing Done zoom clamp is preserved.
 
-Review the movement contract and exposed view bounds, then verify native gestures with actual WebGL phone/rotated-tablet/desktop evidence and a pinned current-release negative. Keep tests focused and bounded; do not repeat unrelated gameplay or all-world rendering unless the movement exposes a concrete risk. The prior live release remains unchanged until this feature is reviewed and published under the owner's existing update instructions.
+Executed source proof passes **21 checks**, including five exact baseline/default/look/zoom/Reset profile comparisons, eight extreme-distance configurations, input ownership/transitions and a negative control reproducing the omitted look-angle anchor. Root reran the portable proof. Independent source/algebra review confirms that horizontal radius never exceeds the existing seated orbit and eye height is unchanged. Renderer/inline syntax, whitespace and idempotent stamping pass. These source/stub checks do not replace native browser or gameplay evidence. Runtime scope is `table-scene.js`, camera UI/key branches and generated stamps in `index.html`, and five camera-hint style lines. World art/geometry, rules, accounting, chips/cards, saved-game implementation and 2D behavior are unchanged.
+
+Ownership: runtime contributor owns renderer and portable source proof; native validation contributor owns `scripts/check_camera_move.py`; root owns UI/styles, workflow, READMEs, stamps and handoff; independent reviewer owns source/bounds/visual review. The four-case gate covers phone, rotated tablet, desktop and pinned current-release phone. It must show actual moved-view betting and a played hand, camera save preservation, pinch/look and interrupted-contact recovery, bounds, Reset and Maker. Review every retained PNG before acceptance. No new browser pass or publication is claimed yet. The next step is the focused native gate, then the owner's standing live-publication instruction if accepted.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 

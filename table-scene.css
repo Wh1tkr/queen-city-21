@@ -225,6 +225,11 @@ html.cinematic.land.scene-explore #app #sceneExploreControls:not([hidden]){right
   grid-column:1/-1;justify-self:center;font:550 11px/1.25 Inter,system-ui,sans-serif;
   margin:0;padding:4px 9px;border-radius:16px;background:#050809c9;color:#fff2dd;text-align:center;order:1
 }
+#sceneExploreControls .camera-mouse-hint{display:none}
+@media (hover:hover) and (pointer:fine){
+  #sceneExploreControls .camera-touch-hint{display:none}
+  #sceneExploreControls .camera-mouse-hint{display:inline}
+}
 html.cinematic:is(.land,.shortm,.xmas) #sceneExploreControls>p{display:none}
 @media(max-width:390px){
   html.cinematic.scene-explore #app #sceneExploreControls:not([hidden]){left:calc(var(--il) + 7px);right:calc(var(--ir) + 7px);gap:4px}
