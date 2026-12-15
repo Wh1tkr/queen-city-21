@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T23:46:52Z (UTC)\
+**Status snapshot:** 2026-12-15T00:17:42Z (UTC)\
 **Current public release:** CHIP-001 — published and verified, build `ccbafdba2b1a`\
-**Active feature:** none; CHIP-001 release complete\
-**Completed owner:** ChatGPT\
+**Active feature:** CHIP-002 — verify Maker chip options and repair 3D equipment finish\
+**Current owner:** ChatGPT on `codex/chip-options`\
 **Review:** [merged PR #34](https://github.com/Wh1tkr/queen-city-21/pull/34)\
 **Accepted runtime:** `8620ce5dd5e628c1303c4d3d233f0787ad8b8678`\
 **Main merge:** `2c30a2f4a50e6cff54642ed144d9057e5d4b313c`\
@@ -13,6 +13,14 @@
 **Pre-publication acceptance:** [CHIP_ACCEPTANCE.json](docs/CHIP_ACCEPTANCE.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, the release branch and the observed public build are separate states.
+
+## Active claim: CHIP-002 — Maker options
+
+Claimed 2026-12-15T00:17:42Z on `codex/chip-options`, based on fresh main `68c09f84514c3ba948fa945bb697416bc81118a6`. Fresh gh-pages is `6281f23391c678c6bc7a7452dbd90ef7201c7391`; no open PRs exist. The owner reports that the pictured Chip collection, Chip edge pattern and Equipment finish options may not change anything, and asks us to check. Existing correction/publication and browser-before-publication authorization applies.
+
+Read-only review confirms that the 3D renderer never reads `look.equipment`; its equipment materials are fixed or shared with table trim/wood. Collection and edge are included in the shared-art/material keys and update path, but their same-session rendered response still needs direct checking. Prior collection cases were separate fresh scenes and prior equipment coverage checked its saved value, which did not prove visible equipment changes.
+
+Scope: verify all three controls in Maker and on the table, repair confirmed no-op/stale behavior, preserve custom colors, saved state, chips/accounting and the accepted layout. Root owns `index.html`, packaging/stamps and shared handoff; 3D contributor owns `table-scene.js`; validation owns focused option checks and any required workflow/test documentation; independent review is read-only. Intended correction uses dedicated equipment materials for the four finishes without altering geometry or chip materials. Browser validation and publication remain pending. CHIP-001 is still the current public build; this claim does not change it.
 
 ## CHIP-001 complete — redesigned chips are live
 
