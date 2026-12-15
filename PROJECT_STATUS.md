@@ -1,34 +1,37 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:11:38Z (UTC)\
-**Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
-**Active feature:** CAMERA-001 — full phone look around\
-**Current owner:** ChatGPT\
-**Active branch:** `codex/camera-001-free-look`\
+**Status snapshot:** 2026-12-15T04:16:40Z (UTC)\
+**Current public release:** CAMERA-001 — published and verified, build `4d468ac933ca`\
+**Active feature:** None — CAMERA-001 complete\
+**Current owner:** Unclaimed; ready for the next task\
+**Active branch:** None; completion recorded on `main`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
-**Review:** [merged PR #37](https://github.com/Wh1tkr/queen-city-21/pull/37)\
-**Accepted source:** `fe0137452c1fd5872ef4beb15221dd762d986cbc`\
-**Main merge:** `38913600e2b04ce5d167b78b7d7912d68a63b90d`\
-**Release branch commit:** `51bc4e348369bb9de01811eaeeaa8775b416665e`\
-**Pages deployment:** [run 49448132104](https://github.com/Wh1tkr/queen-city-21/actions/runs/49448132104), succeeded\
-**Acceptance:** [WORLD_002_ACCEPTANCE.json](docs/WORLD_002_ACCEPTANCE.json)\
-**Final receipt:** [WORLD_002_DEPLOYMENT.json](docs/WORLD_002_DEPLOYMENT.json)
+**Review:** [merged PR #38](https://github.com/Wh1tkr/queen-city-21/pull/38)\
+**Accepted source:** `84ac09bc5b8119015fc133971cec856934b199ae`\
+**Tested runtime:** `2f63118b38b285e352b056e0cff8f2b519a4ff38`\
+**Main merge:** `fe791c753d2c2924c96f8b6fcda03fe5484994c1`\
+**Release branch commit:** `940fd8d18dc5739a43b815317485fe6069fa2880`\
+**Pages deployment:** [run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291), succeeded\
+**Acceptance:** [CAMERA_001_ACCEPTANCE.json](docs/CAMERA_001_ACCEPTANCE.json)\
+**Final receipt:** [CAMERA_001_DEPLOYMENT.json](docs/CAMERA_001_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-001 accepted — authorized publication checkpoint
+## CAMERA-001 complete — full phone look-around published
 
-Final runtime **`2f63118b38b285e352b056e0cff8f2b519a4ff38` / build `4d468ac933ca`** is accepted for publication. Source, browser evidence and all required images are complete. The last observed public release remains WORLD-002/build3a42cdf6afc2 until the separate deployment and HTTP verification finish. This dated checkpoint is not a live deployment monitor; the latest completion receipt will be maintained on main.
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **build `4d468ac933ca`**. Pages run49461345291 completed successfully for release940fd8d18dc5739a43b815317485fe6069fa2880. At **04:15:25 UTC on2026-12-15**, all26 checked public URLs returned HTTP200 and exact accepted release bytes/build. Public serving is confirmed separately from source and release-branch commits. No live-user wager or preference change was made during verification.
 
-Phone/touch camera gaze now reaches±88.5676° with continuous360° horizontal travel and balanced vertical response. Eye position stays on the safe seated orbit. Reset restores the original seat/projection; Done retains the direction; Maker remains independent. Menu: **Look around and reset view**. Native pinch/zoom, chip cancellation, interrupted-gesture recovery, active hands and saved tablet hand-signal mode are verified.
+Phone/touch camera gaze now reaches±88.5676° with continuous360° horizontal travel and balanced vertical response. The eye stays on the safe seated orbit. Reset restores the original seat/projection; Done retains the direction; Maker remains independent. Menu: **Look around and reset view**. Native pinch/zoom, same-pointer chip cancellation, interrupted-gesture recovery, active hands and saved tablet hand-signal mode are verified.
 
-Casino/Lodge overhead surfaces are complete and visible, Astral's starfield stays present, and the Ocean/Astral downward floor coverage preserves the original seated reef/planet views. The original11.4-radius disk remains complete; added floor is restricted to the viewer side through a private material shader referencing the existing room normal. Game code differs only in the two camera UI strings and generated dependency/build markers. Cards, chips, rules, accounting, styles, session guard, assets and other controls are retained.
+Casino/Lodge overhead surfaces are complete and visible; Astral's starfield remains present. Ocean/Astral downward floor coverage preserves their normal seated reef/planet views by keeping the original disk and restricting added floor to the viewer side through a private material shader. Game source changes are limited to two camera UI strings and generated dependency/build markers. Rules, accounting, chips, cards, styles, session guard and assets are preserved.
 
-**Accepted evidence:** nine complete logical cases from12 raw reports,33 individually reviewed PNGs,2,108 candidate assertion executions and378 pinned-negative assertions;315 independent source/identity/obligation/visual comparisons. All recorded application/console/request/WebGL error lists are empty. The two original Casino phone/tablet core reports remain **passed:false** for600-second deadlines: their517 completed observations are composed with three successful scopes adding495 assertions and the two missing active Reset images. No interrupted gesture counts as completed, and no raw failure is relabeled. Exact source/harness/run/artifact identities and source-applicability mappings remain portable.
+**Acceptance:** nine complete logical cases from12 raw reports,33 individually reviewed PNGs,2,108 candidate assertion executions and378 pinned-negative assertions;315 independent source/identity/obligation/review comparisons. Selected application/console/request/WebGL error lists are empty. Both original Casino core reports retain **passed:false** for600-second deadlines:517 completed prefix assertions are explicitly composed with three completed scopes adding495 assertions and the two missing active Reset images. No interrupted action or raw failure is relabeled. Every source/harness/run/artifact/image identity remains recorded in [acceptance](docs/CAMERA_001_ACCEPTANCE.json).
 
-[Acceptance and review evidence](https://github.com/Wh1tkr/queen-city-21/blob/main/docs/CAMERA_001_ACCEPTANCE.json) retains all source proofs, selected captures, rejected appearances and deadline history. Browser evidence uses isolated Chromium/ANGLE/SwiftShader at simulated phone, rotated tablet and desktop sizes; no physical-device/Safari performance claim is made. Existing panorama softness, simple ground/timber and fine coffer-trim aliasing remain scoped visual limits.
+**Production preservation:** independent actual GitHub-tree/byte review passes224 checks. The release has197 entries, exactlyfive accepted overlays (index.html, table-scene.js, casino-room.js and dated status/log), and192 prior entries unchanged in blob/type/mode; no deletion or existing mode/type change. All184 tested runtime dependencies match the accepted source. The merge tree equals the accepted tree, and the accepted head differs from tested2f63118 only in three documentation paths. Independently fetched runtime bytes match their Git blob identities and accepted SHA256/build.
 
-Next: merge the accepted source, publish only index.html/table-scene.js/casino-room.js and the dated status/log checkpoint onto the fresh release branch, verify every other production path is preserved, then confirm Pages and exact public bytes. Publication is already authorized. Hosted-code/layout work remains next; accounts stay last.
+Evidence uses isolated Chromium/ANGLE/SwiftShader at simulated phone, rotated tablet and desktop sizes; it is not physical-device/Safari performance evidence. Earlier soft panoramas, simple terrain/timber and fine coffer-trim aliasing remain visual limits. Rejected earlier appearances, driver attempts and deadline reports are retained in the dated evidence. The final receipt/status/log live on main; the release branch keeps its dated publication checkpoint without a documentation-only redeployment.
+
+CAMERA-001 ownership is released. Next queued work is DESKTOP-001: hosted-table code placement and layout reachability. Accounts remain last.
 
 ## WORLD-002 complete — six-world environment update published
 
@@ -272,6 +275,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Live; fallback limitation and handoff follow-up documented |
 | 2 | TABLE-2D-001 | Responsive 2D table overhaul | All 12 designs, phone/desktop proportions, crowded states and playable controls | Live; 12 layout/gameplay jobs passed, public bytes verified |
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
+| — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
 | 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
 | 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
