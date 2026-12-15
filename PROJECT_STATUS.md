@@ -1,9 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T02:39:25Z (UTC)\
+**Status snapshot:** 2026-12-15T02:48:30Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
-**Active feature:** None; WORLD-002 complete within the accepted scope\
-**Latest release owner:** ChatGPT\
+**Active feature:** CAMERA-001 — full phone look around\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/camera-001-free-look`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
 **Review:** [merged PR #37](https://github.com/Wh1tkr/queen-city-21/pull/37)\
 **Accepted source:** `fe0137452c1fd5872ef4beb15221dd762d986cbc`\
@@ -14,6 +15,16 @@
 **Final receipt:** [WORLD_002_DEPLOYMENT.json](docs/WORLD_002_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## CAMERA-001 claimed — look up, down and all around on a phone
+
+**Claim/start/latest update:** 2026-12-15T02:48:30Z. The owner reports that phone 3D controls mainly move left/right and requests viewing in every direction. This explicitly takes priority over the queued hosted-code relocation. Existing implementation, browser-review and publication authorization remains in force. Fresh main is `48b21a9544205585a6f70db69ca9dd57064ef509`; production is `51bc4e348369bb9de01811eaeeaa8775b416665e`, build `3a42cdf6afc2`. There are no open PRs or conflicting claims.
+
+Source confirms the camera always aims at the table center. Vertical input only changes its orbital height within a narrow range; on a 390×844 phone the same drag has roughly one quarter of the horizontal response. This is a camera-model restriction, not a missing CSS touch permission. The selected design keeps the eye at a safe seated elevation, preserves continuous 360° horizontal movement, and adds independent gaze close to straight up/down with balanced phone sensitivity. Default/reset projection stays anchored to the current world's seat. A drag down looks up; a drag up looks down. Reset restores the seat, and Done preserves gaze. Maker remains independently table-focused; its Explore world action uses the full live camera.
+
+Root owns `table-scene.js`, the camera menu/hint in `index.html`, build stamps and shared docs. Room support owns only the Casino ceiling's separately kept plaster material so the old front cutaway cannot leave a hole directly overhead. Validation owns a focused actual-WebGL/trusted-input harness and workflow with a pinned old-source negative. Gesture ownership, chip drag, pinch cancellation, hand-signal override, settled-hand tap guard, complete saves and accounting remain protected. No hosted-code, account, world-art or game-rule work is included.
+
+Next: implement, inspect actual up/down views across six worlds, verify touch/mouse/keyboard/rotated input and exact game-state preservation, then publish only accepted bytes and verify Pages/live serving. Production remains `3a42cdf6afc2`; no new visual or live result is claimed yet.
 
 ## WORLD-002 complete — six-world environment update published
 
