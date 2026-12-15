@@ -1,0 +1,1572 @@
+{
+  "task": "CAMERA-001",
+  "recorded_at_utc": "2026-12-15T03:54:22Z",
+  "checkpoint": "Two deck floor corrections prepared; targeted actual browser/visual acceptance pending",
+  "capture_reference_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+  "capture_reference_build": "8efe42bc1d1b",
+  "capture_run_id": 49457713095,
+  "candidate_build": "abcba42a5403",
+  "candidate_runtime_sha256": {
+    "index.html": "48a24ca02a60adbb5d2286f0bb1f3d3f525f6caf51bb03da38a39135f51f3fc8",
+    "table-scene.js": "d3fe9d2e1edbac5a0ad4df861962e2cb7441b9d0ba372b68c01f22f9c293100a",
+    "casino-room.js": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0"
+  },
+  "concrete_visual_rejection": "Both Astral and Ocean actual near-down phone images show the platform only in the upper approximately38%, with the view beyond its edge below. Render/state/input checks passed; those two visual cases are not accepted.",
+  "source_evidence": {
+    "path": "deck-source-review.json",
+    "sha256": "7514953b35cfa7dd01ed4ff2564159f3b40e98daa8d8a1c36635044e5e42a78f",
+    "content": {
+      "reviewer": "/root/chip_3d",
+      "recorded_at_utc": "2026-12-15T03:53:45.805Z",
+      "accepted": true,
+      "scope": "Bounded source, texture-transform and near-down floor-footprint proof for the two deck worlds only. Actual corrected browser images remain pending.",
+      "capture_reference_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+      "renderer_before_sha256": "ac6e0996dfaad70a2cd459fbca9e420c4d15f0d583e70a90e058898e65cb23d5",
+      "renderer_after_sha256": "d3fe9d2e1edbac5a0ad4df861962e2cb7441b9d0ba372b68c01f22f9c293100a",
+      "camera_scope_sha256": "cb5330203ea47fe3db6ceaf31936db989c74a534545294feaa1ee5396455a4b9",
+      "worlds_changed": [
+        "orbital",
+        "abyss"
+      ],
+      "retained_world_branches": [
+        "casino",
+        "grove",
+        "volcanic",
+        "christmas"
+      ],
+      "geometry": [
+        {
+          "world": "orbital",
+          "radius": 35,
+          "height": 0.45,
+          "radial_segments": 96,
+          "triangles": 384,
+          "repeat": [
+            6.140350877192982,
+            6.140350877192982
+          ],
+          "offset": [
+            -2.070175438596491,
+            -2.070175438596491
+          ]
+        },
+        {
+          "world": "abyss",
+          "radius": 35,
+          "height": 0.45,
+          "radial_segments": 96,
+          "triangles": 384,
+          "repeat": [
+            6.140350877192982,
+            6.140350877192982
+          ],
+          "offset": [
+            -2.070175438596491,
+            -2.070175438596491
+          ]
+        }
+      ],
+      "footprint": {
+        "floor_y": -5.5,
+        "gaze_degrees": -88.56760551217295,
+        "distance_range": [
+          7,
+          23
+        ],
+        "polygon_inradius": 34.9812605616728,
+        "maximum_sample_radius": 34.568646130491715,
+        "cases": [
+          {
+            "name": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "maximum_radius": 27.378404211892146,
+            "minimum_circumradius": 27.393070805061978,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -3.5739165299397673,
+                -5.500000000000002,
+                27.144136343357417
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "maximum_radius": 27.671131518453382,
+            "minimum_circumradius": 27.68595492544924,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -5.374698287789472,
+                -5.500000000000002,
+                27.144136343357417
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "maximum_radius": 27.422645029977435,
+            "minimum_circumradius": 27.437335322924483,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -10.605815022835758,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "maximum_radius": 28.28583221831311,
+            "minimum_circumradius": 28.3009849200705,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                1,
+                -1
+              ],
+              "point": [
+                14.383785810623474,
+                -5.500000000000002,
+                24.35559504583427
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "landscape intermediate",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "maximum_radius": 27.198607595147557,
+            "minimum_circumradius": 27.213177871387785,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                1,
+                -1
+              ],
+              "point": [
+                10.209171656434512,
+                -5.500000000000002,
+                25.20986055503427
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "maximum_radius": 26.899171522508897,
+            "minimum_circumradius": 26.91358139104151,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                1,
+                -1
+              ],
+              "point": [
+                5.265461526113434,
+                -5.500000000000002,
+                26.37878586126308
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "captured desktop",
+            "width": 1366,
+            "height": 768,
+            "land": false,
+            "maximum_radius": 27.902008558525665,
+            "minimum_circumradius": 27.916955646200385,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -11.789992937169307,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "21:9 desktop",
+            "width": 3440,
+            "height": 1440,
+            "land": false,
+            "maximum_radius": 29.837352815159473,
+            "minimum_circumradius": 29.853336665482445,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -15.835071041039493,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "32:9 desktop",
+            "width": 5120,
+            "height": 1440,
+            "land": false,
+            "maximum_radius": 34.568646130491715,
+            "minimum_circumradius": 34.5871645315389,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -23.5684778285239,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          }
+        ],
+        "continuous_argument": "At a fixed projection and gaze, each corner-ground intersection is affine in zoom distance, so its radial norm reaches a maximum at a zoom endpoint. The downward-frustum ground intersection is convex; bounding its four corners bounds the full frame. Yaw rotates this footprint without changing radius, and the 96-sided deck inradius provides a conservative bound for every yaw."
+      },
+      "resource_delta": {
+        "geometry": 0,
+        "materials": 0,
+        "textures": 0,
+        "lights": 0,
+        "triangles": 0,
+        "random_calls": 0
+      },
+      "checks": [
+        {
+          "name": "Only the guarded floor radius and texture transform block changes",
+          "passed": true
+        },
+        {
+          "name": "The changed block consumes no random values or new materials, geometry, lights or resources",
+          "passed": true
+        },
+        {
+          "name": "Production camera and zoom code remains byte-identical",
+          "passed": true
+        },
+        {
+          "name": "Floor 0 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 0 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Floor 1 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Deck 1 changes radius only to 35",
+          "passed": true
+        },
+        {
+          "name": "Deck 1 preserves cylinder height, tessellation and triangle count",
+          "passed": true
+        },
+        {
+          "name": "Deck 1 retains original world-space cap texture scale and phase",
+          "passed": true,
+          "details": {
+            "maximum_uv_error": 6.280369834735101e-16,
+            "top_cap_indices": 288
+          }
+        },
+        {
+          "name": "Floor 2 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 2 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Floor 3 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Deck 3 changes radius only to 35",
+          "passed": true
+        },
+        {
+          "name": "Deck 3 preserves cylinder height, tessellation and triangle count",
+          "passed": true
+        },
+        {
+          "name": "Deck 3 retains original world-space cap texture scale and phase",
+          "passed": true,
+          "details": {
+            "maximum_uv_error": 6.280369834735101e-16,
+            "top_cap_indices": 288
+          }
+        },
+        {
+          "name": "Floor 4 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 4 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Floor 5 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 5 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: phone portrait",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.378404211892146,
+            "minimum_edge_clearance": 7.602856349780652
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: tablet portrait",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.671131518453382,
+            "minimum_edge_clearance": 7.3101290432194155
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: desktop wide",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.422645029977435,
+            "minimum_edge_clearance": 7.558615531695363
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: landscape short-wide",
+          "passed": true,
+          "details": {
+            "maximum_radius": 28.28583221831311,
+            "minimum_edge_clearance": 6.695428343359687
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: landscape intermediate",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.198607595147557,
+            "minimum_edge_clearance": 7.782652966525241
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: landscape portrait branch",
+          "passed": true,
+          "details": {
+            "maximum_radius": 26.899171522508897,
+            "minimum_edge_clearance": 8.0820890391639
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: captured desktop",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.902008558525665,
+            "minimum_edge_clearance": 7.079252003147133
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: 21:9 desktop",
+          "passed": true,
+          "details": {
+            "maximum_radius": 29.837352815159473,
+            "minimum_edge_clearance": 5.1439077465133245
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: 32:9 desktop",
+          "passed": true,
+          "details": {
+            "maximum_radius": 34.568646130491715,
+            "minimum_edge_clearance": 0.4126144311810833
+          }
+        }
+      ],
+      "limits": [
+        "The geometric coverage proof is for the near-pole downward gaze in the listed layouts, including 32:9, and the continuous allowed zoom interval. Oblique views may naturally reach the outer deck boundary.",
+        "No unchanged camera CPU suite or browser run was repeated.",
+        "This does not accept the rejected e036 Astral/Ocean down captures or substitute for their two new actual cases."
+      ]
+    }
+  },
+  "prior_visual_review": {
+    "path": "49457713095/non-casino-visual-review-e036.json",
+    "sha256": "8f483bc1568049c3c35ce33957a6e78fd37da20b40a0d15d5173b3cee98f9d66",
+    "content": {
+      "task": "CAMERA-001",
+      "reviewer": "/root/verify_live_status",
+      "run_id": 49457713095,
+      "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+      "harness_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+      "build": "8efe42bc1d1b",
+      "accepted": false,
+      "complete_visual_review": true,
+      "scope": "Independent individual review of all15 non-Casino phone seated/up/down captures and Lodge Maker; exact archived images and source provenance. This is not physical-device performance acceptance.",
+      "image_count": 16,
+      "accepted_image_count": 14,
+      "held_rejected_image_count": 2,
+      "checks_reported": 751,
+      "checks_reported_passed": 751,
+      "all_provenance_verified": true,
+      "provenance_mismatches": [],
+      "runtime_sha256": {
+        "index.html": "7153ba9914eb28e50757d69a862bfdf2bd49b438dfdff71cee28642de91ddea5",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+        "casino-room.js": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+        "table-scene.js": "ac6e0996dfaad70a2cd459fbca9e420c4d15f0d583e70a90e058898e65cb23d5",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "blocking_findings": [
+        {
+          "id": "ASTRAL-DOWN-DECK",
+          "path": "camera-orbital-phone/look-down.png",
+          "status": "held/rejected",
+          "reason": "The fixed seated eye is beyond the floor footprint; most of the downward view is open space beyond the deck."
+        },
+        {
+          "id": "OCEAN-DOWN-DECK",
+          "path": "camera-abyss-phone/look-down.png",
+          "status": "held/rejected",
+          "reason": "The fixed seated eye is beyond the dry-observatory floor footprint; most of the downward view is seabed beyond the deck."
+        }
+      ],
+      "limits": [
+        "Grove, Ocean and Ember panorama source resolution and pole stretching remain visible.",
+        "Grove and Ember downward ground textures are continuous but simple and soft.",
+        "Lodge overhead timber is visible but dark and visually simple; no photorealism claim.",
+        "Astral up is intentionally sparse; its generic standard-deviation gate remains recorded false and the source-specific coverage gate is recorded separately.",
+        "A targeted deck correction and new actual images are required before the two held downward views can be accepted.",
+        "The first failed black/clipped image receipts remain retained; this receipt does not relabel them as passed."
+      ],
+      "cases": [
+        {
+          "world": "grove",
+          "case": "camera-grove-phone",
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "build": "Queen City 21 \u00b7 8efe42bc1d1b",
+          "accepted_in_scope": true,
+          "report_path": "camera-grove-phone/report.json",
+          "report_sha256": "b03046e95df1a648c947b16f3398e2355bb10267c49f2d55dbf63132f52e798a",
+          "audit_path": "camera-grove-phone/audit.json",
+          "audit_sha256": "b495d19c3d54b253decddddd21dbc30e6ecbd9219293dca2e7ec1f7c9147438f",
+          "artifact_id": 16841760791,
+          "job_id": 152246797049,
+          "archive": "camera-grove-phone.zip",
+          "archive_sha256": "b821bb6a5b4d31fda345e08a9f12d2e8ffddff0b08a43265c901e70acd681eb9",
+          "reported_technical_pass": true,
+          "checks": {
+            "total": 148,
+            "passed": 148
+          },
+          "independent_provenance_mismatches": [],
+          "verified_source_entry_counts": {
+            "source_sha256": 22,
+            "world_asset_sha256": 29,
+            "served_asset_sha256": 37
+          },
+          "harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+          "helper_sha256": {
+            "check_world_realism.py": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+            "check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+            "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+            "check_table_2d.py": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c"
+          },
+          "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0,
+            "geometry_violations": 0
+          },
+          "camera_poses": [
+            {
+              "label": "seated-home",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-up",
+              "pitch": 88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527576646725,
+                12.20817664455228
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-down",
+              "pitch": -88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527181189366,
+                12.208176318914695
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            }
+          ],
+          "browser": {
+            "engine": "chromium",
+            "version": "160.0.8195.19"
+          },
+          "images": [
+            {
+              "path": "camera-grove-phone/seated.png",
+              "sha256": "74d6d8090161d02fe7c1a83664c3ad65b54a06f3200df5d26a7cdaffb88e4d91",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "All six wallet denominations, $25 main wager, $975 bankroll and controls remain clear; the environment remains behind the dealer rail.",
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 390,
+                "height": 844
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-grove-phone/look-up.png",
+              "sha256": "ded88fc16885221ad244329adc557a1a07e02ded1074d7abb7358cc2e245b2f5",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Canopy and sky cover the view. The panorama is soft and visibly stretched near its pole; no black or missing upper region is visible.",
+              "capture": {
+                "readback_ms": 3841,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-grove-phone/look-down.png",
+              "sha256": "aa78a6e88de61496cd592baae3d0bb838c724426b07c4f7bf5f78f1ba8ba8b56",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Continuous olive ground texture occupies the downward view. It is visually simple and soft, with no broad missing ground region.",
+              "capture": {
+                "readback_ms": 18941.5,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            }
+          ],
+          "star_coverage": {}
+        },
+        {
+          "world": "abyss",
+          "case": "camera-abyss-phone",
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "build": "Queen City 21 \u00b7 8efe42bc1d1b",
+          "accepted_in_scope": false,
+          "report_path": "camera-abyss-phone/report.json",
+          "report_sha256": "1352fae1dce6ae2deb457a45d27d214532fa6504c8afa2d3d7cee4f30fde8566",
+          "audit_path": "camera-abyss-phone/audit.json",
+          "audit_sha256": "ebc3fefbb8418f043cbefc039b3cdb16d6384410740ab3bfee6f975499e5b3ca",
+          "artifact_id": 16841361176,
+          "job_id": 152246797078,
+          "archive": "camera-abyss-phone.zip",
+          "archive_sha256": "d977d1b36eb5289dfcc5ab190120d8c026fdba063cd34046ac79eb185e89bd9f",
+          "reported_technical_pass": true,
+          "checks": {
+            "total": 148,
+            "passed": 148
+          },
+          "independent_provenance_mismatches": [],
+          "verified_source_entry_counts": {
+            "source_sha256": 22,
+            "world_asset_sha256": 29,
+            "served_asset_sha256": 37
+          },
+          "harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+          "helper_sha256": {
+            "check_world_realism.py": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+            "check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+            "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+            "check_table_2d.py": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c"
+          },
+          "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0,
+            "geometry_violations": 0
+          },
+          "camera_poses": [
+            {
+              "label": "seated-home",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-up",
+              "pitch": 88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527576646725,
+                12.20817664455228
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-down",
+              "pitch": -88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527181189366,
+                12.208176318914695
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            }
+          ],
+          "browser": {
+            "engine": "chromium",
+            "version": "160.0.8195.19"
+          },
+          "images": [
+            {
+              "path": "camera-abyss-phone/seated.png",
+              "sha256": "a5d89ee31eb432378700d443d132af1881e38d8ffe6d52ea5abd1cbc3d43563b",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Underwater backdrop and structural frame remain behind a clear table; all six wallet denominations, $25 main wager, $975 bankroll and controls are visible.",
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 390,
+                "height": 844
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-abyss-phone/look-up.png",
+              "sha256": "4aafe6541ba605a8d085854dae1cbe5fa091a5afe87f3ee3b7489d546493a8c3",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Water surface, kelp and ray imagery cover the upward view. The source panorama remains soft and pole-stretched; no missing upper region is visible.",
+              "capture": {
+                "readback_ms": 5360.1,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-abyss-phone/look-down.png",
+              "sha256": "b9091201f1a632b8be003c14fa49a10dfcb46efd3e26f647ffba0a548954c029",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": false,
+              "observation": "Rejected composition: the curved pale deck occupies roughly the upper38%, with dark teal seabed outside the dry platform across roughly the lower62%. The fixed seated viewpoint appears outside the observatory floor, matching the Astral footprint issue.",
+              "capture": {
+                "readback_ms": 28076.4,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            }
+          ],
+          "star_coverage": {}
+        },
+        {
+          "world": "volcanic",
+          "case": "camera-volcanic-phone",
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "build": "Queen City 21 \u00b7 8efe42bc1d1b",
+          "accepted_in_scope": true,
+          "report_path": "camera-volcanic-phone/report.json",
+          "report_sha256": "fd0c3fd13b3258664b1bfde84e4f95212a0ff52659a26002784b79de88b7702e",
+          "audit_path": "camera-volcanic-phone/audit.json",
+          "audit_sha256": "9316b131a7967a845a6a91c44735911cc5798161f478777658aac85b888afe7a",
+          "artifact_id": 16842031043,
+          "job_id": 152246796797,
+          "archive": "camera-volcanic-phone.zip",
+          "archive_sha256": "5b75881e58c9c418c266315e90fc168dc781e8548c387c2f1a6daa12eb5793ab",
+          "reported_technical_pass": true,
+          "checks": {
+            "total": 148,
+            "passed": 148
+          },
+          "independent_provenance_mismatches": [],
+          "verified_source_entry_counts": {
+            "source_sha256": 22,
+            "world_asset_sha256": 29,
+            "served_asset_sha256": 37
+          },
+          "harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+          "helper_sha256": {
+            "check_world_realism.py": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+            "check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+            "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+            "check_table_2d.py": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c"
+          },
+          "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0,
+            "geometry_violations": 0
+          },
+          "camera_poses": [
+            {
+              "label": "seated-home",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-up",
+              "pitch": 88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527576646725,
+                12.20817664455228
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-down",
+              "pitch": -88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527181189366,
+                12.208176318914695
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            }
+          ],
+          "browser": {
+            "engine": "chromium",
+            "version": "160.0.8195.19"
+          },
+          "images": [
+            {
+              "path": "camera-volcanic-phone/seated.png",
+              "sha256": "9c094eb393f5074a57bc088d33f834a96f8a5347f43ffd9d5611e329c3f79733",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "All six wallet denominations, $25 main wager, $975 bankroll and controls remain clear against the warm dark table.",
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 390,
+                "height": 844
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-volcanic-phone/look-up.png",
+              "sha256": "f71faaca646ca17c9e7c374baa2f32de85416f0012b61151331bcdd058a56177",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Clouds, warm light and the distant architecture fill the view. Softness and panorama pole stretching remain visible; no missing sky region is present.",
+              "capture": {
+                "readback_ms": 3996.1,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-volcanic-phone/look-down.png",
+              "sha256": "e8cfcec4c0a28c922fdee6645c97a65ea910c8ba10594dacddba228b6da55d2c",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Continuous dark textured ground occupies the downward view. The material is simple and soft, without a missing floor region.",
+              "capture": {
+                "readback_ms": 21721.9,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            }
+          ],
+          "star_coverage": {}
+        },
+        {
+          "world": "orbital",
+          "case": "camera-orbital-phone",
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "build": "Queen City 21 \u00b7 8efe42bc1d1b",
+          "accepted_in_scope": false,
+          "report_path": "camera-orbital-phone/report.json",
+          "report_sha256": "bd187bfd96436dd45fabe3221197d48afb818efdf6de427d7ca8ec12909397d7",
+          "audit_path": "camera-orbital-phone/audit.json",
+          "audit_sha256": "b286c46110dc872f1fd38349cfa4a0fc4cbf28988940c44f7587588b4650028e",
+          "artifact_id": 16842275432,
+          "job_id": 152246797075,
+          "archive": "camera-orbital-phone.zip",
+          "archive_sha256": "27189c977eddad1e46816590b3fece7be71f095f51384c67b3f6b21f50654d4b",
+          "reported_technical_pass": true,
+          "checks": {
+            "total": 151,
+            "passed": 151
+          },
+          "independent_provenance_mismatches": [],
+          "verified_source_entry_counts": {
+            "source_sha256": 22,
+            "world_asset_sha256": 29,
+            "served_asset_sha256": 36
+          },
+          "harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+          "helper_sha256": {
+            "check_world_realism.py": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+            "check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+            "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+            "check_table_2d.py": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c"
+          },
+          "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0,
+            "geometry_violations": 0
+          },
+          "camera_poses": [
+            {
+              "label": "seated-home",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-up",
+              "pitch": 88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527576646725,
+                12.20817664455228
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-down",
+              "pitch": -88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527181189366,
+                12.208176318914695
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            }
+          ],
+          "browser": {
+            "engine": "chromium",
+            "version": "160.0.8195.19"
+          },
+          "images": [
+            {
+              "path": "camera-orbital-phone/seated.png",
+              "sha256": "61a89b84f64c2ba697bcfd85e160714602be3033659367dc26a4b980c855f2fe",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Planet, structural frame and table remain coherent; all six wallet denominations, $25 main wager, $975 bankroll and controls are visible.",
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 390,
+                "height": 844
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-orbital-phone/look-up.png",
+              "sha256": "01752e91d9643cbbba68ec8e73a111b70c2a08c4c0b26820174632552cb15acf",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Sparse stars are visibly distributed through the upper and lower parts of the image, including all quadrants. The previously clipped upper half is resolved. Most of the intentional sparse-sky image remains dark.",
+              "capture": {
+                "readback_ms": 2252,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-orbital-phone/look-down.png",
+              "sha256": "f5b5312cfaff25c02c6e4a1f9cb5f5cd1281dc99c1615b601a265e62d781fdbd",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": false,
+              "observation": "Rejected composition: the curved deck occupies roughly the upper38% of the image, with open star-filled space across roughly the lower62%. The fixed seated viewpoint appears beyond the platform footprint. This is rendered scenery, not a blank frame.",
+              "capture": {
+                "readback_ms": 11380.7,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            }
+          ],
+          "star_coverage": {
+            "look-up.png": {
+              "kind": "source-specific sparse Astral true-up star coverage",
+              "thresholds": {
+                "background_rgb": [
+                  2,
+                  6,
+                  17
+                ],
+                "background_channel_tolerance": 2,
+                "background_fraction_above": 0.9,
+                "bright_minimum_each_channel": 32,
+                "minimum_bright_pixels": 16,
+                "minimum_bright_pixels_per_outer_quadrant": 1,
+                "excluded_central_cross_fraction": 0.1,
+                "minimum_nonzero_stddev": 0,
+                "source_star_count": 4200
+              },
+              "dominant_rgb": [
+                2,
+                6,
+                17
+              ],
+              "dominant_pixels": 1316420,
+              "background_fraction": 0.9998329080082634,
+              "bright_pixels": 185,
+              "outer_quadrants_top_left_top_right_bottom_left_bottom_right": [
+                49,
+                14,
+                48,
+                33
+              ],
+              "rgb_mean": [
+                2.0106779377810184,
+                6.010898954915542,
+                17.010584518167455
+              ],
+              "rgb_stddev": [
+                0.9585207666751933,
+                0.9804953165318007,
+                0.9573678058216273
+              ],
+              "rgb_extrema": [
+                [
+                  2,
+                  215
+                ],
+                [
+                  6,
+                  225
+                ],
+                [
+                  17,
+                  235
+                ]
+              ],
+              "generic_stddev_gate_passed": false,
+              "point_draw_before": {
+                "serial": 21,
+                "frames": 21
+              },
+              "actual_draw": {
+                "point": {
+                  "serial": 22,
+                  "draw": 2107,
+                  "program": 14,
+                  "count": 4200,
+                  "instances": 1,
+                  "kind": "drawArrays",
+                  "frameBefore": 21,
+                  "time": 62410.09999999999
+                },
+                "view": {
+                  "serial": 1846,
+                  "draw": 2109,
+                  "program": 18,
+                  "viewUpload": 139,
+                  "projectionUpload": 86,
+                  "view": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0.024997396394610405,
+                    -0.9996874928474426,
+                    0,
+                    0,
+                    0.9996874928474426,
+                    0.024997396394610405,
+                    0,
+                    0,
+                    -12.422852516174316,
+                    8.432623863220215,
+                    1
+                  ],
+                  "projection": [
+                    5.224605560302734,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2.4142136573791504,
+                    0,
+                    0,
+                    0,
+                    -0.15000000596046448,
+                    -1.0020020008087158,
+                    -1,
+                    0,
+                    0,
+                    -0.20020020008087158,
+                    0
+                  ],
+                  "forward": [
+                    -0.0,
+                    0.9996875162490705,
+                    -0.024997396979773042
+                  ],
+                  "eye": [
+                    -0.0,
+                    8.740527576646725,
+                    12.20817664455228
+                  ],
+                  "pitch": 88.5676054511303,
+                  "yaw": 0,
+                  "radius": 14.999999930796044,
+                  "frameBefore": 21,
+                  "time": 62410.3
+                },
+                "frames": 22
+              }
+            }
+          }
+        },
+        {
+          "world": "christmas",
+          "case": "camera-christmas-phone",
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "build": "Queen City 21 \u00b7 8efe42bc1d1b",
+          "accepted_in_scope": true,
+          "report_path": "camera-christmas-phone/report.json",
+          "report_sha256": "2d85736156f869302c52355a8b9081743be0e66b2bfbea006e1d5550485b1012",
+          "audit_path": "camera-christmas-phone/audit.json",
+          "audit_sha256": "bc4ca52e84d43ecff6b54c3a116b45563448c5190497fbce4c3ffc287bbccc9b",
+          "artifact_id": 16841581824,
+          "job_id": 152246797209,
+          "archive": "camera-christmas-phone.zip",
+          "archive_sha256": "84a2f1d26a8ea59d66daa28304dd3989541eb4e7d9619da351d504b99b85557b",
+          "reported_technical_pass": true,
+          "checks": {
+            "total": 156,
+            "passed": 156
+          },
+          "independent_provenance_mismatches": [],
+          "verified_source_entry_counts": {
+            "source_sha256": 22,
+            "world_asset_sha256": 29,
+            "served_asset_sha256": 42
+          },
+          "harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+          "helper_sha256": {
+            "check_world_realism.py": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+            "check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+            "capture_world.py": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+            "check_table_2d.py": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c"
+          },
+          "fixture_helper_sha256": "ffeae14f6aad44e487238c8c3d1f6607a0fe81455dd53d7a3d16bae899363835",
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0,
+            "geometry_violations": 0
+          },
+          "camera_poses": [
+            {
+              "label": "seated-home",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-up",
+              "pitch": 88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527576646725,
+                12.20817664455228
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "look-down",
+              "pitch": -88.5676054511303,
+              "eye": [
+                -0.0,
+                8.740527181189366,
+                12.208176318914695
+              ],
+              "bank": 975,
+              "phase": "betting"
+            },
+            {
+              "label": "native-reset",
+              "pitch": -35.52338154436333,
+              "eye": [
+                -0.0,
+                8.740526787648504,
+                12.208176770910494
+              ],
+              "bank": 975,
+              "phase": "betting"
+            }
+          ],
+          "browser": {
+            "engine": "chromium",
+            "version": "160.0.8195.19"
+          },
+          "images": [
+            {
+              "path": "camera-christmas-phone/maker.png",
+              "sha256": "9e818111b1572f2920a8106f351f35ef96947943c759b2cb9f3c1db445b1a722",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Sample table, cards, six chip denominations, tray, fireplace and windows remain visible; the added roof does not obscure the Maker camera.",
+              "capture": {
+                "readback_ms": 2524.6,
+                "width": 728,
+                "height": 418,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 728,
+                "height": 418
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-christmas-phone/seated.png",
+              "sha256": "7f14e235900f9a32376acb18bee14e4d34396e99718db854fb5b0228bc2d0ae4",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "All six wallet denominations, the $25 main wager, $975 bankroll and native controls remain clear; fireplace and room framing are preserved.",
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 390,
+                "height": 844
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-christmas-phone/look-up.png",
+              "sha256": "3a0fde1a2ead3d7e03825aa6b3a981753a9eac3ec11e7f934814032abe86c66a",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "The previous black view is resolved. Dark timber surfaces show broad grain and a distinct darker textured crossbeam. The overhead design remains simple and dark, without an unrendered hole.",
+              "capture": {
+                "readback_ms": 8625.8,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            },
+            {
+              "path": "camera-christmas-phone/look-down.png",
+              "sha256": "4b97ebd3ab2ad15ba099af66b12ca549dcf6e2b59f0e4cf7dd6c0b73bfe8485e",
+              "matches_report_hash": true,
+              "visually_reviewed": true,
+              "accepted_in_scope": true,
+              "observation": "Wood planks and the patterned rug occupy the downward view, with no broad missing-floor region beneath the seated viewpoint.",
+              "capture": {
+                "readback_ms": 20332.5,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              }
+            }
+          ],
+          "star_coverage": {}
+        }
+      ]
+    }
+  },
+  "retained_evidence_policy": "Keep exact source/harness/run provenance for all unaffected cases; replace all six Ocean/Astral home/up/down frames with a new targeted two-case browser run. No global camera, game, asset or test assertion changes.",
+  "harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+  "pending": [
+    "Actual corrected Ocean and Astral home/up/down images and original native-input/save gates.",
+    "Complete remaining Casino touch case audits and visual review.",
+    "Combined acceptance, authorized merge/publication, and exact live-byte verification."
+  ],
+  "production_unchanged": {
+    "commit": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+    "build": "3a42cdf6afc2"
+  }
+}

@@ -1316,8 +1316,14 @@
     for(let i=0;i<45000;i++){
       ctx.fillStyle=random()<.5?'#ffd9ab0e':'#0002';ctx.fillRect(random()*1024,random()*1024,2,2);
     }
-    const radius=indoors?25:11.4;
+    const radius=indoors?25:index===1||index===3?35:11.4;
     const ground=texture(surface,natural?undefined:indoors?[5,5]:[2,2]);
+    if(index===1||index===3){
+      // Cover the near-down view at maximum zoom without enlarging or
+      // shifting the existing world-space panel pattern.
+      const scale=radius/11.4;
+      ground.repeat.set(2*scale,2*scale);ground.offset.set(1-scale,1-scale);
+    }
     const floor=mesh(natural?terrainGeometry(index):index===0?new THREE.BoxGeometry(43,.45,43):new THREE.CylinderGeometry(radius,radius,.45,96),
       material({map:ground,bumpMap:ground,bumpScale:natural?.038:.012,roughness:natural?.97:index===1?.77:.83}),scenery);
     if(indoors){

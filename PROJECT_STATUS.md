@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T03:45:19Z (UTC)\
+**Status snapshot:** 2026-12-15T03:54:22Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
 **Active feature:** CAMERA-001 — full phone look around\
 **Current owner:** ChatGPT\
@@ -16,27 +16,19 @@
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-001 refinement ready — corrected browser acceptance pending
+## CAMERA-001 final deck correction — targeted acceptance pending
 
-**Claim/start:** 2026-12-15T02:48:30Z. **Latest update:** 2026-12-15T03:13:37Z. Full phone look-around remains the active user priority and publication is already authorized. Public release is still `51bc4e348369bb9de01811eaeeaa8775b416665e` / `3a42cdf6afc2`. Candidate build **`8efe42bc1d1b`** is prepared; it has not passed final browser review or been published.
+Full phone look-around remains the active user priority; publication is already authorized. Public release is still `51bc4e348369bb9de01811eaeeaa8775b416665e` / `3a42cdf6afc2`. Final candidate build **`abcba42a5403`** includes two bounded floor corrections and is awaiting their actual rendered acceptance.
 
-Independent gaze keeps the eye on its original safe seated orbit and reaches±88.5676° with continuous horizontal travel. Vertical response uses the shorter logical screen dimension and existing rotation mapping. Drag down to look up; drag up to look down. Reset restores the original seat/projection; Done retains gaze; Maker keeps its own camera. The menu is **Look around and reset view**. The original515 CPU camera checks remain applicable through10 exact production-source scope comparisons; no camera/input change was made during refinement.
+The camera separates safe seated eye position from gaze, reaching±88.5676° with continuous horizontal travel. Vertical sensitivity uses the shorter logical screen dimension. Drag down to look up; drag up to look down. Reset restores the original seat/projection, Done retains gaze, and Maker remains independent. Menu: **Look around and reset view**. Existing chip ownership, pinch/cancel, saved hand-signal preference and complete game saves are preserved by the focused tests.
 
-[Initial run49451361037](https://github.com/Wh1tkr/queen-city-21/actions/runs/49451361037) has **eight rejected candidate cases and one successful pinned old-source negative**. Every candidate reaches actual+88.5676° upward GPU gaze with fixed eye/save, but indoor up views are blank/dark, Astral stars are clipped, and three worlds encounter a post-swipe native Menu test failure. The old control completes378 checks/four images, reproduces the old vertical failure, and passes the other gestures and save checks. Failed/interrupted images remain excluded from acceptance.
+Corrected desktop source/harness7676/run49455723080 passes345 checks and four individually reviewed images. The prior-production phone control51bc with7093 harness/run49451361037 passes378 checks/four negative images, demonstrating the old vertical limitation. Failed earlier room/input attempts remain excluded. A bounded native-touch probe established paced native movement and50ms raw taps; the seven-touch run uses that observed path without changing application handlers or weakening any assertion.
 
-[Diagnostic49452556864](https://github.com/Wh1tkr/queen-city-21/actions/runs/49452556864) proves the failed Menu action delivers trusted pointer/touch events without default prevention but produces no native compatibility click, handler call or modal mutation. The handler was never reached. The harness now keeps one native input session and uses a50ms browser-native touch tap at the existing verified coordinate; the application Menu code is unchanged. The full trace and every previous assertion remain. Corrected behavior still requires actual proof.
+Five world cases from exact e036/run49457713095 pass751 technical checks with16 individually reviewed images. Grove, Ember and Lodge are visually accepted within camera scope. Astral and Ocean up/seated images render correctly, but both down views expose the floor edge beneath the camera. Those two visual cases are held, despite passing technical checks. Casino phone/tablet are still completing their bounded cases at this checkpoint.
 
-Overhead corrections add safe shallow Casino coffers and existing cove/brass details; Lodge gets private baked timber fill, a darker beam finish and a connected intermediate tie ring; Astral's dedicated star material avoids foreground cutaway. No new scene light or external texture is added. All original furnishing transforms/RNG and181 other runtime paths are retained. [Refinement evidence](docs/CAMERA_001_REFINEMENT.json) records exact bytes, diagnoses and bounded source/resource checks. [Initial implementation evidence](docs/CAMERA_001_IMPLEMENTATION.json) retains its original provenance.
+The final change extends only Astral/Ocean cylinder floors from radius11.4 to35, with UV repeat/offset preserving all existing world-space texture scale and phase. The28-check source/UV/frustum proof covers the allowed zoom range and near-down corners; the maximum sampled corner radius34.568646 stays inside the96-sided floor inradius34.981261. Cylinder height/segments/triangles, texture/material/light/resource counts, furnishings and RNG are unchanged. Other-world branches, camera/input and all other renderer bytes are exact. Stamping is idempotent. See [deck refinement](docs/CAMERA_001_DECK_REFINEMENT.json), [earlier refinement](docs/CAMERA_001_REFINEMENT.json) and [implementation](docs/CAMERA_001_IMPLEMENTATION.json) for exact provenance.
 
-### Native-touch method verified at 2026-12-15T03:45:19Z
-
-[Refined run49455723080](https://github.com/Wh1tkr/queen-city-21/actions/runs/49455723080), exact source/harness `7676df0c2fb9976c932292f4418a58e201614b6f`, passes the desktop case: **345 checks/four individually reviewed PNGs**. Root accepts the seated/reset layout, near-up coffer detail and downward floor/rug view for CAMERA-001 scope. All eight failed synthetic-tap touch cases from that run remain excluded; they never entered3D.
-
-[Probe49457246266](https://github.com/Wh1tkr/queen-city-21/actions/runs/49457246266), exact `eef8ecb4d388c79e7c9043138673494184846224`, now demonstrates **three working post-swipe native paths**: eight paced moves; paced moves with120ms stationary pre-release dwell; and native no-fling touch scroll. Each has one trusted click/handler with page/visualViewport offsets zero, scale1 and unchanged390×844 viewport. Original instantaneous swipes and synthetic taps still fail as retained negative observations. The probe completes in11.719s. This proves a driver timing remedy for the reproduction; the internal fling mechanism remains unobserved.
-
-The camera harness uses the observed eight-step raw motion with120ms stationary end dwell and a raw50ms native tap at validated coordinates. Pinch/reverse pinch retain original endpoints and ownership/cancellation checks with the same paced-release discipline. Actual pointerCancel, all pose/save/image assertions and600s bounds remain. Only the seven pending candidate touch cases run next; valid desktop7676 and old-negative7093 evidence retain their real source/harness/run identities. No runtime, game handler or asset changes occur in this test correction.
-
-Complete the pending seven real-WebGL touch cases and33-image aggregate review, then already-authorized publication and Pages/public-byte verification. Public build remains `3a42cdf6afc2`; hosted-code work stays queued and accounts last.
+The next **camera-deck-candidate** run contains only Ocean and Astral phone cases, with the unchanged native harness, image gates and600s bounds. Retain all unaffected evidence under its actual source; replace the six affected frames. Complete combined acceptance, publish under existing authorization, then verify Pages and public bytes. Hosted-code work remains queued and accounts stay last.
 
 ## WORLD-002 complete — six-world environment update published
 
