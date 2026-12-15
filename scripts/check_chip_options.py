@@ -38,7 +38,7 @@ REGIONS = """({view,maker}) => {
             height:Math.max(...boxes.map(r=>r.y+r.height))-y};
     };
     const many = selector => union([...document.querySelectorAll(selector)].map(box));
-    let regions;
+    let regions,paintedSupport;
     if(view==='classic'){
         regions=maker?{
             chips:many('#studioDemo .studio-demo-chips .studio-chip'),
@@ -52,6 +52,23 @@ REGIONS = """({view,maker}) => {
             discard:box(document.querySelector('#discard')),
             tray:box(document.querySelector('#tray'))
         };
+        if(maker){
+            const el=document.querySelector('#studioDemo .studio-discard'),s=getComputedStyle(el);
+            const matrix=value=>new DOMMatrixReadOnly(value==='none'?undefined:value);
+            const m=matrix(s.transform),parents=[];
+            for(let p=el.parentElement;p;p=p.parentElement){
+                const t=matrix(getComputedStyle(p).transform);
+                parents.push(t.is2D&&Math.abs(t.a-1)<1e-8&&Math.abs(t.d-1)<1e-8&&
+                    Math.abs(t.b)<1e-8&&Math.abs(t.c)<1e-8);
+            }
+            paintedSupport={width:parseFloat(s.width),height:parseFloat(s.height),
+                matrix:[m.a,m.b,m.c,m.d,m.e,m.f],origin:s.transformOrigin.split(' ').slice(0,2).map(parseFloat),
+                backgroundImage:s.backgroundImage,backgroundSize:s.backgroundSize,
+                backgroundPosition:s.backgroundPosition,backgroundRepeat:s.backgroundRepeat,
+                insets:['paddingTop','paddingRight','paddingBottom','paddingLeft',
+                    'borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth'].map(k=>parseFloat(s[k])),
+                twoDimensional:m.is2D,ancestorLinearIdentity:parents.every(Boolean)};
+        }
     }else{
         const host=box(document.querySelector('#tableScene'));
         const projected = points => {
@@ -89,7 +106,7 @@ REGIONS = """({view,maker}) => {
             regions.wager=union(wagers);
         }
     }
-    return {regions,clip:maker?box(document.querySelector('#studioDemo')):union(Object.values(regions)),
+    return {regions,paintedSupport,clip:maker?box(document.querySelector('#studioDemo')):union(Object.values(regions)),
         viewport:{width:innerWidth,height:innerHeight}};
 }"""
 
@@ -216,6 +233,8 @@ class OptionCheck(ChipCheck):
         row = {"name": name, "clip": clip, "regions": geometry["regions"],
                "look": self.page.evaluate("__bj.P.set.look"),
                "state_sha256": self.digest(self.state()), "atlas_sha256": self.atlas_hash()}
+        if geometry.get("paintedSupport"):
+            row["painted_support"] = geometry["paintedSupport"]
         if self.args.view == "cinematic":
             row["renderer"] = world_snapshot(self.page)
         if not maker:
@@ -234,6 +253,58 @@ class OptionCheck(ChipCheck):
         print(json.dumps({"view": self.args.view, "profile": self.args.profile, "image": row["file"]}), flush=True)
         return name
 
+    def discard_support(self, row, pixels, bounds, size):
+        """Map a fixed source-alpha frame to the untouched compositor pixels."""
+        support, region, clip = row["painted_support"], row["regions"]["discard"], row["clip"]
+        self.check("discard frame mask uses the observed source and supported CSS geometry",
+                   support["backgroundImage"] == 'url("http://table.test/img/discard.webp")' and
+                   support["backgroundSize"] == "contain" and support["backgroundPosition"] == "50% 50%" and
+                   support["backgroundRepeat"] == "no-repeat" and not any(support["insets"]) and
+                   support["twoDimensional"] and support["ancestorLinearIdentity"], support)
+        width, height = support["width"], support["height"]
+        a, b, c, d, e, f = support["matrix"]
+        ox, oy = support["origin"]
+        points = [(a * (x - ox) + c * (y - oy) + ox + e,
+                   b * (x - ox) + d * (y - oy) + oy + f)
+                  for x in (0, width) for y in (0, height)]
+        left, top = min(x for x, y in points), min(y for x, y in points)
+        self.check("source frame geometry aligns with the observed element bounds",
+                   abs(max(x for x, y in points) - left - region["width"]) < .1 and
+                   abs(max(y for x, y in points) - top - region["height"]) < .1)
+        tx = region["x"] - left + ox + e - a * ox - c * oy
+        ty = region["y"] - top + oy + f - b * ox - d * oy
+        path = self.root / "img/discard.webp"
+        source = path.read_bytes()
+        source_hash = hashlib.sha256(source).hexdigest()
+        previous = self.report.setdefault("painted_support_asset_sha256", source_hash)
+        self.check("painted frame source remains unchanged", previous == source_hash)
+        alpha = Image.open(io.BytesIO(source)).getchannel("A")
+        # Define the frame from the original asset, before any screenshot or
+        # option difference. Majority coverage excludes unpainted felt pixels.
+        frame = alpha.point(lambda value: 255 if value >= 64 else 0)
+        scale = min(width / alpha.width, height / alpha.height)
+        bx, by = (width - alpha.width * scale) / 2, (height - alpha.height * scale) / 2
+        sx, sy = pixels.width / clip["width"], pixels.height / clip["height"]
+        gx, gy = clip["x"] + bounds[0] / sx - tx, clip["y"] + bounds[1] / sy - ty
+        det, samples = a * d - b * c, 8
+        coefficients = (d / (det * scale * sx * samples), -c / (det * scale * sy * samples),
+                        ((d * gx - c * gy) / det - bx) / scale,
+                        -b / (det * scale * sx * samples), a / (det * scale * sy * samples),
+                        ((-b * gx + a * gy) / det - by) / scale)
+        coverage = frame.transform((size[0] * samples, size[1] * samples), Image.Transform.AFFINE,
+                                   coefficients, resample=Image.Resampling.NEAREST).resize(size, Image.Resampling.BOX)
+        mask = coverage.point(lambda value: 255 if value >= 128 else 0)
+        count = mask.histogram()[255]
+        self.check("source frame has nonempty painted pixel support", 0 < count < size[0] * size[1], count)
+        filename = "discard-source-frame-support.png"
+        mask.save(self.output / filename)
+        metadata = {"asset": "img/discard.webp", "asset_sha256": source_hash,
+                    "source_alpha_minimum": 64, "samples_per_axis": samples, "majority_coverage_minimum": 128,
+                    "supported_pixels": count, "total_region_pixels": size[0] * size[1],
+                    "file": filename, "sha256": hashlib.sha256((self.output / filename).read_bytes()).hexdigest()}
+        self.report["painted_support_mask"] = metadata
+        return mask, metadata
+
     def difference(self, first, second, region):
         a, ap = self.frames[first]
         b, bp = self.frames[second]
@@ -244,19 +315,31 @@ class OptionCheck(ChipCheck):
         def crop(row, pixels):
             r, c = row["regions"][region], row["clip"]
             sx, sy = pixels.width / c["width"], pixels.height / c["height"]
-            return pixels.crop((round((r["x"] - c["x"]) * sx), round((r["y"] - c["y"]) * sy),
-                                round((r["x"] + r["width"] - c["x"]) * sx),
-                                round((r["y"] + r["height"] - c["y"]) * sy)))
-        ac, bc = crop(a, ap), crop(b, bp)
+            bounds = (round((r["x"] - c["x"]) * sx), round((r["y"] - c["y"]) * sy),
+                      round((r["x"] + r["width"] - c["x"]) * sx),
+                      round((r["y"] + r["height"] - c["y"]) * sy))
+            return pixels.crop(bounds), bounds
+        (ac, ab), (bc, bb) = crop(a, ap), crop(b, bp)
         self.check("comparison regions have matching pixel dimensions", ac.size == bc.size and min(ac.size) > 0,
                    {"region": region, "first": ac.size, "second": bc.size})
         diff = ImageChops.difference(ac, bc)
         channels = diff.split()
         maximum = ImageChops.lighter(ImageChops.lighter(channels[0], channels[1]), channels[2])
         histogram = maximum.histogram()
-        return {"first": first, "second": second, "region": region,
-                "mean_absolute_rgb": round(sum(ImageStat.Stat(diff).mean) / 3, 6),
-                "fraction_changed_at_least_8": round(sum(histogram[8:]) / (ac.width * ac.height), 6)}
+        result = {"first": first, "second": second, "region": region,
+                  "mean_absolute_rgb": round(sum(ImageStat.Stat(diff).mean) / 3, 6),
+                  "fraction_changed_at_least_8": round(sum(histogram[8:]) / (ac.width * ac.height), 6)}
+        if self.args.view == "classic" and region == "discard":
+            mask, metadata = self.discard_support(a, ap, ab, ac.size)
+            other_mask, _ = self.discard_support(b, bp, bb, bc.size)
+            self.check("noise, option and restoration comparisons retain identical painted support",
+                       mask.tobytes() == other_mask.tobytes())
+            result["unmasked"] = {k: result[k] for k in ("mean_absolute_rgb", "fraction_changed_at_least_8")}
+            result["painted_support"] = metadata
+            result["mean_absolute_rgb"] = round(sum(ImageStat.Stat(diff, mask).mean) / 3, 6)
+            result["fraction_changed_at_least_8"] = round(
+                sum(maximum.histogram(mask)[8:]) / metadata["supported_pixels"], 6)
+        return result
 
     def changed(self, first, second, region, expected=True):
         result = self.difference(first, second, region)
@@ -282,8 +365,8 @@ class OptionCheck(ChipCheck):
         # The inherited isolated boot and native-input helpers are reused; none
         # of the denomination, gameplay or full collection matrices run here.
         negative = self.args.negative_control
+        self.wager(25)
         if not negative:
-            self.wager(25)
             self.page.mouse.move(0, 0)
             before_table = self.frame("table-before", maker=False)
         before_open = self.state()

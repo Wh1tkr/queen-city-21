@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T00:30:35Z (UTC)\
+**Status snapshot:** 2026-12-15T00:36:19Z (UTC)\
 **Current public release:** CHIP-001 — published and verified, build `ccbafdba2b1a`\
 **Active feature:** CHIP-002 — verify Maker chip options and repair 3D equipment finish\
 **Current owner:** ChatGPT on `codex/chip-options`\
@@ -29,6 +29,10 @@ A live cloud-browser check visibly confirmed collection and edge changes in the 
 **CHIP-002 focused browser gate:** runtime is frozen at `c35c9f72b95d49e0ede749d894fbb11afbb59e12`. The new `scripts/check_chip_options.py` reuses the isolated boot/native-input helpers and compares unmodified visible pixels from one mounted scene. It measures unchanged-frame noise, requires collection/edge changes and restoration, verifies distinct equipment finishes and Original restoration, and preserves the complete saved game plus the other view's appearance. Real 3D requires a ready WebGL canvas, the same retained canvas and native frame advancement; it never invokes a redraw hook. Existing wallet/wager artwork is also compared after Maker closes. Four bounded branch-push jobs cover 2D phone, actual-3D phone/desktop, and the pinned old production renderer as the equipment no-op negative control. Python/import/CLI, embedded JavaScript and workflow structure checks pass; rendered results are pending. The earlier broad CHIP-001 matrices are not rerun or re-certified by this focused material-only correction.
 
 First focused run `49429316375` stopped its 2D phone case at saved-state equality after opening Maker, before visual comparisons. The initial report did not include the full state diff. Source confirms that first opening Maker initializes its missing appearance library to `[]`. The corrected harness records complete before/after snapshots and permits only this exact initialization (or no change), then retains the complete post-open state, including that library, for all option checks. Any other change fails with recursive diagnostics. Pixel, native-input, actual-3D and game-preservation gates are unchanged; rendered acceptance remains pending.
+
+**CHIP-002 actual-3D acceptance:** both candidate 3D cases in run `49429781749` pass on the unchanged frozen runtime: 242 desktop plus 182 phone assertions and 22 hash-verified PNGs. All 22 images were independently opened and visually accepted. Desktop distinguishes all four equipment finishes; phone confirms Original/Chrome/Original. Collection and edge changes are visible in the same scene and on return to the table. Original restoration produces byte-identical Maker PNGs; equipment changes leave chip pixels exact. No game-state or recorded rendering/asset error occurs. This accepts only the two actual-3D cases; the complete follow-up remains unpublished.
+
+The two remaining cases need harness corrections supported by their recorded evidence. The negative control must use the same native $25 setup as candidates so the existing daily-training defaults are committed before state comparison. The unchanged 2D acrylic discard holder needs a fixed source-alpha/observed-transform frame region: its clear interior diluted the whole-box measurement. The source-frame mask is independent of changed pixels and retains the original change/noise/restoration thresholds and unmasked measurements. Its alignment was independently reviewed; Chrome's effect on this near-white acrylic remains subtle. An explicit `[options-remaining]` push runs only these two unfinished scopes; ordinary pushes/manual dispatch keep the full four-case matrix. The completed matching-runtime 3D evidence is retained without rerunning it.
 
 ## CHIP-001 complete — redesigned chips are live
 

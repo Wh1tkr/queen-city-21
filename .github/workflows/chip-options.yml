@@ -15,24 +15,10 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      # A deliberate follow-up can retain already accepted matching-runtime 3D
+      # evidence. Normal pushes and every manual dispatch still run all four.
       matrix:
-        include:
-          - view: classic
-            profile: phone
-            label: candidate
-            negative: false
-          - view: cinematic
-            profile: phone
-            label: candidate
-            negative: false
-          - view: cinematic
-            profile: desktop
-            label: candidate
-            negative: false
-          - view: cinematic
-            profile: desktop
-            label: old-renderer-negative-control
-            negative: true
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[options-remaining]') && '[{"view":"classic","profile":"phone","label":"candidate","negative":false},{"view":"cinematic","profile":"desktop","label":"old-renderer-negative-control","negative":true}]' || '[{"view":"classic","profile":"phone","label":"candidate","negative":false},{"view":"cinematic","profile":"phone","label":"candidate","negative":false},{"view":"cinematic","profile":"desktop","label":"candidate","negative":false},{"view":"cinematic","profile":"desktop","label":"old-renderer-negative-control","negative":true}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
