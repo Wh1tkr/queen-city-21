@@ -1,33 +1,49 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T01:28:03Z (UTC)\
-**Current public release:** CHIP-002 — build `bf0225ef1ec0`\
-**Active feature:** CHIP-003 — merged and publishing; public verification pending\
-**Current owner:** ChatGPT\
-**Active branch:** `codex/wallet-chip-visibility`\
-**Candidate build:** `a95553da47dd`\
-**Accepted runtime:** `f609d6f1971673182fcc425c5818ccf7a4881b5c`\
-**Browser gate:** [run 49436420376](https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376), both jobs succeeded\
-**Main merge:** `c7130ae2edff0fdfa6de745a07313b5e3d701f92`\
-**Review:** [merged PR #36](https://github.com/Wh1tkr/queen-city-21/pull/36)\
-**Release parent:** `316f6a3d5258fec66dc7cbfdda582ab17644e61e`\
-**Acceptance:** [WALLET_VISIBILITY_ACCEPTANCE.json](docs/WALLET_VISIBILITY_ACCEPTANCE.json)
+**Status snapshot:** 2026-12-15T02:35:46Z (UTC)\
+**Publication checkpoint:** WORLD-002 — accepted build `3a42cdf6afc2` submitted for publication\
+**Latest verified public build before this publication:** `a95553da47dd`\
+**Active owner:** ChatGPT\
+**Review:** [merged PR #37](https://github.com/Wh1tkr/queen-city-21/pull/37)\
+**Accepted source:** `fe0137452c1fd5872ef4beb15221dd762d986cbc`\
+**Main merge:** `38913600e2b04ce5d167b78b7d7912d68a63b90d`\
+**Prior production commit:** `5343649f2063f316e6dcbddc533f427b8742d833`\
+**Deployment state:** Pages completion and public-byte verification pending at this dated checkpoint\
+**Acceptance:** [WORLD_002_ACCEPTANCE.json](https://github.com/Wh1tkr/queen-city-21/blob/fe0137452c1fd5872ef4beb15221dd762d986cbc/docs/WORLD_002_ACCEPTANCE.json)
 
-This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states.
+This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CHIP-003 merged — publishing the accepted visibility correction
+## WORLD-002 claimed — finish the environment realism work
 
-**Claim/start:** 2026-12-15T01:09:32Z. **Latest update:** 2026-12-15T01:28:03Z. The owner reported a missing $500 wallet chip during active hands. The 3D renderer explicitly removed zero-count denomination controls outside betting. The accepted correction removes that single visibility guard and updates its comment; `index.html` contains only three generated build/dependency markers. Existing position, minimum-one-chip selector art, disabled wash and input guards remain. Inventory, bankroll, rules, wagers, settlement, chip art, materials, geometry and styles are unchanged. README now describes the all-six behavior.
+**Claim/start and latest update:** 2026-12-15T01:53:23Z. The owner selected roadmap item1 after the chip fixes, with Grand Casino as the first quality reference and the remaining five worlds following that standard. Existing authorization covers implementation, browser review before publication and publishing verified updates. Fresh main is `e61a141de4e52ba46efe7f2156709224478c3b1a`; production is `5343649f2063f316e6dcbddc533f427b8742d833`, build `a95553da47dd`. There are no open PRs or conflicting active claims.
 
-Frozen runtime `f609d6f` / build `a95553da47dd` passes the focused actual-3D phone gate at harness/source head `6903a71c235e87faf94c9b98cf137e033d108ab3`. Both workflow jobs succeed: two candidate and two pinned-published-baseline cases, **324 passing checks and 12 individually reviewed full visible PNGs**. Each source uses equal-value synthetic wallets with zero or one $500 chip, native $200 wagering, a prepared loss, a held result and reopened betting. These fixtures reproduce the $7,444.50 remaining bank; they are not recovered user data.
+The objective is substantial improvement in actual rendered materials, lighting, scale, depth and scenery across the six worlds. The current Casino pilot is a starting point, not accepted finished photorealism. Establish and review a convincing Casino result before carrying its visual standard into the other worlds. Preserve the table, cards, chips, game/accounting, appearance controls and renderer/fallback lifecycle. Hosted-code relocation, Player Journey and accounts remain separate queued work; accounts stay last.
 
-Candidate images visibly retain all six denominations during play. The old renderer visibly leaves only the zero-$500 slot empty; its held-$500 control remains present. All four corresponding before/after PNG pairs are byte-identical. Counts and exact cents remain consistent. Every wallet control stays disabled/unpickable during player/done; native taps on the visible $500 preserve the complete game/save. Each round records one $200 loss and one history entry, with no repeated payout or inventory change on Next. No application, console, request or WebGL errors are recorded.
+**Latest checkpoint:** 2026-12-15T02:33:02Z. The environment update is accepted for publication at final build `3a42cdf6afc2`. Actual browser evidence comprises 13 selected render cases across all six worlds on desktop/phone plus Casino tablet, with **1,004 passing render checks, 32 reviewed PNGs and six actual Maker-derived thumbnails**. The separate complete lifecycle passes **248 checks** with two reviewed active-card recovery PNGs: **1,252 checks and 34 PNGs total**, with no recorded page, console, local-asset or WebGL errors. [WORLD_002_ACCEPTANCE.json](https://github.com/Wh1tkr/queen-city-21/blob/fe0137452c1fd5872ef4beb15221dd762d986cbc/docs/WORLD_002_ACCEPTANCE.json) records exact sources, hashes, independent visual reviews, initial rejected/failed attempts and final preview/stamp applicability.
 
-All archive, report, PNG, 22 runtime-file, two Grove-asset and harness/helper hashes are verified. Actual Chromium160/ANGLE/SwiftShader uses a 390x844/DPR2 phone viewport, the same mounted scene and normal phase paints without a forced redraw after Deal/Stand/Next. Full images cover betting/player/returned betting; held-result visibility/input checks have no separate PNG. This does not certify physical-device frame rates, rerun the amended legacy WebKit method or the unrelated broad/native suites. Earlier broad CI/native limits remain separately recorded.
+Casino images retain their actual capture identity: `94fe5b2545365b2d00f2858612592efa0a475c19` / `f70efd7afb9f`, run [49444275586](https://github.com/Wh1tkr/queen-city-21/actions/runs/49444275586). Nine exact/specialized source comparisons and 58 identical dependencies preserve that bounded visual evidence through refinement. The other five worlds and complete lifecycle are captured from `7a0e1243c74aa56f8f3c93917d894e1daa4f9399` / `fa19b77d29d1`, successful run [49446281347](https://github.com/Wh1tkr/queen-city-21/actions/runs/49446281347). Final `3a42cdf6afc2` imports those six accepted 640×400 preview bytes and changes only generated page markers; renderer/game behavior remains byte-identical to the tested source. Source-specific captures are not relabeled as a new final-build browser run.
 
-Independent source, report and pixel reviews accept the correction. JavaScript syntax, repeat stamping, Python/harness grammar, fixture arithmetic and workflow checks pass. Existing user authorization covers merge and publication. Freshly checked main remains `a825f93cdfa1f134b6109b22a8b85a04863dc04f`, production remains `316f6a3d5258fec66dc7cbfdda582ab17644e61e`, and no PR was open before acceptance. Next: merge and overlay only `index.html`, `table-scene.js` and dated status/log on production, preserving the other191 blobs/modes and195-file tree; verify Pages, served bytes and the visible live version. The candidate is not yet published at this checkpoint. Environment work remains queued and accounts stay last.
+Casino now has a detailed generated exterior, readable shaped upholstery, continuous counters, vertical wood grain and a satin floor without the broad white glare. The other worlds have distinct lighting/ground treatments. Reviewed refinements remove repeated natural-ground seams, add rooted Grove depth, place the Ocean seabed below the dry deck, keep Ocean/Astral cutaway beams supported, replace Ember's smooth orange cords with jagged local fissures, and improve Lodge flame structure and layered firs. Remaining art limits are explicit: distant 1774×887 panoramas stay soft, natural foregrounds remain broad/simple, and some vegetation/bark is visibly procedural. This is a substantial bounded realism update, not completed photorealism or physical-device performance certification.
 
-**Publication checkpoint 2026-12-15T01:28:03Z:** PR #36 merged from accepted head `71baa61d705bb6d71127f84468098124de504232` at `c7130ae2edff0fdfa6de745a07313b5e3d701f92`. All 22 accepted runtime hashes and both Grove assets match the actual merge. This release overlays only `index.html`, `table-scene.js`, `PROJECT_STATUS.md` and `docs/WORK_LOG.md` on parent `316f6a3d5258fec66dc7cbfdda582ab17644e61e`. The other 191 blobs/modes remain intact, with no additions/deletions and 195 files total. Pages and public HTTP/browser verification are pending at this dated checkpoint. Final deployment receipt and completed status will follow on main without a receipt-only production redeployment.
+The complete lifecycle preserves the hand through world switches, two 2D/3D remounts and real context loss/restore. Warmed Casino texture counts remain 47/47/47/47/47, remount counts 46/46; RGB recovery MAE is 1.74485e-7. Native split/Stand/Next settles exactly once and returns to betting at $950 with the render loop idle. The first lifecycle's incorrect held-result predicate and rejected non-Casino art remain recorded, rather than counted as passes. No assertion was removed or budget raised.
+
+Final source checks preserve canonical page behavior, chip/art/input/card/camera/gameplay paths, CSS and session guard. The new city asset is in offline caching/fingerprints and existing recursive native resources; no new native binary is distributed. Root now owns PR/merge and the minimal production overlay, followed by Pages/live-byte verification. Refreshed main remains `e61a141de4e52ba46efe7f2156709224478c3b1a`, production `5343649f2063f316e6dcbddc533f427b8742d833`, public build `a95553da47dd`, with no open PR before this acceptance commit. Hosted-code, Player Journey and accounts remain queued; accounts last.
+
+## CHIP-003 complete — the $500 denomination stays visible during play
+
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves build **`a95553da47dd`**. Pages deployment completed successfully at **01:28:58 UTC on 2026-12-15**. At 01:29:42 UTC, all 17 checked public URLs returned HTTP 200 and exactly matched the accepted release bytes: root/index, plain/versioned renderer and chip art, service worker, unchanged layout/session/room files, preview asset and dated status/log. The subsequent live Chrome reload visibly restored House Classic and Settings showed **Queen City 21 · a95553da47dd**. Displayed bankroll remained $1,025, wager $0, five discards and 7.9 decks left. No new wager, round or preference change was made.
+
+The confirmed defect was an explicit renderer rule that removed zero-count denominations outside betting. The fix retains all six denomination selectors in their existing positions with their normal disabled shading. Their actual inventory counts and active-hand input guards remain intact. The runtime change is limited to the renderer guard/comment and three generated page markers. Inventory, bankroll, betting, rules, settlement, chip artwork, materials, geometry and styles are unchanged.
+
+**Completed acceptance:** [focused run 49436420376](https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376) passes both jobs, all four cases and **324 assertions**, with **12 individually reviewed full visible PNGs**. Corrected zero-$500 and held-$500 wallets show all six denominations before, during and after the hand. The pinned old renderer reproduces exactly the zero-$500 active-hand gap; the held-$500 control remains visible. All four corresponding before/after image pairs are byte-identical. Every runtime, Grove-asset, helper, report, archive and PNG identity is verified.
+
+Both sources use isolated synthetic wallets at $7,644.50 and two native $100 taps, reproducing a $200 wager/$7,444.50 bank. Every wallet control remains disabled and unpickable during player/done. Native taps on visible $500 controls preserve complete game/save state. Each prepared round settles exactly one $200 loss and one history entry; returning to betting does not repay or change inventory. No application, console, request or WebGL errors are recorded. These are test fixtures, not recovered user data.
+
+Actual-3D evidence uses Chromium160/ANGLE/SwiftShader, 390x844/DPR2 and normal phase paints in the same mounted scene. PNGs cover betting/player/reopened betting; held result has state/input assertions. This focused release does not certify physical-device frame rates, rerun the amended legacy WebKit method or unrelated broad/native suites, or distribute a native binary. Historical broader CI/native limits remain recorded separately.
+
+Independent actual-remote-tree review confirms precisely four changed production paths: the accepted page/renderer and dated status/log. **All other 191 blobs, types and modes are preserved**, with no additions/deletions and 195 files total. All 22 accepted runtime files and both Grove assets match the actual merge and release. The final receipt and completed handoff live on main; the production docs remain their explicitly dated publication checkpoint to avoid a receipt-only redeployment.
+
+CHIP-001, CHIP-002 and CHIP-003 are complete. Environment realism and hosted-code placement remain queued; account development stays last. Refresh refs and claim the next feature separately.
 
 ## CHIP-002 complete — Maker options verified and equipment finish fixed
 
@@ -289,3 +305,10 @@ These are local-only references from the earlier session, not public releases. D
 - Dec 12–13 releases made before the work log began (PRs #11–#27, Claude and ChatGPT) were backfilled into the work log on 2026-12-14 from their merged PRs and Publish commits.
 
 Use [docs/WORK_LOG.md](docs/WORK_LOG.md) for the decision and checkpoint history. Keep this file concise and current.
+
+
+## 2026-12-15T02:35:46Z — WORLD-002 production publication checkpoint
+
+PR #37 merged accepted source fe0137452c1fd5872ef4beb15221dd762d986cbc at 38913600e2b04ce5d167b78b7d7912d68a63b90d. The production overlay installs final build 3a42cdf6afc2: accepted page, renderer, Casino module, offline helper, six actual reviewed Maker preview files and the new city texture/provenance. Only those twelve runtime/asset paths plus this dated status/log are overlaid onto prior production 5343649f2063f316e6dcbddc533f427b8742d833; all other paths, object modes and blob identities remain unchanged. This produces197 files:195 prior paths plus the two city files. Pages completion and exact live-byte/build verification are pending here. Final receipts and current status will be saved on main after verification without a receipt-only production redeployment.
+
+The accepted browser gate is1252 passing checks/34 reviewed PNGs and six actual thumbnails, with scoped capture-to-final-source applicability, complete lifecycle/settlement/recovery and no recorded errors. Known panorama/geometry art limitations remain explicit. No user bankroll or saved game was modified by these isolated test fixtures. Hosted-code/Journey/accounts remain queued, accounts last.
