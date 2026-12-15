@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T01:53:23Z (UTC)\
+**Status snapshot:** 2026-12-15T02:01:27Z (UTC)\
 **Current public release:** CHIP-003 — published and verified, build `a95553da47dd`\
 **Active feature:** WORLD-002 — believable 3D environments, Casino reference first\
 **Current owner:** ChatGPT\
@@ -21,9 +21,13 @@ This is a dated handoff, not an automatic deployment monitor. Refresh remote ref
 
 The objective is substantial improvement in actual rendered materials, lighting, scale, depth and scenery across the six worlds. The current Casino pilot is a starting point, not accepted finished photorealism. Establish and review a convincing Casino result before carrying its visual standard into the other worlds. Preserve the table, cards, chips, game/accounting, appearance controls and renderer/fallback lifecycle. Hosted-code relocation, Player Journey and accounts remain separate queued work; accounts stay last.
 
-Root owns the coordinated renderer/material/lighting changes in `table-scene.js`, any required image/material assets and dependency integration, generated `index.html` stamps, README and shared status/log/receipts. Casino implementation support owns `casino-room.js` once the baseline design review is agreed. Environment art support initially reviews the other five worlds read-only; precise implementation sections or a separate module will be assigned before editing. Validation support owns focused world capture/review helpers and the corresponding workflow/tests documentation, after the capture plan is agreed. Independent review remains read-only. No runtime edits have started at this claim.
+**Latest checkpoint:** 2026-12-15T02:01:27Z. Claim commit `6032b2b160e5a1f13f7bf340ce1f4ab0942bbba3` is published. The focused baseline harness is ready; the next push starts 13 independent browser jobs against the pinned production commit: all six worlds on desktop and phone, plus Casino tablet. Each records a native $25 wager, complete saved game state, a full visible seated capture, an actual orbit canvas, source/asset hashes, resource counts and errors. Baseline quality remains an observation. Candidate mode adds six actual Maker-derived thumbnails and a separate bounded lifecycle check.
 
-Next: inspect current actual renders, agree specific visual changes and resource budgets, capture pinned production comparisons where needed, implement and validate the Casino reference plus the remaining world improvements in actual WebGL on phone/desktop with tablet coverage. Check state preservation, playable controls, orbit/reset, loading/errors and resource recovery as relevant to the changed code. Regenerate actual world thumbnails if appearance changes. Publish only accepted runtime/assets through a production overlay, then verify Pages and live bytes. Do not describe a fallback, an illustration or an unreviewed screenshot as actual3D acceptance.
+Implementation is in progress in the working tree, not published. Root owns `casinoMaterials`, `worldLighting`, `roomFloor`, reflection/integration and dependency/stamp changes in `table-scene.js`, plus shared documentation. Casino support owns `casino-room.js` and the new generated city exterior asset/provenance. Non-Casino support owns `furnishing`, the Lodge/sky/natural helpers through `wilds`, excluding root's `roomFloor` and `buildWorld`; it is replacing repeated stage treatments and foreground props with setting-specific surroundings. Validation owns `scripts/check_world_realism.py`, `.github/workflows/world-realism.yml` and its tests README entry. No gameplay, accounting or input work is assigned.
+
+The new Casino module has completed static construction review: 135,356 triangles and 78 mesh batches with supplied finishes, compared with 150,780 and 79 in the released module. The optional city view is a generated 1774x887 WebP, used outside the modeled glazing, with recorded prompt/source/hash provenance; this is a texture asset, not evidence of a completed game render. Root has implemented satin floor calibration, continuous counter/vertical wood finishes, environment-specific lighting and grounded floor treatments. These changes are still awaiting integration and actual rendered acceptance.
+
+Next: run the pinned baseline, finish and stamp the integrated runtime, then review matched actual WebGL phone/desktop/tablet frames and bounded switching/recovery/game-state checks. Regenerate actual world thumbnails only from accepted renderer pixels. Publish an accepted runtime/assets overlay and verify Pages plus public bytes. The current live build remains `a95553da47dd`; no new visual or deployment pass is claimed.
 
 ## CHIP-003 complete — the $500 denomination stays visible during play
 

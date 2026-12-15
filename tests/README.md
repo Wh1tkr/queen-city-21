@@ -137,6 +137,24 @@ The session-safety suite opens multiple desktop tabs in the same isolated browse
 
 ## Comparable world screenshots and renderer checks
 
+### WORLD-002 focused comparisons
+
+`World realism evidence` runs on an explicitly marked push to `codex/world-002-realism` or a manual mode selection. A `[world-baseline]` push captures published source `5343649f2063f316e6dcbddc533f427b8742d833`; `[world-candidate]` captures the current checkout. The unchanged harness runs thirteen independent render jobs: all six worlds at desktop 1366×768/DPR1 and phone 390×844/DPR2, plus Casino tablet 1024×768/DPR2. Ordinary branch pushes do not start another matrix.
+
+```sh
+python scripts/check_world_realism.py --root /path/to/pinned-production --baseline --world casino --profile phone --output /path/to/baseline
+python scripts/check_world_realism.py --world casino --profile desktop --output /path/to/candidate
+python scripts/check_world_realism.py --scope lifecycle --output /path/to/lifecycle
+```
+
+Each render case uses a fresh synthetic $1,000 wallet, sharing off, blocked external requests and service workers, reduced motion and the actual native Maker world preset. A native $25 wager leaves $975. The seated PNG contains the unmodified full visible viewport and gameplay UI. Native camera controls and keyboard orbit/zoom produce a second actual WebGL-canvas PNG, explicitly excluding page UI; native Reset must restore the seated anchors. All game/save fields and the selected appearance remain unchanged during camera operations. Candidate controls must remain inside the viewport and reachable. Baseline geometry is recorded as observation, never candidate acceptance. Real WebGL, error-free local assets/graphics, nonempty pixels, unchanged sources and the existing Casino black-table gate are mandatory in both modes; fallback cannot pass.
+
+Candidate desktop jobs additionally save the actual Maker canvas and derive a 640×400 WebP by a recorded centered aspect-preserving crop/resample. The original PNG, crop rectangle and both hashes remain in the report. These are actual-render thumbnails, not independent illustrations. Normal native-change paints are observed before the canvas utility requests its readback frame; a forced redraw cannot satisfy the native world-repaint check. Canvas images do not establish UI layout. Every expensive operation has persisted progress and timing. Runtime, helper, all world/material assets, requested local files, graphics implementation, draw calls/triangles/textures, state, errors and PNG identities are retained. Visual review is still required; script completion is not a realism or physical-device performance certification.
+
+One separate candidate desktop lifecycle job carries a deterministic active $25 hand through all six worlds, repeated warmed Casino returns, two Original 2D/3D destroy/remount cycles, actual context loss/restoration and post-restoration world/resource cleanup. It keeps exact saved-game invariants, stable repeated texture counts, one mounted canvas, clean GL errors and the existing restoration pixel MAE≤2 gate. An unsupported context-loss extension fails this requested gate rather than claiming recovery. The preserved split hand must settle to exactly $950, Next must not repay it, and rendering must stop at rest. The full existing smoke and browser suites remain unchanged; this focused workflow does not implicitly rerun their other scenarios.
+
+Every job has a 600-second process deadline, a 630-second outer deadline, an 11-minute check step and a 20-minute job bound. Available reports and images upload even on failure under `world-{world}-{profile}` or `world-lifecycle` for seven days. A timeout remains a failure and cannot supply completed acceptance.
+
 The standalone world utilities require Playwright and an actual Chromium executable. They serve the selected local checkout at `http://table.test`, block external requests and service workers, disable anonymous hand sharing, and use a fresh profile for each screen size. They require real WebGL; a fallback canvas is a failure. These utilities do not add methods to the CI test inventory.
 
 Capture a baseline from a detached worktree at a known commit, then capture the candidate with the same arguments and a different output directory and label:
