@@ -1,21 +1,21 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T13:57:55Z (UTC)\
-**Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
-**Active feature:** CAMERA-003 — accepted; publication pending\
-**Current owner:** ChatGPT\
-**Active branch:** `codex/camera-003-table-position`\
-**Accepted candidate build:** `99a9d15c0ae2` — source, native input/gameplay and visual review complete\
+**Status snapshot:** 2026-12-15T14:05:07Z (UTC)\
+**Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
+**Active feature:** none — CAMERA-003 complete; DESKTOP-001 queued\
+**Current owner:** unclaimed; CAMERA-003 ownership released\
+**Completed branch:** `codex/camera-003-table-position` — PR40 merged\
+**Live build:** `99a9d15c0ae2` — Pages succeeded; public bytes verified\
 **Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
 **Acceptance:** [CAMERA_003_ACCEPTANCE.json](docs/CAMERA_003_ACCEPTANCE.json)\
-**Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
+**Current public receipt:** [CAMERA_003_DEPLOYMENT.json](docs/CAMERA_003_DEPLOYMENT.json)\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-003 accepted — publish the reviewed camera controls
+## CAMERA-003 complete — two-finger movement published
 
-Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:57:55Z**. The owner requests easier movement toward/over the table with two fingers and has authorized publication. The isolated feature preserves main `869bceeb0d356938a073c791012ceafa4fb8e2f2`; the public parent remains `61539141ad1a93a59f282c537e06f5116704e63e` until the explicit release update and HTTP verification.
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **build `99a9d15c0ae2`**. Reviewed PR40 merged at `8d5c63ac27f7cb60668ae87d2f3359645b203c17`. The authorized expected-head update published `75c513d56e909973a76554dc3434d90cd001aa8d` over the verified `61539141` parent. [Pages run49557968146](https://github.com/Wh1tkr/queen-city-21/actions/runs/49557968146) succeeded at14:03:25UTC on2026-12-15. At14:04:19UTC, all17 checked public URLs returned HTTP200 and exact release bytes/build. No live-user wager, hand or preference change was made.
 
 Build `99a9d15c0ae2` lets two fingers move toward/over the felt or sideways while pinch still zooms and one finger looks around. Downward motion gives a steeper view from the existing eye height. On desktop, Shift-drag and modified arrows move the viewpoint. Menu → Move and look around provides input-specific hints, Reset and Done. Gesture-start position/zoom/gaze anchors prevent interleaved-contact drift; a second finger cancels chip ownership, and contact-count changes rebase. Reset restores the original seat and clears held input. The existing Done zoom clamp and independent Maker preview remain.
 
@@ -25,11 +25,11 @@ Native phone, rotated tablet with saved hand signals, desktop and pinned public 
 
 **Maker scope:** completed prefixes verify active-hand Maker save preservation, its existing revision increment and return pose. New same-run pixel pairs use fresh betting fixtures. This is the documented bounded composition, not an uninterrupted original active-hand Maker pixel pair. Closer phone/tablet views intentionally crop some outer chips and betting artwork; the cards, relevant play actions and recovery controls remain clear, and Reset restores the full seated layout.
 
-[Independent source mapping](docs/CAMERA_003_SOURCE_AUDIT.json) verifies the three runtime files, build/dependency stamps, unchanged helpers/resources and the final test-only commits. Runtime changes are restricted to camera/input in table-scene.js, camera UI/key branches and generated stamps in index.html, and five hint-style lines in table-scene.css. Worlds, artwork, rules, accounting, chip/card rendering, save/session code and 2D behavior remain unchanged. The planned public overlay is exactly those three runtime files plus this dated status and WORK_LOG:197 entries total, five changes,192 preserved, no additions/deletions/mode changes.
+[Independent source mapping](docs/CAMERA_003_SOURCE_AUDIT.json) verifies the three runtime files, build/dependency stamps, unchanged helpers/resources and the final test-only commits. Runtime changes are restricted to camera/input in table-scene.js, camera UI/key branches and generated stamps in index.html, and five hint-style lines in table-scene.css. Worlds, artwork, rules, accounting, chip/card rendering, save/session code and 2D behavior remain unchanged. The actual public overlay is exactly those three runtime files plus the dated status and WORK_LOG:197 entries total, five changes,192 preserved, no additions/deletions/mode changes. The independent actual-GitHub release audit passes14 checks; all five overlay blobs match the accepted head and main merge. Public root/index, plain/versioned dependencies, service worker and release notes match their committed bytes.
 
 Automatic 2D and iPhone simulator workflows also passed. The broader chip workflow has21 successful jobs and two incomplete deadlines, without a failed functional assertion. General WebKit takeover, shared-coach wording and rotated-Maker threshold failures have exact earlier-run matches and unchanged relevant source; they remain documented limitations, not fixed or passing results. These are separate from the completed focused camera acceptance. Evidence uses simulated browser sizes and software WebGL; it does not certify physical iPhone/Safari gesture performance or frame rate.
 
-**Next action:** merge reviewed PR40, prepare and independently compare the exact five-file production overlay against the current public parent, publish under the owner's existing authorization, and verify Pages plus public bytes/build. Only then mark CAMERA-003 live and release ownership. DESKTOP-001 remains queued; account development stays last.
+**Publication is complete.** [The deployment receipt](docs/CAMERA_003_DEPLOYMENT.json) separates accepted source, main merge, release tree, successful Pages and observed HTTP bytes. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. CAMERA-003 ownership is released. DESKTOP-001 is next queued; account development stays last.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 

@@ -1,0 +1,234 @@
+{
+  "feature": "CAMERA-003",
+  "kind": "Independent actual GitHub release-tree audit",
+  "observed_at_utc": "2026-12-15T14:01:03Z",
+  "status": "PREPUBLICATION_SNAPSHOT",
+  "decision": "PASS for the prepared commit's expected-head publication check",
+  "publication_state_at_snapshot": "UNPUBLISHED: gh-pages still referenced the prior release. This audit did not update a ref or inspect a Pages deployment.",
+  "repository": "Wh1tkr/queen-city-21",
+  "method": "Read actual GitHub refs, commits and full recursive trees through the GitHub connector. Compare every leaf path, mode, type and blob. Verify SHA256/build from existing local Git blobs addressed by the exact remote blob IDs. No behavioral test execution.",
+  "refs_at_snapshot": {
+    "refs/heads/gh-pages": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "refs/heads/main": "8d5c63ac27f7cb60668ae87d2f3359645b203c17"
+  },
+  "prior_release": {
+    "commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "tree": "13d85aab21db6337a684b419e44f5d2abb20dc25",
+    "leaf_entries": 197
+  },
+  "prepared_release": {
+    "commit": "75c513d56e909973a76554dc3434d90cd001aa8d",
+    "tree": "cb2cae72a3e7ef92aa5e0c6ea20b549f1b890bb7",
+    "parents": [
+      "61539141ad1a93a59f282c537e06f5116704e63e"
+    ],
+    "leaf_entries": 197,
+    "build": "99a9d15c0ae2"
+  },
+  "accepted_source": {
+    "commit": "aefa8a1d4b4bbfd7191d7ed008e4d2ef0ebbc68d",
+    "tree": "e2c977e82305c4aa372e5167dcbfd04f0db54281",
+    "leaf_entries": 297,
+    "merge_commit": "8d5c63ac27f7cb60668ae87d2f3359645b203c17",
+    "merge_tree": "e2c977e82305c4aa372e5167dcbfd04f0db54281",
+    "merge_parents": [
+      "869bceeb0d356938a073c791012ceafa4fb8e2f2",
+      "aefa8a1d4b4bbfd7191d7ed008e4d2ef0ebbc68d"
+    ]
+  },
+  "recursive_trees_truncated": false,
+  "checks": {
+    "live_ref_is_expected_parent": true,
+    "candidate_has_only_expected_parent": true,
+    "candidate_tree_matches_prepared": true,
+    "main_is_accepted_merge": true,
+    "accepted_and_merge_trees_identical": true,
+    "exactly_197_release_leaves": true,
+    "exact_five_overlay_paths": true,
+    "exactly_192_preserved_leaves": true,
+    "no_added_or_deleted_paths": true,
+    "no_mode_or_type_changes": true,
+    "all_five_overlays_match_accepted_and_merge": true,
+    "runtime_matches_all_native_candidates": true,
+    "frozen_source_audit_matches_accepted": true,
+    "accepted_receipt_accepted_true": true
+  },
+  "actual_tree_delta": {
+    "added": [],
+    "deleted": [],
+    "changed": [
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md",
+      "index.html",
+      "table-scene.css",
+      "table-scene.js"
+    ],
+    "preserved_entries": 192,
+    "mode_or_type_changes": [],
+    "comparison_fields": [
+      "path",
+      "mode",
+      "type",
+      "blob_sha"
+    ],
+    "preserved_statement": "Every one of the other 192 existing release leaves retains its exact path, blob, mode and type."
+  },
+  "overlays": [
+    {
+      "path": "PROJECT_STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "previous_blob": "2d4158d8175bc61bfab39ebfc4e7a7b24f5b2320",
+      "release_blob": "e9baddae88bb65acd7b8d0e474db9e22a5387d74",
+      "accepted_source_blob": "e9baddae88bb65acd7b8d0e474db9e22a5387d74",
+      "merge_source_blob": "e9baddae88bb65acd7b8d0e474db9e22a5387d74",
+      "sha256": "2fb333970c3ce0fc4047aaabc8217627c5494ea1dcfb5008ee4d0348e5e9650f",
+      "bytes": 63843,
+      "role": "dated status/work log",
+      "matches_accepted_source_and_merge": true
+    },
+    {
+      "path": "docs/WORK_LOG.md",
+      "mode": "100644",
+      "type": "blob",
+      "previous_blob": "32831fba69ec80845243a7c7f597fe8258d9e63f",
+      "release_blob": "59596fc64af292a081affe20e5e67dc0f76fa702",
+      "accepted_source_blob": "59596fc64af292a081affe20e5e67dc0f76fa702",
+      "merge_source_blob": "59596fc64af292a081affe20e5e67dc0f76fa702",
+      "sha256": "04c6838af42cc86833e9a15f9bd77f0f8be67835f634682a22bf390899c19785",
+      "bytes": 196152,
+      "role": "dated status/work log",
+      "matches_accepted_source_and_merge": true
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "previous_blob": "58773f12f942598e6d557bef87e4df723d328d1c",
+      "release_blob": "9b9813aba1a0c1bef6d45244bb1312ef8aa89d3a",
+      "accepted_source_blob": "9b9813aba1a0c1bef6d45244bb1312ef8aa89d3a",
+      "merge_source_blob": "9b9813aba1a0c1bef6d45244bb1312ef8aa89d3a",
+      "sha256": "e47b2c1f5b8e13618591d41981d26689205c3256be2b14661afbc92ce751fbbe",
+      "bytes": 529994,
+      "role": "accepted runtime",
+      "matches_accepted_source_and_merge": true
+    },
+    {
+      "path": "table-scene.css",
+      "mode": "100644",
+      "type": "blob",
+      "previous_blob": "83897c166ef313dd940467d14f5cae1afe59d67f",
+      "release_blob": "8acd434995596fe3d023ed65818bc0aa4676957d",
+      "accepted_source_blob": "8acd434995596fe3d023ed65818bc0aa4676957d",
+      "merge_source_blob": "8acd434995596fe3d023ed65818bc0aa4676957d",
+      "sha256": "3e63fba2fcb72c759cfd28cda7157265ae2de75b250df0cdf09cd16bb61ebc16",
+      "bytes": 52278,
+      "role": "accepted runtime",
+      "matches_accepted_source_and_merge": true
+    },
+    {
+      "path": "table-scene.js",
+      "mode": "100644",
+      "type": "blob",
+      "previous_blob": "a825965af19894271405c365863e42fbbf5974e2",
+      "release_blob": "e5c30b8f8f34f8de8a49a3d20c5236da936f0b37",
+      "accepted_source_blob": "e5c30b8f8f34f8de8a49a3d20c5236da936f0b37",
+      "merge_source_blob": "e5c30b8f8f34f8de8a49a3d20c5236da936f0b37",
+      "sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "bytes": 144247,
+      "role": "accepted runtime",
+      "matches_accepted_source_and_merge": true
+    }
+  ],
+  "runtime_evidence_mapping": {
+    "first_native": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+    "completion": "d12ee87d6e5ccd1f2a636ebecc8b00b429671d4c",
+    "final_tablet": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+    "accepted": "aefa8a1d4b4bbfd7191d7ed008e4d2ef0ebbc68d",
+    "merge": "8d5c63ac27f7cb60668ae87d2f3359645b203c17",
+    "release": "75c513d56e909973a76554dc3434d90cd001aa8d",
+    "paths": [
+      "index.html",
+      "table-scene.js",
+      "table-scene.css"
+    ],
+    "result": "All three runtime blob IDs are exact across every listed source and the prepared release. The committed HTML contains Queen City 21 · 99a9d15c0ae2."
+  },
+  "source_only_drift_preserved_from_public": [
+    {
+      "path": "README.md",
+      "public_blob": "59356a4e0eae4cad32fd0a4e408d3df7e159fc66",
+      "release_blob": "59356a4e0eae4cad32fd0a4e408d3df7e159fc66",
+      "preserved": true
+    },
+    {
+      "path": "tests/README.md",
+      "public_blob": "adfe4a717a808944056e97bec9077f087572f2ac",
+      "release_blob": "adfe4a717a808944056e97bec9077f087572f2ac",
+      "preserved": true
+    },
+    {
+      "path": "tests/test_ios_bridge.py",
+      "public_blob": "596e31b313ce07fa1b15c5146cbed9033e4d651f",
+      "release_blob": "596e31b313ce07fa1b15c5146cbed9033e4d651f",
+      "preserved": true
+    },
+    {
+      "path": "tests/test_now_playing.py",
+      "public_blob": "51b7084c13b00ffc0d0469b9ce0ec2f8d0580a19",
+      "release_blob": "51b7084c13b00ffc0d0469b9ce0ec2f8d0580a19",
+      "preserved": true
+    },
+    {
+      "path": "tests/test_round_collection.py",
+      "public_blob": "ccb65080d47ce3fdc20620108acbdd69305abd6f",
+      "release_blob": "ccb65080d47ce3fdc20620108acbdd69305abd6f",
+      "preserved": true
+    },
+    {
+      "path": "tests/test_sound.py",
+      "public_blob": "2a94a36e271317a84082dca41f5200a7d1281deb",
+      "release_blob": "2a94a36e271317a84082dca41f5200a7d1281deb",
+      "preserved": true
+    },
+    {
+      "path": "tests/test_table.py",
+      "public_blob": "ce249064355cb74276f10148fdbd2ab119ef5d44",
+      "release_blob": "ce249064355cb74276f10148fdbd2ab119ef5d44",
+      "preserved": true
+    },
+    {
+      "path": "tests/test_viewport.py",
+      "public_blob": "769eeae2f7512e35e52b6ff8aaa30a1f2d06f9a7",
+      "release_blob": "769eeae2f7512e35e52b6ff8aaa30a1f2d06f9a7",
+      "preserved": true
+    }
+  ],
+  "accepted_evidence_documents": [
+    {
+      "path": "docs/CAMERA_003_SOURCE_AUDIT.json",
+      "git_blob": "9a2992f202378fa58d4d35230278771db1c0e221",
+      "sha256": "e321be29fe93620073c0f630a3a79681a973d558dd354436b869e52d608249e4",
+      "status": "UNPUBLISHED"
+    },
+    {
+      "path": "docs/CAMERA_003_ACCEPTANCE.json",
+      "git_blob": "486ea27d91fc72ba15dcd3ee4a88fab308b49464",
+      "sha256": "9de6b861114244d7331e300ce25c60dc1d5edc2f9c9c8ad86a93263f59aa0471",
+      "accepted": true
+    }
+  ],
+  "expected_head_update": {
+    "ref": "refs/heads/gh-pages",
+    "expected_old": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "target": "75c513d56e909973a76554dc3434d90cd001aa8d",
+    "reviewer_performed_update": false,
+    "requirement": "The publisher must retain the expected old head when updating the ref. This dated snapshot does not authorize overwriting a subsequently changed public head."
+  },
+  "limits": [
+    "This is the prepared production tree audit, not a claim that the live ref, Pages deployment or served URLs have changed.",
+    "Pages completion and exact public-byte/build verification remain separate publisher checks.",
+    "Focused native/visual acceptance and historical broad-CI limitations remain in the accepted receipt and immutable source audit; this record does not relabel incomplete or failed tests.",
+    "No runtime, source acceptance record, source audit, branch ref or deployed website was modified by this review."
+  ]
+}
