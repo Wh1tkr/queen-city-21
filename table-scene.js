@@ -1454,6 +1454,20 @@
     const snow=texture(turbulence(256,256,random));
     const clearing=mesh(new THREE.RingGeometry(18.7,40,96),material({color:'#8b9ca1',map:snow,roughness:1}),scenery);
     clearing.rotation.x=-Math.PI/2;clearing.position.y=-5.485;clearing.userData.keepFloor=true;
+    // The room cutaway keeps timber beneath the viewer. This inset stays
+    // inside every edge of that backing; far and outer snow remain outside.
+    clearing.material.onBeforeCompile=shader=>{
+      shader.uniforms.lodgeSnowCutNormal={value:roomCut.normal};
+      shader.vertexShader='varying vec2 lodgeSnowXZ;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`
+        #include <worldpos_vertex>
+        lodgeSnowXZ=(modelMatrix*vec4(transformed,1.)).xz;
+      `);
+      shader.fragmentShader='uniform vec3 lodgeSnowCutNormal;\nvarying vec2 lodgeSnowXZ;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+        #include <clipping_planes_fragment>
+        if(dot(lodgeSnowXZ,lodgeSnowXZ)<=1223.6004&&dot(lodgeSnowXZ,lodgeSnowCutNormal.xz)<=0.)discard;
+      `);
+    };
+    clearing.material.customProgramCacheKey=()=> 'viewer-side-lodge-snow-v1';
     for(let variant=0;variant<3;variant++){
       const [sheet,x]=canvas(256,768);
       const stroke=(a,b,c,d,w,color)=>{

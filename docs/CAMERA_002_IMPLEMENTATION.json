@@ -1,13 +1,13 @@
 {
   "feature": "CAMERA-002",
-  "recorded_at_utc": "2026-12-15T04:24:10Z",
-  "state": "Implemented; actual browser and visual acceptance pending",
+  "recorded_at_utc": "2026-12-15T04:38:07Z",
+  "state": "Lodge visible-layer correction implemented; focused browser and visual acceptance pending",
   "baseline_release": "940fd8d18dc5739a43b815317485fe6069fa2880",
   "baseline_build": "4d468ac933ca",
-  "candidate_build": "60d0e4a97500",
+  "candidate_build": "75a86dd0320e",
   "runtime_sha256": {
-    "index.html": "1d414c4539ea3835013197cdd0cec718ab4d04b9a612719baaf02fdeaedcdd26",
-    "table-scene.js": "c7ad6ac46dd45120168e7f203a794d1dfb1369844cd0506013f8e3b2704475b1",
+    "index.html": "51d054c86c93b9f55c77d2c04fd8150c33056841fac6e6e26c0849bee6f16daf",
+    "table-scene.js": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
     "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5"
   },
   "changes": [
@@ -17,9 +17,9 @@
     "Geometry UV remapping preserves the existing procedural and scanned texture scale/phase. Existing satin roughness and cutaway behavior are composed in one shader."
   ],
   "validation_scope": {
-    "source": "82 targeted CPU/source checks; no failed checks. Original camera/input/Maker source is byte-identical. Resource, RNG, triangle, light and instance deltas are zero.",
-    "rendered_pending": "Casino and Lodge on phone and desktop, maximum allowed zoom, near-up/down actual renders, restored seat/Maker framing and saved-state preservation. One pinned old Casino phone case must reproduce the exact floor gap.",
-    "limits": "Source ray bounds cover the15 recorded layouts through32:9, distance7\u201323 and near-vertical gaze80\u201388.5676degrees. This does not claim every oblique angle, arbitrary aspect ratios or physical-device frame rate."
+    "source": "The original 82 floor/ceiling proof checks remain applicable to unchanged source. An additional 24 snow-overlap checks pass; the only runtime refinement is the private Lodge snow shader. Casino, camera/input/Maker, UVs, resources, RNG and every other world remain unchanged from the first candidate.",
+    "rendered_pending": "Only Lodge phone/desktop and an exact first-candidate Lodge desktop negative need new rendering. All original gates remain, with added first-visible-ground and fixed warm-wood patch gates. Casino evidence remains tied to its unchanged runtime scope.",
+    "limits": "Source ray bounds cover the 15 recorded layouts through 32:9, distance 7\u201323 and near-vertical gaze 80\u201388.5676 degrees. This does not claim every oblique angle, arbitrary aspect ratios or physical-device frame rate."
   },
   "source_proof": {
     "reviewer": "/root/camera_code_review",
@@ -2479,6 +2479,438 @@
       "The numeric projection envelope covers aspect ratios through32:9 and logical heights>=240.",
       "The scan loader is unchanged; the CPU UV integration substitutes texture allocations for asynchronous image fetches. Browser checks must confirm the actual decoded maps and shader output.",
       "No game input, camera, save or browser suite is rerun by this script."
+    ]
+  },
+  "initial_candidate": {
+    "source": "59eb5cad735208ee80fac67ced04401068e4745a",
+    "build": "60d0e4a97500",
+    "runtime_sha256": {
+      "index.html": "1d414c4539ea3835013197cdd0cec718ab4d04b9a612719baaf02fdeaedcdd26",
+      "table-scene.js": "c7ad6ac46dd45120168e7f203a794d1dfb1369844cd0506013f8e3b2704475b1",
+      "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5"
+    },
+    "run_id": 49463239638,
+    "raw_checks_passed": 1237,
+    "raw_images": 28,
+    "visual_verdict": "Casino accepted; Lodge maximum-down images rejected for visible snow occluding wood."
+  },
+  "snow_overlap_refinement": {
+    "reviewer": "/root/camera_code_review",
+    "recorded_at_utc": "2026-12-15T04:37:56.608Z",
+    "accepted": true,
+    "baseline_ref": "59eb5cad735208ee80fac67ced04401068e4745a",
+    "assertions_passed": 24,
+    "assertions_failed": 0,
+    "scope": "Bounded snow/wood ground-layer overlap correction; source/geometry proof and mappings from the rejected actual draw. Corrected pixels remain a separate browser gate.",
+    "source_hashes": {
+      "renderer_before": "c7ad6ac46dd45120168e7f203a794d1dfb1369844cd0506013f8e3b2704475b1",
+      "renderer_after": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+      "casino_room": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+      "proof_script": "b4c3b373769f813587020db08dbb7fd60a3f77ee1f1fb0f9b6a02db35473e008"
+    },
+    "checks": [
+      {
+        "name": "Only the Lodge clearing material callback/cache key is added",
+        "passed": true
+      },
+      {
+        "name": "Added code allocates no Three resources or random values",
+        "passed": true
+      },
+      {
+        "name": "All indoor floor geometry/UV/material source remains exact",
+        "passed": true
+      },
+      {
+        "name": "Camera/input/zoom source remains exact",
+        "passed": true
+      },
+      {
+        "name": "The previous82-check room proof maps to the exact unchanged implementation",
+        "passed": true
+      },
+      {
+        "name": "Snow geometry/height/material/texture parameters and resource count remain exact",
+        "passed": true
+      },
+      {
+        "name": "Actual composed snow shader binds the changing room normal by reference",
+        "passed": true
+      },
+      {
+        "name": "Actual snow shader uses the bounded viewer-facing overlap predicate",
+        "passed": true
+      },
+      {
+        "name": "Snow shader has a dedicated compiled-program cache key",
+        "passed": true
+      },
+      {
+        "name": "Every removed snow point has actual wood underneath at every yaw",
+        "passed": true,
+        "details": {
+          "cutoff": 34.980000000000004,
+          "wood_polygon_inradius": 34.9812605616728,
+          "minimum_edge_margin": 0.0012605616727938695
+        }
+      },
+      {
+        "name": "The retained cut covers the entire proven near-down view",
+        "passed": true,
+        "details": {
+          "maximum_footprint_radius": 34.568646130491736,
+          "cutoff": 34.980000000000004,
+          "clearance": 0.41135386950826813
+        }
+      },
+      {
+        "name": "Far exterior snow is retained inside and outside the wood overlap",
+        "passed": true
+      },
+      {
+        "name": "Near outer snow beyond the inset is retained",
+        "passed": true
+      },
+      {
+        "name": "desktop seated-home all corner rays reach the ground plane in front",
+        "passed": true
+      },
+      {
+        "name": "desktop seated-home has no visible viewer-side snow to change",
+        "passed": true,
+        "details": {
+          "maximum_viewer_side_radius": 12.59797139379014,
+          "snow_inner_radius": 18.7
+        }
+      },
+      {
+        "name": "desktop maker-before all corner rays reach the ground plane in front",
+        "passed": true
+      },
+      {
+        "name": "desktop maker-before has no visible viewer-side snow to change",
+        "passed": true,
+        "details": {
+          "maximum_viewer_side_radius": 14.674865615665354,
+          "snow_inner_radius": 18.7
+        }
+      },
+      {
+        "name": "desktop actual maximum-down draw resolves every snow overlap to wood",
+        "passed": true,
+        "details": {
+          "snow_occlusions": 102,
+          "revealed_wood": 102,
+          "unchanged_wood": 67,
+          "missing_ground": 0
+        }
+      },
+      {
+        "name": "phone seated-home all corner rays reach the ground plane in front",
+        "passed": true
+      },
+      {
+        "name": "phone seated-home has no visible viewer-side snow to change",
+        "passed": true,
+        "details": {
+          "maximum_viewer_side_radius": 5.1546150035405605,
+          "snow_inner_radius": 18.7
+        }
+      },
+      {
+        "name": "phone maker-before all corner rays reach the ground plane in front",
+        "passed": true
+      },
+      {
+        "name": "phone maker-before has no visible viewer-side snow to change",
+        "passed": true,
+        "details": {
+          "maximum_viewer_side_radius": 15.148440607260754,
+          "snow_inner_radius": 18.7
+        }
+      },
+      {
+        "name": "phone actual maximum-down draw resolves every snow overlap to wood",
+        "passed": true,
+        "details": {
+          "snow_occlusions": 91,
+          "revealed_wood": 91,
+          "unchanged_wood": 78,
+          "missing_ground": 0
+        }
+      },
+      {
+        "name": "At least the actually reviewed desktop evidence is included",
+        "passed": true
+      }
+    ],
+    "previous_room_proof": {
+      "path": "room-coverage-proof.json",
+      "sha256": "351e6ecd5925373504cc8fa54f05e41508fedd7cd6ad2ef8ac092a2b406c119b",
+      "checks_retained": 82
+    },
+    "geometry": {
+      "snow_inner_radius": 18.7,
+      "snow_outer_radius": 40,
+      "snow_y": -5.485,
+      "wood_top_y": -5.5,
+      "wood_radius": 35,
+      "wood_segments": 96,
+      "wood_inradius": 34.9812605616728,
+      "snow_cut_radius": 34.980000000000004,
+      "maximum_proven_downward_footprint": 34.568646130491736
+    },
+    "captured_draws": [
+      {
+        "profile": "desktop",
+        "report_sha256": "c7fda15e54dd7a259736d5c020328f12777990ef110338efd8e913a187430c49",
+        "preserved_views": [
+          {
+            "label": "seated-home",
+            "maximum_viewer_side_radius": 12.59797139379014,
+            "eye": [
+              0,
+              9.786390145389886,
+              13.673158184060991
+            ],
+            "logical": {
+              "width": 1366,
+              "height": 768
+            },
+            "source_view": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.8138784766197205,
+              0.5810351371765137,
+              0,
+              0,
+              -0.5810351371765137,
+              0.8138784766197205,
+              0,
+              0,
+              -0.02034696191549301,
+              -16.814525604248047,
+              1
+            ],
+            "source_projection": [
+              1.5876758098602295,
+              0,
+              0,
+              0,
+              0,
+              2.8239128589630127,
+              0,
+              0,
+              0,
+              -0.06199999898672104,
+              -1.0020020008087158,
+              -1,
+              0,
+              0,
+              -0.20020020008087158,
+              0
+            ]
+          },
+          {
+            "label": "maker-before",
+            "maximum_viewer_side_radius": 14.674865615665354,
+            "eye": [
+              0,
+              9.252312783871293,
+              13.024192160114431
+            ],
+            "logical": {
+              "width": 658,
+              "height": 390
+            },
+            "source_view": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.819648027420044,
+              0.5728674530982971,
+              0,
+              0,
+              -0.5728674530982971,
+              0.819648027420044,
+              0,
+              0,
+              -0.12250413000583649,
+              -15.975602149963379,
+              1
+            ],
+            "source_projection": [
+              1.3027559518814087,
+              0,
+              0,
+              0,
+              0,
+              2.1979830265045166,
+              0,
+              0,
+              0,
+              0,
+              -1.0020020008087158,
+              -1,
+              0,
+              0,
+              -0.20020020008087158,
+              0
+            ]
+          }
+        ],
+        "maximum_down": {
+          "sample_grid": [
+            13,
+            13
+          ],
+          "snow_occlusions": 102,
+          "revealed_wood": 102,
+          "unchanged_wood": 67,
+          "missing_ground": 0
+        },
+        "rejected_image_sha256": "90da31d25867115286bc376c79d6bcc138f4854d3d787d414bd6b95e90514d41"
+      },
+      {
+        "profile": "phone",
+        "report_sha256": "bd2084f62ac46c2fa073a5301ff6b2321b6d7ca5f64d6d9e904746a4a2019cec",
+        "preserved_views": [
+          {
+            "label": "seated-home",
+            "maximum_viewer_side_radius": 5.1546150035405605,
+            "eye": [
+              0,
+              8.740526787648504,
+              12.208176770910494
+            ],
+            "logical": {
+              "width": 390,
+              "height": 844
+            },
+            "source_view": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.8138784766197205,
+              0.5810351371765137,
+              0,
+              0,
+              -0.5810351371765137,
+              0.8138784766197205,
+              0,
+              0,
+              -0.02034696191549301,
+              -15.014525413513184,
+              1
+            ],
+            "source_projection": [
+              5.224605560302734,
+              0,
+              0,
+              0,
+              0,
+              2.4142136573791504,
+              0,
+              0,
+              0,
+              -0.15000000596046448,
+              -1.0020020008087158,
+              -1,
+              0,
+              0,
+              -0.20020020008087158,
+              0
+            ]
+          },
+          {
+            "label": "maker-before",
+            "maximum_viewer_side_radius": 15.148440607260754,
+            "eye": [
+              0,
+              9.252312783871293,
+              13.024192160114431
+            ],
+            "logical": {
+              "width": 364,
+              "height": 209
+            },
+            "source_view": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.819648027420044,
+              0.5728674530982971,
+              0,
+              0,
+              -0.5728674530982971,
+              0.819648027420044,
+              0,
+              0,
+              -0.12250413000583649,
+              -15.975602149963379,
+              1
+            ],
+            "source_projection": [
+              1.2620288133621216,
+              0,
+              0,
+              0,
+              0,
+              2.1979830265045166,
+              0,
+              0,
+              0,
+              0,
+              -1.0020020008087158,
+              -1,
+              0,
+              0,
+              -0.20020020008087158,
+              0
+            ]
+          }
+        ],
+        "maximum_down": {
+          "sample_grid": [
+            13,
+            13
+          ],
+          "snow_occlusions": 91,
+          "revealed_wood": 91,
+          "unchanged_wood": 78,
+          "missing_ground": 0
+        },
+        "rejected_image_sha256": "6dfa81d02d44697459a77081a5fdb83dbdf846ba146a6b2207386555d9da506f"
+      }
+    ],
+    "resource_delta": {
+      "geometry": 0,
+      "materials": 0,
+      "textures": 0,
+      "lights": 0,
+      "instances": 0,
+      "triangles": 0,
+      "random_calls": 0
+    },
+    "reasoning": [
+      "The gray area in the rejected capture is the intentional exterior snow ring,0.015 scene units above the wood; it occludes the backing. A backing-only raycast does not establish visible wood.",
+      "The new predicate removes only snow on the viewer half within radius34.98, strictly inside the35-radius96-gon. Every removed point has uncut wood below it; far and outer snow remain unchanged.",
+      "At any downward camera pose, the snow-plane intersection is on the line segment between the eye and the wood-plane intersection. Its radial norm cannot exceed the larger endpoint norm. Therefore the retained near-down footprint bound34.568646 also covers every snow intersection in that footprint.",
+      "The captured default/Maker view ground footprints are convex quadrilaterals. Clipping their ground intersection to the viewer half and bounding its vertex norms proves no visible snow in these views intersects the new cut; this is stronger than a sparse sample comparison."
+    ],
+    "limitations": [
+      "The actual scene may place rugs or furnishings over the floor; the overlap audit concerns the two ground layers only.",
+      "Corrected rendered PNGs and shader compilation must still pass the focused Lodge cases.",
+      "Seated/Maker preservation uses the actual captures available when this receipt was generated; their exact report identities are retained."
     ]
   }
 }

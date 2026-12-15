@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:24:10Z (UTC)\
+**Status snapshot:** 2026-12-15T04:38:07Z (UTC)\
 **Current public release:** CAMERA-001 — published and verified, build `4d468ac933ca`\
 **Active feature:** CAMERA-002 — indoor room coverage while zoomed out\
 **Current owner:** ChatGPT, isolated continuation\
@@ -17,9 +17,9 @@
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-002 implemented — verify the zoomed indoor room views
+## CAMERA-002 — Casino accepted; Lodge material correction in progress
 
-Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:24:10Z**. The owner asked to continue the 3D worlds. The previous session has published CAMERA-001: accepted source `84ac09bc5b8119015fc133971cec856934b199ae`, merge `fe791c753d2c2924c96f8b6fcda03fe5484994c1`, release `940fd8d18dc5739a43b815317485fe6069fa2880`, successful [Pages run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291). Independent verification at 04:14:29 UTC matched all 15 checked public URLs to the released bytes. All 192 other production paths are preserved. Its final [deployment receipt](docs/CAMERA_001_DEPLOYMENT.json) and completion handoff are now integrated unchanged from main.
+Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:38:07Z**. The owner asked to continue the 3D worlds. The previous session has published CAMERA-001: accepted source `84ac09bc5b8119015fc133971cec856934b199ae`, merge `fe791c753d2c2924c96f8b6fcda03fe5484994c1`, release `940fd8d18dc5739a43b815317485fe6069fa2880`, successful [Pages run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291). Independent verification at 04:14:29 UTC matched all 15 checked public URLs to the released bytes. All 192 other production paths are preserved. Its final [deployment receipt](docs/CAMERA_001_DEPLOYMENT.json) and completion handoff are now integrated unchanged from main.
 
 An additional source-level review found a reachable room-coverage defect outside CAMERA-001's default-zoom image scope. In Grand Casino, Reset then one camera Zoom out and Done preserves distance 18.75; at near-straight-down gaze, the floor boundary projects to y=749/844 on phone and y=699/768 on desktop. These are exact calculations using the bundled Three.js and current camera transforms, not new screenshots. Desktop at Explore distance 23 can also look beyond the retained ceiling. Camera controls and saved-game contracts remain accepted; this follow-up changes bounded room surfaces only.
 
@@ -28,6 +28,10 @@ Owned files: runtime contributor `table-scene.js` and `casino-room.js`; focused 
 The live Settings screen independently displayed build `4d468ac933ca`. This continuation browser has WebGL disabled and displayed the documented lightweight fallback; that observation is not counted as actual 3D acceptance. House Classic was restored and the visible bankroll/wager/shoe remained $1,025 / $0 / 7.9 decks, with five discards and no new wager or round. Actual 3D acceptance continues through the isolated Chromium WebGL workflow.
 
 Candidate **60d0e4a97500** now closes the confirmed Casino and Lodge floor edges at maximum zoom, while extending only the Casino ceiling. The Lodge roof already covers the supported near-up range and remains unchanged. All82 targeted source/CPU checks pass: unchanged camera/input/Maker functions, unchanged geometry/shaders/texture transforms in the other four worlds, unchanged resource/RNG/triangle/light/instance counts and preserved world-space grain. The maximum computed near-down Casino radius is35.292584 against36 half-width; Lodge maximum34.568646 is inside the radius35 polygon. The Casino near-up maximum22.604468 is inside24 half-width. See [implementation proof](docs/CAMERA_002_IMPLEMENTATION.json). Actual rendered appearance and compiled-shader coverage are still required; no candidate publication is claimed.
+
+Focused run [49463239638](https://github.com/Wh1tkr/queen-city-21/actions/runs/49463239638) completed all five technical cases at candidate `59eb5cad735208ee80fac67ced04401068e4745a`: 1,237 passed checks and 28 PNGs. Casino phone/desktop show complete floor and ceiling coverage; the pinned old Casino phone reproduces 42.77% clear-background pixels when looking down. Both Lodge cases remain **visually rejected**: the existing outdoor snow ring is 0.015 units above the wood and visibly occludes the added floor in the near-side cutaway. Backing-floor ray coverage alone did not detect this material boundary. The prior Lodge gap calculation described its wooden backing only; it did not prove an empty-background hole in the released Lodge. A bounded viewer-side snow cutaway and an additional visible-material gate are in progress. Existing coverage, save, native input and framing assertions remain required. No part of CAMERA-002 has been published.
+
+The refined candidate is **build `75a86dd0320e`**. Its only additional runtime change is a private Lodge snow shader: retain all far-side snow and snow outside radius 34.98, clearing only the viewer-facing overlap within the wooden floor. The conservative cut lies inside the 96-sided floor's 34.98126 inradius and covers the proven 34.56865 near-down maximum. Twenty-four additional source/geometry checks pass, with zero scene-resource or RNG changes. The next `[room-lodge]` run contains exactly three cases: Lodge phone, Lodge desktop and pinned rejected-source Lodge desktop. Existing gates are retained; the added gate checks the first visible ground layer and actual wood-colored pixels. Normal seated/Maker captures must also match the first candidate.
 
 ## CAMERA-001 complete — full phone look-around published
 

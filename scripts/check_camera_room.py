@@ -23,11 +23,15 @@ from check_world_realism import hashes, world_assets
 
 
 OLD_SOURCE = "940fd8d18dc5739a43b815317485fe6069fa2880"
+OCCLUDED_LODGE_SOURCE = "59eb5cad735208ee80fac67ced04401068e4745a"
 BACKGROUND = (7, 13, 17)  # The Casino's source clear color, #070d11.
 BACKGROUND_TOLERANCE = 2
 MAX_BACKGROUND_FRACTION = .005
 COMPARISON_LIMITS = {"mean_absolute_rgb_difference": .5,
                      "fraction_pixels_with_channel_difference_above_8": .005}
+WOOD_VISIBILITY_LIMITS = {"minimum_samples": 12, "inner_radius": 18.75,
+    "outer_radius": 34.98, "patch_radius_pixels": 2,
+    "minimum_median_red_minus_green": 8, "minimum_median_red_minus_blue": 12}
 
 # Install before an explicit native switch into Casino. All wrappers call their original
 # functions with identical arguments/this/return value. The live objects are
@@ -39,8 +43,10 @@ INSTALL_ROOM_OBSERVER = r"""() => {
   const observed=window.__roomCoverage={calls:0,renderCalls:0,compiled:[]};
   const wrappedScenes=new WeakSet(),wrappedMaterials=new WeakSet();
   const inspect=scene=>{
-    observed.floors=[];observed.ceilings=[];
+    observed.floors=[];observed.ceilings=[];observed.groundLayers=[];
     scene.traverse(object=>{
+      if(object.isMesh&&object.userData.keepFloor&&!Array.isArray(object.material))
+        observed.groundLayers.push(object);
       if(object.isMesh&&object.userData.keepFloor&&
          Math.abs((object.geometry?.parameters?.height??0)-.45)<1e-8&&
          Math.abs(object.position.y+5.725)<1e-8)observed.floors.push(object);
@@ -48,7 +54,8 @@ INSTALL_ROOM_OBSERVER = r"""() => {
          !Array.isArray(object.material)&&object.material.userData.keepRoomShell)
         observed.ceilings.push(object);
     });
-    for(const object of observed.floors){
+    for(const object of observed.groundLayers.filter(object=>observed.floors.includes(object)||
+        object.geometry?.type==='RingGeometry')){
       const material=object.material;
       if(wrappedMaterials.has(material))continue;
       const compile=material.onBeforeCompile;wrappedMaterials.add(material);
@@ -83,6 +90,7 @@ SURFACE_RAYS = r"""({pose,width,height,surface,world}) => {
   const expectedNormal=new THREE.Vector3(-eye.x,0,-eye.z).normalize();
   const outside=world==='casino'?'max(abs(roomFloorXZ.x),abs(roomFloorXZ.y))>21.5':'dot(roomFloorXZ,roomFloorXZ)>625.';
   const predicate='if('+outside+'&&dot(roomFloorXZ,roomFloorCutNormal.xz)>0.)discard;';
+  const snowPredicate='if(dot(lodgeSnowXZ,lodgeSnowXZ)<=1223.6004&&dot(lodgeSnowXZ,lodgeSnowCutNormal.xz)<=0.)discard;';
   const compiledFor=material=>observed.compiled.filter(row=>row.material===material).at(-1)?.shader;
   const shaders=objects.map(object=>{
     const shader=compiledFor(object.material),normal=shader?.uniforms?.roomFloorCutNormal?.value;
@@ -93,8 +101,28 @@ SURFACE_RAYS = r"""({pose,width,height,surface,world}) => {
       fragmentShader:shader?.fragmentShader??null,
       clippingPlanes:(object.material.clippingPlanes||[]).map(plane=>({normal:plane.normal.toArray(),constant:plane.constant}))};
   });
+  const visible=object=>{
+    for(let current=object;current;current=current.parent)if(!current.visible)return false;
+    return object.material.visible!==false;
+  };
+  const groundLayers=world==='christmas'&&surface==='floor'?observed.groundLayers.filter(visible):[];
+  const opaqueGround=groundLayers.filter(object=>!object.material.transparent&&object.material.colorWrite!==false);
+  const snowLayers=groundLayers.filter(object=>object.geometry.type==='RingGeometry'&&
+    object.geometry.parameters.innerRadius===18.7&&object.geometry.parameters.outerRadius===40);
+  const snowShaders=snowLayers.map(object=>{
+    const shader=compiledFor(object.material),normal=shader?.uniforms?.lodgeSnowCutNormal?.value;
+    return {object:object.uuid,material:object.material.uuid,compiled:!!shader,
+      hasViewerDiscard:!!normal,normal:normal?[normal.x,normal.y,normal.z]:null,
+      normalMatchesEye:!normal||normal.distanceTo(expectedNormal)<1e-7,
+      knownPredicate:!normal||shader.fragmentShader.replace(/\s/g,'').includes(snowPredicate),
+      fragmentShader:shader?.fragmentShader??null,
+      clippingPlanes:(object.material.clippingPlanes||[]).map(plane=>({normal:plane.normal.toArray(),constant:plane.constant}))};
+  });
   const inShader=(hit,object)=>{
     const shader=compiledFor(object.material),normal=shader?.uniforms?.roomFloorCutNormal?.value;
+    const snowNormal=shader?.uniforms?.lodgeSnowCutNormal?.value;
+    if(snowNormal&&hit.point.x*hit.point.x+hit.point.z*hit.point.z<=1223.6004&&
+        hit.point.x*snowNormal.x+hit.point.z*snowNormal.z<=0)return false;
     const original=world==='casino'?Math.max(Math.abs(hit.point.x),Math.abs(hit.point.z))<=21.5:
       hit.point.x*hit.point.x+hit.point.z*hit.point.z<=625;
     return !normal||original||
@@ -109,9 +137,18 @@ SURFACE_RAYS = r"""({pose,width,height,surface,world}) => {
     raycaster.set(eye,direction);
     const hits=raycaster.intersectObjects(objects,false);
     const accepted=hits.find(hit=>inShader(hit,hit.object));
+    const layerHits=raycaster.intersectObjects(opaqueGround,false),front=layerHits.find(hit=>inShader(hit,hit.object));
+    const radiusSquared=accepted?accepted.point.x**2+accepted.point.z**2:null;
+    const visibilitySample=world==='christmas'&&surface==='floor'&&!!accepted&&
+      radiusSquared>=18.75**2&&radiusSquared<=34.98**2&&
+      accepted.point.x*expectedNormal.x+accepted.point.z*expectedNormal.z<=0;
     samples.push({x,y,ndc,direction:direction.toArray(),geometryHits:hits.length,
       covered:!!accepted,point:accepted?.point.toArray()??null,
-      clippedHits:hits.filter(hit=>!inShader(hit,hit.object)).length});
+      clippedHits:hits.filter(hit=>!inShader(hit,hit.object)).length,
+      visibilitySample,frontmostIsWood:!!front&&observed.floors.includes(front.object),
+      opaqueGroundHits:layerHits.map(hit=>({object:hit.object.uuid,geometry:hit.object.geometry.type,
+        material:hit.object.material.uuid,distance:hit.distance,point:hit.point.toArray(),
+        acceptedByShader:inShader(hit,hit.object),isWood:observed.floors.includes(hit.object)}))});
   }
   return {surface,builderCalls:observed.calls,renderCalls:observed.renderCalls,grid,expectedNormal:expectedNormal.toArray(),
     geometry:objects.map(object=>({type:object.geometry.type,parameters:object.geometry.parameters,
@@ -119,7 +156,14 @@ SURFACE_RAYS = r"""({pose,width,height,surface,world}) => {
       indices:object.geometry.index?.count??null,instances:object.isInstancedMesh?object.count:1,
       materialSide:object.material.side,keepFloor:!!object.userData.keepFloor,
       keepRoomShell:!!object.material.userData.keepRoomShell,visible:object.visible})),
-    shaders,samples};
+    groundLayers:groundLayers.map(object=>({object:object.uuid,type:object.geometry.type,
+      parameters:object.geometry.parameters,matrixWorld:object.matrixWorld.toArray(),
+      material:object.material.uuid,materialSide:object.material.side,
+      transparent:object.material.transparent,opacity:object.material.opacity,
+      colorWrite:object.material.colorWrite,depthWrite:object.material.depthWrite,
+      clippingPlanes:(object.material.clippingPlanes||[]).map(plane=>({normal:plane.normal.toArray(),constant:plane.constant})),
+      consideredOpaque:opaqueGround.includes(object)})),
+    snowShaders,shaders,samples};
 }"""
 
 
@@ -136,15 +180,20 @@ class RoomCheck(CameraCheck):
             helper_sha256={name: sha((Path(__file__).parent/name).read_bytes()) for name in
                 ("check_camera_look.py", "check_world_realism.py", "check_chip_art.py",
                  "capture_world.py", "check_table_2d.py")},
-            negative_control_kind="Current-production room footprint gap" if args.negative_control else None,
-            mode="expected old floor coverage failure" if args.negative_control else "candidate room coverage; visual review pending",
+            negative_control_kind="Pinned enlarged Lodge floor occluded by snow" if args.occluded_lodge_control else
+                "Current-production room footprint gap" if args.negative_control else None,
+            occluded_lodge_control=args.occluded_lodge_control,
+            mode="expected old Lodge wood-visibility failure" if args.occluded_lodge_control else
+                "expected old floor coverage failure" if args.negative_control else "candidate room coverage; visual review pending",
             room_surfaces=[], comparisons=[],
             coverage_thresholds={"sample_grid": [13,13], "all_sampled_rays_must_hit": True,
                 "background_rgb": list(BACKGROUND), "background_channel_tolerance": BACKGROUND_TOLERANCE,
                 "maximum_background_fraction": MAX_BACKGROUND_FRACTION,
                 "minimum_rgb_stddev": 3, "maximum_distance": 23},
             comparison_thresholds=COMPARISON_LIMITS,
+            wood_visibility_thresholds=WOOD_VISIBILITY_LIMITS,
             expected_old_failure="At radius23, downward floor geometry misses at least one sampled ray and the same PNG exceeds0.5% clear-background pixels, including a missing-ray sample. Upward coverage is recorded under identical gates; it is not assumed to fail.",
+            expected_occluded_lodge_failure="Pinned59eb5ca must retain all ordinary floor/background/native/save gates, while its near-side snow is the first opaque ground layer and at least one matching actual PNG patch lacks warm wood. Candidate Lodge requires every selected ray at radius18.75 through34.98 to reach wood first and every 5x5 median patch to meet the fixed warmth thresholds.",
             scope="Grand Casino native maximum-distance up/down or Lodge maximum-distance down at the recorded phone/desktop viewport, plus exact Reset and Maker camera restoration. No unrelated gameplay matrix, all-world/all-angle certification or physical-device performance claim.")
         self.save()
 
@@ -259,7 +308,7 @@ class RoomCheck(CameraCheck):
         pixels=Image.open(io.BytesIO(png)).convert("RGB")
         coverage=self.page.evaluate(SURFACE_RAYS,{"pose":captured,"width":pixels.width,"height":pixels.height,
                                                 "surface":surface,"world":self.args.world})
-        for shader in coverage["shaders"]:
+        for shader in coverage["shaders"]+coverage["snowShaders"]:
             fragment=shader.pop("fragmentShader")
             shader["fragment_sha256"]=sha(fragment.encode()) if fragment is not None else None
         statistics=ImageStat.Stat(pixels)
@@ -268,6 +317,12 @@ class RoomCheck(CameraCheck):
         for sample in coverage["samples"]:
             sample["rgb"]=list(pixels.getpixel((sample["x"],sample["y"])))
             sample["is_clear_background"]=matches(sample["rgb"])
+            if sample["visibilitySample"]:
+                x,y=sample["x"],sample["y"]
+                bounds=[max(0,x-2),max(0,y-2),min(pixels.width,x+3),min(pixels.height,y+3)]
+                median=ImageStat.Stat(pixels.crop(tuple(bounds))).median
+                sample.update(patch_bounds=bounds,median_rgb=median,
+                    warm_wood=median[0]-median[1]>=8 and median[0]-median[2]>=12)
         covered=sum(sample["covered"] for sample in coverage["samples"])
         missed_background=sum(not sample["covered"] and sample["is_clear_background"] for sample in coverage["samples"])
         coverage.update(captured_pose=captured,covered_samples=covered,sample_count=len(coverage["samples"]),
@@ -277,6 +332,17 @@ class RoomCheck(CameraCheck):
         pixels_ok=coverage["clear_background_fraction"]<=MAX_BACKGROUND_FRACTION
         coverage.update(candidate_geometry_gate_passed=geometry_ok,candidate_pixel_gate_passed=pixels_ok,
                         candidate_room_gate_passed=geometry_ok and pixels_ok)
+        if self.args.world=="christmas" and surface=="floor":
+            selected=[sample for sample in coverage["samples"] if sample["visibilitySample"]]
+            wood_count=sum(sample["frontmostIsWood"] for sample in selected)
+            warm_count=sum(sample["warm_wood"] for sample in selected)
+            matched_snow_failures=sum(not sample["frontmostIsWood"] and not sample["warm_wood"] and
+                next((hit["geometry"] for hit in sample["opaqueGroundHits"] if hit["acceptedByShader"]),None)=="RingGeometry"
+                for sample in selected)
+            coverage["wood_visibility"]={"sample_count":len(selected),"frontmost_wood_count":wood_count,
+                "warm_wood_count":warm_count,"matched_visible_snow_failures":matched_snow_failures,
+                "thresholds":WOOD_VISIBILITY_LIMITS,
+                "candidate_gate_passed":len(selected)>=12 and wood_count==len(selected) and warm_count==len(selected)}
         self.report["room_surfaces"].append(coverage)
         self.report["images"].append({"name":name,"file":path.name,"sha256":sha(png),"capture":metadata,
             "pixel_size":{"width":pixels.width,"height":pixels.height},"renderer":render,
@@ -292,6 +358,27 @@ class RoomCheck(CameraCheck):
             if not self.args.negative_control:
                 self.check("candidate coverage observes the real added-floor discard uniform",
                            all(row["hasOuterDiscard"] for row in coverage["shaders"]))
+        if self.args.world=="christmas" and surface=="floor":
+            visibility=coverage["wood_visibility"]
+            self.check("Lodge visibility covers at least twelve near-side samples beyond the original snow boundary",
+                       visibility["sample_count"]>=12,visibility)
+            self.check("Lodge ground layers contain no unaccounted ordinary clipping planes",
+                       all(not layer["clippingPlanes"] for layer in coverage["groundLayers"]),coverage["groundLayers"])
+            self.check("Lodge snow coverage reads its actual normally compiled material",
+                       len(coverage["snowShaders"])==1 and all(row["compiled"] and row["normalMatchesEye"] and
+                       row["knownPredicate"] and not row["clippingPlanes"] for row in coverage["snowShaders"]),coverage["snowShaders"])
+            if self.args.occluded_lodge_control:
+                self.check("pinned Lodge control retains uncut snow and reproduces only the visible wood occlusion",
+                           all(not row["hasViewerDiscard"] for row in coverage["snowShaders"]) and
+                           geometry_ok and pixels_ok and not visibility["candidate_gate_passed"] and
+                           visibility["matched_visible_snow_failures"]>=1,visibility)
+            else:
+                self.check("candidate Lodge observes the real viewer-side snow discard uniform",
+                           all(row["hasViewerDiscard"] for row in coverage["snowShaders"]))
+                self.check("wood is the first opaque ground layer at every selected Lodge ray",
+                           visibility["frontmost_wood_count"]==visibility["sample_count"],visibility)
+                self.check("every selected actual Lodge PNG patch retains warm wood",
+                           visibility["warm_wood_count"]==visibility["sample_count"],visibility)
         if self.args.negative_control:
             if surface=="floor":
                 self.check("pinned old floor reproduces the exact geometry and pixel coverage failure",
@@ -374,6 +461,9 @@ class RoomCheck(CameraCheck):
         try:
             if self.args.negative_control:
                 self.check("negative source is the exact CAMERA-001 public release",self.report["commit"]==OLD_SOURCE,self.report["commit"])
+            if self.args.occluded_lodge_control:
+                self.check("occluded Lodge source is the exact first CAMERA-002 candidate",
+                           self.report["commit"]==OCCLUDED_LODGE_SOURCE,self.report["commit"])
             self.step("open isolated room fixture",lambda:self.page.goto("http://table.test",wait_until="commit",timeout=150000))
             staged=self.setup()
             self.render_case(staged)
@@ -389,6 +479,11 @@ class RoomCheck(CameraCheck):
             self.report["candidate_room_coverage_passed"]=len(self.report["room_surfaces"])==expected_surfaces and all(row["candidate_room_gate_passed"] for row in self.report["room_surfaces"])
             self.check("old-source distinction is limited to expected room coverage",
                        self.report["candidate_room_coverage_passed"] != self.args.negative_control)
+            if self.args.world=="christmas":
+                self.report["candidate_wood_visibility_passed"]=all(
+                    row["wood_visibility"]["candidate_gate_passed"] for row in self.report["room_surfaces"])
+                self.check("the occluded-Lodge distinction is limited to the explicit wood-visibility gate",
+                           self.report["candidate_wood_visibility_passed"] != self.args.occluded_lodge_control)
             self.report["passed"]=True
         except Exception as error:
             self.report.update(passed=False,failure=str(error),served_asset_sha256=hashes(self.root,self.served))
@@ -413,15 +508,18 @@ def main():
     parser.add_argument("--profile",choices=("phone","desktop"),default="phone")
     parser.add_argument("--world",choices=("casino","christmas"),default="casino")
     parser.add_argument("--negative-control",action="store_true")
+    parser.add_argument("--occluded-lodge-control",action="store_true")
     parser.add_argument("--executable")
     parser.add_argument("--timeout",type=int,default=600)
     args=parser.parse_args()
     if not 0<args.timeout<=600:parser.error("The whole-process bound must be1–600seconds")
     if args.negative_control and (args.profile!="phone" or args.world!="casino"):
         parser.error("The pinned old case is Casino phone only")
+    if args.occluded_lodge_control and (args.negative_control or args.profile!="desktop" or args.world!="christmas"):
+        parser.error("The pinned occluded Lodge case is desktop Christmas only and is separate from the old floor control")
     args.view,args.browser,args.styles,args.baseline="cinematic","chromium","photo",False
     args.scope="room"
-    args.label="old-room-negative" if args.negative_control else "candidate-room"
+    args.label="occluded-lodge-negative" if args.occluded_lodge_control else "old-room-negative" if args.negative_control else "candidate-room"
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
     check=RoomCheck(args)
     def deadline(signum,frame):raise TimeoutError("Room check exceeded its "+str(args.timeout)+"-second whole-process bound")
