@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T03:13:37Z (UTC)\
+**Status snapshot:** 2026-12-15T03:37:59Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
 **Active feature:** CAMERA-001 — full phone look around\
 **Current owner:** ChatGPT\
@@ -28,7 +28,13 @@ Independent gaze keeps the eye on its original safe seated orbit and reaches±88
 
 Overhead corrections add safe shallow Casino coffers and existing cove/brass details; Lodge gets private baked timber fill, a darker beam finish and a connected intermediate tie ring; Astral's dedicated star material avoids foreground cutaway. No new scene light or external texture is added. All original furnishing transforms/RNG and181 other runtime paths are retained. [Refinement evidence](docs/CAMERA_001_REFINEMENT.json) records exact bytes, diagnoses and bounded source/resource checks. [Initial implementation evidence](docs/CAMERA_001_IMPLEMENTATION.json) retains its original provenance.
 
-The next full run retains nine cases and600-second bounds: phone, rotated tablet with hand signals, desktop, all six up/down worlds and the pinned old negative. Expected images total33 with Lodge and Casino-phone Maker captures. Existing image-detail gates stay intact; sparse Astral sky has predefined actual-point-draw, dark-background and spatial star-coverage checks. Complete save/hand/gesture preservation remains required. After corrected visual acceptance, publish only accepted runtime bytes and verify Pages/live serving. Hosted-code work stays queued; accounts stay last.
+### Native-touch blocker observed at 2026-12-15T03:37:59Z
+
+[Refined run49455723080](https://github.com/Wh1tkr/queen-city-21/actions/runs/49455723080) uses exact `7676df0c2fb9976c932292f4418a58e201614b6f` / `8efe42bc1d1b`. All eight touch cases, including the unchanged old source, stop at Home: the new native synthetic-tap command emits trusted pointer/touch events without a compatibility click, so the original Home handler never runs. They produce no new 3D image and are not room/camera acceptance. Desktop's mouse case remains running. Runtime is frozen; no application input or Menu handler change is indicated by this failed test method.
+
+The single **native-touch probe** compares seven fresh browser contexts: original Playwright tap, sequential and concurrent raw CDP touch pairs, explicit emulation, mixed and persistent post-swipe sequences, and the rejected synthetic tap. It records trusted click/handler counts and then confirms an observed working driver on isolated real2D Home. The175s/180s bounds prevent another long input-only attempt. This is diagnostic evidence, not camera or graphics acceptance. No DOM click, retry, production data or runtime edit is used.
+
+Once the native driver is demonstrated, complete the pending real-WebGL touch cases and33-image review, retain exact valid desktop/old-control provenance where applicable, then publish under existing authorization and verify Pages/public bytes. Existing pose, save, gesture and visual gates remain required. Public build stays `3a42cdf6afc2`; hosted-code work remains queued and accounts stay last.
 
 ## WORLD-002 complete — six-world environment update published
 
