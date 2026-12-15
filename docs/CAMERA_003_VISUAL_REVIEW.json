@@ -2,13 +2,13 @@
   "schema_version": 1,
   "feature": "CAMERA-003",
   "reviewer": "camera_visual_review",
-  "status": "prefix and partial completion reviewed; final gate pending",
+  "status": "visual review complete for 33 originals; root feature gate pending",
   "feature_release_accepted": false,
   "run_id": 49548052525,
   "candidate_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
   "candidate_build": "99a9d15c0ae2",
   "candidate_runtime_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
-  "original_pngs_individually_viewed": 32,
+  "original_pngs_individually_viewed": 33,
   "method": "Opened every available original PNG with view_image; independently hashed files and compared report-listed dimensions and SHA256 identities. No test or browser actions were performed by this reviewer.",
   "raw_results_preserved": "All four raw reports remain passed:false. Visual judgments on available images do not replace or complete their failed/timed-out cases.",
   "cases": [
@@ -926,10 +926,62 @@
         "This image is accepted only for its captured active-hand composition. The input case remains timed out and incomplete despite all 173 recorded assertions passing.",
         "No verdict is assigned to an uncaptured maximum or recovery image."
       ]
+    },
+    {
+      "run_id": 49554854074,
+      "case": "tablet-final-maximum",
+      "artifact": "16888190184-camera-final-tablet-maximum",
+      "artifact_id": 16888190184,
+      "role": "candidate; bounded final maximum completion",
+      "case_scope": "maximum-only",
+      "runtime_commit": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+      "harness_commit": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+      "harness_sha256": "a97d89ec3d8f5c9ea8f0b21425815d69ef64c4b11c3b5534bd4c2f1b373be626",
+      "runtime_source_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "f9ae76ad1e2b4e25337e43b10e9e46b90d70557bff730277ce7f4a92dcc053ab",
+      "raw_report_passed": true,
+      "raw_check_count": 89,
+      "raw_failed_assertions": [],
+      "visual_scope_accepted": true,
+      "feature_release_accepted": false,
+      "images": [
+        {
+          "case": "tablet-final-maximum",
+          "filename": "maximum-closeup.png",
+          "sha256": "8c2a08920183d1921ab74c43363654e4e5e0af9adfdfeb8c5dfd20ce6a86fa35",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "original_opened_with_view_image": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-deliberate-closeup",
+          "observations": [
+            "The rotated maximum close-up shows large, fully legible dealer and player cards with their totals. The viewpoint is clearly over the felt.",
+            "Reset and Done remain fully visible in the camera toolbar; all four native action controls and bankroll remain visible in the side panel.",
+            "The wallet is outside the frame and portions of the near betting areas crop at this deliberate extreme. No card, action-control or camera-recovery obstruction is visible."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ],
+      "limitations": [
+        "Acceptance covers this exact captured maximum view. It does not relabel the earlier timed-out input case as passed or approve the pending root release gate."
+      ]
     }
   ],
   "prefix_original_pngs_individually_viewed": 14,
   "completion_run_ids": [
-    49551810673
+    49551810673,
+    49554854074
+  ],
+  "visual_review_complete": true,
+  "candidate_visual_scope_accepted": true,
+  "blocking_visual_findings": [],
+  "final_scope_notes": [
+    "All 33 enumerated original PNGs have been individually opened and reviewed. Visual acceptance remains limited to their exact recorded compositions.",
+    "The original 14 prefix records and their limitations are preserved verbatim. All raw failures and timeouts remain recorded.",
+    "Useful moved views are accepted for active-hand play; outer chips or betting artwork may crop. The intentional maximum views retain legible cards, native actions and camera recovery.",
+    "The final feature acceptance flag remains false for the root technical/recovery/release gate; this visual record does not approve deployment."
   ]
 }

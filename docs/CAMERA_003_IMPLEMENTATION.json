@@ -1,7 +1,7 @@
 {
   "feature": "CAMERA-003",
   "recorded_at_utc": "2026-12-15T13:09:36Z",
-  "state": "Implementation/source review passed; native browser acceptance pending",
+  "state": "Accepted source/native/visual evidence; publication pending",
   "base_main": "869bceeb0d356938a073c791012ceafa4fb8e2f2",
   "base_public_release": "61539141ad1a93a59f282c537e06f5116704e63e",
   "claim_commit": "9ded05757cb4ea5661c58812001267a3154766e4",
@@ -224,7 +224,7 @@
     "World geometry, room source, artwork, chips, cards, blackjack rules, accounting, save implementation, 2D table styles and offline helper are unchanged."
   ],
   "native_browser_gate": {
-    "state": "Nine completion capsules passed; tablet input prefix retained; two final tablet capsules pending",
+    "state": "All composed obligations verified",
     "workflow": ".github/workflows/camera-move.yml",
     "cases": [
       "casino-phone",
@@ -238,7 +238,10 @@
     "run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49548052525",
     "completion_plan": "docs/CAMERA_003_COMPLETION_SCOPES.json",
     "prefix_visual_review": "docs/CAMERA_003_VISUAL_REVIEW.json",
-    "completion_run_id": 49551810673
+    "completion_run_id": 49551810673,
+    "final_run_id": 49554854074,
+    "final_source": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+    "acceptance_record": "docs/CAMERA_003_ACCEPTANCE.json"
   },
   "limits": [
     "No physical iPhone/Safari or device frame-rate claim.",

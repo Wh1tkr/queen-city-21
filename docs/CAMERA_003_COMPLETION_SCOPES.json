@@ -4378,7 +4378,7 @@
     "Rotated-tablet moved/maximum images, useful framing, ordinary look and interrupted-contact recovery.",
     "Desktop existing maximum-closeup printed-card verification with corrected pixel region."
   ],
-  "acceptance_state": "Nine capsules complete and the173-assertion tablet prefix retained; two final tablet capsules pending. No publication.",
+  "acceptance_state": "All explicitly composed obligations completed;16 raw reports and original failed verdicts retained. Publication pending.",
   "scopes": [
     {
       "scope": "play-tail",
@@ -7135,5 +7135,24 @@
     }
   ],
   "final_tablet_harness_sha256": "a97d89ec3d8f5c9ea8f0b21425815d69ef64c4b11c3b5534bd4c2f1b373be626",
-  "final_tablet_workflow_sha256": "1e1850b7c85f68c9fe820f8940713a84892658383f9d030c464f2068282229ce"
+  "final_tablet_workflow_sha256": "1e1850b7c85f68c9fe820f8940713a84892658383f9d030c464f2068282229ce",
+  "final_tablet_result": {
+    "run_id": 49554854074,
+    "source": "9da6bbf6fd4174c4571575842cf560b48945d7bd",
+    "maximum": {
+      "artifact_id": 16888190184,
+      "passed": true,
+      "checks": 89,
+      "elapsed_seconds": 234.466,
+      "images": 1
+    },
+    "recovery": {
+      "artifact_id": 16886732014,
+      "passed": true,
+      "checks": 129,
+      "elapsed_seconds": 241.011,
+      "images": 0
+    },
+    "acceptance_record": "docs/CAMERA_003_ACCEPTANCE.json"
+  }
 }
