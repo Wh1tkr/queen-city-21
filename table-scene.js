@@ -601,12 +601,11 @@
       item.hasAmount=!!amount;item.piles=[];
     }
     for(const [button,{x,z,ring,guest}] of spots)if(!guest)place(button,x,z,ring,false);
-    // Keep occupied slots in the same physical place between rounds,
-    // even while the DOM hides its betting controls for player actions.
+    // Keep every denomination selector in place throughout a hand, including
+    // empty stacks the dealer can exchange for when betting reopens.
     const buttons=[...document.querySelectorAll('#rack [data-v]')];
     const gap=Math.min(1.08,width/height*1.53);
     buttons.forEach((button,i)=>{
-      if(phase!=='betting'&&button.dataset.count==='0')return;
       const x=(i-(buttons.length-1)/2)*gap;
       place(button,x,4.68-.045*x*x,.45*gap,true);
     });
