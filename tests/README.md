@@ -34,6 +34,21 @@ Each collection is selected through Casino Maker. The check requires the six den
 
 The full Chromium scenarios also check Undo, canceled and completed refunds, saved wagers, a deterministic split with both hands doubled, one payout and one journal entry, clearing and reloading the payout, exact Lucky Lucky/TriLux/Buster settlements and opponent bankroll stacks. Only the next cards in the saved shoe are selected by fixtures; production settlement functions are unchanged. Mobile Chromium uses trusted touch input for drag/cancel; ordinary pointer input is used on desktop. Any synthetic cancellation coverage is explicitly labeled in its report. Progress and available images are uploaded even when a check fails, and visual review is still required before publication. This utility does not change the existing general test inventory.
 
+## Mounted Maker option checks
+
+`scripts/check_chip_options.py` checks visible option changes without reopening or replacing the scene. The **Mounted chip option evidence** workflow runs on pushes to `codex/chip-options` and by manual dispatch: Original 2D on phone, actual WebGL on phone and desktop, and one pinned old-renderer desktop negative control. It reuses the chip harness's isolated checkout, native input, saved-state and error collection helpers; it does not rerun the gameplay or denomination matrices. Each job has a 600-second process deadline and 630-second outer timeout.
+
+The candidate starts with an existing $25 wager, opens Maker once, and uses native controls to establish Neon circuit, Wide inlays and Original equipment. It captures a repeated unchanged frame, then checks Neon→Gilded→Neon and Wide→Solid→Wide. Equipment uses Original→Chrome→Original on phone and Original→Chrome→Brass→Smoke→Original on desktop. Actual compositor pixels are compared in observed 2D element bounds or live projected 3D chip, shoe and discard bounds. Labels, stored values and generated atlas hashes alone cannot satisfy the visible-change gate. A change must exceed both a minimum RGB/pixel-count difference and five times measured same-state noise; restoration must fall within the recorded tolerance. Equipment changes must preserve chip pixels and artwork bytes. The narrow tray apron remains supplementary because it is only a few pixels high in the preview.
+
+The check requires the same mounted canvas, actual WebGL without fallback, and a new native render frame after each changed option. It does not call a redraw hook during the option sequence. Reduced-motion preferences and the existing static lighting/motion settings provide the noise control; it does not replace the application's clock or mutate render state. Closing Maker must retain the new wallet/existing-wager appearance while the committed shoe, bankroll, inventory, rules, other view's saved appearance and history remain unchanged. Reports retain source/helper hashes, browser and renderer details, exact pixel metrics, region bounds, PNG hashes, saved-state fingerprints and failures. Images still require independent visual review.
+
+The separate negative control loads published commit `6281f23391c678c6bc7a7452dbd90ef7201c7391`. Its Equipment select and saved values must change, but its actual equipment pixels are expected to fail the candidate visible-change assertion, then restore to the original image. A successful negative-control report means that this specific old no-op was detected; it is not candidate acceptance and does not accept a renderer fallback or a navigation/capture error.
+
+```sh
+python scripts/check_chip_options.py --view classic --profile phone --output /path/to/options-2d
+python scripts/check_chip_options.py --view cinematic --profile desktop --output /path/to/options-3d
+```
+
 ## Parallel CI groups
 
 CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 85 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 98 WebKit tests in total. These are the current counts, not fixed limits in the runner.

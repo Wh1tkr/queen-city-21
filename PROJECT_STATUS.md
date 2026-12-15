@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T00:17:42Z (UTC)\
+**Status snapshot:** 2026-12-15T00:27:17Z (UTC)\
 **Current public release:** CHIP-001 — published and verified, build `ccbafdba2b1a`\
 **Active feature:** CHIP-002 — verify Maker chip options and repair 3D equipment finish\
 **Current owner:** ChatGPT on `codex/chip-options`\
@@ -25,6 +25,8 @@ Scope: verify all three controls in Maker and on the table, repair confirmed no-
 **CHIP-002 implementation checkpoint:** the 3D renderer now has dedicated equipment body/trim/base/glass references and distinct brass, chrome and smoked-steel materials. Original copies the current table trim/wood after world lighting updates, preserving custom colors and roughness. Materials are reused and disposed through the existing resource set. Geometry, chip materials/art and accounting are unchanged. Independent source review found no blocking defect. Syntax, material restoration/isolation checks and idempotent stamping pass. Candidate build is `bf0225ef1ec0`; renderer SHA256 is `185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de`.
 
 A live cloud-browser check visibly confirmed collection and edge changes in the same lightweight preview, plus the existing 2D equipment filters. That browser explicitly used the fallback and is not actual-3D evidence. Its original House Classic profile and 2D mode were restored without a wager or round. Focused actual-3D before/after/restoration checks, an old-renderer negative control, and publication are still pending. The public build remains `ccbafdba2b1a`.
+
+**CHIP-002 focused browser gate:** runtime is frozen at `c35c9f72b95d49e0ede749d894fbb11afbb59e12`. The new `scripts/check_chip_options.py` reuses the isolated boot/native-input helpers and compares unmodified visible pixels from one mounted scene. It measures unchanged-frame noise, requires collection/edge changes and restoration, verifies distinct equipment finishes and Original restoration, and preserves the complete saved game plus the other view's appearance. Real 3D requires a ready WebGL canvas, the same retained canvas and native frame advancement; it never invokes a redraw hook. Existing wallet/wager artwork is also compared after Maker closes. Four bounded branch-push jobs cover 2D phone, actual-3D phone/desktop, and the pinned old production renderer as the equipment no-op negative control. Python/import/CLI, embedded JavaScript and workflow structure checks pass; rendered results are pending. The earlier broad CHIP-001 matrices are not rerun or re-certified by this focused material-only correction.
 
 ## CHIP-001 complete — redesigned chips are live
 
