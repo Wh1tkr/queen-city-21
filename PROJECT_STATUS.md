@@ -1,15 +1,19 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T14:05:07Z (UTC)\
+**Status snapshot:** 2026-12-15T21:39:00Z (UTC)\
 **Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
-**Active feature:** none — CAMERA-003 complete; DESKTOP-001 queued\
-**Current owner:** unclaimed; CAMERA-003 ownership released\
-**Completed branch:** `codex/camera-003-table-position` — PR40 merged\
+**Active feature:** DESKTOP-001 — hosted-table header and responsive gameplay usability\
+**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T21:39:00Z\
+**Active branch:** `codex/desktop-001-table-layout`\
 **Live build:** `99a9d15c0ae2` — Pages succeeded; public bytes verified\
 **Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
 **Acceptance:** [CAMERA_003_ACCEPTANCE.json](docs/CAMERA_003_ACCEPTANCE.json)\
 **Current public receipt:** [CAMERA_003_DEPLOYMENT.json](docs/CAMERA_003_DEPLOYMENT.json)\
-**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
+**Next queued feature:** JOURNEY-001 — Player Journey
+
+## DESKTOP-001 in progress — table layout and usability
+
+Justin authorized the next queued feature. Fresh remote main is `bacefd9507e224e95e6f488815980bea0f115146`; no open pull requests were returned. Root owns `index.html`, `table-scene.css`, any confirmed layout correction in `table-scene.js`, build stamps, README and shared handoff docs. A supporting validator owns a new focused browser test, and a separate reviewer audits layout and input read-only. Claim scope: relocate the hosted-table code to a compact accessible header control, keep the code/invite reachable, and check phone/tablet/laptop layouts in both orientations, active/crowded hands, and the existing 2D mode. The corrected post-Reset TriLux behavior remains a regression check. Current public build remains `99a9d15c0ae2`; no implementation, browser acceptance or new deployment is claimed at this starting checkpoint.
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
