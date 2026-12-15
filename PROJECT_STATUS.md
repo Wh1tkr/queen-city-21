@@ -1,9 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T02:39:25Z (UTC)\
+**Status snapshot:** 2026-12-15T04:11:38Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
-**Active feature:** None; WORLD-002 complete within the accepted scope\
-**Latest release owner:** ChatGPT\
+**Active feature:** CAMERA-001 — full phone look around\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/camera-001-free-look`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
 **Review:** [merged PR #37](https://github.com/Wh1tkr/queen-city-21/pull/37)\
 **Accepted source:** `fe0137452c1fd5872ef4beb15221dd762d986cbc`\
@@ -14,6 +15,20 @@
 **Final receipt:** [WORLD_002_DEPLOYMENT.json](docs/WORLD_002_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## CAMERA-001 accepted — authorized publication checkpoint
+
+Final runtime **`2f63118b38b285e352b056e0cff8f2b519a4ff38` / build `4d468ac933ca`** is accepted for publication. Source, browser evidence and all required images are complete. The last observed public release remains WORLD-002/build3a42cdf6afc2 until the separate deployment and HTTP verification finish. This dated checkpoint is not a live deployment monitor; the latest completion receipt will be maintained on main.
+
+Phone/touch camera gaze now reaches±88.5676° with continuous360° horizontal travel and balanced vertical response. Eye position stays on the safe seated orbit. Reset restores the original seat/projection; Done retains the direction; Maker remains independent. Menu: **Look around and reset view**. Native pinch/zoom, chip cancellation, interrupted-gesture recovery, active hands and saved tablet hand-signal mode are verified.
+
+Casino/Lodge overhead surfaces are complete and visible, Astral's starfield stays present, and the Ocean/Astral downward floor coverage preserves the original seated reef/planet views. The original11.4-radius disk remains complete; added floor is restricted to the viewer side through a private material shader referencing the existing room normal. Game code differs only in the two camera UI strings and generated dependency/build markers. Cards, chips, rules, accounting, styles, session guard, assets and other controls are retained.
+
+**Accepted evidence:** nine complete logical cases from12 raw reports,33 individually reviewed PNGs,2,108 candidate assertion executions and378 pinned-negative assertions;315 independent source/identity/obligation/visual comparisons. All recorded application/console/request/WebGL error lists are empty. The two original Casino phone/tablet core reports remain **passed:false** for600-second deadlines: their517 completed observations are composed with three successful scopes adding495 assertions and the two missing active Reset images. No interrupted gesture counts as completed, and no raw failure is relabeled. Exact source/harness/run/artifact identities and source-applicability mappings remain portable.
+
+[Acceptance and review evidence](https://github.com/Wh1tkr/queen-city-21/blob/main/docs/CAMERA_001_ACCEPTANCE.json) retains all source proofs, selected captures, rejected appearances and deadline history. Browser evidence uses isolated Chromium/ANGLE/SwiftShader at simulated phone, rotated tablet and desktop sizes; no physical-device/Safari performance claim is made. Existing panorama softness, simple ground/timber and fine coffer-trim aliasing remain scoped visual limits.
+
+Next: merge the accepted source, publish only index.html/table-scene.js/casino-room.js and the dated status/log checkpoint onto the fresh release branch, verify every other production path is preserved, then confirm Pages and exact public bytes. Publication is already authorized. Hosted-code/layout work remains next; accounts stay last.
 
 ## WORLD-002 complete — six-world environment update published
 

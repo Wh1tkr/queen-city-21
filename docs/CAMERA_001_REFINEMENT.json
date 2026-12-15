@@ -1,0 +1,731 @@
+{
+  "task": "CAMERA-001",
+  "recorded_at_utc": "2026-12-15T03:13:37Z",
+  "checkpoint": "refinement prepared; corrected actual browser and visual acceptance pending",
+  "first_candidate": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+  "first_run": 49451361037,
+  "diagnostic_commit": "894796edda7fbb317730b51e5065082f119a539a",
+  "diagnostic_run": 49452556864,
+  "candidate_build": "8efe42bc1d1b",
+  "candidate_sha256": {
+    "index.html": "7153ba9914eb28e50757d69a862bfdf2bd49b438dfdff71cee28642de91ddea5",
+    "table-scene.js": "ac6e0996dfaad70a2cd459fbca9e420c4d15f0d583e70a90e058898e65cb23d5",
+    "casino-room.js": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
+    "scripts/check_camera_look.py": "8ab08b24d6990402d61a83a1caa356a75d5bc219364c6d97a2dda99799f489a8",
+    "scripts/check_chip_art.py": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7"
+  },
+  "initial_results": {
+    "candidate_cases": 8,
+    "candidate_cases_accepted": 0,
+    "upward_gpu_elevation_degrees": 88.5676054511303,
+    "failures": [
+      "Three Casino profiles expose one untextured, unlit ceiling footprint; all up pixels RGB(53,33,19).",
+      "Lodge upward timber is crushed to near black; the previous radial beams miss the narrow phone footprint.",
+      "Astral stars have a visible room-cutaway gap; a sparse sky also needs a specific coverage gate.",
+      "Grove/Ocean/Ember each fail the post-swipe Menu activation with the initial mixed native-input transport."
+    ],
+    "old_negative": {
+      "source": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+      "passed": true,
+      "checks": 378,
+      "images": [
+        {
+          "file": "seated.png",
+          "sha256": "09f413845646e04bb87503eb8344042e502bcd8b5809a1c4d18dda831d0c5baf"
+        },
+        {
+          "file": "look-up.png",
+          "sha256": "6d0542bec1453130087a81e2e917311cbfa35b4bcfaecb57c60139bd6d3ead8f"
+        },
+        {
+          "file": "look-down.png",
+          "sha256": "df7b5be36a57cef9210dc93d2dffa898dcdbac996e632c40603b46d38913f77b"
+        },
+        {
+          "file": "reset-active-hand.png",
+          "sha256": "574d95458742927a12cbe906671e6a9025a68f1aedce02c0af11acd4b9d74eed"
+        }
+      ],
+      "report_sha256": "c863e3681201c773fd2476ad9133319a9a20d44e246a0a1e9ff793c1af5c93aa"
+    }
+  },
+  "menu_diagnosis": {
+    "exact_runtime": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+    "report_sha256": "af001d43d3c1d1169b0319db189829d3dc073bfa93ee6188be9650c7fc9118e3",
+    "observed": "Trusted pointer and touch start/end arrive without default prevention, but no compatibility mouse/click, menu handler call or class mutation follows. The application menu handler is not reached.",
+    "handler_calls": 0,
+    "class_mutations": 0,
+    "transport_cause": "Not yet isolated; next candidate uses one persistent native input session and a browser-native 50ms touch tap. No game handler is changed."
+  },
+  "refinements": [
+    "Casino shallow private plaster coffers and existing cove/brass finishes; no new lights or textures; all undersides remain safely above the maximum eye.",
+    "Lodge private Standard wood gets baked ambient fill through the existing map, a darker beam finish and connected intermediate tie ring.",
+    "Dedicated Astral stars are exempt from foreground room cutaway, preserving positions/count/colors/RNG.",
+    "All mobile gestures and native tap activation share a persistent CDP session; 50ms tapCount1 synthesizeTapGesture uses touch source at the original validated coordinates.",
+    "Existing indoor and other image variance gates remain. Astral up uses predefined actual GL_POINTS, source-dark-background, bright-pixel quadrant coverage and nonzero-signal assertions.",
+    "Casino phone adds a Maker capture at its existing preview stage;33 total images expected across the full cases."
+  ],
+  "source_evidence": {
+    "refinement-source-applicability.json": {
+      "sha256": "2e0abcc8fe6f3add0fc7f65b6e5c4a3bd8cb3064862acaaa1f76b4e2f131a1db",
+      "report": {
+        "reviewer": "/root/chip_3d",
+        "recorded_at_utc": "2026-12-15T03:10:46.302351+00:00",
+        "accepted": true,
+        "scope": "Exact source applicability of the retained 515-check camera proof and approved room refinements only. No CPU-suite rerun, browser or corrected-pixel acceptance.",
+        "base_candidate_commit": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+        "base_candidate_build": "57dbe5f42577",
+        "refinement_commit": null,
+        "refinement_build": "8efe42bc1d1b",
+        "final_source_sha256": {
+          "index.html": "7153ba9914eb28e50757d69a862bfdf2bd49b438dfdff71cee28642de91ddea5",
+          "table-scene.js": "ac6e0996dfaad70a2cd459fbca9e420c4d15f0d583e70a90e058898e65cb23d5",
+          "casino-room.js": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0"
+        },
+        "unchanged_scope_comparisons": [
+          {
+            "name": "executed camera functions",
+            "sha256": "cb5330203ea47fe3db6ceaf31936db989c74a534545294feaa1ee5396455a4b9",
+            "bytes": 2029
+          },
+          {
+            "name": "complete camera and pointer ownership",
+            "sha256": "2f30578cbb8fa9a635ec2477ea8b4fbfaab1031f69c3662214b9e3b775a9affb",
+            "bytes": 4592
+          },
+          {
+            "name": "local coordinates, physical controls and picking",
+            "sha256": "e66d1d5a700ace7d43ff49ef2eb1ca372f4acc3b54531f51c9824c7882d4f96a",
+            "bytes": 7871
+          },
+          {
+            "name": "HUD projection",
+            "sha256": "0248814dc3e0c558771926f98063b5e00d4b615a23382ba794033f760fb8cf4e",
+            "bytes": 3175
+          },
+          {
+            "name": "Maker camera and resize",
+            "sha256": "6cbe1921326eca8035af3cace869d212ae48d91feb293958a3331284c2e6cb3d",
+            "bytes": 4160
+          },
+          {
+            "name": "room clipping and world lifecycle",
+            "sha256": "7aa4f7b2bcab2f2832502765e97336792f7eafb0585ddfd26c5bac31181037f7",
+            "bytes": 2491
+          },
+          {
+            "name": "world presentation and paint",
+            "sha256": "bca49b88c7d5aa730a05aebcbeefc4e81b964fc85ebf09c1b4e0207c68a519ab",
+            "bytes": 889
+          },
+          {
+            "name": "chip drag and release",
+            "sha256": "72f954c0640781230221aa8100cb6003de99e17e73677bdaa034471be1cf827c",
+            "bytes": 4274
+          },
+          {
+            "name": "held-result taps and hand signals",
+            "sha256": "57901d4274ac852b7ed150af93ef89d4996e57ef3d4a491d807ee009ca9ee9ca",
+            "bytes": 2256
+          },
+          {
+            "name": "camera controls and Maker transition",
+            "sha256": "4f8d484806a19a5406254d3081e3534175ec13cefef0e69be6465b74be6ca717",
+            "bytes": 2457
+          }
+        ],
+        "checks": [
+          {
+            "name": "Refinement index.html matches the frozen approved bytes",
+            "passed": true
+          },
+          {
+            "name": "Refinement table-scene.js matches the frozen approved bytes",
+            "passed": true
+          },
+          {
+            "name": "Refinement casino-room.js matches the frozen approved bytes",
+            "passed": true
+          },
+          {
+            "name": "Retained 515-check receipt is unchanged",
+            "passed": true
+          },
+          {
+            "name": "The retained camera proof identifies the first candidate renderer",
+            "passed": true
+          },
+          {
+            "name": "executed camera functions is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "complete camera and pointer ownership is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "local coordinates, physical controls and picking is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "HUD projection is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "Maker camera and resize is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "room clipping and world lifecycle is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "world presentation and paint is byte-identical to the executed candidate",
+            "passed": true
+          },
+          {
+            "name": "Executed camera scope hash still equals the original proof",
+            "passed": true
+          },
+          {
+            "name": "chip drag and release is unchanged",
+            "passed": true
+          },
+          {
+            "name": "held-result taps and hand signals is unchanged",
+            "passed": true
+          },
+          {
+            "name": "camera controls and Maker transition is unchanged",
+            "passed": true
+          },
+          {
+            "name": "The full page differs only in generated build/dependency markers",
+            "passed": true
+          },
+          {
+            "name": "Stamped dependency table-scene.js matches its actual source",
+            "passed": true
+          },
+          {
+            "name": "Stamped dependency casino-room.js matches its actual source",
+            "passed": true
+          },
+          {
+            "name": "Stamped dependency chip-art.js matches its actual source",
+            "passed": true
+          },
+          {
+            "name": "Stamped dependency session-guard.js matches its actual source",
+            "passed": true
+          },
+          {
+            "name": "Stamped dependency table-scene.css matches its actual source",
+            "passed": true
+          },
+          {
+            "name": "Stamped dependency table-2d.css matches its actual source",
+            "passed": true
+          },
+          {
+            "name": "The refinement build is 8efe42bc1d1b",
+            "passed": true
+          },
+          {
+            "name": "All renderer bytes outside the approved Lodge and Astral functions are unchanged",
+            "passed": true
+          },
+          {
+            "name": "Astral differs only by its dedicated retained material flag",
+            "passed": true
+          },
+          {
+            "name": "The separate Lodge construction proof identifies the exact refinement renderer",
+            "passed": true
+          },
+          {
+            "name": "All Casino source outside the approved private coffer addition is unchanged",
+            "passed": true
+          },
+          {
+            "name": "The 19-check coffer proof identifies the exact refinement module",
+            "passed": true
+          },
+          {
+            "name": "All other protected runtime paths retain exact first-candidate bytes",
+            "passed": true
+          }
+        ],
+        "retained_camera_assertions": 515,
+        "camera_assertions_rerun": false,
+        "protected_runtime_paths_unchanged": 181,
+        "canonical_page_sha256": "d43a44de590f479b8713b64c8e3739c14bcbeb7236b9c432a8f5f1ea3a8929b8",
+        "approved_changed_renderer_scopes": [
+          "lodgeRoof(): private baked wood fill, separate beam finish and one intermediate tie ring",
+          "orbitalSky(): dedicated star material kept outside room clipping"
+        ],
+        "approved_changed_room_scope": "Private retained ceiling coffer geometry and cloned plaster/brass/cove finishes only.",
+        "retained_receipts": [
+          {
+            "path": "camera-source-review.json",
+            "sha256": "1278a5ec575ad70beedfbaa9d5d7b1830ed17f45a116ab1e31492d35fdeb5453",
+            "scope": "Original source receipt; actual captured/executed source identity is retained."
+          },
+          {
+            "path": "ceiling-source-review.json",
+            "sha256": "60ec09b4c3e8376bf53204781063a55bb698b4fd4400725bda51dea363c1c306",
+            "scope": "Original source receipt; actual captured/executed source identity is retained."
+          },
+          {
+            "path": "lodge-enclosure-source-review.json",
+            "sha256": "4622d5b57569f5dcd50ed56fc8e1f07dfb31e4d8e57ae3792330f097c48eceec",
+            "scope": "Original source receipt; actual captured/executed source identity is retained."
+          },
+          {
+            "path": "camera-final-source-review.json",
+            "sha256": "a310317d89a700ece596ba96cee61ec1cea94f4fcdc1af8ffb098c2c59a2353e",
+            "scope": "Original source receipt; actual captured/executed source identity is retained."
+          },
+          {
+            "path": "candidate-source-preflight.json",
+            "sha256": "b0914b1971b5596aea138fdc7059a039336a298f4ff618adfa593753d20caf5d",
+            "scope": "Original source receipt; actual captured/executed source identity is retained."
+          }
+        ],
+        "new_receipts": [
+          {
+            "path": "lodge-lighting-source-review.json",
+            "sha256": "014b83f11c61c27ec2cf28017f3af48a5d30d5ea907460f99912f9ba8a471451",
+            "scope": "New bounded source/construction proof only; rendered acceptance pending."
+          },
+          {
+            "path": "casino-coffer-source-review.json",
+            "sha256": "81171032d44b1d6b8d66f94b4f40273e0811430f03e0c251393daff3690c4b80",
+            "scope": "New bounded source/construction proof only; rendered acceptance pending."
+          }
+        ],
+        "historical_records": [
+          {
+            "path": "astral-sky-cutaway-review.json",
+            "sha256": "eec949975824b11fca3baea2d682a770585c636ef0cd636f1305c3cec5276b24",
+            "accepted": false,
+            "scope": "Preserved rejected first-run pixels and/or source diagnosis; excluded from final visual acceptance."
+          },
+          {
+            "path": "49451361037/initial-non-casino-visual-review.json",
+            "sha256": "32460f1a88091dc8386eaae7b83e39da47c0145a6b7a562d0b5e09714659191e",
+            "accepted": false,
+            "scope": "Preserved rejected first-run pixels and/or source diagnosis; excluded from final visual acceptance."
+          }
+        ],
+        "browser_status": "The first eight candidate cases remain failed. The completed pinned old negative remains valid evidence at its own old source. Grove menu diagnosis and the full corrected candidate run are pending."
+      }
+    },
+    "casino-coffer-source-review.json": {
+      "sha256": "81171032d44b1d6b8d66f94b4f40273e0811430f03e0c251393daff3690c4b80",
+      "report": {
+        "reviewer": "/root/chip_3d",
+        "recorded_at_utc": "2026-12-15T03:08:16.126Z",
+        "accepted": true,
+        "scope": "Bounded Casino coffer construction/source/resource and failed-pose ray visibility. No browser shader or final pixel acceptance.",
+        "baseline_commit": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+        "baseline_source_sha256": "bb674aed63b511177e25ac903ae041f1a85ac38e4b55211fab4b845fcab8bdcc",
+        "source_sha256": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
+        "assertions_passed": 19,
+        "checks": [
+          "Exactly three dedicated coffer batches are added",
+          "Every existing room geometry, transform, material property and shadow flag is preserved",
+          "Bounds, light anchors and reflection position are unchanged",
+          "Coffers contain 44 plaster, 22 brass and 44 cove instances",
+          "Every new coffer resource is owned",
+          "Coffers share one ten-triangle open-top geometry",
+          "No indexed upward-facing surface obscures the overhead Maker camera",
+          "Coffer materials stay private and opt out of the generic room cutaway",
+          "Exactly three materials, one geometry and three instance resources are added",
+          "No new texture or light is introduced",
+          "Warm cove and brass keep the existing finish properties",
+          "Every new underside remains above 13.50",
+          "Maximum seated eye retains more than the .1 near-plane clearance",
+          "All coffers remain below the unchanged 13.6 roof",
+          "phone: actual failed view now intersects retained coffer architecture",
+          "phone: both narrow cove lines are visible and unoccluded in the actual failed frustum",
+          "desktop: actual failed view now intersects retained coffer architecture",
+          "desktop: both narrow cove lines are visible and unoccluded in the actual failed frustum",
+          "All owned candidate resources emit one disposal each"
+        ],
+        "delta": {
+          "batches": 3,
+          "instances": 110,
+          "triangles": 1100,
+          "geometries": 1,
+          "materials": 3,
+          "owned_resources": 7,
+          "textures": 0,
+          "lights": 0
+        },
+        "minimum_underside_y": 13.52000002283603,
+        "maximum_coffer_y": 13.595000457949936,
+        "maximum_eye_y": 13.388808692358017,
+        "minimum_eye_clearance": 0.13119133047801235,
+        "ray_results": [
+          {
+            "profile": "phone",
+            "gpu_pose_source": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+            "eye": [
+              0,
+              7.608000187313863,
+              12.942106182337817
+            ],
+            "pitch": 88.5676054511303,
+            "sampled_hits": {
+              "ceiling": 64,
+              "coffer": 17,
+              "other": 0
+            },
+            "visible_coves": [
+              {
+                "target": [
+                  -0.195,
+                  13.570001,
+                  13.5
+                ],
+                "ndc": [
+                  -0.17133624093952837,
+                  0.43694899292107564,
+                  0.9683333570929737
+                ],
+                "first_hit_is_cove": true
+              },
+              {
+                "target": [
+                  0.195,
+                  13.570001,
+                  13.5
+                ],
+                "ndc": [
+                  0.17133624093952837,
+                  0.43694899292107564,
+                  0.9683333570929737
+                ],
+                "first_hit_is_cove": true
+              }
+            ]
+          },
+          {
+            "profile": "desktop",
+            "gpu_pose_source": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+            "eye": [
+              0,
+              6.549483027478871,
+              13.50670663905494
+            ],
+            "pitch": 88.5676054511303,
+            "sampled_hits": {
+              "ceiling": 64,
+              "coffer": 17,
+              "other": 0
+            },
+            "visible_coves": [
+              {
+                "target": [
+                  -0.195,
+                  13.570001,
+                  13.5
+                ],
+                "ndc": [
+                  -0.03771178079934385,
+                  0.12006003852031545,
+                  0.9734773236982986
+                ],
+                "first_hit_is_cove": true
+              },
+              {
+                "target": [
+                  0.195,
+                  13.570001,
+                  13.5
+                ],
+                "ndc": [
+                  0.03771178079934385,
+                  0.12006003852031545,
+                  0.9734773236982986
+                ],
+                "first_hit_is_cove": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "lodge-lighting-source-review.json": {
+      "sha256": "014b83f11c61c27ec2cf28017f3af48a5d30d5ea907460f99912f9ba8a471451",
+      "report": {
+        "passed": true,
+        "scope": "CPU construction, geometry, source-preservation and resource ownership for the bounded CAMERA-001 Lodge overhead lighting correction and tie ring. Actual browser appearance, shaders and physical-device performance remain pending.",
+        "baseline_commit": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+        "candidate_renderer_sha256": "ac6e0996dfaad70a2cd459fbca9e420c4d15f0d583e70a90e058898e65cb23d5",
+        "before": {
+          "triangles": 36610,
+          "draws": 20,
+          "instances": 1776,
+          "points": 1250,
+          "invalid": 0,
+          "untracked": 0,
+          "lights": 0,
+          "resources": 64,
+          "geometries": 17,
+          "materials": 23,
+          "textures": [
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 256,
+              "height": 256,
+              "sha256": "2752ef1119f4a43359d2affcd5f7d328ab586a8769fda3203566e98167f45788"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "419c4e20d851f4051916c038491ed5f416c41abbc52e709088043b7cce88d79e"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "75b89b70e4628580a600bec7343f2cc90a83287f1315398a4869eee5afc49c1a"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "afb742db166519d87606f3fec55151fb8871445a373ac611df493ca4421e96e3"
+            },
+            {
+              "width": 512,
+              "height": 384,
+              "sha256": "da8547007dd5166367e3d5d1febff93b2d187466ef562470dd137ddaa0191c23"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "sha256": "8361d5b2b08120871bd3ac22327973b3cbeecc6d52df2228f0b827ee4de29c7c"
+            }
+          ],
+          "nextRandom": 0.11454709665849805,
+          "construction_ms": 224.08
+        },
+        "after": {
+          "triangles": 36770,
+          "draws": 20,
+          "instances": 1792,
+          "points": 1250,
+          "invalid": 0,
+          "untracked": 0,
+          "lights": 0,
+          "resources": 65,
+          "geometries": 17,
+          "materials": 24,
+          "textures": [
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 128,
+              "height": 128,
+              "sha256": "f7f7a574820ef65470116091536134951b074879f3dfbd7ed65562edac6a922d"
+            },
+            {
+              "width": 256,
+              "height": 256,
+              "sha256": "2752ef1119f4a43359d2affcd5f7d328ab586a8769fda3203566e98167f45788"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "419c4e20d851f4051916c038491ed5f416c41abbc52e709088043b7cce88d79e"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "75b89b70e4628580a600bec7343f2cc90a83287f1315398a4869eee5afc49c1a"
+            },
+            {
+              "width": 256,
+              "height": 768,
+              "sha256": "afb742db166519d87606f3fec55151fb8871445a373ac611df493ca4421e96e3"
+            },
+            {
+              "width": 512,
+              "height": 384,
+              "sha256": "da8547007dd5166367e3d5d1febff93b2d187466ef562470dd137ddaa0191c23"
+            },
+            {
+              "width": 512,
+              "height": 512,
+              "sha256": "8361d5b2b08120871bd3ac22327973b3cbeecc6d52df2228f0b827ee4de29c7c"
+            }
+          ],
+          "nextRandom": 0.11454709665849805,
+          "construction_ms": 188.35
+        },
+        "delta": {
+          "triangles": 160,
+          "mesh_batches": 0,
+          "instances": 16,
+          "resources": 1,
+          "geometries": 0,
+          "materials": 1,
+          "textures": 0,
+          "lights": 0
+        },
+        "existing_geometry_transform_color_material_records_preserved": true,
+        "existing_procedural_texture_pixels_preserved": true,
+        "random_consumption_identical": true,
+        "new_ordinary_cutaway_post_instances": 0,
+        "roof": {
+          "height": 14.4,
+          "radius": 20,
+          "downward_normal": [
+            0,
+            -1,
+            2.220446049250313e-16
+          ],
+          "retained_beam_instances": 48,
+          "beam_upward_faces": 0,
+          "backface_ray_clear": true,
+          "max_eye": {
+            "radius": 18.71920450323828,
+            "y": 13.388808692358017
+          },
+          "shadow_cast_receive": false
+        },
+        "private_retained_material_count": 3,
+        "disposal": {
+          "before": {
+            "resources": 64,
+            "events": 64
+          },
+          "after": {
+            "resources": 65,
+            "events": 65
+          }
+        },
+        "limits": [
+          "Existing scanned masonry loader is a shared placeholder for both CPU constructions.",
+          "The shared wood texture is an unchanged placeholder; no texture mutation is performed by the implementation.",
+          "No camera/input functions, generic clipping loop or existing object transforms are edited by this patch.",
+          "Actual seated, Maker and true-up images remain the visual gate."
+        ]
+      }
+    },
+    "astral-sky-cutaway-review.json": {
+      "sha256": "eec949975824b11fca3baea2d682a770585c636ef0cd636f1305c3cec5276b24",
+      "report": {
+        "accepted": false,
+        "source_correction_verified": true,
+        "visual_acceptance": false,
+        "reviewer": "/root/verify_live_status",
+        "scope": "Rejected first-candidate Astral up view, bounded dedicated-starfield cutaway correction, and separate Grove up-image observation. Corrected actual rendering remains pending.",
+        "captured_commit": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+        "captured_run": 49451361037,
+        "before_renderer_sha256": "becaf928b83296bf2111d18914aa440ec02a03e04e9ce923f6021643e59d3c79",
+        "corrected_renderer_sha256": "d57e6dc13e3094d611b8820355cd2ca75ca905d4e9669b2c84d7d37eaaa3b6f7",
+        "changed_scope": "Only the PointsMaterial setup at the end of orbitalSky().",
+        "diff": "--- captured/table-scene.js\n+++ corrected/table-scene.js\n@@ -1724,7 +1724,10 @@\n     }\n     const geo=keep(new THREE.BufferGeometry());\n     geo.setAttribute('position',new THREE.Float32BufferAttribute(stars,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));\n-    scenery.add(new THREE.Points(geo,keep(new THREE.PointsMaterial({size:.075,vertexColors:true,toneMapped:false,fog:false}))));\n+    const starMaterial=keep(new THREE.PointsMaterial({size:.075,vertexColors:true,toneMapped:false,fog:false}));\n+    // Distant sky surrounds the room; only its foreground frame is cut away.\n+    starMaterial.userData.keepRoomShell=true;\n+    scenery.add(new THREE.Points(geo,starMaterial));\n   }\n   function observationBatch(name,geometry,mat,items){\n     const ends=new Float32Array(items.length*4);\n",
+        "star_generation_source_sha256": "806a8a0fb3a8ea53e24f6286d771213b46dfe08c1e5be663fe7963765155775f",
+        "star_positions_count_rng_colors_unchanged_by_exact_source_comparison": true,
+        "material_options_unchanged": {
+          "size": 0.075,
+          "vertexColors": true,
+          "toneMapped": false,
+          "fog": false
+        },
+        "dedicated_material_keepRoomShell": true,
+        "draw_geometry_texture_light_resource_delta": 0,
+        "all_other_renderer_bytes_identical": true,
+        "images": [
+          {
+            "path": "camera-orbital-phone/look-up.png",
+            "sha256": "81c6929a132e56a20c8b1565d5c585991cf95ce68786b57661dea4c48e772e14",
+            "visually_reviewed": true,
+            "accepted_in_scope": false,
+            "source_commit": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+            "captured_build": "Queen City 21 \u00b7 57dbe5f42577",
+            "interrupted_capture_not_in_report_images": true,
+            "report_passed": false,
+            "report_failure": "captured pixels contain visible detail: None",
+            "artifact_id": 16837534585,
+            "job_id": 152225383728,
+            "archive_sha256": "4b03f3e74f8fdc7a6ad1e8a284ea5e2c0e02ea9a05f7275bec92e1fc79666b76",
+            "report_sha256": "e5b7b66a8ecb1a3af9a159e30a217dc43107b5f04af3b14e97e390332cf5f408",
+            "scope": "rejected source-matched interrupted capture",
+            "observation": "Near-uniform dark upper region with sparse stars mainly in the lower half. Reject this interrupted image as the final sky-view result; the dedicated starfield still had foreground cutaway applied."
+          },
+          {
+            "path": "camera-grove-phone/look-up.png",
+            "sha256": "ded88fc16885221ad244329adc557a1a07e02ded1074d7abb7358cc2e245b2f5",
+            "visually_reviewed": true,
+            "accepted_in_scope": true,
+            "source_commit": "7093a71009ae95005ec0480715547b4eaa8c9cdb",
+            "captured_build": "Queen City 21 \u00b7 57dbe5f42577",
+            "interrupted_capture_not_in_report_images": false,
+            "report_passed": false,
+            "report_failure": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#bExplore3D\").first to be visible\n    64 \u00d7 locator resolved to hidden <button class=\"mfull\" type=\"button\" id=\"bExplore3D\" aria-expanded=\"false\" aria-controls=\"sceneExploreControls\">Look around and reset view</button>\n",
+            "artifact_id": 16839620129,
+            "job_id": 152225383688,
+            "archive_sha256": "102512d72460baa671559bb8c679fbcb83695620266007985f94bdf7cadb32eb",
+            "report_sha256": "b9d1b358278728a39aa1fe878baca2bfb095d6f19abbaaae51c49b539c3c7875",
+            "scope": "scoped image observation; whole case incomplete",
+            "observation": "Canopy and sky cover the visible frame; no unmodeled black region is visible. Existing panorama is soft and visibly stretched near the pole. This observes only this frame, not completion of the case."
+          }
+        ],
+        "down_view_status": "Not captured in these interrupted cases. Deck geometry is unchanged; actual down-image review is still required.",
+        "limits": [
+          "The failed Astral image remains failed and is not counted as a completed accepted capture.",
+          "The Grove up image is a scoped observation; its case later timed out opening the camera menu.",
+          "No test threshold, star brightness, density, count, positions, camera/input logic, floor or frame was changed.",
+          "This receipt verifies source scope and reviewed old pixels, not the corrected sky appearance."
+        ]
+      }
+    },
+    "camera-harness-refinement-audit.json": {
+      "sha256": "b69f80cc6de65596739da43064e3f572b412f4b650082676b5c522b6a0f6771d",
+      "report": {
+        "helper_default_preserved": true,
+        "all_prior_helper_AST_except_forwarding_hook_identical": true,
+        "hook_is_exact_original_Playwright_call": true,
+        "prior_camera_checks": 42,
+        "current_camera_checks": 46,
+        "all_prior_camera_check_AST_retained": true,
+        "source_commit": "894796edda7fbb317730b51e5065082f119a539a",
+        "helper_sha256": "d357a82cfa48b884c7be1423ec64a282c28ceece3848e1a93ab54713737024e7",
+        "harness_sha256": "8ab08b24d6990402d61a83a1caa356a75d5bc219364c6d97a2dda99799f489a8",
+        "scope": "Read-only structural equivalence; actual new transport and corrected world pixels still require the browser gate."
+      }
+    }
+  },
+  "preservation": [
+    "10 exact camera/input/HUD/Maker/clipping/paint scopes map the original515-check camera proof to this refinement; no unnecessary rerun.",
+    "All181 other protected runtime entries match first candidate.",
+    "All42 prior diagnostic camera check ASTs remain; four specific Astral assertions added.",
+    "Shared helper default behavior is structurally identical to the original after factoring one forwarding method.",
+    "No game/menu handler, rules, wager, bankroll, inventory or persistent preference change."
+  ],
+  "pending": [
+    "Full corrected nine-case native browser run with unchanged600s process bounds.",
+    "Individual review of corrected up/down/seat/Maker/reset images.",
+    "Accepted merge, minimal production overlay, Pages success and exact public serving."
+  ],
+  "production_unchanged": {
+    "commit": "51bc4e348369bb9de01811eaeeaa8775b416665e",
+    "build": "3a42cdf6afc2"
+  }
+}

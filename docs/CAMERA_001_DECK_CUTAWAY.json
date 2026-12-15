@@ -1,0 +1,545 @@
+{
+  "task": "CAMERA-001",
+  "recorded_at_utc": "2026-12-15T04:03:52Z",
+  "checkpoint": "Camera-facing floor coverage prepared; fresh two-world browser/visual acceptance pending",
+  "candidate_build": "4d468ac933ca",
+  "candidate_runtime_sha256": {
+    "index.html": "8fdec9483fa7b35e0093b45c69b8cf9336cac9b7c502404ef9da1e714f3c4ef5",
+    "table-scene.js": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
+    "casino-room.js": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0"
+  },
+  "rejected_successor": {
+    "source": "4b0b24a6c73b2f034e1b2f575694cc6eeec3f3f1",
+    "run": 49458933717,
+    "review_sha256": "70c0dcd591ea0c9053cc5e9dabbaa8c53f9991ca41a2356c3717c358ecaa5e4d",
+    "reason": "Full-radius extension restored down views but obscured planet/reef in the normal seated view. Both cases remain unaccepted."
+  },
+  "source_evidence": {
+    "path": "deck-cutaway-source-review.json",
+    "sha256": "0686b7d58784244c412d36c7bc6ccba310638b73d2de9040a7646bdba245e887",
+    "content": {
+      "reviewer": "/root/chip_3d",
+      "recorded_at_utc": "2026-12-15T04:03:17.858Z",
+      "accepted": true,
+      "scope": "Bounded source, UV, near-down footprint and far-side material cutaway proof for the two deck worlds only. Corrected actual images remain pending.",
+      "capture_reference_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+      "renderer_before_sha256": "ac6e0996dfaad70a2cd459fbca9e420c4d15f0d583e70a90e058898e65cb23d5",
+      "renderer_after_sha256": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
+      "camera_scope_sha256": "cb5330203ea47fe3db6ceaf31936db989c74a534545294feaa1ee5396455a4b9",
+      "worlds_changed": [
+        "orbital",
+        "abyss"
+      ],
+      "retained_world_branches": [
+        "casino",
+        "grove",
+        "volcanic",
+        "christmas"
+      ],
+      "geometry": [
+        {
+          "world": "orbital",
+          "radius": 35,
+          "height": 0.45,
+          "radial_segments": 96,
+          "triangles": 384,
+          "repeat": [
+            6.140350877192982,
+            6.140350877192982
+          ],
+          "offset": [
+            -2.070175438596491,
+            -2.070175438596491
+          ]
+        },
+        {
+          "world": "abyss",
+          "radius": 35,
+          "height": 0.45,
+          "radial_segments": 96,
+          "triangles": 384,
+          "repeat": [
+            6.140350877192982,
+            6.140350877192982
+          ],
+          "offset": [
+            -2.070175438596491,
+            -2.070175438596491
+          ]
+        }
+      ],
+      "footprint": {
+        "floor_y": -5.5,
+        "gaze_degrees": -88.56760551217295,
+        "distance_range": [
+          7,
+          23
+        ],
+        "polygon_inradius": 34.9812605616728,
+        "far_side_threshold": 0,
+        "maximum_near_down_far_side_projection": -1.6428235227021668,
+        "seated_far_side_rays_preserved": 1599,
+        "maximum_sample_radius": 34.568646130491715,
+        "cases": [
+          {
+            "name": "phone portrait",
+            "width": 390,
+            "height": 844,
+            "land": false,
+            "maximum_radius": 27.378404211892146,
+            "maximum_far_side_projection": -2.0479129890745114,
+            "minimum_circumradius": 27.393070805061978,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -3.5739165299397673,
+                -5.500000000000002,
+                27.144136343357417
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "tablet portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false,
+            "maximum_radius": 27.671131518453382,
+            "maximum_far_side_projection": -2.0479129890745154,
+            "minimum_circumradius": 27.68595492544924,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -5.374698287789472,
+                -5.500000000000002,
+                27.144136343357417
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "desktop wide",
+            "width": 1440,
+            "height": 900,
+            "land": false,
+            "maximum_radius": 27.422645029977435,
+            "maximum_far_side_projection": -2.2424072685954433,
+            "minimum_circumradius": 27.437335322924483,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -10.605815022835758,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "landscape short-wide",
+            "width": 956,
+            "height": 440,
+            "land": true,
+            "maximum_radius": 28.28583221831311,
+            "maximum_far_side_projection": -2.8813046356147023,
+            "minimum_circumradius": 28.3009849200705,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                1,
+                -1
+              ],
+              "point": [
+                14.383785810623474,
+                -5.500000000000002,
+                24.35559504583427
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "landscape intermediate",
+            "width": 740,
+            "height": 600,
+            "land": true,
+            "maximum_radius": 27.198607595147557,
+            "maximum_far_side_projection": -2.200929753871304,
+            "minimum_circumradius": 27.213177871387785,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                1,
+                -1
+              ],
+              "point": [
+                10.209171656434512,
+                -5.500000000000002,
+                25.20986055503427
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "landscape portrait branch",
+            "width": 390,
+            "height": 844,
+            "land": true,
+            "maximum_radius": 26.899171522508897,
+            "maximum_far_side_projection": -1.6428235227021668,
+            "minimum_circumradius": 26.91358139104151,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                1,
+                -1
+              ],
+              "point": [
+                5.265461526113434,
+                -5.500000000000002,
+                26.37878586126308
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "captured desktop",
+            "width": 1366,
+            "height": 768,
+            "land": false,
+            "maximum_radius": 27.902008558525665,
+            "maximum_far_side_projection": -2.242407268595443,
+            "minimum_circumradius": 27.916955646200385,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -11.789992937169307,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "21:9 desktop",
+            "width": 3440,
+            "height": 1440,
+            "land": false,
+            "maximum_radius": 29.837352815159473,
+            "maximum_far_side_projection": -2.2424072685954393,
+            "minimum_circumradius": 29.853336665482445,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -15.835071041039493,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          },
+          {
+            "name": "32:9 desktop",
+            "width": 5120,
+            "height": 1440,
+            "land": false,
+            "maximum_radius": 34.568646130491715,
+            "maximum_far_side_projection": -2.2424072685954433,
+            "minimum_circumradius": 34.5871645315389,
+            "maximum_corner": {
+              "distance": 23,
+              "ndc": [
+                -1,
+                -1
+              ],
+              "point": [
+                -23.5684778285239,
+                -5.500000000000002,
+                25.28869605459201
+              ],
+              "eye": [
+                0,
+                13.388808692358017,
+                18.71920450323828
+              ]
+            }
+          }
+        ],
+        "continuous_argument": "At a fixed projection and gaze, each corner-ground intersection is affine in zoom distance, so its radial norm reaches a maximum at a zoom endpoint. The downward-frustum ground intersection is convex; bounding its four corners bounds the full frame. Yaw rotates this footprint without changing radius, and the 96-sided deck inradius provides a conservative bound for every yaw."
+      },
+      "resource_delta": {
+        "geometry": 0,
+        "materials": 0,
+        "textures": 0,
+        "lights": 0,
+        "triangles": 0,
+        "random_calls": 0
+      },
+      "checks": [
+        {
+          "name": "Only the guarded deck radius, texture transform and material cutaway block changes",
+          "passed": true
+        },
+        {
+          "name": "The deck refinement consumes no random values",
+          "passed": true
+        },
+        {
+          "name": "Production camera and zoom code remains byte-identical",
+          "passed": true
+        },
+        {
+          "name": "Floor 0 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 0 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Floor 1 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Deck 1 changes radius only to 35",
+          "passed": true
+        },
+        {
+          "name": "Deck 1 preserves cylinder height, tessellation and triangle count",
+          "passed": true
+        },
+        {
+          "name": "Deck 1 retains original world-space cap texture scale and phase",
+          "passed": true,
+          "details": {
+            "maximum_uv_error": 6.280369834735101e-16,
+            "top_cap_indices": 288
+          }
+        },
+        {
+          "name": "Floor 2 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 2 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Floor 3 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Deck 3 changes radius only to 35",
+          "passed": true
+        },
+        {
+          "name": "Deck 3 preserves cylinder height, tessellation and triangle count",
+          "passed": true
+        },
+        {
+          "name": "Deck 3 retains original world-space cap texture scale and phase",
+          "passed": true,
+          "details": {
+            "maximum_uv_error": 6.280369834735101e-16,
+            "top_cap_indices": 288
+          }
+        },
+        {
+          "name": "Floor 4 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 4 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Floor 5 retains its resource count",
+          "passed": true
+        },
+        {
+          "name": "Unaffected world 5 retains exact radius and texture transform",
+          "passed": true
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: phone portrait",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.378404211892146,
+            "minimum_edge_clearance": 7.602856349780652,
+            "maximum_far_side_projection": -2.0479129890745114
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: tablet portrait",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.671131518453382,
+            "minimum_edge_clearance": 7.3101290432194155,
+            "maximum_far_side_projection": -2.0479129890745154
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: desktop wide",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.422645029977435,
+            "minimum_edge_clearance": 7.558615531695363,
+            "maximum_far_side_projection": -2.2424072685954433
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: landscape short-wide",
+          "passed": true,
+          "details": {
+            "maximum_radius": 28.28583221831311,
+            "minimum_edge_clearance": 6.695428343359687,
+            "maximum_far_side_projection": -2.8813046356147023
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: landscape intermediate",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.198607595147557,
+            "minimum_edge_clearance": 7.782652966525241,
+            "maximum_far_side_projection": -2.200929753871304
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: landscape portrait branch",
+          "passed": true,
+          "details": {
+            "maximum_radius": 26.899171522508897,
+            "minimum_edge_clearance": 8.0820890391639,
+            "maximum_far_side_projection": -1.6428235227021668
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: captured desktop",
+          "passed": true,
+          "details": {
+            "maximum_radius": 27.902008558525665,
+            "minimum_edge_clearance": 7.079252003147133,
+            "maximum_far_side_projection": -2.242407268595443
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: 21:9 desktop",
+          "passed": true,
+          "details": {
+            "maximum_radius": 29.837352815159473,
+            "minimum_edge_clearance": 5.1439077465133245,
+            "maximum_far_side_projection": -2.2424072685954393
+          }
+        },
+        {
+          "name": "Near-down full frame fits deck at both zoom extrema: 32:9 desktop",
+          "passed": true,
+          "details": {
+            "maximum_radius": 34.568646130491715,
+            "minimum_edge_clearance": 0.4126144311810833,
+            "maximum_far_side_projection": -2.2424072685954433
+          }
+        },
+        {
+          "name": "The only change from the rejected full deck is its isolated material hook",
+          "passed": true
+        },
+        {
+          "name": "The material hook creates no texture, geometry, material, light or kept resource",
+          "passed": true
+        },
+        {
+          "name": "Compilation binds the current room plane normal by reference after construction",
+          "passed": true
+        },
+        {
+          "name": "Subsequent camera yaw updates the same uniform without allocation",
+          "passed": true
+        },
+        {
+          "name": "The standard shader retains both original includes and inserts the intended world-position/discard code",
+          "passed": true
+        },
+        {
+          "name": "The dedicated material has its own stable program cache key",
+          "passed": true
+        },
+        {
+          "name": "Previously open far-side seated rays discard the added floor",
+          "passed": true,
+          "details": {
+            "sampled_open_rays_preserved": 1599
+          }
+        },
+        {
+          "name": "Every original disk point is retained regardless of camera yaw",
+          "passed": true
+        }
+      ],
+      "limits": [
+        "The geometric coverage proof is for the near-pole downward gaze in the listed layouts, including 32:9, and the continuous allowed zoom interval. Oblique views may naturally reach the outer deck boundary.",
+        "No unchanged camera CPU suite or browser run was repeated. Shader integration still requires the two actual deck renders.",
+        "This does not accept the rejected e036 Astral/Ocean down captures or substitute for their two new actual cases."
+      ]
+    }
+  },
+  "change": "Preserve the original11.4-radius disk and cover the added floor only on the viewer side of the existing roomCut normal. Bind the existing normal by reference in the isolated deck material shader; camera/view/input functions remain untouched.",
+  "pending": [
+    "Both fresh deck world cases and six actual images.",
+    "Three independently initialized completion scopes for the two timed-out Casino core cases.",
+    "Combined evidence acceptance, authorized publication and exact live-byte verification."
+  ],
+  "retention": "Unchanged non-deck source/captures retain actual provenance. Prior technical passes do not override their visual rejections."
+}

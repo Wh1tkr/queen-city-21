@@ -1,0 +1,119 @@
+name: Camera look evidence
+
+on:
+  push:
+    branches: [codex/camera-001-free-look]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  camera:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[camera-candidate]') || contains(github.event.head_commit.message, '[camera-touch-candidate]') || contains(github.event.head_commit.message, '[camera-deck-candidate]') || contains(github.event.head_commit.message, '[camera-tail-candidate]')
+    name: Camera (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include: >-
+          ${{ fromJSON(contains(github.event.head_commit.message, '[camera-tail-candidate]') &&
+          '[{"case":"casino-phone-hand-tail","world":"casino","profile":"phone","scope":"hand-tail","negative":false},{"case":"casino-tablet-touch-tail","world":"casino","profile":"tablet","scope":"touch-tail","negative":false},{"case":"casino-tablet-hand-tail","world":"casino","profile":"tablet","scope":"hand-tail","negative":false}]' ||
+          contains(github.event.head_commit.message, '[camera-deck-candidate]') &&
+          '[{"case":"abyss-phone","world":"abyss","profile":"phone","scope":"world","negative":false},{"case":"orbital-phone","world":"orbital","profile":"phone","scope":"world","negative":false}]' ||
+          contains(github.event.head_commit.message, '[camera-touch-candidate]') &&
+          '[{"case":"casino-phone","world":"casino","profile":"phone","scope":"core","negative":false},{"case":"casino-tablet","world":"casino","profile":"tablet","scope":"core","negative":false},{"case":"grove-phone","world":"grove","profile":"phone","scope":"world","negative":false},{"case":"abyss-phone","world":"abyss","profile":"phone","scope":"world","negative":false},{"case":"volcanic-phone","world":"volcanic","profile":"phone","scope":"world","negative":false},{"case":"orbital-phone","world":"orbital","profile":"phone","scope":"world","negative":false},{"case":"christmas-phone","world":"christmas","profile":"phone","scope":"world","negative":false}]' ||
+          '[{"case":"casino-phone","world":"casino","profile":"phone","scope":"core","negative":false},{"case":"casino-tablet","world":"casino","profile":"tablet","scope":"core","negative":false},{"case":"casino-desktop","world":"casino","profile":"desktop","scope":"core","negative":false},{"case":"old-phone","world":"casino","profile":"phone","scope":"core","negative":true},{"case":"grove-phone","world":"grove","profile":"phone","scope":"world","negative":false},{"case":"abyss-phone","world":"abyss","profile":"phone","scope":"world","negative":false},{"case":"volcanic-phone","world":"volcanic","profile":"phone","scope":"world","negative":false},{"case":"orbital-phone","world":"orbital","profile":"phone","scope":"world","negative":false},{"case":"christmas-phone","world":"christmas","profile":"phone","scope":"world","negative":false}]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.negative
+        with:
+          ref: 51bc4e348369bb9de01811eaeeaa8775b416665e
+          path: .ci-baselines/camera-look
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Verify trusted input and actual rendered gaze
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_camera_look.py
+          ${{ matrix.negative && '--root .ci-baselines/camera-look --negative-control' || '' }}
+          --profile "${{ matrix.profile }}" --world "${{ matrix.world }}" --scope "${{ matrix.scope }}"
+          --timeout 600 --output "${{ runner.temp }}/camera-${{ matrix.case }}"
+      - name: Save camera source, gestures and image evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-${{ matrix.case }}
+          path: ${{ runner.temp }}/camera-${{ matrix.case }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  touch-probe:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[camera-touch-probe]')
+    name: Native touch compatibility probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+      - name: Compare trusted touch drivers and real Home
+        timeout-minutes: 4
+        run: >-
+          timeout --signal=TERM --kill-after=5s 180s
+          python scripts/check_camera_touch_probe.py
+          --output "${{ runner.temp }}/camera-touch-probe"
+      - name: Save input and source diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-touch-probe
+          path: ${{ runner.temp }}/camera-touch-probe/
+          if-no-files-found: warn
+          retention-days: 7
+
+  input-diagnostic:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[camera-input-diagnostic]')
+    name: Camera input diagnostic (grove-phone)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Record native input and menu activation
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_camera_look.py
+          --profile phone --world grove --scope world --timeout 600
+          --output "${{ runner.temp }}/camera-input-grove-phone"
+      - name: Save input, menu and image diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-input-grove-phone
+          path: ${{ runner.temp }}/camera-input-grove-phone/
+          if-no-files-found: warn
+          retention-days: 7
