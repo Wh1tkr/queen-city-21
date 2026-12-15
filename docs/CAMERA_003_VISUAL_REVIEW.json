@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "feature": "CAMERA-003",
+  "reviewer": "camera_visual_review",
+  "status": "prefix-only; completion evidence pending",
+  "feature_release_accepted": false,
+  "run_id": 49548052525,
+  "candidate_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+  "candidate_build": "99a9d15c0ae2",
+  "candidate_runtime_sha256": "5e8e5415c37e06f141239932c3db214c4b6cbb739d1c37c750ab1a60d7b8d36f",
+  "original_pngs_individually_viewed": 14,
+  "method": "Opened every available original PNG with view_image; independently hashed files and compared report-listed dimensions and SHA256 identities. No test or browser actions were performed by this reviewer.",
+  "raw_results_preserved": "All four raw reports remain passed:false. Visual judgments on available images do not replace or complete their failed/timed-out cases.",
+  "cases": [
+    {
+      "case": "old-phone",
+      "artifact": "16883691417-camera-move-old-phone",
+      "artifact_id": 16883691417,
+      "role": "pinned published negative control",
+      "runtime_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+      "harness_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "build": "Queen City 21 \u00b7 75a86dd0320e",
+      "raw_report_sha256": "3775e3b142fa198e1856acdb6ae237ce75d56a26263b11a45e65df9f1427193b",
+      "raw_report_passed": false,
+      "raw_check_count": 258,
+      "raw_failed_assertions": [
+        "restored visible UI remains reachable"
+      ],
+      "raw_current_step": "activate #sceneBackToPlay",
+      "raw_failure_summary": "Active-hand check incorrectly required hidden betting-only Deal/Clear controls.",
+      "completed_case_accepted": false,
+      "images": [
+        {
+          "case": "old-phone",
+          "filename": "maker-before.png",
+          "sha256": "367fd5e8352289cb1946a22b3135495967a252182fb6490ccbde9b716c2b8bca",
+          "dimensions": {
+            "width": 728,
+            "height": 418
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "Normal Maker canvas: table, sample cards, chips, rug, timber floor, bar and windows are unobstructed. Page UI outside the captured canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "old-phone",
+          "filename": "seated.png",
+          "sha256": "3f935fea7cab92d039138cf85f00ec030adfe34169dfbba8abaaa58f47688592",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "The seated active hand is legible: dealer 9 of diamonds and hole card, player 8 of spades and 8 of hearts with total 16. Menu and the Hit, Stand, Double and Split controls are visible."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "old-phone",
+          "filename": "moved-active-hand.png",
+          "sha256": "3f935fea7cab92d039138cf85f00ec030adfe34169dfbba8abaaa58f47688592",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-expected-no-movement-prefix",
+          "observations": [
+            "Byte-identical to seated.png. The old runtime has not moved the view, as expected for this negative-control prefix. This does not satisfy the candidate movement contract or complete the control case."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "old-phone",
+          "filename": "failure.png",
+          "sha256": "3f935fea7cab92d039138cf85f00ec030adfe34169dfbba8abaaa58f47688592",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": false,
+          "report_identity_matches": null,
+          "visual_verdict": "accept-visible-composition-only",
+          "observations": [
+            "Byte-identical to seated.png and moved-active-hand.png. The active hand and action controls remain visible. Deal/Clear are correctly absent during the player phase; the raw test failure remains unchanged."
+          ]
+        }
+      ],
+      "byte_identical_images": [
+        "seated.png",
+        "moved-active-hand.png",
+        "failure.png"
+      ]
+    },
+    {
+      "case": "phone",
+      "artifact": "16885665195-camera-move-phone",
+      "artifact_id": 16885665195,
+      "role": "candidate",
+      "runtime_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "harness_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "2301f71617acf7fec43068c728d9a6cda26c75c9870355661f9220f968cb1fc9",
+      "raw_report_passed": false,
+      "raw_check_count": 266,
+      "raw_failed_assertions": [],
+      "raw_current_step": "capture full visible viewport maximum-closeup",
+      "raw_failure_summary": "Whole-case 600-second bound exceeded during maximum-closeup capture.",
+      "completed_case_accepted": false,
+      "images": [
+        {
+          "case": "phone",
+          "filename": "maker-before.png",
+          "sha256": "367fd5e8352289cb1946a22b3135495967a252182fb6490ccbde9b716c2b8bca",
+          "dimensions": {
+            "width": 728,
+            "height": 418
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "Normal Maker canvas: table, sample cards, chips, rug, timber floor, bar and windows are unobstructed. Page UI outside the captured canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "phone",
+          "filename": "seated.png",
+          "sha256": "b2b2fd90b780f5a95b419dc64d758cfda9bb9b470c2b7c92dd508df61d1423c6",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "The seated active hand is legible: dealer 9 of diamonds and hole card, player 8 of spades and 8 of hearts with total 16. Menu and the Hit, Stand, Double and Split controls are visible."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "phone",
+          "filename": "moved-active-hand.png",
+          "sha256": "af552d69a8298e1f98f1a9c0f3d1ddd70731110644731bc8285c392416f7ac0d",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-active-hand-composition",
+          "observations": [
+            "The steeper moved view makes the central cards and totals larger while retaining Menu and all four native action controls.",
+            "Outer Lucky Lucky and TriLux labels and portions of the $1/$1K stacks are cropped. The main wager and middle denominations remain visible. Acceptance is for active-hand use, not visibility of every betting control."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ]
+    },
+    {
+      "case": "rotated-tablet",
+      "artifact": "16883836735-camera-move-rotated-tablet",
+      "artifact_id": 16883836735,
+      "role": "candidate",
+      "runtime_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "harness_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "7d4b8851098b621c6e16af04ad67c8a4e875d9da913ae2ac28f5892beff99f53",
+      "raw_report_passed": false,
+      "raw_check_count": 171,
+      "raw_failed_assertions": [],
+      "raw_current_step": "capture full visible viewport moved-active-hand",
+      "raw_failure_summary": "Whole-case 600-second bound exceeded during moved-active-hand capture.",
+      "completed_case_accepted": false,
+      "images": [
+        {
+          "case": "rotated-tablet",
+          "filename": "maker-before.png",
+          "sha256": "39222626a7643f70d6ae49d7b43f8caa94403812b2fc1ac3cee7c06141af3431",
+          "dimensions": {
+            "width": 1002,
+            "height": 726
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "Normal Maker canvas: table, sample cards, chips, rug, timber floor, bar and windows are unobstructed. Page UI outside the captured canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "rotated-tablet",
+          "filename": "seated.png",
+          "sha256": "aa96ede82cb0185b7d897f9bebe0573c1721ac6c4db129135d0d8ee50799e2e5",
+          "dimensions": {
+            "width": 768,
+            "height": 1024
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "The rotated seated view contains both hands, all six wallet denominations, Menu, bankroll, hand-signal instructions and Hint. Cards and totals are legible. This is a baseline view."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        }
+      ]
+    },
+    {
+      "case": "desktop",
+      "artifact": "16884381252-camera-move-desktop",
+      "artifact_id": 16884381252,
+      "role": "candidate",
+      "runtime_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "harness_commit": "f6facc27a7a222c3a4516823f0db2cada0a91ccd",
+      "build": "Queen City 21 \u00b7 99a9d15c0ae2",
+      "raw_report_sha256": "6b9ffcbe156203d0539d5c9f40f5ec4258d76e782a0320afcfaca1a650c65064",
+      "raw_report_passed": false,
+      "raw_check_count": 268,
+      "raw_failed_assertions": [
+        "actual card patches retain lit visible face detail"
+      ],
+      "raw_current_step": "capture full visible viewport maximum-closeup",
+      "raw_failure_summary": "A fixed 20-pixel card-center patch had low standard deviation; the original close-up visibly contains legible ranks and pips.",
+      "completed_case_accepted": false,
+      "images": [
+        {
+          "case": "desktop",
+          "filename": "maker-before.png",
+          "sha256": "9ceb3c2cc5a8985971acd6babb6db4f25995f24903932774d92c8ac4cba12cc4",
+          "dimensions": {
+            "width": 657,
+            "height": 389
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "Normal Maker canvas: table, sample cards, chips, rug, timber floor, bar and windows are unobstructed. Page UI outside the captured canvas is not assessed."
+          ],
+          "capture_kind": "WebGL canvas during render; page UI is excluded"
+        },
+        {
+          "case": "desktop",
+          "filename": "seated.png",
+          "sha256": "4f9cd4fc6efdebdb4daafd4c71ad1323faef2e46fda977a8e673f6780bc347a2",
+          "dimensions": {
+            "width": 1366,
+            "height": 768
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-composition",
+          "observations": [
+            "The seated active hand is legible: dealer 9 of diamonds and hole card, player 8 of spades and 8 of hearts with total 16. Menu and the Hit, Stand, Double and Split controls are visible."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "desktop",
+          "filename": "moved-active-hand.png",
+          "sha256": "91a7ad971c9dca3736e3b0f9f75f1017599ae6483f65a9e442e20a8b4c0b4446",
+          "dimensions": {
+            "width": 1366,
+            "height": 768
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-active-hand-composition",
+          "observations": [
+            "The moved view is closer and steeper. Both hands are larger and legible; all six chip stacks, side bets, Menu and all four native actions remain visible."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "desktop",
+          "filename": "maximum-closeup.png",
+          "sha256": "a438857b608a26524ca4fedf8eaffc4aa59cb4bfa577ec6109392b08ae94c93a",
+          "dimensions": {
+            "width": 1366,
+            "height": 768
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": true,
+          "report_identity_matches": true,
+          "visual_verdict": "accept-deliberate-closeup",
+          "observations": [
+            "Dealer and player ranks, pips and totals are clearly legible. Menu and native action controls remain visible. Outer betting areas crop at this deliberate extreme.",
+            "The low-variance center-patch assertion does not correspond to a visible card-rendering defect; blank card stock is present between printed pips."
+          ],
+          "capture_kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+        },
+        {
+          "case": "desktop",
+          "filename": "failure.png",
+          "sha256": "a438857b608a26524ca4fedf8eaffc4aa59cb4bfa577ec6109392b08ae94c93a",
+          "dimensions": {
+            "width": 1366,
+            "height": 768
+          },
+          "original_opened_with_view_image": true,
+          "listed_in_raw_report": false,
+          "report_identity_matches": null,
+          "visual_verdict": "accept-visible-composition-only",
+          "observations": [
+            "Byte-identical to maximum-closeup.png, with the same legible cards, Menu and action controls. No rendering error is visible. The raw test failure remains unchanged."
+          ]
+        }
+      ],
+      "byte_identical_images": [
+        "maximum-closeup.png",
+        "failure.png"
+      ]
+    }
+  ],
+  "limitations": [
+    "Only the exact original PNGs enumerated here have visual verdicts. No missing or future capture is assigned a verdict.",
+    "The sampled phone moved view is accepted for active-hand play despite cropped outer betting controls; the desktop maximum-closeup is judged as an intentional extreme.",
+    "The desktop patch-detail assertion is retained as a raw failure even though its captured cards are visibly legible.",
+    "Native gameplay completion, Reset/Maker return and recovery acceptance remain outside this partial visual record until completed evidence is reviewed."
+  ]
+}
