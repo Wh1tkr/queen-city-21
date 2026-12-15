@@ -1,0 +1,54 @@
+name: Mounted chip option evidence
+
+on:
+  push:
+    branches: [codex/chip-options]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  options:
+    name: Options (${{ matrix.view }} / ${{ matrix.profile }} / ${{ matrix.label }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      # A deliberate follow-up can retain already accepted matching-runtime 3D
+      # evidence. Normal pushes and every manual dispatch still run all four.
+      matrix:
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[options-remaining]') && '[{"view":"classic","profile":"phone","label":"candidate","negative":false},{"view":"cinematic","profile":"desktop","label":"old-renderer-negative-control","negative":true}]' || '[{"view":"classic","profile":"phone","label":"candidate","negative":false},{"view":"cinematic","profile":"phone","label":"candidate","negative":false},{"view":"cinematic","profile":"desktop","label":"candidate","negative":false},{"view":"cinematic","profile":"desktop","label":"old-renderer-negative-control","negative":true}]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.negative
+        with:
+          ref: 6281f23391c678c6bc7a7452dbd90ef7201c7391
+          path: .ci-baselines/chip-options
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Compare native option changes in the mounted scene
+        timeout-minutes: 11
+        run: >-
+          timeout --signal=TERM --kill-after=10s 630s
+          python scripts/check_chip_options.py
+          --view ${{ matrix.view }}
+          --profile ${{ matrix.profile }}
+          ${{ matrix.negative && '--root .ci-baselines/chip-options --negative-control' || '' }}
+          --timeout 600
+          --output "${{ runner.temp }}/chip-options-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.label }}"
+      - name: Save visible changes and progress
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chip-options-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.label }}
+          path: ${{ runner.temp }}/chip-options-${{ matrix.view }}-${{ matrix.profile }}-${{ matrix.label }}/
+          if-no-files-found: warn
+          retention-days: 7

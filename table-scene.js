@@ -15,7 +15,7 @@
   let key, rim, glow, hemisphere, fill, stitchLines, frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
   let casinoRoom, casinoReflection, casinoProbeDirty = false;
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
-  let shoePile, shoeLip, discardPile, discardTop, rolls = [], looseStacks = [];
+  let shoePile, shoeLip, discardPile, discardTop, equipmentMats, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
   let hidden = false, epoch = 0, lastBack='', backLoad=0, backTexture=null;
   const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
@@ -203,12 +203,34 @@
     const m=mesh(new THREE.PlaneGeometry(w*1.34,h*1.34),keep(new THREE.MeshBasicMaterial({map:texture(c),transparent:true,opacity,depthWrite:false})),parent);
     m.rotation.x=-Math.PI/2;m.position.set(x,.058,z);
   }
+  function finishEquipment(L){
+    if(!equipmentMats)return;
+    const finishes={
+      brass:{body:'#705333',trim:'#d3ad69',base:'#594226',glass:'#d6c89f',roughness:.34,metalness:.76,clearcoat:.45,glassRoughness:.12,opacity:.32},
+      chrome:{body:'#82939f',trim:'#d9e4eb',base:'#566773',glass:'#bed6de',roughness:.24,metalness:.88,clearcoat:.35,glassRoughness:.08,opacity:.30},
+      smoke:{body:'#202a33',trim:'#647684',base:'#172029',glass:'#7a909c',roughness:.42,metalness:.68,clearcoat:.30,glassRoughness:.18,opacity:.42}
+    };
+    const finish=finishes[L.equipment],{body,trim,base,glass}=equipmentMats;
+    // Original follows the current table colors and world roughness, just as
+    // the formerly shared materials did. Other finishes stay on equipment.
+    trim.copy(trimMat);base.copy(woodMat);
+    body.color.set(finish?.body||'#0c1116');
+    body.roughness=finish?.roughness??.26;body.metalness=finish?.metalness??.22;
+    body.clearcoat=finish?.clearcoat??1;body.clearcoatRoughness=finish ? .18 : .14;
+    glass.color.set(finish?.glass||'#a4ced2');
+    glass.roughness=finish?.glassRoughness??.1;glass.opacity=finish?.opacity??.34;
+    if(finish){
+      trim.color.set(finish.trim);trim.roughness=Math.max(.18,finish.roughness-.06);trim.metalness=finish.metalness;
+      base.map=null;base.color.set(finish.base);base.roughness=finish.roughness+.08;base.metalness=finish.metalness;
+    }
+    for(const mat of [body,trim,base,glass])mat.needsUpdate=true;
+  }
   function makeEquipment(){
     const lacquer=keep(new THREE.MeshPhysicalMaterial({color:'#0c1116',clearcoat:1,clearcoatRoughness:.14,metalness:.22,roughness:.26}));
     const well=material({color:'#0d0c0b',roughness:.84});
-    const brass=trimMat,tray=new THREE.Group();table.add(tray);tray.position.set(0,0,-4.36);tray.scale.set(.86,.86,.89);
+    const brass=keep(trimMat.clone()),base=keep(woodMat.clone()),tray=new THREE.Group();table.add(tray);tray.position.set(0,0,-4.36);tray.scale.set(.86,.86,.89);
     pool(4.22,1.7,.03,.08,tray);
-    box(4.12,.15,1.61,woodMat,tray,[0,.135,0]);
+    box(4.12,.15,1.61,base,tray,[0,.135,0]);
     box(4.13,.032,1.62,brass,tray,[0,.219,0]);
     box(4.06,.1,1.55,lacquer,tray,[0,.28,0]);
     box(3.94,.04,1.39,well,tray,[0,.331,0]);
@@ -249,6 +271,7 @@
     pool(1.34,1.71,0,.08,disc);
     box(1.26,.14,1.65,lacquer,disc,[0,.134,0]);box(1.25,.03,1.64,brass,disc,[0,.21,0]);box(1.21,.06,1.59,well,disc,[0,.255,0]);
     const glass=keep(new THREE.MeshPhysicalMaterial({color:'#a4ced2',roughness:.1,metalness:.32,transparent:true,opacity:.34,depthWrite:false,clearcoat:1}));
+    equipmentMats={body:lacquer,trim:brass,base,glass};
     for(const side of [-1,1]){
       box(.065,.72,1.53,glass,disc,[side*.575,.65,0]);
       box(.025,.021,1.54,brass,disc,[side*.575,1.015,0]);
@@ -1872,6 +1895,7 @@
     const nextWorld=Math.max(0,worlds.indexOf(L.world));
     if(worldIndex!==nextWorld){buildWorld(nextWorld);shadowDirty=true}
     else if(lookChanged)worldLighting(nextWorld);
+    if(lookChanged)finishEquipment(L);
     const stamp=brand.material.map,ctx=stamp.image.getContext('2d');
     if(stamp.userData.name!==state.name||!stamp.userData.painted){
       ctx.clearRect(0,0,1024,256);ctx.fillStyle='#f8d79b';ctx.textAlign='center';ctx.font='bold 96px Georgia,serif';
@@ -1948,7 +1972,7 @@
   }
   function destroy(){
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();exploring=false;yaw=0;pitch=.62;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
-    samples=null;previewDrag=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
+    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,zoomBy,get exploring(){return exploring},

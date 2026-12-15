@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-14T23:46:52Z (UTC)\
+**Status snapshot:** 2026-12-15T00:41:28Z (UTC)\
 **Current public release:** CHIP-001 — published and verified, build `ccbafdba2b1a`\
-**Active feature:** none; CHIP-001 release complete\
-**Completed owner:** ChatGPT\
+**Active feature:** CHIP-002 — accepted; publishing the verified equipment correction\
+**Current owner:** ChatGPT on `codex/chip-options`\
 **Review:** [merged PR #34](https://github.com/Wh1tkr/queen-city-21/pull/34)\
 **Accepted runtime:** `8620ce5dd5e628c1303c4d3d233f0787ad8b8678`\
 **Main merge:** `2c30a2f4a50e6cff54642ed144d9057e5d4b313c`\
@@ -13,6 +13,20 @@
 **Pre-publication acceptance:** [CHIP_ACCEPTANCE.json](docs/CHIP_ACCEPTANCE.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, the release branch and the observed public build are separate states.
+
+## Active release: CHIP-002 — accepted, publication pending
+
+Claimed 2026-12-15T00:17:42Z on `codex/chip-options`. The owner supplied a Maker screenshot showing Neon circuit, Wide inlays and Original equipment and asked whether those controls changed anything. Existing correction/publication and browser-before-publication authorization applies. Source runtime is frozen at `c35c9f72b95d49e0ede749d894fbb11afbb59e12`, build **`bf0225ef1ec0`**; the final focused harness is `fcc0c6f29b7faec569b396dc5ee79a501e026b9b`.
+
+The confirmed defect was that the 3D renderer never read `look.equipment`. Dedicated equipment body/trim/base/glass materials now apply Original, Warm brass, Silver chrome and Smoked steel. Original restores the current table's colors, wood map and world lighting properties; the new materials reuse existing cleanup ownership. Geometry, chip artwork/materials, rules and accounting are unchanged. Collection and edge were already connected; actual same-session browser images now verify their visible changes and restoration.
+
+**Accepted evidence:** the selected four complete cases contain **689 passing assertions** (588 candidate plus 101 expected-negative), **36 actual UI PNGs** and one fixed source-support mask, with all image/source/harness hashes verified. Actual-3D desktop and phone pass in [run 49429781749](https://github.com/Wh1tkr/queen-city-21/actions/runs/49429781749); Original 2D phone and the pinned old-renderer negative control pass in [run 49430791033](https://github.com/Wh1tkr/queen-city-21/actions/runs/49430791033). Independent reviewers opened all 36 UI images and the mask. All four finishes visibly differ on desktop; phone confirms Original/Chrome/Original. Returning to Original exactly restores the captured appearance; equipment changes leave chip pixels exact. Wallet/existing-wager artwork updates when Maker closes, while saved bankroll, wager, wallet, shoe, rules, history and other-view appearance remain unchanged. No recorded application, request, geometry or WebGL errors occur.
+
+The old renderer saves Chrome and advances its native scene but produces exactly zero shoe/discard pixel changes. This valid negative control proves the check detects the original no-op. Its Original Maker images are also byte-identical to the corrected renderer's Original images. Direct equipment pixel comparisons cover shoe/discard; tray evidence is visual and supplementary.
+
+**Recorded methodology and limits:** the two earlier failed attempts remain failures. The combined acceptance selects only completed cases at matching runtime hashes; it does not relabel the prior four-job run as green. The harness explicitly checks the existing first-Maker empty appearance-library initialization, then retains complete state. The 2D acrylic discard uses fixed source-alpha/observed-transform frame support because its clear interior diluted a whole-box metric; original unmasked metrics and unchanged thresholds remain recorded. Its Chrome response is subtle (109 supported pixels, two changing by at least eight levels). Images are unmodified compositor-region captures in software-rendered browser viewports, not complete viewport or physical-device performance certification. Prior broad CI/native limitations remain in CHIP_ACCEPTANCE.json and are not re-certified here.
+
+[CHIP_OPTIONS_ACCEPTANCE.json](docs/CHIP_OPTIONS_ACCEPTANCE.json) records exact sources, cases, artifacts, pixels, state and review provenance. Publication now proceeds with only `index.html` and `table-scene.js` plus dated status/log updates. The existing 195-file production tree will retain the other 191 blobs/modes, with no additions/deletions. Fresh main is `68c09f84514c3ba948fa945bb697416bc81118a6`; production is still `6281f23391c678c6bc7a7452dbd90ef7201c7391` / `ccbafdba2b1a` at this acceptance checkpoint. Merge, Pages deployment and live-byte/browser verification are the next steps. The documentation-only acceptance commit and subsequent merge reuse the completed exact-runtime evidence rather than restarting unrelated broad matrices; no required protection gate is waived.
 
 ## CHIP-001 complete — redesigned chips are live
 
