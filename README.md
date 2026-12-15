@@ -53,7 +53,7 @@ The bundled Three.js renderer models the table, dealer equipment, cards and chip
 
 The game owns cards, wagers, controls and accessible labels. The renderer follows inventory and animations without dealing cards or changing bankrolls. It redraws when the scene changes, pauses when hidden, and falls back to a lightweight table if WebGL is unavailable. **2D Table** restores the original overhead view and releases the 3D renderer.
 
-The 3D header shows **Menu** and a compact status with the current wager and turn. Tap the status for table details. To bet, tap **Main** or an available side bet printed on the felt, then tap a chip stack near your seat. You can also drag a chip directly onto a betting area. **Menu → Rules** lists the side bets and payouts. Keyboard players can focus a side bet and press **I** to open its paytable. Your remaining stacks stay on the felt during play and dim until betting reopens.
+The 3D header shows **Menu** and a compact status with the current wager and turn. Tap the status for table details. To bet, tap **Main** or an available side bet printed on the felt, then tap a chip stack near your seat. You can also drag a chip directly onto a betting area. **Menu → Rules** lists the side bets and payouts. Keyboard players can focus a side bet and press **I** to open its paytable. All six chip denominations stay on the felt during play and dim until betting reopens, including denominations the dealer can make change for.
 
 A result appears briefly at settlement and clears before betting reopens. **Hand history** keeps the details available. With **Leave the cards out until I tap** enabled in solo play, the cards stay in place after the result disappears. Select **Next hand** or tap the table to continue.
 
