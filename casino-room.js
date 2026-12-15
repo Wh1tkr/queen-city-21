@@ -39,7 +39,7 @@
         metalness:.02, clearcoat:.9, clearcoatRoughness:.18})),
       bottleSmoke: keep(new THREE.MeshPhysicalMaterial({color:'#3c4a46', roughness:.2,
         metalness:.02, clearcoat:.85, clearcoatRoughness:.14})),
-      sky: keep(new THREE.MeshBasicMaterial({color:'#101c2a', side:THREE.BackSide})),
+      sky: materials.sky || keep(new THREE.MeshBasicMaterial({color:'#101c2a', side:THREE.BackSide})),
       skyline: keep(new THREE.MeshStandardMaterial({color:'#101b27', roughness:.97})),
       skylineFar: keep(new THREE.MeshStandardMaterial({color:'#1a2736', roughness:1})),
       windowWarm: keep(new THREE.MeshBasicMaterial({color:'#8a7654', toneMapped:true})),
@@ -50,6 +50,8 @@
     // Cylindrical joinery uses its own axial UV finish. Applying the flat
     // panels' world projection across a flute can create visible striping.
     finish.walnutFluted=materials.walnutFluted||finish.walnut;
+    finish.walnutVertical=materials.walnutVertical||finish.walnut;
+    finish.slab=materials.slab||finish.stone;
 
     function geometry(key, make) {
       if (!geometries.has(key)) geometries.set(key, keep(make()));
@@ -117,11 +119,33 @@
     function contact(x,z,width,depth,yaw=0) {
       contacts.push({x,z,width,depth,yaw});
     }
+    // Fixed diffuse spill and crevice shading belong to the stationary room.
+    // Shared stamps supply the soft transitions without more dynamic lights,
+    // shadow maps or per-frame work. Their extents stay on solid joinery.
+    const stampGeometry=geometry('wall-stamp',()=>new THREE.PlaneGeometry(1,1));
+    function stampMaterial(color,opacity,glow=false){
+      const w=32,h=64,pixels=new Uint8Array(w*h*4);
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const nx=(x+.5)*2/w-1,ny=(y+.5)*2/h-1;
+        const falloff=Math.pow(Math.max(0,1-nx*nx),glow?1.5:.25)*Math.pow(Math.max(0,1-ny*ny),glow?2:1.2);
+        const i=(y*w+x)*4;pixels[i]=pixels[i+1]=pixels[i+2]=255;pixels[i+3]=Math.round(falloff*255);
+      }
+      const map=keep(new THREE.DataTexture(pixels,w,h,THREE.RGBAFormat));
+      map.magFilter=map.minFilter=THREE.LinearFilter;map.needsUpdate=true;
+      return keep(new THREE.MeshBasicMaterial({map,color,opacity,transparent:true,depthWrite:false,
+        toneMapped:false,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending}));
+    }
+    finish.wallGlow=stampMaterial('#ffd5a3',.16,true);
+    finish.crevice=stampMaterial('#080604',.38);
 
     // Quiet exterior depth seen only through the glazed bays. The skyline is
     // layered outside the actual room; it never follows the play camera.
     const sky = new THREE.Mesh(geometry('night-sky',()=>new THREE.CylinderGeometry(42,42,55,64,1,true)),finish.sky);
     sky.position.y=9;sky.name='casino-night';group.add(sky);
+    // A supplied panorama replaces the distant box city. Still consume its
+    // seeded samples so selecting a different exterior never rearranges the
+    // furnishings. The renderer owns asynchronous loading and map lifetime.
+    const exterior=materials.sky?()=>{}:add;
     for(let side=0;side<4;side++) {
       const a=side*Math.PI*.5;
       for(let i=0;i<18;i++) {
@@ -129,14 +153,14 @@
         const width=1.6+random()*2.4, height=4+random()*12, depth=2+random()*2;
         const localZ=-29-(far?8:0)-random()*2;
         const place=(x,y,z)=>[x*Math.cos(a)+z*Math.sin(a),y,z*Math.cos(a)-x*Math.sin(a)];
-        add(unitBox,far?'skylineFar':'skyline',place(localX,floorY+height*.5,localZ),[0,a,0],[width,height,depth]);
+        exterior(unitBox,far?'skylineFar':'skyline',place(localX,floorY+height*.5,localZ),[0,a,0],[width,height,depth]);
         // A recessed rooftop and narrow frames keep distant silhouettes from
         // being a ring of identical glowing blocks.
-        if(i%4===0)add(unitBox,'skyline',place(localX,floorY+height+.35,localZ),[0,a,0],[width*.57,.7,depth*.63]);
+        if(i%4===0)exterior(unitBox,'skyline',place(localX,floorY+height+.35,localZ),[0,a,0],[width*.57,.7,depth*.63]);
         const rows=Math.floor(height/.72),cols=width>2.6?4:3;
         for(let row=0;row<rows;row++)for(let col=0;col<cols;col++) {
           if(random()<.68)continue;
-          add(unitBox,(row+i)%4?'windowWarm':'windowCool',
+          exterior(unitBox,(row+i)%4?'windowWarm':'windowCool',
             place(localX+(col-(cols-1)*.5)*width/(cols+1),floorY+.45+row*.72,localZ+depth*.5+.012),
             [0,a,0],[width/(cols+1)*.37,.21,.018]);
         }
@@ -165,7 +189,7 @@
         // Wainscot is built as a recessed panel inside four distinct rails.
         panel(side,x,floorY+1.76,.23,7.7,1.77,.08,'recess');
         panel(side,x,floorY+1.76,.31,7.34,1.43,.12,'walnut');
-        for(const dx of [-3.77,3.77])panel(side,x+dx,floorY+1.76,.39,.09,1.63,.08,'walnut');
+        for(const dx of [-3.77,3.77])panel(side,x+dx,floorY+1.76,.39,.09,1.63,.08,'walnutVertical');
         for(const y of [floorY+.98,floorY+2.53])panel(side,x,y,.39,7.6,.085,.08,'walnut');
         if(!backBar) {
           // Reveals frame a real opening; no opaque backing hides the city.
@@ -187,7 +211,7 @@
       for(let bay=0;bay<6;bay++) {
         const x=-21+bay*8.4;
         panel(side,x,3.38,.45,.94,17.13,.91,'stone');
-        panel(side,x,3.38,1.01,.72,16.87,.14,'walnut');
+        panel(side,x,3.38,1.01,.72,16.87,.14,'walnutVertical');
         // The flute rhythm catches changing light without a fake grain shader.
         for(let flute=-2;flute<=2;flute++) {
           const [px,py,pz]=atWall(side,x+flute*.127,3.37,1.115);
@@ -208,6 +232,7 @@
         }
         lightAnchors.push({kind:'sconce',position:atWall(side,x,3.05,1.95),
           color:'#ffdab0',intensity:10,distance:10});
+        add(stampGeometry,'wallGlow',atWall(side,x,3.30,1.084),[0,a,0],[.70,5.2,1]);
       }
     }
 
@@ -215,7 +240,7 @@
     // and reflected recesses share an architectural rhythm with the room.
     box(16.6,12.9,.55,'walnut',0,.88,-20.35,0,false,.09);
     box(16.12,12.35,.18,'recess',0,1.0,-19.99);
-    for(const x of [-8.22,8.22])box(.43,13.27,.96,'walnut',x,.99,-20.0);
+    for(const x of [-8.22,8.22])box(.43,13.27,.96,'walnutVertical',x,.99,-20.0);
     const shelfLevels=[.54,2.58,4.62];
     const bottleGeo=profile('bottle',[[0,0],[.143,0],[.161,.055],[.161,.59],[.151,.69],[.088,.79],[.067,.84],[.067,1.10],[.081,1.12],[.081,1.16],[0,1.16]],12);
     const decanterGeo=profile('decanter',[[0,0],[.19,0],[.22,.06],[.22,.47],[.19,.61],[.082,.72],[.075,.93],[.09,.96],[0,.96]],12);
@@ -224,7 +249,7 @@
       const x=bay*3.17;
       box(2.87,8.5,.06,'mirror',x,2.94,-19.85,0,false,.006);
       for(const dx of [-1.52,1.52]) {
-        box(.145,9.0,.48,'walnut',x+dx,2.99,-19.67);
+        box(.145,9.0,.48,'walnutVertical',x+dx,2.99,-19.67);
         box(.032,8.77,.025,'brass',x+dx,2.99,-19.41,0,false,.004);
       }
       for(let row=0;row<shelfLevels.length;row++) {
@@ -232,6 +257,7 @@
         box(3.04,.15,1.22,'walnut',x,y,-19.26,0,true,.025);
         box(2.98,.04,.055,'brass',x,y-.08,-18.65,0,false,.006);
         box(2.89,.04,.09,'cove',x,y+.095,-19.68,0,false,.006);
+        add(stampGeometry,'crevice',[x,y-.18,-19.813],[0,0,0],[2.85,.28,1]);
         for(let k=0;k<7;k++) {
           const px=x+(k-3)*.386+(random()-.5)*.055;
           const h=.77+random()*.37, bulky=(k+row+bay+6)%5===0;
@@ -267,7 +293,7 @@
     // continuous fluted front. The bar's proportions follow the table scale.
     box(15.85,6.05,1.73,'walnut',0,floorY+3.13,-16.59,0,true,.08);
     box(15.50,.31,1.81,'dark',0,floorY+.2,-16.59);
-    box(16.15,.24,2.36,'stone',0,1.02,-16.41,0,true,.07);
+    box(16.15,.24,2.36,'slab',0,1.02,-16.41,0,true,.07);
     box(15.91,.085,2.13,'brass',0,.83,-16.42,0,false,.02);
     box(15.57,.045,.09,'cove',0,.745,-15.45,0,false,.008);
     for(const x of [-5.25,0,5.25]) {
@@ -275,6 +301,7 @@
       contact(x,-20.14,7.1,2.3);
     }
     for(let flute=-28;flute<=28;flute++)rod(.072,5.62,'walnutFluted',flute*.268,floorY+3.24,-15.66);
+    add(stampGeometry,'crevice',[0,.47,-15.578],[0,0,0],[15.45,.42,1]);
     for(const x of [-7.82,7.82])box(.35,6.08,1.91,'stone',x,floorY+3.18,-16.51,0,true,.075);
     rod(.045,14.9,'brass',0,floorY+.84,-14.95,[0,0,Math.PI/2]);
     for(const x of [-6.8,-3.4,0,3.4,6.8]) {
@@ -318,16 +345,45 @@
     }
 
     // Two conversational seating areas frame the table without entering its
-    // footprint. Curved tub backs and piping replace stacked box furniture.
+    // footprint. The padded backs rise smoothly from the arms instead of
+    // extruding one flat-topped profile around the whole chair.
+    const chairArcStart=-.22,chairArcEnd=Math.PI+.22;
+    const chairBackHeight=a=>1.68+1.06*(.5+.5*Math.cos((a-Math.PI/2)/(Math.PI/2+.22)*Math.PI));
     const chairShell=geometry('chair-shell',()=>{
-      const s=new THREE.Shape();s.absarc(0,0,1.78,-.22,Math.PI+.22,false);
-      s.absarc(0,0,1.44,Math.PI+.22,-.22,true);s.closePath();
-      const g=new THREE.ExtrudeGeometry(s,{depth:2.77,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:3,curveSegments:18,steps:1});
-      g.rotateX(-Math.PI/2);return g;
+      const profile=[[-.70,.012],[-1,.065],[-1,.89],[-.65,.972],[0,1],
+        [.65,.972],[1,.89],[1,.065],[.70,.012],[0,0]],segments=40;
+      const positions=[],uvs=[],indices=[],n=profile.length;
+      for(let i=0;i<=segments;i++){
+        const a=chairArcStart+(chairArcEnd-chairArcStart)*i/segments,h=chairBackHeight(a);
+        for(const [radial,level] of profile){
+          const r=1.61+radial*.17;
+          positions.push(Math.cos(a)*r,h*level,-Math.sin(a)*r);
+          uvs.push(i/segments,level);
+        }
+      }
+      for(let i=0;i<segments;i++)for(let j=0;j<n;j++){
+        const a=i*n+j,b=(i+1)*n+j,c=i*n+(j+1)%n,d=(i+1)*n+(j+1)%n;
+        indices.push(a,c,b,c,d,b);
+      }
+      for(const end of [0,segments]){
+        const a=end?chairArcEnd:chairArcStart,center=positions.length/3;
+        positions.push(Math.cos(a)*1.61,chairBackHeight(a)*.5,-Math.sin(a)*1.61);uvs.push(end/segments,.5);
+        for(let j=0;j<n;j++){
+          const first=end*n+j,next=end*n+(j+1)%n;
+          if(end)indices.push(center,first,next);else indices.push(center,next,first);
+        }
+      }
+      const g=new THREE.BufferGeometry();
+      g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+      g.setIndex(indices);g.computeVertexNormals();return g;
     });
     const chairPiping=geometry('chair-piping',()=>{
-      const p=[];for(let i=0;i<=38;i++){const a=-.19+i/38*(Math.PI+.38);p.push(new THREE.Vector3(Math.cos(a)*1.71,2.77,-Math.sin(a)*1.71));}
-      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),48,.017,5,false);
+      const p=[];for(let i=0;i<=40;i++){
+        const a=chairArcStart+i/40*(chairArcEnd-chairArcStart);
+        p.push(new THREE.Vector3(Math.cos(a)*1.635,chairBackHeight(a)-.018,-Math.sin(a)*1.635));
+      }
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),40,.017,5,false);
     });
     const coffeeBase=profile('coffee-base',[[0,0],[.72,0],[.83,.055],[.76,.15],[.32,.27],[.19,.47],[.14,2.52],[.45,2.65],[0,2.65]],32);
     function chair(x,z,yaw) {
@@ -339,7 +395,7 @@
       add(roundedBox(2.61,.2,2.64,.08),'walnut',local(0,floorY+1.99,-.05),[0,yaw,0],[1,1,1],true);
       for(const dx of [-1.08,1.08])for(const dz of [-.97,.97]) {
         const p=local(dx,floorY+1.05,dz);
-        rod(.105,2.03,'walnut',...p,[0,yaw,dx*.025],true);
+        rod(.105,2.03,'walnutFluted',...p,[0,yaw,dx*.025],true);
         rod(.108,.21,'brass',...local(dx,floorY+.13,dz));
         const foot=local(dx,0,dz);contact(foot[0],foot[2],.52,.52);
       }
@@ -351,7 +407,7 @@
       chair(x,z+3.7,Math.PI+sign*.16);
       add(coffeeBase,'brass',[x,floorY,z],[0,0,0],[1,1,1],true);
       contact(x,z,2.65,2.35);
-      rod(1.47,.19,'stone',x,floorY+2.78,z,[0,0,0],true);
+      rod(1.47,.19,'slab',x,floorY+2.78,z,[0,0,0],true);
       ring(1.43,.022,'brass',x,floorY+2.70,z);
       // A single ceramic vessel supplies a scale cue, without clutter.
       const vase=profile('vase',[[0,0],[.2,0],[.25,.09],[.29,.32],[.19,.6],[.14,.69],[.17,.72]],24);

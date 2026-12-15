@@ -1,9 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T01:31:32Z (UTC)\
+**Status snapshot:** 2026-12-15T02:33:02Z (UTC)\
 **Current public release:** CHIP-003 — published and verified, build `a95553da47dd`\
-**Active feature:** none — wallet chip visibility correction complete\
-**Current owner:** ChatGPT, completed handoff\
+**Active feature:** WORLD-002 — believable 3D environments, Casino reference first\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/world-002-realism`\
 **Review:** [merged PR #36](https://github.com/Wh1tkr/queen-city-21/pull/36)\
 **Accepted runtime:** `f609d6f1971673182fcc425c5818ccf7a4881b5c`\
 **Main merge:** `c7130ae2edff0fdfa6de745a07313b5e3d701f92`\
@@ -13,6 +14,22 @@
 **Acceptance:** [WALLET_VISIBILITY_ACCEPTANCE.json](docs/WALLET_VISIBILITY_ACCEPTANCE.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## WORLD-002 claimed — finish the environment realism work
+
+**Claim/start and latest update:** 2026-12-15T01:53:23Z. The owner selected roadmap item1 after the chip fixes, with Grand Casino as the first quality reference and the remaining five worlds following that standard. Existing authorization covers implementation, browser review before publication and publishing verified updates. Fresh main is `e61a141de4e52ba46efe7f2156709224478c3b1a`; production is `5343649f2063f316e6dcbddc533f427b8742d833`, build `a95553da47dd`. There are no open PRs or conflicting active claims.
+
+The objective is substantial improvement in actual rendered materials, lighting, scale, depth and scenery across the six worlds. The current Casino pilot is a starting point, not accepted finished photorealism. Establish and review a convincing Casino result before carrying its visual standard into the other worlds. Preserve the table, cards, chips, game/accounting, appearance controls and renderer/fallback lifecycle. Hosted-code relocation, Player Journey and accounts remain separate queued work; accounts stay last.
+
+**Latest checkpoint:** 2026-12-15T02:33:02Z. The environment update is accepted for publication at final build `3a42cdf6afc2`. Actual browser evidence comprises 13 selected render cases across all six worlds on desktop/phone plus Casino tablet, with **1,004 passing render checks, 32 reviewed PNGs and six actual Maker-derived thumbnails**. The separate complete lifecycle passes **248 checks** with two reviewed active-card recovery PNGs: **1,252 checks and 34 PNGs total**, with no recorded page, console, local-asset or WebGL errors. [WORLD_002_ACCEPTANCE.json](docs/WORLD_002_ACCEPTANCE.json) records exact sources, hashes, independent visual reviews, initial rejected/failed attempts and final preview/stamp applicability.
+
+Casino images retain their actual capture identity: `94fe5b2545365b2d00f2858612592efa0a475c19` / `f70efd7afb9f`, run [49444275586](https://github.com/Wh1tkr/queen-city-21/actions/runs/49444275586). Nine exact/specialized source comparisons and 58 identical dependencies preserve that bounded visual evidence through refinement. The other five worlds and complete lifecycle are captured from `7a0e1243c74aa56f8f3c93917d894e1daa4f9399` / `fa19b77d29d1`, successful run [49446281347](https://github.com/Wh1tkr/queen-city-21/actions/runs/49446281347). Final `3a42cdf6afc2` imports those six accepted 640×400 preview bytes and changes only generated page markers; renderer/game behavior remains byte-identical to the tested source. Source-specific captures are not relabeled as a new final-build browser run.
+
+Casino now has a detailed generated exterior, readable shaped upholstery, continuous counters, vertical wood grain and a satin floor without the broad white glare. The other worlds have distinct lighting/ground treatments. Reviewed refinements remove repeated natural-ground seams, add rooted Grove depth, place the Ocean seabed below the dry deck, keep Ocean/Astral cutaway beams supported, replace Ember's smooth orange cords with jagged local fissures, and improve Lodge flame structure and layered firs. Remaining art limits are explicit: distant 1774×887 panoramas stay soft, natural foregrounds remain broad/simple, and some vegetation/bark is visibly procedural. This is a substantial bounded realism update, not completed photorealism or physical-device performance certification.
+
+The complete lifecycle preserves the hand through world switches, two 2D/3D remounts and real context loss/restore. Warmed Casino texture counts remain 47/47/47/47/47, remount counts 46/46; RGB recovery MAE is 1.74485e-7. Native split/Stand/Next settles exactly once and returns to betting at $950 with the render loop idle. The first lifecycle's incorrect held-result predicate and rejected non-Casino art remain recorded, rather than counted as passes. No assertion was removed or budget raised.
+
+Final source checks preserve canonical page behavior, chip/art/input/card/camera/gameplay paths, CSS and session guard. The new city asset is in offline caching/fingerprints and existing recursive native resources; no new native binary is distributed. Root now owns PR/merge and the minimal production overlay, followed by Pages/live-byte verification. Refreshed main remains `e61a141de4e52ba46efe7f2156709224478c3b1a`, production `5343649f2063f316e6dcbddc533f427b8742d833`, public build `a95553da47dd`, with no open PR before this acceptance commit. Hosted-code, Player Journey and accounts remain queued; accounts last.
 
 ## CHIP-003 complete — the $500 denomination stays visible during play
 
