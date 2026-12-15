@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T02:57:11Z (UTC)\
+**Status snapshot:** 2026-12-15T03:08:01Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
 **Active feature:** CAMERA-001 — full phone look around\
 **Current owner:** ChatGPT\
@@ -27,6 +27,14 @@ Full upward gaze exposed two bounded enclosure needs: Grand Casino's existing ce
 [Implementation evidence](docs/CAMERA_001_IMPLEMENTATION.json) records exact hashes and completed CPU checks: **515 camera assertions across36 world/layout combinations**,19 Casino ceiling checks, Lodge geometry/resource/disposal/RNG preservation, JavaScript syntax and two-pass stamping. The normalized game page changes only the camera label/hint plus generated fingerprints. Game accounting, chip/wallet logic, gesture ownership, signal priority, held-result tap guard, original2D/CSS/session/vendor and all assets are preserved. These checks do not claim actual touch or rendered acceptance yet.
 
 Next: nine isolated real-WebGL cases covering native phone, rotated touch tablet with hand signals, desktop, all six up/down worlds and a pinned old-source negative. Review the captured images, including Lodge Maker, then merge/publish only accepted bytes and verify Pages/live serving. Hosted-code work stays queued and accounts stay last.
+
+### 2026-12-15T03:08:01Z — first camera browser attempt rejected; targeted menu diagnostic
+
+Candidate `7093a71009ae95005ec0480715547b4eaa8c9cdb` / build `57dbe5f42577` ran in [Camera look evidence49451361037](https://github.com/Wh1tkr/queen-city-21/actions/runs/49451361037). All eight candidate cases reached a fresh actual-GPU upward gaze of+88.5676° with fixed eye and unchanged save, but none is accepted. Casino's three up views are uniform brown; Lodge's is near-black; Astral's sky is partly clipped/sparse; Grove/Ocean/Ember fail to reopen the camera menu after one native swipe. The pinned old-release case is still running. Downloaded reports and interrupted images retain exact source/archive hashes and are not accepted evidence.
+
+Room review confirms Casino's actual up-ray footprint contains only untextured ceiling; Lodge's brown timber has insufficient upward-surface illumination and its beams miss the narrow phone footprint. Bounded retained detail/private baked timber-fill corrections are in progress, with no global light change. Astral's dedicated stars need cutaway exemption. Corrected actual images remain required.
+
+This diagnostic commit changes only the harness/workflow, tests README and status/log; it retains the rejected7093 runtime. One Grove phone job traces native touch/mouse/click propagation, forwards the original menu handler unchanged, records modal-class changes and asserts Menu visibility after its single native tap. It retains the original transport, all existing gates and600-second bound. No retry or synthetic DOM click is added. The full nine-case trigger remains unchanged. Production still serves `3a42cdf6afc2`.
 
 ## WORLD-002 complete — six-world environment update published
 

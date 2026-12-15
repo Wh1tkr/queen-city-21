@@ -22,7 +22,7 @@ from check_world_realism import WorldCheck, WORLDS, hashes, world_assets
 
 OLD_SOURCE = "51bc4e348369bb9de01811eaeeaa8775b416665e"
 OBSERVER = r"""(() => {
-  const evidence=window.__cameraEvidence={draws:0,viewDraws:0,uploads:0,last:null,events:[],active:[],programs:0};
+  const evidence=window.__cameraEvidence={draws:0,viewDraws:0,uploads:0,last:null,events:[],nativeEvents:[],active:[],programs:0};
   const contexts=new WeakMap(),locations=new WeakMap(),active=new Set();
   const context=gl=>{let s=contexts.get(gl);if(!s){s={program:null,framebuffer:null,programs:new WeakMap()};contexts.set(gl,s)}return s};
   const program=(gl,p)=>{const s=context(gl);let v=s.programs.get(p);if(!v){v={id:++evidence.programs};s.programs.set(p,v)}return v};
@@ -75,6 +75,19 @@ OBSERVER = r"""(() => {
         primary:event.isPrimary,x:event.clientX,y:event.clientY,time:event.timeStamp,processed:performance.now(),
         target:{tag:event.target?.tagName,id:event.target?.id,classes:event.target?.className}});
     },true);
+  }
+  // Observe compatibility events before and after application listeners. This
+  // never cancels, re-dispatches or substitutes an input event.
+  for(const type of ['touchstart','touchend','touchcancel','mousedown','mouseup','click']){
+    for(const capture of [true,false])addEventListener(type,event=>{
+      evidence.nativeEvents.push({type,phase:capture?'capture':'bubble',trusted:event.isTrusted,
+        defaultPrevented:event.defaultPrevented,cancelable:event.cancelable,time:event.timeStamp,
+        processed:performance.now(),pointerType:event.pointerType||null,id:event.pointerId??null,
+        x:event.clientX??null,y:event.clientY??null,
+        touches:[...(event.changedTouches||[])].map(t=>({id:t.identifier,x:t.clientX,y:t.clientY})),
+        target:{tag:event.target?.tagName,id:event.target?.id,button:event.target?.closest?.('button')?.id||null},
+        menuOpen:document.querySelector('#m-menu')?.classList.contains('open')||false});
+    },capture);
   }
 })();"""
 
@@ -130,6 +143,49 @@ class CameraCheck(WorldCheck):
 
     def marker(self):
         return self.page.evaluate("({serial:__cameraEvidence.last?.serial||0,frames:QC21Scene.stats.frames,event:__cameraEvidence.events.length})")
+
+    def install_menu_observer(self):
+        result = self.page.evaluate("""() => {
+          if(window.__cameraMenu)return {installed:true,reused:true};
+          const button=document.querySelector('#bMenu'),menu=document.querySelector('#m-menu');
+          if(!button||!menu||typeof button.onclick!=='function')return {installed:false};
+          const snapshot=()=>({className:menu.className,open:menu.classList.contains('open'),hidden:menu.hidden});
+          const state=window.__cameraMenu={calls:[],mutations:[]},original=button.onclick;
+          button.onclick=function(...args){
+            const row={trusted:args[0]?.isTrusted,type:args[0]?.type,time:performance.now(),before:snapshot()};
+            state.calls.push(row);
+            try{return Reflect.apply(original,this,args)}
+            finally{row.after=snapshot();row.finished=performance.now()}
+          };
+          new MutationObserver(records=>{
+            for(const record of records)state.mutations.push({time:performance.now(),oldClass:record.oldValue,...snapshot()});
+          }).observe(menu,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+          return {installed:true,reused:false};
+        }""")
+        self.check("menu observer forwards its existing native click handler", result["installed"], result)
+
+    def tap(self, selector):
+        if selector != "#bMenu":
+            return super().tap(selector)
+        before = self.page.evaluate("""() => ({pointer:__cameraEvidence.events.length,
+          native:__cameraEvidence.nativeEvents.length,calls:__cameraMenu.calls.length,mutations:__cameraMenu.mutations.length})""")
+        row = {"selector": selector, "before": before, "transport": "unchanged Playwright native touchscreen.tap/mouse.click"}
+        self.report.setdefault("menu_activation_traces", []).append(row)
+        try:
+            result = super().tap(selector)
+            self.step("native Menu activation opens its visible dialog", lambda: self.page.wait_for_function("""() => {
+              const menu=document.querySelector('#m-menu'),r=menu.getBoundingClientRect(),s=getComputedStyle(menu);
+              return menu.classList.contains('open')&&r.width>0&&r.height>0&&s.visibility==='visible'&&s.display!=='none';
+            }""", timeout=3000))
+            return result
+        finally:
+            row["after"] = self.page.evaluate("""before => ({
+              pointers:__cameraEvidence.events.slice(before.pointer),native:__cameraEvidence.nativeEvents.slice(before.native),
+              calls:__cameraMenu.calls.slice(before.calls),mutations:__cameraMenu.mutations.slice(before.mutations),
+              current:{className:document.querySelector('#m-menu').className,
+                open:document.querySelector('#m-menu').classList.contains('open'),
+                exploring:QC21Scene.exploring,activePointers:__cameraEvidence.active}})""", before)
+            self.save()
 
     def install_ownership_observer(self):
         result = self.page.evaluate("""() => {
@@ -340,6 +396,7 @@ class CameraCheck(WorldCheck):
     def setup(self):
         self.ready()
         self.install_ownership_observer()
+        self.install_menu_observer()
         self.tap("#hPlay")
         self.observe("initial-seated")
         if self.args.scope == "core":
@@ -354,6 +411,7 @@ class CameraCheck(WorldCheck):
             self.step("restore prepared isolated shoe", lambda: self.page.reload(wait_until="commit", timeout=150000))
             self.ready()
             self.install_ownership_observer()
+            self.install_menu_observer()
             self.tap("#hPlay")
             self.canvas = None
             self.observe("fixture-restored")
@@ -503,6 +561,7 @@ class CameraCheck(WorldCheck):
             self.save()
             for name,read in (("failure_state",self.state),("failure_oracle",lambda:self.page.evaluate("__cameraEvidence")),
                               ("failure_ownership",lambda:self.page.evaluate("window.__cameraOwnership")),
+                              ("failure_menu",lambda:self.page.evaluate("window.__cameraMenu")),
                               ("failure_document",lambda:self.page.evaluate("({url:location.href,readyState:document.readyState,game:!!window.__bj,scene:document.querySelector('#tableScene')?.dataset.scene})"))):
                 try:self.report[name]=read()
                 except Exception as diagnostic:self.report.setdefault("diagnostic_errors",[]).append({"name":name,"error":str(diagnostic)})
