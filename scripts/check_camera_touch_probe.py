@@ -17,7 +17,7 @@ from capture_world import source_hashes
 
 TRACE = r"""() => {
   const state=window.__touchProbe={events:[],handlers:[]};
-  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','touchcancel','mousedown','mouseup','click']){
+  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel','mousedown','mouseup','click','scroll']){
     for(const capture of [true,false])addEventListener(type,e=>state.events.push({type,
       phase:capture?'capture':'bubble',trusted:e.isTrusted,defaultPrevented:e.defaultPrevented,
       cancelable:e.cancelable,time:e.timeStamp,processed:performance.now(),pointerType:e.pointerType||null,
@@ -35,6 +35,8 @@ VARIANTS = (
     "playwright_tap", "persistent_dispatch_50ms", "persistent_dispatch_concurrent",
     "persistent_dispatch_50ms_explicit_emulation", "mixed_swipe_then_playwright_tap",
     "persistent_swipe_then_dispatch_50ms", "synthesize_tap_50ms",
+    "persistent_swipe_8_steps_then_dispatch_50ms", "persistent_swipe_8_steps_dwell_then_dispatch_50ms",
+    "native_scroll_no_fling_then_dispatch_50ms",
 )
 
 
@@ -49,7 +51,7 @@ class Probe:
             "helper_sha256": hashlib.sha256(Path(__file__).with_name("capture_world.py").read_bytes()).hexdigest(),
             "source_sha256": source_hashes(self.root),
             "fixture_sha256": hashlib.sha256(FIXTURE.encode()).hexdigest(),
-            "scope": "Seven fresh-context native input comparisons and one real isolated 2D Home activation. No production data, forced DOM clicks, retries or WebGL acceptance.",
+            "scope": "Ten fresh-context native input comparisons and one real isolated 2D Home activation. No production data, forced DOM clicks, retries or WebGL acceptance.",
             "variants": [], "complete": False}
         self.save()
 
@@ -82,6 +84,24 @@ class Probe:
                              ("touchMove",[{"x":195,"y":550,"id":1}]), ("touchEnd",[])):
             await session.send("Input.dispatchTouchEvent", {"type":kind,"touchPoints":points,"modifiers":0})
 
+    async def paced_swipe(self, page, session, dwell=False):
+        await session.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":195,"y":250,"id":1}],"modifiers":0})
+        for step in range(1, 9):
+            await page.wait_for_timeout(30)
+            await session.send("Input.dispatchTouchEvent", {"type":"touchMove",
+                "touchPoints":[{"x":195,"y":250+300*step/8,"id":1}],"modifiers":0})
+        if dwell:
+            await page.wait_for_timeout(120)
+            await session.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":195,"y":550,"id":1}],"modifiers":0})
+        await session.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[],"modifiers":0})
+
+    async def viewport(self, page):
+        return await page.evaluate("""() => ({scroll:{x:scrollX,y:scrollY,documentTop:document.scrollingElement.scrollTop,
+          documentLeft:document.scrollingElement.scrollLeft},viewport:{width:innerWidth,height:innerHeight},
+          visualViewport:visualViewport?{pageLeft:visualViewport.pageLeft,pageTop:visualViewport.pageTop,
+            offsetLeft:visualViewport.offsetLeft,offsetTop:visualViewport.offsetTop,width:visualViewport.width,
+            height:visualViewport.height,scale:visualViewport.scale}:null})""")
+
     async def target(self, page, selector):
         result = await page.locator(selector).evaluate("""el => {
           const r=el.getBoundingClientRect(),s=getComputedStyle(el),x=r.x+r.width/2,y=r.y+r.height/2;
@@ -101,6 +121,7 @@ class Probe:
         try:
             await page.set_content(FIXTURE)
             row["environment"] = await page.evaluate(TRACE)
+            row["view_before"] = await self.viewport(page)
             await page.evaluate("""() => {
               document.querySelector('#target').addEventListener('click',e=>__touchProbe.handlers.push({trusted:e.isTrusted,type:e.type,time:e.timeStamp}));
               document.querySelector('#surface').addEventListener('pointerdown',e=>e.currentTarget.setPointerCapture(e.pointerId));
@@ -110,8 +131,14 @@ class Probe:
                 await session.send("Emulation.setTouchEmulationEnabled", {"enabled":True})
                 row["explicit_emulation"] = {"enabled":True}
             driver = name
-            if "swipe_then" in name:
-                await self.swipe(session)
+            if "swipe" in name or name == "native_scroll_no_fling_then_dispatch_50ms":
+                if name == "native_scroll_no_fling_then_dispatch_50ms":
+                    row["scroll_gesture"] = {"x":195,"y":250,"yDistance":300,"speed":800,"preventFling":True,"gestureSourceType":"touch"}
+                    await session.send("Input.synthesizeScrollGesture", row["scroll_gesture"])
+                elif "8_steps" in name:
+                    await self.paced_swipe(page, session, dwell="dwell" in name)
+                else:
+                    await self.swipe(session)
                 if name.startswith("mixed_"):
                     await session.detach()
                     session = None
@@ -119,12 +146,14 @@ class Probe:
                 else:
                     driver = "persistent_dispatch_50ms"
                 # Match the approximate observed post-swipe/Menu interval. This
-                # is fixed across both variants, not a retry or wait-to-pass.
+                # is fixed across every swipe variant, not a retry or wait-to-pass.
                 await page.wait_for_timeout(650)
+                row["view_after_swipe"] = await self.viewport(page)
             row["target"] = await self.target(page, "#target")
             await self.activate(page, session, driver, row["target"]["point"])
             await page.wait_for_timeout(350)
             row["trace"] = await page.evaluate("__touchProbe")
+            row["view_after_tap"] = await self.viewport(page)
             row["trusted_single_click"] = len(row["trace"]["handlers"]) == 1 and row["trace"]["handlers"][0]["trusted"]
             row["complete"] = True
         except Exception as error:
@@ -160,6 +189,7 @@ class Probe:
             await page.wait_for_function("window.__bj&&window.QC21Session?.state==='active'", timeout=10000)
             await page.evaluate("async()=>{await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))}")
             row["environment"] = await page.evaluate(TRACE)
+            row["view_before"] = await self.viewport(page)
             await page.evaluate("""() => {
               const b=document.querySelector('#hPlay'),original=b.onclick;
               if(typeof original!=='function')throw Error('Missing native Home handler');
@@ -172,6 +202,7 @@ class Probe:
             await self.activate(page, session, driver, row["target"]["point"])
             await page.wait_for_timeout(750)
             row["trace"] = await page.evaluate("__touchProbe")
+            row["view_after_tap"] = await self.viewport(page)
             row["after"] = await page.evaluate("({homeHidden:document.querySelector('#home').hidden,bank:__bj.P.bank,bets:{...__bj.bets},phase:__bj.phase,view:__bj.P.set.tableView,canvasCount:document.querySelectorAll('#tableScene canvas').length})")
             row["trusted_single_click"] = len(row["trace"]["handlers"]) == 1 and row["trace"]["handlers"][0]["trusted"]
             row["complete"] = True
@@ -190,6 +221,8 @@ class Probe:
                 for name in VARIANTS:
                     await self.variant(browser, name)
                 results = {row["name"]:row.get("trusted_single_click",False) for row in self.report["variants"]}
+                self.report["observed_working_post_swipe_variants"] = [name for name,worked in results.items()
+                    if worked and ("swipe" in name or "scroll_no_fling" in name)]
                 priority = ("persistent_dispatch_50ms","persistent_dispatch_concurrent",
                             "persistent_dispatch_50ms_explicit_emulation","playwright_tap")
                 driver = next((name for name in priority if results[name]), None)
