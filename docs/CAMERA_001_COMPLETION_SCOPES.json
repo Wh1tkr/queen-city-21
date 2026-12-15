@@ -1,0 +1,572 @@
+{
+  "task": "CAMERA-001",
+  "recorded_at_utc": "2026-12-15T04:02:01Z",
+  "checkpoint": "Complete timed-out core obligations in three bounded scopes; no runtime changes",
+  "prefix_source_and_harness": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+  "prefix_run": 49457713095,
+  "prefix_status": "Both raw core reports retain passed:false and their600-second deadline. Completed prefix checks/images are usable only for their completed obligations.",
+  "completed_prefix_checks": 517,
+  "completed_prefix_images": 7,
+  "diagnosis": {
+    "path": "49457713095/core-timeout-diagnosis.json",
+    "sha256": "a4d9d5cdc9e05d9fc29425f2f0541807b955ca724ba168bf310ec71f5b932535",
+    "content": {
+      "task": "CAMERA-001",
+      "accepted": false,
+      "scope": "Observed bounded core-case timeouts, not a completed camera acceptance. Source, gestures, images and failed status retain their original identities.",
+      "cases": [
+        {
+          "case": "camera-casino-phone",
+          "run_id": 49457713095,
+          "job_id": 152246797005,
+          "artifact_id": 16841921438,
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "harness_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "report_path": "camera-casino-phone/report.json",
+          "report_sha256": "771c119e2300c81bc3501b40ac589284deb026d904fcc0dcc46193041d46fd60",
+          "audit_path": "camera-casino-phone/audit.json",
+          "audit_sha256": "1eddf65580582af65352c3d355da34565e9fe6143a25bd8d9cefb0ae81d13208",
+          "zip_path": "camera-casino-phone.zip",
+          "zip_sha256": "1e087fb74aad4c05a8cb7051c747507b6729385c88043df77223830ce0a2337a",
+          "complete_case": false,
+          "checks": {
+            "total": 291,
+            "passed": 291
+          },
+          "failure": "Camera check exceeded its 600-second whole-process bound",
+          "elapsed_seconds": 600.843,
+          "current_step": "active-look-up paced touch move and stationary end",
+          "last_completed_step": {
+            "name": "active-look-up touch start",
+            "status": "passed",
+            "seconds": 582.465,
+            "duration_seconds": 0.136
+          },
+          "last_completed_assertion": "active-look-up starts and ends on measured camera surface",
+          "completed_images": [
+            {
+              "file": "maker.png",
+              "sha256": "487ed823928380d9607e91a2fe9b937e0972dc288458afd659630af12774c77b",
+              "hash_matches": true,
+              "capture": {
+                "readback_ms": 3737,
+                "width": 728,
+                "height": 418,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 728,
+                "height": 418
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-phone/maker.png"
+            },
+            {
+              "file": "seated.png",
+              "sha256": "1d823463d8a18c413fd475336818f3851517a5669ea3c4731c222b928af0681e",
+              "hash_matches": true,
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 390,
+                "height": 844
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-phone/seated.png"
+            },
+            {
+              "file": "look-up.png",
+              "sha256": "9ce4f07f1b7036040050570e2a1708cd1bea956d7b089dab6f44c86559f5e422",
+              "hash_matches": true,
+              "capture": {
+                "readback_ms": 12765.3,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-phone/look-up.png"
+            },
+            {
+              "file": "look-down.png",
+              "sha256": "815edb4d3fb1a518d1d942ac1a419d2a71f083ae8421bcc89ef99a4232403020",
+              "hash_matches": true,
+              "capture": {
+                "readback_ms": 21438.3,
+                "width": 780,
+                "height": 1688,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 780,
+                "height": 1688
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-phone/look-down.png"
+            }
+          ],
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0
+          },
+          "last_completed_pose": {
+            "label": "native-reset",
+            "pitch": -30.36676225270023,
+            "radius": 15.000000049250268,
+            "phase": "betting",
+            "bank": 975
+          },
+          "failure_game_summary": {
+            "bank": 975,
+            "bets": {
+              "main": 0,
+              "ll": 0,
+              "tri": 0,
+              "bu": 0
+            },
+            "phase": "player",
+            "shoe_position": 5,
+            "wallet": [
+              0,
+              0,
+              10,
+              18,
+              19,
+              4,
+              0,
+              0
+            ],
+            "hands": [
+              {
+                "cards": [
+                  {
+                    "r": "8",
+                    "s": "S"
+                  },
+                  {
+                    "r": "8",
+                    "s": "H"
+                  }
+                ],
+                "bet": 25,
+                "done": false
+              }
+            ],
+            "dealer": [
+              {
+                "r": "9",
+                "s": "D"
+              },
+              {
+                "r": "7",
+                "s": "C"
+              }
+            ],
+            "saved_signals": false,
+            "rotated": false,
+            "save_revision": 12
+          },
+          "entire_failure_state_equals_staged": false,
+          "horizontal_sweep": {
+            "yaw_samples": [
+              0,
+              90,
+              -179.99999999999997,
+              -89.99999999999984,
+              2.4041096010231757e-13
+            ],
+            "increments": [
+              90,
+              90.0,
+              90.00000000000011,
+              90.00000000000011
+            ],
+            "total": 360.0000000000002
+          },
+          "remaining_required_obligations": [
+            "Complete active-look-up pointer sequence, fresh rendered pose, vertical contract and unchanged active save",
+            "Native Reset, active-look-down, Reset and identical active save",
+            "ArrowUp and ArrowDown with actual fresh rendered matrices and save preservation",
+            "Final native Reset, full active-hand viewport capture, all six disabled-wallet controls and complete unchanged active-hand state"
+          ],
+          "slow_completed_steps": [
+            {
+              "name": "horizontal-quarter-4 paced touch move and stationary end",
+              "seconds": 197.889,
+              "duration_seconds": 50.522
+            },
+            {
+              "name": "capture full visible viewport seated",
+              "seconds": 80.537,
+              "duration_seconds": 48.311
+            },
+            {
+              "name": "paced native pinch outward and stationary end",
+              "seconds": 301.177,
+              "duration_seconds": 38.795
+            },
+            {
+              "name": "next-drag-after-cancel paced touch move and stationary end",
+              "seconds": 476.292,
+              "duration_seconds": 38.354
+            },
+            {
+              "name": "camera-pointer-cancel paced touch move and stationary end",
+              "seconds": 414.438,
+              "duration_seconds": 37.097
+            },
+            {
+              "name": "activate [data-studio-world=\"casino\"]",
+              "seconds": 37.716,
+              "duration_seconds": 36.434
+            },
+            {
+              "name": "paced reverse pinch and stationary end",
+              "seconds": 350.383,
+              "duration_seconds": 36.067
+            },
+            {
+              "name": "observe two normal paints",
+              "seconds": 551.009,
+              "duration_seconds": 22.759
+            }
+          ]
+        },
+        {
+          "case": "camera-casino-tablet",
+          "run_id": 49457713095,
+          "job_id": 152246797133,
+          "artifact_id": 16840708489,
+          "source_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "harness_commit": "e036f3cf065c02eadd7a44a0882df415d01fad6b",
+          "report_path": "camera-casino-tablet/report.json",
+          "report_sha256": "e54a4b8a86ffe35c77463f594b18cde33ea45727f18424f5b68f5c8261e016bf",
+          "audit_path": "camera-casino-tablet/audit.json",
+          "audit_sha256": "b91932f6fd5bbd4e283ad03f9264441d31e5ea3850dc50a878d32fedcb8890bd",
+          "zip_path": "camera-casino-tablet.zip",
+          "zip_sha256": "d2730924436740dfa2a5b364923b9b57bbb020fafabf61c5a064c2f941dec974",
+          "complete_case": false,
+          "checks": {
+            "total": 226,
+            "passed": 226
+          },
+          "failure": "Camera check exceeded its 600-second whole-process bound",
+          "elapsed_seconds": 600.624,
+          "current_step": "paced reverse pinch and stationary end",
+          "last_completed_step": {
+            "name": "reverse pinch touchStart",
+            "status": "passed",
+            "seconds": 564.856,
+            "duration_seconds": 0.114
+          },
+          "last_completed_assertion": "pinch handoff and zoom preserves the selected appearance",
+          "completed_images": [
+            {
+              "file": "seated.png",
+              "sha256": "4bf349eeebe9d5e6890d5b87b77789c9c644b7209e4bbf3a2353bb4aafd384c2",
+              "hash_matches": true,
+              "capture": {
+                "kind": "Unmodified full visible viewport including gameplay UI (Chromium CDP)"
+              },
+              "pixel_size": {
+                "width": 768,
+                "height": 1024
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-tablet/seated.png"
+            },
+            {
+              "file": "look-up.png",
+              "sha256": "0d730746a08096aef26003ea1b78aee618bd62b26ab9e646ad02e093b9f6804e",
+              "hash_matches": true,
+              "capture": {
+                "readback_ms": 20695.9,
+                "width": 1932,
+                "height": 1449,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 1932,
+                "height": 1449
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-tablet/look-up.png"
+            },
+            {
+              "file": "look-down.png",
+              "sha256": "dac6430627aa64a5ad1d2f0589aff8c5771bba412e77c374ad395058cf8c3312",
+              "hash_matches": true,
+              "capture": {
+                "readback_ms": 45495,
+                "width": 1932,
+                "height": 1449,
+                "kind": "WebGL canvas during render; page UI is excluded"
+              },
+              "pixel_size": {
+                "width": 1932,
+                "height": 1449
+              },
+              "dimensions_match": true,
+              "graphics": {
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "errors": []
+              },
+              "path": "camera-casino-tablet/look-down.png"
+            }
+          ],
+          "error_counts": {
+            "page_errors": 0,
+            "console": 0,
+            "failed_local_responses": 0,
+            "failed_requests": 0
+          },
+          "last_completed_pose": {
+            "label": "pinch-zoom-in",
+            "pitch": -35.52338154436333,
+            "radius": 11.999999567192718,
+            "phase": "betting",
+            "bank": 975
+          },
+          "failure_game_summary": {
+            "bank": 975,
+            "bets": {
+              "main": 25,
+              "ll": 0,
+              "tri": 0,
+              "bu": 0
+            },
+            "phase": "betting",
+            "shoe_position": 1,
+            "wallet": [
+              0,
+              0,
+              10,
+              18,
+              19,
+              4,
+              0,
+              0
+            ],
+            "hands": [],
+            "dealer": [],
+            "saved_signals": true,
+            "rotated": true,
+            "save_revision": 7
+          },
+          "entire_failure_state_equals_staged": true,
+          "horizontal_sweep": {
+            "yaw_samples": [
+              0,
+              89.99999999999999,
+              -179.99999999999997,
+              -89.99999999999986,
+              2.404109514009817e-13
+            ],
+            "increments": [
+              90.0,
+              90.00000000000006,
+              90.00000000000011,
+              90.00000000000011
+            ],
+            "total": 360.0000000000003
+          },
+          "remaining_required_obligations": [
+            "Complete reverse pinch release, event sequence, fresh rendered zoom-out pose and unchanged staged save",
+            "Real pointerCancel, next-drag recovery and native Reset",
+            "Native Deal, exact prepared cards/stake and signal-mode override",
+            "Both active-hand vertical gestures, actual pose/contract/save checks and native Reset",
+            "ArrowUp/Down, final active-hand viewport, disabled-wallet controls and saved signal-mode restoration"
+          ],
+          "slow_completed_steps": [
+            {
+              "name": "horizontal-quarter-4 paced touch move and stationary end",
+              "seconds": 296.325,
+              "duration_seconds": 88.013
+            },
+            {
+              "name": "capture full visible viewport seated",
+              "seconds": 105.029,
+              "duration_seconds": 75.593
+            },
+            {
+              "name": "paced native pinch outward and stationary end",
+              "seconds": 469.381,
+              "duration_seconds": 75.248
+            },
+            {
+              "name": "activate [data-studio-world=\"casino\"]",
+              "seconds": 44.31,
+              "duration_seconds": 58.808
+            },
+            {
+              "name": "read actual canvas look-down",
+              "seconds": 209.151,
+              "duration_seconds": 45.63
+            },
+            {
+              "name": "restore prepared isolated shoe",
+              "seconds": 10.844,
+              "duration_seconds": 26.177
+            },
+            {
+              "name": "horizontal-quarter-3 paced touch move and stationary end",
+              "seconds": 261.348,
+              "duration_seconds": 21.893
+            },
+            {
+              "name": "read actual canvas look-up",
+              "seconds": 181.926,
+              "duration_seconds": 20.725
+            }
+          ]
+        }
+      ],
+      "completed_assertions": 517,
+      "completed_images": 7,
+      "conclusion": "Both processes reached the existing 600-second bound with every completed assertion passing. Full core tails remain incomplete; no runtime failure is established by these reports. Software-browser timing is not a physical-device performance claim.",
+      "changes_made_after_failure": false
+    }
+  },
+  "obligation_map": {
+    "path": "tail-harness-preservation.json",
+    "sha256": "9dbb3f52a5f47ba7c88666f4e4dda9dc78d390e1d9fe8729c3f5de852e340da9",
+    "content": {
+      "task": "CAMERA-001",
+      "accepted": false,
+      "kind": "Source preservation and planned completion obligations; no new browser result",
+      "prior_harness_commit": "4b0b24a6c73b2f034e1b2f575694cc6eeec3f3f1",
+      "prior_harness_sha256": "0518c61746750018ffdb1ff1d25f547752df99b00dae4c81701d1255a1cd35e9",
+      "new_harness_sha256": "0373ec43f7f9894ba560da8affbe79d5a0c0278a17d600b29930f04fb2e53b64",
+      "original_check_call_asts_retained": 46,
+      "original_core_render_sequence_identical_after_helper_expansion": true,
+      "excluded_expansion_changes": [
+        "new scope dispatch",
+        "observation-only active_state report/save"
+      ],
+      "unchanged_methods": [
+        "pinch",
+        "drag",
+        "touch_motion",
+        "native_touch_tap",
+        "event_check",
+        "pose",
+        "vertical",
+        "reset",
+        "controls",
+        "layout"
+      ],
+      "workflow_matrix_sizes": [
+        3,
+        2,
+        7,
+        9
+      ],
+      "original_matrices_steps_timeouts_unchanged": true,
+      "scope_map": [
+        {
+          "case": "casino-phone-hand-tail",
+          "case_scope": "hand-tail",
+          "required_prefix": "49457713095/camera-casino-phone/report.json",
+          "prefix_passed": false,
+          "prefix_completed_assertions": 291,
+          "remaining": "Actual active-hand up/down with fixed eye, no accidental play and unchanged complete save; keyboard up/down; native Reset; final visible active-hand capture; six disabled wallet controls",
+          "reused_methods": [
+            "setup",
+            "reset",
+            "prepared_hand",
+            "active_hand"
+          ],
+          "expected_pngs": [
+            "reset-active-hand.png"
+          ]
+        },
+        {
+          "case": "casino-tablet-touch-tail",
+          "case_scope": "touch-tail",
+          "required_prefix": "49457713095/camera-casino-tablet/report.json",
+          "prefix_passed": false,
+          "prefix_completed_assertions": 226,
+          "remaining": "Both pinch directions with chip ownership handoff; reverse zoom restore; actual pointerCancel and next-drag recovery; native Reset; native Deal transition with exact prepared pair/stake",
+          "reused_methods": [
+            "setup",
+            "reset",
+            "zoom_recovery",
+            "pinch",
+            "drag",
+            "prepared_hand"
+          ],
+          "expected_pngs": [],
+          "vertical_contract_exercised": false
+        },
+        {
+          "case": "casino-tablet-hand-tail",
+          "case_scope": "hand-tail",
+          "required_prefix": "49457713095/camera-casino-tablet/report.json",
+          "prefix_passed": false,
+          "prefix_completed_assertions": 226,
+          "remaining": "Native Deal exact pair/stake; saved hand-signal override; active up/down; keyboard; native Reset/final viewport/six disabled wallet controls; saved signal restoration",
+          "reused_methods": [
+            "setup",
+            "reset",
+            "prepared_hand",
+            "active_hand"
+          ],
+          "expected_pngs": [
+            "reset-active-hand.png"
+          ]
+        }
+      ],
+      "fixture": "Same isolated prepared8S/9D/8H/7C/5S shoe, real native25 wager, bank975, actual WebGL seat, native Reset and native Deal; no runtime or data mutation beyond existing synthetic fixture helper",
+      "required_acceptance": "Keep both original prefix reports failed/incomplete. Require all three successful tails with source/provenance/state/error gates and independent review of the two final PNGs. Retain the seven original reviewed prefix PNGs under exact e036 identity."
+    }
+  },
+  "tail_harness_sha256": "0373ec43f7f9894ba560da8affbe79d5a0c0278a17d600b29930f04fb2e53b64",
+  "scopes": [
+    "Casino phone active-hand tail",
+    "Casino tablet pinch/reverse/cancel/recovery followed by native Deal",
+    "Casino tablet active-hand tail"
+  ],
+  "expected_new_images": [
+    "phone/reset-active-hand.png",
+    "tablet/reset-active-hand.png"
+  ],
+  "acceptance_state": "Pending actual completion of all three scopes plus corrected two-deck visual review; no publication yet."
+}

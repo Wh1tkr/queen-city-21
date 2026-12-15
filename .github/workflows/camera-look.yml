@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   camera:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[camera-candidate]') || contains(github.event.head_commit.message, '[camera-touch-candidate]') || contains(github.event.head_commit.message, '[camera-deck-candidate]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[camera-candidate]') || contains(github.event.head_commit.message, '[camera-touch-candidate]') || contains(github.event.head_commit.message, '[camera-deck-candidate]') || contains(github.event.head_commit.message, '[camera-tail-candidate]')
     name: Camera (${{ matrix.case }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -18,7 +18,9 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(contains(github.event.head_commit.message, '[camera-deck-candidate]') &&
+          ${{ fromJSON(contains(github.event.head_commit.message, '[camera-tail-candidate]') &&
+          '[{"case":"casino-phone-hand-tail","world":"casino","profile":"phone","scope":"hand-tail","negative":false},{"case":"casino-tablet-touch-tail","world":"casino","profile":"tablet","scope":"touch-tail","negative":false},{"case":"casino-tablet-hand-tail","world":"casino","profile":"tablet","scope":"hand-tail","negative":false}]' ||
+          contains(github.event.head_commit.message, '[camera-deck-candidate]') &&
           '[{"case":"abyss-phone","world":"abyss","profile":"phone","scope":"world","negative":false},{"case":"orbital-phone","world":"orbital","profile":"phone","scope":"world","negative":false}]' ||
           contains(github.event.head_commit.message, '[camera-touch-candidate]') &&
           '[{"case":"casino-phone","world":"casino","profile":"phone","scope":"core","negative":false},{"case":"casino-tablet","world":"casino","profile":"tablet","scope":"core","negative":false},{"case":"grove-phone","world":"grove","profile":"phone","scope":"world","negative":false},{"case":"abyss-phone","world":"abyss","profile":"phone","scope":"world","negative":false},{"case":"volcanic-phone","world":"volcanic","profile":"phone","scope":"world","negative":false},{"case":"orbital-phone","world":"orbital","profile":"phone","scope":"world","negative":false},{"case":"christmas-phone","world":"christmas","profile":"phone","scope":"world","negative":false}]' ||

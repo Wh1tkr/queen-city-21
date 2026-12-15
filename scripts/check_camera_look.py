@@ -128,7 +128,7 @@ class CameraCheck(WorldCheck):
         if args.profile == "tablet":
             self.profile.update(width=768, height=1024)
         self.report.update(
-            feature="CAMERA-001", viewport=self.profile, negative_control=args.negative_control,
+            feature="CAMERA-001", viewport=self.profile, negative_control=args.negative_control, case_scope=args.scope,
             harness_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=Path(__file__).resolve().parents[1],text=True).strip(),
             mode="expected old vertical-look failure" if args.negative_control else "candidate camera checks; visual review pending",
             harness_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -479,7 +479,7 @@ class CameraCheck(WorldCheck):
         self.install_menu_observer()
         self.tap("#hPlay")
         self.observe("initial-seated")
-        if self.args.scope == "core":
+        if self.args.scope in ("core", "touch-tail", "hand-tail"):
             from test_table import edit_saved_game
             self.step("prepare isolated active-hand shoe", lambda: edit_saved_game(self.page, """({table})=>{
               const cards=table.shoe.match(/../g);
@@ -498,7 +498,7 @@ class CameraCheck(WorldCheck):
         self.maker()
         self.choose_world(self.args.world)
         if (self.args.world == "christmas" and self.args.scope == "world") or (
-                self.args.world == "casino" and self.args.profile == "phone" and not self.args.negative_control):
+                self.args.world == "casino" and self.args.profile == "phone" and self.args.scope == "core" and not self.args.negative_control):
             preview_state = self.state()
             self.capture("maker", canvas=True)
             self.preserve(self.args.world + " Maker capture", preview_state, appearance=True)
@@ -513,6 +513,15 @@ class CameraCheck(WorldCheck):
 
     def render_case(self, staged):
         home = self.pose("seated-home")
+        if self.args.scope in ("touch-tail", "hand-tail"):
+            self.reset(home, staged)
+            if self.args.scope == "touch-tail":
+                self.zoom_recovery(home, staged)
+                self.reset(home, staged)
+                self.prepared_hand()
+            else:
+                self.active_hand(home, staged)
+            return
         self.capture("seated")
         up = self.vertical("look-up", 1, home, staged)
         self.controls(True)
@@ -540,6 +549,11 @@ class CameraCheck(WorldCheck):
         self.check("trusted horizontal gestures complete a full continuous sweep", all(85 < d < 95 for d in turns) and abs(sum(turns)-360) < 1,
                    self.report["horizontal_sweep"])
         self.reset(home, staged)
+        self.zoom_recovery(home, staged)
+        self.reset(home, staged)
+        self.active_hand(home, staged)
+
+    def zoom_recovery(self, home, staged):
         if self.profile["mobile"]:
             self.pinch(home, staged)
             self.drag("camera-pointer-cancel", "horizontal", .12, staged, cancel=True)
@@ -553,7 +567,8 @@ class CameraCheck(WorldCheck):
             zoom = self.pose("native-wheel", before)
             self.check("native wheel zoom changes camera distance", zoom["radius"] < home["radius"]-.2, zoom)
             self.preserve("mouse wheel", staged, appearance=True)
-        self.reset(home, staged)
+
+    def prepared_hand(self):
         self.tap("#bDeal")
         self.step("wait for the prepared active hand", lambda: self.page.wait_for_function("__bj.phase==='player'&&!__bj.busy", timeout=45000))
         self.observe("active-hand")
@@ -561,6 +576,12 @@ class CameraCheck(WorldCheck):
         self.check("prepared active hand retains its exact $25 stake", self.page.evaluate("""__bj.P.bank===975&&__bj.hands.length===1&&
           __bj.hands[0].bet===25&&__bj.hands[0].cards.map(c=>c.r+c.s).join(',')==='8S,8H'&&
           __bj.dealer.cards.map(c=>c.r+c.s).join(',')==='9D,7C'"""))
+        self.report["active_state"] = active
+        self.save()
+        return active
+
+    def active_hand(self, home, staged):
+        active = self.prepared_hand()
         if self.args.profile == "tablet":
             self.check("saved hand signals remain enabled before camera controls", self.page.evaluate("__bj.P.set.sig===true"))
             self.controls(True)
@@ -635,8 +656,12 @@ class CameraCheck(WorldCheck):
             self.check("runtime and world assets remain unchanged",self.report["source_unchanged"])
             self.report["served_asset_sha256"]=hashes(self.root,self.served)
             self.check("all requested source bytes retain their identity",self.report["served_asset_sha256"]==self.served_initial)
-            self.report["candidate_vertical_contract_passed"]=all(row["candidate_gate_passed"] for row in self.report["vertical_contract"])
-            self.check("negative control differs only in its expected vertical contract",self.report["candidate_vertical_contract_passed"] != self.args.negative_control)
+            if self.args.scope != "touch-tail":
+                self.report["candidate_vertical_contract_passed"]=all(row["candidate_gate_passed"] for row in self.report["vertical_contract"])
+                self.check("negative control differs only in its expected vertical contract",self.report["candidate_vertical_contract_passed"] != self.args.negative_control)
+            else:
+                self.report["candidate_vertical_contract_passed"]=None
+                self.report["vertical_contract_scope"]="Not exercised by the tablet touch-recovery completion scope"
             self.report["passed"]=True
         except Exception as error:
             self.report.update(passed=False,failure=str(error),served_asset_sha256=hashes(self.root,self.served))
@@ -664,7 +689,7 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--profile",choices=("phone","tablet","desktop"),default="phone")
     parser.add_argument("--world",choices=WORLDS,default="casino")
-    parser.add_argument("--scope",choices=("core","world"),default="core")
+    parser.add_argument("--scope",choices=("core","world","touch-tail","hand-tail"),default="core")
     parser.add_argument("--negative-control",action="store_true")
     parser.add_argument("--executable")
     parser.add_argument("--timeout",type=int,default=600)
@@ -673,6 +698,10 @@ def main():
     args.label="old-negative" if args.negative_control else "candidate"
     if args.negative_control and (args.world!="casino" or args.profile!="phone" or args.scope!="core"):
         parser.error("The pinned negative is the Casino phone core case")
+    if args.scope in ("touch-tail","hand-tail") and (args.world!="casino" or args.profile not in ("phone","tablet")):
+        parser.error("Completion scopes require the Casino phone or tablet case")
+    if args.scope=="touch-tail" and args.profile!="tablet":
+        parser.error("The touch-recovery completion scope is tablet only")
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
     check=CameraCheck(args)
     def deadline(signum,frame):raise TimeoutError("Camera check exceeded its 600-second whole-process bound")

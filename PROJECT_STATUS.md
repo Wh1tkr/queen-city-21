@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T03:54:22Z (UTC)\
+**Status snapshot:** 2026-12-15T04:02:01Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
 **Active feature:** CAMERA-001 — full phone look around\
 **Current owner:** ChatGPT\
@@ -16,19 +16,19 @@
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-001 final deck correction — targeted acceptance pending
+## CAMERA-001 final camera completion — not yet published
 
-Full phone look-around remains the active user priority; publication is already authorized. Public release is still `51bc4e348369bb9de01811eaeeaa8775b416665e` / `3a42cdf6afc2`. Final candidate build **`abcba42a5403`** includes two bounded floor corrections and is awaiting their actual rendered acceptance.
+Full phone look-around remains active and publication is already authorized. Public release stays `51bc4e348369bb9de01811eaeeaa8775b416665e` / `3a42cdf6afc2`. The camera supports±88.5676° independent gaze, continuous yaw, balanced phone sensitivity, original Reset projection, retained Done direction and independent Maker. Runtime buildabcba42a5403 is a candidate, not an accepted release.
 
-The camera separates safe seated eye position from gaze, reaching±88.5676° with continuous horizontal travel. Vertical sensitivity uses the shorter logical screen dimension. Drag down to look up; drag up to look down. Reset restores the original seat/projection, Done retains gaze, and Maker remains independent. Menu: **Look around and reset view**. Existing chip ownership, pinch/cancel, saved hand-signal preference and complete game saves are preserved by the focused tests.
+Corrected desktop passes345 checks/four reviewed images. The pinned old-source phone control passes378 checks/four negative images and reproduces the original vertical limitation. Grove, Ember and Lodge pass452 checks/ten accepted images. Their captured source, build and harness identities remain distinct; scoped source mapping preserves unaffected evidence.
 
-Corrected desktop source/harness7676/run49455723080 passes345 checks and four individually reviewed images. The prior-production phone control51bc with7093 harness/run49451361037 passes378 checks/four negative images, demonstrating the old vertical limitation. Failed earlier room/input attempts remain excluded. A bounded native-touch probe established paced native movement and50ms raw taps; the seven-touch run uses that observed path without changing application handlers or weakening any assertion.
+The e036 Casino phone/tablet jobs hit their600-second process deadlines after291 and226 successful assertions respectively, with no failed assertion or application/console/request error. Seven captured Maker/seated/up/down images are accepted appearance observations only. The original reports retain **passed:false**. Phone completed betting vertical/360/pinch/cancel and native Deal before active-up motion timed out. Tablet completed betting vertical/360/pinch-in before reverse-pinch motion timed out. Full core acceptance cannot be claimed from these prefixes.
 
-Five world cases from exact e036/run49457713095 pass751 technical checks with16 individually reviewed images. Grove, Ember and Lodge are visually accepted within camera scope. Astral and Ocean up/seated images render correctly, but both down views expose the floor edge beneath the camera. Those two visual cases are held, despite passing technical checks. Casino phone/tablet are still completing their bounded cases at this checkpoint.
+Three independently initialized bounded scopes now complete exactly the unfinished obligations: phone active-hand tail; tablet pinch/reverse/cancel/recovery followed by native Deal; tablet active-hand tail. They retain the same prepared shoe, native $25 wager, all46 original assertion ASTs, exact driver/oracle/Reset methods, and600/630s limits. Only two missing reset-active-hand images are added. The full original core sequence remains AST-identical after helper expansion. Touch-only scope records vertical coverage as unexercised. See [completion scopes](docs/CAMERA_001_COMPLETION_SCOPES.json) for every obligation and the retained deadline diagnosis.
 
-The final change extends only Astral/Ocean cylinder floors from radius11.4 to35, with UV repeat/offset preserving all existing world-space texture scale and phase. The28-check source/UV/frustum proof covers the allowed zoom range and near-down corners; the maximum sampled corner radius34.568646 stays inside the96-sided floor inradius34.981261. Cylinder height/segments/triangles, texture/material/light/resource counts, furnishings and RNG are unchanged. Other-world branches, camera/input and all other renderer bytes are exact. Stamping is idempotent. See [deck refinement](docs/CAMERA_001_DECK_REFINEMENT.json), [earlier refinement](docs/CAMERA_001_REFINEMENT.json) and [implementation](docs/CAMERA_001_IMPLEMENTATION.json) for exact provenance.
+The expanded Astral/Ocean floors pass299 technical checks and fix both down views, but actual seated images obscure the planet/reef. These successor cases remain visually rejected. A bounded camera-facing floor extension is being refined to preserve the original far-side scenery. Earlier rejected edge and oversized-floor images remain historical evidence. Only those two world cases will rerun after the correction; all other runtime paths are retained.
 
-The next **camera-deck-candidate** run contains only Ocean and Astral phone cases, with the unchanged native harness, image gates and600s bounds. Retain all unaffected evidence under its actual source; replace the six affected frames. Complete combined acceptance, publish under existing authorization, then verify Pages and public bytes. Hosted-code work remains queued and accounts stay last.
+After complete composed camera evidence and accepted two-deck visuals, publish under existing authorization and verify Pages/public bytes. Hosted-code work stays queued; accounts remain last.
 
 ## WORLD-002 complete — six-world environment update published
 
