@@ -1,0 +1,3199 @@
+{
+  "schema_version": 1,
+  "task": "CHIP-002 mounted Maker options",
+  "candidate_runtime_commit": "c35c9f72b95d49e0ede749d894fbb11afbb59e12",
+  "candidate_build": "bf0225ef1ec0",
+  "negative_runtime_commit": "6281f23391c678c6bc7a7452dbd90ef7201c7391",
+  "negative_build": "ccbafdba2b1a",
+  "runtime_source_sha256": {
+    "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+    "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+    "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+    "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+    "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+    "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+    "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+    "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+    "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+    "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+    "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+    "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+    "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+    "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+    "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+    "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+    "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+    "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+    "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+    "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+  },
+  "all_candidate_runtime_sources_identical": true,
+  "automated_acceptance_passed": true,
+  "independent_visual_acceptance_complete": true,
+  "acceptance_complete": true,
+  "totals": {
+    "selected_cases": 4,
+    "candidate_cases": 3,
+    "negative_control_cases": 1,
+    "candidate_checks": 588,
+    "negative_control_checks": 101,
+    "passed_checks": 689,
+    "candidate_ui_images": 32,
+    "negative_control_ui_images": 4,
+    "ui_images": 36,
+    "source_support_masks": 1,
+    "verified_png_files": 37
+  },
+  "runs": [
+    {
+      "id": 49429781749,
+      "head_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "overall_conclusion": "failure",
+      "selected_cases": [
+        "chip-options-cinematic-desktop-candidate",
+        "chip-options-cinematic-phone-candidate"
+      ],
+      "selection_reason": "Only the two completed actual-3D candidate cases are retained; both passed all assertions and independent visual review."
+    },
+    {
+      "id": 49430791033,
+      "head_commit": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+      "overall_conclusion": "success",
+      "selected_cases": [
+        "chip-options-classic-phone-candidate",
+        "chip-options-cinematic-desktop-old-renderer-negative-control"
+      ],
+      "selection_reason": "Explicit [options-remaining] push ran the two unfinished cases. The source runtime is unchanged; only the 2D transparent-frame measurement and matched negative fixture changed."
+    }
+  ],
+  "coverage": {
+    "candidate_views": [
+      "Original 2D phone390x844",
+      "Actual software WebGL phone390x844",
+      "Actual software WebGL desktop1366x768"
+    ],
+    "native_option_sequence": {
+      "collection": "Neon circuit -> Gilded -> Neon circuit",
+      "edge": "Wide inlays -> Solid -> Wide inlays",
+      "equipment_phone": "Original -> Chrome -> Original",
+      "equipment_desktop": "Original -> Chrome -> Brass -> Smoke -> Original"
+    },
+    "same_mounted_webgl_canvas_per_case": true,
+    "negative_no_op_reproduced": true,
+    "committed_game_state_preserved": true,
+    "existing_wager": 25,
+    "bank_during_option_sequence": 9975,
+    "direct_equipment_pixel_regions": [
+      "shoe",
+      "discard"
+    ],
+    "tray_region": "Supplementary bounds and visual observation only"
+  },
+  "cases": [
+    {
+      "artifact_id": 16828750948,
+      "artifact_name": "chip-options-cinematic-desktop-candidate",
+      "artifact_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49429781749/artifacts/16828750948",
+      "workflow_run_id": 49429781749,
+      "negative_control": false,
+      "status": "passed",
+      "view": "cinematic",
+      "profile": "desktop",
+      "build": "Queen City 21 \u00b7 bf0225ef1ec0",
+      "runtime_reference_commit": "c35c9f72b95d49e0ede749d894fbb11afbb59e12",
+      "harness_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "harness_sha256": "7eb9382b17ab1a6cf80bebe4cab90784bf3eb9c4695895f4d1f1ce1d9c176d60",
+      "harness_hash_verified": true,
+      "helper_hashes": [
+        {
+          "file": "check_chip_art.py",
+          "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+          "matches": true
+        },
+        {
+          "file": "capture_world.py",
+          "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+          "matches": true
+        },
+        {
+          "file": "check_table_2d.py",
+          "sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+          "matches": true
+        }
+      ],
+      "helper_hashes_verified": true,
+      "source_files": 22,
+      "runtime_source_sha256": {
+        "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "source_hashes_verified": true,
+      "runtime_unchanged_during_run": true,
+      "check_count": 242,
+      "passed_check_count": 242,
+      "error_counts": {
+        "page_errors": 0,
+        "console": 0,
+        "failed_requests": 0,
+        "failed_local_responses": 0,
+        "geometry_violations": 0
+      },
+      "elapsed_seconds": 148.8,
+      "completed_ui_images": 12,
+      "capture_transports": {
+        "Unmodified visible compositor region (Chromium CDP)": 12
+      },
+      "region_comparison_count": 24,
+      "comparison_metrics": [
+        {
+          "first": "maker-original-repeat",
+          "second": "chipStyle-gilded",
+          "region": "chips",
+          "mean_absolute_rgb": 37.472648,
+          "fraction_changed_at_least_8": 0.46912,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipStyle-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipEdge-solid",
+          "region": "chips",
+          "mean_absolute_rgb": 8.202208,
+          "fraction_changed_at_least_8": 0.159837,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipEdge-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "shoe",
+          "mean_absolute_rgb": 10.378113,
+          "fraction_changed_at_least_8": 0.419714,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "discard",
+          "mean_absolute_rgb": 2.335231,
+          "fraction_changed_at_least_8": 0.166983,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-brass",
+          "region": "shoe",
+          "mean_absolute_rgb": 4.271065,
+          "fraction_changed_at_least_8": 0.363275,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-brass",
+          "region": "discard",
+          "mean_absolute_rgb": 3.232764,
+          "fraction_changed_at_least_8": 0.374763,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "equipment-chrome",
+          "second": "equipment-brass",
+          "region": "shoe",
+          "mean_absolute_rgb": 8.153153,
+          "fraction_changed_at_least_8": 0.418919,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "equipment-chrome",
+          "second": "equipment-brass",
+          "region": "discard",
+          "mean_absolute_rgb": 3.734978,
+          "fraction_changed_at_least_8": 0.414611,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-brass",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-smoke",
+          "region": "shoe",
+          "mean_absolute_rgb": 5.525437,
+          "fraction_changed_at_least_8": 0.31876,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-smoke",
+          "region": "discard",
+          "mean_absolute_rgb": 5.032891,
+          "fraction_changed_at_least_8": 0.393738,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "equipment-chrome",
+          "second": "equipment-smoke",
+          "region": "shoe",
+          "mean_absolute_rgb": 15.263381,
+          "fraction_changed_at_least_8": 0.435612,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "equipment-chrome",
+          "second": "equipment-smoke",
+          "region": "discard",
+          "mean_absolute_rgb": 6.467426,
+          "fraction_changed_at_least_8": 0.404175,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "equipment-brass",
+          "second": "equipment-smoke",
+          "region": "shoe",
+          "mean_absolute_rgb": 9.049285,
+          "fraction_changed_at_least_8": 0.431638,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "equipment-brass",
+          "second": "equipment-smoke",
+          "region": "discard",
+          "mean_absolute_rgb": 5.797596,
+          "fraction_changed_at_least_8": 0.457306,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-smoke",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "table-before",
+          "second": "table-after",
+          "region": "chips",
+          "mean_absolute_rgb": 48.841191,
+          "fraction_changed_at_least_8": 0.604803,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "table-before",
+          "second": "table-after",
+          "region": "wager",
+          "mean_absolute_rgb": 46.209635,
+          "fraction_changed_at_least_8": 0.573785,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        }
+      ],
+      "noise": {
+        "chips": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "shoe": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "discard": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "wager": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        }
+      },
+      "state_failures": [],
+      "pre_maker_state_sha256": "425047198e57d08622de05a43b4b8e807a57548af0cee12d60edf79a93d0d07a",
+      "preserved_state_sha256": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+      "image_state_sha256": {
+        "table-before.png": "425047198e57d08622de05a43b4b8e807a57548af0cee12d60edf79a93d0d07a",
+        "maker-original.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "maker-original-repeat.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "chipStyle-gilded.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "chipStyle-restored.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "chipEdge-solid.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "chipEdge-restored.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "equipment-chrome.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "equipment-brass.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "equipment-smoke.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "equipment-original-restored.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1",
+        "table-after.png": "bf540629253ff917c47118e6ede1d002a0c6fc646845adeeabb763d8a97bb0c1"
+      },
+      "look_by_image": {
+        "table-before.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "gilded",
+          "chipEdge": "classic",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original-repeat.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipStyle-gilded.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "gilded",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipStyle-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipEdge-solid.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "solid",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipEdge-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-chrome.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "chrome",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-brass.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "brass",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-smoke.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "smoke",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-original-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "table-after.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        }
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "actual_webgl_recorded": true,
+      "all_recorded_webgl_ready": true,
+      "canvas_identity_check_count": 12,
+      "expected_pixel_outcomes_verified": true,
+      "case_verified": true,
+      "job_id": 152151578553,
+      "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49429781749/job/152151578553",
+      "workflow_head_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "report_checkout_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "report": {
+        "path": "run-49429781749/chip-options-cinematic-desktop-candidate/report.json",
+        "sha256": "332ba7d057a3ec07ee6cd2e38e9fcfa956dccd81059393fc2df8bd29945b398d"
+      },
+      "archive": {
+        "path": "run-49429781749/chip-options-cinematic-desktop-candidate.zip",
+        "sha256": "b884c518da6530dd6a1216d82adf231591a75df8ef44471a36404c8fb30b5657",
+        "bytes": 3471077,
+        "verified": true
+      },
+      "images": [
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/chipEdge-restored.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/chipEdge-solid.png",
+          "sha256": "bb34d9cebbd2939464d59fdae69c5d7cbc2b89b856c0c3e86860be5a2ebb60af",
+          "report_sha256": "bb34d9cebbd2939464d59fdae69c5d7cbc2b89b856c0c3e86860be5a2ebb60af",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/chipStyle-gilded.png",
+          "sha256": "7755d7734ee92565be3a01b71a86e85c06e3d62dd5cd99770651b39e64c99203",
+          "report_sha256": "7755d7734ee92565be3a01b71a86e85c06e3d62dd5cd99770651b39e64c99203",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/chipStyle-restored.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/equipment-brass.png",
+          "sha256": "b340aed352c264021b226e38cf6c230c9c869a7d2ac6d4b44af82e0111f1f5b6",
+          "report_sha256": "b340aed352c264021b226e38cf6c230c9c869a7d2ac6d4b44af82e0111f1f5b6",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/equipment-chrome.png",
+          "sha256": "749f223ed70d16612cf466ba07f74eada5af662f5d2db0025e86b2f7be141b48",
+          "report_sha256": "749f223ed70d16612cf466ba07f74eada5af662f5d2db0025e86b2f7be141b48",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/equipment-original-restored.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/equipment-smoke.png",
+          "sha256": "7968bf8f1aeac7c6484d843eac2ee0f79e1a5538521b8e8e99610de3fa55e185",
+          "report_sha256": "7968bf8f1aeac7c6484d843eac2ee0f79e1a5538521b8e8e99610de3fa55e185",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/maker-original-repeat.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/maker-original.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/table-after.png",
+          "sha256": "8b59f01fc51cc8bb86abbccdbcd7c203f34be38e897b84865076bd42d75028ea",
+          "report_sha256": "8b59f01fc51cc8bb86abbccdbcd7c203f34be38e897b84865076bd42d75028ea",
+          "verified": true,
+          "pixel_size": {
+            "width": 504,
+            "height": 328
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-desktop-candidate/table-before.png",
+          "sha256": "ae4d68e4453bed2f1b06ff3f6baced28bcc5bd45a46dca9bcd253fd8d4efba94",
+          "report_sha256": "ae4d68e4453bed2f1b06ff3f6baced28bcc5bd45a46dca9bcd253fd8d4efba94",
+          "verified": true,
+          "pixel_size": {
+            "width": 504,
+            "height": 328
+          }
+        }
+      ],
+      "all_png_hashes_verified": true,
+      "initialization_differences": [
+        {
+          "path": "profile.set.studioLooks",
+          "kind": "added",
+          "after": []
+        }
+      ],
+      "initialization_permitted": true,
+      "graphics_implementations": [
+        {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "errors": []
+        }
+      ],
+      "webgl_error_count": 0
+    },
+    {
+      "artifact_id": 16826874961,
+      "artifact_name": "chip-options-cinematic-phone-candidate",
+      "artifact_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49429781749/artifacts/16826874961",
+      "workflow_run_id": 49429781749,
+      "negative_control": false,
+      "status": "passed",
+      "view": "cinematic",
+      "profile": "phone",
+      "build": "Queen City 21 \u00b7 bf0225ef1ec0",
+      "runtime_reference_commit": "c35c9f72b95d49e0ede749d894fbb11afbb59e12",
+      "harness_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "harness_sha256": "7eb9382b17ab1a6cf80bebe4cab90784bf3eb9c4695895f4d1f1ce1d9c176d60",
+      "harness_hash_verified": true,
+      "helper_hashes": [
+        {
+          "file": "check_chip_art.py",
+          "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+          "matches": true
+        },
+        {
+          "file": "capture_world.py",
+          "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+          "matches": true
+        },
+        {
+          "file": "check_table_2d.py",
+          "sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+          "matches": true
+        }
+      ],
+      "helper_hashes_verified": true,
+      "source_files": 22,
+      "runtime_source_sha256": {
+        "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "source_hashes_verified": true,
+      "runtime_unchanged_during_run": true,
+      "check_count": 182,
+      "passed_check_count": 182,
+      "error_counts": {
+        "page_errors": 0,
+        "console": 0,
+        "failed_requests": 0,
+        "failed_local_responses": 0,
+        "geometry_violations": 0
+      },
+      "elapsed_seconds": 103.529,
+      "completed_ui_images": 10,
+      "capture_transports": {
+        "Unmodified visible compositor region (Chromium CDP)": 10
+      },
+      "region_comparison_count": 12,
+      "comparison_metrics": [
+        {
+          "first": "maker-original-repeat",
+          "second": "chipStyle-gilded",
+          "region": "chips",
+          "mean_absolute_rgb": 37.646347,
+          "fraction_changed_at_least_8": 0.47089,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipStyle-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipEdge-solid",
+          "region": "chips",
+          "mean_absolute_rgb": 8.637215,
+          "fraction_changed_at_least_8": 0.167466,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipEdge-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "shoe",
+          "mean_absolute_rgb": 10.597222,
+          "fraction_changed_at_least_8": 0.422222,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "discard",
+          "mean_absolute_rgb": 2.330065,
+          "fraction_changed_at_least_8": 0.153595,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "table-before",
+          "second": "table-after",
+          "region": "chips",
+          "mean_absolute_rgb": 46.432825,
+          "fraction_changed_at_least_8": 0.587916,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "table-before",
+          "second": "table-after",
+          "region": "wager",
+          "mean_absolute_rgb": 46.224392,
+          "fraction_changed_at_least_8": 0.702257,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        }
+      ],
+      "noise": {
+        "chips": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "shoe": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "discard": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "wager": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        }
+      },
+      "state_failures": [],
+      "pre_maker_state_sha256": "06f161717b6f3179287b5c1a65d474156dee466316d9d05ad7386a1916c61ef3",
+      "preserved_state_sha256": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+      "image_state_sha256": {
+        "table-before.png": "06f161717b6f3179287b5c1a65d474156dee466316d9d05ad7386a1916c61ef3",
+        "maker-original.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "maker-original-repeat.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "chipStyle-gilded.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "chipStyle-restored.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "chipEdge-solid.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "chipEdge-restored.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "equipment-chrome.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "equipment-original-restored.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742",
+        "table-after.png": "0c64c8ddf15dfb68f2f4d3a1dfa5829fed32506e4e67cf145171e6bec7161742"
+      },
+      "look_by_image": {
+        "table-before.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "gilded",
+          "chipEdge": "classic",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original-repeat.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipStyle-gilded.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "gilded",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipStyle-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipEdge-solid.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "solid",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipEdge-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-chrome.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "chrome",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-original-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "table-after.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        }
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "actual_webgl_recorded": true,
+      "all_recorded_webgl_ready": true,
+      "canvas_identity_check_count": 10,
+      "expected_pixel_outcomes_verified": true,
+      "case_verified": true,
+      "job_id": 152151578580,
+      "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49429781749/job/152151578580",
+      "workflow_head_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "report_checkout_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "report": {
+        "path": "run-49429781749/chip-options-cinematic-phone-candidate/report.json",
+        "sha256": "1570d6036627a03447f06eb20badac31191f8d6f34c3b69232072c72a74cc319"
+      },
+      "archive": {
+        "path": "run-49429781749/chip-options-cinematic-phone-candidate.zip",
+        "sha256": "255f97c32daa5d4850dac0a153bd4f5b7c919f5aacb8b7cd68a4f3ba999514f1",
+        "bytes": 1273025,
+        "verified": true
+      },
+      "images": [
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/chipEdge-restored.png",
+          "sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "report_sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/chipEdge-solid.png",
+          "sha256": "633d2758c766f6ad96ca8b35add2b13fda6cca0a4cc8f44347366db2480eba0f",
+          "report_sha256": "633d2758c766f6ad96ca8b35add2b13fda6cca0a4cc8f44347366db2480eba0f",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/chipStyle-gilded.png",
+          "sha256": "a6234cbe3d9d12b38181c55c48a5682647591671e1801ca66259daf1669fb029",
+          "report_sha256": "a6234cbe3d9d12b38181c55c48a5682647591671e1801ca66259daf1669fb029",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/chipStyle-restored.png",
+          "sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "report_sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/equipment-chrome.png",
+          "sha256": "61f28b1b9dc955b9e5bf08f4dad166e13b807840d00c378e6e4556048152595c",
+          "report_sha256": "61f28b1b9dc955b9e5bf08f4dad166e13b807840d00c378e6e4556048152595c",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/equipment-original-restored.png",
+          "sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "report_sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/maker-original-repeat.png",
+          "sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "report_sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/maker-original.png",
+          "sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "report_sha256": "cd75ef33de2559c96dfabb8523d531cf03c7c90e513c36cddc9a8ff9241dd97e",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/table-after.png",
+          "sha256": "ccfa9ace4ffb3111c3fa228acf2a3bc1ab8e1f5a500228673612b100da10af33",
+          "report_sha256": "ccfa9ace4ffb3111c3fa228acf2a3bc1ab8e1f5a500228673612b100da10af33",
+          "verified": true,
+          "pixel_size": {
+            "width": 376,
+            "height": 413
+          }
+        },
+        {
+          "file": "run-49429781749/chip-options-cinematic-phone-candidate/table-before.png",
+          "sha256": "b6024b48e2ca0d99244d47613ad66e1685d08c0bd7ea4e3bca80a3934f445c76",
+          "report_sha256": "b6024b48e2ca0d99244d47613ad66e1685d08c0bd7ea4e3bca80a3934f445c76",
+          "verified": true,
+          "pixel_size": {
+            "width": 376,
+            "height": 413
+          }
+        }
+      ],
+      "all_png_hashes_verified": true,
+      "initialization_differences": [
+        {
+          "path": "profile.set.studioLooks",
+          "kind": "added",
+          "after": []
+        }
+      ],
+      "initialization_permitted": true,
+      "graphics_implementations": [
+        {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "errors": []
+        }
+      ],
+      "webgl_error_count": 0
+    },
+    {
+      "artifact_id": 16828242599,
+      "artifact_name": "chip-options-classic-phone-candidate",
+      "artifact_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49430791033/artifacts/16828242599",
+      "workflow_run_id": 49430791033,
+      "negative_control": false,
+      "status": "passed",
+      "view": "classic",
+      "profile": "phone",
+      "build": "Queen City 21 \u00b7 bf0225ef1ec0",
+      "runtime_reference_commit": "c35c9f72b95d49e0ede749d894fbb11afbb59e12",
+      "harness_commit": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+      "harness_sha256": "574f812dea272830bda2b3e98ee508de65f1d12c53052c878dc9a89d939277c0",
+      "harness_hash_verified": true,
+      "helper_hashes": [
+        {
+          "file": "check_chip_art.py",
+          "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+          "matches": true
+        },
+        {
+          "file": "capture_world.py",
+          "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+          "matches": true
+        },
+        {
+          "file": "check_table_2d.py",
+          "sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+          "matches": true
+        }
+      ],
+      "helper_hashes_verified": true,
+      "source_files": 22,
+      "runtime_source_sha256": {
+        "index.html": "a4e8ca8b12c668a6db1c38f1185ea79069ebe4e346122688fc6e91090d5cbf1e",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "185173d120706c1a5799834fde12ac03d950762646ae1254827b1a114bcbf1de",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "source_hashes_verified": true,
+      "runtime_unchanged_during_run": true,
+      "check_count": 164,
+      "passed_check_count": 164,
+      "error_counts": {
+        "page_errors": 0,
+        "console": 0,
+        "failed_requests": 0,
+        "failed_local_responses": 0,
+        "geometry_violations": 0
+      },
+      "elapsed_seconds": 21.256,
+      "completed_ui_images": 10,
+      "capture_transports": {
+        "Unmodified visible compositor region (Chromium CDP)": 10
+      },
+      "region_comparison_count": 12,
+      "comparison_metrics": [
+        {
+          "first": "maker-original-repeat",
+          "second": "chipStyle-gilded",
+          "region": "chips",
+          "mean_absolute_rgb": 45.784892,
+          "fraction_changed_at_least_8": 0.499593,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipStyle-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipEdge-solid",
+          "region": "chips",
+          "mean_absolute_rgb": 6.371274,
+          "fraction_changed_at_least_8": 0.130081,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "chipEdge-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "shoe",
+          "mean_absolute_rgb": 4.128566,
+          "fraction_changed_at_least_8": 0.345721,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "discard",
+          "mean_absolute_rgb": 2.431193,
+          "fraction_changed_at_least_8": 0.018349,
+          "unmasked": {
+            "mean_absolute_rgb": 0.418544,
+            "fraction_changed_at_least_8": 0.001126
+          },
+          "painted_support": {
+            "asset": "img/discard.webp",
+            "asset_sha256": "cbb6921b76331bbf45a081fcf46afd48e4b9954bdbc397a5be7558db53a5606f",
+            "source_alpha_minimum": 64,
+            "samples_per_axis": 8,
+            "majority_coverage_minimum": 128,
+            "supported_pixels": 109,
+            "total_region_pixels": 1776,
+            "file": "discard-source-frame-support.png",
+            "sha256": "60ba676ee6b71fc5796271434cb48c9fa0b2f8851c8df82ec75a1c0a7b5fc315"
+          },
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "unmasked": {
+            "mean_absolute_rgb": 0.0,
+            "fraction_changed_at_least_8": 0.0
+          },
+          "painted_support": {
+            "asset": "img/discard.webp",
+            "asset_sha256": "cbb6921b76331bbf45a081fcf46afd48e4b9954bdbc397a5be7558db53a5606f",
+            "source_alpha_minimum": 64,
+            "samples_per_axis": 8,
+            "majority_coverage_minimum": 128,
+            "supported_pixels": 109,
+            "total_region_pixels": 1776,
+            "file": "discard-source-frame-support.png",
+            "sha256": "60ba676ee6b71fc5796271434cb48c9fa0b2f8851c8df82ec75a1c0a7b5fc315"
+          },
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "table-before",
+          "second": "table-after",
+          "region": "chips",
+          "mean_absolute_rgb": 44.482768,
+          "fraction_changed_at_least_8": 0.644086,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        },
+        {
+          "first": "table-before",
+          "second": "table-after",
+          "region": "wager",
+          "mean_absolute_rgb": 65.455418,
+          "fraction_changed_at_least_8": 0.718107,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": true
+        }
+      ],
+      "noise": {
+        "chips": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 6.8e-05,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "shoe": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "discard": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "discard",
+          "mean_absolute_rgb": 0.073394,
+          "fraction_changed_at_least_8": 0.0,
+          "unmasked": {
+            "mean_absolute_rgb": 0.012387,
+            "fraction_changed_at_least_8": 0.0
+          },
+          "painted_support": {
+            "asset": "img/discard.webp",
+            "asset_sha256": "cbb6921b76331bbf45a081fcf46afd48e4b9954bdbc397a5be7558db53a5606f",
+            "source_alpha_minimum": 64,
+            "samples_per_axis": 8,
+            "majority_coverage_minimum": 128,
+            "supported_pixels": 109,
+            "total_region_pixels": 1776,
+            "file": "discard-source-frame-support.png",
+            "sha256": "60ba676ee6b71fc5796271434cb48c9fa0b2f8851c8df82ec75a1c0a7b5fc315"
+          }
+        },
+        "wager": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 6.8e-05,
+          "fraction_changed_at_least_8": 0.0
+        }
+      },
+      "state_failures": [],
+      "pre_maker_state_sha256": "3613a2b0d4a7eb30741e6e1358a6b9cfb124f4bb59b4343fac8666d37dee5f86",
+      "preserved_state_sha256": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+      "image_state_sha256": {
+        "table-before.png": "3613a2b0d4a7eb30741e6e1358a6b9cfb124f4bb59b4343fac8666d37dee5f86",
+        "maker-original.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "maker-original-repeat.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "chipStyle-gilded.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "chipStyle-restored.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "chipEdge-solid.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "chipEdge-restored.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "equipment-chrome.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "equipment-original-restored.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b",
+        "table-after.png": "20d2417d2c32fabdb7d8bbd16bcc235276761bff037221157f62d02812915f2b"
+      },
+      "look_by_image": {
+        "table-before.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "gilded",
+          "chipEdge": "classic",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original-repeat.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipStyle-gilded.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "gilded",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipStyle-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipEdge-solid.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "solid",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "chipEdge-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-chrome.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "chrome",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-original-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "table-after.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        }
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "actual_webgl_recorded": false,
+      "all_recorded_webgl_ready": true,
+      "canvas_identity_check_count": 0,
+      "expected_pixel_outcomes_verified": true,
+      "case_verified": true,
+      "job_id": 152155086447,
+      "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49430791033/job/152155086447",
+      "workflow_head_commit": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+      "report_checkout_commit": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+      "report": {
+        "path": "run-49430791033/chip-options-classic-phone-candidate/report.json",
+        "sha256": "52bcea506144ac93ac87e8ac3a62a52d403e424774f647e8543cf4430613e504"
+      },
+      "archive": {
+        "path": "run-49430791033/chip-options-classic-phone-candidate.zip",
+        "sha256": "a46dab87527304a6ed23187d2097edb1ee9b8818b7789b37d80314a0ec603a1c",
+        "bytes": 1654707,
+        "verified": true
+      },
+      "images": [
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/chipEdge-restored.png",
+          "sha256": "152c45db1d4467660362ac16a62e3e24fb013562182c1187851e783c0e3d3aa7",
+          "report_sha256": "152c45db1d4467660362ac16a62e3e24fb013562182c1187851e783c0e3d3aa7",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/chipEdge-solid.png",
+          "sha256": "116330444442da47f558264a58b0f84594f27df5fa734deaac153cf0fa622acd",
+          "report_sha256": "116330444442da47f558264a58b0f84594f27df5fa734deaac153cf0fa622acd",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/chipStyle-gilded.png",
+          "sha256": "0def77e3b44eed646dcc4d841549f425878238e0942732b57a2dba59968578e8",
+          "report_sha256": "0def77e3b44eed646dcc4d841549f425878238e0942732b57a2dba59968578e8",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/chipStyle-restored.png",
+          "sha256": "152c45db1d4467660362ac16a62e3e24fb013562182c1187851e783c0e3d3aa7",
+          "report_sha256": "152c45db1d4467660362ac16a62e3e24fb013562182c1187851e783c0e3d3aa7",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/discard-source-frame-support.png",
+          "sha256": "60ba676ee6b71fc5796271434cb48c9fa0b2f8851c8df82ec75a1c0a7b5fc315",
+          "report_sha256": "60ba676ee6b71fc5796271434cb48c9fa0b2f8851c8df82ec75a1c0a7b5fc315",
+          "verified": true,
+          "pixel_size": {
+            "width": 37,
+            "height": 48
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/equipment-chrome.png",
+          "sha256": "220f284c7a0a7d13cef84092fef3d8f69338e13253b5a19a4d6baf56974f1050",
+          "report_sha256": "220f284c7a0a7d13cef84092fef3d8f69338e13253b5a19a4d6baf56974f1050",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/equipment-original-restored.png",
+          "sha256": "060772e4d3c3d21529b29b441622fcecd7b575a5885d1d8362776b804b00bb3a",
+          "report_sha256": "060772e4d3c3d21529b29b441622fcecd7b575a5885d1d8362776b804b00bb3a",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/maker-original-repeat.png",
+          "sha256": "060772e4d3c3d21529b29b441622fcecd7b575a5885d1d8362776b804b00bb3a",
+          "report_sha256": "060772e4d3c3d21529b29b441622fcecd7b575a5885d1d8362776b804b00bb3a",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/maker-original.png",
+          "sha256": "c304d846418ab56165cb3a80717b2977d932585fc5335e838ae39b652ff994d9",
+          "report_sha256": "c304d846418ab56165cb3a80717b2977d932585fc5335e838ae39b652ff994d9",
+          "verified": true,
+          "pixel_size": {
+            "width": 366,
+            "height": 211
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/table-after.png",
+          "sha256": "1d9aeb4222304a7c287efd927b3326b836d44aa6f657a5aa2da2ce2d320e80b0",
+          "report_sha256": "1d9aeb4222304a7c287efd927b3326b836d44aa6f657a5aa2da2ce2d320e80b0",
+          "verified": true,
+          "pixel_size": {
+            "width": 342,
+            "height": 640
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-classic-phone-candidate/table-before.png",
+          "sha256": "6f25906e33f5d4b97c54e6fafcd12609a16acc975efe7e633e8b1a6723a64532",
+          "report_sha256": "6f25906e33f5d4b97c54e6fafcd12609a16acc975efe7e633e8b1a6723a64532",
+          "verified": true,
+          "pixel_size": {
+            "width": 342,
+            "height": 640
+          }
+        }
+      ],
+      "all_png_hashes_verified": true,
+      "initialization_differences": [
+        {
+          "path": "profile.set.studioLooks",
+          "kind": "added",
+          "after": []
+        }
+      ],
+      "initialization_permitted": true,
+      "painted_support_mask": {
+        "asset": "img/discard.webp",
+        "asset_sha256": "cbb6921b76331bbf45a081fcf46afd48e4b9954bdbc397a5be7558db53a5606f",
+        "source_alpha_minimum": 64,
+        "samples_per_axis": 8,
+        "majority_coverage_minimum": 128,
+        "supported_pixels": 109,
+        "total_region_pixels": 1776,
+        "file": "discard-source-frame-support.png",
+        "sha256": "60ba676ee6b71fc5796271434cb48c9fa0b2f8851c8df82ec75a1c0a7b5fc315"
+      },
+      "painted_support_verified": true,
+      "graphics_implementations": [],
+      "webgl_error_count": 0
+    },
+    {
+      "artifact_id": 16828627472,
+      "artifact_name": "chip-options-cinematic-desktop-old-renderer-negative-control",
+      "artifact_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49430791033/artifacts/16828627472",
+      "workflow_run_id": 49430791033,
+      "negative_control": true,
+      "status": "passed",
+      "view": "cinematic",
+      "profile": "desktop",
+      "build": "Queen City 21 \u00b7 ccbafdba2b1a",
+      "runtime_reference_commit": "6281f23391c678c6bc7a7452dbd90ef7201c7391",
+      "harness_commit": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+      "harness_sha256": "574f812dea272830bda2b3e98ee508de65f1d12c53052c878dc9a89d939277c0",
+      "harness_hash_verified": true,
+      "helper_hashes": [
+        {
+          "file": "check_chip_art.py",
+          "sha256": "05559caf6604625786181eac8140650c45ce2a8a5bf72c7d67b590d363b02200",
+          "matches": true
+        },
+        {
+          "file": "capture_world.py",
+          "sha256": "327c204a24645279723ba3783249127798ed50218d766e9cba52d5f5d7d0de64",
+          "matches": true
+        },
+        {
+          "file": "check_table_2d.py",
+          "sha256": "e17a9b7ea7e03a436cef794c3b9391ebaa8866999b23eed1285b84de03fead8c",
+          "matches": true
+        }
+      ],
+      "helper_hashes_verified": true,
+      "source_files": 22,
+      "runtime_source_sha256": {
+        "index.html": "39a84d121bb11fa919ec813c2b38cad3bc302f07b9b8ceffb044a0b1612e0e4b",
+        "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "img/worlds/casino-preview.webp": "ce54f94d8193b89d0543558cdbe6aae936ab1e621cc31aa1b1c03f06f79033d4",
+        "casino-room.js": "9485183310a184cc0e974b8bdaa028ac03982db0c76343c7a62af458c6e1e4dc",
+        "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "sw.js": "36a083ef92953a6d9da311ff12fea7b403bc916dc22e037bdbcac209284bc73f",
+        "table-scene.js": "499939308f3e354dc3b27a899e212d33c2890b2597e93ccb4c97e0ddd052b5eb",
+        "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+        "table-scene.css": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+        "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+        "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+        "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+        "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+        "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+        "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+        "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+        "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+        "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+      },
+      "source_hashes_verified": true,
+      "runtime_unchanged_during_run": true,
+      "check_count": 101,
+      "passed_check_count": 101,
+      "error_counts": {
+        "page_errors": 0,
+        "console": 0,
+        "failed_requests": 0,
+        "failed_local_responses": 0,
+        "geometry_violations": 0
+      },
+      "elapsed_seconds": 58.634,
+      "completed_ui_images": 4,
+      "capture_transports": {
+        "Unmodified visible compositor region (Chromium CDP)": 4
+      },
+      "region_comparison_count": 6,
+      "comparison_metrics": [
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": false
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "threshold": {
+            "mean_absolute_rgb": 0.5,
+            "fraction_changed_at_least_8": 0.01
+          },
+          "candidate_gate_passed": false
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-chrome",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        },
+        {
+          "first": "maker-original-repeat",
+          "second": "equipment-original-restored",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0,
+          "tolerance": {
+            "mean_absolute_rgb": 0.25,
+            "fraction_changed_at_least_8": 0.002
+          },
+          "restoration_passed": true
+        }
+      ],
+      "noise": {
+        "chips": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "chips",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "shoe": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "shoe",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        },
+        "discard": {
+          "first": "maker-original",
+          "second": "maker-original-repeat",
+          "region": "discard",
+          "mean_absolute_rgb": 0.0,
+          "fraction_changed_at_least_8": 0.0
+        }
+      },
+      "state_failures": [],
+      "pre_maker_state_sha256": "e7fe75a97a0246eca26a9680b76c93d4fb5ec228deddfbe76d1cecf8dde0a9d0",
+      "preserved_state_sha256": "a5b03ccec86f8be7c49b0892dd685fa2c69f5c1635b2c4ed809fe33a68f120a8",
+      "image_state_sha256": {
+        "maker-original.png": "a5b03ccec86f8be7c49b0892dd685fa2c69f5c1635b2c4ed809fe33a68f120a8",
+        "maker-original-repeat.png": "a5b03ccec86f8be7c49b0892dd685fa2c69f5c1635b2c4ed809fe33a68f120a8",
+        "equipment-chrome.png": "a5b03ccec86f8be7c49b0892dd685fa2c69f5c1635b2c4ed809fe33a68f120a8",
+        "equipment-original-restored.png": "a5b03ccec86f8be7c49b0892dd685fa2c69f5c1635b2c4ed809fe33a68f120a8"
+      },
+      "look_by_image": {
+        "maker-original.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "maker-original-repeat.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-chrome.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "chrome",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        },
+        "equipment-original-restored.png": {
+          "felt": "#114735",
+          "rail": "#603b29",
+          "back": "red",
+          "trim": "#d6b782",
+          "deck": "classic",
+          "world": "casino",
+          "texture": "baize",
+          "railMaterial": "wood",
+          "lighting": "off",
+          "room": "classic",
+          "lightColor": "#e8c580",
+          "intensity": 35,
+          "motion": false,
+          "reaction": false,
+          "stitch": false,
+          "stitchColor": "#bd9864",
+          "chipStyle": "neon",
+          "chipEdge": "wide",
+          "cardEdge": "classic",
+          "equipment": "classic",
+          "metal": "classic",
+          "font": "classic",
+          "mark": "bridge",
+          "buttons": "classic",
+          "chipColors": {
+            "1": "#ece8de",
+            "5": "#c62828",
+            "25": "#1f7a3a",
+            "100": "#24252a",
+            "500": "#5b2a86",
+            "1000": "#dfa225"
+          },
+          "theme": "custom"
+        }
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "160.0.8195.19"
+      },
+      "actual_webgl_recorded": true,
+      "all_recorded_webgl_ready": true,
+      "canvas_identity_check_count": 4,
+      "expected_pixel_outcomes_verified": true,
+      "case_verified": true,
+      "job_id": 152155086708,
+      "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49430791033/job/152155086708",
+      "workflow_head_commit": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+      "report_checkout_commit": "6281f23391c678c6bc7a7452dbd90ef7201c7391",
+      "report": {
+        "path": "run-49430791033/chip-options-cinematic-desktop-old-renderer-negative-control/report.json",
+        "sha256": "d3d463728d3eaf1d83b8da774bf19db827369fa1817b70c4ffb91c6644a10c5f"
+      },
+      "archive": {
+        "path": "run-49430791033/chip-options-cinematic-desktop-old-renderer-negative-control.zip",
+        "sha256": "5d19658013bbd4f01561e5200a33380a3acdf10e7b97a9039f0bb9356e77ed08",
+        "bytes": 1235006,
+        "verified": true
+      },
+      "images": [
+        {
+          "file": "run-49430791033/chip-options-cinematic-desktop-old-renderer-negative-control/equipment-chrome.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-cinematic-desktop-old-renderer-negative-control/equipment-original-restored.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-cinematic-desktop-old-renderer-negative-control/maker-original-repeat.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        },
+        {
+          "file": "run-49430791033/chip-options-cinematic-desktop-old-renderer-negative-control/maker-original.png",
+          "sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "report_sha256": "aa5e46ad1afa22c5a720fbdea0bb4f4ce30ea845b2d98291360a7625397253f9",
+          "verified": true,
+          "pixel_size": {
+            "width": 661,
+            "height": 393
+          }
+        }
+      ],
+      "all_png_hashes_verified": true,
+      "initialization_differences": [
+        {
+          "path": "profile.set.studioLooks",
+          "kind": "added",
+          "after": []
+        }
+      ],
+      "initialization_permitted": true,
+      "graphics_implementations": [
+        {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "errors": []
+        }
+      ],
+      "webgl_error_count": 0
+    }
+  ],
+  "visual_reviews": [
+    {
+      "scope": "candidate_real_3d",
+      "path": "run-49429781749/visual-review-3d.json",
+      "expected_ui_frames": 22,
+      "present": true,
+      "sha256": "fb2f366652b7fabc4e0dc723b9b672fd53bca3a4a6a4142459001c115aae6400",
+      "accepted": true,
+      "reviewer": "chip_3d"
+    },
+    {
+      "scope": "candidate_original_2d",
+      "path": "run-49430791033/visual-review-2d.json",
+      "expected_ui_frames": 10,
+      "present": true,
+      "sha256": "070ad655193d59f96ee72df5ec31c6bda3fbe65415793087e3f47da183762bd2",
+      "accepted": true,
+      "reviewer": "verify_live_status"
+    },
+    {
+      "scope": "negative_real_3d",
+      "path": "run-49430791033/visual-review-negative-control.json",
+      "expected_ui_frames": 4,
+      "present": true,
+      "sha256": "c13618259c1de939fcc5eaf3fbb157675997c5b551baa87372e9dd2c98715b07",
+      "accepted": true,
+      "reviewer": "/root/chip_3d"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "run_id": 49429316375,
+      "head_commit": "c16152c05a43d956ead40965212143f51304a5dc",
+      "directory": "run-49429316375",
+      "retained_as_acceptance": false,
+      "result": "All four cases stopped at a saved-state equality assertion before pixel comparisons. That harness had no complete before/after state diff; subsequent evidence confirmed the first Maker empty-library initialization."
+    },
+    {
+      "run_id": 49429781749,
+      "head_commit": "0b1b75c883c3d8d6e2352d2a6a31c248a76b86df",
+      "directory": "run-49429781749",
+      "retained_as_acceptance": "Only two passing actual-3D candidate cases",
+      "replaced_failures": {
+        "original_2d": "Whole discard element bounds diluted the subtle acrylic-frame response; both the failed full-bounds metrics and the fixed source-mask method remain recorded.",
+        "negative_control": "The pre-wager baseline additionally saved an existing empty train.dly default. The follow-up stages the same real $25 wager as candidates; no training fields were excluded."
+      }
+    }
+  ],
+  "methodology_record": {
+    "path": "discard-mask-methodology.json",
+    "sha256": "686bebfe83e5d829599aed87ec5e1a858415aed10aadc39abb848ac800c4aa05"
+  },
+  "limits": [
+    "Captures are unmodified visible compositor regions, not whole-viewport or physical-device performance certification.",
+    "The 2D acrylic discard response is subtle:109 of1776 bounding-box pixels are fixed painted-source support; only2 exceed8 channel levels. Full-bounds metrics remain below the unchanged candidate gate and are preserved.",
+    "The pinned old-renderer case is an expected negative control, separate from candidate acceptance.",
+    "Actual 3D uses Chromium/ANGLE/SwiftShader, not physical-device performance measurement.",
+    "Direct equipment pixel assertions cover shoe and discard holder; tray evidence is supplementary and visual.",
+    "Broad repository and native workflows were not rerun or re-certified for this material-only correction. Prior documented CHIP-001 limitations remain.",
+    "This web publication does not distribute a native app binary."
+  ],
+  "state": "accepted_for_web_release",
+  "recorded_at_utc": "2026-12-15T00:42:08Z",
+  "publication_pending": true,
+  "accepted_harness_head": "fcc0c6f29b7faec569b396dc5ee79a501e026b9b",
+  "combined_evidence_sha256": "7552515f1a83de65d982e53555e5478d6ac4031a643edcef05a431aabad8d62d",
+  "prior_public_release": {
+    "commit": "6281f23391c678c6bc7a7452dbd90ef7201c7391",
+    "build": "ccbafdba2b1a"
+  },
+  "implementation": {
+    "defect": "The old 3D renderer never read look.equipment; stored finish changes did not alter its equipment materials.",
+    "correction": "Dedicated reused equipment body/trim/base/glass materials implement the four existing finishes. Original copies current table materials after world lighting and restores original glass/body values.",
+    "runtime_files": [
+      "index.html",
+      "table-scene.js"
+    ],
+    "index_changes": "Only generated renderer dependency, scene fingerprint and build marker.",
+    "unchanged": [
+      "geometry",
+      "chip artwork and materials",
+      "game rules",
+      "accounting",
+      "session guard",
+      "2D styling",
+      "service worker"
+    ],
+    "source_checks": [
+      "JavaScript syntax",
+      "independent propagation, restoration, isolation and resource-lifetime review",
+      "bundled-Three material restoration including custom table colors/maps/world roughness",
+      "idempotent build stamping"
+    ]
+  },
+  "production_overlay": {
+    "parent": "6281f23391c678c6bc7a7452dbd90ef7201c7391",
+    "runtime": [
+      "index.html",
+      "table-scene.js"
+    ],
+    "dated_handoff": [
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md"
+    ],
+    "expected_files": 195,
+    "expected_other_blobs_and_modes_preserved": 191,
+    "additions": 0,
+    "deletions": 0
+  },
+  "independent_review_conclusions": {
+    "candidate_3d": "All 22 actual-3D frames individually reviewed. Same-scene chip and edge response, four desktop equipment finishes, phone Chrome response, Original restoration and table return accepted.",
+    "candidate_2d": "All ten UI frames and fixed source mask individually reviewed. Visible collection/edge changes and table return accepted. Clear-acrylic Chrome is subtle; original unmasked metrics remain below the generic threshold and are retained.",
+    "negative_control": "All four old-renderer frames individually reviewed and byte-identical despite saved Chrome; both equipment regions stay exactly unchanged. Its Original images match the corrected renderer Original."
+  },
+  "release_checks_pending": [
+    "PR and main merge",
+    "exact four-path production overlay and preservation audit",
+    "successful Pages deployment",
+    "served-byte and live-browser verification"
+  ],
+  "ci_reuse_policy": "The documentation-only acceptance commit and subsequent merge reuse the completed focused evidence for the exact frozen runtime. Prior failed runs and broader CI/native limitations are retained; no required branch protection is overridden."
+}
