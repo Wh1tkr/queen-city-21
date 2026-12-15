@@ -1316,7 +1316,7 @@
     for(let i=0;i<45000;i++){
       ctx.fillStyle=random()<.5?'#ffd9ab0e':'#0002';ctx.fillRect(random()*1024,random()*1024,2,2);
     }
-    const radius=indoors?25:index===1||index===3?35:11.4;
+    const radius=index===0?25:index===1||index===3||index===5?35:11.4;
     const ground=texture(surface,natural?undefined:indoors?[5,5]:[2,2]);
     if(index===1||index===3){
       // Cover the near-down view at maximum zoom without enlarging or
@@ -1324,7 +1324,17 @@
       const scale=radius/11.4;
       ground.repeat.set(2*scale,2*scale);ground.offset.set(1-scale,1-scale);
     }
-    const floor=mesh(natural?terrainGeometry(index):index===0?new THREE.BoxGeometry(43,.45,43):new THREE.CylinderGeometry(radius,radius,.45,96),
+    const floorGeometry=natural?terrainGeometry(index):index===0?new THREE.BoxGeometry(72,.45,72):new THREE.CylinderGeometry(radius,radius,.45,96);
+    if(indoors){
+      // Keep both the procedural grain and every scanned map at their
+      // original world scale and phase as the backing extends underfoot.
+      const uv=floorGeometry.attributes.uv,normal=floorGeometry.attributes.normal,scale=index===0?72/43:35/25;
+      for(let i=0;i<uv.count;i++){
+        const cap=Math.abs(normal.getY(i))>.5,u=uv.getX(i),v=uv.getY(i);
+        uv.setXY(i,index===0||cap?(u-.5)*scale+.5:u*scale,(v-.5)*(cap?scale:1)+.5);
+      }
+    }
+    const floor=mesh(floorGeometry,
       material({map:ground,bumpMap:ground,bumpScale:natural?.038:.012,roughness:natural?.97:index===1?.77:.83}),scenery);
     if(index===1||index===3){
       // The added floor stays beneath the viewer; the original deck is
@@ -1352,8 +1362,20 @@
             roughnessFactor=.58+.36*roughnessFactor;
           #endif
         `);
+        // Retain the complete room floor. Only its added far-side
+        // backing is cut away, keeping the window views open.
+        const outside=index===0?'max(abs(roomFloorXZ.x),abs(roomFloorXZ.y))>21.5':'dot(roomFloorXZ,roomFloorXZ)>625.';
+        shader.uniforms.roomFloorCutNormal={value:roomCut.normal};
+        shader.vertexShader='varying vec2 roomFloorXZ;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`
+          #include <worldpos_vertex>
+          roomFloorXZ=(modelMatrix*vec4(transformed,1.)).xz;
+        `);
+        shader.fragmentShader='uniform vec3 roomFloorCutNormal;\nvarying vec2 roomFloorXZ;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+          #include <clipping_planes_fragment>
+          if(${outside}&&dot(roomFloorXZ,roomFloorCutNormal.xz)>0.)discard;
+        `);
       };
-      floor.material.customProgramCacheKey=()=> 'satin-room-floor-v2';
+      floor.material.customProgramCacheKey=()=>index===0?'satin-viewer-side-casino-floor-v1':'satin-viewer-side-lodge-floor-v1';
       scanSurface(floor.material,'wooden_floor_01',index===0?3:5,index===0?{color:'#b8aa95',normal:.2,roughness:.84}:{normal:.24,roughness:.88});
     }
     floor.position.y=natural?0:-5.725;floor.receiveShadow=true;floor.userData.keepFloor=true;
@@ -1432,6 +1454,20 @@
     const snow=texture(turbulence(256,256,random));
     const clearing=mesh(new THREE.RingGeometry(18.7,40,96),material({color:'#8b9ca1',map:snow,roughness:1}),scenery);
     clearing.rotation.x=-Math.PI/2;clearing.position.y=-5.485;clearing.userData.keepFloor=true;
+    // The room cutaway keeps timber beneath the viewer. This inset stays
+    // inside every edge of that backing; far and outer snow remain outside.
+    clearing.material.onBeforeCompile=shader=>{
+      shader.uniforms.lodgeSnowCutNormal={value:roomCut.normal};
+      shader.vertexShader='varying vec2 lodgeSnowXZ;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`
+        #include <worldpos_vertex>
+        lodgeSnowXZ=(modelMatrix*vec4(transformed,1.)).xz;
+      `);
+      shader.fragmentShader='uniform vec3 lodgeSnowCutNormal;\nvarying vec2 lodgeSnowXZ;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+        #include <clipping_planes_fragment>
+        if(dot(lodgeSnowXZ,lodgeSnowXZ)<=1223.6004&&dot(lodgeSnowXZ,lodgeSnowCutNormal.xz)<=0.)discard;
+      `);
+    };
+    clearing.material.customProgramCacheKey=()=> 'viewer-side-lodge-snow-v1';
     for(let variant=0;variant<3;variant++){
       const [sheet,x]=canvas(256,768);
       const stroke=(a,b,c,d,w,color)=>{

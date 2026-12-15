@@ -178,9 +178,9 @@
     // Continuous room structure, with recessed panels, real wall thickness,
     // fine stepped cornices and separate glazing behind the stone reveals.
     const bayCenters=[-16.8,-8.4,0,8.4,16.8];
-    // Face the ceiling into the room. Its back face disappears from the
-    // overhead Maker camera, while ordinary play sees a complete interior.
-    add(geometry('ceiling',()=>new THREE.PlaneGeometry(42,42)),
+    // The backing covers the zoomed-out upward view beyond the front
+    // cutaway. Its back face still disappears from the overhead Maker.
+    add(geometry('ceiling',()=>new THREE.PlaneGeometry(48,48)),
       'ceiling',[0,13.6,0],[Math.PI/2,0,0]);
     // Shallow coffers follow half of each wall bay. The lowest fillet is
     // above the closest safe eye, and the open top preserves the Maker view.

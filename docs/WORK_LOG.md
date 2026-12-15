@@ -846,3 +846,69 @@ Both original Casino core reports retain passed:false for600-second deadlines. T
 Final Ocean/Astral run49460152019 passes299 assertions and all six source-bound image reviews. Planet/reef seated views are restored, downward floors remain continuous and upward views remain complete. The10 retained Grove/Ember/Lodge images,13 selected Casino images and4 old-negative images have independent exact-hash reviews. Historical blank/dark ceilings, clipped stars, driver failures, floor-edge failures, oversized-floor seated failures and raw deadline reports remain recorded rather than rewritten.
 
 CAMERA_001_ACCEPTANCE.json includes the portable audit, source/harness mappings, obligation composition, all selected visual receipts and limits. Runtime is frozen; this commit changes documentation only. Fresh remote observation at04:09:33UTC found main48b21a9544205585a6f70db69ca9dd57064ef509,production51bc4e348369bb9de01811eaeeaa8775b416665e and no open PR. Merge/publication are authorized; final main/release/Pages/public-byte receipts follow separately. No physical iPhone/Safari performance claim is made.
+
+
+## 2026-12-15T04:16:40Z — CAMERA-001 merged, published and public bytes verified
+
+PR38 merged accepted head84ac09bc5b8119015fc133971cec856934b199ae asfe791c753d2c2924c96f8b6fcda03fe5484994c1. Accepted and merge trees are exactly7ee6c03bd4fe4da5b9c9ce44f450c7b1669432d1. The accepted head changes only three documentation paths from tested runtime2f63118b38b285e352b056e0cff8f2b519a4ff38/build4d468ac933ca; no runtime changed after acceptance.
+
+Published release940fd8d18dc5739a43b815317485fe6069fa2880, parent51bc4e348369bb9de01811eaeeaa8775b416665e, treee2f752e1bedf79f1c9c784ebbe4311c0360e2311. Independent actual-remote preservation receipt361d578088a6283940e83b4e68cde675f96279841bd3662cb6fe7d2e73ab116f passes224 checks:197entries, exactlyfive accepted overlays,192 prior blob/type/mode entries retained, no deletion or mode/type change,184 tested runtime dependencies exact, independently fetched index/renderer/room bytes match accepted SHA256/build.
+
+Pages run49461345291 succeeded for the exact release SHA (updated04:14:14UTC). At04:15:25UTC all26 public responses returned HTTP200 with exact accepted bytes/build, including root/index, plain/versioned dependencies, offline/vendor helpers, unchanged world assets/previews and the publication checkpoint. Public verification was read-only; no live-user wager, save or preference was changed.
+
+CAMERA_001_DEPLOYMENT.json retains the merge/release/Pages/publicHTTP/preservation receipts and scope limitations. Browser acceptance remains nine logical cases/12 original reports/33 reviewed PNGs; the two original600s deadline statuses stay false and are completed through the three explicitly mapped successful scopes. Final completion receipt/status/log are saved on main only; production keeps its dated publication checkpoint without a receipt-only redeploy. The task is complete and ownership released. DESKTOP-001 remains next; accounts stay last.
+
+
+## 2026-12-15T04:14:45Z — CAMERA-002 isolated follow-up for zoomed room coverage
+
+The owner asked to continue the 3D worlds. An independent continuation reviewed the camera source and completed evidence while preserving a concurrently active publisher. CAMERA-001 now has merge fe791c753d2c2924c96f8b6fcda03fe5484994c1, release940fd8d18dc5739a43b815317485fe6069fa2880 and successful Pages49461345291. Fifteen independently fetched public URLs exactly match build4d468ac933ca at04:14:29UTC; all192 other production entries remain unchanged. The other session's final receipt must be preserved.
+
+The additional code review confirms a newly reachable Casino floor-edge exposure after zooming out and looking nearly straight down: distance18.75 (one Zoom out, then Done) projects the existing floor boundary to y749/844 on phone and y699/768 on desktop. At Explore distance23, a desktop upward ray also passes beyond the retained roof. These are mathematical source observations, not new visual captures. Default-zoom CAMERA-001 images remain accepted, and this does not invalidate their recorded scope.
+
+Claim CAMERA-002 on codex/camera-002-room-coverage, isolated from the active publication checkout. Runtime ownership is limited to Casino floor/roof coverage in table-scene.js/casino-room.js. A focused harness will retain actual WebGL, native camera controls, unchanged source/camera behavior, complete saves and Reset/Maker composition, with bounded cases rather than a repeated full input matrix. Root owns stamps/status/work log. Publication remains authorized after affected actual images pass. This claim changes no runtime.
+
+
+## 2026-12-15T04:18:37Z — CAMERA-002 preserves the completed camera release handoff
+
+Integrated main5d5bba5 and its final CAMERA-001 deployment receipt unchanged into the isolated follow-up. The live Settings screen independently displays build4d468ac933ca. This continuation browser reports disabled WebGL and correctly uses the lightweight fallback; it supplies no actual3D acceptance. Restored House Classic after preview inspection; visible bank$1025/wager$0/shoe7.9decks/five discards remain, with no new wager or round. Focused real3D evidence remains the CI browser gate.
+
+A read-only review also resolves stale DESKTOP-001 wording: the recorded TriLux post-Reset failure was a pre-paint DOM position and commit71dbf3f fixed the wait without weakening bounds/accounting. Subsequent actual-WebGL runs passed. The backlog now records that specific resolution; it does not certify all future layouts. Runtime files owned by the room contributor remain uncommitted and excluded from this documentation merge.
+
+
+## 2026-12-15T04:24:10Z — CAMERA-002 indoor surface correction ready for focused rendering
+
+The source review also confirmed a Lodge floor gap at allowed Explore distance23: near-down corner radius27.378404phone/27.902009desktop exceeded its radius25floor, while its existing radius20roof still covers those near-up views. The same bounded correction now includes both indoor floors; Lodge roof stays unchanged. Casino floor72x72 retains its original43x43square, Casino ceiling48x48 retains originalcoffers/openback, and Lodge floorradius35 retains its originalradius25disk. Added floor is restricted to the viewer side. UV remapping preserves procedural/scanned grain scale and phase; the existing satin roughness shader remains composed with the cutaway.
+
+Candidate build60d0e4a97500 passes82 CPU/source checks, both JavaScript syntax checks and whitespace checks. Camera/input/Maker source and otherfourworld geometry/shaders/texture transforms remain exact; resource/RNG/triangle/light/instance deltas arezero. Sourcebounds cover15layouts through32:9, zoom7–23 and near-vertical gaze80–88.5676degrees. CAMERA_002_IMPLEMENTATION.json retains the actual proof and limits.
+
+The focused browser gate will compare both rooms on phone/desktop plus a pinned CAMERA-001 Casinophone negative, with native zoom and look controls, actualdraw matrices, geometry+pixel coverage, saved state and Reset/Maker framing. No unrelated full gameplay/inputmatrix is repeated. Actual render acceptance and already-authorized publication remain pending; live staysbuild4d468ac933ca.
+
+
+## 2026-12-15T04:34:49Z — CAMERA-002 rejects Lodge material boundary despite passing geometry checks
+
+Run49463239638 completed five cases from candidate59eb5cad735208ee80fac67ced04401068e4745a/build60d0e4a97500: Casino phone269 checks, Casino desktop269, Lodge phone216, Lodge desktop216, pinned old Casino phone267; all raw reports passed, with28 PNGs. All five archives match their published SHA256 digests. Casino maximum up/down views are complete; pinned old Casino down has91/169 ray hits and42.7725% clear-background pixels. Casino Reset/Maker comparisons are exact.
+
+Independent and root visual review reject both Lodge maximum-down images: wood ends in a curved boundary and gray snow covers much of the frame. snowyPines builds its existing18.7–40 radius ring at y=-5.485 above the backing floor top-5.5. The initial oracle intersected only the structural floor. Earlier Lodge gap wording refers to the wood backing geometry, not a proven clear-background hole in the released full scene. The accepted Casino results remain retained; Lodge will add a bounded viewer-side snow cutaway, with near-side visible-layer and pixel checks, an exact rejected-source negative, and direct normal-seat/Maker comparisons. No assertion is weakened, and the600-second process bound stays. No CAMERA-002 publication yet.
+
+
+## 2026-12-15T04:38:07Z — CAMERA-002 bounded Lodge snow correction ready for focused retry
+
+Build75a86dd0320e adds only a private onBeforeCompile shader to the existing Lodge snow material. It discards snow within radius34.98 on the viewer-facing side, revealing the timber; far-side and outer snow retain their original geometry, texture, position and appearance. The cut is inside the actual radius35 polygon's34.98126056 inradius, exceeding the proven34.56864613 near-down requirement. No new geometry, material, texture, light, instance, triangle or RNG call is added. Casino and every camera/input/Maker function remain unchanged. Renderer SHA256 b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21; casino-room SHA2569ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5.
+
+Twenty-four additional CPU/source checks pass and retain the prior82-check floor/ceiling proof. Captured-pose calculations map all original Lodge snow-occluded near-down samples to wood with no uncovered region; seated/Maker viewer-side radii stay below18.7. These remain calculations until new rendered evidence. The focused retry retains every original assertion and adds all-layer occlusion plus fixed5x5-patch warmth gates for viewer-side radii18.75–34.98. Two candidate Lodge cases and a pinned59eb5ca Lodge desktop control run with unchanged600-second bounds. The control must pass structural coverage while specifically reproducing visible snow. Publication remains pending.
+
+
+## 2026-12-15T04:49:25Z — CAMERA-002 final room evidence accepted
+
+Final runtime835256d1471ce53a2bdbcd7b47f78f85fc2dcebb/build75a86dd0320e passes run49464773570: phone223 checks/199.005s, desktop223/250.161s, pinned occluded desktop222/309.181s. Corrected views have169/169 floor hits and zero background;91/91 phone and102/102 desktop visible-wood/warm-patch samples pass. The negative has0/102 of each, with102 matched snow occlusions while structural coverage passes. All archive/source/helper/report/image identities and complete save invariants pass independent audit.
+
+All15 new originals are reviewed. Corrected max-down images show continuous timber; all eight normal Lodge images are byte-identical across sources. The pinned control exactly reproduces the first attempt. Source-mapped Casino evidence combines into four candidate cases/two controls,984+489=1,473 assertion executions and33 PNGs. Full history retains eight raw reports,1,905 checks and43 reviewed captures. Two original Lodge reports and their ten images remain explicit rejected-case history; only two images are individual visual rejections.
+
+The committed-source audit passes28 checks: only the14-line Lodge callback and generated stamps differ; all other renderer bytes and Casino source remain exact. The committed stamper reproduces the page entirely in memory. The82-check initial proof and24-check refinement embed exactly in the implementation record. CAMERA_002_ACCEPTANCE.json records normalized evidence paths with original receipt/source/image identities and review decisions. No runtime change follows acceptance. Authorized merge/publication and exact live verification are next; public stays4d468ac933ca.
+
+
+## 2026-12-15T04:51:07Z — CAMERA-002 accepted merge and production publication checkpoint
+
+PR39 merged accepted head80e3becd77ba13d133245148dec78f818210c9e0 at9166a96a1ff3c40dd60c29844e39ba140b5a7cbf. Merge and accepted trees are identical. Frozen runtime835256d1471ce53a2bdbcd7b47f78f85fc2dcebb/build75a86dd0320e remains unchanged after the1,473-assertion/33-image selected acceptance, with rejected history preserved.
+
+Production overlays only index.html, table-scene.js, casino-room.js and dated status/log over940fd8d18dc5739a43b815317485fe6069fa2880. No asset addition/deletion or unrelated file update is intended. The owner has already authorized publication after browser review. Pages success, actual released-tree comparison and public HTTP byte/build verification remain next. The final completion receipt belongs on main; production retains this dated checkpoint.
