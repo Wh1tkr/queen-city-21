@@ -1,25 +1,29 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:49:25Z (UTC)\
-**Current public release:** CAMERA-001 — published and verified, build `4d468ac933ca`\
-**Active feature:** CAMERA-002 — indoor room coverage while zoomed out\
-**Current owner:** ChatGPT, isolated continuation\
-**Active branch:** `codex/camera-002-room-coverage`\
+**Status snapshot:** 2026-12-15T04:55:23Z (UTC)\
+**Current public release:** CAMERA-001 — build `4d468ac933ca`, independently reverified after the blocked deployment\
+**Active feature:** CAMERA-002 — complete and merged; live publication awaiting explicit approval after automatic review\
+**Current owner:** ChatGPT, awaiting deployment approval\
+**Source branch:** `codex/camera-002-room-coverage` (merged); final handoff on `main`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
-**Review:** [merged PR #38](https://github.com/Wh1tkr/queen-city-21/pull/38)\
-**Accepted source:** `84ac09bc5b8119015fc133971cec856934b199ae`\
-**Tested runtime:** `2f63118b38b285e352b056e0cff8f2b519a4ff38`\
-**Main merge:** `fe791c753d2c2924c96f8b6fcda03fe5484994c1`\
-**Release branch commit:** `940fd8d18dc5739a43b815317485fe6069fa2880`\
-**Pages deployment:** [run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291), succeeded\
-**Acceptance:** [CAMERA_001_ACCEPTANCE.json](docs/CAMERA_001_ACCEPTANCE.json)\
-**Final receipt:** [CAMERA_001_DEPLOYMENT.json](docs/CAMERA_001_DEPLOYMENT.json)
+**Reviewed candidate build:** `75a86dd0320e`\
+**Review:** [merged PR #39](https://github.com/Wh1tkr/queen-city-21/pull/39)\
+**Accepted source:** `80e3becd77ba13d133245148dec78f818210c9e0`\
+**Tested runtime:** `835256d1471ce53a2bdbcd7b47f78f85fc2dcebb`\
+**Main merge:** `9166a96a1ff3c40dd60c29844e39ba140b5a7cbf`\
+**Prepared release commit, NOT deployed:** `61539141ad1a93a59f282c537e06f5116704e63e`\
+**Actual live release branch:** `940fd8d18dc5739a43b815317485fe6069fa2880`\
+**Last live Pages deployment:** [run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291), prior CAMERA-001 release\
+**Acceptance:** [CAMERA_002_ACCEPTANCE.json](docs/CAMERA_002_ACCEPTANCE.json)\
+**Publication status:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-002 accepted — publish and verify the reviewed room correction
+## CAMERA-002 accepted — explicit deployment approval required by automatic review
 
-Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:49:25Z**. Owner: ChatGPT, isolated continuation on `codex/camera-002-room-coverage`. Publication after browser review is already authorized.
+Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:53:48Z**. Owner: ChatGPT, isolated continuation on `codex/camera-002-room-coverage`. The implementation and source merge are complete. Automatic approval review blocked the final live-site ref update and requires explicit deployment approval before it can proceed.
+
+**Publication is blocked, not complete.** Automatic approval review rejected advancing `gh-pages` from `940fd8d18dc5739a43b815317485fe6069fa2880` to the fully prepared `61539141ad1a93a59f282c537e06f5116704e63e`. Its reason was that the current continuation request did not explicitly authorize the production deployment. No alternate route or repeat mutation was attempted. At 04:52:29 UTC, the public page and both affected JavaScript files still exactly matched CAMERA-001/build `4d468ac933ca`. The last Pages run remains the prior successful release. Source is merged in PR #39; the reviewed candidate is ready for approval. An independent read-only audit of the actual remote trees passes 13 checks: exactly five overlays, 192 other entries unchanged, 197 total files, no addition/deletion/mode change, and all three runtime blobs equal the accepted source and merge.
 
 Final runtime **`835256d1471ce53a2bdbcd7b47f78f85fc2dcebb`**, build **`75a86dd0320e`**, is accepted in [CAMERA_002_ACCEPTANCE.json](docs/CAMERA_002_ACCEPTANCE.json). Casino floor and ceiling cover the maximum-distance near-vertical view. Lodge timber remains visible beneath the viewer; only overlapping near-side snow is cut away. Far/outer snow, normal composition and wood-grain scale remain intact.
 
@@ -29,7 +33,7 @@ Every candidate surface has 169/169 sampled intersections and zero clear-backgro
 
 Original Lodge cases remain visually rejected history: snow sat above the wood, which a backing-only oracle missed. Eight raw reports, 1,905 technical assertions and 43 individually reviewed PNG captures are retained. Ten images belong to those historical cases; two were individually rejected. No raw verdict is rewritten. The original 82-check proof, 24-check snow refinement and 28-check committed-source audit are recorded.
 
-Camera/input/Maker, rules, accounting, chips, cards, styles, session guard, the other four worlds and assets are preserved. No new geometry, material, texture, light, instance or triangle is added. Next: main merge, minimal release overlay, successful Pages deployment and exact public-byte verification. Public remains **`4d468ac933ca`** until verified.
+Camera/input/Maker, rules, accounting, chips, cards, styles, session guard, the other four worlds and assets are preserved. No new geometry, material, texture, light, instance or triangle is added. PR #39 is merged and the minimal five-file release candidate is prepared. Next: obtain explicit deployment approval, refresh the live branch, publish under a matching expected-head lease, then verify Pages and exact public bytes. Public remains **`4d468ac933ca`**.
 
 Evidence uses simulated phone/desktop Chromium WebGL, not physical iPhone/Safari or frame-rate evidence. Panorama softness, simplified scenery and coffer aliasing remain limits. DESKTOP-001 stays queued; accounts stay last.
 
