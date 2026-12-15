@@ -1,0 +1,182 @@
+{
+  "task": "DESKTOP-001",
+  "acceptance": "pending",
+  "candidate_source": "pending next commit",
+  "build": "6f5677e87cab",
+  "runtime_sha256": {
+    "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+    "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+    "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+  },
+  "first_run": {
+    "id": 49668258400,
+    "source": "d5856c80b35e6700ed91cc98922c74af3c659dc4",
+    "build": "1f79a01fa205",
+    "status": "not accepted as final release",
+    "cases": [
+      {
+        "case": "desktop-layout-fallback",
+        "raw_passed": true,
+        "completed_checks": 80,
+        "failure": null,
+        "report_sha256": "754f26528956369543a838dbaf2381fa25438842393a8d6eb8ff1861968095c0",
+        "captures": [
+          {
+            "name": "hosted-betting",
+            "file": "hosted-betting.png",
+            "sha256": "e84fec1caa1cee2753b9ededb24daddc2ca10b09c5239ffe03e3137da136945d"
+          },
+          {
+            "name": "four-split-first-hand",
+            "file": "four-split-first-hand.png",
+            "sha256": "9e0e56cc60050b6f04f8d4aeb6fe8030a31ef8ba324773fb12b32d17b0bf76da"
+          },
+          {
+            "name": "four-split-last-hand",
+            "file": "four-split-last-hand.png",
+            "sha256": "62d19f283d3e6b73ef5981c99d7c24f6142955dba337e9b7ab7a0b643e8a6de4"
+          }
+        ]
+      },
+      {
+        "case": "desktop-layout-guest",
+        "raw_passed": true,
+        "completed_checks": 45,
+        "failure": null,
+        "report_sha256": "da61999ba9239482431bd03326b63cbd0e1aded2087ed3da3b795cb6f8789ba0",
+        "captures": [
+          {
+            "name": "guest-joined",
+            "file": "guest-joined.png",
+            "sha256": "f6836d06fe6431eb0297d4b6ad824208663d255bb27a5bc85640964d7e09d0fc"
+          },
+          {
+            "name": "guest-wide-code-small-phone",
+            "file": "guest-wide-code-small-phone.png",
+            "sha256": "045b0cccb837f21d3c61efa9faa541a33550c0b9c02e258f04cca2fa07260143"
+          }
+        ]
+      },
+      {
+        "case": "desktop-layout-laptop",
+        "raw_passed": false,
+        "completed_checks": 45,
+        "failure": "Page.wait_for_function: Timeout 30000ms exceeded.",
+        "report_sha256": "13653de283407bad72f1dd6102f6a3fda9c9c5835398b223dd0305e8a9802950",
+        "captures": [
+          {
+            "name": "hosted-betting",
+            "file": "hosted-betting.png",
+            "sha256": "704258d723d0391091f3e77fa3bd0a26bcd83a3317196d208624d740a27c3c75"
+          }
+        ]
+      },
+      {
+        "case": "desktop-layout-original-2d",
+        "raw_passed": false,
+        "completed_checks": 32,
+        "failure": "four-split-first-hand: correct code presentation: {'header': {'id': 'tableCodeButton', 'visible': False, 'disabled': False, 'inside': True, 'hit': False, 'text': 'TableABC234', 'x': 0, 'y': 0, 'width': 0, 'height': 0, 'right': 0, 'bottom': 0, 'runs': []}, 'original': {'id': 'tcode', 'visible': False, 'disabled': False, 'inside': True, 'hit': False, 'text': 'Table ABC234', 'x': 0, 'y': 0, 'width': 0, 'height': 0, 'right': 0, 'bottom': 0, 'runs': []}}",
+        "report_sha256": "28b9bb90fbc49742c99d6be9bc417a367e5da378f06020f5d8568f65b6934f56",
+        "captures": [
+          {
+            "name": "hosted-betting",
+            "file": "hosted-betting.png",
+            "sha256": "dba0f58b4c34fad322ff81f5b2f541f40e235d57c85d4db9bcc8cc8699ca1092"
+          },
+          {
+            "name": "failure",
+            "file": "failure.png",
+            "sha256": "f9fc58732902ab9f53e00843ccfd1b6094a96a6da0965c1dde278bc6cc9e2722"
+          }
+        ]
+      },
+      {
+        "case": "desktop-layout-phone",
+        "raw_passed": true,
+        "completed_checks": 110,
+        "failure": null,
+        "report_sha256": "a908713434f7fe4139a80c4fba4005d6b7c6feeb6ea42571fbea640caa6a9dd6",
+        "captures": [
+          {
+            "name": "hosted-betting",
+            "file": "hosted-betting.png",
+            "sha256": "a37d495cee6c9d11a1490c475654ae54e08b7fa732e263f3d9d23b57c79a9ebe"
+          },
+          {
+            "name": "four-split-first-hand",
+            "file": "four-split-first-hand.png",
+            "sha256": "c6883d8043d20590221477afc28ee2e526bdb203f468b20891347de2e3237ce3"
+          },
+          {
+            "name": "rotated-active-hand",
+            "file": "rotated-active-hand.png",
+            "sha256": "9573c8916f59113122beab76bbb0514f089086b3e1b1412347a73545db62756d"
+          },
+          {
+            "name": "four-split-last-hand",
+            "file": "four-split-last-hand.png",
+            "sha256": "4537f790bd2acc803b4257405bb0acd16b3631bedff98051fb31eb5c826d72c9"
+          }
+        ]
+      },
+      {
+        "case": "desktop-layout-small-phone",
+        "raw_passed": true,
+        "completed_checks": 90,
+        "failure": null,
+        "report_sha256": "f1e114004ac11d2b04ef38dd5c8007d9e7a66fb33fcacd705de1ec4a75531ae2",
+        "captures": [
+          {
+            "name": "hosted-betting",
+            "file": "hosted-betting.png",
+            "sha256": "fc199db0e144237bd8e17a2a4d85124aa6ad0d82f13287e9c0adbb4d43d3e482"
+          },
+          {
+            "name": "four-split-first-hand",
+            "file": "four-split-first-hand.png",
+            "sha256": "4c91512bed038ffcfb18f4300e87defe467fd69957035cf3dc9d2b12f09a3c7c"
+          },
+          {
+            "name": "four-split-last-hand",
+            "file": "four-split-last-hand.png",
+            "sha256": "d0003e71a5f0bf0a891df33d30ce5ab216f84e31dc18e34148fceeca9e47d235"
+          }
+        ]
+      },
+      {
+        "case": "desktop-layout-tablet-portrait",
+        "raw_passed": false,
+        "completed_checks": 10,
+        "failure": "Page.reload: Timeout 150000ms exceeded.\nCall log:\n  - waiting for navigation until \"commit\"\n",
+        "report_sha256": "334fc51c4fa20c7d250363b485d2deea518446c1db0867ee7b9288e1b46fe9b1",
+        "captures": []
+      }
+    ],
+    "visual_findings": [
+      "Header placement readable in reviewed phone/guest/laptop originals.",
+      "First Main wager shrinks among unused side circles in 3D splits.",
+      "Fallback split side labels clip/overlap.",
+      "Original2D failure image needs a fresh comparison for a narrow card strip."
+    ],
+    "other_failures": {
+      "tablet": "Native Split tap did not finish during the original deadline.",
+      "landscape": "Browser installation timed out before tests."
+    }
+  },
+  "final_run": {
+    "id": 49672282792,
+    "status": "partly complete; not final acceptance",
+    "accepted_cases": [
+      "original-2d",
+      "fallback"
+    ],
+    "failed_cases": {
+      "cinematic_rounds": "Incorrect Home fixture guard required absent canvas; canvas exists but has not rendered.",
+      "fallback-sides": "Occupied row extends below table clipping boundary."
+    }
+  },
+  "limitations": [
+    "Chromium software WebGL with simulated viewport sizes, not physical-device frame rate or Safari certification.",
+    "Local browser unavailable; screenshots are actual isolated GitHub Actions browser captures."
+  ]
+}

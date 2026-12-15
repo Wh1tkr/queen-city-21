@@ -84,7 +84,7 @@ html.cinematic:not(.scene3d) #app #seats.n4{--fallback-hands:4}
 html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4){display:grid;grid-template-columns:repeat(var(--fallback-hands),minmax(0,1fr));gap:8px}
 html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4)>.seat{width:100%;min-width:0}
 html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .bets{gap:0}
-html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb{position:absolute;bottom:20px;left:50%;transform:translateX(-50%)}
 html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb[data-k=ll]{left:calc(50% - 86px)}
 html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4) .sb[data-k=tri]{left:calc(50% + 86px)}
 html.cinematic:not(.scene3d) #app #seats:is(.n2,.n3,.n4):has(.sb.has){padding-bottom:88px}
@@ -136,6 +136,10 @@ html.cinematic.shortm #table .spot{min-width:49px;min-height:49px}
 html.cinematic.shortm #table .sb{width:44px;height:44px}
 html.cinematic.shortm #app #tableNav{top:calc(var(--it) + 6px);height:46px}
 html.cinematic.shortm.xmas #app>.holiday-lights{top:calc(var(--it) + 53px);height:23px}
+/* On a short fallback screen, use the equipment space for occupied split
+   wagers so their circles and result labels remain above the action rail. */
+html.cinematic.shortm:not(.scene3d):not(.land):not([data-g=bet]) #app>#table:has(#seats:is(.n2,.n3,.n4) .sb.has){padding-top:calc(var(--it) + 65px)}
+html.cinematic.shortm:not(.scene3d):not(.land):not([data-g=bet]) #app>#table:has(#seats:is(.n2,.n3,.n4) .sb.has) :is(#tray,.tray){display:none}
 @media(max-width:374px){html.cinematic #app #tableNav{padding-left:16px}html.cinematic #app #tableNav #tableGlance{justify-self:start;width:190px}html.cinematic #app #table .equipment-captions{font-size:9px}html.cinematic #table .bets{gap:12px}}
 /* Landscape uses the same scene, with the controls on a clear right rail. */
 html.cinematic.land #app>#table{position:relative;z-index:2;border:0;padding:calc(var(--it) + 92px) calc(var(--ir) + 192px) calc(var(--ib) + 12px) calc(var(--il) + 18px);grid-template-rows:auto minmax(25px,1fr) auto auto;--cw:calc(var(--cwb)*.9)}

@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T23:06:56Z (UTC)\
+**Status snapshot:** 2026-12-15T23:20:12Z (UTC)\
 **Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
 **Active feature:** DESKTOP-001 — hosted-table header and responsive gameplay usability\
-**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T23:06:56Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T23:20:12Z\
 **Active branch:** `codex/desktop-001-table-layout`\
 **Live build:** `99a9d15c0ae2` — Pages succeeded; public bytes verified\
 **Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
@@ -25,7 +25,7 @@ PR41 source `d5856c80b35e6700ed91cc98922c74af3c659dc4`, build `1f79a01fa205`, mo
 
 Review confirmed a related renderer issue: the first split hand shared its slot with three empty side circles, shrinking its Main wager. Follow-up build `a28c2a5dd1e8` gives each 3D split hand a consistent Main ring and groups occupied side bets in the gap between dealer and player. The table imprint gives that row space while occupied. The lightweight fallback uses equal hand columns and a separate occupied side row. Wagers, rules and settlement are unchanged. Runtime scope is now `index.html`, `table-scene.css` and `table-scene.js`.
 
-The follow-up harness seeds the deterministic shoe on Home before WebGL mounts, checks the exact existing compact 2D rule, and adds clipping/overlap guards plus occupied-side settlement cases in both renderers. The real 3D occupied case also checks Maker preview and return. Browser screenshots and results for the refined source remain pending. Local Chromium is unavailable; isolated GitHub Actions supplies actual browser evidence. Software-WebGL viewport coverage does not certify physical iPhone/Safari performance.
+The follow-up harness seeds the deterministic shoe on Home before its first WebGL paint, checks the exact existing compact 2D rule, and adds clipping/overlap guards plus occupied-side settlement cases in both renderers. The real 3D occupied case also checks Maker preview and return. [Follow-up run49672282792](https://github.com/Wh1tkr/queen-city-21/actions/runs/49672282792) completed Original2D (106 checks) and empty-side fallback (91 checks); all seven captures passed visual review, and the earlier 2D card-strip anomaly is absent. Occupied fallback correctly failed on side circles below the table's clipping edge. Its short-screen layout now uses the equipment space and keeps result labels inset. Current pending build is `6f5677e87cab`. Real3D round cases stopped at an incorrect fixture assertion: Home allocates a canvas but suppresses painting. The corrected test requires Home, no ready scene and zero rendered frames, preserving the same shoe and bankroll checks. Only the six real3D sizes, occupied3D/Maker case and occupied fallback are repeated; completed unaffected cases retain their original source identities. Local Chromium is unavailable; isolated GitHub Actions supplies actual browser evidence. Software-WebGL viewport coverage does not certify physical iPhone/Safari performance.
 
 ## CAMERA-003 complete — two-finger movement published
 

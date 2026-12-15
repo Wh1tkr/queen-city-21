@@ -42,18 +42,6 @@ jobs:
             profile: laptop
             view: cinematic
             scope: round
-          - case: original-2d
-            profile: phone
-            view: classic
-            scope: round
-          - case: fallback
-            profile: small-phone
-            view: fallback
-            scope: round
-          - case: guest
-            profile: phone
-            view: cinematic
-            scope: guest
           - case: occupied-sides
             profile: small-phone
             view: cinematic

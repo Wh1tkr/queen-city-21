@@ -184,7 +184,7 @@ class Check:
 
     def tap(self, selector):
         # Existing helper resolves physical controls through actual scene anchors.
-        # The scene is intentionally unmounted while the Home screen is open.
+        # Home keeps the allocated scene from rendering until Take a seat.
         if selector == "#hPlay":
             target = self.page.locator(selector)
             target.tap() if self.mobile else target.click()
@@ -339,11 +339,26 @@ class Check:
         self.page.goto("https://table.test", wait_until="domcontentloaded", timeout=45000)
         wait_for_game(self.page)
         if prepare_shoe:
-            # Arrange the saved shoe while Home keeps WebGL unmounted. Reloading
-            # a live software-rendered scene adds teardown cost unrelated to
-            # layout or input; all wagers still use the mounted game's controls.
-            self.check("shoe fixture starts on Home before scene mount", self.page.locator("#hPlay").is_visible()
-                       and self.page.locator("#tableScene canvas").count() == 0)
+            # Home permits canvas allocation but suppresses the first render.
+            # Seed here to avoid reloading a live software-rendered game; all
+            # wagers still use the actual game's native controls afterward.
+            def home_snapshot():
+                row = self.page.evaluate("""() => ({
+                  athome:document.documentElement.classList.contains('athome'),
+                  canvasCount:document.querySelectorAll('#tableScene canvas').length,
+                  sceneState:document.querySelector('#tableScene').dataset.scene,
+                  ready:!!window.QC21Scene?.ready,frames:window.QC21Scene?.stats?.frames||0
+                })""")
+                row["homeVisible"] = self.page.locator("#home").is_visible()
+                row["takeSeatVisible"] = self.page.locator("#hPlay").is_visible()
+                return row
+
+            def before_render(row):
+                return row["athome"] and row["homeVisible"] and row["takeSeatVisible"] and \
+                    not row["ready"] and row["frames"] == 0
+
+            home = home_snapshot()
+            self.check("shoe fixture starts on Home before the first scene render", before_render(home), home)
             edit_saved_game(self.page, """({table},sequence)=>{
               const cards=table.shoe.match(/../g);
               sequence.forEach((card,offset)=>{const to=table.pos+offset,from=cards.indexOf(card,to);
@@ -352,12 +367,12 @@ class Check:
             }""", SPLIT_SHOE)
             self.page.reload(wait_until="commit", timeout=45000)
             wait_for_game(self.page)
+            home = home_snapshot()
             self.check("Home reload preserves the fixture and untouched bankroll", self.page.evaluate("""sequence=>{
               const table=JSON.parse(localStorage.getItem('qc21-save-v1')).table;
               return table.shoe.slice(table.pos*2,(table.pos+sequence.length)*2)===sequence.join('')&&
-                __bj.P.bank===1000&&Object.values(__bj.bets).every(value=>value===0)&&
-                !document.querySelector('#tableScene canvas');
-            }""", SPLIT_SHOE) and self.page.locator("#hPlay").is_visible())
+                __bj.P.bank===1000&&Object.values(__bj.bets).every(value=>value===0);
+            }""", SPLIT_SHOE) and before_render(home), home)
         self.tap("#hPlay")
 
     def host(self):
