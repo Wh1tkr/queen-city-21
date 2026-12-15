@@ -55,6 +55,16 @@ python scripts/check_chip_options.py --view classic --profile phone --output /pa
 python scripts/check_chip_options.py --view cinematic --profile desktop --output /path/to/options-3d
 ```
 
+## Wallet visibility through a hand
+
+`scripts/check_wallet_visibility.py` runs two isolated Grove phone contexts in actual Chromium WebGL: a zero-$500 wallet and an equal-value wallet holding one $500 chip. Both begin at $7,644.50, place a $200 wager through two native $100 taps, and play the same saved-shoe loss. The check observes all six denomination controls before Deal, during the player decision, at the held result and after reopening betting. Inventory counts and exact cents must agree; every control remains disabled and unpickable during the hand, and a native tap on the visible $500 selector must preserve the complete game and save. One $200 loss and one history entry must be the only accounting change.
+
+The **Wallet visibility evidence** workflow runs only this focused check on pushes to `codex/wallet-chip-visibility` or manual dispatch. Its candidate and pinned production `316f6a3d5258fec66dc7cbfdda582ab17644e61e` jobs each retain six full visible screenshots and source/harness/inventory evidence. The negative control must reproduce exactly the zero-$500 disappearance during the active/held hand, while its held-$500 control remains visible; a fallback, unrelated missing selector, input or accounting failure cannot count as that expected result. Phase observations use normal application paints without a forced redraw. Each job has a 600-second process and 630-second outer deadline. Independent image review remains required.
+
+```sh
+python scripts/check_wallet_visibility.py --output /path/to/wallet-visibility
+```
+
 ## Parallel CI groups
 
 CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 85 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 98 WebKit tests in total. These are the current counts, not fixed limits in the runner.

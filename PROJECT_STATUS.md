@@ -1,18 +1,30 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T00:47:09Z (UTC)\
-**Current public release:** CHIP-002 — published and verified, build `bf0225ef1ec0`\
-**Active feature:** none — the chip redesign and Maker option follow-up are complete\
-**Current owner:** ChatGPT, completed handoff\
-**Review:** [merged PR #35](https://github.com/Wh1tkr/queen-city-21/pull/35)\
-**Accepted runtime:** `c35c9f72b95d49e0ede749d894fbb11afbb59e12`\
-**Main merge:** `38c85bb4e83a0787518c499b8e26f4f65d0646ea`\
-**Release branch commit:** `316f6a3d5258fec66dc7cbfdda582ab17644e61e`\
-**Pages deployment:** [run 49431887579](https://github.com/Wh1tkr/queen-city-21/actions/runs/49431887579), succeeded\
-**Final receipt:** [CHIP_OPTIONS_DEPLOYMENT.json](docs/CHIP_OPTIONS_DEPLOYMENT.json)\
-**Pre-publication acceptance:** [CHIP_OPTIONS_ACCEPTANCE.json](docs/CHIP_OPTIONS_ACCEPTANCE.json)
+**Status snapshot:** 2026-12-15T01:26:28Z (UTC)\
+**Current public release:** CHIP-002 — build `bf0225ef1ec0`\
+**Active feature:** CHIP-003 — accepted; authorized publication pending\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/wallet-chip-visibility`\
+**Candidate build:** `a95553da47dd`\
+**Accepted runtime:** `f609d6f1971673182fcc425c5818ccf7a4881b5c`\
+**Browser gate:** [run 49436420376](https://github.com/Wh1tkr/queen-city-21/actions/runs/49436420376), both jobs succeeded\
+**Main merge / new release:** pending\
+**Current release branch:** `316f6a3d5258fec66dc7cbfdda582ab17644e61e`\
+**Acceptance:** [WALLET_VISIBILITY_ACCEPTANCE.json](docs/WALLET_VISIBILITY_ACCEPTANCE.json)
 
-This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, the release branch and the observed public build are separate states.
+This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states.
+
+## CHIP-003 accepted — all six wallet denominations stay visible
+
+**Claim/start:** 2026-12-15T01:09:32Z. **Latest update:** 2026-12-15T01:26:28Z. The owner reported a missing $500 wallet chip during active hands. The 3D renderer explicitly removed zero-count denomination controls outside betting. The accepted correction removes that single visibility guard and updates its comment; `index.html` contains only three generated build/dependency markers. Existing position, minimum-one-chip selector art, disabled wash and input guards remain. Inventory, bankroll, rules, wagers, settlement, chip art, materials, geometry and styles are unchanged. README now describes the all-six behavior.
+
+Frozen runtime `f609d6f` / build `a95553da47dd` passes the focused actual-3D phone gate at harness/source head `6903a71c235e87faf94c9b98cf137e033d108ab3`. Both workflow jobs succeed: two candidate and two pinned-published-baseline cases, **324 passing checks and 12 individually reviewed full visible PNGs**. Each source uses equal-value synthetic wallets with zero or one $500 chip, native $200 wagering, a prepared loss, a held result and reopened betting. These fixtures reproduce the $7,444.50 remaining bank; they are not recovered user data.
+
+Candidate images visibly retain all six denominations during play. The old renderer visibly leaves only the zero-$500 slot empty; its held-$500 control remains present. All four corresponding before/after PNG pairs are byte-identical. Counts and exact cents remain consistent. Every wallet control stays disabled/unpickable during player/done; native taps on the visible $500 preserve the complete game/save. Each round records one $200 loss and one history entry, with no repeated payout or inventory change on Next. No application, console, request or WebGL errors are recorded.
+
+All archive, report, PNG, 22 runtime-file, two Grove-asset and harness/helper hashes are verified. Actual Chromium160/ANGLE/SwiftShader uses a 390x844/DPR2 phone viewport, the same mounted scene and normal phase paints without a forced redraw after Deal/Stand/Next. Full images cover betting/player/returned betting; held-result visibility/input checks have no separate PNG. This does not certify physical-device frame rates, rerun the amended legacy WebKit method or the unrelated broad/native suites. Earlier broad CI/native limits remain separately recorded.
+
+Independent source, report and pixel reviews accept the correction. JavaScript syntax, repeat stamping, Python/harness grammar, fixture arithmetic and workflow checks pass. Existing user authorization covers merge and publication. Freshly checked main remains `a825f93cdfa1f134b6109b22a8b85a04863dc04f`, production remains `316f6a3d5258fec66dc7cbfdda582ab17644e61e`, and no PR was open before acceptance. Next: merge and overlay only `index.html`, `table-scene.js` and dated status/log on production, preserving the other191 blobs/modes and195-file tree; verify Pages, served bytes and the visible live version. The candidate is not yet published at this checkpoint. Environment work remains queued and accounts stay last.
 
 ## CHIP-002 complete — Maker options verified and equipment finish fixed
 
