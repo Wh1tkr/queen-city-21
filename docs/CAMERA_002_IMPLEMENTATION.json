@@ -1,0 +1,2484 @@
+{
+  "feature": "CAMERA-002",
+  "recorded_at_utc": "2026-12-15T04:24:10Z",
+  "state": "Implemented; actual browser and visual acceptance pending",
+  "baseline_release": "940fd8d18dc5739a43b815317485fe6069fa2880",
+  "baseline_build": "4d468ac933ca",
+  "candidate_build": "60d0e4a97500",
+  "runtime_sha256": {
+    "index.html": "1d414c4539ea3835013197cdd0cec718ab4d04b9a612719baaf02fdeaedcdd26",
+    "table-scene.js": "c7ad6ac46dd45120168e7f203a794d1dfb1369844cd0506013f8e3b2704475b1",
+    "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5"
+  },
+  "changes": [
+    "Casino floor backing extends to72x72 with the original43x43square retained. Only added far-side backing is discarded.",
+    "Casino ceiling backing extends to48x48 with its original coffers, material and open back preserved.",
+    "Lodge floor extends to radius35 while retaining its original radius25disk and clipping only added far-side backing. Lodge roof is unchanged.",
+    "Geometry UV remapping preserves the existing procedural and scanned texture scale/phase. Existing satin roughness and cutaway behavior are composed in one shader."
+  ],
+  "validation_scope": {
+    "source": "82 targeted CPU/source checks; no failed checks. Original camera/input/Maker source is byte-identical. Resource, RNG, triangle, light and instance deltas are zero.",
+    "rendered_pending": "Casino and Lodge on phone and desktop, maximum allowed zoom, near-up/down actual renders, restored seat/Maker framing and saved-state preservation. One pinned old Casino phone case must reproduce the exact floor gap.",
+    "limits": "Source ray bounds cover the15 recorded layouts through32:9, distance7\u201323 and near-vertical gaze80\u201388.5676degrees. This does not claim every oblique angle, arbitrary aspect ratios or physical-device frame rate."
+  },
+  "source_proof": {
+    "reviewer": "/root/camera_code_review",
+    "recorded_at_utc": "2026-12-15T04:23:37.383Z",
+    "accepted": true,
+    "baseline_ref": "fe791c753d2c2924c96f8b6fcda03fe5484994c1",
+    "scope": "CPU/source proof of indoor surface coverage. Actual rendered images and shader compilation remain a separate browser acceptance gate.",
+    "source_hashes": {
+      "renderer_before": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
+      "renderer_after": "c7ad6ac46dd45120168e7f203a794d1dfb1369844cd0506013f8e3b2704475b1",
+      "casino_room_before": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
+      "casino_room_after": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+      "camera_scope": "cb5330203ea47fe3db6ceaf31936db989c74a534545294feaa1ee5396455a4b9",
+      "proof_script": "132001951913f6dabd09f6fd36425fd94ad0b265aa1153d76ce2788896ab9ff1"
+    },
+    "assertions_passed": 82,
+    "assertions_failed": 0,
+    "checks": [
+      {
+        "name": "Renderer changes only its declared floor construction/material block",
+        "passed": true
+      },
+      {
+        "name": "Camera, input and zoom source remains exact",
+        "passed": true
+      },
+      {
+        "name": "Floor changes introduce no random calls",
+        "passed": true
+      },
+      {
+        "name": "Casino room changes only ceiling backing and its comment",
+        "passed": true
+      },
+      {
+        "name": "Lodge roof and all joinery remain byte-identical",
+        "passed": true
+      },
+      {
+        "name": "Asynchronous scan loader and texture allocation remain byte-identical",
+        "passed": true
+      },
+      {
+        "name": "World 0 keeps owned resource and scan-call counts",
+        "passed": true
+      },
+      {
+        "name": "World 0 keeps geometry topology and height",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 0 keeps normals and index winding",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 0 composes clipping with the original satin roughness",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 0 binds the existing changing room normal by reference",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 0 follows normal mutation without material reallocation",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 0 retains its complete original footprint",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 0 preserves actual raycast world-space UV scale and phase for procedural and all PBR maps",
+        "passed": true,
+        "details": {
+          "samples": 49,
+          "maximum_uv_error": 2.101897093683193e-07
+        }
+      },
+      {
+        "name": "World 1 keeps owned resource and scan-call counts",
+        "passed": true
+      },
+      {
+        "name": "World 1 keeps geometry topology and height",
+        "passed": true
+      },
+      {
+        "name": "Unaffected world 1 geometry/shader/texture transforms remain exact",
+        "passed": true
+      },
+      {
+        "name": "World 2 keeps owned resource and scan-call counts",
+        "passed": true
+      },
+      {
+        "name": "World 2 keeps geometry topology and height",
+        "passed": true
+      },
+      {
+        "name": "Unaffected world 2 geometry/shader/texture transforms remain exact",
+        "passed": true
+      },
+      {
+        "name": "World 3 keeps owned resource and scan-call counts",
+        "passed": true
+      },
+      {
+        "name": "World 3 keeps geometry topology and height",
+        "passed": true
+      },
+      {
+        "name": "Unaffected world 3 geometry/shader/texture transforms remain exact",
+        "passed": true
+      },
+      {
+        "name": "World 4 keeps owned resource and scan-call counts",
+        "passed": true
+      },
+      {
+        "name": "World 4 keeps geometry topology and height",
+        "passed": true
+      },
+      {
+        "name": "Unaffected world 4 geometry/shader/texture transforms remain exact",
+        "passed": true
+      },
+      {
+        "name": "World 5 keeps owned resource and scan-call counts",
+        "passed": true
+      },
+      {
+        "name": "World 5 keeps geometry topology and height",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 5 keeps normals and index winding",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 5 composes clipping with the original satin roughness",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 5 binds the existing changing room normal by reference",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 5 follows normal mutation without material reallocation",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 5 retains its complete original footprint",
+        "passed": true
+      },
+      {
+        "name": "Indoor floor 5 preserves actual raycast world-space UV scale and phase for procedural and all PBR maps",
+        "passed": true,
+        "details": {
+          "samples": 41,
+          "maximum_uv_error": 1.3623918793115308e-07
+        }
+      },
+      {
+        "name": "The two indoor shader variants cannot share the wrong compiled program key",
+        "passed": true
+      },
+      {
+        "name": "Casino ceiling extension preserves room resources, batches, instances, triangles and lights",
+        "passed": true,
+        "details": {
+          "owned": 175,
+          "meshes": 84,
+          "instances": 2877,
+          "triangles": 150184,
+          "lights": 0,
+          "anchors": 19
+        }
+      },
+      {
+        "name": "Casino backing is 48 square and uses the unchanged downward material",
+        "passed": true
+      },
+      {
+        "name": "Actual ceiling mesh keeps its open Maker back and visible underside",
+        "passed": true
+      },
+      {
+        "name": "casino phone covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.68581752587317,
+          "floor_inradius": 36,
+          "roof_radius": 20.47939693802254,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino small-phone covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.778197128209037,
+          "floor_inradius": 36,
+          "roof_radius": 20.4810199067182,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino tablet-portrait covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.92476002680215,
+          "floor_inradius": 36,
+          "roof_radius": 20.483605620369932,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino phone-landscape covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 30.384140696983476,
+          "floor_inradius": 36,
+          "roof_radius": 22.22327668070855,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino desktop covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 29.353654562803193,
+          "floor_inradius": 36,
+          "roof_radius": 22.149739459001896,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino laptop covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 28.934210494454845,
+          "floor_inradius": 36,
+          "roof_radius": 22.120465902154276,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino wide covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 29.351524456713182,
+          "floor_inradius": 36,
+          "roof_radius": 22.14958983015641,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino tablet-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.281265962662967,
+          "floor_inradius": 36,
+          "roof_radius": 18.784784858937506,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino phone-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 28.413652389640326,
+          "floor_inradius": 36,
+          "roof_radius": 18.77060288670786,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino compact-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.62973318739764,
+          "floor_inradius": 36,
+          "roof_radius": 18.77045615994541,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino intermediate-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.198607595147557,
+          "floor_inradius": 36,
+          "roof_radius": 18.784769848540535,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino portrait-rotated-branch covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 26.899171522508897,
+          "floor_inradius": 36,
+          "roof_radius": 18.796362101865096,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino portrait-rotated-branch retains continuous far-side footprint inside the original floor",
+        "passed": true,
+        "details": {
+          "critical_distance": 7.384918107800968,
+          "maximum_radius_bound": 3.247172543103803
+        }
+      },
+      {
+        "name": "casino ultrawide covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 31.058841274554972,
+          "floor_inradius": 36,
+          "roof_radius": 22.27266199464787,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino 32:9 covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 35.292583885816846,
+          "floor_inradius": 36,
+          "roof_radius": 22.60446816331332,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "casino 32:9-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 31.954087232433253,
+          "floor_inradius": 36,
+          "roof_radius": 18.771316668121745,
+          "roof_inradius": 24
+        }
+      },
+      {
+        "name": "christmas phone covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.378404211892146,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.0480217073512,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas small-phone covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.491648966773827,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.048492031218984,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas tablet-portrait covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.671131518453382,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.049241404184343,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas phone-landscape covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 29.07401683573518,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.04276623455071,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas desktop covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.902008558525665,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.037729801236285,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas laptop covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.422645029977435,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.035729183044733,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas wide covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.899577683720285,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.03771956908494,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas tablet-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.281265962662967,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.039669460096487,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas phone-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 28.413652389640326,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 18.97810061779603,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas compact-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.62973318739764,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 18.9747733652704,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas intermediate-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 27.198607595147557,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.03932994641926,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas portrait-rotated-branch covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 26.899171522508897,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.090280879311894,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas portrait-rotated-branch retains continuous far-side footprint inside the original floor",
+        "passed": true,
+        "details": {
+          "critical_distance": 7.384918107800968,
+          "maximum_radius_bound": 3.247172543103803
+        }
+      },
+      {
+        "name": "christmas ultrawide covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 29.837352815159473,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.046157166012293,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas 32:9 covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 34.568646130491715,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 19.069119179973733,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "christmas 32:9-rotated covers every near-vertical endpoint corner",
+        "passed": true,
+        "details": {
+          "floor_radius": 31.954087232433253,
+          "floor_inradius": 34.9812605616728,
+          "roof_radius": 18.994278753563883,
+          "roof_inradius": 19.97590912410345
+        }
+      },
+      {
+        "name": "casino portrait continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "casino",
+          "family": "portrait",
+          "aMax": 0.4639191898578665,
+          "qMin": -0.47634559672905924,
+          "qMax": 0.3520815280171308,
+          "maximum_floor_radius": 28.598026073679222,
+          "maximum_roof_radius": 20.495654128791678,
+          "minimum_front": 0.9332850233770698
+        }
+      },
+      {
+        "name": "casino wide continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "casino",
+          "family": "wide",
+          "aMax": 1.4727593328821156,
+          "qMin": -0.43989480324022695,
+          "qMax": 0.3885323215059631,
+          "maximum_floor_radius": 35.29258388581678,
+          "maximum_roof_radius": 22.60446816331331,
+          "minimum_front": 1.1064004466877773
+        }
+      },
+      {
+        "name": "casino land-short-wide continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "casino",
+          "family": "land-short-wide",
+          "aMax": 1.2803005504472136,
+          "qMin": -0.3258348444582883,
+          "qMax": 0.26659214546587223,
+          "maximum_floor_radius": 34.1902702098629,
+          "maximum_roof_radius": 18.771810625960985,
+          "minimum_front": 1.2389936788598952
+        }
+      },
+      {
+        "name": "casino land-intermediate continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "casino",
+          "family": "land-intermediate",
+          "aMax": 0.9395946124481187,
+          "qMin": -0.3718245011572329,
+          "qMax": 0.3364126439041631,
+          "maximum_floor_radius": 30.73986216755909,
+          "maximum_roof_radius": 18.78545373766919,
+          "minimum_front": 0.4686788437252911
+        }
+      },
+      {
+        "name": "casino land-portrait continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "casino",
+          "family": "land-portrait",
+          "aMax": 0.7814829210105727,
+          "qMin": -0.4349242404917498,
+          "qMax": 0.39350288425444024,
+          "maximum_floor_radius": 30.15304160101822,
+          "maximum_roof_radius": 18.796980680791094,
+          "minimum_front": -0.17633161344595827,
+          "far_side_radius_bound": 8.996493205809124
+        }
+      },
+      {
+        "name": "casino land-portrait far-side envelope is inside original footprint",
+        "passed": true,
+        "details": 8.996493205809124
+      },
+      {
+        "name": "christmas portrait continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "christmas",
+          "family": "portrait",
+          "aMax": 0.4639191898578665,
+          "qMin": -0.47634559672905924,
+          "qMax": 0.3520815280171308,
+          "maximum_floor_radius": 28.492841456036604,
+          "maximum_roof_radius": 19.052734074908436,
+          "minimum_front": 0.2930289851425645
+        }
+      },
+      {
+        "name": "christmas wide continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "christmas",
+          "family": "wide",
+          "aMax": 1.2590882578869262,
+          "qMin": -0.3760739240276013,
+          "qMax": 0.3321632210337947,
+          "maximum_floor_radius": 34.568646130491736,
+          "maximum_roof_radius": 19.069119179973736,
+          "minimum_front": 0.5161376120106738
+        }
+      },
+      {
+        "name": "christmas land-short-wide continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "christmas",
+          "family": "land-short-wide",
+          "aMax": 1.2803005504472136,
+          "qMin": -0.3258348444582883,
+          "qMax": 0.26659214546587223,
+          "maximum_floor_radius": 34.1902702098629,
+          "maximum_roof_radius": 19.005466798872597,
+          "minimum_front": 1.2389936788598952
+        }
+      },
+      {
+        "name": "christmas land-intermediate continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "christmas",
+          "family": "land-intermediate",
+          "aMax": 0.9395946124481187,
+          "qMin": -0.3718245011572329,
+          "qMax": 0.3364126439041631,
+          "maximum_floor_radius": 30.73986216755909,
+          "maximum_roof_radius": 19.054792673166446,
+          "minimum_front": 0.4686788437252911
+        }
+      },
+      {
+        "name": "christmas land-portrait continuous projection envelope fits retained surfaces",
+        "passed": true,
+        "details": {
+          "world": "christmas",
+          "family": "land-portrait",
+          "aMax": 0.7814829210105727,
+          "qMin": -0.4349242404917498,
+          "qMax": 0.39350288425444024,
+          "maximum_floor_radius": 30.15304160101822,
+          "maximum_roof_radius": 19.10423876346111,
+          "minimum_front": -0.17633161344595827,
+          "far_side_radius_bound": 8.996493205809124
+        }
+      },
+      {
+        "name": "christmas land-portrait far-side envelope is inside original footprint",
+        "passed": true,
+        "details": 8.996493205809124
+      }
+    ],
+    "floor_material_and_uv_results": [
+      {
+        "world": "casino",
+        "old_geometry": {
+          "width": 43,
+          "height": 0.45,
+          "depth": 43,
+          "widthSegments": 1,
+          "heightSegments": 1,
+          "depthSegments": 1
+        },
+        "new_geometry": {
+          "width": 72,
+          "height": 0.45,
+          "depth": 72,
+          "widthSegments": 1,
+          "heightSegments": 1,
+          "depthSegments": 1
+        },
+        "owned_resources": 6,
+        "triangles": 12,
+        "uv_samples": 49,
+        "maximum_uv_error": 2.101897093683193e-07,
+        "shader_vertex_sha256": "d18f75e78dc2fc301f1c03e4ff60cfdcb0aa9a1ddbb473e9adcbd3f8a4d7d8dd",
+        "shader_fragment_sha256": "a383725c4f2d9116ce34a6e4643aca5bf77148199dd75c5cee4564a29b664c30",
+        "program_key": "satin-viewer-side-casino-floor-v1"
+      },
+      {
+        "world": "christmas",
+        "old_geometry": {
+          "radiusTop": 25,
+          "radiusBottom": 25,
+          "height": 0.45,
+          "radialSegments": 96,
+          "heightSegments": 1,
+          "openEnded": false,
+          "thetaStart": 0,
+          "thetaLength": 6.283185307179586
+        },
+        "new_geometry": {
+          "radiusTop": 35,
+          "radiusBottom": 35,
+          "height": 0.45,
+          "radialSegments": 96,
+          "heightSegments": 1,
+          "openEnded": false,
+          "thetaStart": 0,
+          "thetaLength": 6.283185307179586
+        },
+        "owned_resources": 6,
+        "triangles": 384,
+        "uv_samples": 41,
+        "maximum_uv_error": 1.3623918793115308e-07,
+        "shader_vertex_sha256": "d18f75e78dc2fc301f1c03e4ff60cfdcb0aa9a1ddbb473e9adcbd3f8a4d7d8dd",
+        "shader_fragment_sha256": "d34c862993221591e1ca21fc578c1c6b5a420c9aceb79037e84052312bffcc71",
+        "program_key": "satin-viewer-side-lodge-floor-v1"
+      }
+    ],
+    "casino_room_resources": {
+      "owned": 175,
+      "meshes": 84,
+      "instances": 2877,
+      "triangles": 150184,
+      "lights": 0,
+      "anchors": 19
+    },
+    "coverage": {
+      "gaze_magnitude_degrees": [
+        80,
+        88.56760551217295
+      ],
+      "continuous_distance": [
+        7,
+        23
+      ],
+      "yaw": "all real angles",
+      "profiles": [
+        {
+          "world": "casino",
+          "profile": {
+            "name": "phone",
+            "width": 390,
+            "height": 844,
+            "land": false
+          },
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "land": false,
+          "maximum_floor_radius": 27.68581752587317,
+          "maximum_roof_radius": 20.47939693802254,
+          "minimum_front": 0.9332850233770786,
+          "minimum_clip_depth": 1.862173596225729,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -3.245348661812368,
+              -5.499999999999998,
+              27.494948702247445
+            ],
+            "eye": [
+              0,
+              11.652266847711482,
+              19.844562621839504
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.36966209629382096,
+              13.6,
+              20.47606038474322
+            ],
+            "eye": [
+              0,
+              11.652266847711482,
+              19.844562621839504
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "small-phone",
+            "width": 320,
+            "height": 568,
+            "land": false
+          },
+          "name": "small-phone",
+          "width": 320,
+          "height": 568,
+          "land": false,
+          "maximum_floor_radius": 27.778197128209037,
+          "maximum_roof_radius": 20.4810199067182,
+          "minimum_front": 0.9332850233770786,
+          "minimum_clip_depth": 1.862173596225729,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -3.9567703439070265,
+              -5.499999999999998,
+              27.494948702247445
+            ],
+            "eye": [
+              0,
+              11.652266847711482,
+              19.844562621839504
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.4506967270090046,
+              13.6,
+              20.476060384743217
+            ],
+            "eye": [
+              0,
+              11.652266847711482,
+              19.844562621839504
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "tablet-portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false
+          },
+          "name": "tablet-portrait",
+          "width": 820,
+          "height": 1180,
+          "land": false,
+          "maximum_floor_radius": 27.92476002680215,
+          "maximum_roof_radius": 20.483605620369932,
+          "minimum_front": 0.9332850233770786,
+          "minimum_clip_depth": 1.862173596225729,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -4.880575623353117,
+              -5.499999999999998,
+              27.494948702247445
+            ],
+            "eye": [
+              0,
+              11.652266847711482,
+              19.844562621839504
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.5559229543742427,
+              13.6,
+              20.476060384743217
+            ],
+            "eye": [
+              0,
+              11.652266847711482,
+              19.844562621839504
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "phone-landscape",
+            "width": 844,
+            "height": 390,
+            "land": false
+          },
+          "name": "phone-landscape",
+          "width": 844,
+          "height": 390,
+          "land": false,
+          "maximum_floor_radius": 30.384140696983476,
+          "maximum_roof_radius": 22.22327668070855,
+          "minimum_front": 1.1064004466877755,
+          "minimum_clip_depth": 3.393400393513872,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -13.773241488329871,
+              -5.5,
+              27.083091123397203
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -3.171053539522052,
+              13.6,
+              21.995873382905465
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "desktop",
+            "width": 1366,
+            "height": 768,
+            "land": false
+          },
+          "name": "desktop",
+          "width": 1366,
+          "height": 768,
+          "land": false,
+          "maximum_floor_radius": 29.353654562803193,
+          "maximum_roof_radius": 22.149739459001896,
+          "minimum_front": 1.1064004466877755,
+          "minimum_clip_depth": 3.393400393513872,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -11.320035838907069,
+              -5.499999999999998,
+              27.083091123397203
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -2.6062448512863123,
+              13.6,
+              21.995873382905465
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "laptop",
+            "width": 1440,
+            "height": 900,
+            "land": false
+          },
+          "name": "laptop",
+          "width": 1440,
+          "height": 900,
+          "land": false,
+          "maximum_floor_radius": 28.934210494454845,
+          "maximum_roof_radius": 22.120465902154276,
+          "minimum_front": 1.1064004466877764,
+          "minimum_clip_depth": 3.393400393513872,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -10.183060057722555,
+              -5.500000000000002,
+              27.083091123397203
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -2.3444756026798106,
+              13.6,
+              21.995873382905465
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "wide",
+            "width": 1920,
+            "height": 1080,
+            "land": false
+          },
+          "name": "wide",
+          "width": 1920,
+          "height": 1080,
+          "land": false,
+          "maximum_floor_radius": 29.351524456713182,
+          "maximum_roof_radius": 22.14958983015641,
+          "minimum_front": 1.1064004466877755,
+          "minimum_clip_depth": 3.393400393513872,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -11.31451117524728,
+              -5.499999999999998,
+              27.083091123397203
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -2.604972891866455,
+              13.6,
+              21.995873382905465
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "tablet-rotated",
+            "width": 1024,
+            "height": 768,
+            "land": true
+          },
+          "name": "tablet-rotated",
+          "width": 1024,
+          "height": 768,
+          "land": true,
+          "maximum_floor_radius": 27.281265962662967,
+          "maximum_roof_radius": 18.784784858937506,
+          "minimum_front": 0.4686788437252867,
+          "minimum_clip_depth": 0.20244076594271146,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              10.42738717614726,
+              -5.500000000000002,
+              25.20986055503427
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.11668852625905811,
+              13.6,
+              18.78442242882137
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "phone-rotated",
+            "width": 844,
+            "height": 390,
+            "land": true
+          },
+          "name": "phone-rotated",
+          "width": 844,
+          "height": 390,
+          "land": true,
+          "maximum_floor_radius": 28.413652389640326,
+          "maximum_roof_radius": 18.77060288670786,
+          "minimum_front": 1.2389936788598872,
+          "minimum_clip_depth": 0.2048211659420148,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              14.633544754523646,
+              -5.500000000000002,
+              24.35559504583427
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.16385497599231183,
+              13.6,
+              18.769887700178923
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "compact-rotated",
+            "width": 568,
+            "height": 320,
+            "land": true
+          },
+          "name": "compact-rotated",
+          "width": 568,
+          "height": 320,
+          "land": true,
+          "maximum_floor_radius": 27.62973318739764,
+          "maximum_roof_radius": 18.77045615994541,
+          "minimum_front": 1.2389936788598872,
+          "minimum_clip_depth": 0.2048211659420148,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              13.046346077354976,
+              -5.500000000000002,
+              24.355595045834274
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.1460827679931457,
+              13.6,
+              18.769887700178923
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "intermediate-rotated",
+            "width": 740,
+            "height": 600,
+            "land": true
+          },
+          "name": "intermediate-rotated",
+          "width": 740,
+          "height": 600,
+          "land": true,
+          "maximum_floor_radius": 27.198607595147557,
+          "maximum_roof_radius": 18.784769848540535,
+          "minimum_front": 0.4686788437252867,
+          "minimum_clip_depth": 0.20244076594271146,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              10.209171656434512,
+              -5.500000000000002,
+              25.20986055503427
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.11424656769628577,
+              13.6,
+              18.78442242882137
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "portrait-rotated-branch",
+            "width": 390,
+            "height": 844,
+            "land": true
+          },
+          "name": "portrait-rotated-branch",
+          "width": 390,
+          "height": 844,
+          "land": true,
+          "maximum_floor_radius": 26.899171522508897,
+          "maximum_roof_radius": 18.796362101865096,
+          "minimum_front": -0.17633161344596093,
+          "minimum_clip_depth": 0.20053511016947606,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              5.265461526113434,
+              -5.500000000000002,
+              26.37878586126308
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.058932263788813916,
+              13.6,
+              18.79626971642818
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "far_side_bound": {
+            "critical_distance": 7.384918107800968,
+            "maximum_radius_bound": 3.247172543103803
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "ultrawide",
+            "width": 3440,
+            "height": 1440,
+            "land": false
+          },
+          "name": "ultrawide",
+          "width": 3440,
+          "height": 1440,
+          "land": false,
+          "maximum_floor_radius": 31.058841274554972,
+          "maximum_roof_radius": 22.27266199464787,
+          "minimum_front": 1.1064004466877755,
+          "minimum_clip_depth": 3.393400393513872,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -15.203874391738536,
+              -5.5,
+              27.083091123397203
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -3.500432323445549,
+              13.6,
+              21.995873382905465
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "32:9",
+            "width": 3840,
+            "height": 1080,
+            "land": false
+          },
+          "name": "32:9",
+          "width": 3840,
+          "height": 1080,
+          "land": false,
+          "maximum_floor_radius": 35.292583885816846,
+          "maximum_roof_radius": 22.60446816331332,
+          "minimum_front": 1.1064004466877764,
+          "minimum_clip_depth": 3.393400393513872,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -22.629022350494562,
+              -5.5,
+              27.083091123397203
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -5.209945783732912,
+              13.6,
+              21.995873382905465
+            ],
+            "eye": [
+              0,
+              10.029207284558296,
+              20.710283354111567
+            ]
+          }
+        },
+        {
+          "world": "casino",
+          "profile": {
+            "name": "32:9-rotated",
+            "width": 3840,
+            "height": 1080,
+            "land": true
+          },
+          "name": "32:9-rotated",
+          "width": 3840,
+          "height": 1080,
+          "land": true,
+          "maximum_floor_radius": 31.954087232433253,
+          "maximum_roof_radius": 18.771316668121745,
+          "minimum_front": 1.2389936788598872,
+          "minimum_clip_depth": 0.2048211659420148,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              20.684986846050606,
+              -5.500000000000002,
+              24.355595045834274
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.23161428621135471,
+              13.6,
+              18.769887700178923
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "phone",
+            "width": 390,
+            "height": 844,
+            "land": false
+          },
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "land": false,
+          "maximum_floor_radius": 27.378404211892146,
+          "maximum_roof_radius": 19.0480217073512,
+          "minimum_front": 0.2930289851425467,
+          "minimum_clip_depth": 0.966771937732535,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -3.5739165299397673,
+              -5.500000000000002,
+              27.144136343357417
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.19191494384013785,
+              14.4,
+              19.047054880428455
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "small-phone",
+            "width": 320,
+            "height": 568,
+            "land": false
+          },
+          "name": "small-phone",
+          "width": 320,
+          "height": 568,
+          "land": false,
+          "maximum_floor_radius": 27.491648966773827,
+          "maximum_roof_radius": 19.048492031218984,
+          "minimum_front": 0.2930289851425698,
+          "minimum_clip_depth": 0.966771937732535,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -4.357364465538699,
+              -5.500000000000002,
+              27.144136343357417
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.23398513918537572,
+              14.4,
+              19.047054880428455
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "tablet-portrait",
+            "width": 820,
+            "height": 1180,
+            "land": false
+          },
+          "name": "tablet-portrait",
+          "width": 820,
+          "height": 1180,
+          "land": false,
+          "maximum_floor_radius": 27.671131518453382,
+          "maximum_roof_radius": 19.049241404184343,
+          "minimum_front": 0.2930289851425467,
+          "minimum_clip_depth": 0.966771937732535,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -5.374698287789472,
+              -5.500000000000002,
+              27.144136343357417
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.28861472041043595,
+              14.4,
+              19.047054880428455
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "phone-landscape",
+            "width": 844,
+            "height": 390,
+            "land": false
+          },
+          "name": "phone-landscape",
+          "width": 844,
+          "height": 390,
+          "land": false,
+          "maximum_floor_radius": 29.07401683573518,
+          "maximum_roof_radius": 19.04276623455071,
+          "minimum_front": 0.5161376120106631,
+          "minimum_clip_depth": 0.9699795060717544,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -14.34504467832272,
+              -5.500000000000002,
+              25.28869605459201
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.7687822246467142,
+              14.4,
+              19.027241517225033
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "desktop",
+            "width": 1366,
+            "height": 768,
+            "land": false
+          },
+          "name": "desktop",
+          "width": 1366,
+          "height": 768,
+          "land": false,
+          "maximum_floor_radius": 27.902008558525665,
+          "maximum_roof_radius": 19.037729801236285,
+          "minimum_front": 0.5161376120106631,
+          "minimum_clip_depth": 0.9699795060717544,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -11.789992937169307,
+              -5.500000000000002,
+              25.28869605459201
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.6318514303760162,
+              14.4,
+              19.027241517225033
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "laptop",
+            "width": 1440,
+            "height": 900,
+            "land": false
+          },
+          "name": "laptop",
+          "width": 1440,
+          "height": 900,
+          "land": false,
+          "maximum_floor_radius": 27.422645029977435,
+          "maximum_roof_radius": 19.035729183044733,
+          "minimum_front": 0.5161376120106631,
+          "minimum_clip_depth": 0.9699795060717544,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -10.605815022835758,
+              -5.500000000000002,
+              25.28869605459201
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.5683887537672392,
+              14.4,
+              19.027241517225033
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "wide",
+            "width": 1920,
+            "height": 1080,
+            "land": false
+          },
+          "name": "wide",
+          "width": 1920,
+          "height": 1080,
+          "land": false,
+          "maximum_floor_radius": 27.899577683720285,
+          "maximum_roof_radius": 19.03771956908494,
+          "minimum_front": 0.5161376120106631,
+          "minimum_clip_depth": 0.9699795060717544,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -11.784238914261952,
+              -5.500000000000002,
+              25.28869605459201
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.6315430597413768,
+              14.4,
+              19.027241517225033
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "tablet-rotated",
+            "width": 1024,
+            "height": 768,
+            "land": true
+          },
+          "name": "tablet-rotated",
+          "width": 1024,
+          "height": 768,
+          "land": true,
+          "maximum_floor_radius": 27.281265962662967,
+          "maximum_roof_radius": 19.039669460096487,
+          "minimum_front": 0.4686788437252867,
+          "minimum_clip_depth": 0.9692934104119434,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              10.42738717614726,
+              -5.500000000000002,
+              25.20986055503427
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.5587087118885612,
+              14.4,
+              19.031470193471407
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "phone-rotated",
+            "width": 844,
+            "height": 390,
+            "land": true
+          },
+          "name": "phone-rotated",
+          "width": 844,
+          "height": 390,
+          "land": true,
+          "maximum_floor_radius": 28.413652389640326,
+          "maximum_roof_radius": 18.97810061779603,
+          "minimum_front": 1.2389936788598872,
+          "minimum_clip_depth": 0.9806908481894827,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              14.633544754523646,
+              -5.500000000000002,
+              24.35559504583427
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.784543309510597,
+              14.4,
+              18.96187740849234
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "compact-rotated",
+            "width": 568,
+            "height": 320,
+            "land": true
+          },
+          "name": "compact-rotated",
+          "width": 568,
+          "height": 320,
+          "land": true,
+          "maximum_floor_radius": 27.62973318739764,
+          "maximum_roof_radius": 18.9747733652704,
+          "minimum_front": 1.2389936788598872,
+          "minimum_clip_depth": 0.9806908481894827,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              13.046346077354976,
+              -5.500000000000002,
+              24.355595045834274
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.6994493610568697,
+              14.4,
+              18.96187740849234
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "intermediate-rotated",
+            "width": 740,
+            "height": 600,
+            "land": true
+          },
+          "name": "intermediate-rotated",
+          "width": 740,
+          "height": 600,
+          "land": true,
+          "maximum_floor_radius": 27.198607595147557,
+          "maximum_roof_radius": 19.03932994641926,
+          "minimum_front": 0.4686788437252867,
+          "minimum_clip_depth": 0.9692934104119434,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              10.209171656434512,
+              -5.500000000000002,
+              25.20986055503427
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.5470165295735423,
+              14.4,
+              19.031470193471407
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "portrait-rotated-branch",
+            "width": 390,
+            "height": 844,
+            "land": true
+          },
+          "name": "portrait-rotated-branch",
+          "width": 390,
+          "height": 844,
+          "land": true,
+          "maximum_floor_radius": 26.899171522508897,
+          "maximum_roof_radius": 19.090280879311894,
+          "minimum_front": -0.17633161344596093,
+          "minimum_clip_depth": 0.9601690644586524,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              5.265461526113434,
+              -5.500000000000002,
+              26.37878586126308
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              0.2821697234998646,
+              14.4,
+              19.088195417539115
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "far_side_bound": {
+            "critical_distance": 7.384918107800968,
+            "maximum_radius_bound": 3.247172543103803
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "ultrawide",
+            "width": 3440,
+            "height": 1440,
+            "land": false
+          },
+          "name": "ultrawide",
+          "width": 3440,
+          "height": 1440,
+          "land": false,
+          "maximum_floor_radius": 29.837352815159473,
+          "maximum_roof_radius": 19.046157166012293,
+          "minimum_front": 0.5161376120106631,
+          "minimum_clip_depth": 0.9699795060717544,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -15.835071041039493,
+              -5.500000000000002,
+              25.28869605459201
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -0.848635986527475,
+              14.4,
+              19.027241517225033
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "32:9",
+            "width": 3840,
+            "height": 1080,
+            "land": false
+          },
+          "name": "32:9",
+          "width": 3840,
+          "height": 1080,
+          "land": false,
+          "maximum_floor_radius": 34.568646130491715,
+          "maximum_roof_radius": 19.069119179973733,
+          "minimum_front": 0.5161376120106622,
+          "minimum_clip_depth": 0.9699795060717544,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              -1,
+              -1
+            ],
+            "point": [
+              -23.5684778285239,
+              -5.500000000000002,
+              25.28869605459201
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              -1,
+              1
+            ],
+            "point": [
+              -1.2630861194827536,
+              14.4,
+              19.027241517225033
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        },
+        {
+          "world": "christmas",
+          "profile": {
+            "name": "32:9-rotated",
+            "width": 3840,
+            "height": 1080,
+            "land": true
+          },
+          "name": "32:9-rotated",
+          "width": 3840,
+          "height": 1080,
+          "land": true,
+          "maximum_floor_radius": 31.954087232433253,
+          "maximum_roof_radius": 18.994278753563883,
+          "minimum_front": 1.2389936788598872,
+          "minimum_clip_depth": 0.9806908481894827,
+          "floor_extreme": {
+            "distance": 23,
+            "elevation": -88.56760551217295,
+            "ndc": [
+              1,
+              -1
+            ],
+            "point": [
+              20.684986846050606,
+              -5.500000000000002,
+              24.355595045834274
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          },
+          "roof_extreme": {
+            "distance": 23,
+            "elevation": 88.56760551217295,
+            "ndc": [
+              1,
+              1
+            ],
+            "point": [
+              1.1089772375464317,
+              14.4,
+              18.96187740849234
+            ],
+            "eye": [
+              0,
+              13.388808692358017,
+              18.71920450323828
+            ]
+          }
+        }
+      ],
+      "projection_family_envelopes": [
+        {
+          "world": "casino",
+          "family": "portrait",
+          "aMax": 0.4639191898578665,
+          "qMin": -0.47634559672905924,
+          "qMax": 0.3520815280171308,
+          "maximum_floor_radius": 28.598026073679222,
+          "maximum_roof_radius": 20.495654128791678,
+          "minimum_front": 0.9332850233770698
+        },
+        {
+          "world": "casino",
+          "family": "wide",
+          "aMax": 1.4727593328821156,
+          "qMin": -0.43989480324022695,
+          "qMax": 0.3885323215059631,
+          "maximum_floor_radius": 35.29258388581678,
+          "maximum_roof_radius": 22.60446816331331,
+          "minimum_front": 1.1064004466877773
+        },
+        {
+          "world": "casino",
+          "family": "land-short-wide",
+          "aMax": 1.2803005504472136,
+          "qMin": -0.3258348444582883,
+          "qMax": 0.26659214546587223,
+          "maximum_floor_radius": 34.1902702098629,
+          "maximum_roof_radius": 18.771810625960985,
+          "minimum_front": 1.2389936788598952
+        },
+        {
+          "world": "casino",
+          "family": "land-intermediate",
+          "aMax": 0.9395946124481187,
+          "qMin": -0.3718245011572329,
+          "qMax": 0.3364126439041631,
+          "maximum_floor_radius": 30.73986216755909,
+          "maximum_roof_radius": 18.78545373766919,
+          "minimum_front": 0.4686788437252911
+        },
+        {
+          "world": "casino",
+          "family": "land-portrait",
+          "aMax": 0.7814829210105727,
+          "qMin": -0.4349242404917498,
+          "qMax": 0.39350288425444024,
+          "maximum_floor_radius": 30.15304160101822,
+          "maximum_roof_radius": 18.796980680791094,
+          "minimum_front": -0.17633161344595827,
+          "far_side_radius_bound": 8.996493205809124
+        },
+        {
+          "world": "christmas",
+          "family": "portrait",
+          "aMax": 0.4639191898578665,
+          "qMin": -0.47634559672905924,
+          "qMax": 0.3520815280171308,
+          "maximum_floor_radius": 28.492841456036604,
+          "maximum_roof_radius": 19.052734074908436,
+          "minimum_front": 0.2930289851425645
+        },
+        {
+          "world": "christmas",
+          "family": "wide",
+          "aMax": 1.2590882578869262,
+          "qMin": -0.3760739240276013,
+          "qMax": 0.3321632210337947,
+          "maximum_floor_radius": 34.568646130491736,
+          "maximum_roof_radius": 19.069119179973736,
+          "minimum_front": 0.5161376120106738
+        },
+        {
+          "world": "christmas",
+          "family": "land-short-wide",
+          "aMax": 1.2803005504472136,
+          "qMin": -0.3258348444582883,
+          "qMax": 0.26659214546587223,
+          "maximum_floor_radius": 34.1902702098629,
+          "maximum_roof_radius": 19.005466798872597,
+          "minimum_front": 1.2389936788598952
+        },
+        {
+          "world": "christmas",
+          "family": "land-intermediate",
+          "aMax": 0.9395946124481187,
+          "qMin": -0.3718245011572329,
+          "qMax": 0.3364126439041631,
+          "maximum_floor_radius": 30.73986216755909,
+          "maximum_roof_radius": 19.054792673166446,
+          "minimum_front": 0.4686788437252911
+        },
+        {
+          "world": "christmas",
+          "family": "land-portrait",
+          "aMax": 0.7814829210105727,
+          "qMin": -0.4349242404917498,
+          "qMax": 0.39350288425444024,
+          "maximum_floor_radius": 30.15304160101822,
+          "maximum_roof_radius": 19.10423876346111,
+          "minimum_front": -0.17633161344595827,
+          "far_side_radius_bound": 8.996493205809124
+        }
+      ],
+      "maximum_floor_radius": 35.29258388581678,
+      "maximum_roof_radius": 22.60446816331331,
+      "continuous_argument": [
+        "At a fixed view direction, each ray-plane intersection is affine in zoom distance. Its squared radial distance is convex, so each distance interval is bounded at its endpoints.",
+        "For one corner ray, let q be its vertical tangent coordinate and a its horizontal tangent coordinate. After shifting elevation by atan(q), write v=cot(shifted elevation). A plane intersection has z=r-Hv and x=K*sqrt(1+v^2). Its radius squared equals K^2+(K^2+H^2)v^2-2rHv+r^2, a convex quadratic. Therefore elevation extrema bound the complete 80-to-88.5676-degree interval. Combining the separate convex bounds in elevation and distance leaves only the four endpoint pairs.",
+        "All relevant rays meet the horizontal surface in front of the near plane. The full-frame footprint is a convex quadrilateral; its corners bound the radial norm. Camera yaw rigidly rotates this footprint. The Casino square inradius and Lodge polygon inradii conservatively cover every yaw.",
+        "The shader retains the original floor and the added viewer-facing half. Most near-down footprints remain wholly viewer-facing. The narrow-landscape exception can enter the far half only below a calculated critical distance. Bounding horizontal extent there by aMax*H*sqrt(1+vMax^2) and vertical extent by the endpoint minimum proves the entire exceptional region remains inside the original floor, so it cannot be discarded.",
+        "The five projection-family envelopes bound horizontal tangent magnitude for every aspect ratio up to32:9 and logical height at least240. Non-short landscape uses aspect<1.12+184/height; other branches use their exact production FOV, vertical view offset and eye pitch."
+      ]
+    },
+    "resource_delta": {
+      "geometry": 0,
+      "materials": 0,
+      "textures": 0,
+      "lights": 0,
+      "instances": 0,
+      "triangles": 0,
+      "random_calls": 0
+    },
+    "limitations": [
+      "Near-vertical coverage is bounded to gaze magnitudes80\u201388.5676 degrees; oblique views may naturally reach the room boundary.",
+      "The numeric projection envelope covers aspect ratios through32:9 and logical heights>=240.",
+      "The scan loader is unchanged; the CPU UV integration substitutes texture allocations for asynchronous image fetches. Browser checks must confirm the actual decoded maps and shader output.",
+      "No game input, camera, save or browser suite is rerun by this script."
+    ]
+  }
+}

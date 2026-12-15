@@ -848,6 +848,17 @@ Final Ocean/Astral run49460152019 passes299 assertions and all six source-bound 
 CAMERA_001_ACCEPTANCE.json includes the portable audit, source/harness mappings, obligation composition, all selected visual receipts and limits. Runtime is frozen; this commit changes documentation only. Fresh remote observation at04:09:33UTC found main48b21a9544205585a6f70db69ca9dd57064ef509,production51bc4e348369bb9de01811eaeeaa8775b416665e and no open PR. Merge/publication are authorized; final main/release/Pages/public-byte receipts follow separately. No physical iPhone/Safari performance claim is made.
 
 
+## 2026-12-15T04:16:40Z — CAMERA-001 merged, published and public bytes verified
+
+PR38 merged accepted head84ac09bc5b8119015fc133971cec856934b199ae asfe791c753d2c2924c96f8b6fcda03fe5484994c1. Accepted and merge trees are exactly7ee6c03bd4fe4da5b9c9ce44f450c7b1669432d1. The accepted head changes only three documentation paths from tested runtime2f63118b38b285e352b056e0cff8f2b519a4ff38/build4d468ac933ca; no runtime changed after acceptance.
+
+Published release940fd8d18dc5739a43b815317485fe6069fa2880, parent51bc4e348369bb9de01811eaeeaa8775b416665e, treee2f752e1bedf79f1c9c784ebbe4311c0360e2311. Independent actual-remote preservation receipt361d578088a6283940e83b4e68cde675f96279841bd3662cb6fe7d2e73ab116f passes224 checks:197entries, exactlyfive accepted overlays,192 prior blob/type/mode entries retained, no deletion or mode/type change,184 tested runtime dependencies exact, independently fetched index/renderer/room bytes match accepted SHA256/build.
+
+Pages run49461345291 succeeded for the exact release SHA (updated04:14:14UTC). At04:15:25UTC all26 public responses returned HTTP200 with exact accepted bytes/build, including root/index, plain/versioned dependencies, offline/vendor helpers, unchanged world assets/previews and the publication checkpoint. Public verification was read-only; no live-user wager, save or preference was changed.
+
+CAMERA_001_DEPLOYMENT.json retains the merge/release/Pages/publicHTTP/preservation receipts and scope limitations. Browser acceptance remains nine logical cases/12 original reports/33 reviewed PNGs; the two original600s deadline statuses stay false and are completed through the three explicitly mapped successful scopes. Final completion receipt/status/log are saved on main only; production keeps its dated publication checkpoint without a receipt-only redeploy. The task is complete and ownership released. DESKTOP-001 remains next; accounts stay last.
+
+
 ## 2026-12-15T04:14:45Z — CAMERA-002 isolated follow-up for zoomed room coverage
 
 The owner asked to continue the 3D worlds. An independent continuation reviewed the camera source and completed evidence while preserving a concurrently active publisher. CAMERA-001 now has merge fe791c753d2c2924c96f8b6fcda03fe5484994c1, release940fd8d18dc5739a43b815317485fe6069fa2880 and successful Pages49461345291. Fifteen independently fetched public URLs exactly match build4d468ac933ca at04:14:29UTC; all192 other production entries remain unchanged. The other session's final receipt must be preserved.
@@ -855,3 +866,19 @@ The owner asked to continue the 3D worlds. An independent continuation reviewed 
 The additional code review confirms a newly reachable Casino floor-edge exposure after zooming out and looking nearly straight down: distance18.75 (one Zoom out, then Done) projects the existing floor boundary to y749/844 on phone and y699/768 on desktop. At Explore distance23, a desktop upward ray also passes beyond the retained roof. These are mathematical source observations, not new visual captures. Default-zoom CAMERA-001 images remain accepted, and this does not invalidate their recorded scope.
 
 Claim CAMERA-002 on codex/camera-002-room-coverage, isolated from the active publication checkout. Runtime ownership is limited to Casino floor/roof coverage in table-scene.js/casino-room.js. A focused harness will retain actual WebGL, native camera controls, unchanged source/camera behavior, complete saves and Reset/Maker composition, with bounded cases rather than a repeated full input matrix. Root owns stamps/status/work log. Publication remains authorized after affected actual images pass. This claim changes no runtime.
+
+
+## 2026-12-15T04:18:37Z — CAMERA-002 preserves the completed camera release handoff
+
+Integrated main5d5bba5 and its final CAMERA-001 deployment receipt unchanged into the isolated follow-up. The live Settings screen independently displays build4d468ac933ca. This continuation browser reports disabled WebGL and correctly uses the lightweight fallback; it supplies no actual3D acceptance. Restored House Classic after preview inspection; visible bank$1025/wager$0/shoe7.9decks/five discards remain, with no new wager or round. Focused real3D evidence remains the CI browser gate.
+
+A read-only review also resolves stale DESKTOP-001 wording: the recorded TriLux post-Reset failure was a pre-paint DOM position and commit71dbf3f fixed the wait without weakening bounds/accounting. Subsequent actual-WebGL runs passed. The backlog now records that specific resolution; it does not certify all future layouts. Runtime files owned by the room contributor remain uncommitted and excluded from this documentation merge.
+
+
+## 2026-12-15T04:24:10Z — CAMERA-002 indoor surface correction ready for focused rendering
+
+The source review also confirmed a Lodge floor gap at allowed Explore distance23: near-down corner radius27.378404phone/27.902009desktop exceeded its radius25floor, while its existing radius20roof still covers those near-up views. The same bounded correction now includes both indoor floors; Lodge roof stays unchanged. Casino floor72x72 retains its original43x43square, Casino ceiling48x48 retains originalcoffers/openback, and Lodge floorradius35 retains its originalradius25disk. Added floor is restricted to the viewer side. UV remapping preserves procedural/scanned grain scale and phase; the existing satin roughness shader remains composed with the cutaway.
+
+Candidate build60d0e4a97500 passes82 CPU/source checks, both JavaScript syntax checks and whitespace checks. Camera/input/Maker source and otherfourworld geometry/shaders/texture transforms remain exact; resource/RNG/triangle/light/instance deltas arezero. Sourcebounds cover15layouts through32:9, zoom7–23 and near-vertical gaze80–88.5676degrees. CAMERA_002_IMPLEMENTATION.json retains the actual proof and limits.
+
+The focused browser gate will compare both rooms on phone/desktop plus a pinned CAMERA-001 Casinophone negative, with native zoom and look controls, actualdraw matrices, geometry+pixel coverage, saved state and Reset/Maker framing. No unrelated full gameplay/inputmatrix is repeated. Actual render acceptance and already-authorized publication remain pending; live staysbuild4d468ac933ca.

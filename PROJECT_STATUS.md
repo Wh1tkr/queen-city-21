@@ -1,42 +1,49 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:14:45Z (UTC)\
-**Current public release:** CAMERA-001 — published and independently verified, build `4d468ac933ca`\
-**Active feature:** CAMERA-002 — Casino room coverage while zoomed out\
+**Status snapshot:** 2026-12-15T04:24:10Z (UTC)\
+**Current public release:** CAMERA-001 — published and verified, build `4d468ac933ca`\
+**Active feature:** CAMERA-002 — indoor room coverage while zoomed out\
 **Current owner:** ChatGPT, isolated continuation\
 **Active branch:** `codex/camera-002-room-coverage`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
-**Review:** [merged PR #37](https://github.com/Wh1tkr/queen-city-21/pull/37)\
-**Accepted source:** `fe0137452c1fd5872ef4beb15221dd762d986cbc`\
-**Main merge:** `38913600e2b04ce5d167b78b7d7912d68a63b90d`\
-**Release branch commit:** `51bc4e348369bb9de01811eaeeaa8775b416665e`\
-**Pages deployment:** [run 49448132104](https://github.com/Wh1tkr/queen-city-21/actions/runs/49448132104), succeeded\
-**Acceptance:** [WORLD_002_ACCEPTANCE.json](docs/WORLD_002_ACCEPTANCE.json)\
-**Final receipt:** [WORLD_002_DEPLOYMENT.json](docs/WORLD_002_DEPLOYMENT.json)
+**Review:** [merged PR #38](https://github.com/Wh1tkr/queen-city-21/pull/38)\
+**Accepted source:** `84ac09bc5b8119015fc133971cec856934b199ae`\
+**Tested runtime:** `2f63118b38b285e352b056e0cff8f2b519a4ff38`\
+**Main merge:** `fe791c753d2c2924c96f8b6fcda03fe5484994c1`\
+**Release branch commit:** `940fd8d18dc5739a43b815317485fe6069fa2880`\
+**Pages deployment:** [run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291), succeeded\
+**Acceptance:** [CAMERA_001_ACCEPTANCE.json](docs/CAMERA_001_ACCEPTANCE.json)\
+**Final receipt:** [CAMERA_001_DEPLOYMENT.json](docs/CAMERA_001_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-002 claimed — close the zoomed Casino room edges
+## CAMERA-002 implemented — verify the zoomed indoor room views
 
-Claim/start and latest update: **2026-12-15T04:14:45Z**. The owner asked to continue the 3D worlds. The previous session has published CAMERA-001: accepted source `84ac09bc5b8119015fc133971cec856934b199ae`, merge `fe791c753d2c2924c96f8b6fcda03fe5484994c1`, release `940fd8d18dc5739a43b815317485fe6069fa2880`, successful [Pages run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291). Independent verification at 04:14:29 UTC matched all 15 checked public URLs to the released bytes. All 192 other production paths are preserved. Its final deployment receipt is being completed by that session; preserve it when integrating this branch.
+Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:24:10Z**. The owner asked to continue the 3D worlds. The previous session has published CAMERA-001: accepted source `84ac09bc5b8119015fc133971cec856934b199ae`, merge `fe791c753d2c2924c96f8b6fcda03fe5484994c1`, release `940fd8d18dc5739a43b815317485fe6069fa2880`, successful [Pages run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291). Independent verification at 04:14:29 UTC matched all 15 checked public URLs to the released bytes. All 192 other production paths are preserved. Its final [deployment receipt](docs/CAMERA_001_DEPLOYMENT.json) and completion handoff are now integrated unchanged from main.
 
 An additional source-level review found a reachable room-coverage defect outside CAMERA-001's default-zoom image scope. In Grand Casino, Reset then one camera Zoom out and Done preserves distance 18.75; at near-straight-down gaze, the floor boundary projects to y=749/844 on phone and y=699/768 on desktop. These are exact calculations using the bundled Three.js and current camera transforms, not new screenshots. Desktop at Explore distance 23 can also look beyond the retained ceiling. Camera controls and saved-game contracts remain accepted; this follow-up changes bounded room surfaces only.
 
 Owned files: runtime contributor `table-scene.js` and `casino-room.js`; focused validation contributor `scripts/check_camera_room.py`, `.github/workflows/camera-room.yml` and the corresponding tests README section; root `index.html` stamps and shared documentation. Work occurs in an isolated worktree to preserve the other session's completion. Preserve camera behavior, zoom limits, current seated composition, Maker's open ceiling, texture scale/phase, resources and game logic. Verify only the affected zoomed phone/desktop up/down views, Reset/Maker composition and full saved-state preservation before the already-authorized publication. DESKTOP-001 remains queued; accounts stay last.
 
-## CAMERA-001 accepted — authorized publication checkpoint
+The live Settings screen independently displayed build `4d468ac933ca`. This continuation browser has WebGL disabled and displayed the documented lightweight fallback; that observation is not counted as actual 3D acceptance. House Classic was restored and the visible bankroll/wager/shoe remained $1,025 / $0 / 7.9 decks, with five discards and no new wager or round. Actual 3D acceptance continues through the isolated Chromium WebGL workflow.
 
-Final runtime **`2f63118b38b285e352b056e0cff8f2b519a4ff38` / build `4d468ac933ca`** is accepted for publication. Source, browser evidence and all required images are complete. The last observed public release remains WORLD-002/build3a42cdf6afc2 until the separate deployment and HTTP verification finish. This dated checkpoint is not a live deployment monitor; the latest completion receipt will be maintained on main.
+Candidate **60d0e4a97500** now closes the confirmed Casino and Lodge floor edges at maximum zoom, while extending only the Casino ceiling. The Lodge roof already covers the supported near-up range and remains unchanged. All82 targeted source/CPU checks pass: unchanged camera/input/Maker functions, unchanged geometry/shaders/texture transforms in the other four worlds, unchanged resource/RNG/triangle/light/instance counts and preserved world-space grain. The maximum computed near-down Casino radius is35.292584 against36 half-width; Lodge maximum34.568646 is inside the radius35 polygon. The Casino near-up maximum22.604468 is inside24 half-width. See [implementation proof](docs/CAMERA_002_IMPLEMENTATION.json). Actual rendered appearance and compiled-shader coverage are still required; no candidate publication is claimed.
 
-Phone/touch camera gaze now reaches±88.5676° with continuous360° horizontal travel and balanced vertical response. Eye position stays on the safe seated orbit. Reset restores the original seat/projection; Done retains the direction; Maker remains independent. Menu: **Look around and reset view**. Native pinch/zoom, chip cancellation, interrupted-gesture recovery, active hands and saved tablet hand-signal mode are verified.
+## CAMERA-001 complete — full phone look-around published
 
-Casino/Lodge overhead surfaces are complete and visible, Astral's starfield stays present, and the Ocean/Astral downward floor coverage preserves the original seated reef/planet views. The original11.4-radius disk remains complete; added floor is restricted to the viewer side through a private material shader referencing the existing room normal. Game code differs only in the two camera UI strings and generated dependency/build markers. Cards, chips, rules, accounting, styles, session guard, assets and other controls are retained.
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **build `4d468ac933ca`**. Pages run49461345291 completed successfully for release940fd8d18dc5739a43b815317485fe6069fa2880. At **04:15:25 UTC on2026-12-15**, all26 checked public URLs returned HTTP200 and exact accepted release bytes/build. Public serving is confirmed separately from source and release-branch commits. No live-user wager or preference change was made during verification.
 
-**Accepted evidence:** nine complete logical cases from12 raw reports,33 individually reviewed PNGs,2,108 candidate assertion executions and378 pinned-negative assertions;315 independent source/identity/obligation/visual comparisons. All recorded application/console/request/WebGL error lists are empty. The two original Casino phone/tablet core reports remain **passed:false** for600-second deadlines: their517 completed observations are composed with three successful scopes adding495 assertions and the two missing active Reset images. No interrupted gesture counts as completed, and no raw failure is relabeled. Exact source/harness/run/artifact identities and source-applicability mappings remain portable.
+Phone/touch camera gaze now reaches±88.5676° with continuous360° horizontal travel and balanced vertical response. The eye stays on the safe seated orbit. Reset restores the original seat/projection; Done retains the direction; Maker remains independent. Menu: **Look around and reset view**. Native pinch/zoom, same-pointer chip cancellation, interrupted-gesture recovery, active hands and saved tablet hand-signal mode are verified.
 
-[Acceptance and review evidence](https://github.com/Wh1tkr/queen-city-21/blob/main/docs/CAMERA_001_ACCEPTANCE.json) retains all source proofs, selected captures, rejected appearances and deadline history. Browser evidence uses isolated Chromium/ANGLE/SwiftShader at simulated phone, rotated tablet and desktop sizes; no physical-device/Safari performance claim is made. Existing panorama softness, simple ground/timber and fine coffer-trim aliasing remain scoped visual limits.
+Casino/Lodge overhead surfaces are complete and visible; Astral's starfield remains present. Ocean/Astral downward floor coverage preserves their normal seated reef/planet views by keeping the original disk and restricting added floor to the viewer side through a private material shader. Game source changes are limited to two camera UI strings and generated dependency/build markers. Rules, accounting, chips, cards, styles, session guard and assets are preserved.
 
-Next: merge the accepted source, publish only index.html/table-scene.js/casino-room.js and the dated status/log checkpoint onto the fresh release branch, verify every other production path is preserved, then confirm Pages and exact public bytes. Publication is already authorized. Hosted-code/layout work remains next; accounts stay last.
+**Acceptance:** nine complete logical cases from12 raw reports,33 individually reviewed PNGs,2,108 candidate assertion executions and378 pinned-negative assertions;315 independent source/identity/obligation/review comparisons. Selected application/console/request/WebGL error lists are empty. Both original Casino core reports retain **passed:false** for600-second deadlines:517 completed prefix assertions are explicitly composed with three completed scopes adding495 assertions and the two missing active Reset images. No interrupted action or raw failure is relabeled. Every source/harness/run/artifact/image identity remains recorded in [acceptance](docs/CAMERA_001_ACCEPTANCE.json).
+
+**Production preservation:** independent actual GitHub-tree/byte review passes224 checks. The release has197 entries, exactlyfive accepted overlays (index.html, table-scene.js, casino-room.js and dated status/log), and192 prior entries unchanged in blob/type/mode; no deletion or existing mode/type change. All184 tested runtime dependencies match the accepted source. The merge tree equals the accepted tree, and the accepted head differs from tested2f63118 only in three documentation paths. Independently fetched runtime bytes match their Git blob identities and accepted SHA256/build.
+
+Evidence uses isolated Chromium/ANGLE/SwiftShader at simulated phone, rotated tablet and desktop sizes; it is not physical-device/Safari performance evidence. Earlier soft panoramas, simple terrain/timber and fine coffer-trim aliasing remain visual limits. Rejected earlier appearances, driver attempts and deadline reports are retained in the dated evidence. The final receipt/status/log live on main; the release branch keeps its dated publication checkpoint without a documentation-only redeployment.
+
+CAMERA-001 ownership is released. Next queued work is DESKTOP-001: hosted-table code placement and layout reachability. Accounts remain last.
 
 ## WORLD-002 complete — six-world environment update published
 
@@ -280,6 +287,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 1 | SAVE-001 | Reliable saves and deliberate input | No stale overwrite, lost progress, duplicate settlement, or unintended repeated action | Live; fallback limitation and handoff follow-up documented |
 | 2 | TABLE-2D-001 | Responsive 2D table overhaul | All 12 designs, phone/desktop proportions, crowded states and playable controls | Live; 12 layout/gameplay jobs passed, public bytes verified |
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
+| — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
 | 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
 | 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
@@ -292,7 +300,7 @@ Testing applies to each release. Deferring accounts is not a reason to postpone 
 - **TABLE-2D-001 — all 2D tables:** completed and live. All 12 designs received the responsive overhaul described above; full approval and pre-publication browser review were honored.
 
 - **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
-- **DESKTOP-001 — camera reachability:** fix the confirmed pre-existing camera/layout case that places the TriLux target beyond the viewport, and check other betting targets across supported layouts.
+- **DESKTOP-001 — camera reachability:** the specific historical post-Reset TriLux failure was resolved by commit `71dbf3f9d45fbf1b9e06c5024ac995a466a9c70a`: camera matrices update immediately, while DOM targets align on the next painted frame. The preserved bounds/accounting test passed without a skip in runs 49222907591 and the final TABLE-2D acceptance. Retain that post-render check; investigate any new layout failure from current evidence before changing the renderer.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. WORLD-002 now publishes the reviewed six-world improvement above; remaining panorama resolution, simple terrain and procedural vegetation are explicitly documented. Future art work should use actual rendered comparisons and preserve that acceptance standard.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
