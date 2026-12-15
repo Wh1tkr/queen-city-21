@@ -10,6 +10,18 @@ python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
 
+## Hosted-table layout acceptance
+
+`scripts/check_desktop_layout.py` uses the production page and actual Chromium WebGL in an isolated browser, with the existing local relay fixture and an intercepted clipboard. It checks the hosted code's readable header placement and Players/invite access, native wagers, action reachability and a crowded four-hand split. It also checks phone orientation changes and Original 2D compatibility. Screenshots and JSON reports record the observed layout and runtime hashes; software rendering does not establish physical-device frame rate.
+
+```sh
+python scripts/check_desktop_layout.py --profile phone --output /tmp/qc21-desktop-phone
+python scripts/check_desktop_layout.py --profile laptop --output /tmp/qc21-desktop-laptop
+python scripts/check_desktop_layout.py --profile phone --view classic --output /tmp/qc21-desktop-2d
+```
+
+The **Hosted table layout evidence** workflow runs the representative phone, narrow phone, landscape, tablet and laptop cases. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.
+
 ## Chip artwork acceptance
 
 The standalone **Chip realism evidence** workflow runs the selected checkout in fresh, isolated browsers. Chromium covers all five chip collections and all six denominations in Original 2D and actual WebGL at desktop 1366×768 and phone 390×844/DPR2. A 1024×768/DPR2 tablet job checks gilded chips in actual 3D. WebKit checks every collection and the custom materials on the phone layout. Its separately pinned baseline is the prior published runtime from main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`.

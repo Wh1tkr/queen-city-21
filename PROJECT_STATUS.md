@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T21:39:00Z (UTC)\
+**Status snapshot:** 2026-12-15T21:44:37Z (UTC)\
 **Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
 **Active feature:** DESKTOP-001 — hosted-table header and responsive gameplay usability\
-**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T21:39:00Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-15T21:44:37Z\
 **Active branch:** `codex/desktop-001-table-layout`\
 **Live build:** `99a9d15c0ae2` — Pages succeeded; public bytes verified\
 **Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
@@ -16,6 +16,12 @@
 Justin authorized the next queued feature. Fresh remote main is `bacefd9507e224e95e6f488815980bea0f115146`; no open pull requests were returned. Root owns `index.html`, `table-scene.css`, any confirmed layout correction in `table-scene.js`, build stamps, README and shared handoff docs. A supporting validator owns a new focused browser test, and a separate reviewer audits layout and input read-only. Claim scope: relocate the hosted-table code to a compact accessible header control, keep the code/invite reachable, and check phone/tablet/laptop layouts in both orientations, active/crowded hands, and the existing 2D mode. The corrected post-Reset TriLux behavior remains a regression check. Current public build remains `99a9d15c0ae2`; no implementation, browser acceptance or new deployment is claimed at this starting checkpoint.
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+### Implementation checkpoint — browser acceptance pending
+
+Candidate build `1f79a01fa205` adds a compact `Table` code button beside Menu in the 3D header. It opens the existing Players sheet, uses the current shared-table code and disappears on leaving. The original equipment-row code remains for 2D and is hidden in cinematic presentation. Shared-header columns keep status, full code and Menu separate with 44px controls; camera exploration follows the existing header visibility. Runtime changes are confined to `index.html` and `table-scene.css`.
+
+Independent source review found no blocking runtime, CSS or accessibility issue. Inline JavaScript syntax, focused Python compilation, the unchanged 98-test inventory and whitespace checks pass. The focused nine-case browser workflow covers six real-WebGL sizes, Original 2D, deliberate no-WebGL fallback and a guest/code-replacement lifecycle; the landscape case includes 568×320, and the guest case checks a wide six-character code at 320px. Actual browser results and screenshots are pending. Local Chromium was absent and its official download was blocked; the cloud browser could not reach the local preview, so validation runs in isolated GitHub Actions browsers. No visual acceptance or public deployment is claimed yet.
 
 ## CAMERA-003 complete — two-finger movement published
 
@@ -312,7 +318,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 2 | TABLE-2D-001 | Responsive 2D table overhaul | All 12 designs, phone/desktop proportions, crowded states and playable controls | Live; 12 layout/gameplay jobs passed, public bytes verified |
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
-| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
+| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | In progress; PR #41 |
 | 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
@@ -323,13 +329,13 @@ Testing applies to each release. Deferring accounts is not a reason to postpone 
 
 - **TABLE-2D-001 — all 2D tables:** completed and live. All 12 designs received the responsive overhaul described above; full approval and pre-publication browser review were honored.
 
-- **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
+- **DESKTOP-001 — hosted-table code:** the central equipment-row code is replaced in cinematic presentation by a compact header button opening Players. The branch implementation preserves the existing 2D placement. Full code readability, invitations, laptop/phone/tablet orientations and crowded-hand usability are under focused browser review; this change is not yet published.
 - **DESKTOP-001 — camera reachability:** the specific historical post-Reset TriLux failure was resolved by commit `71dbf3f9d45fbf1b9e06c5024ac995a466a9c70a`: camera matrices update immediately, while DOM targets align on the next painted frame. The preserved bounds/accounting test passed without a skip in runs 49222907591 and the final TABLE-2D acceptance. Retain that post-render check; investigate any new layout failure from current evidence before changing the renderer.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. WORLD-002 now publishes the reviewed six-world improvement above; remaining panorama resolution, simple terrain and procedural vegetation are explicitly documented. Future art work should use actual rendered comparisons and preserve that acceptance standard.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
-The hosted-code and reachability requests remain queued in DESKTOP-001. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
+The hosted-code and reachability requests are the active DESKTOP-001 work. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
 
 ### Decisions carried forward
 

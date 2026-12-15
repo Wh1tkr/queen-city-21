@@ -537,7 +537,7 @@ class CinematicTableTests(unittest.TestCase):
     def test_printed_bets_and_wallet_chips_use_the_actual_table_hit_targets(self):
         page = self.open(no_webgl=False, profile={"bank": 2500, "set": {"sound": False}})
         self.require_scene(page)
-        header = page.locator("#tableNav button").evaluate_all("els => els.map(el => el.id)")
+        header = page.locator("#tableNav button:visible").evaluate_all("els => els.map(el => el.id)")
         self.assertEqual(set(header), {"tableGlance", "bMenu"})
         self.assert_reachable(page, "#rack .chip, #seats .spot, #seats .sb", 440, 956)
         table_tap(page, '#rack [data-v="25"]')
