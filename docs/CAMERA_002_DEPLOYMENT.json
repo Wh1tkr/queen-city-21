@@ -1,10 +1,9 @@
 {
   "task": "CAMERA-002",
-  "state": "READY \u2014 live publication blocked by automatic approval review",
-  "recorded_at_utc": "2026-12-15T04:55:23Z",
+  "state": "published and verified",
+  "recorded_at_utc": "2026-12-15T12:46:07Z",
   "url": "https://wh1tkr.github.io/queen-city-21/",
-  "candidate_build": "75a86dd0320e",
-  "last_verified_live_build": "4d468ac933ca",
+  "live_build": "75a86dd0320e",
   "accepted_head": "80e3becd77ba13d133245148dec78f818210c9e0",
   "tested_runtime_source": "835256d1471ce53a2bdbcd7b47f78f85fc2dcebb",
   "pr": {
@@ -13,10 +12,15 @@
     "merged": true,
     "merge_commit": "9166a96a1ff3c40dd60c29844e39ba140b5a7cbf"
   },
-  "prepared_release_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
-  "prepared_release_tree": "13d85aab21db6337a684b419e44f5d2abb20dc25",
-  "prepared_release_parent": "940fd8d18dc5739a43b815317485fe6069fa2880",
-  "actual_live_release_commit": "940fd8d18dc5739a43b815317485fe6069fa2880",
+  "release_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+  "release_parent": "940fd8d18dc5739a43b815317485fe6069fa2880",
+  "release_tree": "13d85aab21db6337a684b419e44f5d2abb20dc25",
+  "authorization": {
+    "explicit_user_publication_approval_received": "2026-12-15",
+    "effect": "Authorized publication of the already reviewed CAMERA-002 candidate.",
+    "fresh_ref_check": "The prior gh-pages head remained940fd8d and main remained1052ddb; no other open PR was present before publication.",
+    "ref_update": "Succeeded using an expected-head lease; no force update."
+  },
   "acceptance": {
     "path": "docs/CAMERA_002_ACCEPTANCE.json",
     "sha256": "399fbe70ce1c57972ddf687475240c030668ba21e6135df6600922aae965f4f3",
@@ -41,68 +45,199 @@
       "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5"
     }
   },
-  "blocked_action": {
-    "operation": "Advance gh-pages with an expected-head lease",
-    "expected_head": "940fd8d18dc5739a43b815317485fe6069fa2880",
-    "proposed_head": "61539141ad1a93a59f282c537e06f5116704e63e",
-    "result": "Rejected before ref mutation by automatic approval review",
-    "reason": "Advancing gh-pages changes the live public game. Automatic approval review required explicit deployment authorization in the current request and did not accept the existing continuation context as sufficient.",
-    "retry_policy": "No alternate deployment path or repeated mutation attempted. Explicit user approval is needed before another live ref update."
-  },
   "pages": {
-    "candidate_deployment": "Not started; candidate commit is not the gh-pages ref",
-    "last_live_run_id": 49461345291,
-    "last_live_run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291",
-    "last_live_run_conclusion": "success"
+    "id": 49542924139,
+    "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49542924139",
+    "head_sha": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T12:44:37Z",
+    "updated_at": "2026-12-15T12:45:14Z",
+    "jobs": [
+      {
+        "id": 152536598740,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152536820390,
+        "name": "report-build-status",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152536820393,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
   },
-  "public_http_after_rejection": {
-    "checked_at_utc": "2026-12-15T04:52:29.884168+00:00",
-    "live_release": "940fd8d18dc5739a43b815317485fe6069fa2880",
+  "public_http": {
+    "checked_at_utc": "2026-12-15T12:45:33.802620+00:00",
+    "release_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "build": "75a86dd0320e",
+    "urls_checked": 15,
     "results": [
       {
         "path": "index.html",
         "url": "https://wh1tkr.github.io/queen-city-21/",
         "status": 200,
-        "sha256": "8fdec9483fa7b35e0093b45c69b8cf9336cac9b7c502404ef9da1e714f3c4ef5",
-        "expected_sha256": "8fdec9483fa7b35e0093b45c69b8cf9336cac9b7c502404ef9da1e714f3c4ef5",
-        "matches_previous_release": true,
-        "build": "4d468ac933ca"
+        "sha256": "51d054c86c93b9f55c77d2c04fd8150c33056841fac6e6e26c0849bee6f16daf",
+        "expected_sha256": "51d054c86c93b9f55c77d2c04fd8150c33056841fac6e6e26c0849bee6f16daf",
+        "matches_release": true,
+        "build_present": true
+      },
+      {
+        "path": "index.html",
+        "url": "https://wh1tkr.github.io/queen-city-21/index.html",
+        "status": 200,
+        "sha256": "51d054c86c93b9f55c77d2c04fd8150c33056841fac6e6e26c0849bee6f16daf",
+        "expected_sha256": "51d054c86c93b9f55c77d2c04fd8150c33056841fac6e6e26c0849bee6f16daf",
+        "matches_release": true,
+        "build_present": true
       },
       {
         "path": "table-scene.js",
         "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
         "status": 200,
-        "sha256": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
-        "expected_sha256": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
-        "matches_previous_release": true,
-        "build": null
+        "sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+        "expected_sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "table-scene.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js?v=b4c60f6c39f590d1",
+        "status": 200,
+        "sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+        "expected_sha256": "b4c60f6c39f590d198d8b58d30dff04f224187d9161a1159daaa31e9164a0d21",
+        "matches_release": true,
+        "build_present": null
       },
       {
         "path": "casino-room.js",
         "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
         "status": 200,
-        "sha256": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
-        "expected_sha256": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
-        "matches_previous_release": true,
-        "build": null
+        "sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+        "expected_sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "casino-room.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js?v=9ac5cdc5e9406fcd",
+        "status": 200,
+        "sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+        "expected_sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "chip-art.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/chip-art.js",
+        "status": 200,
+        "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "expected_sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "chip-art.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/chip-art.js?v=af94b6167520778d",
+        "status": 200,
+        "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "expected_sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "table-scene.css",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css",
+        "status": 200,
+        "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "expected_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "table-scene.css",
+        "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css?v=77bc5ff07e19d794",
+        "status": 200,
+        "sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "expected_sha256": "77bc5ff07e19d794def9c218e2923b0e0fd9fa875b80af335b537794a30548b2",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "session-guard.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js",
+        "status": 200,
+        "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "session-guard.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js?v=43479568a1d36002",
+        "status": 200,
+        "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "sw.js",
+        "url": "https://wh1tkr.github.io/queen-city-21/sw.js",
+        "status": 200,
+        "sha256": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+        "expected_sha256": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "PROJECT_STATUS.md",
+        "url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md",
+        "status": 200,
+        "sha256": "a60c3a23a73c3827d96a1b5fb9697777775fd6854cf9286f87b8f38c104ad5a6",
+        "expected_sha256": "a60c3a23a73c3827d96a1b5fb9697777775fd6854cf9286f87b8f38c104ad5a6",
+        "matches_release": true,
+        "build_present": null
+      },
+      {
+        "path": "docs/WORK_LOG.md",
+        "url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md",
+        "status": 200,
+        "sha256": "544d182a250c41d07f85a694db66dff8af25466cce36542ae45fbd08d389788b",
+        "expected_sha256": "544d182a250c41d07f85a694db66dff8af25466cce36542ae45fbd08d389788b",
+        "matches_release": true,
+        "build_present": null
       }
     ],
-    "all_unchanged": true
+    "all_passed": true
   },
-  "next_action": [
-    "Obtain explicit approval to publish this reviewed build.",
-    "Re-read gh-pages before publishing; preserve any newer work and do not force a stale expected-head lease.",
-    "Advance gh-pages to the reviewed release candidate only if its parent is still current; then require a successful Pages run and exact live runtime/build byte verification.",
-    "Complete the deployment receipt and shared handoff on main without a receipt-only production redeployment."
-  ],
-  "limits": [
-    "Actual WebGL2 Chromium/ANGLE/SwiftShader with native paced touch/mouse at recorded phone/desktop viewports; not physical iPhone/Safari or hardware frame-rate certification.",
-    "Rendered evidence covers maximum-distance near-up/down and restored seated/Maker views. Source bounds cover fifteen recorded layouts through32:9 and the stated near-vertical range; arbitrary angles/aspects are not certified.",
-    "Camera/game/rules/accounting, other four worlds and assets are preserved. No new native binary or unrelated full gameplay/input/native suite is claimed.",
-    "Soft distant panoramas, simplified scenery and fine ceiling-trim aliasing remain known visual limits."
-  ],
-  "next_queued_task": "DESKTOP-001 remains queued until CAMERA-002 is published and verified.",
-  "release_candidate_audit": {
+  "production_preservation": {
+    "checked_at_utc": "2026-12-15T12:45:02.120731+00:00",
+    "release_commit": "61539141ad1a93a59f282c537e06f5116704e63e",
+    "release_parent": "940fd8d18dc5739a43b815317485fe6069fa2880",
+    "release_tree": "13d85aab21db6337a684b419e44f5d2abb20dc25",
+    "changed_paths": [
+      "PROJECT_STATUS.md",
+      "casino-room.js",
+      "docs/WORK_LOG.md",
+      "index.html",
+      "table-scene.js"
+    ],
+    "unchanged_entries": 192,
+    "total_entries": 197,
+    "added": [],
+    "deleted": [],
+    "runtime_matches_accepted_source": true,
+    "all_passed": true
+  },
+  "prepublication_candidate_audit": {
     "receipt_sha256": "9bfc308fbf5967e5a64985fdf8f50e7409f158bfb12fd818c2328f9357af3751",
     "content": {
       "reviewer": "/root/camera_code_review",
@@ -259,5 +394,59 @@
         "Public URL bytes and new live browser rendering were not rechecked by this audit."
       ]
     }
-  }
+  },
+  "prior_publication_block": {
+    "state": "Resolved by explicit user publication approval",
+    "original_blocked_action": {
+      "operation": "Advance gh-pages with an expected-head lease",
+      "expected_head": "940fd8d18dc5739a43b815317485fe6069fa2880",
+      "proposed_head": "61539141ad1a93a59f282c537e06f5116704e63e",
+      "result": "Rejected before ref mutation by automatic approval review",
+      "reason": "Advancing gh-pages changes the live public game. Automatic approval review required explicit deployment authorization in the current request and did not accept the existing continuation context as sufficient.",
+      "retry_policy": "No alternate deployment path or repeated mutation attempted. Explicit user approval is needed before another live ref update."
+    },
+    "unchanged_public_state_after_original_rejection": {
+      "checked_at_utc": "2026-12-15T04:52:29.884168+00:00",
+      "live_release": "940fd8d18dc5739a43b815317485fe6069fa2880",
+      "results": [
+        {
+          "path": "index.html",
+          "url": "https://wh1tkr.github.io/queen-city-21/",
+          "status": 200,
+          "sha256": "8fdec9483fa7b35e0093b45c69b8cf9336cac9b7c502404ef9da1e714f3c4ef5",
+          "expected_sha256": "8fdec9483fa7b35e0093b45c69b8cf9336cac9b7c502404ef9da1e714f3c4ef5",
+          "matches_previous_release": true,
+          "build": "4d468ac933ca"
+        },
+        {
+          "path": "table-scene.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
+          "status": 200,
+          "sha256": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
+          "expected_sha256": "cf1bee4d151a479799fb0392e4222c050dbf71c697a0ada6ea1bfb0497d346e4",
+          "matches_previous_release": true,
+          "build": null
+        },
+        {
+          "path": "casino-room.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
+          "status": 200,
+          "sha256": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
+          "expected_sha256": "75b4357f8d0dc3bbc5b8dde7db117f96a2fbcad4de254626bec2f46ccadfa6d0",
+          "matches_previous_release": true,
+          "build": null
+        }
+      ],
+      "all_unchanged": true
+    }
+  },
+  "verification_scope": "The exact accepted runtime and its prior real-WebGL image/state evidence were reused unchanged. Publication verification checked successful Pages deployment and15 public URLs for HTTP200 and exact release bytes. No live wager, play action or preference change was made.",
+  "limits": [
+    "Actual WebGL2 Chromium/ANGLE/SwiftShader with native paced touch/mouse at recorded phone/desktop viewports; not physical iPhone/Safari or hardware frame-rate certification.",
+    "Rendered evidence covers maximum-distance near-up/down and restored seated/Maker views. Source bounds cover fifteen recorded layouts through32:9 and the stated near-vertical range; arbitrary angles/aspects are not certified.",
+    "Camera/game/rules/accounting, other four worlds and assets are preserved. No new native binary or unrelated full gameplay/input/native suite is claimed.",
+    "Soft distant panoramas, simplified scenery and fine ceiling-trim aliasing remain known visual limits."
+  ],
+  "documentation_policy": "Final receipt/status/work log are recorded on main. Production retains its dated publication checkpoint; no receipt-only redeployment.",
+  "next_queued_task": "DESKTOP-001 \u2014 hosted-table code and layout reachability; accounts remain last."
 }
