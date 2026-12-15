@@ -1,43 +1,53 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:51:07Z (UTC)\
-**Current public release:** CAMERA-001 — published and verified, build `4d468ac933ca`\
-**Active feature:** CAMERA-002 — publishing accepted indoor room coverage\
-**Current owner:** ChatGPT, isolated continuation\
-**Active branch:** `codex/camera-002-room-coverage`\
-**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
-**Review:** [merged PR #38](https://github.com/Wh1tkr/queen-city-21/pull/38)\
-**Accepted source:** `84ac09bc5b8119015fc133971cec856934b199ae`\
-**Tested runtime:** `2f63118b38b285e352b056e0cff8f2b519a4ff38`\
-**Main merge:** `fe791c753d2c2924c96f8b6fcda03fe5484994c1`\
-**Release branch commit:** `940fd8d18dc5739a43b815317485fe6069fa2880`\
-**Pages deployment:** [run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291), succeeded\
-**Acceptance:** [CAMERA_001_ACCEPTANCE.json](docs/CAMERA_001_ACCEPTANCE.json)\
-**Final receipt:** [CAMERA_001_DEPLOYMENT.json](docs/CAMERA_001_DEPLOYMENT.json)
+**Status snapshot:** 2026-12-15T13:57:55Z (UTC)\
+**Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
+**Active feature:** CAMERA-003 — accepted; publication pending\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/camera-003-table-position`\
+**Accepted candidate build:** `99a9d15c0ae2` — source, native input/gameplay and visual review complete\
+**Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
+**Acceptance:** [CAMERA_003_ACCEPTANCE.json](docs/CAMERA_003_ACCEPTANCE.json)\
+**Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
+**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
 
-## CAMERA-002 publication checkpoint
+## CAMERA-003 accepted — publish the reviewed camera controls
 
-[PR #39](https://github.com/Wh1tkr/queen-city-21/pull/39) merged accepted head `80e3becd77ba13d133245148dec78f818210c9e0` at `9166a96a1ff3c40dd60c29844e39ba140b5a7cbf`. The merge tree equals the accepted tree. Frozen runtime `835256d1471ce53a2bdbcd7b47f78f85fc2dcebb` / build **`75a86dd0320e`** remains unchanged after acceptance.
+Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:57:55Z**. The owner requests easier movement toward/over the table with two fingers and has authorized publication. The isolated feature preserves main `869bceeb0d356938a073c791012ceafa4fb8e2f2`; the public parent remains `61539141ad1a93a59f282c537e06f5116704e63e` until the explicit release update and HTTP verification.
 
-This release overlays only index.html, table-scene.js, casino-room.js and this dated status/work log onto previous production `940fd8d18dc5739a43b815317485fe6069fa2880`. All other production entries must remain unchanged. Pages deployment and exact public-byte verification are pending; the last verified live build is `4d468ac933ca`. Final completion and deployment receipt will be recorded on main without a receipt-only redeployment.
+Build `99a9d15c0ae2` lets two fingers move toward/over the felt or sideways while pinch still zooms and one finger looks around. Downward motion gives a steeper view from the existing eye height. On desktop, Shift-drag and modified arrows move the viewpoint. Menu → Move and look around provides input-specific hints, Reset and Done. Gesture-start position/zoom/gaze anchors prevent interleaved-contact drift; a second finger cancels chip ownership, and contact-count changes rebase. Reset restores the original seat and clears held input. The existing Done zoom clamp and independent Maker preview remain.
 
-## CAMERA-002 accepted — publish and verify the reviewed room correction
+**Accepted evidence:** four logical source/profile cases composed from16 raw reports, with **2,531 passing assertion executions** (2,007 candidate and524 pinned-negative) and **31 registered PNG captures plus two diagnostic duplicates**, all33 individually reviewed. Eleven bounded capsules completed successfully. Five earlier raw reports remain failed: three deadlines and two unsuitable UI/pixel oracles; only their completed observations are reused. [The acceptance receipt](docs/CAMERA_003_ACCEPTANCE.json) maps every source, harness, run, artifact, report, image and obligation without relabeling a failure. The first run is49548052525, completion run49551810673, and final tablet run49554854074. All three candidate sources have identical runtime bytes.
 
-Claim/start: **2026-12-15T04:14:45Z**. Latest update: **2026-12-15T04:49:25Z**. Owner: ChatGPT, isolated continuation on `codex/camera-002-room-coverage`. Publication after browser review is already authorized.
+Native phone, rotated tablet with saved hand signals, desktop and pinned public phone checks cover moved-view wagers, larger card framing, one-finger look, pinch/chip ownership, Shift over a physical chip,3-to-2-to-1 contact recovery, a fully released new pair after cancellation, bounds, Reset and native Stand/Next. Each deliberate round settles exactly once, draws one extra dealer card and records one history entry; Next preserves the settled result. All four Reset pairs and four Maker pairs are byte-identical, with exact recorded camera matrix comparisons. Completed terminal page/console/request/source/served-byte checks pass. The source proof separately passes21 checks, including the anchored-look negative control and safe-position envelope.
 
-Final runtime **`835256d1471ce53a2bdbcd7b47f78f85fc2dcebb`**, build **`75a86dd0320e`**, is accepted in [CAMERA_002_ACCEPTANCE.json](docs/CAMERA_002_ACCEPTANCE.json). Casino floor and ceiling cover the maximum-distance near-vertical view. Lodge timber remains visible beneath the viewer; only overlapping near-side snow is cut away. Far/outer snow, normal composition and wood-grain scale remain intact.
+**Maker scope:** completed prefixes verify active-hand Maker save preservation, its existing revision increment and return pose. New same-run pixel pairs use fresh betting fixtures. This is the documented bounded composition, not an uninterrupted original active-hand Maker pixel pair. Closer phone/tablet views intentionally crop some outer chips and betting artwork; the cards, relevant play actions and recovery controls remain clear, and Reset restores the full seated layout.
 
-Selected actual-WebGL evidence is **four candidate cases plus two pinned controls, 1,473 assertion executions and 33 PNG captures**. [Run 49463239638](https://github.com/Wh1tkr/queen-city-21/actions/runs/49463239638) supplies Casino phone/desktop and old Casino control with their original source identities. [Run 49464773570](https://github.com/Wh1tkr/queen-city-21/actions/runs/49464773570) completes corrected Lodge phone/desktop and the first-candidate Lodge negative. Both runs succeeded. Exact committed-source mapping preserves Casino evidence: only fourteen Lodge-specific lines and generated stamps change between candidates.
+[Independent source mapping](docs/CAMERA_003_SOURCE_AUDIT.json) verifies the three runtime files, build/dependency stamps, unchanged helpers/resources and the final test-only commits. Runtime changes are restricted to camera/input in table-scene.js, camera UI/key branches and generated stamps in index.html, and five hint-style lines in table-scene.css. Worlds, artwork, rules, accounting, chip/card rendering, save/session code and 2D behavior remain unchanged. The planned public overlay is exactly those three runtime files plus this dated status and WORK_LOG:197 entries total, five changes,192 preserved, no additions/deletions/mode changes.
 
-Every candidate surface has 169/169 sampled intersections and zero clear-background pixels. Lodge has 91/91 phone and 102/102 desktop first-visible wood and warm-pixel samples; the rejected Lodge source has 0/102 of each despite passing structural coverage. All eight normal Lodge images are byte-identical across source versions. Within-case Reset/Maker images are identical. Complete saved state is preserved apart from two exact existing Maker revision increments. Selected application/console/request/GL error lists are empty.
+Automatic 2D and iPhone simulator workflows also passed. The broader chip workflow has21 successful jobs and two incomplete deadlines, without a failed functional assertion. General WebKit takeover, shared-coach wording and rotated-Maker threshold failures have exact earlier-run matches and unchanged relevant source; they remain documented limitations, not fixed or passing results. These are separate from the completed focused camera acceptance. Evidence uses simulated browser sizes and software WebGL; it does not certify physical iPhone/Safari gesture performance or frame rate.
 
-Original Lodge cases remain visually rejected history: snow sat above the wood, which a backing-only oracle missed. Eight raw reports, 1,905 technical assertions and 43 individually reviewed PNG captures are retained. Ten images belong to those historical cases; two were individually rejected. No raw verdict is rewritten. The original 82-check proof, 24-check snow refinement and 28-check committed-source audit are recorded.
+**Next action:** merge reviewed PR40, prepare and independently compare the exact five-file production overlay against the current public parent, publish under the owner's existing authorization, and verify Pages plus public bytes/build. Only then mark CAMERA-003 live and release ownership. DESKTOP-001 remains queued; account development stays last.
 
-Camera/input/Maker, rules, accounting, chips, cards, styles, session guard, the other four worlds and assets are preserved. No new geometry, material, texture, light, instance or triangle is added. Next: main merge, minimal release overlay, successful Pages deployment and exact public-byte verification. Public remains **`4d468ac933ca`** until verified.
+## CAMERA-002 complete — zoomed indoor room coverage published
 
-Evidence uses simulated phone/desktop Chromium WebGL, not physical iPhone/Safari or frame-rate evidence. Panorama softness, simplified scenery and coffer aliasing remain limits. DESKTOP-001 stays queued; accounts stay last.
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **build `75a86dd0320e`**. The owner explicitly approved publication on2026-12-15. Fresh remote checks confirmed that the prepared release still had the current public parent, and the expected-head update succeeded. [Pages run 49542924139](https://github.com/Wh1tkr/queen-city-21/actions/runs/49542924139) completed successfully for release `61539141ad1a93a59f282c537e06f5116704e63e`. At **12:45:33 UTC on2026-12-15**, all15 checked public URLs returned HTTP200 and exact release bytes/build. No live-user play, wager or preference change was made.
+
+Casino floor and ceiling cover the maximum-distance near-vertical view. Lodge timber remains visible beneath the viewer; only overlapping near-side snow is cut away. Far/outer snow, normal composition and wood-grain scale remain intact. Camera/input/Maker, rules, accounting, chips, cards, styles, session guard, the other four worlds and assets are preserved. No new geometry, material, texture, light, instance or triangle is added.
+
+**Acceptance:** four candidate cases plus two pinned controls,1,473 assertion executions and33 selected PNG captures. [Run49463239638](https://github.com/Wh1tkr/queen-city-21/actions/runs/49463239638) supplies Casino phone/desktop and the old Casino control with original source identities. [Run49464773570](https://github.com/Wh1tkr/queen-city-21/actions/runs/49464773570) supplies corrected Lodge phone/desktop and the first-candidate Lodge negative. Both succeeded. The14-line Lodge-only refinement and generated stamps are explicitly mapped; earlier Casino captures are not relabeled as final-source captures.
+
+Every candidate surface has169/169 sampled intersections and zero clear-background pixels. Lodge has91/91 phone and102/102 desktop first-visible wood and warm-pixel samples; the rejected source has0/102 of each despite passing structural coverage. All eight normal Lodge images are byte-identical across sources. Within-case Reset/Maker images are identical, and complete saved state is preserved apart from two exact existing Maker revision increments. Selected application/console/request/GL error lists are empty.
+
+The first Lodge structural passes remain visually rejected history. Eight raw reports,1,905 technical assertions and43 individually reviewed PNG captures remain recorded. Ten images belong to those historical cases; two were individually rejected. No raw verdict is rewritten. The original82-check proof,24-check snow refinement and28-check committed-source audit are retained.
+
+**Production preservation:** actual release trees contain197 files with exactlyfive overlays: index.html, table-scene.js, casino-room.js and dated status/log. The other192 paths, modes, types and blobs are unchanged, with no additions/deletions. The three runtime blobs match accepted source and the main merge exactly. The former automatic approval block was resolved by the owner's explicit publication instruction; its historical record remains in the deployment receipt.
+
+Evidence uses simulated phone/desktop Chromium WebGL, not physical iPhone/Safari or frame-rate evidence. Panorama softness, simplified scenery and coffer aliasing remain known limits. No new native binary was distributed. Final completion docs live on main; production keeps its dated publication checkpoint without a receipt-only redeployment.
+
+CAMERA-002 ownership is released. DESKTOP-001 is next in the queue; accounts remain last.
 
 ## CAMERA-001 complete — full phone look-around published
 
