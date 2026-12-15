@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Pinned published baseline or current candidate
+        description: Pinned baseline, complete candidate, or non-Casino refinement
         type: choice
         required: true
         default: candidate
-        options: [baseline, candidate]
+        options: [baseline, candidate, refine]
 
 permissions:
   contents: read
@@ -20,18 +20,14 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.head_commit.message, '[world-baseline]') ||
-      contains(github.event.head_commit.message, '[world-candidate]')
+      contains(github.event.head_commit.message, '[world-candidate]') ||
+      contains(github.event.head_commit.message, '[world-refine]')
     name: World (${{ matrix.world }}, ${{ matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix:
-        world: [casino, grove, abyss, volcanic, orbital, christmas]
-        profile: [desktop, phone]
-        include:
-          - world: casino
-            profile: tablet
+      matrix: ${{ (github.event.inputs.mode == 'refine' || contains(github.event.head_commit.message, '[world-refine]')) && fromJSON('{"world":["grove","abyss","volcanic","orbital","christmas"],"profile":["desktop","phone"]}') || fromJSON('{"world":["casino","grove","abyss","volcanic","orbital","christmas"],"profile":["desktop","phone"],"include":[{"world":"casino","profile":"tablet"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -66,8 +62,9 @@ jobs:
 
   lifecycle:
     if: >-
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'candidate') ||
-      (github.event_name == 'push' && contains(github.event.head_commit.message, '[world-candidate]'))
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'baseline') ||
+      (github.event_name == 'push' && (contains(github.event.head_commit.message, '[world-candidate]') ||
+      contains(github.event.head_commit.message, '[world-refine]')))
     name: World switching and graphics recovery
     runs-on: ubuntu-latest
     timeout-minutes: 20

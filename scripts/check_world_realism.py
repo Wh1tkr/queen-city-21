@@ -374,7 +374,7 @@ class WorldCheck(ChipCheck):
         self.tap('#acts [data-a="stand"]')
         self.page.wait_for_function("__bj.phase==='player' && !__bj.busy && __bj.hands[0].done && __bj.hands[1].cards.length===2", timeout=45000)
         self.tap('#acts [data-a="stand"]')
-        self.page.wait_for_function("__bj.phase==='done' && !__bj.busy", timeout=45000)
+        self.page.wait_for_function("__bj.phase==='done'&&!document.querySelector('#nextHand').hidden", timeout=45000)
         self.check("preserved split hand settles to exactly $950", self.page.evaluate("__bj.P.bank") == 950)
         self.tap("#nextHand")
         self.page.wait_for_function("__bj.phase==='betting' && !__bj.busy", timeout=45000)

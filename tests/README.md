@@ -141,6 +141,8 @@ The session-safety suite opens multiple desktop tabs in the same isolated browse
 
 `World realism evidence` runs on an explicitly marked push to `codex/world-002-realism` or a manual mode selection. A `[world-baseline]` push captures published source `5343649f2063f316e6dcbddc533f427b8742d833`; `[world-candidate]` captures the current checkout. The unchanged harness runs thirteen independent render jobs: all six worlds at desktop 1366×768/DPR1 and phone 390×844/DPR2, plus Casino tablet 1024×768/DPR2. Ordinary branch pushes do not start another matrix.
 
+The targeted `[world-refine]` push marker (or manual `refine` mode) runs the five non-Casino worlds at desktop/phone plus the same lifecycle gate: ten render jobs and one lifecycle job. It changes only matrix selection, with identical assertions, captures and deadlines. Completed Casino evidence may be retained only with an explicit source/asset applicability audit; it is never relabeled as a capture of a different commit. Earlier technical passes and visually rejected appearances remain separately recorded. Normal baseline and candidate modes retain their full thirteen-case coverage.
+
 ```sh
 python scripts/check_world_realism.py --root /path/to/pinned-production --baseline --world casino --profile phone --output /path/to/baseline
 python scripts/check_world_realism.py --world casino --profile desktop --output /path/to/candidate

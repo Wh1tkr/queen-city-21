@@ -1,0 +1,525 @@
+{
+  "task": "WORLD-002",
+  "checkpoint": "non-Casino visual refinement; actual browser acceptance pending",
+  "utc": "2026-12-15T02:22:16Z",
+  "parent": "94fe5b2545365b2d00f2858612592efa0a475c19",
+  "build": "fa19b77d29d1",
+  "source_sha256": {
+    "index.html": "ab1d934bd4dc81cfb16a8cb9bee1aa8fd94a7399a66ece78521a2408b901149d",
+    "table-scene.js": "d28e32ec20fb1405f36eee96fb56f22720a91f013b2ae095abbba42500f4d57c",
+    "casino-room.js": "06ac3e35054563371f1f3231091a0bce722c3b97e5f56ec189180fca14ddba63",
+    "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+    "scripts/check_world_realism.py": "8c18674870eecafd876a050d25512caaece9b35c63c006870b000716107a3a62",
+    ".github/workflows/world-realism.yml": "14d03230b0f567f24c4319da7c2f41cc131ccd224013a84d0ea692e07a0945b7",
+    "img/worlds/casino-exterior-v2.webp": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c"
+  },
+  "baseline": {
+    "run_id": 49443335522,
+    "render_cases": 13,
+    "checks_passed": 858,
+    "pngs": 26
+  },
+  "first_candidate": {
+    "run_id": 49444275586,
+    "render_cases_passed": 13,
+    "render_checks_passed": 1004,
+    "pngs": 32,
+    "maker_thumbnails": 6,
+    "casino_visual_scope_accepted": true,
+    "non_casino_visual_scope_accepted": false,
+    "lifecycle_accepted": false,
+    "lifecycle_completed_checks_passed": 233,
+    "failure": "Held-result predicate incorrectly required busy=false while keep=true waits for native Next; source confirms game intentionally remains busy. Exactly one predicate corrected to done plus visible Next. Final Next/no-repay/idle checks remain required."
+  },
+  "visual_corrections": [
+    "Uneven non-repeating Grove/Ember terrain with sloping irregular outer edge; all scenery grounded on actual height function.",
+    "Lower Ocean seabed outside the dry deck.",
+    "Ocean/Astral cutaway removes complete support-connected instances, without severed beams; frame footprint and triangle count unchanged.",
+    "Grove crooked trunks and selected taller fronds; Ember variable-width jagged terrain-following fissures.",
+    "Lodge turbulent flame texture and layered exterior firs."
+  ],
+  "cpu_evidence": {
+    "terrain-cpu-review.json": {
+      "sha256": "b4d6a0a40cc05822b47a2a7c20a25d2b355786b68305512817b66fc7c7447551",
+      "receipt": {
+        "scope_sha256": "b776054c2c817d58ff316b8d583519cb81caeb2822a05f0cb1b6a5d659fc5272",
+        "worlds": {
+          "2": {
+            "vertices": 2035,
+            "triangles": 3920,
+            "invalid": 0,
+            "invalid_indices": 0,
+            "non_upward_normals": 0,
+            "uv_outside": 0,
+            "center": -5.5,
+            "level_playing_area": true,
+            "min_y": -9.762747764587402,
+            "max_y": -4.350333213806152
+          },
+          "3": {
+            "vertices": 2035,
+            "triangles": 3920,
+            "invalid": 0,
+            "invalid_indices": 0,
+            "non_upward_normals": 0,
+            "uv_outside": 0,
+            "center": -7.6,
+            "level_playing_area": true,
+            "min_y": -9.694663047790527,
+            "max_y": -7.281826972961426
+          },
+          "4": {
+            "vertices": 2035,
+            "triangles": 3920,
+            "invalid": 0,
+            "invalid_indices": 0,
+            "non_upward_normals": 0,
+            "uv_outside": 0,
+            "center": -5.5,
+            "level_playing_area": true,
+            "min_y": -9.941211700439453,
+            "max_y": -4.163496494293213
+          }
+        },
+        "scope": "CPU geometry, level playing area, normals/UVs and deterministic heights; no visual acceptance"
+      }
+    },
+    "observation-frame-review.json": {
+      "sha256": "89c5bd7b2dbe4e4a57679521d003021aeef48ca71830024c9ef49bed14525ea4",
+      "receipt": {
+        "reviewer": "/root/chip_3d",
+        "scope": "Production-extracted observation-frame geometry, instancing, shader injection and camera-relative whole-bay visibility",
+        "baseline_source": "94fe5b2545365b2d00f2858612592efa0a475c19",
+        "function_scope_sha256": "452ba1918074d3e21c9624235311bae5aced4cfd9f43bfee5166dce1498643c0",
+        "script_sha256": "2f3222cf62289516e9fea46bb1fb2cf990c40e66430c09a9a087370057be2726",
+        "passed": true,
+        "checks": [
+          {
+            "name": "Astral: exactly three instanced batches",
+            "passed": true
+          },
+          {
+            "name": "Astral: prior instance counts preserved",
+            "passed": true
+          },
+          {
+            "name": "Astral: prior placement, scale and rotation preserved",
+            "passed": true
+          },
+          {
+            "name": "Astral: prior opaque and lamp colors preserved",
+            "passed": true
+          },
+          {
+            "name": "Astral: triangle budget unchanged",
+            "passed": true
+          },
+          {
+            "name": "Astral: geometry/material/batches tracked",
+            "passed": true
+          },
+          {
+            "name": "Astral: each endpoint is a per-instance vec4",
+            "passed": true
+          },
+          {
+            "name": "Astral: all instance attributes finite",
+            "passed": true
+          },
+          {
+            "name": "Astral: all batches opt out of fragment-plane clipping",
+            "passed": true
+          },
+          {
+            "name": "Astral: uniforms bind the newly installed live plane",
+            "passed": true
+          },
+          {
+            "name": "Astral: whole-instance cull injected once after projection",
+            "passed": true
+          },
+          {
+            "name": "Astral: dedicated shader program key",
+            "passed": true
+          },
+          {
+            "name": "Astral: twelve full-height posts at original radius",
+            "passed": true
+          },
+          {
+            "name": "Astral: every beam connects two existing supports",
+            "passed": true
+          },
+          {
+            "name": "Astral: retained closed box beam covers both support centers",
+            "passed": true
+          },
+          {
+            "name": "Astral: every glass pane shares its beam support pair",
+            "passed": true
+          },
+          {
+            "name": "Astral: no unsupported visible beam at 720 orbit angles",
+            "passed": true
+          },
+          {
+            "name": "Astral: panes and beams share visibility at 720 angles",
+            "passed": true
+          },
+          {
+            "name": "Astral: camera-facing bay always omitted at 720 angles",
+            "passed": true
+          },
+          {
+            "name": "Astral: moving plane uses live references without new resources",
+            "passed": true
+          },
+          {
+            "name": "Astral: cutaway preserves rear enclosure",
+            "passed": true
+          },
+          {
+            "name": "Ocean: exactly three instanced batches",
+            "passed": true
+          },
+          {
+            "name": "Ocean: prior instance counts preserved",
+            "passed": true
+          },
+          {
+            "name": "Ocean: prior placement, scale and rotation preserved",
+            "passed": true
+          },
+          {
+            "name": "Ocean: prior opaque and lamp colors preserved",
+            "passed": true
+          },
+          {
+            "name": "Ocean: triangle budget unchanged",
+            "passed": true
+          },
+          {
+            "name": "Ocean: geometry/material/batches tracked",
+            "passed": true
+          },
+          {
+            "name": "Ocean: each endpoint is a per-instance vec4",
+            "passed": true
+          },
+          {
+            "name": "Ocean: all instance attributes finite",
+            "passed": true
+          },
+          {
+            "name": "Ocean: all batches opt out of fragment-plane clipping",
+            "passed": true
+          },
+          {
+            "name": "Ocean: uniforms bind the newly installed live plane",
+            "passed": true
+          },
+          {
+            "name": "Ocean: whole-instance cull injected once after projection",
+            "passed": true
+          },
+          {
+            "name": "Ocean: dedicated shader program key",
+            "passed": true
+          },
+          {
+            "name": "Ocean: twelve full-height posts at original radius",
+            "passed": true
+          },
+          {
+            "name": "Ocean: every beam connects two existing supports",
+            "passed": true
+          },
+          {
+            "name": "Ocean: retained closed box beam covers both support centers",
+            "passed": true
+          },
+          {
+            "name": "Ocean: every glass pane shares its beam support pair",
+            "passed": true
+          },
+          {
+            "name": "Ocean: no unsupported visible beam at 720 orbit angles",
+            "passed": true
+          },
+          {
+            "name": "Ocean: panes and beams share visibility at 720 angles",
+            "passed": true
+          },
+          {
+            "name": "Ocean: camera-facing bay always omitted at 720 angles",
+            "passed": true
+          },
+          {
+            "name": "Ocean: moving plane uses live references without new resources",
+            "passed": true
+          },
+          {
+            "name": "Ocean: cutaway preserves rear enclosure",
+            "passed": true
+          },
+          {
+            "name": "buildWorld skips whole-bay meshes",
+            "passed": true
+          }
+        ],
+        "results": [
+          {
+            "world": "Astral",
+            "batches": 3,
+            "instances": {
+              "frame": 96,
+              "lamps": 4,
+              "glass": 12
+            },
+            "triangles": 1224,
+            "geometries": 3,
+            "materials": 3,
+            "tracked_resources": 9,
+            "angular_samples": 720,
+            "retained_posts": [
+              10,
+              11
+            ],
+            "retained_beams": [
+              9,
+              10
+            ]
+          },
+          {
+            "world": "Ocean",
+            "batches": 3,
+            "instances": {
+              "frame": 60,
+              "lamps": 4,
+              "glass": 12
+            },
+            "triangles": 792,
+            "geometries": 3,
+            "materials": 3,
+            "tracked_resources": 9,
+            "angular_samples": 720,
+            "retained_posts": [
+              10,
+              11
+            ],
+            "retained_beams": [
+              9,
+              10
+            ]
+          }
+        ],
+        "limits": [
+          "CPU execution with bundled Three.js, not a WebGL shader compilation or screenshot.",
+          "The shader visibility predicate was checked against generated support endpoints across 720 camera directions; actual corrected Ocean/Astral images remain required.",
+          "No runtime, gameplay or accounting paths outside the assigned frame functions were changed by this agent."
+        ]
+      }
+    },
+    "non-casino-refine-cpu-review.json": {
+      "sha256": "667bf675ba4c1b82936043e623cd9a764da60a71a77d95e9f2a5d37d0f74e045",
+      "receipt": {
+        "scope": "CPU construction of the refined non-Casino sections, including the actual worldGroundHeight/terrainGeometry helpers, using bundled Three and Canvas2D. Compared with initial candidate94fe5b2. No browser, shader compilation, frame-time or visual acceptance claim. Existing scanned masonry/wood loaders are held as shared placeholders in both variants.",
+        "source_sha256": "85db565ca6c4411ac8d94c1596892dfa6704613d1a39ea26185ced3c676add3c",
+        "baseline_renderer_sha256": "578e16a7fbcaadcfdd24d1dd1102f94fc96108b9442364e86446ed8169f9f687",
+        "worlds": {
+          "orbital": {
+            "before": {
+              "construction_ms": 23.19,
+              "mesh_batches": 4,
+              "instanced_objects": 112,
+              "triangles": 13320,
+              "points": 4200,
+              "lights": 0,
+              "resources": 22,
+              "geometries": 4,
+              "materials": 15,
+              "textures": 0,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 22,
+              "geometry_instance_sha256": "402ccafde5830dd21b03e67446095d912e292bd302b92a93e247c791c92e249d",
+              "festive_groups": 0
+            },
+            "after": {
+              "construction_ms": 11.01,
+              "mesh_batches": 4,
+              "instanced_objects": 112,
+              "triangles": 13320,
+              "points": 4200,
+              "lights": 0,
+              "resources": 25,
+              "geometries": 5,
+              "materials": 17,
+              "textures": 0,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 25,
+              "geometry_instance_sha256": "bb72756a6646ec8e270c848fa0398f1d6144b94ae271547a75bfc3f1a2c8843d",
+              "festive_groups": 0
+            },
+            "deterministic": true
+          },
+          "grove": {
+            "before": {
+              "construction_ms": 8.84,
+              "mesh_batches": 7,
+              "instanced_objects": 225,
+              "triangles": 22008,
+              "points": 94,
+              "lights": 0,
+              "resources": 26,
+              "geometries": 8,
+              "materials": 11,
+              "textures": 0,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 26,
+              "geometry_instance_sha256": "42f5d9f2af2935f7141eb53bab6b5f57118e065a71d55c0ae3bd308431b12ee4",
+              "festive_groups": 0
+            },
+            "after": {
+              "construction_ms": 9.49,
+              "mesh_batches": 9,
+              "instanced_objects": 234,
+              "triangles": 25188,
+              "points": 94,
+              "lights": 0,
+              "resources": 32,
+              "geometries": 10,
+              "materials": 12,
+              "textures": 1,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 32,
+              "geometry_instance_sha256": "9283fb5447db6a84b54ed92608865b83f4cf4d9d19a80bb99f00fdc395dafc4e",
+              "festive_groups": 0
+            },
+            "deterministic": true
+          },
+          "abyss": {
+            "before": {
+              "construction_ms": 17.85,
+              "mesh_batches": 11,
+              "instanced_objects": 580,
+              "triangles": 30004,
+              "points": 126,
+              "lights": 0,
+              "resources": 33,
+              "geometries": 11,
+              "materials": 11,
+              "textures": 1,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 33,
+              "geometry_instance_sha256": "14b677f42213519b0edeb7a044a2fe10ac7fe6a58ef63ba2b3c22c4720959a6e",
+              "festive_groups": 0
+            },
+            "after": {
+              "construction_ms": 40.63,
+              "mesh_batches": 11,
+              "instanced_objects": 580,
+              "triangles": 33860,
+              "points": 126,
+              "lights": 0,
+              "resources": 36,
+              "geometries": 12,
+              "materials": 13,
+              "textures": 1,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 36,
+              "geometry_instance_sha256": "235cb32627a5a2ed17fa15707b17aed7cb6a935f2b95a5f857bbf04bb392ec8e",
+              "festive_groups": 0
+            },
+            "deterministic": true
+          },
+          "volcanic": {
+            "before": {
+              "construction_ms": 4.16,
+              "mesh_batches": 5,
+              "instanced_objects": 60,
+              "triangles": 10464,
+              "points": 74,
+              "lights": 0,
+              "resources": 19,
+              "geometries": 6,
+              "materials": 10,
+              "textures": 0,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 19,
+              "geometry_instance_sha256": "2e0f6b0ab790140888d5c5ebf251e7db4d83470355726f4e5b25ad90271cafaf",
+              "festive_groups": 0
+            },
+            "after": {
+              "construction_ms": 6.72,
+              "mesh_batches": 5,
+              "instanced_objects": 60,
+              "triangles": 10212,
+              "points": 74,
+              "lights": 0,
+              "resources": 19,
+              "geometries": 6,
+              "materials": 10,
+              "textures": 0,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 19,
+              "geometry_instance_sha256": "8c484aa32e10c70d322f4cfeb53f5dc2da24516140f74275c4c30c78b9b454a1",
+              "festive_groups": 0
+            },
+            "deterministic": true
+          },
+          "christmas": {
+            "before": {
+              "construction_ms": 176.97,
+              "mesh_batches": 17,
+              "instanced_objects": 1707,
+              "triangles": 35608,
+              "points": 1250,
+              "lights": 0,
+              "resources": 57,
+              "geometries": 14,
+              "materials": 21,
+              "textures": 7,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 57,
+              "geometry_instance_sha256": "630695e049af0d331ded67304cf8baea803d993fcc106f7a1931c75c2dc700bb",
+              "festive_groups": 1
+            },
+            "after": {
+              "construction_ms": 182.02,
+              "mesh_batches": 18,
+              "instanced_objects": 1728,
+              "triangles": 35842,
+              "points": 1250,
+              "lights": 0,
+              "resources": 60,
+              "geometries": 15,
+              "materials": 22,
+              "textures": 8,
+              "invalid_values_or_indices": 0,
+              "untracked_render_resources": 0,
+              "disposal_events": 60,
+              "geometry_instance_sha256": "3efe6406748a479818d5e914085ff69d0ecf7cbad73f3c945d5d0e9f54d8523c",
+              "festive_groups": 1
+            },
+            "deterministic": true
+          }
+        }
+      }
+    }
+  },
+  "pending": [
+    "Ten desktop/phone refined actual render cases and image review.",
+    "Complete lifecycle with corrected held-result predicate and original assertions/budgets.",
+    "Accepted actual Maker thumbnails, final source applicability, merge/publication and live verification."
+  ],
+  "public_build_unchanged": "a95553da47dd"
+}
