@@ -1,9 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T00:47:09Z (UTC)\
+**Status snapshot:** 2026-12-15T01:09:32Z (UTC)\
 **Current public release:** CHIP-002 — published and verified, build `bf0225ef1ec0`\
-**Active feature:** none — the chip redesign and Maker option follow-up are complete\
-**Current owner:** ChatGPT, completed handoff\
+**Active feature:** CHIP-003 — retain every wallet denomination during a hand\
+**Current owner:** ChatGPT\
+**Active branch:** `codex/wallet-chip-visibility`\
 **Review:** [merged PR #35](https://github.com/Wh1tkr/queen-city-21/pull/35)\
 **Accepted runtime:** `c35c9f72b95d49e0ede749d894fbb11afbb59e12`\
 **Main merge:** `38c85bb4e83a0787518c499b8e26f4f65d0646ea`\
@@ -13,6 +14,16 @@
 **Pre-publication acceptance:** [CHIP_OPTIONS_ACCEPTANCE.json](docs/CHIP_OPTIONS_ACCEPTANCE.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, the release branch and the observed public build are separate states.
+
+## CHIP-003 claimed — missing $500 denomination during play
+
+**Claim/start and latest update:** 2026-12-15T01:09:32Z. The owner reports that the $500 wallet chip disappears while a hand is active and returns afterward. Fresh main is `a825f93cdfa1f134b6109b22a8b85a04863dc04f`; production is `316f6a3d5258fec66dc7cbfdda582ab17644e61e`, build `bf0225ef1ec0`. There were no open PRs at claim time. Existing owner authorization covers the correction, browser verification and publication.
+
+Source inspection identifies an explicit `syncControls()` rule that omits zero-count denominations outside the betting phase. The underlying six wallet buttons remain present and disabled. The intended display-only change keeps all six denomination controls in their stable positions, using the existing disabled shading and preserving the real inventory, bankroll and input guards. It does not infer the owner's exact wallet counts from the screenshot.
+
+Root owns `table-scene.js`, generated `index.html` stamps, `README.md`, this status, `docs/WORK_LOG.md` and acceptance/deployment receipts. Supporting validation owns `scripts/check_wallet_visibility.py`, `.github/workflows/wallet-visibility.yml`, the focused wallet method in `tests/test_cinematic_table.py`, and `tests/README.md`. Independent review remains read-only. The existing test expectation that empty denominations disappear will be deliberately replaced by the requested all-six-visible contract while retaining disabled-input and accounting checks.
+
+Next: implement the focused correction, run actual-3D phone browser cases with zero-$500 and positive-$500 wallets, and prove the old published renderer reproduces the visibility failure. Review the captured chip row, merge and publish the exact accepted runtime, then verify Pages and served bytes. No fix or new publication is claimed at this checkpoint. Environment work stays queued and account development remains last.
 
 ## CHIP-002 complete — Maker options verified and equipment finish fixed
 
