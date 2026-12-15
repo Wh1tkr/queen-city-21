@@ -1,10 +1,10 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T04:11:38Z (UTC)\
-**Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
-**Active feature:** CAMERA-001 — full phone look around\
-**Current owner:** ChatGPT\
-**Active branch:** `codex/camera-001-free-look`\
+**Status snapshot:** 2026-12-15T04:14:45Z (UTC)\
+**Current public release:** CAMERA-001 — published and independently verified, build `4d468ac933ca`\
+**Active feature:** CAMERA-002 — Casino room coverage while zoomed out\
+**Current owner:** ChatGPT, isolated continuation\
+**Active branch:** `codex/camera-002-room-coverage`\
 **Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability\
 **Review:** [merged PR #37](https://github.com/Wh1tkr/queen-city-21/pull/37)\
 **Accepted source:** `fe0137452c1fd5872ef4beb15221dd762d986cbc`\
@@ -15,6 +15,14 @@
 **Final receipt:** [WORLD_002_DEPLOYMENT.json](docs/WORLD_002_DEPLOYMENT.json)
 
 This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+
+## CAMERA-002 claimed — close the zoomed Casino room edges
+
+Claim/start and latest update: **2026-12-15T04:14:45Z**. The owner asked to continue the 3D worlds. The previous session has published CAMERA-001: accepted source `84ac09bc5b8119015fc133971cec856934b199ae`, merge `fe791c753d2c2924c96f8b6fcda03fe5484994c1`, release `940fd8d18dc5739a43b815317485fe6069fa2880`, successful [Pages run 49461345291](https://github.com/Wh1tkr/queen-city-21/actions/runs/49461345291). Independent verification at 04:14:29 UTC matched all 15 checked public URLs to the released bytes. All 192 other production paths are preserved. Its final deployment receipt is being completed by that session; preserve it when integrating this branch.
+
+An additional source-level review found a reachable room-coverage defect outside CAMERA-001's default-zoom image scope. In Grand Casino, Reset then one camera Zoom out and Done preserves distance 18.75; at near-straight-down gaze, the floor boundary projects to y=749/844 on phone and y=699/768 on desktop. These are exact calculations using the bundled Three.js and current camera transforms, not new screenshots. Desktop at Explore distance 23 can also look beyond the retained ceiling. Camera controls and saved-game contracts remain accepted; this follow-up changes bounded room surfaces only.
+
+Owned files: runtime contributor `table-scene.js` and `casino-room.js`; focused validation contributor `scripts/check_camera_room.py`, `.github/workflows/camera-room.yml` and the corresponding tests README section; root `index.html` stamps and shared documentation. Work occurs in an isolated worktree to preserve the other session's completion. Preserve camera behavior, zoom limits, current seated composition, Maker's open ceiling, texture scale/phase, resources and game logic. Verify only the affected zoomed phone/desktop up/down views, Reset/Maker composition and full saved-state preservation before the already-authorized publication. DESKTOP-001 remains queued; accounts stay last.
 
 ## CAMERA-001 accepted — authorized publication checkpoint
 
