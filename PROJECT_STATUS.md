@@ -1,6 +1,6 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T03:42:59Z (UTC)\
+**Status snapshot:** 2026-12-15T03:45:19Z (UTC)\
 **Current public release:** WORLD-002 — published and verified, build `3a42cdf6afc2`\
 **Active feature:** CAMERA-001 — full phone look around\
 **Current owner:** ChatGPT\
@@ -28,15 +28,15 @@ Independent gaze keeps the eye on its original safe seated orbit and reaches±88
 
 Overhead corrections add safe shallow Casino coffers and existing cove/brass details; Lodge gets private baked timber fill, a darker beam finish and a connected intermediate tie ring; Astral's dedicated star material avoids foreground cutaway. No new scene light or external texture is added. All original furnishing transforms/RNG and181 other runtime paths are retained. [Refinement evidence](docs/CAMERA_001_REFINEMENT.json) records exact bytes, diagnoses and bounded source/resource checks. [Initial implementation evidence](docs/CAMERA_001_IMPLEMENTATION.json) retains its original provenance.
 
-### Native-touch diagnostic update at 2026-12-15T03:42:59Z
+### Native-touch method verified at 2026-12-15T03:45:19Z
 
-[Refined run49455723080](https://github.com/Wh1tkr/queen-city-21/actions/runs/49455723080) uses exact `7676df0c2fb9976c932292f4418a58e201614b6f` / `8efe42bc1d1b`. All eight touch cases, including the old source, stop at Home because the synthetic-tap method emits no compatibility click; they are excluded. The desktop mouse case now **passes all345 checks and four PNGs**: actual near-pole gaze, stable eye, continuous yaw, native menus and complete saves. Corrected desktop ceiling pixels show the new coffer framing. Exact image review remains required; these results are retained under their actual source and harness.
+[Refined run49455723080](https://github.com/Wh1tkr/queen-city-21/actions/runs/49455723080), exact source/harness `7676df0c2fb9976c932292f4418a58e201614b6f`, passes the desktop case: **345 checks/four individually reviewed PNGs**. Root accepts the seated/reset layout, near-up coffer detail and downward floor/rug view for CAMERA-001 scope. All eight failed synthetic-tap touch cases from that run remain excluded; they never entered3D.
 
-[Probe49456598939](https://github.com/Wh1tkr/queen-city-21/actions/runs/49456598939) confirms four fresh-context raw/Playwright tap paths and real isolated2D Home activation. Both instantaneous post-swipe variants suppress the next click despite persistent or mixed sessions. Persistent-session use alone is therefore insufficient; no working post-swipe driver has yet been demonstrated. This rejects a test transport assumption, not the application camera/input implementation.
+[Probe49457246266](https://github.com/Wh1tkr/queen-city-21/actions/runs/49457246266), exact `eef8ecb4d388c79e7c9043138673494184846224`, now demonstrates **three working post-swipe native paths**: eight paced moves; paced moves with120ms stationary pre-release dwell; and native no-fling touch scroll. Each has one trusted click/handler with page/visualViewport offsets zero, scale1 and unchanged390×844 viewport. Original instantaneous swipes and synthetic taps still fail as retained negative observations. The probe completes in11.719s. This proves a driver timing remedy for the reproduction; the internal fling mechanism remains unobserved.
 
-The next bounded probe retains those seven observations and adds three native motion paths: eight moves over about240ms; that same motion plus120ms stationary dwell before release; and Chromium native touch scroll with preventFling. Every variant retains the650ms post-swipe interval, one intended tap, full trusted-event/handler traces and page/viewport observations. Source research establishes the pre-release stationary velocity reset as a plausible input mechanism but does not prove an active fling caused this browser's failure. The175s/180s limits remain. No DOM click, retry, runtime edit or camera acceptance is involved.
+The camera harness uses the observed eight-step raw motion with120ms stationary end dwell and a raw50ms native tap at validated coordinates. Pinch/reverse pinch retain original endpoints and ownership/cancellation checks with the same paced-release discipline. Actual pointerCancel, all pose/save/image assertions and600s bounds remain. Only the seven pending candidate touch cases run next; valid desktop7676 and old-negative7093 evidence retain their real source/harness/run identities. No runtime, game handler or asset changes occur in this test correction.
 
-After observed post-swipe driver proof, complete the pending real-WebGL touch and33-image gates, retain exact valid desktop/old-control provenance where applicable, then publish under existing authorization and verify Pages/public bytes. Public build remains `3a42cdf6afc2`; hosted-code work stays queued and accounts last.
+Complete the pending seven real-WebGL touch cases and33-image aggregate review, then already-authorized publication and Pages/public-byte verification. Public build remains `3a42cdf6afc2`; hosted-code work stays queued and accounts last.
 
 ## WORLD-002 complete — six-world environment update published
 

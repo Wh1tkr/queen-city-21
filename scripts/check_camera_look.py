@@ -135,7 +135,7 @@ class CameraCheck(WorldCheck):
             helper_sha256={name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                            for name in ("check_world_realism.py", "check_chip_art.py", "capture_world.py", "check_table_2d.py")},
             camera_poses=[], gestures=[], vertical_contract=[],
-            input_transport="One persistent CDP input session for touch paths and browser-native 50ms single taps; desktop retains native mouse input.",
+            input_transport="One persistent CDP input session; raw50ms single taps and8-step/30ms touch motion with120ms stationary end dwell; desktop retains native mouse input.",
             oracle="Observation-only visible/default-framebuffer draw using that program's uploaded view/projection matrices; no camera mutation or stale-program substitute.",
             scope="Isolated software WebGL and trusted native camera input. Synthetic game state; no production data or physical-device performance claim.")
         self.save()
@@ -154,8 +154,24 @@ class CameraCheck(WorldCheck):
         return self.page.evaluate("({serial:__cameraEvidence.last?.serial||0,frames:QC21Scene.stats.frames,event:__cameraEvidence.events.length})")
 
     def native_touch_tap(self, x, y):
-        return self.input_session.send("Input.synthesizeTapGesture", {
-            "x": x, "y": y, "duration": 50, "tapCount": 1, "gestureSourceType": "touch"})
+        self.input_session.send("Input.dispatchTouchEvent", {
+            "type":"touchStart", "touchPoints":[{"x":x,"y":y}], "modifiers":0})
+        self.page.wait_for_timeout(50)
+        return self.input_session.send("Input.dispatchTouchEvent", {
+            "type":"touchEnd", "touchPoints":[], "modifiers":0})
+
+    def touch_motion(self, starts, ends):
+        # This native path produced a trusted post-swipe click in the bounded
+        # probe. Keep the same endpoints and finger identities, including pinch.
+        for step in range(1, 9):
+            self.page.wait_for_timeout(30)
+            points = [{"x":a["x"]+(b["x"]-a["x"])*step/8,
+                       "y":a["y"]+(b["y"]-a["y"])*step/8,"id":i+1}
+                      for i,(a,b) in enumerate(zip(starts,ends))]
+            self.input_session.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":points,"modifiers":0})
+        self.page.wait_for_timeout(120)
+        return self.input_session.send("Input.dispatchTouchEvent", {
+            "type":"touchMove", "touchPoints":[{**p,"id":i+1} for i,p in enumerate(ends)], "modifiers":0})
 
     def capture(self, name, canvas=False):
         if self.args.world != "orbital" or name != "look-up":
@@ -242,7 +258,7 @@ class CameraCheck(WorldCheck):
         before = self.page.evaluate("""() => ({pointer:__cameraEvidence.events.length,
           native:__cameraEvidence.nativeEvents.length,calls:__cameraMenu.calls.length,mutations:__cameraMenu.mutations.length})""")
         row = {"selector": selector, "before": before, "transport":
-            "persistent-CDP browser-native touch tap,50ms,one activation" if self.profile["mobile"] else "native Playwright mouse.click"}
+            "persistent-CDP raw touch tap,50ms,one activation" if self.profile["mobile"] else "native Playwright mouse.click"}
         self.report.setdefault("menu_activation_traces", []).append(row)
         try:
             result = super().tap(selector)
@@ -325,14 +341,15 @@ class CameraCheck(WorldCheck):
         path = self.page.evaluate(PATH, {"kind": kind, "amount": amount})
         self.check(label + " starts and ends on measured camera surface", bool(path.get("start")) and bool(path.get("end")), path)
         start, end = path["start"], path["end"]
-        row = {"label": label, "path": path, "before": before, "cancel": cancel}
+        row = {"label": label, "path": path, "before": before, "cancel": cancel,
+               "motion": {"steps":8,"step_interval_ms":30,"stationary_dwell_ms":120,"final_stationary_move":True} if self.profile["mobile"] else None}
         self.report["gestures"].append(row)
         self.save()
         if self.profile["mobile"]:
             session = self.input_session
-            self.step(label + " touch start", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{**start, "id": 1}]}))
-            self.step(label + " touch move", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{**end, "id": 1}]}))
-            self.step(label + " touch release", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchCancel" if cancel else "touchEnd", "touchPoints": []}))
+            self.step(label + " touch start", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{**start, "id": 1}], "modifiers":0}))
+            self.step(label + " paced touch move and stationary end", lambda: self.touch_motion([start], [end]))
+            self.step(label + " touch release", lambda: session.send("Input.dispatchTouchEvent", {"type": "touchCancel" if cancel else "touchEnd", "touchPoints": [], "modifiers":0}))
         else:
             self.step(label + " mouse drag", lambda: (self.page.mouse.move(**start), self.page.mouse.down(),
                                                       self.page.mouse.move(**end, steps=2), self.page.mouse.up()))
@@ -427,7 +444,7 @@ class CameraCheck(WorldCheck):
         self.check("pinch begins on an actual enabled $25 chip with a safe second finger", bool(points) and points["chipPicked"] and not points["disabled"], points)
         before = self.marker()
         session = self.input_session
-        send = lambda kind, values: session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{**p, "id": i+1} for i,p in enumerate(values)]})
+        send = lambda kind, values: session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{**p, "id": i+1} for i,p in enumerate(values)], "modifiers":0})
         self.step("reserve chip with first native finger", lambda: send("touchStart", points["start"][:1]))
         grab = self.page.evaluate("({last:__cameraOwnership.grabs.at(-1),active:__cameraOwnership.active,cancellations:__cameraOwnership.cancellations.length})")
         self.check("first finger reserves chip ownership", bool(grab["last"]) and bool(grab["active"]) and grab["last"]["returned"] is True and
@@ -439,7 +456,7 @@ class CameraCheck(WorldCheck):
         self.check("second finger cancels the same owned chip pointer before camera pinch", canceled["active"] is None and
                    canceled["ghosts"] == 0 and any(c["matched"] and c["pointer"] == grab["last"]["pointer"]
                                                 for c in canceled["cancellations"]), canceled)
-        self.step("native pinch outward", lambda: send("touchMove", points["end"]))
+        self.step("paced native pinch outward and stationary end", lambda: self.touch_motion(points["start"], points["end"]))
         self.step("release both fingers", lambda: send("touchEnd", []))
         events = self.event_check("two-finger pinch", before, True, fingers=2)
         zoom = self.pose("pinch-zoom-in", before)
@@ -448,9 +465,9 @@ class CameraCheck(WorldCheck):
         self.preserve("pinch handoff and zoom", expected, appearance=True)
         self.report["gestures"].append({"label": "pinch", "points": points, "events": events, "after": zoom})
         before = self.marker()
-        for kind,values in (("touchStart",points["end"]),("touchMove",points["start"]),("touchEnd",[])):
-            self.step("reverse pinch " + kind, lambda k=kind,v=values: session.send("Input.dispatchTouchEvent", {
-                "type":k,"touchPoints":[{**p,"id":i+1} for i,p in enumerate(v)]}))
+        self.step("reverse pinch touchStart", lambda: send("touchStart", points["end"]))
+        self.step("paced reverse pinch and stationary end", lambda: self.touch_motion(points["end"], points["start"]))
+        self.step("reverse pinch touchEnd", lambda: send("touchEnd", []))
         self.event_check("reverse pinch", before, True, fingers=2)
         restored = self.pose("pinch-zoom-out", before)
         self.check("reverse pinch restores camera distance", abs(restored["radius"]-home["radius"]) < .01, restored)
