@@ -1,14 +1,20 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T02:35:43Z (UTC)\
-**Current public release:** CHAT-001 — build `280b897c903e`, release `fe10a1ea4c04e0d1093ad36fc001ba2e4e5f6f2d`\
-**Active feature:** POLISH-001 shared 3D seating, index.html, table-scene.js/css, tests and handoff\
-**Current owner:** ChatGPT on codex/shared-3d-seating, claimed 2026-12-16T02:12:13Z\
+**Status snapshot:** 2026-12-16T02:51:04Z (UTC)\
+**Publishing:** VIEW-CHAT build 909649e353c3 from PR 45. Verify public bytes next.
+
+**Last verified release:** POLISH-001 shared seating — build `1fd1ea343e51`, release `6b9dab6d42ac35a2fa9f919f7602955e2f69e678`\
+**Active feature:** VIEW-CHAT — wider zoom, new replies and bubbles\
+**Current owner:** Codex on feature/wider-view-chat, claimed 2026-12-16T02:42:12Z, updated 2026-12-16T02:47:05Z. Files: table-scene.js, index.html, camera and chat tests, status and work log.\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
+
+## VIEW-CHAT — 2026-12-16T02:46:10Z
+
+Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Commit b5a60ca2 passed the final Chromium WebGL zoom, reset and chat rerun. Full rail visible at 390×844. PR 45 merged as 3b62eea1. Release verification pending.
 
 ## POLISH-001 shared 3D layout
 
-Build 1fd1ea343e51 merged in PR 44 at a8735742. Publishing to Pages, verification pending. Chromium seating and chat passed. WebKit session handoff timed out.
+Build 1fd1ea343e51 merged in PR 44 at a8735742. Verified public root, index.html and both versioned table-scene assets byte-for-byte. Next review broader CI and confirm iPhone play. Chromium seating and chat passed. WebKit session handoff timed out.
 
 ## CHAT-001 published and verified live
 

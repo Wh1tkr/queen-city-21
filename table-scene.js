@@ -868,6 +868,11 @@
     return moving;
   }
   let exploring=false,yaw=0,lookTilt=0,distance=15,homeDistance=15,slideX=0,slideZ=0,gesture,inputHost;
+  // Keep the eye below the room ceiling. Beyond the safe orbit, widen
+  // the lens to continue the same apparent change in table size.
+  const orbitLimit=22;
+  function zoomLimit(){return Math.min(54,Math.max(32,23*height/width))}
+  function clampZoom(value){return Math.min(zoomLimit(),Math.max(exploring?7:11.8,value))}
   const pointers=new Map();
   function view(){
     if(!mounted||state.preview||!width||!height)return;
@@ -879,17 +884,22 @@
     const home=wide&&!land&&!casinoWide?16.8:15;
     if(distance===homeDistance)distance=home;
     homeDistance=home;
-    camera.clearViewOffset();camera.fov=shortWide?33:casinoWide?45:wide?39:45;camera.updateProjectionMatrix();
+    distance=Math.min(distance,zoomLimit());
+    const orbit=Math.min(distance,orbitLimit);
+    const baseFov=shortWide?33:casinoWide?45:wide?39:45;
+    camera.clearViewOffset();
+    camera.fov=distance<=orbitLimit?baseFov:Math.atan(Math.tan(baseFov*Math.PI/360)*distance/orbit)*360/Math.PI;
+    camera.updateProjectionMatrix();
     camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:height>width*1.95?.046:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
     // Slide toward/over the felt at the existing eye height. Keep the
     // entire position inside the seated orbit and on its side of the table.
     const seatedPitch=.62-(casinoWide?.17:casinoPortrait?.09:0);
-    const radius=distance*Math.cos(seatedPitch);
+    const radius=orbit*Math.cos(seatedPitch);
     slideX=Math.max(-3,Math.min(3,slideX));
     const inset=slideX?radius-Math.sqrt(radius*radius-slideX*slideX):0;
     slideZ=Math.max(inset,Math.min(radius-3,slideZ));
-    camera.position.setFromSphericalCoords(distance,Math.PI/2-seatedPitch,yaw).add(target);
+    camera.position.setFromSphericalCoords(orbit,Math.PI/2-seatedPitch,yaw).add(target);
     if(slideX||slideZ){
       camera.position.x+=Math.cos(yaw)*slideX-Math.sin(yaw)*slideZ;
       camera.position.z-=Math.sin(yaw)*slideX+Math.cos(yaw)*slideZ;
@@ -901,7 +911,7 @@
     if(lookTilt)camera.rotateX(lookTilt);
     camera.updateMatrixWorld();requestPaint();
   }
-  function zoomBy(factor){if(mounted&&!state.preview&&Number.isFinite(factor)&&factor>0){distance=Math.min(exploring?23:19,Math.max(exploring?7:11.8,distance*factor));view()}}
+  function zoomBy(factor){if(mounted&&!state.preview&&Number.isFinite(factor)&&factor>0){distance=clampZoom(distance*factor);view()}}
   function orbitBy(dx,dy){
     if(!mounted||state.preview||!Number.isFinite(dx)||!Number.isFinite(dy))return;
     yaw+=dx*Math.PI/180;lookTilt+=dy*Math.PI/180;view();
@@ -916,7 +926,7 @@
   }
   function setExplore(value){
     exploring=!!value&&!state.preview&&mounted;cancelGrab();gesture=null;pointers.clear();
-    if(!exploring){distance=Math.max(11.8,Math.min(19,distance));view()}
+    if(!exploring){distance=clampZoom(distance);view()}
     requestPaint();return exploring;
   }
   let tap,grabId;
@@ -968,7 +978,7 @@
         slideX=gesture.slideX-(x-gesture.x)*gesture.scale;
         slideZ=gesture.slideZ+(y-gesture.y)*gesture.scale;
         lookTilt=gesture.lookTilt;
-        if(d&&gesture.d)distance=Math.min(exploring?23:19,Math.max(exploring?7:11.8,gesture.distance*gesture.d/d));
+        if(d&&gesture.d)distance=clampZoom(gesture.distance*gesture.d/d);
         view();
       }
       return;

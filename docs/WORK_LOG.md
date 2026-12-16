@@ -1164,3 +1164,21 @@ PR 44 at b38db33b0fd641617fc52a7878894f8e3162a756 passed the shared Chromium ste
 
 ### 2026-12-16T02:35:43Z — POLISH-001 publishing
 User authorized release. PR 44 head c15d8fb1e2c1ea21545649c6b3905cdaa98690cf merged as a87357427caa2ea183db46e82c0e97e19e7dbd9b. Chromium shared layout and chat step passed in job 153101408308. WebKit session handoff for staged chips timed out in 153101408153. Broader checks incomplete, no physical iPhone check. Release index.html and table-scene.js/css plus handoff files from gh-pages fe10a1ea. Verify Pages and build 1fd1ea343e51.
+
+### 2026-12-16T02:38:12Z — POLISH-001 live verification
+Published PR 44 (c15d8fb1, merge a8735742) on gh-pages 6b9dab6d42ac35a2fa9f919f7602955e2f69e678. Public root and index.html matched build 1fd1ea343e51, SHA-256 be52ff78ac97da7a8447a5626ffc28f7e38fcc291d493b55310b0ff4e1d1234d. Both browser-requested renderer and CSS URLs byte-matched the tested files. No Pages run ID returned. Shared Chromium step passed. WebKit staged-chip takeover timed out. Next review broader checks and physical iPhone layout.
+
+## 2026-12-16T02:42:12Z — VIEW-CHAT claim
+Codex on feature/wider-view-chat from f4b3a0a. Wider zoom and shared chat revision. Tests pending.
+
+## 2026-12-16T02:46:10Z — VIEW-CHAT implementation
+On feature/wider-view-chat from f4b3a0a, build 96b37e2ae2e4. Zoom moves out to 22 then widens the lens to an effective 32 in both modes. Replaced all presets with 34 lines in four groups. Larger high-contrast bubbles last 6–12 seconds, newest only on compact layouts. Node suite 57 passed, camera probe passed pinch/reset/explore exit in 24 combinations. Chromium three-player chat and five WebGL seat layouts passed. Zoom screenshots pending. No deployment.
+
+## 2026-12-16T02:47:05Z — VIEW-CHAT portrait adjustment
+Initial desktop and phone WebGL zoom/reset test and chat passed. At 390×844 the rail still extended beyond both sides. Build 909649e353c3 increases effective portrait limit with aspect ratio (up to 54), retaining 32 on desktop. All 24 camera probe combinations passed again. Final portrait capture pending.
+
+## 2026-12-16T02:48:19Z — VIEW-CHAT verification
+feature/wider-view-chat b5a60ca2d9f7241a91a5ec2d2cf6e780087d0d3a, build 909649e353c3. Final test_webgl_chat passed on Chromium 131 with SwiftShader, including zoom/reset at 390×844 and 1280×800 and sending a preset. Portrait capture shows the entire rail. Physical iPhone and WebKit untested. Next review CI. No merge or deployment.
+
+## 2026-12-16T02:51:04Z — VIEW-CHAT publication
+PR 45 merged at 3b62eea187774310dea85f97f464f38c85fd219c. Publish build 909649e353c3 to gh-pages from 6b9dab6. Only index.html and table-scene.js changed at runtime. Verify live page and renderer next. Broader CI was still running at merge.
