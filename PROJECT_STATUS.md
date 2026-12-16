@@ -1,12 +1,14 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T04:10:00Z (UTC)\
-**Current public release:** VIEW-CHAT build 909649e353c3, release 0ad0b891c543923f1a3ccf5d4a28090f9b05fe45\
-**Active feature:** CAMERA-004 — closer 3D framing during a hand (part of POLISH-001)\
-**Current owner:** Claude, branch `claude/project-thread-w93jds`, claimed 2026-12-16T03:40Z\
+**Status snapshot:** 2026-12-16T04:25:00Z (UTC)\
+**Current public release:** CAMERA-004 build 390eb7850695, release a5797a8 (gh-pages)\
+**Active feature:** None\
+**Current owner:** Unclaimed\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
 
-## CAMERA-004 — closer 3D framing during a hand (in review, not published)
+## CAMERA-004 — closer 3D framing during a hand (published)
+
+Justin asked to publish at 04:14Z. PR 46 merged as dcaaf361; gh-pages a5797a8 overlays index.html, table-scene.js and the dated status/log. Pages run 49717094357 succeeded. The released table-scene.js matches main (SHA-256 45056036…) and index.html carries build 390eb7850695 with table-scene.js?v=45056036b19c6b66. The public site was not fetched directly (cloud proxy blocks github.io); physical iPhone check pending with Justin. Broader PR CI was still running at merge. CAMERA-004 ownership is released.
 
 Owner Claude, branch `claude/project-thread-w93jds`, claimed 2026-12-16T03:40Z from main 0a11152. Intended files: table-scene.js, generated index.html stamp, scripts/check_hand_focus.py, two camera check scripts, tests/README.md, status and log. First item from the Dec 16 design review: 3D cards were too small while playing.
 
