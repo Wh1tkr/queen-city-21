@@ -1200,3 +1200,11 @@ On Justin's publish request, PR 46 merged at dcaaf3612a5aba19c74a8cf269d44f5c460
 Reviewed Claude's CAMERA-004 changes on main ad3ebee and matching published renderer a5797a8 before editing. No open PR at claim. Branch `codex/world-tables` adds a reusable printed felt layer, instanced cushion inlays, title treatments and wager rim patterns. Each world has a distinct design even with identical custom colors. No new assets, wagers, camera changes or save migration. Build 9d4bba0dc51a.
 
 Passed Node regression tests (42), syntax, repeat stamp, and a local drawing check with identical palettes and trim changes. Chromium SwiftShader at 390×844 captured Station, Grove, Ocean, Citadel and Lodge before the last emblem spacing adjustment. The combined run navigated away during Casino after the stamp changed. The isolated Casino phone rerun and desktop Citadel passed on the final build. Tablet Grove was checked before that adjustment. Final Station phone check passed after adjustment, including a real dealt hand with all cards, main and six wallet anchors in view. In the close view the empty outer side wagers crop and the wallet sits behind the action area. Physical iPhone, WebKit and full CI pending. No public deployment.
+
+## 2026-12-16T12:51:17Z — TABLE-001 publication
+
+Justin requested publication. PR 48 merged as c901bd0 from 57eda0f. Publish index.html and table-scene.js over a5797a8 with these records. The existing WebKit 2D first-hand badge timing assertion failed and was restarted. Check Pages and compare public bytes next.
+
+## 2026-12-16T12:53:16Z — TABLE-001 live verification
+
+Release c29f426 deployed by Pages 49800862378. At 12:52:43Z the public root and index.html matched the candidate (SHA-256 81a4bb46…), and table-scene.js?v=7e67169d3eacfcc4 matched the renderer (7e67169d…). Follow up on PR CI. The Chromium save job failed in test_webgl_chat at the camera Reset comparison, not a saved balance assertion. Chip jobs included badge readiness failures and process timeouts. WebKit 2D badge retry and other jobs still pending at verification.
