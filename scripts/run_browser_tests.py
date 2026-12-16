@@ -17,7 +17,7 @@ GROUPS = {
         "test_journey_integration",
     ),
     "shared": (
-        "test_shared_rounds", "test_multiplayer_relay", "test_coach_shared", "test_table_service",
+        "test_table_chat", "test_shared_rounds", "test_multiplayer_relay", "test_coach_shared", "test_table_service",
     ),
     "session": ("test_session_safety",),
 }

@@ -1137,3 +1137,15 @@ The intended release adds a responsive Journey view, goals grounded in existing 
 - At 2026-12-16T01:18:21.603786+00:00, all 24 checked public URLs returned HTTP 200 and exact committed bytes: root/index, nine plain/versioned dependencies, service worker and three release-note files. Both HTML routes contain build `a77ab52a1e08`. Raw public-receipt SHA256 is `c1f0e939a623ac215ec3c4a84df807daa8652e4afa8d619a1cb72c1988ffd640`. No production user wager, hand, preference or account was changed.
 - [JOURNEY_001_DEPLOYMENT.json](JOURNEY_001_DEPLOYMENT.json) records source/merge/release identities, both actual-tree audits, Pages and exact public responses. The existing acceptance receipt retains completed feature/2D/chip/offline/native evidence, failed capture attempts and review limits. The corrected Maker heading selector was not browser-rerun; the pre-existing camera threshold failure remains unresolved. No all-green general-suite or physical-device-performance claim is made.
 - This final main handoff changes documentation only and does not redeploy production for the receipt. JOURNEY-001 is complete, its old held draft is marked superseded, and ownership is released. POLISH-001 remains queued, unclaimed and unstarted; ACCOUNT-001 stays last. Refresh remote refs and open pull requests before the next claim.
+
+### 2026-12-16 01:23 UTC — CHAT-001
+ChatGPT, codex/table-chat from d534dfe. Added host-relayed typed chat and 12 one-tap lines in index.html (30452161046a), ephemeral recent messages and leave cleanup. Expanded the relay fixture to isolate multiple connections and included three-player testing in shared and Chromium CI. Node checks passed 42/42. Local Chromium executable missing, browser validation pending in Actions. No publication.
+
+- 01:26 UTC, PR 43. Chromium on ea95de66 timed out on opening Friends. Split relay testing from a dedicated WebGL test, wait for startup, and give unnamed players distinct labels in af3d19019127. Rechecking both.
+
+- 01:31 UTC, 6471eccc confirmed the Menu intercepted the chat button in cinematic fallback and WebGL. Increased shared navigation selector specificity to retain the fourth grid column after scene CSS loads. Rechecking.
+
+- 01:35 UTC, d931cc68. Header taps and three-player guest delivery passed in Chromium. Host local popup was missing because the panel was open during synchronous dispatch. Close before dispatch and rerun both browser tests.
+
+### 2026-12-16 01:39 UTC — CHAT-001 verification
+PR 43, codex/table-chat, runtime c3ac719c6d0d4e007ea62fa386406d34e0a0c941, build 280b897c903e. Actions run 49694189478, job 153075186608 step 5 passed both Chromium tests. Three isolated profiles on a local relay exchanged typed and preset chat and cleared history on close. Separate mobile WebGL host check sent a preset and opened Players through the code. Local bounds, cleanup, rate and default-label checks passed. Broader checks still running. No physical iPhone or production chat test. Main d534dfe and gh-pages cf98e07 remain unchanged. Next review checks and coordinate release.
