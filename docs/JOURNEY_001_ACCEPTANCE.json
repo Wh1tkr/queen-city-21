@@ -2,9 +2,9 @@
   "schema_version": 1,
   "task": "JOURNEY-001",
   "title": "Player Journey goals and earned cosmetics",
-  "receipt_status": "Focused JOURNEY-001 feature acceptance passed. Release readiness is PENDING the separate broad 2D image-settle diagnosis.",
+  "receipt_status": "Focused Journey acceptance and targeted broader regression acceptance passed. Public deployment is recorded separately.",
   "acceptance_complete": true,
-  "release_acceptance": "PENDING broad 2D image-settle diagnosis",
+  "release_acceptance": "PASSED within recorded feature and regression scopes; broader historical CI limitations retained.",
   "candidate_runtime_commit": "32d072ab061551511688e58e097ac87fd1132092",
   "candidate_build": "a77ab52a1e08",
   "runtime_source_sha256": {
@@ -1669,9 +1669,12 @@
     "state_evidence_limit": "The pre-apply canonical and live snapshots are not separately serialized in the report. Before-and-after equality relies on the passing comparisons in the verified harness. The serialized post-apply and final states were checked independently."
   },
   "final_release_source_audit": {
-    "status": "PENDING",
-    "accepted_source_commit": null,
-    "note": "The lead contributor will add the final release source identity after the separate broad 2D image-settle diagnosis and required validation complete."
+    "status": "runtime identities verified",
+    "reviewed_validation_head": "fa201df42f49625dbbc646b1857b2915a09a5665",
+    "runtime_commit": "32d072ab061551511688e58e097ac87fd1132092",
+    "runtime_files": 37,
+    "all_runtime_files_match": true,
+    "note": "Final source, merge and deployment commit identities are recorded in the deployment receipt. After the validated head, only acceptance/status/log documentation and the one-line direct-heading test selector change remain; no runtime change."
   },
   "limitations": [
     "UI evidence uses simulated browser sizes at device scale factor 1. It is not physical-device performance or Safari certification.",
@@ -1690,9 +1693,1675 @@
     "scope": "Recorded model, integration, UI, offline, and actual 3D feature evidence with individual original-image review."
   },
   "release_readiness": {
-    "status": "PENDING",
-    "reason": "The broader Original 2D and chip harnesses wait for all document images, including hidden lazy badges. A bounded causal probe and representative acceptance are pending; focused Journey feature acceptance is complete.",
-    "required_next_step": "Complete the separate hidden-image causal probe, full desktop/phone Original 2D acceptance and Classic desktop chip scope; then record the final source/release audit.",
-    "feature_acceptance_remains_separate": true
+    "status": "ready for final source/release review",
+    "feature_acceptance_complete": true,
+    "broader_image_readiness_complete": true,
+    "publication": "Pending merge, expected-head gh-pages update, Pages success and exact public-byte verification.",
+    "known_limitations_recorded": true
+  },
+  "ancillary_native": {
+    "run_id": 49686642550,
+    "run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49686642550",
+    "job_id": 153049532996,
+    "head_commit": "6d392a51ff0b5cf6ba99d69e2a9a0868f4debe1b",
+    "checkout_commit": "cfd442c50677bed65b45e30c723098affbacf98d",
+    "status": "passed",
+    "build": "a77ab52a1e08",
+    "verified_game_assets": 125,
+    "checks": [
+      "Xcode build of app and Live Activity extension",
+      "Installed game resources and embedded widget byte validation",
+      "App launch and game-screen recognition",
+      "Quiet wager UI test: one test, zero failures",
+      "Live Activity verification"
+    ],
+    "artifact": {
+      "id": 16949908110,
+      "name": "queen-city-simulator-screen",
+      "archive_sha256": "7f8816d926a2fa0c8c83c495939f28519befeb9838ec8e373ba49f8a032514b4",
+      "archive_bytes": 16943120
+    },
+    "simulator": "iPhone 17 Pro Max",
+    "images": [
+      {
+        "file": "game-screen.png",
+        "sha256": "331a0dfa50161344ff3376f3a85dc35ff1b1b5cfd848b65f471595b085148b5b",
+        "width": 1320,
+        "height": 2868,
+        "reviewer": "UI contributor",
+        "review": "Accepted within captured scope. Native Home with readable Player Journey card"
+      },
+      {
+        "file": "native-screens/8C55A9C5-1024-4836-A689-75E919F9208C.png",
+        "sha256": "915a566307e739a28b85b59fe35b06ea0133609a7dfdc8f2e425c64ccceccee6",
+        "width": 1320,
+        "height": 2868,
+        "reviewer": "UI contributor",
+        "review": "Accepted within captured scope. Quiet $25 wager, readable cards/chips/controls and safe areas"
+      },
+      {
+        "file": "native-screens/BBA75702-9634-4CC2-AB1E-2825B518C5D3.png",
+        "sha256": "1e950296b0fcb72d48c0faae024deac381f098ab3831484599f80791675af0e7",
+        "width": 1320,
+        "height": 2868,
+        "reviewer": "UI contributor",
+        "review": "Accepted within captured scope. SpringBoard app icon; no readable Live Activity layout visible"
+      }
+    ],
+    "limitations": [
+      "Simulator evidence, not physical-device performance or native publication.",
+      "Live Activity success is established by logs/tests; the SpringBoard screenshot does not show readable Live Activity content.",
+      "Ancillary images are counted separately from the focused Journey visual inventory."
+    ],
+    "checkout_tree": "c6a2b078e8a049456a0aec980eb40d9ff421bf24",
+    "checkout_tree_equals_head_tree": true
+  },
+  "general_ci_review": {
+    "scope": "Bounded review of broader automatic workflows; no full-suite success claim.",
+    "worlds": {
+      "run_id": 49686642658,
+      "job_id": 153049534023,
+      "head_commit": "6d392a51ff0b5cf6ba99d69e2a9a0868f4debe1b",
+      "methods_run": 28,
+      "methods_passed": 26,
+      "failed_methods": 2,
+      "failure_events": 3,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "f1a736fb4c362500f65fe15a05ecfdf8f917af0ba9118b57c6baba51b19879c0"
+    },
+    "heading_selector": {
+      "test": "test_table_studio.TableStudioTests.test_each_maker_section_opens_its_options_without_changing_the_game",
+      "finding": "New nested Earned designs heading made the descendant h3 locator ambiguous; the strict-mode error occurred before its viewport assertion.",
+      "correction": "visible.locator(':scope > h3') selects the original direct section heading; viewport assertion unchanged.",
+      "static_validation": [
+        "Python compile",
+        "Exactly one direct h3 in each of nine Maker sections",
+        "Exact one-line selector diff and whitespace"
+      ],
+      "browser_method_rerun": "Not rerun after this test-only selector correction; existing focused Maker/Journey and full desktop/phone 2D evidence is retained separately."
+    },
+    "historical_camera_threshold": {
+      "test": "test_cinematic_table.CinematicTableTests.test_rotated_maker_gestures_match_landscape_and_preserve_the_live_camera",
+      "subcases": [
+        {
+          "rotated": false,
+          "actual": 0.5394317601386334,
+          "required_greater_than": 1
+        },
+        {
+          "rotated": true,
+          "actual": 0.5394317601386334,
+          "required_greater_than": 1
+        }
+      ],
+      "historical_run_id": 49214600883,
+      "historical_job_id": 151401977606,
+      "historical_log_sha256": "f2ab2580c5343f3435e7f958b7b75a2b81c2b687944892ff9cd0a35dd6cd1af9",
+      "historical_failure_utc": "2026-12-14T04:59:00Z",
+      "current_failure_utc": "2026-12-16T01:05:38Z",
+      "exact_same_assertion_verified_in_both_original_logs": true,
+      "unchanged_from_pre_journey": [
+        "table-scene.js",
+        "table-scene.css",
+        "tests/test_cinematic_table.py"
+      ],
+      "disposition": "Existing unresolved camera threshold failure; no new Journey regression established, no camera fix claimed. Retained for later polish work."
+    }
+  },
+  "broader_image_readiness": {
+    "run_id": 49688859593,
+    "run_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49688859593",
+    "head_commit": "fa201df42f49625dbbc646b1857b2915a09a5665",
+    "checkout_commit": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+    "checkout_tree": "bb3c6ab61c785c28a5e0a35a0768ff6d24614bf7",
+    "checkout_tree_equals_head_tree": true,
+    "status": "passed",
+    "artifacts": [
+      {
+        "id": 16949067543,
+        "name": "table-2d-image-settle-phone",
+        "archive_sha256": "49138b5c68997be9010319d395ee30095e8c1f5994c3ac8f261b4aa31e2dc374",
+        "archive_bytes": 99978769,
+        "reports": [
+          {
+            "file": "candidate-phone.json",
+            "sha256": "353362063b4aaf38e22e89453b4d40918b8b582487689f94b2a1b11cb7e28391",
+            "status": "passed",
+            "mode": "candidate acceptance",
+            "scenario": "all",
+            "profile": "phone",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "mobile": true,
+              "dpr": 2
+            },
+            "checks_passed": 174,
+            "images": [
+              {
+                "name": "classic-betting",
+                "file": "candidate-phone-classic-betting.png",
+                "sha256": "c3b646f4d083f44b8e48b6417a7ac8ad205e633a34a68a53bfa36b574dafcdd6",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "royal-betting",
+                "file": "candidate-phone-royal-betting.png",
+                "sha256": "f3707fac53111b424b4bebfffa45b6499c3a749063b45066f25c7d55849027b7",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "noir-betting",
+                "file": "candidate-phone-noir-betting.png",
+                "sha256": "26b5ca544347cc844e0a2803d8b915c197839fd897b7729973bfe5117953e210",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "aurora-betting",
+                "file": "candidate-phone-aurora-betting.png",
+                "sha256": "98ade410c66e99a02209c53dfc1d420005cfd20e86ffad209efb5aca7ab87417",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "emerald-betting",
+                "file": "candidate-phone-emerald-betting.png",
+                "sha256": "f315cec84b8af11be0be7e166ecb1a7619c5a2de44c6c138a42421506f552265",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "winter-betting",
+                "file": "candidate-phone-winter-betting.png",
+                "sha256": "14478032baeeb381b5da00811353699c862238342e94a4e6c657be1782be4c88",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ember-betting",
+                "file": "candidate-phone-ember-betting.png",
+                "sha256": "a1ccd527d7096cfab0a5f2c5297972c2501a8fd0b8b753b5d9f2a5a312d8d232",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ocean-betting",
+                "file": "candidate-phone-ocean-betting.png",
+                "sha256": "b5f1de7393f6dbdbe63a42f542d285741a3522ccc367891cbbc4a06498490c53",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "private-betting",
+                "file": "candidate-phone-private-betting.png",
+                "sha256": "e39b02cf40755dd08e9ed2bbc8b2842f3708f1a80a3466c645adb0fe5bd8a233",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "marble-betting",
+                "file": "candidate-phone-marble-betting.png",
+                "sha256": "9ec495067789bf3c7b1aa65b789e4f8cda6be6f43425c886c085cdce6baa5c3e",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "eclipse-betting",
+                "file": "candidate-phone-eclipse-betting.png",
+                "sha256": "862c96497deb8fdcdb4a673e4c3fcddacf3c1a7fb3c65d4e12b15b3212536db7",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "christmas-betting",
+                "file": "candidate-phone-christmas-betting.png",
+                "sha256": "89ac7eda1db67220a49bfa4719405106127b362d2cd282a0eeda7111fce75a37",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "native-first-hand-badge",
+                "file": "candidate-phone-native-first-hand-badge.png",
+                "sha256": "c81c06d51b8dcece7da24f51c5502d99954ae6a990798464c1b1311aead55ced",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "classic-active",
+                "file": "candidate-phone-classic-active.png",
+                "sha256": "b9150d1d7beaf1dfbe3284eb01643f382521577390d72d017812e7d17b5457ab",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "royal-active",
+                "file": "candidate-phone-royal-active.png",
+                "sha256": "18748a847771b8b9a89f7decc9680271e30c9da8a411623c3e6f72e7d9b8976c",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "noir-active",
+                "file": "candidate-phone-noir-active.png",
+                "sha256": "f4ef88f012746c1c7ac74cda4c34d06cf846a2eca012abf3235c1b0349cc3dd5",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "aurora-active",
+                "file": "candidate-phone-aurora-active.png",
+                "sha256": "b085ea771097a43d82c6c25f975c95e8089e37b13f2dc8d55fa91389e2eae697",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "emerald-active",
+                "file": "candidate-phone-emerald-active.png",
+                "sha256": "030837cc09ad2e18f3c7185e010f8a0e2836e25f4257af3ab70a8b95408276f9",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "winter-active",
+                "file": "candidate-phone-winter-active.png",
+                "sha256": "d69999bcb7941068a50c7d7abc5b5ebdd65352f7637b75987d7cff080df22df1",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ember-active",
+                "file": "candidate-phone-ember-active.png",
+                "sha256": "3e96427953f029dd5d515f23f0f72f2fdd039a2bbc7955a850dc6ec8236d5b52",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ocean-active",
+                "file": "candidate-phone-ocean-active.png",
+                "sha256": "01a92f28bb7f52a0b3eb661f476993cbd0cb60f8a41d15bb44e904467dce54eb",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "private-active",
+                "file": "candidate-phone-private-active.png",
+                "sha256": "0f8916277432d347d21d7ac36a854a0ed5b003c85c1598d536e821b95b684237",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "marble-active",
+                "file": "candidate-phone-marble-active.png",
+                "sha256": "882e1f42b23a4a2215bf1c193da250c3ebd43ce23b7c79e30b512841e002176e",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "eclipse-active",
+                "file": "candidate-phone-eclipse-active.png",
+                "sha256": "75ffc55f2b45df0e2468d16880d436bfa1d79720dff91896f734eb3dcfa12e43",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "christmas-active",
+                "file": "candidate-phone-christmas-active.png",
+                "sha256": "fc4a599e38853aadd216fb67b5caab6c00c0ae0c2be6c915f9a900d053f7a941",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "active-landscape",
+                "file": "candidate-phone-active-landscape.png",
+                "sha256": "4d4fff3a3654579bc8b8e565c27c96e82b9227181fc04163547640a4b58299ec",
+                "width": 1688,
+                "height": 780,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "active-returned-portrait",
+                "file": "candidate-phone-active-returned-portrait.png",
+                "sha256": "fc4a599e38853aadd216fb67b5caab6c00c0ae0c2be6c915f9a900d053f7a941",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "active-sideways",
+                "file": "candidate-phone-active-sideways.png",
+                "sha256": "91e784fff8b22edfe13fbf56bf6a3b067f412490e290b3bc5b7e8670d9034511",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "active-sideways-restored",
+                "file": "candidate-phone-active-sideways-restored.png",
+                "sha256": "fc4a599e38853aadd216fb67b5caab6c00c0ae0c2be6c915f9a900d053f7a941",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "split-first-hand",
+                "file": "candidate-phone-split-first-hand.png",
+                "sha256": "c685ba7f536ccd2e89147eff56b5c463f522935fb69b23b97c7c60501c5789a4",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "split-both-hands",
+                "file": "candidate-phone-split-both-hands.png",
+                "sha256": "efe677084342a2e313cac2679c62ca108822936f56adb0a4f11c6a149d4c3b0b",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-1",
+                "file": "candidate-phone-held-result-1.png",
+                "sha256": "ece48d3cbb90ab065db18da9d2d3d103017678b86291b77a26387d6202f6e0e4",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "split-settled",
+                "file": "candidate-phone-split-settled.png",
+                "sha256": "79491125c4fec637fd6e1891f141618b52cc736b84cead13d3c798f30bde8da3",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "eight-card-hand",
+                "file": "candidate-phone-eight-card-hand.png",
+                "sha256": "282f325ec033e069104b762ee3d9307235816a7c8cadaf4b1c772b9002e750cf",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-2",
+                "file": "candidate-phone-held-result-2.png",
+                "sha256": "8fbf2b9285a8db4150c7a86d65ddd4ca3eaa5b2e17b26be3b0468505671f81d2",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "four-split-first-hand",
+                "file": "candidate-phone-four-split-first-hand.png",
+                "sha256": "e8e9416b3e097482778267f42f5498dff523cc22dbb3c368fa985aaf1184c6e4",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "four-split-last-hand",
+                "file": "candidate-phone-four-split-last-hand.png",
+                "sha256": "61e4dda74bd889cf9d5d886afa14469e671f09c6bea9cfc175897d213c80f6c3",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-3",
+                "file": "candidate-phone-held-result-3.png",
+                "sha256": "b5982427ac7c09415e2c73b119b9de3b25a9b9c121ab3e3958faaa72ba3e0fb4",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "game-table-floor-occupied",
+                "file": "candidate-phone-game-table-floor-occupied.png",
+                "sha256": "ab982bad08c2d8c381b8603d7b3adb2add4bdb6213867212ebdbe68172f667f3",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "game-table-high-occupied",
+                "file": "candidate-phone-game-table-high-occupied.png",
+                "sha256": "2b2ead0c31777b673101b290ee37ca0dd2d8e8edf3dae079f18a5299464e02eb",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "game-table-custom-occupied",
+                "file": "candidate-phone-game-table-custom-occupied.png",
+                "sha256": "0f66a23b1d2e2ea9f24cbe08f2ad6ce7b1c47e11131d751d4d2d5c465ce0793f",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "large-bank-all-spots",
+                "file": "candidate-phone-large-bank-all-spots.png",
+                "sha256": "a9bd5b70b7f6d5912cad018e0371468f9b40ee64a13df2d0b25d351b8465d614",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "large-side-payouts",
+                "file": "candidate-phone-large-side-payouts.png",
+                "sha256": "c27220f1204cdf31947690fde21f525b6adeafd4413b61bdaaa7e90504ef5871",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "large-side-payouts-split",
+                "file": "candidate-phone-large-side-payouts-split.png",
+                "sha256": "923fc3991d9b6d45a855148a8f33adfbf58999fae10b4528dc802f4c551ed8ae",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-4",
+                "file": "candidate-phone-held-result-4.png",
+                "sha256": "b523b06ae3ba61ae4f304062db302ad5d35862184fb218272cba73b4e497066d",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "five-players-betting",
+                "file": "candidate-phone-five-players-betting.png",
+                "sha256": "551cb106c8f0e22963f12e48dc876f765b612b32fbf298babe6290dcad84ba6f",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "five-players-active",
+                "file": "candidate-phone-five-players-active.png",
+                "sha256": "3cd94922d3fbbf590d8a6ebe2009d22aeddaa5fe77c4d6c8dfe20eefa4165a92",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "five-players-long-hand",
+                "file": "candidate-phone-five-players-long-hand.png",
+                "sha256": "d8b6a33538f1311461b862f30a6120e62f120b5a3f2e6430668120472cf2d981",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-5",
+                "file": "candidate-phone-held-result-5.png",
+                "sha256": "24cd13d16d475e70d0b432a0c9ce5e46b917a419a43362c3313c24f47309f79d",
+                "width": 780,
+                "height": 1688,
+                "capture_kind": "unmodified full page, all game UI included"
+              }
+            ],
+            "harness_sha256": "524f45776f66661953b9e97f7c65f7fd6f36ab03a3c83c1210c31015195ca152",
+            "elapsed_seconds": 121.561,
+            "source_commit": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+            "source_sha256": {
+              "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+              "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+              "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+              "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+              "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "source_unchanged": true,
+            "page_errors": [],
+            "console": [],
+            "failed_local_responses": [],
+            "geometry_violations": []
+          },
+          {
+            "file": "image-settle-probe-phone.json",
+            "sha256": "f05602bc323964615d8334b636bf634f50ed40244bc0499c01d92833e05f9075",
+            "status": "passed",
+            "mode": "diagnostic only; hidden lazy images promoted to eager",
+            "scenario": "image-settle-probe",
+            "profile": "phone",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "mobile": true,
+              "dpr": 2
+            },
+            "checks_passed": 5,
+            "images": [],
+            "harness_sha256": "524f45776f66661953b9e97f7c65f7fd6f36ab03a3c83c1210c31015195ca152",
+            "elapsed_seconds": 3.035,
+            "source_commit": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+            "source_sha256": {
+              "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+              "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+              "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+              "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+              "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "source_unchanged": true,
+            "page_errors": [],
+            "console": [],
+            "failed_local_responses": [],
+            "geometry_violations": [],
+            "diagnostic_only": true,
+            "causal_observation": {
+              "pending_status": "pending",
+              "pending_elapsed_ms": 2015,
+              "pending_hidden_lazy_images": 22,
+              "pending_srcs": [
+                "img/badge.webp"
+              ],
+              "same_original_promise": true,
+              "resolved_status": "fulfilled",
+              "resolved_elapsed_ms": 2070,
+              "all_decoded": true
+            }
+          }
+        ]
+      },
+      {
+        "id": 16950411321,
+        "name": "table-2d-image-settle-desktop",
+        "archive_sha256": "c897474376d453d4e8e6b7fbe4a2e9a08225eed45eb425023574c9eac26b054b",
+        "archive_bytes": 113304047,
+        "reports": [
+          {
+            "file": "candidate-desktop.json",
+            "sha256": "1dd29e0f1a9df1ff21c7d7ae2a4741fb3bc4d436e14513e946a7ae86f74176dc",
+            "status": "passed",
+            "mode": "candidate acceptance",
+            "scenario": "all",
+            "profile": "desktop",
+            "viewport": {
+              "width": 1440,
+              "height": 900,
+              "mobile": false,
+              "dpr": 1
+            },
+            "checks_passed": 169,
+            "images": [
+              {
+                "name": "home",
+                "file": "candidate-desktop-home.png",
+                "sha256": "2dc72a0e0c5a5cb99b4f6b359866a6cfd453ba238fc38923e52433502bda678e",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "training",
+                "file": "candidate-desktop-training.png",
+                "sha256": "59b9949ae6e86e80d1a1201f0b2686ac7cadc1b31aea7444dd379ad77dde2326",
+                "width": 1440,
+                "height": 1186,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "classic-betting",
+                "file": "candidate-desktop-classic-betting.png",
+                "sha256": "8813bb93c19bd251a1b06d23e14041f277337a1b97550cb8b753e9c5b2c97c34",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "royal-betting",
+                "file": "candidate-desktop-royal-betting.png",
+                "sha256": "1a65ac40d482af6fe0c7b889164a97db5bf5ea893421299761e5c39ec810afab",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "noir-betting",
+                "file": "candidate-desktop-noir-betting.png",
+                "sha256": "9487933511566ce4622c74694a6ad88c059bff1037f45a2ac24b6fd8cd81af91",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "aurora-betting",
+                "file": "candidate-desktop-aurora-betting.png",
+                "sha256": "bde7c8c68d30c2bc5716bfd8fd057eac782f4a4c3dcec8c5607dfec4c6d996bd",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "emerald-betting",
+                "file": "candidate-desktop-emerald-betting.png",
+                "sha256": "c0c2f3e83ce174389e623118b70db7a430b936d6dee374460eb8e77b5798a6fd",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "winter-betting",
+                "file": "candidate-desktop-winter-betting.png",
+                "sha256": "deb81fdb7707eecec2290023f4ea8c7baadcfa6cea0ff624ba1043d47814805d",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ember-betting",
+                "file": "candidate-desktop-ember-betting.png",
+                "sha256": "9bfa53dab5765b4c22eb7c086f08cdef96b95463c2e1f4f34252e7cfb769304b",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ocean-betting",
+                "file": "candidate-desktop-ocean-betting.png",
+                "sha256": "db109e080fd529eb1cb44118f8e17d45834935993e0a7fa2a72ece388af34ad2",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "private-betting",
+                "file": "candidate-desktop-private-betting.png",
+                "sha256": "32c63b8f89f65dbeeef4aab4d20732e6e48a676b96d40f3aaae5062c360fbbe4",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "marble-betting",
+                "file": "candidate-desktop-marble-betting.png",
+                "sha256": "1d041553f175c7347a38d0ce3112c476e4965c30a4fb1fbf90e0b66293a6e56b",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "eclipse-betting",
+                "file": "candidate-desktop-eclipse-betting.png",
+                "sha256": "a6a5e886695f6c0b15bbfd9715f569eaa7aa9167f6a64fb77da4b8eb93893055",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "christmas-betting",
+                "file": "candidate-desktop-christmas-betting.png",
+                "sha256": "ff3af6379b5a893fe0bd722c14f34412bd060669058aebf0c5c9e10c7cd152f3",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "native-first-hand-badge",
+                "file": "candidate-desktop-native-first-hand-badge.png",
+                "sha256": "82bb441d8de2c482d4b496ca48fc13353baa05a44943c66468809dac89444b3c",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "classic-active",
+                "file": "candidate-desktop-classic-active.png",
+                "sha256": "5132b63550159b87784e3590ac524bfd4544293354b2a35c0c27e17c36add754",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "royal-active",
+                "file": "candidate-desktop-royal-active.png",
+                "sha256": "c82ad3775ef438e17c592558be707b7ead946c895e1b30c8297476a8010c6234",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "noir-active",
+                "file": "candidate-desktop-noir-active.png",
+                "sha256": "cab680fcf6df080489f851c8cd366b3dad030eb3067a061523a7ee98150111dd",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "aurora-active",
+                "file": "candidate-desktop-aurora-active.png",
+                "sha256": "c0034a1ed4618e34e455fb07efe74b64200f3420fdd3fca77ae0e60a72b3ec36",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "emerald-active",
+                "file": "candidate-desktop-emerald-active.png",
+                "sha256": "e2595f349703c3f0d8f6aa6fe65c158b315f1813112cd28c0a4ab75ed70d5d6a",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "winter-active",
+                "file": "candidate-desktop-winter-active.png",
+                "sha256": "d62066bef94555ce455d505eb9d4b7df6b7464dc72ebf92c4fd731ea7ac38333",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ember-active",
+                "file": "candidate-desktop-ember-active.png",
+                "sha256": "a63180fd4ec3577ee72c70a5e9a83a8951f9abc9f97cb1cb86b627c6831ad645",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "ocean-active",
+                "file": "candidate-desktop-ocean-active.png",
+                "sha256": "21053ffbfc61abbe42b10836da847b6e9c0609962a043351ef8142e4f0dae7dd",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "private-active",
+                "file": "candidate-desktop-private-active.png",
+                "sha256": "26f4a59bb4c426b675960706c0a778abc9452030ec83c2059f1f320e3107a03c",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "marble-active",
+                "file": "candidate-desktop-marble-active.png",
+                "sha256": "a2f2caaed43c712fe2af1c400ce623a0fe9b271f0d34567e0a873c02689198f5",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "eclipse-active",
+                "file": "candidate-desktop-eclipse-active.png",
+                "sha256": "fb30971780c7a9503d0de87b1bc3fc49e097a6457f50d0b6b36fdb9efcc0de70",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "christmas-active",
+                "file": "candidate-desktop-christmas-active.png",
+                "sha256": "6be7d2fb1daa7537e957bf18527f2eecbddc19fcf1ace1172faefb1b7106a560",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "split-first-hand",
+                "file": "candidate-desktop-split-first-hand.png",
+                "sha256": "51541879a5e4dc218cabaf83e561fdcf086d7a67eb7aa1d7e9166cf49ec7e81b",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "split-both-hands",
+                "file": "candidate-desktop-split-both-hands.png",
+                "sha256": "b1ad0bf5782933afc935d29f7a002fc4afe31b618b84c6e5a944c96245362f35",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-1",
+                "file": "candidate-desktop-held-result-1.png",
+                "sha256": "848d81d911896a47d8485443ab84e8da644a72e1865a87e886be763a1aa6e2c5",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "split-settled",
+                "file": "candidate-desktop-split-settled.png",
+                "sha256": "ce378094cc55586dadee59acaeb7eb5044ac1baee5e869b1f1141527329ec4e1",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "eight-card-hand",
+                "file": "candidate-desktop-eight-card-hand.png",
+                "sha256": "29f5b3ec2a5298d8a5651731bd3aa9f41128bbae2c1ec06ddb9892f92af7d549",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-2",
+                "file": "candidate-desktop-held-result-2.png",
+                "sha256": "63fb90c3fecf492a1b3faa926b220d1cf32417a56e2f8cc8009d01ce7bb7a89c",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "four-split-first-hand",
+                "file": "candidate-desktop-four-split-first-hand.png",
+                "sha256": "0fc68c5e2361460fbc9a715afd3c156f87c4ce79b987f20e90999bf78bffddd7",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "four-split-last-hand",
+                "file": "candidate-desktop-four-split-last-hand.png",
+                "sha256": "66d7ba02fbb661ec4c93dd758661883b80132644403f185e106365a0e568b447",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-3",
+                "file": "candidate-desktop-held-result-3.png",
+                "sha256": "58329f35cb8710cfc77673d9b942890ef7aa13191738e9cec6d990327bd2e2e5",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "game-table-floor-occupied",
+                "file": "candidate-desktop-game-table-floor-occupied.png",
+                "sha256": "99398326eef4a5b2927d635a2182ce25e507ace302809551cde8fa17915fd8af",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "game-table-high-occupied",
+                "file": "candidate-desktop-game-table-high-occupied.png",
+                "sha256": "eabafd61c0d158d3cd258603097d0ac63ee68091ef7eeb1ec58d7f5eb00e2f8f",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "game-table-custom-occupied",
+                "file": "candidate-desktop-game-table-custom-occupied.png",
+                "sha256": "fe1037b5e27a2feeaa06f28d81180099bf722049221bab568b74eba4e030ab19",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "large-bank-all-spots",
+                "file": "candidate-desktop-large-bank-all-spots.png",
+                "sha256": "b5681dbb05e8a6370f328e4e7081c9c899acb55569db1523f9a82d38f15fa7e7",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "large-side-payouts",
+                "file": "candidate-desktop-large-side-payouts.png",
+                "sha256": "75a04ab9f5a6db604b58a4d8957cb7db7a696a453f515c588916b9416fac8f69",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "large-side-payouts-split",
+                "file": "candidate-desktop-large-side-payouts-split.png",
+                "sha256": "395c5983774bd99bdb753b17544f8e4735b294842d99a733734675670a794ea0",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-4",
+                "file": "candidate-desktop-held-result-4.png",
+                "sha256": "fdd4c100f06debf60b5cf0075b022991b84b6c8e68efd8c14a50c5ac592efa4f",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "five-players-betting",
+                "file": "candidate-desktop-five-players-betting.png",
+                "sha256": "5351a43fecebff524037d396f1225ae6b02eadd7ffd604ad9277b914fa77d7f0",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "five-players-active",
+                "file": "candidate-desktop-five-players-active.png",
+                "sha256": "deae5c5a0443619a34b15dd89251c78c130f3216ec1d5785ed310d7bfcc301a1",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "five-players-long-hand",
+                "file": "candidate-desktop-five-players-long-hand.png",
+                "sha256": "3da6094b7535ef59f93bf66acacdd2fb8b5b3839280f832d11587f91f5ba79e0",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              },
+              {
+                "name": "held-result-5",
+                "file": "candidate-desktop-held-result-5.png",
+                "sha256": "ea9b5a97b2edcf7805e39d99a2fb5311a91a54ad9bdc6e319f7c4b0512d26b3f",
+                "width": 1440,
+                "height": 900,
+                "capture_kind": "unmodified full page, all game UI included"
+              }
+            ],
+            "harness_sha256": "524f45776f66661953b9e97f7c65f7fd6f36ab03a3c83c1210c31015195ca152",
+            "elapsed_seconds": 98.128,
+            "source_commit": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+            "source_sha256": {
+              "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+              "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+              "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+              "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+              "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "source_unchanged": true,
+            "page_errors": [],
+            "console": [],
+            "failed_local_responses": [],
+            "geometry_violations": []
+          },
+          {
+            "file": "chips-classic/report.json",
+            "sha256": "bc6617f1dd934b8328435a9ef53deb219c9118eccebb7b860caac719e9a10811",
+            "status": "passed",
+            "mode": "candidate acceptance",
+            "scenario": "all",
+            "profile": "desktop",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "mobile": false,
+              "dpr": 1
+            },
+            "checks_passed": 529,
+            "images": [
+              {
+                "name": "photo-maker",
+                "file": "chips-classic/photo-maker.png",
+                "sha256": "5875854027ce5b4a8e6a87ee71b9a7df3ff7ec042c22237d442bdfab35b9be26",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified full page with actual table and UI"
+              },
+              {
+                "name": "photo-table",
+                "file": "chips-classic/photo-table.png",
+                "sha256": "c6b1067e6d5351fa0d29641935d72f31a747ca688313bc777eb4f67da498034c",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "ceramic-maker",
+                "file": "chips-classic/ceramic-maker.png",
+                "sha256": "4cf3e3aab51b0a21ca6893d0168f1c3dcb6f3142aeb58a28322a002015df5ef7",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "ceramic-table",
+                "file": "chips-classic/ceramic-table.png",
+                "sha256": "04b54fac5ea0b47994dc825b364963e190ec1b5ab60d473cb17bdc54b406b8ee",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "gilded-maker",
+                "file": "chips-classic/gilded-maker.png",
+                "sha256": "c068da6fb7ecafd6dcb97eb97678c00647a553262fe77d277bc1343bbf896578",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "gilded-table",
+                "file": "chips-classic/gilded-table.png",
+                "sha256": "f539131e9e71fb46de9f928bb60022dd7770b9439ec6197d615a20e8d7512552",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "neon-maker",
+                "file": "chips-classic/neon-maker.png",
+                "sha256": "350887165a840b577510faeca612fc9d76767051822dba81313e80bab344aee3",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "neon-table",
+                "file": "chips-classic/neon-table.png",
+                "sha256": "5bfcaf5248c5274790144a29003cd973a31c26d2d5ae22e49485a1301693cf5d",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "obsidian-maker",
+                "file": "chips-classic/obsidian-maker.png",
+                "sha256": "d3c6fed92cda1c82f6d25afb527998710ba9a6e49bb918f6ec1bdf80796eb4cd",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "obsidian-table",
+                "file": "chips-classic/obsidian-table.png",
+                "sha256": "a9784994a64d254e5a5e21482dd952fc57916de9973f09b795c83d8fccb4b030",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "custom-classic-maker",
+                "file": "chips-classic/custom-classic-maker.png",
+                "sha256": "f5022721d101e6418f17a40f810e3c111756feff7f2e3c51b29fb59b5a23bead",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "custom-wide-maker",
+                "file": "chips-classic/custom-wide-maker.png",
+                "sha256": "03a41d862d3ab60c514a8f9424861744d8f21b729a0bf169a649af35b209270e",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "custom-fine-maker",
+                "file": "chips-classic/custom-fine-maker.png",
+                "sha256": "73938a28e4ce03123ebaed075d63b42f9ed6f7319de3d1bf7b12b32d271156ab",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "custom-solid-maker",
+                "file": "chips-classic/custom-solid-maker.png",
+                "sha256": "347f347535ff731639952a65e114cf67f3e251657987f9ba6cf015e9016eff23",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "custom-restored-table",
+                "file": "chips-classic/custom-restored-table.png",
+                "sha256": "0eb8e1ff4805f4fc42d0b143bf96d05b04758e75f5d452e1183fb711edb59d48",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "drag-refund",
+                "file": "chips-classic/drag-refund.png",
+                "sha256": "8e1ae525b6f4d7c0260abc6e80e74077f54c3c34994acb3bd7c34b5c2f707cfd",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "active-wager",
+                "file": "chips-classic/active-wager.png",
+                "sha256": "8fe68037ae070de70f1c1de1b1b7339728d2f5d016284fb4353181abaf939189",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "split-wagers",
+                "file": "chips-classic/split-wagers.png",
+                "sha256": "7cd19d8a4fa9153dc78ca7fec66bffd1898f6d32ed6b975bc6944d88299e5298",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "double-wagers",
+                "file": "chips-classic/double-wagers.png",
+                "sha256": "2a2c80b844deac2c5abccdf63213770d24c91cb7049d42f19622d538eadc1bb4",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "split-double-payout",
+                "file": "chips-classic/split-double-payout.png",
+                "sha256": "3ffeffef135dd57507e273a849efbb362c308ee42a73d54d244ab81ce9be5c9b",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "opening-side-payouts",
+                "file": "chips-classic/opening-side-payouts.png",
+                "sha256": "e876a39f7c2c0c6a4b3ccc100e5bf98fa6d184259b19c643003870c7d47dcac7",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "all-side-settled",
+                "file": "chips-classic/all-side-settled.png",
+                "sha256": "bd27ec32e75706ee776d8293ca7cb15f059b64e7b6828563993da819e917e731",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              },
+              {
+                "name": "opponent-bankroll-stacks",
+                "file": "chips-classic/opponent-bankroll-stacks.png",
+                "sha256": "2b0bc82f24adc3fc4cfca3d2b7fbc96f1416fe50a2bbdc8a65158f38d5bb8532",
+                "width": 1366,
+                "height": 768,
+                "capture_kind": "Unmodified visible viewport with actual table and UI (Chromium CDP)"
+              }
+            ],
+            "harness_sha256": "6262b1a74599ce31a9a714efea8e49981d98776e76e52d33aced1e3127bdc4d7",
+            "elapsed_seconds": 304.793,
+            "source_commit": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+            "source_sha256": {
+              "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+              "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+              "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+              "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+              "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "source_unchanged": true,
+            "page_errors": [],
+            "console": [],
+            "failed_local_responses": [],
+            "geometry_violations": [],
+            "failed_requests": [],
+            "capture_fallbacks": [
+              {
+                "file": "photo-table.png",
+                "reason": "Page.screenshot: Timeout 20000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+                "method": "Chromium Page.captureScreenshot of the unchanged viewport"
+              }
+            ],
+            "cancel_input": "Synthetic touch pointercancel; refund uses real mouse input",
+            "specimen": {
+              "file": "artwork-specimen.png",
+              "sha256": "82c0eea5666777acd7beee66a83ea874e4597a6c5e15a9675ff53ddd79dcafee",
+              "kind": "Runtime art specimen; separate from live table images",
+              "cells": [
+                {
+                  "style": "photo",
+                  "value": 1,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "ba9f6ec1bb48300b86fc40586cc1bbd4e8267581b4bf5f0002b4ef36d8614661"
+                },
+                {
+                  "style": "photo",
+                  "value": 5,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "8e73ffcff8949860a5d447504ec5b1a6ca5125d3dded5aa8f427f4ecb8e6a5a9"
+                },
+                {
+                  "style": "photo",
+                  "value": 25,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "3c4cc1b847b65a7f5d73c269c552ee4f2187555cacb6f00962d546048bac02ba"
+                },
+                {
+                  "style": "photo",
+                  "value": 100,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "67a631a4c5a06516d21a2202e1dee3f2006f286ef2c3474ebee76c001e03e5c0"
+                },
+                {
+                  "style": "photo",
+                  "value": 500,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "a88f9490931ca93b1b704408c0eb34f60b73c8d20b37e24b0c9135c35c13b890"
+                },
+                {
+                  "style": "photo",
+                  "value": 1000,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "9a47687f9b2f1b1789361271bdd9469c28cd9aa8fa56bdad260d95aee8368522"
+                },
+                {
+                  "style": "ceramic",
+                  "value": 1,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "a84eceed4ba6b463b9d17f1e8b8dc18aa0b37102d81d9fc087fe143911a9d715"
+                },
+                {
+                  "style": "ceramic",
+                  "value": 5,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "09069fbf8b81bef8ba509c7693c50598d56d473d41418e036c27834b6b8b1083"
+                },
+                {
+                  "style": "ceramic",
+                  "value": 25,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "0767c4ec880f5cba494a771cd6c90599553357a4c50c70744da91b5ecca101f8"
+                },
+                {
+                  "style": "ceramic",
+                  "value": 100,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "687fac6ae912514d12b722a69fe7f808d19d0694da7b7a3ce01842b678b70475"
+                },
+                {
+                  "style": "ceramic",
+                  "value": 500,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "cba1f0933c670473e83c7240c334018543ad1fad1c66afd26e31ff2367b8e9da"
+                },
+                {
+                  "style": "ceramic",
+                  "value": 1000,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "20817b87f5a041efb5a01afdb298142bd2c4ad47e8f2379c575abbcfddd890ea"
+                },
+                {
+                  "style": "gilded",
+                  "value": 1,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "2d9f13cc8a4172b8adb910fbfdb5cffdefa311600fd17a0415d3a89859629586"
+                },
+                {
+                  "style": "gilded",
+                  "value": 5,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "d479f10775d83caf5c8210793fed9710c4d45823e119991683c043e1bc50548c"
+                },
+                {
+                  "style": "gilded",
+                  "value": 25,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "f7593c50e64bc1b50a78858a30cd97da3af769799d7af17ff5d6edddc7c73a84"
+                },
+                {
+                  "style": "gilded",
+                  "value": 100,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "f5f273d35428bc18cad615dc1ede13747a262846695f065995b0c56f3357b3c8"
+                },
+                {
+                  "style": "gilded",
+                  "value": 500,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "86ed0ea7d4d965942293d957cd2ddfd8aeea48bd9268f6c27df48db400460ea3"
+                },
+                {
+                  "style": "gilded",
+                  "value": 1000,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "4c6bbc3362780829b71ee47536cb4f87ce8532688d6a22d24c3a188d629cf275"
+                },
+                {
+                  "style": "neon",
+                  "value": 1,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "114eddab13d3dc37e742a82986239c375a3078f031763c6ef6b811a09c19e370"
+                },
+                {
+                  "style": "neon",
+                  "value": 5,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "5765f2b300eca96709ddd6d2c30ad4bf5770f26392e415021b59c658099690b3"
+                },
+                {
+                  "style": "neon",
+                  "value": 25,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "3e5252993331f669f439daf38414a6da0a9cdb9372fe6da5b3eceae23ebe7e1b"
+                },
+                {
+                  "style": "neon",
+                  "value": 100,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "73de5012be2049001cdb562669d2e6a644ec3a28b01344d4d2553ad8823c3253"
+                },
+                {
+                  "style": "neon",
+                  "value": 500,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "0c4c2403c13030dbf235382555ff83fda0a2415062e5bc3b2506065ab63c003a"
+                },
+                {
+                  "style": "neon",
+                  "value": 1000,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "f2ccd5b75242ded4092c7cef9e2685964dbe149a6c6067281d87388a59956046"
+                },
+                {
+                  "style": "obsidian",
+                  "value": 1,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "a6e871a68ec2ab1205a7fc6813198b32af3c5c2ffd1f760fd7f43ee71df60231"
+                },
+                {
+                  "style": "obsidian",
+                  "value": 5,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "85a60e3f85cdafc666c4516d0b2cc6988b8804dc6f40d57dc8f08fb03e936e45"
+                },
+                {
+                  "style": "obsidian",
+                  "value": 25,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "af6bded59bee96cb31820d1ad6eccf1a85ee45085bce41613417486ac0f58281"
+                },
+                {
+                  "style": "obsidian",
+                  "value": 100,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "143fb655fd47eabe42a553cb4068a43f638465f68b18aac41248745584b4e64b"
+                },
+                {
+                  "style": "obsidian",
+                  "value": 500,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "211822342ede61339ecf2d544446cc22f8d2a640299be411292f8ac50b36072c"
+                },
+                {
+                  "style": "obsidian",
+                  "value": 1000,
+                  "width": 512,
+                  "height": 512,
+                  "sha256": "54c20bb5bdb9b3a093a94bebe9f96dc1f21f47610d26137730f6b53ab3495cf1"
+                }
+              ]
+            }
+          },
+          {
+            "file": "image-settle-probe-desktop.json",
+            "sha256": "b6a8f1a55eabb5c994cce8c5db4b2db7ba2d14653a6b747ad9dc6c724d2cdbf8",
+            "status": "passed",
+            "mode": "diagnostic only; hidden lazy images promoted to eager",
+            "scenario": "image-settle-probe",
+            "profile": "desktop",
+            "viewport": {
+              "width": 1440,
+              "height": 900,
+              "mobile": false,
+              "dpr": 1
+            },
+            "checks_passed": 5,
+            "images": [],
+            "harness_sha256": "524f45776f66661953b9e97f7c65f7fd6f36ab03a3c83c1210c31015195ca152",
+            "elapsed_seconds": 3.145,
+            "source_commit": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+            "source_sha256": {
+              "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+              "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+              "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+              "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+              "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+              "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+              "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+              "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+              "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+              "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+              "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+              "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+              "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+              "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+              "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+              "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+              "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+              "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+              "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+              "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+              "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+              "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+              "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+              "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+            },
+            "source_unchanged": true,
+            "page_errors": [],
+            "console": [],
+            "failed_local_responses": [],
+            "geometry_violations": [],
+            "diagnostic_only": true,
+            "causal_observation": {
+              "pending_status": "pending",
+              "pending_elapsed_ms": 2011,
+              "pending_hidden_lazy_images": 22,
+              "pending_srcs": [
+                "img/badge.webp"
+              ],
+              "same_original_promise": true,
+              "resolved_status": "fulfilled",
+              "resolved_elapsed_ms": 2066,
+              "all_decoded": true
+            }
+          }
+        ]
+      }
+    ],
+    "acceptance_scopes": {
+      "phone_original_2d": {
+        "checks": 174,
+        "original_pngs": 49
+      },
+      "desktop_original_2d": {
+        "checks": 169,
+        "original_pngs": 47
+      },
+      "desktop_classic_chips": {
+        "checks": 529,
+        "original_pngs": 23,
+        "styles": [
+          "photo",
+          "ceramic",
+          "gilded",
+          "neon",
+          "obsidian"
+        ]
+      }
+    },
+    "diagnostic_scopes": {
+      "phone": 5,
+      "desktop": 5
+    },
+    "boundary": "The two probes establish the hidden lazy badge decode dependency in their Chromium contexts. They do not prove every earlier timeout had that cause and do not explain the separate 3D capture deadlines. Normal acceptance uses separate fresh contexts and does not promote hidden images.",
+    "visual_review": {
+      "scope": "Limited regression sampling; this does not replace or expand the complete changed Journey UI review.",
+      "phone_accepted": [
+        "candidate-phone-classic-active.png",
+        "candidate-phone-four-split-last-hand.png",
+        "candidate-phone-eight-card-hand.png",
+        "candidate-phone-five-players-long-hand.png"
+      ],
+      "desktop_accepted": [
+        "candidate-desktop-home.png",
+        "candidate-desktop-five-players-long-hand.png",
+        "chips-classic/custom-wide-maker.png"
+      ],
+      "reviewer": "UI contributor",
+      "all_archived_originals_individually_reviewed": false
+    },
+    "independent_audit": {
+      "status": "passed",
+      "reports": 5,
+      "source_hash_entries": 125,
+      "all_37_runtime_files_match": true,
+      "all_119_original_image_hashes_and_zip_bytes_match": true,
+      "phone_geometry_records_recomputed": 49,
+      "desktop_and_chip_geometry_records_recomputed": 60,
+      "geometry_violations": 0,
+      "chip_accounting_recomputed": {
+        "initial": 10000,
+        "split_double_receipt_net": 100,
+        "bank_after_first_settlement": 10100,
+        "second_receipt_net": 1110,
+        "final_bank": 11210,
+        "unique_history_receipts": 2
+      },
+      "limits": [
+        "Broader reports do not newly serialize Journey state; focused integration/3D evidence covers that separately.",
+        "One chip capture attempt timed out and transparently switched methods: one full-page original plus 22 unchanged CDP viewport originals.",
+        "Pointer cancellation is synthetic input; the refund uses real mouse input.",
+        "No physical-device or additional 3D acceptance claim."
+      ]
+    }
   }
 }

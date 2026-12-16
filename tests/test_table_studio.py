@@ -230,7 +230,7 @@ class TableStudioTests(unittest.TestCase):
             visible = page.locator('.studio-section:visible')
             expect(visible).to_have_count(1)
             expect(visible).to_have_attribute('id', section_id)
-            expect(visible.locator('h3')).to_be_in_viewport()
+            expect(visible.locator(':scope > h3')).to_be_in_viewport()
             expect(page.locator('#studioDone')).to_be_in_viewport()
             if section_id == 'studioWorlds':
                 images = page.locator('#studioWorlds .world-art').evaluate_all("""els => Promise.all(els.map(el => {
