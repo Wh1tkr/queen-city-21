@@ -52,8 +52,11 @@ class TableChatTests(unittest.TestCase):
             host.locator('#chatLines button').first.click()
             for page in pages:
                 expect(page.locator('#chatLog div')).to_have_count(2)
-                expect(page.locator('#chatPops div').last).to_contain_text('shuffle manager')
+                expect(page.locator('#chatPops div').last).to_contain_text('tiny crown')
             tablet.locator('#chatToggle').tap()
+            for category in ['Congrats', 'Roast', 'Ouch', 'Chaos']:
+                tablet.locator('#chatMood button', has_text=category).tap()
+                self.assertGreaterEqual(tablet.locator('#chatLines button').count(), 8)
             tablet.locator('#chatText').fill('Nice hand!')
             tablet.locator('#chatSend').tap()
             for page in pages:
@@ -88,9 +91,25 @@ class TableChatTests(unittest.TestCase):
             page.locator('#m-play [data-close]').tap()
             page.wait_for_function("window.QC21Scene?.ready && document.documentElement.classList.contains('scene3d')")
             expect(page.locator('#tableScene canvas')).to_be_visible()
+            for width, height in [(390,844),(1280,800)]:
+                page.set_viewport_size(dict(width=width,height=height))
+                page.wait_for_timeout(350)
+                span = 'QC21Scene.project(3,0,0).x-QC21Scene.project(-3,0,0).x'
+                page.evaluate('QC21Scene.resetView()')
+                home = page.evaluate(span)
+                page.evaluate('QC21Scene.zoomBy(10)')
+                self.assertLess(page.evaluate(span), home * (.33 if width == 390 else .6))
+                page.wait_for_timeout(400)
+                if os.getenv('QC21_CAPTURE'):
+                    page.screenshot(path=f'/tmp/latest{width}.jpg')
+                page.evaluate('QC21Scene.resetView()')
+                self.assertAlmostEqual(page.evaluate(span), home)
+            page.set_viewport_size(dict(width=390,height=844))
             page.locator('#chatToggle').tap()
             page.locator('#chatLines button').first.tap()
-            expect(page.locator('#chatPops')).to_contain_text('shuffle manager')
+            expect(page.locator('#chatPops')).to_contain_text('tiny crown')
+            if os.getenv('QC21_CAPTURE'):
+                page.screenshot(path='/tmp/pop.jpg')
             page.locator('#tableCodeButton').tap()
             expect(page.locator('#m-play')).to_be_visible()
             browser.close()
