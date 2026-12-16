@@ -1194,3 +1194,9 @@ Justin asked to publish (04:14Z). PR 46 CI on 50f1f30: WebKit `test_live_camera_
 
 ## 2026-12-16T04:25:00Z — CAMERA-004 published (Claude)
 On Justin's publish request, PR 46 merged at dcaaf3612a5aba19c74a8cf269d44f5c4605644b (head fc5bb2d). gh-pages a5797a8 changes only index.html, table-scene.js, PROJECT_STATUS.md and docs/WORK_LOG.md over 0ad0b89. Pages run 49717094357 succeeded. Released table-scene.js equals main byte-for-byte; index.html build 390eb7850695. Live HTTP bytes not checked from the cloud (github.io blocked). Broader PR CI was still running at merge; early red jobs are listed in the previous entry. Next: Justin's on-device check; rerun runner-failed jobs once.
+
+## 2026-12-16T12:39:58Z — TABLE-001 themed 3D tables (Codex)
+
+Reviewed Claude's CAMERA-004 changes on main ad3ebee and matching published renderer a5797a8 before editing. No open PR at claim. Branch `codex/world-tables` adds a reusable printed felt layer, instanced cushion inlays, title treatments and wager rim patterns. Each world has a distinct design even with identical custom colors. No new assets, wagers, camera changes or save migration. Build 9d4bba0dc51a.
+
+Passed Node regression tests (42), syntax, repeat stamp, and a local drawing check with identical palettes and trim changes. Chromium SwiftShader at 390×844 captured Station, Grove, Ocean, Citadel and Lodge before the last emblem spacing adjustment. The combined run navigated away during Casino after the stamp changed. The isolated Casino phone rerun and desktop Citadel passed on the final build. Tablet Grove was checked before that adjustment. Final Station phone check passed after adjustment, including a real dealt hand with all cards, main and six wallet anchors in view. In the close view the empty outer side wagers crop and the wallet sits behind the action area. Physical iPhone, WebKit and full CI pending. No public deployment.

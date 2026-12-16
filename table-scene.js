@@ -318,9 +318,7 @@
     // Fine stitched seams on the cushion, actual three-dimensional segments.
     const seamPoints=[]; for(let i=0;i<210;i++){const a=i/210*Math.PI*2;for(const b of [a,a+.013])seamPoints.push(new THREE.Vector3(Math.sin(b)*8.27,.511,Math.cos(b)*6.37-.5));}
     const seam=keep(new THREE.BufferGeometry().setFromPoints(seamPoints));stitchLines=new THREE.LineSegments(seam,keep(new THREE.LineBasicMaterial({color:'#a98c5c',transparent:true,opacity:.48})));table.add(stitchLines);
-    // Subtle curved limit line pressed into the baize; never an interactive target.
-    const arc=[];for(let i=0;i<=80;i++){const a=-1.04+i/80*2.08;arc.push(new THREE.Vector3(Math.sin(a)*6.5,.064,Math.cos(a)*4.6-2.25));}
-    table.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(arc)),keep(new THREE.LineBasicMaterial({color:'#cfb779',transparent:true,opacity:.26}))));
+    makeInlays();
     makeEquipment();
     hemisphere=new THREE.HemisphereLight('#c4dbe3','#12201d',1.02);scene.add(hemisphere);
     key=new THREE.DirectionalLight('#ffdfbe',2.7);key.position.set(-6,10,1);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.camera.near=1;key.shadow.camera.far=32;key.shadow.normalBias=.035;key.shadow.bias=-.0002;key.shadow.radius=3;scene.add(key);
@@ -534,7 +532,7 @@
     const trim=cleanColor(state.look?.trim,'#ecd28e');
     const compactAmount=worldIndex===0||button.dataset.k==='main';
     const insetCaption=compactAmount&&width<=height*1.12&&!document.documentElement.classList.contains('land')&&['ll','tri'].includes(button.dataset.k);
-    const key=[button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
+    const key=[worldIndex,button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
     if(key===item.key)return;
     item.key=key;
     x.clearRect(0,0,384,448);
@@ -551,6 +549,9 @@
       const accent=hot?'#fff':selected?'#ffe28b':trim;
       circle(156,selected?'#49330680':'#04161757');
       circle(156,'#0005',13);circle(156,accent,selected||hot?10:5);
+      x.save();
+      x.setLineDash([[8,7],[66,16,9,16],[3,14],[24,10],[43,8,6,8],[9,7,3,7]][worldIndex]||[]);
+      circle(170,accent,4);x.restore();
       if(selected||hot)circle(139,accent,3);
       const label={ll:'Lucky Lucky',main:'Main',bu:'Buster',tri:'TriLux'}[button.dataset.k];
       const text=(s,y,size,w,color,center=192)=>{
@@ -1075,6 +1076,172 @@
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
   let globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,panorama;
+  // A single dye layer below the logo and wager planes. Units match the
+  // physical table, including the half-unit offset of the oval's centre.
+  let dye,railInlays;
+  function makeInlays(){
+    dye=texture(canvas(2048,1536)[0]);
+    const print=mesh(new THREE.PlaneGeometry(16,12),keep(new THREE.MeshBasicMaterial({
+      map:dye,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1
+    })),table);
+    print.rotation.x=-Math.PI/2;
+    print.position.set(0,.056,-.5);
+    print.renderOrder=-1;
+    // Low-profile metalwork set into the crest of the cushion.
+    railInlays=new THREE.InstancedMesh(keep(new THREE.OctahedronGeometry(1)),edgeMat,120);
+    table.add(railInlays);
+  }
+  function dressTable(world,trim,light){
+    const c=dye.image,x=c.getContext('2d'),tau=Math.PI*2;
+    const key=[world,trim,light].join('/');
+    if(dye.userData.finish===key)return;
+    dye.userData.finish=key;
+    x.clearRect(0,0,c.width,c.height);
+    x.save();x.translate(1024,768);x.scale(128,128);
+    x.lineJoin=x.lineCap='round';
+    x.strokeStyle=x.fillStyle=trim;
+    const line=(points,w=.022)=>{
+      x.lineWidth=w;x.beginPath();x.moveTo(...points[0]);
+      for(const p of points.slice(1))x.lineTo(...p);
+      x.stroke();
+    };
+    const ring=(a,b,w=.018)=>{
+      x.beginPath();x.ellipse(0,0,a,b,0,0,tau);x.lineWidth=w;x.stroke();
+    };
+    const dot=(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,tau);x.fill()};
+    function motif(){
+      switch(world){
+        case 'casino': // stepped Deco fan
+          for(let j=-3;j<=3;j++){
+            x.save();x.rotate(j*.31);
+            const h=.5-.055*Math.abs(j);
+            line([[0,.22],[-.056,-h+.08],[0,-h],[.056,-h+.08],[0,.22]],.025);
+            x.restore();
+          }
+          line([[-.34,.22],[0,.37],[.34,.22]],.04);break;
+        case 'orbital': // ringed planet with a satellite
+          ring(.29,.29,.035);x.rotate(-.44);ring(.55,.105,.026);
+          dot(.42,-.24,.05);dot(-.35,.27,.025);break;
+        case 'grove': // alternating lanceolate leaves
+          line([[-.49,.16],[.49,-.16]],.026);
+          for(let j=-2;j<=2;j++){
+            x.save();x.translate(j*.16,-j*.053);x.scale(1,j%2?1:-1);
+            x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-.1,-.21,.12,-.35);
+            x.quadraticCurveTo(.2,-.12,0,0);x.fill();x.restore();
+          }
+          break;
+        case 'abyss': // scallop shell and pearl
+          for(let j=-3;j<=3;j++){
+            x.save();x.translate(0,.29);x.rotate(j*.3);
+            const h=.7-j*j*.024;
+            x.beginPath();x.moveTo(0,-.09);x.quadraticCurveTo(-.18,-h-.16,0,-h);
+            x.quadraticCurveTo(.18,-h-.16,0,-.09);x.lineWidth=.024;x.stroke();x.restore();
+          }
+          dot(0,.32,.072);break;
+        case 'volcanic': // split obsidian crystal
+          line([[0,-.52],[.31,-.09],[0,.47],[-.31,-.09],[0,-.52]],.044);
+          line([[.02,-.36],[-.11,.02],[.08,-.05],[-.025,.32]],.062);
+          for(const s of [-1,1])line([[s*.32,-.33],[s*.49,-.1],[s*.26,.29]],.032);
+          break;
+        case 'christmas':
+          for(let j=0;j<6;j++){
+            x.rotate(tau/6);line([[0,0],[0,-.48]],.044);
+            line([[-.13,-.36],[0,-.23],[.13,-.36]],.04);
+          }
+      }
+    }
+    const count={casino:40,orbital:24,grove:48,abyss:36,volcanic:32,christmas:40}[world];
+    const pose=new THREE.Object3D();
+    let n=0;
+    x.globalAlpha=.39;ring(7.54,5.65,.03);ring(6.87,5.04);
+    x.strokeStyle=light;ring(6.96,5.12,.024);x.strokeStyle=trim;
+    for(let i=0;i<count;i++){
+      const a=tau*i/count,s=Math.sin(a),b=Math.cos(a);
+      x.save();x.translate(7.24*s,5.38*b);x.rotate(Math.atan2(-5.38*s,7.24*b));
+      x.scale(.59,.59);
+      if(world==='orbital'&&i%3){
+        for(let j=-5;j<=5;j++)line([[j*.19,-.24],[j*.19,j%5?-.06:.23]],.046);
+      }else motif();
+      x.restore();
+      const angle=Math.atan2(6.36*s,8.26*b);
+      pose.rotation.y=angle;
+      const bars=world==='orbital'||world==='volcanic';
+      for(const j of bars?[-1,0,1]:[0]){
+        pose.position.set(8.26*s+j*.115*Math.cos(angle),.51,6.36*b-.5-j*.115*Math.sin(angle));
+        pose.scale.set(bars?.045:world==='grove'?.245:.143,.024,j?.079:.145);
+        pose.updateMatrix();railInlays.setMatrixAt(n++,pose.matrix);
+      }
+    }
+    railInlays.count=n;railInlays.instanceMatrix.needsUpdate=true;railInlays.computeBoundingSphere();
+    // The wings stay visible on a portrait phone. Keep the card lanes
+    // quieter than the border and leave the wager captions untouched.
+    for(const side of [-1,1]){
+      x.save();x.translate(0,.31);x.scale(side*.82,1);
+      x.strokeStyle=x.fillStyle=light;
+      x.globalAlpha=.24;
+      switch(world){
+        case 'casino':
+          for(let j=0;j<4;j++){
+            const d=j*.17;
+            line([[2.36+d,-.54],[2.88+d,-1.06],[4.02+d,-1.06],[4.5+d,-.58],
+                  [4.5+d,.58],[4.02+d,1.06],[2.88+d,1.06],[2.36+d,.54]],j===0?.042:.017);
+          }
+          break;
+        case 'orbital': {
+          const stars=rng(44);
+          for(let i=0;i<68;i++)dot(2.47+stars()*3.6,stars()*4.3-2.15,.01+stars()**5*.046);
+          x.translate(3.26,0);x.rotate(-.48);
+          ring(2.66,.94);ring(2.92,1.07);dot(1.92,-.65,.085);
+          break;
+        }
+        case 'grove':
+          for(const dir of [-1,1]){
+            x.save();x.scale(1,dir);
+            x.beginPath();x.moveTo(2.24,.5);x.bezierCurveTo(3.5,2.5,4.7,-.02,6.26,.3);
+            x.lineWidth=.034;x.stroke();
+            for(let j=0;j<4;j++){
+              x.save();x.translate(3.04+j*.8,1.22-j*.24);x.rotate(-.3-j*.14);
+              x.scale(.84,.84);motif();x.restore();
+            }
+            x.restore();
+          }
+          break;
+        case 'abyss':
+          for(const dir of [-1,1])for(let i=0;i<5;i++){
+            x.beginPath();x.moveTo(1.48,dir*(1.18+i*.12));
+            x.bezierCurveTo(3.32,dir*(.13+i*.18),4.27,dir*(2.15-i*.1),6.38,dir*(.46+i*.16));
+            x.lineWidth=.026;x.stroke();
+          }
+          break;
+        case 'volcanic':
+          for(const dir of [-1,1]){
+            line([[1.86,dir*1.85],[2.95,dir*.94],[3.65,dir*1.15],[4.34,dir*.22],
+                  [5.32,dir*.69],[6.46,dir*.22]],.065);
+            line([[2.95,dir*.94],[3.91,dir*2.03],[3.78,dir*1.58],[5.99,dir*2.4]]);
+            line([[4.34,dir*.22],[4.64,dir*1.5],[5.32,dir*.69],[5.99,dir*2.4]]);
+          }
+          break;
+        case 'christmas':
+          for(const dir of [-1,1]){
+            for(let j=0;j<3;j++){
+              const y=dir*(.98+j*.23);
+              line([[1.95,y],[5.86,y]],j===1?.092:.021);
+            }
+            for(let j=0;j<8;j++){
+              const u=2+j*.5;
+              line([[u,dir*.98],[u+.25,dir*1.44],[u+.5,dir*.98]],.04);
+            }
+          }
+      }
+      x.restore();
+    }
+    // Larger paired ornaments frame the house name in the seated view.
+    for(const side of [-1,1]){
+      x.save();x.translate(side*2.43,.31);x.scale(side*.80,.80);
+      x.globalAlpha=.78;motif();x.restore();
+    }
+    x.restore();dye.needsUpdate=true;
+  }
   function makeWorld(){
     // One equirectangular image around the camera. Face its centre toward
     // the dealer (-Z), with increasing longitude to the player's right.
@@ -2503,13 +2670,21 @@
     const nextWorld=Math.max(0,worlds.indexOf(L.world));
     if(worldIndex!==nextWorld){buildWorld(nextWorld);shadowDirty=true}
     else if(lookChanged)worldLighting(nextWorld);
-    if(lookChanged)finishEquipment(L);
+    if(lookChanged){
+      finishEquipment(L);
+      dressTable(worlds[nextWorld],cleanColor(L.trim,'#ecd28e'),cleanColor(L.lightColor,'#efcd90'));
+    }
     const stamp=brand.material.map,ctx=stamp.image.getContext('2d');
-    if(stamp.userData.name!==state.name||!stamp.userData.painted){
-      ctx.clearRect(0,0,1024,256);ctx.fillStyle='#f8d79b';ctx.textAlign='center';ctx.font='bold 96px Georgia,serif';
-      ctx.fillText(String(state.name||'Queen City 21').toUpperCase(),512,137,980);
-      ctx.font='bold 26px system-ui';ctx.fillText('♦      B L A C K J A C K      ♦',512,209);
-      stamp.needsUpdate=true;stamp.userData.name=state.name;stamp.userData.painted=true;
+    const titleKey=[state.name,nextWorld,L.trim].join('|');
+    if(stamp.userData.titleKey!==titleKey){
+      ctx.clearRect(0,0,1024,256);
+      ctx.fillStyle=cleanColor(L.trim,'#f8d79b');ctx.textAlign='center';
+      ctx.font=['bold 96px Georgia','bold 98px monospace','italic bold 104px Georgia',
+        'bold 88px Arial','900 103px Georgia','italic bold 101px Georgia'][nextWorld];
+      ctx.fillText(String(state.name||'Queen City 21').toUpperCase(),512,137,910);
+      ctx.font='bold 34px system-ui';
+      ctx.fillText('B L A C K J A C K',512,209);
+      stamp.needsUpdate=true;stamp.userData.titleKey=titleKey;
     }
     const full=Math.max(1,Number(state.shoeTotal)||416);
     if(Number.isFinite(state.shoeRemaining)){const f=Math.max(0,Math.min(1,state.shoeRemaining/full));shoePile.scale.y=Math.max(.002,.755*f);shoePile.position.y=.32+.185*f;shoeLip.rotation.x=-Math.PI/2+Math.asin(.405*f);shoeLip.position.set(0,.39+.33*f,.32);shoePile.visible=shoeLip.visible=f>0;shadowDirty=true;}
