@@ -1,17 +1,19 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T01:12:07Z (UTC)\
-**Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
-**Active feature:** JOURNEY-001 — accepted; publication pending\
-**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T01:12:07Z\
-**Active branch:** `codex/journey-001-player-progress` — [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42)\
+**Status snapshot:** 2026-12-16T01:18:54Z (UTC)\
+**Current public release:** JOURNEY-001 — build `a77ab52a1e08`, release `cf98e07f0eef4f2139328515bdf258bd45ab5cca`\
+**Active feature:** CHAT-001 — shared-table messages, index.html, build stamp, tests and handoff
+**Current owner:** ChatGPT on `codex/table-chat` from d534dfe, started 2026-12-16T01:20Z, updated 01:39Z, [PR 43](https://github.com/Wh1tkr/queen-city-21/pull/43)
+
+CHAT-001 build `280b897c903e` at `c3ac719c` passed both Chromium chat tests. Broader checks pending. Next review the remaining checks before merge and release. Public site unchanged.
+**Completed branch:** `codex/journey-001-player-progress` — [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42), merged\
 **Accepted runtime:** `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`\
 **Validation head:** `fa201df42f49625dbbc646b1857b2915a09a5665`; actual PR test checkout `282eb334931d2b41d401a38f3e77dc68c30101fc` has the identical tree\
 **Feature acceptance:** [JOURNEY_001_ACCEPTANCE.json](docs/JOURNEY_001_ACCEPTANCE.json)\
-**Current public receipt:** [DESKTOP_001_DEPLOYMENT.json](docs/DESKTOP_001_DEPLOYMENT.json)\
+**Current public receipt:** [JOURNEY_001_DEPLOYMENT.json](docs/JOURNEY_001_DEPLOYMENT.json)\
 **Next queued feature:** POLISH-001 — broader polish and operation; account development remains last
 
-## JOURNEY-001 accepted — publication pending
+## JOURNEY-001 complete — published and verified live
 
 Player Journey adds ten finite learning, play, exploration and design goals worth 1,200 points; four additional curated designs unlock at 100, 350, 700 and 1,200 points. Home/Menu expose Goals, Rewards and existing Badges. Earned designs open Casino Maker and preserve the selected world, table name, other view, rules and live game. Existing customization stays available. Progress is stored with the canonical game and finalized round IDs count once. Migration credits supported recorded facts without using the dealt-hand statistic or inventing missing history. Accounts remain deferred.
 
@@ -29,7 +31,11 @@ The two initial 3D screenshot timeouts remain recorded. The completed run used t
 
 Broader CI is not described as all green. The WebKit worlds shard completed 26 of 28 methods successfully. One test had an ambiguous descendant heading selector after Earned designs added a nested heading; it now selects the original direct `h3`, with the viewport assertion preserved. That one-line test correction passes compile/static checks but was not rerun in a browser. The other method's normal/rotated camera displacement failures exactly match the Dec 14 original log (`0.5394317601386334` versus `> 1`); renderer/styles/camera test are unchanged from before Journey. That existing unresolved threshold result is retained for POLISH-001, with no camera fix claimed. No new production regression was established by these failures.
 
-Source/archive/report/image identities, failed attempts, independent reviews and coverage limits are retained in the acceptance receipt. The final source commit adds only documentation and the direct-heading test selector after the validated head. Existing owner authorization covers merge and publication after final release-tree review. Next: merge PR 42, prepare the exact public overlay preserving unrelated files, verify Pages for that release, and compare public bytes/build before marking the feature live.
+Source/archive/report/image identities, failed attempts, independent reviews and coverage limits are retained in the acceptance receipt. Accepted source `be72abb45f1e5c524773d432242d01e4ac7f8f96` adds only documentation and the direct-heading test selector after the validated head. PR 42 merged at `c95dcf7f22c3bfc734cf2d3f38485df6e2631df1` with an identical tree.
+
+The authorized expected-head update published release `cf98e07f0eef4f2139328515bdf258bd45ab5cca`, tree `d384ae288d806465a71f3c512de407a00ee46930`, over `e983fe33343c565a04809c759ee34f3f58196c97`. Root and independent actual-GitHub audits verified all eight overlays against accepted source and merge: five existing files changed, three Journey files added, and the other 192 existing blobs preserved exactly. [Pages run 49691413081](https://github.com/Wh1tkr/queen-city-21/actions/runs/49691413081) succeeded at 2026-12-16T01:18:11Z. At 2026-12-16T01:18:21.603786+00:00, all 24 public URL checks returned HTTP 200 and exact release bytes; root/index include build `a77ab52a1e08`. No live-user game or preference changes were made.
+
+Publication is complete. [The deployment receipt](docs/JOURNEY_001_DEPLOYMENT.json) separates accepted source, merge, release, successful Pages and observed public bytes. Final completion notes live on main; production retains its dated acceptance checkpoint without a receipt-only redeployment. JOURNEY-001 ownership is released. POLISH-001 is next queued; account development remains last. Refresh remote refs and open pull requests before the next claim.
 
 ## DESKTOP-001 complete — published and verified live
 
@@ -347,7 +353,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
 | 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Complete and published; PR #41 |
-| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | In progress; claimed by ChatGPT |
+| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Complete and published; PR #42 |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
 
@@ -379,7 +385,7 @@ The hosted-code and scoped reachability requests are completed DESKTOP-001 work.
 | Draft | Local branch/checkpoint | Evidence limit |
 | --- | --- | --- |
 | Three native 3D backgrounds | `codex/desktop-world-clarity`, `d16a08c` | Syntax/geometry checks completed; full visual and performance approval incomplete |
-| Player Journey | `codex/return-play-rewards`, `5666595` | Model and responsive-modal checks completed; full integration and account synchronization incomplete |
+| Player Journey | `codex/return-play-rewards`, `5666595` | Superseded by completed JOURNEY-001 / PR #42; do not merge this old draft. Cross-device synchronization remains ACCOUNT-001 scope |
 | Claude full-screen Customize | `claude/project-thread-s7y1aq`, `6cb4de0` (on GitHub) | Superseded by Casino Maker and predates 3D; do not merge. Its extras (four-colour suits, confetti toggles, bet-stack neatness, lighting sliders) could be rebuilt in Casino Maker later |
 
 These are local-only references from the earlier session, not public releases. Do not merge them into SAVE-001. If a draft is unavailable, use the requirements and repository history rather than assuming its code exists remotely.
