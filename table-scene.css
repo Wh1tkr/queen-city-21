@@ -671,3 +671,79 @@ html.cinematic.scene3d.scene-explore #app #roundResult{top:calc(var(--it) + 91px
   #m-look #studioWorlds>p{display:none}
   #m-look #studioWorlds h3{margin-bottom:8px!important}
 }
+
+/* Shared 3D seats. The existing live hand is also the seat display, so a
+   split, settlement or reconnect never needs a second copy of game state. */
+html.cinematic.scene3d #app #table .oside:not(:empty){
+ position:absolute;inset:0 auto auto 0;margin:0;width:var(--seat-width,80px);
+ display:flex;flex-direction:column;align-items:stretch;gap:5px;
+ translate:var(--qc-x,0px) var(--qc-y,0px);visibility:var(--qc-vis,hidden);
+ pointer-events:none;font-variant-numeric:tabular-nums
+}
+html.cinematic.scene3d #app #table .oside .opp{
+ box-sizing:border-box;width:100%;max-width:none;max-height:var(--seat-height,110px);
+ gap:3px;margin:0;padding:4px 3px;border-radius:10px;
+ background:linear-gradient(155deg,#10211ff2,#07100ff5);
+ box-shadow:0 2px 7px #0005;border:1px solid #dcc39450;
+ overflow:auto;scrollbar-width:thin;touch-action:pan-y;overscroll-behavior:contain
+}
+html.cinematic.scene3d #app #table .opp.turn{border-color:#ffe099;box-shadow:0 0 0 1px #ffda85}
+html.cinematic.scene3d #app #table .opp .otag{
+ display:grid;grid-template-columns:14px minmax(0,1fr);gap:1px 3px;width:100%;background:none;
+ border:0;padding:0;font-size:11px;line-height:14px
+}
+html.cinematic.scene3d #app #table .opp .otag i{width:14px;height:14px;font-size:9px}
+html.cinematic.scene3d #app #table .opp .otag b{display:block;white-space:nowrap;text-align:left}
+html.cinematic.scene3d #app #table .opp .ob{grid-column:1/-1;overflow-wrap:anywhere;white-space:normal}
+html.cinematic.scene3d #app #table .opp :is(.bank-stack,.bets,.in,.onote:empty,.amt:empty,.res:empty,.tot:not(.v),.cards:empty){display:none}
+html.cinematic.scene3d #app #table .opp .ohands{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+html.cinematic.scene3d #app #table .opp .seat{padding:0;gap:2px;min-width:0}
+html.cinematic.scene3d #app #table .opp .seat+.seat{padding-top:3px;border-top:1px solid #ffffff36}
+html.cinematic.scene3d #app #table .opp .hand{display:flex;align-items:center;flex-direction:column;gap:2px;margin:0;max-width:100%;height:auto}
+html.cinematic.scene3d #app #table .opp .cards{
+ display:flex;justify-content:center;gap:2px;flex-wrap:wrap;max-width:100%;width:auto;height:auto;filter:none
+}
+html.cinematic.scene3d #app #table .opp .card{
+ position:static;transform:none!important;flex:none;width:17px;height:26px;
+ border-radius:3px;box-shadow:0 1px 2px #0007;background:#fffaf0;color:#141a22;
+ font:800 12px/13px Arial,sans-serif;text-align:center;letter-spacing:-.4px
+}
+html.cinematic.scene3d #app #table .opp .card:is([data-suit="♥"],[data-suit="♦"]){color:#ad1432}
+html.cinematic.scene3d #app #table .opp .card::before{content:attr(data-rank);display:block}
+html.cinematic.scene3d #app #table .opp .card::after{content:attr(data-suit);display:block}
+html.cinematic.scene3d #app #table .opp .card.down{background:#68402c;border:1px solid ivory}
+html.cinematic.scene3d #app #table .opp :is(.tot.v,.res:not(:empty),.amt,.onote){
+ position:static;transform:none;translate:none;opacity:1;visibility:visible;
+ margin:0;min-height:0;max-width:100%;padding:0 2px;white-space:normal;overflow-wrap:anywhere;
+ font:650 10.5px/13px system-ui;text-align:center;letter-spacing:0
+}
+html.cinematic.scene3d #app #table .opp .amt{color:#f3d392}
+html.cinematic.scene3d #app #table .opp .hand:has(.res:not(:empty)) .tot{display:none}
+html.cinematic.scene3d #app #table .opp:has(.seat:nth-child(2)){pointer-events:auto}
+html.cinematic.scene3d #app #table .oside:has(.opp:nth-child(2)) .opp{gap:1px;padding-block:2px}
+html.cinematic.scene3d #app #table .oside:has(.opp:nth-child(2)) .card{height:22px;font-size:11px;line-height:11px}
+html.cinematic.scene3d #app #table .oside:has(.opp:nth-child(2)) .opp .hand{gap:1px}
+html.cinematic.scene3d #app #tableNav :is(#bMenu,#chatToggle,#tableCodeButton,#tableGlance){
+ border-radius:13px;border:1px solid #e2cc955e;background:linear-gradient(155deg,#142420ed,#070d0dee);height:44px
+}
+html.cinematic.scene3d #app #tableNav #tableCodeButton:not([hidden]){min-width:72px;padding-inline:6px}
+html.cinematic.scene3d #app #table :is(#discTxt,#shoeTxt){font-size:10px;color:#ede7d8;background:#06110e88}
+html.cinematic.scene3d:not(.land) #app footer .rail-tools{gap:clamp(5px,2.6vw,16px)}
+html.cinematic.scene3d:not(.land) #app footer .rail-tools button{text-decoration:none;font-size:11px}
+html.cinematic.scene3d.narrow #app #acts .btn{font-size:clamp(12px,3.55vw,15px);min-height:54px}
+html.cinematic.scene3d #app #table .opp{pointer-events:auto}
+html.cinematic.scene3d #app #table .opp>*{flex-shrink:0}
+html.cinematic.scene3d #app #table .opp .seat .bets{display:block;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);visibility:hidden}
+html.cinematic.scene3d #app #table .opp .seat{position:relative}
+html.cinematic.scene3d #app #table .opp .otag b{overflow:hidden;text-overflow:ellipsis}
+html.cinematic.scene3d #app #table .opp .amt::before{content:"Bet "}
+html.cinematic.scene3d #app footer #bSit span{display:none}
+html.cinematic.scene3d #app #table .opp .cards:has(.card:nth-child(4)) .card{width:13px;font-size:10px}
+html.cinematic.scene3d #app #table .opp .seat:has(.res:not(:empty)) .amt{display:none}
+html.cinematic.scene3d #app #table .opp .seat.on{background:#c6a46328}
+@media(max-height:680px), (orientation:landscape){
+ html.cinematic.scene3d #app #table .oside .opp{gap:1px;padding-block:2px}
+ html.cinematic.scene3d #app #table .opp .hand{gap:0}
+ html.cinematic.scene3d #app #table .opp .otag{line-height:12px}
+ html.cinematic.scene3d #app #table .opp .card{height:22px;font-size:11px;line-height:11px}
+}

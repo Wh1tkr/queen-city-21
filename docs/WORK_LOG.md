@@ -1152,3 +1152,6 @@ PR 43, codex/table-chat, runtime c3ac719c6d0d4e007ea62fa386406d34e0a0c941, build
 
 ### 2026-12-16T01:42:55Z — CHAT-001 released
 User authorized publishing. Merged codex/table-chat at b01fc56f via PR 43 into main (6aa18079). Published gh-pages fe10a1ea4c04e0d1093ad36fc001ba2e4e5f6f2d with index.html and the two handoff documents. Pages run 49694935615 succeeded. Public root and index.html matched build 280b897c903e with SHA-256 8b7831a7f5912ab446db4c0d06730b0c5e3ed33426330c6b05c10b08b83193fd. Chromium chat checks passed in job 153075186608. Full regression results and physical iPhone play remain unverified. Next review broader checks during POLISH-001.
+
+### 2026-12-16T02:18:15Z — POLISH-001 shared seating
+ChatGPT claimed codex/shared-3d-seating at 02:12:13 UTC from main eeae69b95cfb2c964c34729ed4f2fd98458549d0. Replaced detached guest labels and tiny stakes with complete side panels using the live hand, adjusted table framing, chip contrast, captions, action spacing and menu invitation access. Preserved compact hosted code, totals preference and 2D view. Build 0ec14eed044c stamped after reproducing original 280b897c903e. Syntax, test compilation and whitespace checked. Local Chromium binary unavailable. Check new hosted WebGL fixture and other PR checks next. No production change.

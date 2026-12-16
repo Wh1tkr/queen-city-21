@@ -94,3 +94,71 @@ class TableChatTests(unittest.TestCase):
             page.locator('#tableCodeButton').tap()
             expect(page.locator('#m-play')).to_be_visible()
             browser.close()
+
+    @unittest.skipUnless(os.getenv('QC21_CHROMIUM'), 'Requires Chromium WebGL')
+    def test_shared_seat_layout(self):
+        """Exercise the actual host UI and renderer with a reproducible guest settlement."""
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.environ['QC21_CHROMIUM'],
+                                         args=['--use-gl=angle', '--use-angle=swiftshader',
+                                               '--enable-unsafe-swiftshader'])
+            ctx = browser.new_context(viewport=dict(width=390, height=844), is_mobile=True,
+                                      has_touch=True, service_workers='block', reduced_motion='reduce')
+            ctx.route('**/*', relay_room())
+            ctx.add_init_script(BLOCK_PEER)
+            page = ctx.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.set_default_timeout(60000)
+            page.goto('https://table.test')
+            wait_for_game(page)
+            page.locator('#hFriends').tap()
+            page.locator('#mpTab [data-tab="host"]').tap()
+            page.locator('#bHost').tap()
+            page.wait_for_function('__bj.NET.host')
+            page.locator('#m-play [data-close]').tap()
+            page.wait_for_function("window.QC21Scene?.ready && document.documentElement.classList.contains('scene3d')")
+            for width, height, guests in [(390,844,1), (320,568,4), (844,390,4), (768,1024,2), (1366,768,4)]:
+                page.set_viewport_size(dict(width=width,height=height))
+                page.evaluate("""count=>{
+                  __bj.P.set.bots=count;__bj.seatBots();
+                  document.querySelectorAll('.opp .seat+.seat').forEach(el=>el.remove());
+                  const opp=document.querySelector('.opp');
+                  opp.querySelector('b').textContent='Alexandria Longname';
+                  opp.querySelector('.onote').textContent='Side bet $55';
+                  opp.querySelector('.cards').innerHTML=['J','4','8'].map(rank=>
+                    '<div class="card" data-rank="'+rank+'" data-suit="♥"></div>').join('');
+                  opp.querySelector('.res').textContent='Bust';
+                  if(count===2){
+                    const seat=opp.querySelector('.seat');
+                    seat.parentNode.append(seat.cloneNode(true));
+                  }
+                  QC21Scene.redraw();
+                }""",guests)
+                page.wait_for_function("""n=>document.querySelectorAll('.opp').length===n&&
+                  [...document.querySelectorAll('.opp')].every(el=>getComputedStyle(el).visibility==='visible')""",arg=guests)
+                page.wait_for_function("document.querySelector('#tableScene').dataset.scene==='ready'")
+                page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+                issues=page.evaluate("""()=>{
+                  const rect=el=>el.getBoundingClientRect(),all=s=>[...document.querySelectorAll(s)];
+                  const intersect=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+                  const failures=[],seats=all('.opp').map(rect),scene=rect(document.querySelector('#tableScene'));
+                  seats.forEach((r,i)=>{
+                    if(!r.width||!r.height||r.left<0||r.right>innerWidth+1||r.top<0||r.bottom>innerHeight+1)
+                      failures.push(['outside',r.toJSON()]);
+                    if(seats.slice(i+1).some(other=>intersect(r,other)))failures.push('overlapping seats');
+                    for(const el of all('#seats .bets button,#rack .chip')){
+                      const p=QC21Scene.anchor(el);if(!p)continue;
+                      const x=scene.x+p.x*scene.width/100,y=scene.y+p.y*scene.height/100;
+                      if(x>r.x&&x<r.right&&y>r.y&&y<r.bottom)failures.push('covered bet');
+                    }
+                  });
+                  const first=document.querySelector('.opp'),card=rect(first.querySelector('.card'));
+                  if(!card.width||intersect(card,rect(first.querySelector('.res'))))failures.push('covered card');
+                  if(rect(first.querySelector('.onote')).bottom>rect(first).bottom+1)failures.push('detached side bet');
+                  return failures;
+                }""")
+                self.assertFalse(issues,(width,height,issues))
+                print('WebGL seats',width,height,guests,'passed',flush=True)
+            self.assertFalse(errors)
+            browser.close()
