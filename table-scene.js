@@ -623,10 +623,12 @@
     // Keep every denomination selector in place throughout a hand, including
     // empty stacks the dealer can exchange for when betting reopens.
     const buttons=[...document.querySelectorAll('#rack [data-v]')];
-    const gap=Math.min(1.08,width/height*1.53);
+    // During a hand the inert wallet draws in as the camera nears the cards,
+    // so all six denominations stay in view at roughly their betting size.
+    const gap=Math.min(1.08,width/height*1.53),tuck=walletTuck(framed);
     buttons.forEach((button,i)=>{
       const x=(i-(buttons.length-1)/2)*gap;
-      place(button,x,4.68-.045*x*x,.45*gap,true);
+      place(button,x*tuck,4.68-.045*x*x-walletDraw(framed),.45*gap*tuck,true);
     });
     for(const [b,item] of controls)if(!live.has(b))removeControl(b,item);
   }
@@ -783,6 +785,7 @@
     if(state.preview||state.visible===false){clearModels();clearHud();controls.forEach((item,b)=>removeControl(b,item));return false}
     const {layout,spots}=tableLayout();
     syncControls(spots);
+    keepInView(layout,spots);
     const active=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,now=performance.now();let moving=false;
     const progress=(el,kind)=>{
       if(reduced||!el)return null;
@@ -868,6 +871,67 @@
     return moving;
   }
   let exploring=false,yaw=0,lookTilt=0,distance=15,homeDistance=15,slideX=0,slideZ=0,gesture,inputHost;
+  // Hand focus: once cards are dealt, the seated view eases closer to the
+  // dealer and player cards so their indexes stay readable. Betting keeps
+  // the full room view. Look, move and zoom apply on top of the framing,
+  // so they never jump, and Reset returns to the framing for the phase.
+  // The closest framing is reduced until every card row and occupied
+  // wager stays on screen, so narrow phones never lose a side bet.
+  let focus=0,focusFrom=0,focusStart=0,focusFit=1,framed=0,fitKey='',keepPoints=[];
+  const walletTuck=f=>1-.42*f,walletDraw=f=>.4*f,walletLow=.97;
+  const focusMs=520,FOCUS={near:.42,pitch:.15,z:-.2};
+  function keepInView(layout,spots){
+    const points=[];
+    for(const h of layout.values()){
+      const half=h.size*(1+h.step*Math.max(0,h.count-1)+h.extra)/2,deep=h.size*.75;
+      points.push([h.center-half,h.z-deep],[h.center+half,h.z-deep],[h.center-half,h.z+deep],[h.center+half,h.z+deep]);
+    }
+    // Side-bet results ("Lucky Lucky Lost") run wider than the circle.
+    for(const [el,b] of spots)if(el.classList.contains('spot')||el.classList.contains('has')){
+      const reach=b.ring*(el.classList.contains('sb')?1.3:.6);
+      points.push([b.x-reach,b.z],[b.x+reach,b.z],[b.x,b.z+b.ring*1.5]);
+    }
+    // Every wallet denomination stays on screen during play (CHIP-003). The
+    // inert chips may sit low, near the action bar, but never leave view.
+    const rack=document.querySelectorAll('#rack [data-v]').length,gap=Math.min(1.08,width/height*1.53);
+    for(let i=0;i<rack;i++){const x=(i-(rack-1)/2)*gap;points.push([x,4.68-.045*x*x,1],[x,4.68-.045*x*x+.45*gap,1])}
+    const key=width+'x'+height+':'+worldIndex+':'+points.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(';');
+    if(key===fitKey)return;
+    fitKey=key;keepPoints=points;
+    focusFit=fitFocus();
+    view();
+  }
+  function fitFocus(){
+    if(!keepPoints.length||!width||!height)return 1;
+    const land=document.documentElement.classList.contains('land');
+    const top=height*(land?.14:width>height*1.12?.08:.12),bottom=height*(land?.96:.86),edge=2;
+    // A point already past a margin in the room view may stay where it
+    // was, but the closer framing never pushes it further out.
+    const at=f=>{place(f,0,0,0,0,homeDistance);const tuck=walletTuck(f);
+      return keepPoints.map(([x,z,w])=>projectPoint(new THREE.Vector3(w?x*tuck:x,.03,w?z-walletDraw(f):z)))};
+    const base=at(0);
+    const fits=f=>at(f).every((p,i)=>{const b=base[i],low=keepPoints[i][2]?height*walletLow:bottom;
+      return p.x>=Math.min(edge,b.x)-.5&&p.x<=Math.max(width-edge,b.x)+.5&&p.y>=Math.min(top,b.y)-.5&&p.y<=Math.max(low,b.y)+.5});
+    let lo=0,hi=1;
+    if(fits(1))lo=1;
+    else for(let i=0;i<7;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid}
+    return lo;
+  }
+  let handFocusOn=true;
+  function focusGoal(){
+    return handFocusOn&&phase!=='betting'&&phase!=='bet'&&!state.preview?1:0;
+  }
+  function stepFocus(now){
+    const goal=focusGoal();
+    if(focus===goal){focusStart=0;return false}
+    const still=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if(!focusStart){focusStart=now;focusFrom=focus}
+    const t=still?1:Math.min(1,(now-focusStart)/focusMs);
+    const eased=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    focus=t>=1?goal:focusFrom+(goal-focusFrom)*eased;
+    if(t>=1)focusStart=0;
+    view();return true;
+  }
   // Keep the eye below the room ceiling. Beyond the safe orbit, widen
   // the lens to continue the same apparent change in table size.
   const orbitLimit=22;
@@ -876,25 +940,36 @@
   const pointers=new Map();
   function view(){
     if(!mounted||state.preview||!width||!height)return;
+    const wide=width>height*1.12,land=document.documentElement.classList.contains('land');
+    const home=wide&&!land&&!(worldIndex===0&&wide&&!land)?16.8:15;
+    if(distance===homeDistance)distance=home;
+    homeDistance=home;
+    distance=Math.min(distance,zoomLimit());
+    const eased=focus*focus*(3-2*focus);
+    if(framed!==eased*focusFit){framed=eased*focusFit;shadowDirty=true}
+    ({slideX,slideZ,lookTilt}=place(framed,yaw,lookTilt,slideX,slideZ,distance));
+    requestPaint();
+  }
+  // Positions the camera for a framing and returns the clamped look and
+  // slide values. The live view keeps them; the focus fit only probes.
+  function place(f,yaw,lookTilt,slideX,slideZ,distance){
     const wide=width>height*1.12;
     const land=document.documentElement.classList.contains('land');
     const casinoWide=worldIndex===0&&wide&&!land;
     const casinoPortrait=worldIndex===0&&!wide&&!land;
     const shortWide=land&&width-184>=height*1.12;
-    const home=wide&&!land&&!casinoWide?16.8:15;
-    if(distance===homeDistance)distance=home;
-    homeDistance=home;
-    distance=Math.min(distance,zoomLimit());
-    const orbit=Math.min(distance,orbitLimit);
+    const seatOrbit=Math.min(distance,orbitLimit),orbit=seatOrbit*(1-f*FOCUS.near);
     const baseFov=shortWide?33:casinoWide?45:wide?39:45;
     camera.clearViewOffset();
-    camera.fov=distance<=orbitLimit?baseFov:Math.atan(Math.tan(baseFov*Math.PI/360)*distance/orbit)*360/Math.PI;
+    camera.fov=distance<=orbitLimit?baseFov:Math.atan(Math.tan(baseFov*Math.PI/360)*distance/seatOrbit)*360/Math.PI;
     camera.updateProjectionMatrix();
     camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:height>width*1.95?.046:.075),width,height);
-    const target=new THREE.Vector3(0,.025,0);
+    // Ease toward the cards: nearer orbit, steeper pitch, target between
+    // the dealer row (z -1.63) and the player row (z 1.26).
+    const target=new THREE.Vector3(0,.025,f*FOCUS.z);
     // Slide toward/over the felt at the existing eye height. Keep the
     // entire position inside the seated orbit and on its side of the table.
-    const seatedPitch=.62-(casinoWide?.17:casinoPortrait?.09:0);
+    const seatedPitch=.62-(casinoWide?.17:casinoPortrait?.09:0)+f*FOCUS.pitch;
     const radius=orbit*Math.cos(seatedPitch);
     slideX=Math.max(-3,Math.min(3,slideX));
     const inset=slideX?radius-Math.sqrt(radius*radius-slideX*slideX):0;
@@ -904,12 +979,13 @@
       camera.position.x+=Math.cos(yaw)*slideX-Math.sin(yaw)*slideZ;
       camera.position.z-=Math.sin(yaw)*slideX+Math.cos(yaw)*slideZ;
     }
-    const pitch=slideX||slideZ?Math.atan2(camera.position.y-target.y,Math.hypot(camera.position.x,camera.position.z)):seatedPitch;
+    const pitch=slideX||slideZ?Math.atan2(camera.position.y-target.y,Math.hypot(camera.position.x-target.x,camera.position.z-target.z)):seatedPitch;
     const limit=Math.PI/2-.025;
     lookTilt=Math.max(pitch-limit,Math.min(pitch+limit,lookTilt));
     camera.lookAt(target);
     if(lookTilt)camera.rotateX(lookTilt);
-    camera.updateMatrixWorld();requestPaint();
+    camera.updateMatrixWorld();
+    return {slideX,slideZ,lookTilt};
   }
   function zoomBy(factor){if(mounted&&!state.preview&&Number.isFinite(factor)&&factor>0){distance=clampZoom(distance*factor);view()}}
   function orbitBy(dx,dy){
@@ -2288,7 +2364,7 @@
   }
   function paint() {
     frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
-    try { presentWorld();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
+    try { if(stepFocus(performance.now()))requestPaint();presentWorld();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
       if(!rendered){rendered=true;requestPaint();host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.2.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
@@ -2385,6 +2461,7 @@
   function update(next={}) {
     const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};phase=next.phase||phase;
     if(!mounted||disposed)return;
+    if(focusGoal()!==focus)requestPaint();
     if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;shadowDirty=true;resize()}
     if(state.visible===false||state.preview){cancelGrab();pointers.clear();gesture=null;clearHud()}
     const L=state.look||{},keyString=JSON.stringify(L),lookChanged=keyString!==lastLook;
@@ -2508,7 +2585,11 @@
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},
     get ready(){return mounted&&rendered&&!disposed},get version(){return '2.2.0'},
-    get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}:null},
+    // Geometry checks for the seated look/move contracts can hold the
+    // betting framing; check_hand_focus.py covers the close framing.
+    get handFocus(){return handFocusOn},
+    set handFocus(value){handFocusOn=!!value;focusStart=0;requestPaint()},
+    get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,handFocus:focus,handFocusFit:focusFit}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},
     pick,
     anchor(name){if(!camera||!THREE)return null;

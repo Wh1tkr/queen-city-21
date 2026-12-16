@@ -1,16 +1,22 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T02:51:04Z (UTC)\
-**Publishing:** VIEW-CHAT build 909649e353c3 from PR 45. Verify public bytes next.
-
-**Last verified release:** POLISH-001 shared seating — build `1fd1ea343e51`, release `6b9dab6d42ac35a2fa9f919f7602955e2f69e678`\
-**Active feature:** VIEW-CHAT — wider zoom, new replies and bubbles\
-**Current owner:** Codex on feature/wider-view-chat, claimed 2026-12-16T02:42:12Z, updated 2026-12-16T02:47:05Z. Files: table-scene.js, index.html, camera and chat tests, status and work log.\
+**Status snapshot:** 2026-12-16T04:10:00Z (UTC)\
+**Current public release:** VIEW-CHAT build 909649e353c3, release 0ad0b891c543923f1a3ccf5d4a28090f9b05fe45\
+**Active feature:** CAMERA-004 — closer 3D framing during a hand (part of POLISH-001)\
+**Current owner:** Claude, branch `claude/project-thread-w93jds`, claimed 2026-12-16T03:40Z\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
+
+## CAMERA-004 — closer 3D framing during a hand (in review, not published)
+
+Owner Claude, branch `claude/project-thread-w93jds`, claimed 2026-12-16T03:40Z from main 0a11152. Intended files: table-scene.js, generated index.html stamp, scripts/check_hand_focus.py, two camera check scripts, tests/README.md, status and log. First item from the Dec 16 design review: 3D cards were too small while playing.
+
+Candidate build 390eb7850695. Betting keeps the exact room view. Once cards are dealt the seated camera eases closer to the cards (520 ms, instant with reduced motion) and returns for betting. The close framing is reduced until every card, the main wager, every occupied side bet and all six wallet denominations stay in view; the inert wallet row draws in during the hand. Look, move, zoom and Reset work on top of the hand framing. `QC21Scene.handFocus=false` holds the room view.
+
+Chromium SwiftShader results: player cards grow ×1.46 at 390×844, ×1.50 at 375×667, ×1.47 at 820×1180 and ×1.47 at 1440×900; ×1.07 in 844×390 landscape. With Lucky Lucky and TriLux staged on a phone there is no zoom, because those results already reach the screen edges. New check_hand_focus.py passed all six cases. check_desktop_layout.py passed phone and laptop. check_camera_look.py hand-tail now measures hand-time look/Reset from the hand framing; check_camera_move.py holds the room view for its seated-geometry contracts. Both reach their final console gate, which fails here on GPU ReadPixels driver warnings; unchanged main fails the same gate in this environment. WebKit and physical iPhone untested. At 04:14Z Justin asked to publish. CI follow-up: the WebKit live-camera test's final Reset oracle now uses the betting seat (see work log); other early red jobs were a runner browser-install 403, a hidden-badge image-readiness timeout and the known intermittent 2D first-hand badge capture.
 
 ## VIEW-CHAT — 2026-12-16T02:46:10Z
 
-Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Commit b5a60ca2 passed the final Chromium WebGL zoom, reset and chat rerun. Full rail visible at 390×844. PR 45 merged as 3b62eea1. Release verification pending.
+Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Commit b5a60ca2 passed the final Chromium WebGL zoom, reset and chat rerun. Full rail visible at 390×844. PR 45 merged as 3b62eea1. Pages run 49705094055 succeeded. Verified public site and renderer byte-for-byte. Next review broader CI and physical iPhone.
 
 ## POLISH-001 shared 3D layout
 
