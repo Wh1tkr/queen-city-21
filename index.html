@@ -1171,6 +1171,39 @@ html[data-chip-art] .studio-chip{background:var(--qc-face,var(--im)) center/cont
 html[data-chip-art] .maker-mini-chips i{background-image:var(--qc-face-1)}
 html[data-chip-art] .maker-mini-chips i:nth-child(2){background-image:var(--qc-face-25)}
 html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-face-100)}
+
+/* Shared table chat */
+#app #tableNav #chatToggle{grid-area:1/-2;justify-self:end;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #efcc8159;color:#ffe4aa;background:#141614ed;cursor:pointer}
+#app #tableNav #chatToggle svg{width:22px;height:22px;vertical-align:middle}
+html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
+@media(min-width:375px){
+ html.cinematic #app #tableNav[data-shared=true]{grid-template-columns:minmax(0,1fr) auto 44px 44px;column-gap:5px}
+}
+@media(max-width:374px){
+ html.cinematic #app #tableNav #chatToggle{position:absolute;top:50px;right:10px}
+}
+#chatPanel,#chatPops{position:fixed;right:calc(var(--ir) + 12px);width:min(348px,100vw - var(--il) - var(--ir) - 24px);font:14px/1.35 Inter,system-ui,sans-serif;color:#fff6df}
+#chatPops{top:calc(var(--it) + 76px);z-index:31;pointer-events:none;display:grid;justify-items:end;gap:5px}
+#chatPops:empty,#chatPanel:not([hidden]) + #chatPops{display:none}
+#chatPops div,#chatPanel{background:linear-gradient(145deg,#203230fa,#0d1415fa);border:1px solid #ebcd8966;border-radius:16px;box-shadow:0 6px 24px #0008}
+#chatPops div{padding:10px 14px;border-top-right-radius:4px}
+#chatPops div,#chatLog div{overflow-wrap:anywhere;white-space:normal;text-align:left}
+#chatPops b,#chatLog b,#chatPanel strong{color:#ffda91}
+#chatPanel:not([hidden]){z-index:18;display:flex;flex-direction:column;gap:8px;top:calc(var(--it) + 70px);max-height:calc(100dvh - var(--it) - var(--ib) - 84px);padding:12px}
+#chatPanel button,#chatPanel input{font:inherit;color:inherit;border:1px solid #ffdf9f40;border-radius:10px;background:#ffffff09;padding:9px;min-height:42px;cursor:pointer}
+#chatPanel button:hover{background:#ffffff19}
+#chatPanel strong{font-size:17px;display:flex;align-items:center;justify-content:space-between}
+#chatPanel #chatClose{width:42px;font-size:20px;padding:0}
+#chatLog,#chatLines{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0}
+#chatLog{max-height:130px}
+#chatLog div{padding:4px}
+#chatLog:empty:before{content:'Everyone at this table can read your messages.';color:#c6d4d2}
+#chatLines{max-height:176px}
+#chatLines button{display:block;width:100%;text-align:left;margin-bottom:4px}
+#chatPanel form{display:flex;gap:6px}
+#chatPanel input{flex:1;min-width:0;background:#070f10;font-size:16px;cursor:text;user-select:text;-webkit-user-select:text}
+#chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
+#chatError:empty{display:none}
 </style>
 <!-- Scene assets: 6b9d56609d1aa851 -->
 <link rel="stylesheet" href="table-scene.css?v=728d4a7726cbacb2">
@@ -1281,6 +1314,7 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
 <nav id="tableNav" aria-label="Table navigation"><button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
 <button id="tableGlance" type="button" aria-haspopup="dialog" aria-controls="m-glance"><span class="glanceBadge" aria-hidden="true"></span><span class="glanceCopy"><b></b><small></small></span><i aria-hidden="true"></i></button>
 <button id="tableCodeButton" type="button" aria-haspopup="dialog" aria-controls="m-play" hidden><span>Table</span><b></b></button>
+<button type="button" hidden id="chatToggle" aria-label="Table chat" title="Table chat" aria-controls="chatPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12q3 0 3 3v8q0 3-3 3h-7l-6 4v-4q-2 0-2-3V7q0-3 3-3Z"/><path d="M7 9h10M7 13h7"/></svg></button>
 <span id="tableInfo"><span id="tableLimits"></span><span id="dealerPolicy"></span></span></nav>
 </main>
 <div id="train" hidden>
@@ -1288,6 +1322,14 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
   <div class="tabs" id="tTabs"><button class="icon" data-tab="plan">Plan</button><button class="icon" data-tab="lessons">Lessons</button><button class="icon" data-tab="rules">Rules</button><button class="icon" data-tab="flash">Flashcards</button><button class="icon" data-tab="drill">Strategy</button><button class="icon" data-tab="chart">Chart</button><button class="icon" data-tab="count">Counting</button></div></div>
  <div class="troom" id="tBody"></div>
 </div>
+<aside id="chatPanel" aria-label="Table chat" hidden>
+ <strong>Table chat <button id="chatClose" aria-label="Close chat">×</button></strong>
+ <div id="chatLog" role="log"></div>
+ <form id="chatForm"><input id="chatText" placeholder="Say something…" aria-label="Message" maxlength="140" autocomplete="off" enterkeyhint="send"><button id="chatSend">Send</button></form>
+ <div id="chatError" role="status"></div>
+ <div id="chatLines" aria-label="Quick replies"></div>
+</aside>
+<div id="chatPops" aria-live="polite"></div>
 <div id="toast"></div>
 <div class="modal" id="m-menu"><div class="sheet menu"><button class="mx" data-close aria-label="Back to the table"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button>
  <h2 id="menuName">Blackjack</h2><p class="note" id="tblName" style="margin:0">Table rules</p>
@@ -1501,7 +1543,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · a77ab52a1e08';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 30452161046a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3313,6 +3355,82 @@ function useTableChips(v){if(P.stash!=null)return;P.stash=P.bank;P.bank=v;roundS
 function restoreOwn(){if(P.stash==null)return;const t=P.bank+sum(bets);bets={main:0,ll:0,tri:0,bu:0};hist=[];P.bank=P.stash;P.stash=null;roundStart=P.bank;last=null;save();toast(`${NET.why?NET.why+' ':''}You left with ${fm(t)} in table chips. Your own bankroll is back: ${fm(P.bank)}.`);NET.why=''}
 const COLORS=['#c2185b','#1565c0','#2e7d32','#7b1fa2','#ef6c00','#00838f'];
 const sanBets=b=>{const n=x=>Math.max(0,Math.min(100000,Math.round(+x||0)));return{main:n(b&&b.main),ll:n(b&&b.ll),tri:n(b&&b.tri),bu:n(b&&b.bu)}};
+const tableChat=(()=>{
+ const toggle=$('#chatToggle'),panel=$('#chatPanel'),input=$('#chatText'),log=$('#chatLog'),pops=$('#chatPops'),error=$('#chatError');
+ let nextSend=0;
+ const lastReceived=new WeakMap();
+ function clean(value){
+  return typeof value==='string'&&value.length<=140?value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069\s]+/g,' ').trim():''
+ }
+ function show(packet){
+  const body=clean(packet.body);
+  if(!body||typeof packet.name!=='string')return;
+  const row=document.createElement('div'),label=document.createElement('b');
+  label.textContent=cleanName(clean(packet.name))||'Player';
+  row.append(label,document.createTextNode('  '+body));
+  log.append(row);if(log.childElementCount>30)log.firstChild.remove();
+  log.scrollTop=log.scrollHeight;
+  if(!panel.hidden)return;
+  const bubble=row.cloneNode(true);pops.append(bubble);
+  if(pops.childElementCount>3)pops.firstChild.remove();
+  setTimeout(()=>bubble.remove(),Math.min(9500,4200+body.length*38))
+ }
+ function relay(player,value){
+  const body=clean(value),now=performance.now();
+  if(!NET.host||!body||!player||player.gone||now-lastReceived.get(player)<750)return;
+  lastReceived.set(player,now);
+  const packet={t:'chat',name:player===ME?myName():player.name,body};
+  bcast(packet);show(packet)
+ }
+ function open(on){
+  panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));error.textContent='';
+  if(on){pops.replaceChildren();log.scrollTop=log.scrollHeight;fit()}
+  else input.blur()
+ }
+ function fit(){
+  const v=window.visualViewport;if(panel.hidden||!v)return;
+  const top=v.height<460?8:70;
+  panel.style.top='calc(var(--it) + '+(v.offsetTop+top)+'px)';
+  panel.style.maxHeight='calc('+ (v.height-top-12)+'px - var(--it) - var(--ib))'
+ }
+ window.visualViewport?.addEventListener('resize',fit);
+ window.visualViewport?.addEventListener('scroll',fit);
+ function send(value){
+  const body=clean(value);
+  if(!NET.on||!body)return;
+  if(performance.now()<nextSend){error.textContent='Give it a second, then send again.';return}
+  if(NET.host)relay(ME,body);
+  else{
+   if(NET.lost||!NET.hc?.open){error.textContent='Reconnecting. Try again shortly.';return}
+   netSend({t:'chat',body})
+  }
+  nextSend=performance.now()+850;
+  if(value===input.value)input.value='';
+  open(false);toggle.focus({preventScroll:true})
+ }
+ toggle.onclick=()=>open(panel.hidden);
+ $('#chatClose').onclick=()=>{open(false);toggle.focus()};
+ $('#chatForm').onsubmit=e=>{e.preventDefault();send(input.value)};
+ panel.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'&&!e.isComposing)$('#chatClose').click()};
+ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))open(false)},true);
+ for(const line of [
+  'I’d like to speak to the shuffle manager.',
+  'That 16 was a 21 before taxes.',
+  'I’m counting cards. So far there are seven.',
+  'Dealer, blink twice if you have a ten.',
+  'My gut said hit. Turns out I was hungry.',
+  'Nice hand. Do you take Venmo?',
+  'I split those so they could lose separately.',
+  'I’m on a hot streak. Two pushes.',
+  'Who taught the dealer to draw? Picasso?',
+  'I doubled down for twice the character development.',
+  'Can we run that one back with different math?',
+  'I came for the free drinks. I’m in my kitchen.'
+ ]){
+  const button=document.createElement('button');button.textContent=line;button.onclick=()=>send(line);$('#chatLines').append(button)
+ }
+ return {show,relay,reset(){open(false);toggle.hidden=true;input.value='';nextSend=0;lastReceived.delete(ME);log.replaceChildren();pops.replaceChildren()}}
+})();
 function netSend(m){try{NET.hc&&NET.hc.open&&NET.hc.send(m)}catch(e){}}
 // Keep the dealer's decisions long enough for a returning phone to finish its original hand.
 /* table protocol 4 deals card by card (card, peek and hole events) and keeps the chip ledger on the host */
@@ -3620,6 +3738,7 @@ async function reconnectDirectory(room){
 function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.peer;const pl=PLS.find(p=>p.id===id)||NET.pend.find(p=>p.id===id);
  if(pl&&!pl.gone&&d.t!=='hello'){if(NET.conns.get(id)!==c)return;/* an old connection of the same phone */pl.seen=Date.now();if(pl.away&&d.t!=='away'&&d.t!=='bye')backNow(pl)}
  switch(d.t){
+ case'chat':if(pl?.kind==='net'&&NET.conns.get(id)===c)tableChat.relay(pl,d.body);break;
  case'hello':{/* this version deals card by card; an older game expects the whole shoe and would play different cards */
   if(!(d.v>=PROTO)){try{c.send({t:'full',old:1})}catch(e){}
    /* a phone from before protocol 4 only knows 'full' and says the table is full, so tell the host what really happened */
@@ -3787,6 +3906,7 @@ function clientRecv(d){if(!d||typeof d!=='object')return;
  /* the old connection stays open for a moment after leaving a table: nothing it still delivers belongs to the next table */
  if(!NET.client&&d.t!=='welcome'&&d.t!=='full')return;NET.heard=Date.now();
  switch(d.t){
+ case'chat':tableChat.show(d);break;
  case'welcome':if(!(d.pv>=PROTO)){NET.busy=false;setPlay('That table runs an older version of the game. Close and reopen the game on both phones to update, then join again.');try{NET.hc?.close();NET.peer.destroy()}catch(e){}NET.peer=NET.hc=null;break}
   if(NET.client)relinked(d);else enterClient(d);break;
  case'back':if(NET.client&&phase==='betting'&&!busy){if(NET.readyMe)sendReady();else netBets()}break;
@@ -3860,7 +3980,7 @@ function netAfterRound(){setTimeout(readyMarks,0);/* ready, but the hand was dea
  if(NET.client){if(NET.pendTb){if(NET.pendTb.name!==TB.name&&!NET.rounds.length){TB=NET.pendTb;R={...TB};if(sum(bets)&&(bets.main<TB.min||bets.main>TB.max)){NET.readyMe=false;clearBet()}}NET.pendTb=null}
   if(NET.pendRoster){const r=NET.pendRoster;NET.pendRoster=null;syncRoster(r)}setTimeout(pumpRounds,0)}
  if(NET.leaveAfter){NET.leaveAfter=false;backToSolo()}renderPlay()}
-function leaveNet(fromHost,why){if(!NET.on&&!NET.peer)return;clearTimeout(NET.bt);const wasClient=NET.client;clearTimeout(NET.rlT);wakeOff();if(wasClient&&(roundP||phase!=='betting'))NET.abort=true;
+function leaveNet(fromHost,why){tableChat.reset();if(!NET.on&&!NET.peer)return;clearTimeout(NET.bt);const wasClient=NET.client;clearTimeout(NET.rlT);wakeOff();if(wasClient&&(roundP||phase!=='betting'))NET.abort=true;
  try{if(NET.client&&!fromHost)netSend({t:'bye'});if(NET.host)bcast({t:'end'})}catch(e){}
  const pr=NET.peer;for(const link of relayLinks)link.finishSending();
  setTimeout(()=>{try{pr&&pr.destroy()}catch(e){}},400);clearTimeout(NET.timer);
@@ -3874,7 +3994,7 @@ function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=N
 const LOADERR='Playing with friends needs the web version of the game. Open wh1tkr.github.io/queen-city-21 in Safari or Chrome and try again from there.';
 function setPlay(t){NET.err=t;renderPlay();ui()}
 function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code+'&room=4'}
-function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';
+function renderPlay(){$('#chatToggle').hidden=!NET.on;const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';
  const codeButton=$('#tableCodeButton');codeButton.hidden=!NET.on;codeButton.querySelector('b').textContent=NET.on?NET.code:'';
  codeButton.setAttribute('aria-label',NET.on?`Table ${NET.code}. Open Players`:'Open Players');
  $('#tableNav').dataset.shared=String(NET.on);

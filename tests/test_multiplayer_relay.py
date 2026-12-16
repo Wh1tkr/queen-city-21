@@ -14,8 +14,7 @@ localStorage.setItem('qc21-share-rounds', 'off');
 
 
 def relay_room():
-    token = 'table1.1999999999.' + 'a' * 32 + '.' + 'b' * 64
-    packets = [{}, {}]
+    channels = {}
     room = {}
     offers = {}
 
@@ -27,7 +26,9 @@ def relay_room():
         elif path == '/table/join':
             offer = request.request.post_data_json
             assert offer['code'] == 'ABC234'
-            channel = 'a' * 32
+            channel = f'{len(channels)+1:032x}'
+            token = 'table1.1999999999.' + channel + '.' + 'b' * 64
+            channels['Bearer ' + token] = [{}, {}]
             offers[channel] = {'key': offer['key'], 'channel': channel, 'token': token}
             request.fulfill(json={'key': room['key'], 'token': token})
         elif path == '/table/poll':
@@ -39,7 +40,7 @@ def relay_room():
             room.clear()
             request.fulfill(json={})
         elif path == '/table/exchange':
-            assert request.request.headers['authorization'] == 'Bearer ' + token
+            packets = channels[request.request.headers['authorization']]
             data = request.request.post_data_json
             side = data['side']
             if 'payload' in data:
