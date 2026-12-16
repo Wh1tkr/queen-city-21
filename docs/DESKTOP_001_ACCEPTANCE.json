@@ -1,6 +1,6 @@
 {
   "task": "DESKTOP-001",
-  "acceptance": "pending",
+  "acceptance": "accepted within recorded focused scope",
   "candidate_source": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
   "build": "b09bb9726282",
   "runtime_sha256": {
@@ -164,12 +164,13 @@
     }
   },
   "final_run": {
-    "id": 49675973865,
-    "status": "completed: six accepted cases, two tablet cases incomplete"
+    "id": 49679784909,
+    "status": "both startup cases completed successfully; portrait gameplay independently completed in49679006468"
   },
   "limitations": [
     "Chromium software WebGL with simulated viewport sizes, not physical-device frame rate or Safari certification.",
-    "Local browser unavailable; screenshots are actual isolated GitHub Actions browser captures."
+    "Local browser unavailable; screenshots are actual isolated GitHub Actions browser captures.",
+    "Occupied3D side-result captions remain compact at320px; separate from cards/Main wagers. No physical iPhone/Safari performance or frame-rate certification."
   ],
   "prior_followup": {
     "id": 49672282792,
@@ -532,24 +533,166 @@
       "visual_review": "All original captures individually inspected and accepted. Occupied3D secondary side captions are compact at320px; Main wagers, cards and controls remain readable.",
       "page_errors": [],
       "asset_errors": []
+    },
+    {
+      "case": "tablet",
+      "run_id": 49677696698,
+      "artifact_id": 16943454079,
+      "source": "cb53440d55e5229323946ee3b5e0aa0a6182c5a7",
+      "profile": "tablet",
+      "view": "cinematic",
+      "scope": "round",
+      "checks": 99,
+      "report_sha256": "8be13ccca64432b6196af73cd3cc8d36167c8c4d1002d3dcaca239acd655ccbb",
+      "archive_sha256": "5d60b5b1289122ac62c7dbae2441688b0b26b39ba0384325c0527ca77ad98ef6",
+      "runtime_sha256": {
+        "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "device_scale_factor": 1,
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "e7c58fa3ae8e6fa6d20c222d46694913baafbf6bba2b1bd2fd89cc7883cc0629",
+          "render_surface": {
+            "devicePixelRatio": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "canvas": {
+              "width": 1024,
+              "height": 768,
+              "cssWidth": 1024,
+              "cssHeight": 768
+            }
+          }
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "f486daa491d04b14050c7dad4cc487025e51370c8654bda1c5054567d15a101b",
+          "render_surface": {
+            "devicePixelRatio": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "canvas": {
+              "width": 1024,
+              "height": 768,
+              "cssWidth": 1024,
+              "cssHeight": 768
+            }
+          }
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "68304a4f0f054a2dd49f89ebd09c370e539504c437f0269bb99cedfed0d2762a",
+          "render_surface": {
+            "devicePixelRatio": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "canvas": {
+              "width": 1024,
+              "height": 768,
+              "cssWidth": 1024,
+              "cssHeight": 768
+            }
+          }
+        }
+      ],
+      "visual_review": "All three original captures individually inspected and accepted: header, full code, ranks/totals, four Main rings, labels, actions and bankroll clear at recorded1024x768/DPR1. Restored archive/image hashes match original review.",
+      "page_errors": [],
+      "asset_errors": []
+    },
+    {
+      "case": "tablet-portrait",
+      "run_id": 49679006468,
+      "artifact_id": 16945396245,
+      "source": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
+      "profile": "tablet-portrait",
+      "view": "cinematic",
+      "scope": "round",
+      "checks": 99,
+      "report_sha256": "ea3f347975ac5f98f9eb83c6e730fc87739932c274953d67ead486c8496f948d",
+      "archive_sha256": "db6c6276c7ae213f963905f915b8a073b7e094c3c406e5339ef7a39207de83e3",
+      "runtime_sha256": {
+        "index.html": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
+        "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+        "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+      },
+      "device_scale_factor": 1,
+      "captures": [
+        {
+          "name": "hosted-betting",
+          "file": "hosted-betting.png",
+          "sha256": "c2ef019c20113cbdbbb5888eb7695fa84398d5894b5d1f6c45e118f01a1ad1ba",
+          "render_surface": {
+            "devicePixelRatio": 1,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "canvas": {
+              "width": 768,
+              "height": 1024,
+              "cssWidth": 768,
+              "cssHeight": 1024
+            }
+          }
+        },
+        {
+          "name": "four-split-first-hand",
+          "file": "four-split-first-hand.png",
+          "sha256": "ee1112a4cc686c3146a673a48667202f44039dc9a009a797b885415e70420ed3",
+          "render_surface": {
+            "devicePixelRatio": 1,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "canvas": {
+              "width": 768,
+              "height": 1024,
+              "cssWidth": 768,
+              "cssHeight": 1024
+            }
+          }
+        },
+        {
+          "name": "four-split-last-hand",
+          "file": "four-split-last-hand.png",
+          "sha256": "84fa67cbfff7d16449b8053e7935e935ee0ab00dc94a8fd788bc9f85695eced0",
+          "render_surface": {
+            "devicePixelRatio": 1,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "canvas": {
+              "width": 768,
+              "height": 1024,
+              "cssWidth": 768,
+              "cssHeight": 1024
+            }
+          }
+        }
+      ],
+      "visual_review": "Root and independent reviewer inspected all three originals: full code/header, all ranks/totals, four Main rings and labels, action bar and bankroll clear at768x1024/DPR1.",
+      "page_errors": [],
+      "asset_errors": []
     }
   ],
   "source_applicability": "Earlier accepted Original2D, empty-side fallback and guest cases retain exact2b7b67d provenance. The final6f5677e87cab change affects only occupied fallback row insets/short-screen equipment space plus generated index stamps; those three earlier scenarios do not match its new occupied-short-fallback condition. The renderer is identical. The b09bb9726282 correction changes only index startup scheduling and generated stamp, preserving all post-mount layout/gameplay code. Earlier images remain attached to their actual builds; targeted candidate startup and tablet evidence are required separately.",
-  "pending_completion": {
-    "profiles": [
-      "tablet-portrait"
-    ],
-    "device_scale_factor": 1,
-    "startup_cases": [
-      "candidate: held deferred renderer then actual3D readiness",
-      "exact8c6bbfac index: held renderer reproduces missing mount"
-    ],
-    "runtime_change": "Retain one-shot DOMContentLoaded startup hook plus immediate attempt after parsing; pending/mount guards prevent duplicate work.",
-    "run_id": 49679006468,
-    "startup_repeat": "Only the two loading-order cases repeat; runtime unchanged."
-  },
-  "accepted_checks_so_far": 893,
-  "accepted_captures_so_far": 30,
+  "pending_completion": null,
+  "accepted_checks_so_far": 1091,
+  "accepted_captures_so_far": 36,
   "prior_candidate_source": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
   "startup_followup": {
     "run_id": 49677696698,
@@ -563,7 +706,7 @@
     "tablet": {
       "passed": true,
       "artifact_id": 16943454079,
-      "visual_review": "pending original capture inspection"
+      "visual_review": "All three originals individually accepted"
     }
   },
   "startup_setup_failures": {
@@ -585,5 +728,421 @@
     ],
     "cause": "Causality precondition failed before renderer release: sceneApplyQueues empty, inline game initialized while loading.",
     "correction": "Delay delivery of actually granted native session lock until interactive; observe delivery and original sceneApply queue with API absent."
+  },
+  "startup_acceptance": {
+    "status": "accepted",
+    "cases": [
+      {
+        "case": "startup-candidate",
+        "run_id": 49679784909,
+        "artifact_id": 16946206227,
+        "source": "02ef36d84eccb831f8d7ffbbeffc8d6c32086be7",
+        "profile": "tablet-portrait",
+        "view": "cinematic",
+        "scope": "startup",
+        "checks": 14,
+        "report_sha256": "043ad07a4b949482d270c28cff538ac66a3cb711279daf62ded386a49d1f7b70",
+        "archive_sha256": "43d5673e12f20d4de86cdd76dba036dc74d249af6000b42d0c3b0cf59abf1385",
+        "startup": {
+          "reference_commit": null,
+          "expect_blocked": false,
+          "served_index_sha256": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
+          "served_source_sha256": {
+            "index.html": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
+            "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+            "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+            "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+            "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+            "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+            "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+            "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+            "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+            "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+            "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+            "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+            "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+            "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+            "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+            "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+            "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+            "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+            "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+            "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+            "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+            "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+          },
+          "held": {
+            "documentReadyState": "interactive",
+            "sceneApiLoaded": false,
+            "sceneState": null,
+            "ready": false,
+            "frames": 0,
+            "canvasCount": 0,
+            "scene3d": false,
+            "athome": true,
+            "session": "active",
+            "sceneApplyQueues": [
+              {
+                "documentReadyState": "interactive",
+                "sceneApiLoaded": false
+              }
+            ],
+            "sessionDelivery": {
+              "lockName": "queen-city-21-game",
+              "grantedAt": "loading",
+              "documentReadyState": "interactive",
+              "sceneApiLoaded": false
+            }
+          },
+          "released": {
+            "documentReadyState": "complete",
+            "sceneApiLoaded": true,
+            "sceneState": "ready",
+            "ready": true,
+            "frames": 3,
+            "canvasCount": 1,
+            "scene3d": true,
+            "athome": false,
+            "session": "active",
+            "sceneApplyQueues": [
+              {
+                "documentReadyState": "interactive",
+                "sceneApiLoaded": false
+              }
+            ],
+            "sessionDelivery": {
+              "lockName": "queen-city-21-game",
+              "grantedAt": "loading",
+              "documentReadyState": "interactive",
+              "sceneApiLoaded": false
+            }
+          }
+        },
+        "captures": [
+          {
+            "name": "startup-candidate-ready",
+            "file": "startup-candidate-ready.png",
+            "sha256": "266c71e66cb69b78dc4d407bd93bad14b292804ca20dc488c01ab9a2442492f3",
+            "render_surface": {
+              "devicePixelRatio": 1,
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "canvas": {
+                "width": 768,
+                "height": 1024,
+                "cssWidth": 768,
+                "cssHeight": 1024
+              }
+            }
+          }
+        ],
+        "visual_review": "Root inspected original PNG: candidate renders real3D with clear controls; old control remains unmounted in the DOM presentation. Exact source and expected-negative identities retained.",
+        "page_errors": [],
+        "asset_errors": []
+      },
+      {
+        "case": "startup-old-control",
+        "run_id": 49679784909,
+        "artifact_id": 16945231583,
+        "source": "02ef36d84eccb831f8d7ffbbeffc8d6c32086be7",
+        "profile": "tablet-portrait",
+        "view": "cinematic",
+        "scope": "startup",
+        "checks": 7,
+        "report_sha256": "bf134ed445862403066b2f443d10de7e8b4b2f1fdb12a908499206aac4de7e0f",
+        "archive_sha256": "08739cdaaf973cd1f4274872daf4983422db8788b3ccb6cdde4679e1418e60cf",
+        "startup": {
+          "reference_commit": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+          "expect_blocked": true,
+          "served_index_sha256": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+          "served_source_sha256": {
+            "index.html": "49fd7b486ed5bfb210e414cdae7dea5005e55388a7ce3d1507d5f08720661410",
+            "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+            "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+            "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+            "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+            "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+            "sw.js": "b9efa0cff38a0819ac8cb0ef1f5361d718a7131fae0cdd4e54c1edff0f3711fc",
+            "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+            "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+            "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+            "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+            "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+            "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+            "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+            "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+            "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+            "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+            "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+            "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+            "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+            "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+            "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a"
+          },
+          "held": {
+            "documentReadyState": "interactive",
+            "sceneApiLoaded": false,
+            "sceneState": null,
+            "ready": false,
+            "frames": 0,
+            "canvasCount": 0,
+            "scene3d": false,
+            "athome": true,
+            "session": "active",
+            "sceneApplyQueues": [
+              {
+                "documentReadyState": "interactive",
+                "sceneApiLoaded": false
+              }
+            ],
+            "sessionDelivery": {
+              "lockName": "queen-city-21-game",
+              "grantedAt": "loading",
+              "documentReadyState": "interactive",
+              "sceneApiLoaded": false
+            }
+          },
+          "released": {
+            "documentReadyState": "complete",
+            "sceneApiLoaded": true,
+            "sceneState": null,
+            "ready": false,
+            "frames": 0,
+            "canvasCount": 0,
+            "scene3d": false,
+            "athome": false,
+            "session": "active",
+            "sceneApplyQueues": [
+              {
+                "documentReadyState": "interactive",
+                "sceneApiLoaded": false
+              }
+            ],
+            "sessionDelivery": {
+              "lockName": "queen-city-21-game",
+              "grantedAt": "loading",
+              "documentReadyState": "interactive",
+              "sceneApiLoaded": false
+            }
+          }
+        },
+        "captures": [
+          {
+            "name": "startup-old-blocked",
+            "file": "startup-old-blocked.png",
+            "sha256": "833007e7df8ab685960f29c2f4589aa2a770a49a102b61af1e0acb926ce731f5",
+            "render_surface": {
+              "devicePixelRatio": 1,
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "canvas": null
+            }
+          }
+        ],
+        "visual_review": "Root inspected original PNG: candidate renders real3D with clear controls; old control remains unmounted in the DOM presentation. Exact source and expected-negative identities retained.",
+        "page_errors": [],
+        "asset_errors": []
+      }
+    ],
+    "candidate_checks": 14,
+    "negative_checks": 7,
+    "reviewed_captures": 2,
+    "causal_result": "Both cases record real game-lock delivery and sceneApply scheduling during interactive with API absent. Candidate later has ready3D, one canvas and3frames. Exact old index later has API but no mount/canvas/frame. Old blocked PNG is byte-identical to the earlier repeated portrait startup failure."
+  },
+  "source_mapping": {
+    "runtime_commit": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
+    "latest_harness_commit": "02ef36d84eccb831f8d7ffbbeffc8d6c32086be7",
+    "earlier_layout_commit": "8c6bbfac75f2afd7868deb00b5169f3219648d9f",
+    "startup_is_only_post_layout_index_change": true,
+    "stamped_assets_unchanged": [
+      {
+        "path": "chip-art.js",
+        "git_blob": "88484d3a3ac1733f374a2c4fc7cec0a366745e74"
+      },
+      {
+        "path": "session-guard.js",
+        "git_blob": "dca3439bd605ac9ad15cf4cf8e4b8e4e20930b98"
+      },
+      {
+        "path": "casino-room.js",
+        "git_blob": "6dfa29f18df81aa601a65e959d89ddea5507310a"
+      },
+      {
+        "path": "table-scene.js",
+        "git_blob": "e482f429caf8e0f47cf92fa6ed38278c59f8340c"
+      },
+      {
+        "path": "table-scene.css",
+        "git_blob": "bdba5e9f46aed5be146db9facc08b99aec77fc40"
+      },
+      {
+        "path": "table-2d.css",
+        "git_blob": "83e3899489054e57c872ad1889eb9b0045b58a76"
+      },
+      {
+        "path": "vendor/three.module.min.js",
+        "git_blob": "282d1087068fab752a7e59b65aaa61c8b0a4be8c"
+      },
+      {
+        "path": "sw.js",
+        "git_blob": "f559f7b6d6d11e6c63c8373cb5cfba493f170aec"
+      },
+      {
+        "path": "img/worlds/casino.png",
+        "git_blob": "118822e58fc384d2d8c73e64d32412a4da5d4e7f"
+      },
+      {
+        "path": "img/worlds/orbital.png",
+        "git_blob": "3034749ac3c69d72d55750d5e504fb7355d857ce"
+      },
+      {
+        "path": "img/worlds/grove.png",
+        "git_blob": "5d61832081a7e8eaef89f4a612c77ac059bd0da6"
+      },
+      {
+        "path": "img/worlds/abyss.png",
+        "git_blob": "5d8dac3aa3cf25180860643e26c0f1f022e98142"
+      },
+      {
+        "path": "img/worlds/volcanic.png",
+        "git_blob": "487bb17075f80e09c1c1a2d336ce3aac65189e8b"
+      },
+      {
+        "path": "img/worlds/christmas.png",
+        "git_blob": "6d08d920b7bf20efaa7396e4d389bb4bb75d57d5"
+      },
+      {
+        "path": "img/worlds/casino-exterior-v2.webp",
+        "git_blob": "a6379e909677254b6c802c99ae2d8ab1b1852ab7"
+      },
+      {
+        "path": "img/worlds/casino-preview.webp",
+        "git_blob": "261813c2fd73b3c6e918365d005beb30bf9e2535"
+      },
+      {
+        "path": "img/worlds/orbital-preview.webp",
+        "git_blob": "2685fecf494d7f5db1778bef4eb9f7f9161d8dc2"
+      },
+      {
+        "path": "img/worlds/grove-preview.webp",
+        "git_blob": "1a8b266d4cf04b75a6ffce3f1230286d2a45412e"
+      },
+      {
+        "path": "img/worlds/abyss-preview.webp",
+        "git_blob": "fed32f6e71e44314a9e50d3050a4b51d5f26c573"
+      },
+      {
+        "path": "img/worlds/volcanic-preview.webp",
+        "git_blob": "bbe3d455bea287af46e03d1cd282908e587ab8ad"
+      },
+      {
+        "path": "img/worlds/christmas-preview.webp",
+        "git_blob": "6d0238a79fd645ff1341210b74058514da52f477"
+      },
+      {
+        "path": "img/materials/wooden_floor_01_diff_1k.jpg",
+        "git_blob": "a895c398777b0433f5889bd834f432351af986c0"
+      },
+      {
+        "path": "img/materials/wooden_floor_01_nor_gl_1k.jpg",
+        "git_blob": "6245b6fe5d2dd5b752e829a207e178527f1e2e33"
+      },
+      {
+        "path": "img/materials/wooden_floor_01_rough_1k.jpg",
+        "git_blob": "691d143ffeca1ed89682caade767da2b3ed28383"
+      },
+      {
+        "path": "img/materials/stone_wall_diff_1k.jpg",
+        "git_blob": "854b40d2620f72cea6e91cc8d89c27cf96353dff"
+      },
+      {
+        "path": "img/materials/stone_wall_nor_gl_1k.jpg",
+        "git_blob": "a8d8ed1015a2057f54521f57c67dd0a07ab5d27a"
+      },
+      {
+        "path": "img/materials/stone_wall_rough_1k.jpg",
+        "git_blob": "63def17841250b1fee611b30470c7dba4459faba"
+      },
+      {
+        "path": "img/materials/dark_wood_diff_1k.jpg",
+        "git_blob": "6a8eaf5cb75628ecc49105be3f3e65e45c5fbb4b"
+      },
+      {
+        "path": "img/materials/dark_wood_nor_gl_1k.jpg",
+        "git_blob": "ac6ac8de4dffec662b13138b6b0c9f8149641fa1"
+      },
+      {
+        "path": "img/materials/dark_wood_rough_1k.jpg",
+        "git_blob": "31dee09e6e682a7fbdd34928cc4a9edcbc0dbd10"
+      },
+      {
+        "path": "img/materials/marble_01_diff_1k.jpg",
+        "git_blob": "7df6f1d2df4fdae7ab2c0491a3af93b37cbfa870"
+      },
+      {
+        "path": "img/materials/marble_01_nor_gl_1k.jpg",
+        "git_blob": "a5b674566e0a21825430560a9d2fbface233da07"
+      },
+      {
+        "path": "img/materials/marble_01_rough_1k.jpg",
+        "git_blob": "d122b4d803da4cd5a9cfc535a4f3bbe61df2bdbe"
+      }
+    ],
+    "runtime_sha256": {
+      "index.html": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
+      "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+      "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+    },
+    "runtime_identical_in_d202_and_02ef": true
+  },
+  "last_harness_source": "02ef36d84eccb831f8d7ffbbeffc8d6c32086be7",
+  "totals": {
+    "completed_layout_scopes": 11,
+    "completed_startup_scopes": 2,
+    "layout_checks": 1091,
+    "startup_candidate_checks": 14,
+    "startup_old_control_checks": 7,
+    "candidate_checks": 1105,
+    "total_passing_checks": 1112,
+    "reviewed_original_captures": 38
+  },
+  "layout_followup_run": {
+    "id": 49675973865,
+    "status": "completed: six accepted cases, two tablet cases incomplete"
+  },
+  "broader_automatic_checks": {
+    "source": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
+    "snapshot": {
+      "passed": 27,
+      "failed": 1,
+      "pending": 16
+    },
+    "no_full_suite_pass_claimed": true,
+    "failure": {
+      "run_id": 49679012250,
+      "job_id": 153022988919,
+      "name": "WebKit phone-designs",
+      "assertion": "native first-hand badge captured before expiry: None",
+      "raw_result": "failed",
+      "observed": "Explicit native First hand visibility wait passed. Subsequent font/image/frame settling and capture recorded toast_visible=false. Precise timing cause is not established."
+    },
+    "same_runtime_comparison": {
+      "job_id": 153022988698,
+      "name": "WebKit phone-gameplay",
+      "result": "passed the identical prepare_hand badge assertion and subsequent gameplay"
+    },
+    "source_bounds": "check_table_2d.py, table-2d.css and production badge/toast code are unchanged. Toast lifetime3400ms. Classic sceneApply hides/destroys and returns before mounting; sceneSync returns for classic.",
+    "conclusion": "No demonstrated runtime blocker. Retain failed/incomplete design evidence as a capture limitation; do not relabel it passed.",
+    "required_branch_gates": {
+      "main_protected": false,
+      "required_status_enforcement": "off",
+      "required_contexts": [],
+      "required_checks": [],
+      "rulesets_including_parents": []
+    }
   }
 }

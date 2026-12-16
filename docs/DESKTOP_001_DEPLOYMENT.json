@@ -1,0 +1,58 @@
+{
+  "feature": "DESKTOP-001",
+  "updated_at_utc": "2026-12-16T00:07:13Z",
+  "state": "Focused acceptance complete; merge and publication pending",
+  "repository": "Wh1tkr/queen-city-21",
+  "authorization": "Owner-requested continuation and live publication under existing session authorization.",
+  "accepted": {
+    "runtime_source_commit": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
+    "latest_harness_commit": "02ef36d84eccb831f8d7ffbbeffc8d6c32086be7",
+    "build": "b09bb9726282",
+    "acceptance_record": "docs/DESKTOP_001_ACCEPTANCE.json",
+    "counts": {
+      "completed_layout_scopes": 11,
+      "completed_startup_scopes": 2,
+      "layout_checks": 1091,
+      "startup_candidate_checks": 14,
+      "startup_old_control_checks": 7,
+      "candidate_checks": 1105,
+      "total_passing_checks": 1112,
+      "reviewed_original_captures": 38
+    },
+    "runtime_sha256": {
+      "index.html": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
+      "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+      "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329"
+    },
+    "acceptance_record_sha256": "de37c12c82e9281dd448b61078a08dcfe2edfcb147ccd0f5c2897071358d9fc3"
+  },
+  "previous_public": {
+    "commit": "75c513d56e909973a76554dc3434d90cd001aa8d",
+    "tree": "cb2cae72a3e7ef92aa5e0c6ea20b549f1b890bb7",
+    "build": "99a9d15c0ae2"
+  },
+  "source_merge": null,
+  "prepared_release": {
+    "state": "pending",
+    "overlay_paths": [
+      "index.html",
+      "table-scene.css",
+      "table-scene.js",
+      "README.md",
+      "PROJECT_STATUS.md",
+      "docs/WORK_LOG.md"
+    ],
+    "expected_total_entries": 197,
+    "expected_preserved_entries": 191
+  },
+  "publication": {
+    "verified_live": false
+  },
+  "live_url": "https://wh1tkr.github.io/queen-city-21/",
+  "limits": [
+    "Chromium software WebGL with simulated viewport sizes, not physical-device frame rate or Safari certification.",
+    "Local browser unavailable; screenshots are actual isolated GitHub Actions browser captures.",
+    "Occupied3D side-result captions remain compact at320px; separate from cards/Main wagers. No physical iPhone/Safari performance or frame-rate certification.",
+    "Broader WebKit phone-designs missed a transient badge capture after observing it; same-runtime gameplay passed the identical assertion. Failed/incomplete broad evidence is retained and no full general-suite pass claimed."
+  ]
+}
