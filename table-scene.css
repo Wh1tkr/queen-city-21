@@ -752,3 +752,11 @@ html.cinematic.scene3d #app #table .opp .seat.on{background:#c6a46328}
  html.cinematic.scene3d #app #table .opp .otag{line-height:12px}
  html.cinematic.scene3d #app #table .opp .card{height:22px;font-size:11px;line-height:11px}
 }
+html.cinematic.scene3d #app #tableNav #tableGlance[data-hand-total]{
+ grid-template-columns:24px minmax(0,1fr);gap:6px;padding-inline:6px
+}
+html.cinematic.scene3d #app #tableNav #tableGlance[data-hand-total] .glanceBadge{
+ display:grid;width:24px;height:27px;border-radius:6px;background:#f2d79b;color:#16231b;
+ font:750 14px/1 system-ui;font-variant-numeric:tabular-nums
+}
+html.cinematic.scene3d #app #tableNav #tableGlance[data-hand-total] i{display:none}

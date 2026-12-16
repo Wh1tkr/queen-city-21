@@ -560,7 +560,9 @@
         x.fillStyle=color;x.fillText(s,center,0,w);x.restore();
       };
       if(amount){
-        // Keep the Casino amount above the wallet at its lower seated angle.
+        // Cut a window in both ring strokes so the wager caption stays
+        // legible even on the lower Casino viewing angle.
+        x.clearRect(0,278,384,170);
         // In portrait, move the two outer captions inward without changing
         // their circles or hit targets. Keep the text stroke inside its map.
         if(compactAmount)text(label+' '+amount,318,64,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
