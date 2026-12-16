@@ -1140,3 +1140,5 @@ The intended release adds a responsive Journey view, goals grounded in existing 
 
 ### 2026-12-16 01:23 UTC — CHAT-001
 ChatGPT, codex/table-chat from d534dfe. Added host-relayed typed chat and 12 one-tap lines in index.html (30452161046a), ephemeral recent messages and leave cleanup. Expanded the relay fixture to isolate multiple connections and included three-player testing in shared and Chromium CI. Node checks passed 42/42. Local Chromium executable missing, browser validation pending in Actions. No publication.
+
+- 01:26 UTC, PR 43. Chromium on ea95de66 timed out on opening Friends. Split relay testing from a dedicated WebGL test, wait for startup, and give unnamed players distinct labels in af3d19019127. Rechecking both.
