@@ -1149,3 +1149,18 @@ ChatGPT, codex/table-chat from d534dfe. Added host-relayed typed chat and 12 one
 
 ### 2026-12-16 01:39 UTC — CHAT-001 verification
 PR 43, codex/table-chat, runtime c3ac719c6d0d4e007ea62fa386406d34e0a0c941, build 280b897c903e. Actions run 49694189478, job 153075186608 step 5 passed both Chromium tests. Three isolated profiles on a local relay exchanged typed and preset chat and cleared history on close. Separate mobile WebGL host check sent a preset and opened Players through the code. Local bounds, cleanup, rate and default-label checks passed. Broader checks still running. No physical iPhone or production chat test. Main d534dfe and gh-pages cf98e07 remain unchanged. Next review checks and coordinate release.
+
+### 2026-12-16T01:42:55Z — CHAT-001 released
+User authorized publishing. Merged codex/table-chat at b01fc56f via PR 43 into main (6aa18079). Published gh-pages fe10a1ea4c04e0d1093ad36fc001ba2e4e5f6f2d with index.html and the two handoff documents. Pages run 49694935615 succeeded. Public root and index.html matched build 280b897c903e with SHA-256 8b7831a7f5912ab446db4c0d06730b0c5e3ed33426330c6b05c10b08b83193fd. Chromium chat checks passed in job 153075186608. Full regression results and physical iPhone play remain unverified. Next review broader checks during POLISH-001.
+
+### 2026-12-16T02:18:15Z — POLISH-001 shared seating
+ChatGPT claimed codex/shared-3d-seating at 02:12:13 UTC from main eeae69b95cfb2c964c34729ed4f2fd98458549d0. Replaced detached guest labels and tiny stakes with complete side panels using the live hand, adjusted table framing, chip contrast, captions, action spacing and menu invitation access. Preserved compact hosted code, totals preference and 2D view. Build 0ec14eed044c stamped after reproducing original 280b897c903e. Syntax, test compilation and whitespace checked. Local Chromium binary unavailable. Check new hosted WebGL fixture and other PR checks next. No production change.
+
+### 2026-12-16T02:22:31Z — POLISH-001 compact seats
+PR 44 branch codex/shared-3d-seating. Initial ec0f858c passed the 390x844 seat case and existing chat tests. Job 153096384974 caught the note overflowing on 320x568. Reserve the projected wagering arc, allow side seats to share space, keep status and balance fixed around scrollable split hands, clear the shoe labels, separate split card and stake spacing. Added camera movement and card clipping assertions. Local syntax, test compilation, whitespace and stamp passed for 1b5fa8cd55db. Recheck hosted Chromium. Production unchanged.
+
+### 2026-12-16T02:28:38Z — POLISH-001 hosted layout checks
+PR 44 at b38db33b0fd641617fc52a7878894f8e3162a756 passed the shared Chromium step in job 153098543877, including five viewports, camera movement, split seat fixture, 320x568 status containment and existing chat checks. A phone drag capture showed a line intersecting the amount. Cut the ring behind captions, restore the original audio guard and use the existing numeric badge for the active total. Build 1fd1ea343e51 passes local syntax, whitespace and 1,440 modeled projection cases with no bet centers under guest panels. Verify the new head in CI. No public deployment or physical iPhone test.
+
+### 2026-12-16T02:35:43Z — POLISH-001 publishing
+User authorized release. PR 44 head c15d8fb1e2c1ea21545649c6b3905cdaa98690cf merged as a87357427caa2ea183db46e82c0e97e19e7dbd9b. Chromium shared layout and chat step passed in job 153101408308. WebKit session handoff for staged chips timed out in 153101408153. Broader checks incomplete, no physical iPhone check. Release index.html and table-scene.js/css plus handoff files from gh-pages fe10a1ea. Verify Pages and build 1fd1ea343e51.

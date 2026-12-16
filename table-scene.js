@@ -228,7 +228,7 @@
   function makeEquipment(){
     const lacquer=keep(new THREE.MeshPhysicalMaterial({color:'#0c1116',clearcoat:1,clearcoatRoughness:.14,metalness:.22,roughness:.26}));
     const well=material({color:'#0d0c0b',roughness:.84});
-    const brass=keep(trimMat.clone()),base=keep(woodMat.clone()),tray=new THREE.Group();table.add(tray);tray.position.set(0,0,-4.36);tray.scale.set(.86,.86,.89);
+    const brass=keep(trimMat.clone()),base=keep(woodMat.clone()),tray=new THREE.Group();table.add(tray);tray.position.set(0,0,-4.36);tray.scale.set(.79,.73,.84);
     pool(4.22,1.7,.03,.08,tray);
     box(4.12,.15,1.61,base,tray,[0,.135,0]);
     box(4.13,.032,1.62,brass,tray,[0,.219,0]);
@@ -393,7 +393,7 @@
     controlPlane=keep(new THREE.PlaneGeometry(1,1));
     controlShade=keep(new THREE.CircleGeometry(.958,48));
     disabledInk=keep(new THREE.MeshBasicMaterial({color:0x090c12,opacity:.58,transparent:true,depthWrite:false}));
-    restingInk=keep(disabledInk.clone());restingInk.opacity=.24;
+    restingInk=keep(disabledInk.clone());restingInk.opacity=.10;
     coinShape=keep(chipGeometry(.5,CHIP_THICKNESS));
     const [c,x]=canvas(128);x.shadowBlur=9;x.shadowColor='#000';x.fillStyle='#000';x.fillRect(13,13,102,102);
     soft=keep(new THREE.MeshBasicMaterial({map:texture(c),opacity:.63,transparent:true,depthWrite:false}));
@@ -406,7 +406,7 @@
     });
     observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-n','data-count','data-amount','disabled']});
     layoutObserver=new ResizeObserver(requestPaint);
-    for(const s of ['#table','#srow','#dhand','.dz','#seats','#rack']){const el=document.querySelector(s);if(el)layoutObserver.observe(el)}
+    for(const s of ['#table','#oL','#oR','#srow','#dhand','.dz','#seats','#rack']){const el=document.querySelector(s);if(el)layoutObserver.observe(el)}
     field.addEventListener('scroll',requestPaint);
   }
   function dropModel(el,m){
@@ -441,13 +441,13 @@
   }
   function tableLayout(){
     const seats=[...document.querySelectorAll('#seats .seat')];
-    const guests=[...document.querySelectorAll('#srow .opp .seat')];
+    const shared=!!document.querySelector('#srow .opp');
     const layout=new Map(),spots=new Map(),splitSides=[];
     // Account for the seated viewport on narrow devices, without rescaling
     // the cards when the player changes the viewing angle or distance.
     const span=width>height*1.12?8:Math.min(6.4,Math.max(4.2,width/height*10.7));
-    const myWidth=span*(guests.length?.64:1);
-    const hand=(el,center,z,slot,guest=false)=>{
+    const myWidth=span*(shared?.79:1);
+    const hand=(el,center,z,slot,betCenter=center)=>{
       if(!el)return;
       const cards=el.querySelector('.cards');
       if(!cards)return;
@@ -456,9 +456,10 @@
       // Reserve the opening pair from the first deal. The dealer's cards have
       // separate places on the felt; a hole card never lands through an upcard.
       const count=dealer?Math.max(2,n):n,step=dealer?1.12:.345;
-      const size=Math.min(guest?.72:1.28,(slot-.09)/(1+step*Math.max(0,count-1)+extra));
-      layout.set(cards,{center,z,slot,size,n,count,step,extra,dealer,guest,el});
-      const split=!guest&&!dealer&&seats.length>1;
+      const space=shared?Math.min(slot,span*.51/(dealer?1:seats.length)):slot;
+      const size=Math.min(dealer?1.14:1.28,(space-.09)/(1+step*Math.max(0,count-1)+extra));
+      layout.set(cards,{center,z,slot,size,n,count,step,extra,dealer,el});
+      const split=!dealer&&seats.length>1;
       const bets=[...el.querySelectorAll('.bets .spot,.bets .sb')].filter(b=>{
         if(!b.offsetWidth)return false;
         if(!split||b.classList.contains('spot'))return true;
@@ -468,25 +469,28 @@
       if(!bets.length)return;
       const pitch=Math.min(1.58,slot/bets.length);
       bets.forEach((b,i)=>{
-        const main=b.classList.contains('spot'),x=center+(i-(bets.length-1)/2)*pitch;
-        const ring=Math.min(main?.588:.54,pitch*.393,guest?.29:.6);
-        const rz=guest?z+.97:2.93-.032*x*x;
-        spots.set(b,{x,z:rz,ring,guest,diameter:ring*1.22});
+        const main=b.classList.contains('spot'),x=betCenter+(i-(bets.length-1)/2)*pitch;
+        const ring=Math.min(main?.588:.54,pitch*.38);
+        const rz=2.96-.032*x*x;
+        spots.set(b,{x,z:rz,ring,diameter:ring*1.22});
       });
     };
     hand(document.querySelector('#dhand')?.parentElement,0,-1.63,span);
-    seats.forEach((el,i)=>hand(el,(i-(seats.length-1)/2)*myWidth/seats.length,1.26,myWidth/seats.length));
+    const cardSpan=shared?span*.51:myWidth;
+    seats.forEach((el,i)=>{
+      const offset=(i-(seats.length-1)/2)/seats.length;
+      hand(el,offset*cardSpan,1.26,myWidth/seats.length,offset*myWidth);
+    });
     // Side wagers belong to the round. Give each split hand the same Main
     // circle, and keep occupied side wagers together between dealer and player.
     // The .has marker also retains settled side-bet results until the clear.
     const sidePitch=Math.min(.95,myWidth/3),sideRing=Math.min(.28,myWidth/10);
     splitSides.forEach((b,i)=>spots.set(b,{x:(i-(splitSides.length-1)/2)*sidePitch,z:-.12,
-      ring:sideRing,guest:false,diameter:sideRing*1.22}));
+      ring:sideRing,diameter:sideRing*1.22}));
     brand.visible=!splitSides.length;
-    for(const id of ['oL','oR']){
-      const side=[...document.querySelectorAll('#'+id+' .seat')];
-      side.forEach((el,i)=>hand(el,(id==='oL'?-1:1)*(span*.405),.06+(i%2)*1.78,span*.19,true));
-    }
+    // Remote seats own their complete hand in one screen-space panel.
+    // Only the local player and dealer consume physical felt space.
+    brand.scale.setScalar(shared?.72:1);
     return {layout,spots};
   }
   // Large screens scale the root; sideways mode rotates it 90° as well.
@@ -528,7 +532,7 @@
     const {ctx:x,wallet,ink}=item;
     const selected=button.classList.contains('tgt'),hot=focus||button.classList.contains('hov');
     const trim=cleanColor(state.look?.trim,'#ecd28e');
-    const compactAmount=worldIndex===0;
+    const compactAmount=worldIndex===0||button.dataset.k==='main';
     const insetCaption=compactAmount&&width<=height*1.12&&!document.documentElement.classList.contains('land')&&['ll','tri'].includes(button.dataset.k);
     const key=[button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
     if(key===item.key)return;
@@ -556,17 +560,19 @@
         x.fillStyle=color;x.fillText(s,center,0,w);x.restore();
       };
       if(amount){
-        // Keep the Casino amount above the wallet at its lower seated angle.
+        // Cut a window in both ring strokes so the wager caption stays
+        // legible even on the lower Casino viewing angle.
+        x.clearRect(0,278,384,170);
         // In portrait, move the two outer captions inward without changing
         // their circles or hit targets. Keep the text stroke inside its map.
-        if(compactAmount)text(label+' '+amount,306,59,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
+        if(compactAmount)text(label+' '+amount,318,64,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
         else{
           text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
           text(amount,411,68,364,accent);
         }
       }else if(button.dataset.k==='ll'){
         text('Lucky',140,66,239,'#fff9e8');text('Lucky',221,66,239,'#fff9e8');
-      }else text(label,182,button.dataset.k==='main'?81:69,249,selected?accent:'#fff9e8');
+      }else text(label,182,button.dataset.k==='main'?81:72,256,selected?accent:'#fff9e8');
     }
     ink.material.map.needsUpdate=true;
   }
@@ -613,7 +619,7 @@
       item.radius=r;item.height=top*r;
       item.hasAmount=!!amount;item.piles=[];
     }
-    for(const [button,{x,z,ring,guest}] of spots)if(!guest)place(button,x,z,ring,false);
+    for(const [button,{x,z,ring}] of spots)place(button,x,z,ring,false);
     // Keep every denomination selector in place throughout a hand, including
     // empty stacks the dealer can exchange for when betting reopens.
     const buttons=[...document.querySelectorAll('#rack [data-v]')];
@@ -676,8 +682,40 @@
     const right=width-(document.documentElement.classList.contains('land')?188+left:7);
     const top=height*(width>height*1.12?.145:.157),bottom=height*(width>height*1.12?.76:.65);
     const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+    // Keep each side together through camera motion and seat changes. Measure
+    // actual content (including splits) before moving either side of the HUD.
+    const panels=[...document.querySelectorAll('#srow .oside:not(:empty)')];
+    const fieldWidth=right-left;
+    const panelWidth=Math.max(66,Math.min(148,fieldWidth*.216));
+    const seatBounds=[];
+    const nav=document.querySelector('#tableNav');
+    const navEnd=nav?nav.offsetTop+nav.offsetHeight+5:54;
+    for(const side of panels){
+      const edge=side.id==='oL'?left:right-panelWidth;
+      const set=(key,value)=>{if(side.style.getPropertyValue(key)!==value)side.style.setProperty(key,value)};
+      set('--seat-width',panelWidth.toFixed(1)+'px');
+      const wide=fieldWidth>height*1.1;
+      const start=Math.max(navEnd,height*(wide?.16:.17));
+      let end=height*(wide?.80:.56);
+      // Reserve the projected betting arc, including the chip radius. The
+      // camera can be moved well above the default seated eye position.
+      for(const item of controls.values()){
+        const p=projectPoint(item.point),v=item.point.clone();
+        v.x+=item.radius;
+        const radius=Math.max(18,Math.abs(projectPoint(v).x-p.x));
+        if(!p.inFront||p.x+radius<edge||p.x-radius>edge+panelWidth||p.y<start)continue;
+        end=Math.min(end,p.y-radius-7);
+      }
+      const count=side.children.length;
+      end=Math.max(start+count*44+5,end);
+      set('--side-height',Math.floor(end-start)+'px');
+      const h=side.offsetHeight;
+      const y=wide?(start+end)/2:clamp(height*.425,start+h/2,end-h/2);
+      seatBounds.push({left:edge,right:edge+panelWidth,top:y-h/2,bottom:y+h/2});
+      pin(side,edge+panelWidth/2,y);
+    }
     for(const hand of layout.values()){
-      const {center,z,slot,size,n,count,step,extra,el,dealer,guest}=hand;
+      const {center,z,slot,size,n,count,step,extra,el,dealer}=hand;
       if(!n)continue;
       const handCenter=center+size*(n-count)*step*.5;
       const mid=projectPoint(new THREE.Vector3(handCenter,.10,z));
@@ -687,16 +725,16 @@
       const minX=Math.min(...corners.map(v=>v.x)),maxX=Math.max(...corners.map(v=>v.x)),maxY=Math.max(...corners.map(v=>v.y));
       const total=el.querySelector('.tot'),result=el.querySelector('.res');
       const margin=(total?.offsetWidth||30)*.5+4;
-      const beside=!guest&&slot>3.5&&maxX+margin*2<right;
-      let tx=beside?maxX+margin:mid.x,ty=beside?mid.y:maxY+5;
+      const beside=(!panels.length||dealer&&maxX+margin*2<right-panelWidth)&&slot>3.5&&maxX+margin*2<right;
+      let tx=beside?maxX+margin:mid.x,ty=beside?mid.y:dealer?Math.min(...corners.map(v=>v.y))-8:maxY+6;
       const visible=mid.inFront&&minX<right&&maxX>left&&mid.y>top-25&&mid.y<bottom+25;
       if(!visible){
         // Keep scores legible if a player deliberately looks away from a hand.
         tx=(left+right)*.5+(dealer?-42:42+center*33);
         ty=height*.34;
       }
-      pin(total,clamp(tx,left+margin,right-margin),clamp(ty,top,bottom),visible||!guest);
-      pin(result,mid.x,mid.y,visible);
+      pin(total,clamp(tx,left+margin,right-margin),clamp(ty,top,bottom),!result?.textContent);
+      pin(result,mid.x,maxY+8,visible);
     }
     for(const [id,object] of [['discTxt',discardTop],['shoeTxt',shoeLip]]){
       const el=document.getElementById(id);
@@ -704,7 +742,12 @@
       const p=projectPoint(object.parent.localToWorld(new THREE.Vector3(0,.08,1.22)));
       const margin=el.offsetWidth*.5+4;
       const shift=width>height*1.12?(id==='shoeTxt'?23:-23):0;
-      pin(el,clamp(p.x+shift,left+margin,right-margin),p.y+9,p.inFront&&p.x>left-20&&p.x<right+20&&p.y>top&&p.y<bottom-28);
+      const x=clamp(p.x+shift,left+margin,right-margin);
+      let y=p.y+9;
+      for(const seat of seatBounds){
+        if(x+margin>seat.left&&x-margin<seat.right&&y>seat.top-12&&y<seat.bottom+12)y=seat.top-12;
+      }
+      pin(el,x,y,p.inFront&&p.x>left-20&&p.x<right+20&&p.y>top&&p.y<bottom-28&&y>navEnd);
     }
     for(const el of hud)if(!occupied.has(el)){
       for(const key of ['--qc-x','--qc-y','--qc-vis'])el.style.removeProperty(key);
@@ -736,18 +779,10 @@
     return t<1;
   }
   function syncPieces(){
-    if(state.preview){brand.visible=true;showSamples()}else if(samples)samples.visible=false;
-    if(state.preview||state.visible===false){clearModels();clearHud();controls.forEach((item,b)=>removeControl(b,item));rings.count=0;return false}
-    const {layout,spots}=tableLayout(),marker=new THREE.Object3D();
-    marker.rotation.x=-Math.PI/2;rings.count=0;
+    if(state.preview){brand.visible=true;brand.scale.setScalar(1);showSamples()}else if(samples)samples.visible=false;
+    if(state.preview||state.visible===false){clearModels();clearHud();controls.forEach((item,b)=>removeControl(b,item));return false}
+    const {layout,spots}=tableLayout();
     syncControls(spots);
-    for(const {x,z,ring,guest} of spots.values()){
-      if(!guest)continue;
-      if(rings.count>=48)break;
-      marker.position.set(x,.06,z);marker.scale.setScalar(ring);
-      marker.updateMatrix();rings.setMatrixAt(rings.count++,marker.matrix);
-    }
-    rings.instanceMatrix.needsUpdate=true;
     const active=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,now=performance.now();let moving=false;
     const progress=(el,kind)=>{
       if(reduced||!el)return null;
@@ -845,7 +880,7 @@
     if(distance===homeDistance)distance=home;
     homeDistance=home;
     camera.clearViewOffset();camera.fov=shortWide?33:casinoWide?45:wide?39:45;camera.updateProjectionMatrix();
-    camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:.075),width,height);
+    camera.setViewOffset(width,height,land?92:0,height*(shortWide?.05:land?.025:wide?.031:height>width*1.95?.046:.075),width,height);
     const target=new THREE.Vector3(0,.025,0);
     // Slide toward/over the felt at the existing eye height. Keep the
     // entire position inside the seated orbit and on its side of the table.
@@ -892,7 +927,7 @@
   function touch(e){
     if(!mounted||!rendered||disposed||hidden||state.preview||state.visible===false)return;
     if(document.documentElement.matches('.sig[data-g=play]')&&!exploring)return;
-    if((e.type==='pointerdown'||e.type==='wheel')&&e.target.closest('button,a,select,input,textarea,.modal,.sinfo,footer,#rack,.bets,#sceneExploreControls,[role=button]'))return;
+    if((e.type==='pointerdown'||e.type==='wheel')&&e.target.closest('.opp,button,a,select,input,textarea,.modal,.sinfo,footer,#rack,.bets,#sceneExploreControls,[role=button]'))return;
     const id=e.pointerId;
     if(e.type==='wheel'){
       e.preventDefault();cancelGrab();
@@ -953,7 +988,7 @@
   }
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
-  let globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,rings,panorama;
+  let globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,panorama;
   function makeWorld(){
     // One equirectangular image around the camera. Face its centre toward
     // the dealer (-Z), with increasing longitude to the player's right.
@@ -989,8 +1024,7 @@
     const ink=texture(stamp);
     brand=mesh(new THREE.PlaneGeometry(4.4,1.1),keep(new THREE.MeshBasicMaterial({map:ink,depthWrite:false,transparent:true,opacity:.73})),facade);
     brand.rotation.x=-Math.PI/2;brand.position.set(0,.059,-.19);
-    rings=new THREE.InstancedMesh(keep(new THREE.RingGeometry(.966,1,72)),trimMat,48);
-    rings.frustumCulled=false;rings.count=0;facade.add(rings);
+
     const peg=keep(new THREE.CylinderGeometry(.057,.057,.16,12));
     const studs=new THREE.InstancedMesh(peg,trimMat,64),dummy=new THREE.Object3D();
     for(let i=0;i<64;i++){
