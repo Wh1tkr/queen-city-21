@@ -1176,3 +1176,6 @@ On feature/wider-view-chat from f4b3a0a, build 96b37e2ae2e4. Zoom moves out to 2
 
 ## 2026-12-16T02:47:05Z — VIEW-CHAT portrait adjustment
 Initial desktop and phone WebGL zoom/reset test and chat passed. At 390×844 the rail still extended beyond both sides. Build 909649e353c3 increases effective portrait limit with aspect ratio (up to 54), retaining 32 on desktop. All 24 camera probe combinations passed again. Final portrait capture pending.
+
+## 2026-12-16T02:48:19Z — VIEW-CHAT verification
+feature/wider-view-chat b5a60ca2d9f7241a91a5ec2d2cf6e780087d0d3a, build 909649e353c3. Final test_webgl_chat passed on Chromium 131 with SwiftShader, including zoom/reset at 390×844 and 1280×800 and sending a preset. Portrait capture shows the entire rail. Physical iPhone and WebKit untested. Next review CI. No merge or deployment.

@@ -8,7 +8,7 @@
 
 ## VIEW-CHAT — 2026-12-16T02:46:10Z
 
-Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Initial captures passed except for portrait rail cropping. Increased portrait zoom range, final verification pending. Public version unchanged.
+Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Commit b5a60ca2 passed the final Chromium WebGL zoom, reset and chat rerun. Full rail visible at 390×844. Next review PR and CI. Public version unchanged.
 
 ## POLISH-001 shared 3D layout
 
