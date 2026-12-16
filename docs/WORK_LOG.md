@@ -1065,3 +1065,10 @@ The authorized expected-head gh-pages update succeeded and was verified at00:11:
 DESKTOP_001_DEPLOYMENT.json embeds the Pages/public-byte evidence and distinguishes accepted source, merge, release and observed live build. Focused acceptance remains1,105 candidate checks plus7 pinned-old checks and38 individually reviewed originals, with historical raw failures and the bounded broader badge-capture limitation retained. This final docs-only main handoff does not redeploy production solely to copy its receipt.
 
 The recovered original checkout's staged tree exactly matched the already committed d5856c8 snapshot, with no unstaged or untracked files. It was safely reconciled to that commit, switched to main and fast-forwarded to the reviewed merge; no uncommitted contribution was lost. DESKTOP-001 is complete and its ownership is released. JOURNEY-001 remains next queued and unclaimed. Accounts remain last.
+
+
+## 2026-12-16T00:28:21Z — JOURNEY-001 claimed from current main
+
+Justin requested starting Player Journey after the published desktop release. Fresh main8a13b909044b1c8fcbef13e9b87db71737798c61 has no open PR; live remains buildb09bb9726282 on e983fe33343c565a04809c759ee34f3f58196c97. New isolated branch codex/journey-001-player-progress starts from that current main. The historical local-only return-play-rewards branch returns404, and checkpoint5666595 is unavailable remotely, so its implementation is not assumed present.
+
+The intended release adds a responsive Journey view, goals grounded in existing training/play evidence, durable progress and new earned Maker designs. Existing customization stays available. Points are separate from bankroll/payouts; accounts remain last. Root owns main integration, canonical save boundaries, dependencies/offline/native packaging and release docs. Supporting contributors own the pure model/tests, Journey UI module/styles, and focused integration/browser validation respectively. No implementation or acceptance is claimed at this checkpoint. Source and browser/visual acceptance precede publication under the owner's existing authorization.

@@ -1,16 +1,27 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:12:46Z (UTC)\
+**Status snapshot:** 2026-12-16T00:28:21Z (UTC)\
 **Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
-**Active feature:** None — DESKTOP-001 complete; next feature not yet claimed\
-**Current owner:** Unclaimed; DESKTOP-001 ownership released at2026-12-16T00:12:46Z\
+**Active feature:** JOURNEY-001 — Player Journey goals and earned cosmetics\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:28:21Z\
+**Active branch:** `codex/journey-001-player-progress`\
 **Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
 **Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
 **Main merge:** `deadf79620e30a60695f5b42321b10a0e899de38`\
 **Live build:** `b09bb9726282` — Pages succeeded; public bytes verified\
 **Acceptance:** [DESKTOP_001_ACCEPTANCE.json](docs/DESKTOP_001_ACCEPTANCE.json)\
 **Current public receipt:** [DESKTOP_001_DEPLOYMENT.json](docs/DESKTOP_001_DEPLOYMENT.json)\
-**Next queued feature:** JOURNEY-001 — Player Journey; account development remains last
+**Next queued feature:** POLISH-001 — broader polish and operation; account development remains last
+
+## JOURNEY-001 in progress — goals and earned designs
+
+Justin authorized starting the next queued feature. Fresh GitHub main is `8a13b909044b1c8fcbef13e9b87db71737798c61`; no open pull request was returned. Public remains DESKTOP-001 build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`. The historical local-only `codex/return-play-rewards` draft is unavailable: remote branch returns404 and short commit5666595 is not retrievable. Current production training, badges, canonical saves and Maker provide the integration base.
+
+Scope: a responsive Journey view from Home/Menu, visible skill/exploration/customization goals, durable progress and earned curated designs integrated with Casino Maker. Existing recorded achievements should receive appropriate credit without inventing missing history. Journey points do not affect bankroll or blackjack payouts. Existing Maker options remain available; earned designs are additional choices. Account synchronization remains deferred.
+
+Root owns index.html integration, canonical-save boundaries, build/offline/native resource lists, README and shared release/handoff docs. The model contributor owns journey.js and focused model tests; the UI contributor owns journey-ui.js and journey-ui.css; the validator owns new Journey integration/browser tests and its focused workflow. All work is isolated on the active branch. A safe checkpoint must atomically retain progress with its game state; mid-hand appearance/view operations must preserve wagers, shoe, cards and history. The concrete gate includes model/idempotence/migration checks, real save/reload/ownership interactions, responsive browser captures and actual3D reward application, preserving Original2D/fallback.
+
+This is the initial claim, not an implementation or acceptance result. Existing authorization covers publication after source/browser/visual review and exact live verification. POLISH-001 follows; accounts remain last.
 
 ## DESKTOP-001 complete — published and verified live
 
@@ -328,7 +339,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
 | 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Complete and published; PR #41 |
-| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
+| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | In progress; claimed by ChatGPT |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
 
