@@ -1,10 +1,15 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T04:25:00Z (UTC)\
+**Status snapshot:** 2026-12-16T12:39:58Z (UTC)\
 **Current public release:** CAMERA-004 build 390eb7850695, release a5797a8 (gh-pages)\
-**Active feature:** None\
-**Current owner:** Unclaimed\
+**Active feature:** TABLE-001 — six world-specific tables\
+**Current owner:** Codex on codex/world-tables\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
+
+## TABLE-001
+
+Claimed 2026-12-16T12:28Z from ad3ebee. Scope table-scene.js, index.html, focused browser check, tests README, status and log. Preserve hand focus and custom finishes.
+ Updated 2026-12-16T12:39:58Z. Build 9d4bba0dc51a ready for review. All six worlds inspected in Chromium WebGL across iterations, with additional tablet Grove, desktop Citadel and phone Station hand checks. See work log for coverage. Next review the candidate and CI before release. Public site unchanged.
 
 ## CAMERA-004 — closer 3D framing during a hand (published)
 
