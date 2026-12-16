@@ -1,17 +1,39 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:07:13Z (UTC)\
-**Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
-**Active feature:** DESKTOP-001 — focused acceptance complete; source merge and publication pending\
-**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-16T00:07:13Z\
-**Active branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41)\
-**Candidate runtime:** `b09bb9726282` — runtime source `d20238f3b708737ad3ee5bbeb2a825d2ab71656b`\
-**Latest focused harness:** `02ef36d84eccb831f8d7ffbbeffc8d6c32086be7`; runtime bytes unchanged\
-**Acceptance:** [DESKTOP_001_ACCEPTANCE.json](docs/DESKTOP_001_ACCEPTANCE.json)\
-**Current public receipt:** [CAMERA_003_DEPLOYMENT.json](docs/CAMERA_003_DEPLOYMENT.json)\
-**Next queued feature:** JOURNEY-001 — Player Journey; account development remains last
+**Status snapshot:** 2026-12-16T01:12:07Z (UTC)\
+**Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
+**Active feature:** JOURNEY-001 — accepted; publication pending\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T01:12:07Z\
+**Active branch:** `codex/journey-001-player-progress` — [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42)\
+**Accepted runtime:** `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`\
+**Validation head:** `fa201df42f49625dbbc646b1857b2915a09a5665`; actual PR test checkout `282eb334931d2b41d401a38f3e77dc68c30101fc` has the identical tree\
+**Feature acceptance:** [JOURNEY_001_ACCEPTANCE.json](docs/JOURNEY_001_ACCEPTANCE.json)\
+**Current public receipt:** [DESKTOP_001_DEPLOYMENT.json](docs/DESKTOP_001_DEPLOYMENT.json)\
+**Next queued feature:** POLISH-001 — broader polish and operation; account development remains last
 
-## DESKTOP-001 accepted — publication pending
+## JOURNEY-001 accepted — publication pending
+
+Player Journey adds ten finite learning, play, exploration and design goals worth 1,200 points; four additional curated designs unlock at 100, 350, 700 and 1,200 points. Home/Menu expose Goals, Rewards and existing Badges. Earned designs open Casino Maker and preserve the selected world, table name, other view, rules and live game. Existing customization stays available. Progress is stored with the canonical game and finalized round IDs count once. Migration credits supported recorded facts without using the dealt-hand statistic or inventing missing history. Accounts remain deferred.
+
+The runtime has been unchanged since implementation `32d072ab`, build `a77ab52a1e08`. All three new modules/styles are included in versioned HTML, the 36-asset build fingerprint, the offline core, native copy resources and corresponding checks. Subsequent work corrected test fixtures, captured evidence and documented results.
+
+Completed acceptance:
+
+- 42 model/save/session unit tests; seven native-control integration methods covering migration, reload/idempotence, ownership takeover, active-hand appearance changes and failed-write Retry recovery; WebKit offline reload plus plain/versioned Journey dependencies.
+- 204 responsive Journey UI checks across five simulated viewports and 22 accepted current UI originals. Three accepted actual WebGL originals and 20 passing scene checks confirm earned-design application during a hand, protected state, actual pixel changes and exactly one payout/progress receipt.
+- Broader Chromium follow-up run 49688859593 passed complete existing Original 2D acceptance on phone (174 checks, 49 originals) and desktop (169 checks, 47 originals), plus Classic desktop chip acceptance over all five styles (529 checks, 23 originals). These retain their existing geometry, gameplay, accounting, graphics and source gates. Four phone and three desktop/chip originals were visually sampled and accepted; the full broader image inventory was not individually reviewed.
+- Two separate five-check diagnostic probes confirm the old all-image Promise remained pending on 22 hidden lazy badge images and resolved when only those images became eager. Normal acceptance runs in fresh contexts and does not perform that mutation. The shared readiness helper waits for rendered/unclipped images and fails visible decode/load errors within 15 seconds. Both older chip callers reuse it. Earlier failed jobs remain failed in the record.
+- Native simulator run 49686642550 passed the Xcode build, 125 resource byte comparisons, app launch, one quiet-wager UI test and Live Activity verification. Three original iPhone 17 Pro Max simulator images were reviewed. Native publication and physical-device performance are not claimed.
+
+The two initial 3D screenshot timeouts remain recorded. The completed run used the existing desktop allowance of 90 seconds inside the unchanged 360-second case limit; its captures took 44.746, 3.105 and 16.917 seconds. The scene report does not serialize full pre-apply snapshots separately: their equality comes from verified passing harness comparisons, while post-apply/final states were independently inspected.
+
+Broader CI is not described as all green. The WebKit worlds shard completed 26 of 28 methods successfully. One test had an ambiguous descendant heading selector after Earned designs added a nested heading; it now selects the original direct `h3`, with the viewport assertion preserved. That one-line test correction passes compile/static checks but was not rerun in a browser. The other method's normal/rotated camera displacement failures exactly match the Dec 14 original log (`0.5394317601386334` versus `> 1`); renderer/styles/camera test are unchanged from before Journey. That existing unresolved threshold result is retained for POLISH-001, with no camera fix claimed. No new production regression was established by these failures.
+
+Source/archive/report/image identities, failed attempts, independent reviews and coverage limits are retained in the acceptance receipt. The final source commit adds only documentation and the direct-heading test selector after the validated head. Existing owner authorization covers merge and publication after final release-tree review. Next: merge PR 42, prepare the exact public overlay preserving unrelated files, verify Pages for that release, and compare public bytes/build before marking the feature live.
+
+## DESKTOP-001 complete — published and verified live
+
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **buildb09bb9726282**. Accepted PR41 merged atdeadf79620e30a60695f5b42321b10a0e899de38. The expected-head update published releasee983fe33343c565a04809c759ee34f3f58196c97 over75c513d. [Pages run49680958677](https://github.com/Wh1tkr/queen-city-21/actions/runs/49680958677) succeeded at00:11:42UTC on2026-12-16. At00:12:16UTC, all18 public checks returnedHTTP200 and exact committed bytes/build. No live-user game or preference changes were made.
 
 The complete hosted-table code now sits beside Menu in a native44px header button, clear of the cards and central felt. It opens the existing Players/invitation sheet, follows code replacement, and hides when leaving the shared table or exploring the camera. Original2D retains its existing compact placement/suppression behavior and Players access.
 
@@ -23,11 +45,11 @@ Testing also exposed an actual startup-order gap. Async session ownership can re
 
 Native host/invite/guest/code replacement, all betting targets, four split hands, occupied side results, camera exploration/Reset and Maker return have completed scoped evidence. Deliberate rounds settle exactly once with expected wagers, bank balances and one history entry. All accepted reports have no page or local-asset errors. The last portrait round passed99 checks; root and an independent reviewer accepted its three originals at768x1024/DPR1. The startup pair passes14 candidate and7 negative-control checks. Source mapping verifies all33 stamped runtime assets remain identical after the accepted layout source; the final index difference is only the startup hook/comments and generated stamp.
 
-The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 failed and16 pending. WebKit phone-designs observed the native First hand badge, then lost it during font/image/frame settling before capture; the exact same assertion and gameplay passed in a separate job on the same runtime. Badge/toast/classic source is unchanged; the precise timing cause is not established. The failed capture remains a limitation and no full general-suite success is claimed. No demonstrated production blocker was found. Source merge, the actual six-file public-tree audit, Pages success and observed public bytes remain distinct publication steps under the owner's existing authorization. Production still serves99a9d15c0ae2 at this checkpoint.
+The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 failed and16 pending. WebKit phone-designs observed the native First hand badge, then lost it during font/image/frame settling before capture; the exact same assertion and gameplay passed in a separate job on the same runtime. Badge/toast/classic source is unchanged; the precise timing cause is not established. The failed capture remains a limitation and no full general-suite success is claimed. No demonstrated production blocker was found. Source, merge and release identities are recorded separately in [the deployment receipt](docs/DESKTOP_001_DEPLOYMENT.json). Root and independent actual-GitHub audits confirm197 public files: exactlysix accepted overlays,191 identical remaining files, and no additions/deletions/mode/type changes. Allsix release blobs match accepted source41c6848 and the merge tree. Publication and exact public-byte verification are complete under the owner's existing authorization.
 
 **Limits:** browser coverage uses simulated Chromium sizes/software WebGL, including DPR1 tablet evidence; it does not certify physical iPhone/Safari frame rate or gesture performance. Occupied3D side-result captions remain compact at320px. Historical panorama/material limitations remain. No new native binary is distributed by this web release.
 
-This is a dated handoff. Refresh remote refs and open pull requests before continuing; do not treat it as an automatic deployment monitor. Earlier release sections retain their historical observations.
+DESKTOP-001 ownership is released. At that completion checkpoint JOURNEY-001 was next queued; its current claim is recorded above. Accounts stay last. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. Refresh remote refs and open pull requests before the next claim. Earlier release sections retain their historical observations.
 
 ## CAMERA-003 complete — two-finger movement published
 
@@ -324,8 +346,8 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 2 | TABLE-2D-001 | Responsive 2D table overhaul | All 12 designs, phone/desktop proportions, crowded states and playable controls | Live; 12 layout/gameplay jobs passed, public bytes verified |
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
-| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Accepted; publication pending, PR #41 |
-| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
+| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Complete and published; PR #41 |
+| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | In progress; claimed by ChatGPT |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
 
@@ -335,13 +357,13 @@ Testing applies to each release. Deferring accounts is not a reason to postpone 
 
 - **TABLE-2D-001 — all 2D tables:** completed and live. All 12 designs received the responsive overhaul described above; full approval and pre-publication browser review were honored.
 
-- **DESKTOP-001 — hosted-table code:** the central equipment-row code is replaced in cinematic presentation by a compact header button opening Players. The branch implementation preserves the existing 2D placement. Full code readability, invitations, laptop/phone/tablet orientations and crowded-hand usability have completed focused browser review; publication remains pending.
+- **DESKTOP-001 — hosted-table code:** the central equipment-row code is replaced in cinematic presentation by a compact header button opening Players. The released implementation preserves the existing 2D placement. Full code readability, invitations, laptop/phone/tablet orientations and crowded-hand usability passed focused browser review and are published in buildb09bb9726282.
 - **DESKTOP-001 — camera reachability:** the specific historical post-Reset TriLux failure was resolved by commit `71dbf3f9d45fbf1b9e06c5024ac995a466a9c70a`: camera matrices update immediately, while DOM targets align on the next painted frame. The preserved bounds/accounting test passed without a skip in runs 49222907591 and the final TABLE-2D acceptance. Retain that post-render check; investigate any new layout failure from current evidence before changing the renderer.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. WORLD-002 now publishes the reviewed six-world improvement above; remaining panorama resolution, simple terrain and procedural vegetation are explicitly documented. Future art work should use actual rendered comparisons and preserve that acceptance standard.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
-The hosted-code and reachability requests are the active DESKTOP-001 work. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
+The hosted-code and scoped reachability requests are completed DESKTOP-001 work. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
 
 ### Decisions carried forward
 
