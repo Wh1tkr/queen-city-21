@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:51:40Z (UTC)\
+**Status snapshot:** 2026-12-16T00:59:31Z (UTC)\
 **Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
 **Active feature:** JOURNEY-001 — Player Journey goals and earned cosmetics\
-**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:51:40Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:59:31Z\
 **Active branch:** `codex/journey-001-player-progress`\
 **Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
 **Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
@@ -29,11 +29,15 @@ Local checks completed:42 model/save/session unit tests; inline/module syntax;10
 
 **Follow-up run [49686596929](https://github.com/Wh1tkr/queen-city-21/actions/runs/49686596929):** all 42 unit tests and 204 UI report checks passed. All 22 original PNGs are accepted: 16 are byte-identical to already reviewed captures; six new or changed originals received fresh individual review, including phone/laptop Home. Both actual 3D attempts remain failed at the first screenshot, with no earned-design application or settlement result. The second failure also recorded an aborted startup update probe; its complete failure chain is retained.
 
-A second harness-only correction matches the established desktop screenshot allowance of 90 seconds while retaining the 360-second whole-case deadline. The scene fixture waits for the first native update probe to complete before its saved-shoe reload, preserving the asset-error gate. Primary capture failures are recorded before diagnostics and cannot be overwritten by finalization errors. All rendering, pixel-change, game-state, reward and settlement assertions remain. No runtime file changes: all 37 files (index plus 36 stamped dependencies) still match runtime source `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`.
+**Actual 3D acceptance is complete.** Run [49687569989](https://github.com/Wh1tkr/queen-city-21/actions/runs/49687569989) on `47e662d815fac500d1401806b087ea2a5d855783` passed 42 unit tests and all 20 scene checks. Its three original 1366×768 screenshots were individually accepted by both reviewers. Copper Lounge applies during an active $25 hand, changes actual pixels, preserves canonical/live game state and the selected world/name/decorations, then produces exactly one winning result and Journey receipt. The final bank is $1,025. GL/page/asset/console error lists are empty. The 90-second screenshot allowance completed captures in 44.746, 3.105 and 16.917 seconds inside the unchanged 360-second case deadline. Both earlier 30-second failures remain recorded as failures.
 
-Independent evidence review verified every recorded source and served-file hash against its declared commit and frozen runtime. Integration/offline reports do not contain per-request hash lists; their evidence is exact source/harness identity and the completed test results. The draft acceptance receipt retains both failed 3D scopes and remains pending actual 3D acceptance. Draft [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42) is open. The automatic general/browser/native workflows are still running on the same runtime; no full-suite success is claimed.
+The focused [acceptance receipt](docs/JOURNEY_001_ACCEPTANCE.json) now passes, while release readiness remains pending a separate broader-test correction. All 37 runtime files (index plus 36 stamped dependencies) still match implementation `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`. The independent audit covers seven reports, 175 source-hash entries, 588 recorded requested-file hashes and 21 harness hashes. Pre-application snapshots are not separately serialized in the scene report; equality is supported by the verified harness comparisons, while post-application and final states were independently inspected.
 
-Next: the targeted 3D capture/application/settlement result and original-image review, then completed acceptance, merge, publication and exact public-byte verification. No usable local Chromium binary is installed, so isolated browser evidence runs in GitHub Actions. Existing authorization covers publication after review. Public remains DESKTOP-001. POLISH-001 follows; accounts remain last.
+The broader Original 2D run has ten Chromium failures in its former all-document image decode wait, before geometry/accounting checks. Fifteen completed chip failure logs show the same old wait. New hidden lazy badge images are a source-supported possible cause; the causal probe has not run yet. A harness-only change now waits for rendered/unclipped images with a 15-second bound, failing visible-image decode/load errors. The two chip callers use the same helper. No runtime image-loading behavior is changed.
+
+The explicit `[2d-image-settle]` PR marker runs a bounded diagnostic in a separate context, then the complete existing desktop/phone Original 2D acceptance and one existing Classic desktop chip acceptance over all five styles. The diagnostic records the old Promise pending, promotes only pending hidden lazy images, and requires that same Promise to resolve with pixels. Normal acceptance never performs that mutation. Original geometry, gameplay, accounting, pixel and source gates remain. Default full workflow coverage remains unchanged.
+
+Next: inspect that causal result and the representative broader acceptance; complete final source/release review, merge, publish and verify exact public bytes. Draft [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42) is open. Automatic general/native results remain separate; no full-suite success is claimed. Existing authorization covers publication after review. Public remains DESKTOP-001. POLISH-001 follows; accounts remain last.
 
 ## DESKTOP-001 complete — published and verified live
 

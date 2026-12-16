@@ -1,0 +1,1698 @@
+{
+  "schema_version": 1,
+  "task": "JOURNEY-001",
+  "title": "Player Journey goals and earned cosmetics",
+  "receipt_status": "Focused JOURNEY-001 feature acceptance passed. Release readiness is PENDING the separate broad 2D image-settle diagnosis.",
+  "acceptance_complete": true,
+  "release_acceptance": "PENDING broad 2D image-settle diagnosis",
+  "candidate_runtime_commit": "32d072ab061551511688e58e097ac87fd1132092",
+  "candidate_build": "a77ab52a1e08",
+  "runtime_source_sha256": {
+    "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+    "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+    "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+    "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+    "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+    "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+    "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+    "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+    "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+    "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+    "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+    "img/worlds/casino.png": "3b70956f12e4a62fcd007aa514476822c0bd1ebbd48a8d9f6cebaa95f149b412",
+    "img/worlds/orbital.png": "06bd2fdc6b815e9e6a7740e17561ccc8dd344745a2b60e627bac422663f186e0",
+    "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+    "img/worlds/abyss.png": "74e7c3d989748a7fe410abdc69e423f6749f6741bdf008507e1c14fde575f7d0",
+    "img/worlds/volcanic.png": "8faced65c90a74e0df4dbe9af0cece8958cedfb92355354266541d07dd3b3c6c",
+    "img/worlds/christmas.png": "18330f833e671f4fa07c07db8eccc61f9ed7143d4a71c9edeabfe3d68556e0af",
+    "img/worlds/casino-exterior-v2.webp": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+    "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+    "img/worlds/orbital-preview.webp": "cf694e3279817502acb3a21fafc975d5ac68f46743abcff1a293c6c894ec670f",
+    "img/worlds/grove-preview.webp": "8d42d22c3032fba9cad8689bc757d89e938e3c81037ea8858f6cdabe97023753",
+    "img/worlds/abyss-preview.webp": "fecb26c4080eaf818fbd5bf71c1936b423d078fb95c3da38eab0a4c67fe9210c",
+    "img/worlds/volcanic-preview.webp": "cda9d6ea551c575bb75cfe603d3f0712682b8dc48a5d1bc1b639717187418b35",
+    "img/worlds/christmas-preview.webp": "01619e1a075b995444907d9ab45c641195726d2e0f0270bf6d7d4906f1c3ca43",
+    "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+    "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+    "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+    "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+    "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+    "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+    "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+    "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+    "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+    "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+    "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5"
+  },
+  "source_audit": {
+    "status": "Passed for all seven archived reports and all three recorded commits. Final release source audit remains pending.",
+    "audited_commits": [
+      "32d072ab061551511688e58e097ac87fd1132092",
+      "6d392a51ff0b5cf6ba99d69e2a9a0868f4debe1b",
+      "47e662d815fac500d1401806b087ea2a5d855783"
+    ],
+    "recorded_source_hash_entries": 175,
+    "distinct_recorded_source_paths": 25,
+    "requested_file_hash_entries": 588,
+    "distinct_requested_file_paths": 56,
+    "harness_hash_entries": 21,
+    "all_recorded_source_hashes_match_declared_commits": true,
+    "all_requested_file_hashes_match_declared_and_candidate_commits": true,
+    "all_harness_hashes_match_declared_commits": true,
+    "all_37_runtime_files_identical_between_audited_commits": true,
+    "harness_difference": "Only scripts/check_journey.py differs among the three recorded harness manifests.",
+    "requested_file_coverage_limit": "Integration and offline reports do not contain requested-file lists. Their source manifests were verified; request-level coverage is not inferred for those scopes.",
+    "archive_verification": "All seven reports and every extracted archive member match the corresponding downloaded ZIP member byte for byte."
+  },
+  "scope_status": {
+    "model_and_source_checks": "Passed: 42 unit tests in each recorded run, with CI job identities below.",
+    "original_2d_integration": "Passed: seven first-run integration tests cover atomic saves, reloads, ownership, and active-hand appearance preservation.",
+    "ui_and_fallback": "Passed within the recorded simulated viewport scope. The follow-up has 204 checks and 22 accepted original PNGs.",
+    "offline": "Passed: the first-run WebKit offline reopening test.",
+    "actual_3d": "Passed: 20 checks and three original screenshots in run 49687569989, independently accepted by the lead reviewer and UI contributor. Both earlier scene attempts remain failed."
+  },
+  "visual_review": {
+    "status": "Accepted for recorded UI, Original 2D Maker, forced fallback, and the final actual software WebGL scene captures.",
+    "first_run_original_pngs": 20,
+    "first_run_review": "All 20 original PNGs were inspected individually by the lead reviewer or UI contributor and accepted.",
+    "followup_original_pngs": 22,
+    "followup_review": "Sixteen files have exactly the same SHA-256 as accepted first-run originals. The other six original PNGs received fresh individual review and were accepted.",
+    "followup_fresh_lead_review": [
+      "phone-earned-maker-2d.png",
+      "phone-rewards-end.png",
+      "phone-rewards.png"
+    ],
+    "followup_fresh_ui_review": [
+      "laptop-goals-end.png",
+      "laptop-home-journey.png",
+      "phone-home-journey.png"
+    ],
+    "nonblocking_observation": "At 844 by 390, initial Goals and Rewards views place cards below the rank summary and section introduction. The end capture and reachability checks confirm access. This density observation was accepted without a runtime change.",
+    "review_boundary": "Original PNGs were reviewed, not only a montage. Byte-identical reuse is recorded per image. Both earlier failed scene attempts still have no accepted screenshots; the final run adds three newly reviewed actual 3D originals.",
+    "archived_original_png_files": 45,
+    "distinct_original_png_versions_reviewed": 29,
+    "followup_byte_identical_acceptances": 16,
+    "followup_fresh_individual_reviews": 6,
+    "actual_3d_original_pngs": 3,
+    "actual_3d_reviewers": [
+      "Lead reviewer",
+      "UI contributor"
+    ],
+    "actual_3d_review": "Both reviewers opened and accepted all three original before, Maker, and after PNGs individually."
+  },
+  "runs": [
+    {
+      "id": 49685693905,
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49685693905",
+      "source_commit": "32d072ab061551511688e58e097ac87fd1132092",
+      "build": "a77ab52a1e08",
+      "acceptance_status": "Partial evidence only. The scene scope failed; this run does not complete release acceptance.",
+      "runtime_identical_to_candidate": true,
+      "harness_sha256": {
+        "scripts/check_journey.py": "9cb52cb075a0194e465f9380b0de1ab74e4d463ad300eaff6596b9696d72d899",
+        "tests/test_journey_integration.py": "41a5f3a1437c22d6606c807283a0657697217303b8433a75af591a7171f12506",
+        ".github/workflows/journey.yml": "369de7515a49866bc6026e57f6937013e5b9da822d637225dd6ebe7023b32339"
+      },
+      "unit_checks": {
+        "job_id": 153046284309,
+        "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49685693905/job/153046284309",
+        "status": "passed",
+        "unit_tests_passed": 42,
+        "command": "node --test tests/journey.test.cjs tests/save-store.test.cjs tests/session-guard.test.cjs",
+        "evidence_basis": "The lead contributor verified this CI job. No separate downloaded unit-test artifact or log hash is included."
+      },
+      "artifacts": [
+        {
+          "name": "journey-integration",
+          "scope": "integration",
+          "profile": "all",
+          "browser": "chromium",
+          "source_commit": "32d072ab061551511688e58e097ac87fd1132092",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-integration.zip",
+          "archive_sha256": "c83df200ad64e02c3f8d19d47500dd17f2c0bbc584854f026910bbb88e92a8cc",
+          "archive_bytes": 28336,
+          "archive_member_count": 8,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "7d2a0afa4a070145cafdede6d98c3fde5316248bfb9585ef96b843efcc98e874",
+          "status": "passed",
+          "acceptance": "Accepted within this recorded scope.",
+          "started_utc": "2026-12-16T00:42:05.514607+00:00",
+          "finished_utc": "2026-12-16T00:45:29.022410+00:00",
+          "elapsed_seconds": 203.508,
+          "deadline_seconds": 360,
+          "completed_report_checks": 3,
+          "passed_report_checks": 3,
+          "failed_report_checks": 0,
+          "tests": [
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_active_hand_native_design_and_earned_apply_preserve_game",
+              "status": "passed"
+            },
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_failed_settlement_write_retries_progress_with_same_safe_round",
+              "status": "passed"
+            },
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_legacy_migration_uses_completed_facts_not_started_hand_count",
+              "status": "passed"
+            },
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_native_lesson_unlocks_once_and_replay_preserves_award",
+              "status": "passed"
+            },
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_native_round_next_and_reload_do_not_repeat_progress",
+              "status": "passed"
+            },
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_reloading_held_settlement_keeps_one_history_and_award",
+              "status": "passed"
+            },
+            {
+              "id": "test_journey_integration.JourneyIntegrationTests.test_stale_tab_takeover_reads_latest_journey_and_accounting",
+              "status": "passed"
+            }
+          ],
+          "images": [],
+          "request_hash_coverage": "No requested-file lists are present in this report.",
+          "test_count": 7,
+          "case_evidence": [
+            {
+              "file": "cases/test_active_hand_native_design_and_earned_apply_preserve_game.json",
+              "sha256": "3f30030727b901512a296c1576687fe5462d9c00938fb1e6aac613d51b029e76"
+            },
+            {
+              "file": "cases/test_failed_settlement_write_retries_progress_with_same_safe_round.json",
+              "sha256": "0f2c470f2ba1ea7306e9a69d2f18ad5402197010b763561ef876afe89a62223e"
+            },
+            {
+              "file": "cases/test_legacy_migration_uses_completed_facts_not_started_hand_count.json",
+              "sha256": "26b9e28d45c48a736c0e75f636acb72b5b6d9daef19f1d4dd3fad702f57fde2d"
+            },
+            {
+              "file": "cases/test_native_lesson_unlocks_once_and_replay_preserves_award.json",
+              "sha256": "64593f775c60b98d105401fb4ba871bc22bae2fa335889ba3e2bc388b7a50c72"
+            },
+            {
+              "file": "cases/test_native_round_next_and_reload_do_not_repeat_progress.json",
+              "sha256": "9a611cf9bb1bb5a8b8737641a78b85fe1616f7ae113f0764d19f5c0e6be23c31"
+            },
+            {
+              "file": "cases/test_reloading_held_settlement_keeps_one_history_and_award.json",
+              "sha256": "4f3860786a64cd612547576ab54f4721f3d2f739250c0b23a1ae17a0c2441cbe"
+            },
+            {
+              "file": "cases/test_stale_tab_takeover_reads_latest_journey_and_accounting.json",
+              "sha256": "caa3efcd405de08d21c7a217262d1d32d4fd79f6bf8ecb00db5988c6c5fce934"
+            }
+          ]
+        },
+        {
+          "name": "journey-ui",
+          "scope": "ui",
+          "profile": "all",
+          "browser": "chromium",
+          "source_commit": "32d072ab061551511688e58e097ac87fd1132092",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-ui.zip",
+          "archive_sha256": "e9be884fee29901ee9f45dcfcd140f6f2da74473811b47c04d0322f30fa0eed7",
+          "archive_bytes": 3410060,
+          "archive_member_count": 21,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "0ad96976d8e1266ce5f5f892c62976c6e7f390cc98bdd76f1bf1f42b07af557d",
+          "status": "passed",
+          "acceptance": "Accepted within this recorded scope.",
+          "started_utc": "2026-12-16T00:41:40.412078+00:00",
+          "finished_utc": "2026-12-16T00:42:21.423398+00:00",
+          "elapsed_seconds": 41.011,
+          "deadline_seconds": 240,
+          "completed_report_checks": 172,
+          "passed_report_checks": 172,
+          "failed_report_checks": 0,
+          "tests": [],
+          "images": [
+            {
+              "file": "small-phone-goals.png",
+              "sha256": "40cc528798171b267c0b2719db950c13ead120051521eb7c1fb26c82749a1825",
+              "viewport": {
+                "width": 320,
+                "height": 568
+              },
+              "png_width": 320,
+              "png_height": 568,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "small-phone-goals-end.png",
+              "sha256": "5ea2c48478d982586f36d374e10da9af955bd8e050212c892602e2acc71c1d64",
+              "viewport": {
+                "width": 320,
+                "height": 568
+              },
+              "png_width": 320,
+              "png_height": 568,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "small-phone-rewards.png",
+              "sha256": "11df94b05b12cd061f19cd01d1763619753f8cbac1f8b5d266706c6335cf0fde",
+              "viewport": {
+                "width": 320,
+                "height": 568
+              },
+              "png_width": 320,
+              "png_height": 568,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "phone-goals.png",
+              "sha256": "acd0366db6bde639d96a1568b4a6c0d4b8aba778936c698b1df6faec7c467257",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "phone-goals-end.png",
+              "sha256": "7ee9c04b898de77fa9e1b102f1fdeec53397e50c34fde9ea8d21948e9031e0d7",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "phone-rewards.png",
+              "sha256": "715cd39bf89a52f7ce935270ffb946a7d9029bc4e894788107a7204858ce6fb2",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "phone-rewards-end.png",
+              "sha256": "a474df08fc5b8279596891f7cf733f9c66ec8086b786a6b60ee882ba03a14862",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "The final reward name, locked control, threshold, and remaining-point caption are readable without footer overlap."
+              }
+            },
+            {
+              "file": "phone-badges.png",
+              "sha256": "187733543cab6ca25df0271d129b6a22494cb043b5f6be62db5ae0439bec44f3",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "phone-earned-maker-2d.png",
+              "sha256": "1ba7f6d69a0899f64ed8f8149ec7b9bc0dc826e80a80bcd032b8dc9b62b2b80e",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Copper Lounge is visible in the actual 2D preview. Its In use state and Use control are readable above the Maker footer."
+              }
+            },
+            {
+              "file": "landscape-goals.png",
+              "sha256": "59a580bd70e09d135375a2e41c175b7f1241fea09e915729619ee2d23d1504bc",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "png_width": 844,
+              "png_height": 390,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Header, close control, tabs, and progress remain clear. Cards begin below the initial fold; this is a nonblocking density observation."
+              }
+            },
+            {
+              "file": "landscape-goals-end.png",
+              "sha256": "b71fea23789eb07d316bd8d08e62cca6725862880ca54177db8fa142b451a084",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "png_width": 844,
+              "png_height": 390,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "The final goal action and completed milestone are fully visible between the fixed tabs and footer."
+              }
+            },
+            {
+              "file": "landscape-rewards.png",
+              "sha256": "f327fdd73e71794c5b97cab8d9f5dce61536547313649c3abb4307f07f31b42e",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "png_width": 844,
+              "png_height": 390,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Header, focused tab, and rank progress remain clear. Cards begin below the initial fold; this is a nonblocking density observation."
+              }
+            },
+            {
+              "file": "tablet-goals.png",
+              "sha256": "a65e6d55321d9493d3b1e8b527430968c15b17b939e89159bdf33d1923502720",
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "png_width": 768,
+              "png_height": 1024,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "The portrait tablet fits two readable columns with clean title and detail wrapping."
+              }
+            },
+            {
+              "file": "tablet-goals-end.png",
+              "sha256": "bab707f60c4eb92e61956dd6dec8d4013d0403c33e79dee55ec50e2e887eadaa",
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "png_width": 768,
+              "png_height": 1024,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Lower rows are aligned, and the final Maker action and completed goal fit above the footer."
+              }
+            },
+            {
+              "file": "tablet-rewards.png",
+              "sha256": "5409ea1bc987be35a191b920dc2bb45a5ea8af7c700d7189c0d1d2534025c8b8",
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "png_width": 768,
+              "png_height": 1024,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Both leading reward cards fit comfortably with readable descriptions and distinct earned or locked controls."
+              }
+            },
+            {
+              "file": "laptop-goals.png",
+              "sha256": "01587a3e726d0689a04f83a7aa5cf57e16de536e6158a1c2c74f2b5d37f7e711",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Readable rank summary and two-column goals. Partial lower cards indicate normal scroll continuation."
+              }
+            },
+            {
+              "file": "laptop-goals-end.png",
+              "sha256": "82421850854904b5db86e95ed8525b9d7d69140017615bef9d36df5e53bf70d4",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Final actions and completed-goal progress, awarded points, and date remain readable above the fixed footer."
+              }
+            },
+            {
+              "file": "laptop-rewards.png",
+              "sha256": "af45472fc4e30a4fe6a3476c7cd3808dbc60f9ee4a7e9f01e54fb41c8862f6dc",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Reward previews, names, and earned or locked states are distinct. The keyboard focus outline is visible."
+              }
+            },
+            {
+              "file": "laptop-rewards-end.png",
+              "sha256": "1c1b58c4040c635d96c05492afe02d6a48dc4784ab1ec9dda99618ca461eaa4d",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Final reward cards, thresholds, disabled controls, and remaining-point captions are readable above the footer."
+              }
+            },
+            {
+              "file": "phone-earned-fallback.png",
+              "sha256": "d6f9487ea6d6945e534102c2221d43d22e5faccd26ee3824051f0efc1b4b5087",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            }
+          ],
+          "device_scale_factor": 1,
+          "fixture_error_counts": [
+            {
+              "name": "small-phone",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "phone",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "landscape",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "tablet",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "laptop",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "fallback",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 1
+            }
+          ],
+          "expected_fallback_console_message": "THREE.WebGLRenderer: Error creating WebGL context."
+        },
+        {
+          "name": "journey-offline",
+          "scope": "offline",
+          "profile": "all",
+          "browser": "webkit",
+          "source_commit": "32d072ab061551511688e58e097ac87fd1132092",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-offline.zip",
+          "archive_sha256": "a65fe503eb759a29c7a085354b2757db7cc6584336e5216c72e7775206575206",
+          "archive_bytes": 2152,
+          "archive_member_count": 1,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "14006aa94a449e4f20263a39012fd2bf63f725e2486b58eca95c935188e157fa",
+          "status": "passed",
+          "acceptance": "Accepted within this recorded scope.",
+          "started_utc": "2026-12-16T00:42:19.179272+00:00",
+          "finished_utc": "2026-12-16T00:42:43.425112+00:00",
+          "elapsed_seconds": 24.246,
+          "deadline_seconds": 180,
+          "completed_report_checks": 3,
+          "passed_report_checks": 3,
+          "failed_report_checks": 0,
+          "tests": [
+            {
+              "id": "test_offline.OfflineAndLoadingTests.test_the_game_opens_again_with_no_signal",
+              "status": "passed"
+            }
+          ],
+          "images": [],
+          "request_hash_coverage": "No requested-file lists are present in this report.",
+          "test_count": 1
+        },
+        {
+          "name": "journey-scene",
+          "scope": "scene",
+          "profile": "all",
+          "browser": "chromium",
+          "source_commit": "32d072ab061551511688e58e097ac87fd1132092",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-scene.zip",
+          "archive_sha256": "2766e16c42740ca77054eeecbe5bd2d86771452bd3f2247bbe3c6f36b6fda6db",
+          "archive_bytes": 4914,
+          "archive_member_count": 1,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "3924e1364da677b2c418acf033a5dd46784fad8348e5f6b20b904dc52a803a4e",
+          "status": "failed",
+          "acceptance": "FAILED. Not accepted for actual 3D.",
+          "started_utc": "2026-12-16T00:41:39.632458+00:00",
+          "finished_utc": "2026-12-16T00:43:08.815263+00:00",
+          "elapsed_seconds": 89.183,
+          "deadline_seconds": 360,
+          "completed_report_checks": 2,
+          "passed_report_checks": 2,
+          "failed_report_checks": 0,
+          "tests": [],
+          "images": [],
+          "failure_stage": "Capturing scene-active-before",
+          "failure_chain": [
+            "The original active-hand page screenshot exceeded its 30-second timeout.",
+            "The fallback failure screenshot also exceeded its 5-second timeout."
+          ],
+          "observed_before_failure": {
+            "scene": "ready",
+            "phase": "player",
+            "world": "casino",
+            "canvas": {
+              "width": 1844,
+              "height": 1036,
+              "cssWidth": 1366,
+              "cssHeight": 768
+            },
+            "graphics_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "graphics_error_count": 0
+          },
+          "observation_limit": "A mounted software WebGL scene was observed, but no original scene PNG was captured and the required reward-application comparison did not complete."
+        }
+      ]
+    },
+    {
+      "id": 49686596929,
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49686596929",
+      "source_commit": "6d392a51ff0b5cf6ba99d69e2a9a0868f4debe1b",
+      "build": "a77ab52a1e08",
+      "acceptance_status": "Partial evidence only. The scene scope failed; this run does not complete release acceptance.",
+      "runtime_identical_to_candidate": true,
+      "harness_sha256": {
+        "scripts/check_journey.py": "7a673e63d87a508b945119ebfc19414df7cf30cdb27fe2ce3e5887a447f8e17c",
+        "tests/test_journey_integration.py": "41a5f3a1437c22d6606c807283a0657697217303b8433a75af591a7171f12506",
+        ".github/workflows/journey.yml": "369de7515a49866bc6026e57f6937013e5b9da822d637225dd6ebe7023b32339"
+      },
+      "unit_checks": {
+        "job_id": 153049378203,
+        "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49686596929/job/153049378203",
+        "status": "passed",
+        "unit_tests_passed": 42,
+        "command": "node --test tests/journey.test.cjs tests/save-store.test.cjs tests/session-guard.test.cjs",
+        "evidence_basis": "The lead contributor verified this CI job. No separate downloaded unit-test artifact or log hash is included."
+      },
+      "artifacts": [
+        {
+          "name": "journey-ui",
+          "scope": "ui",
+          "profile": "all",
+          "browser": "chromium",
+          "source_commit": "6d392a51ff0b5cf6ba99d69e2a9a0868f4debe1b",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-ui.zip",
+          "archive_sha256": "4995e143d2e5f45da962caccc89122e5204d38777e23d221a187bf70882be927",
+          "archive_bytes": 4211374,
+          "archive_member_count": 23,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "dbcad3854ba8a9aa20f3eec72aa3fdd53bbaf81158eba6b5d66342c41299f180",
+          "status": "passed",
+          "acceptance": "Accepted within this recorded scope.",
+          "started_utc": "2026-12-16T00:47:14.192963+00:00",
+          "finished_utc": "2026-12-16T00:47:52.703284+00:00",
+          "elapsed_seconds": 38.51,
+          "deadline_seconds": 240,
+          "completed_report_checks": 204,
+          "passed_report_checks": 204,
+          "failed_report_checks": 0,
+          "tests": [],
+          "images": [
+            {
+              "file": "small-phone-goals.png",
+              "sha256": "40cc528798171b267c0b2719db950c13ead120051521eb7c1fb26c82749a1825",
+              "viewport": {
+                "width": 320,
+                "height": 568
+              },
+              "png_width": 320,
+              "png_height": 568,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "small-phone-goals.png",
+                "source_sha256": "40cc528798171b267c0b2719db950c13ead120051521eb7c1fb26c82749a1825",
+                "original_reviewer": "Lead reviewer"
+              }
+            },
+            {
+              "file": "small-phone-goals-end.png",
+              "sha256": "5ea2c48478d982586f36d374e10da9af955bd8e050212c892602e2acc71c1d64",
+              "viewport": {
+                "width": 320,
+                "height": 568
+              },
+              "png_width": 320,
+              "png_height": 568,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "small-phone-goals-end.png",
+                "source_sha256": "5ea2c48478d982586f36d374e10da9af955bd8e050212c892602e2acc71c1d64",
+                "original_reviewer": "Lead reviewer"
+              }
+            },
+            {
+              "file": "small-phone-rewards.png",
+              "sha256": "11df94b05b12cd061f19cd01d1763619753f8cbac1f8b5d266706c6335cf0fde",
+              "viewport": {
+                "width": 320,
+                "height": 568
+              },
+              "png_width": 320,
+              "png_height": 568,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "small-phone-rewards.png",
+                "source_sha256": "11df94b05b12cd061f19cd01d1763619753f8cbac1f8b5d266706c6335cf0fde",
+                "original_reviewer": "Lead reviewer"
+              }
+            },
+            {
+              "file": "phone-home-journey.png",
+              "sha256": "2f08be5989c595df2978ab8057968f8fc197f8ab351da9b0e4b9b3aed4e16a98",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Fresh original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "The Journey card is fully visible beneath Friends and Training with readable rank, points, next design, progress, and arrow. Play and Maker keep their visual priority."
+              }
+            },
+            {
+              "file": "phone-goals.png",
+              "sha256": "acd0366db6bde639d96a1568b4a6c0d4b8aba778936c698b1df6faec7c467257",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "phone-goals.png",
+                "source_sha256": "acd0366db6bde639d96a1568b4a6c0d4b8aba778936c698b1df6faec7c467257",
+                "original_reviewer": "Lead reviewer"
+              }
+            },
+            {
+              "file": "phone-goals-end.png",
+              "sha256": "7ee9c04b898de77fa9e1b102f1fdeec53397e50c34fde9ea8d21948e9031e0d7",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "phone-goals-end.png",
+                "source_sha256": "7ee9c04b898de77fa9e1b102f1fdeec53397e50c34fde9ea8d21948e9031e0d7",
+                "original_reviewer": "Lead reviewer"
+              }
+            },
+            {
+              "file": "phone-rewards.png",
+              "sha256": "ea9830b041a9bc929c2c8f52c6cc04816b6f50e00985e0fa2b7d6169addcf59a",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Fresh original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Accepted by the lead reviewer with no material visual defect recorded."
+              }
+            },
+            {
+              "file": "phone-rewards-end.png",
+              "sha256": "ed9ccbb9ac3353584184fd36714aace76851c7acd9331dcb4cd520bcbf2ca2d6",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Fresh original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "The final reward name, locked control, threshold, and remaining-point caption are readable without footer overlap."
+              }
+            },
+            {
+              "file": "phone-badges.png",
+              "sha256": "187733543cab6ca25df0271d129b6a22494cb043b5f6be62db5ae0439bec44f3",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "phone-badges.png",
+                "source_sha256": "187733543cab6ca25df0271d129b6a22494cb043b5f6be62db5ae0439bec44f3",
+                "original_reviewer": "Lead reviewer"
+              }
+            },
+            {
+              "file": "phone-earned-maker-2d.png",
+              "sha256": "b8854c9dbf7143d69f2295a13d7d502f58342c0e36963554432d95012607b506",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Fresh original PNG inspected individually.",
+                "reviewer": "Lead reviewer",
+                "finding": "Copper Lounge is visible in the actual 2D preview. Its In use state and Use control are readable above the Maker footer."
+              }
+            },
+            {
+              "file": "landscape-goals.png",
+              "sha256": "59a580bd70e09d135375a2e41c175b7f1241fea09e915729619ee2d23d1504bc",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "png_width": 844,
+              "png_height": 390,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "landscape-goals.png",
+                "source_sha256": "59a580bd70e09d135375a2e41c175b7f1241fea09e915729619ee2d23d1504bc",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "landscape-goals-end.png",
+              "sha256": "b71fea23789eb07d316bd8d08e62cca6725862880ca54177db8fa142b451a084",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "png_width": 844,
+              "png_height": 390,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "landscape-goals-end.png",
+                "source_sha256": "b71fea23789eb07d316bd8d08e62cca6725862880ca54177db8fa142b451a084",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "landscape-rewards.png",
+              "sha256": "f327fdd73e71794c5b97cab8d9f5dce61536547313649c3abb4307f07f31b42e",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "png_width": 844,
+              "png_height": 390,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "landscape-rewards.png",
+                "source_sha256": "f327fdd73e71794c5b97cab8d9f5dce61536547313649c3abb4307f07f31b42e",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "tablet-goals.png",
+              "sha256": "a65e6d55321d9493d3b1e8b527430968c15b17b939e89159bdf33d1923502720",
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "png_width": 768,
+              "png_height": 1024,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "tablet-goals.png",
+                "source_sha256": "a65e6d55321d9493d3b1e8b527430968c15b17b939e89159bdf33d1923502720",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "tablet-goals-end.png",
+              "sha256": "bab707f60c4eb92e61956dd6dec8d4013d0403c33e79dee55ec50e2e887eadaa",
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "png_width": 768,
+              "png_height": 1024,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "tablet-goals-end.png",
+                "source_sha256": "bab707f60c4eb92e61956dd6dec8d4013d0403c33e79dee55ec50e2e887eadaa",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "tablet-rewards.png",
+              "sha256": "5409ea1bc987be35a191b920dc2bb45a5ea8af7c700d7189c0d1d2534025c8b8",
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "png_width": 768,
+              "png_height": 1024,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "tablet-rewards.png",
+                "source_sha256": "5409ea1bc987be35a191b920dc2bb45a5ea8af7c700d7189c0d1d2534025c8b8",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "laptop-home-journey.png",
+              "sha256": "bdf545826c41d6c10581098e29bad83cdfa7be8057e6b91c0ebe0bd4637a0c76",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Fresh original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "The Journey card fits the Home column and remains fully above the lower viewport edge without clipping or overlap."
+              }
+            },
+            {
+              "file": "laptop-goals.png",
+              "sha256": "01587a3e726d0689a04f83a7aa5cf57e16de536e6158a1c2c74f2b5d37f7e711",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "laptop-goals.png",
+                "source_sha256": "01587a3e726d0689a04f83a7aa5cf57e16de536e6158a1c2c74f2b5d37f7e711",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "laptop-goals-end.png",
+              "sha256": "0528a89388c74fb09770d214df9e443eeee476502aca5e57e55019f054fb29de",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Fresh original PNG inspected individually.",
+                "reviewer": "UI contributor",
+                "finding": "Final actions and completed-goal progress, awarded points, and date remain readable above the fixed footer."
+              }
+            },
+            {
+              "file": "laptop-rewards.png",
+              "sha256": "af45472fc4e30a4fe6a3476c7cd3808dbc60f9ee4a7e9f01e54fb41c8862f6dc",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "laptop-rewards.png",
+                "source_sha256": "af45472fc4e30a4fe6a3476c7cd3808dbc60f9ee4a7e9f01e54fb41c8862f6dc",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "laptop-rewards-end.png",
+              "sha256": "1c1b58c4040c635d96c05492afe02d6a48dc4784ab1ec9dda99618ca461eaa4d",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "laptop-rewards-end.png",
+                "source_sha256": "1c1b58c4040c635d96c05492afe02d6a48dc4784ab1ec9dda99618ca461eaa4d",
+                "original_reviewer": "UI contributor"
+              }
+            },
+            {
+              "file": "phone-earned-fallback.png",
+              "sha256": "d6f9487ea6d6945e534102c2221d43d22e5faccd26ee3824051f0efc1b4b5087",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "png_width": 390,
+              "png_height": 844,
+              "original_bytes_match_report_and_archive": true,
+              "capture_method": "Playwright page.screenshot",
+              "visual_review": {
+                "status": "accepted",
+                "method": "Acceptance inherited from the individually reviewed, byte-identical original.",
+                "source_run_id": 49685693905,
+                "source_file": "phone-earned-fallback.png",
+                "source_sha256": "d6f9487ea6d6945e534102c2221d43d22e5faccd26ee3824051f0efc1b4b5087",
+                "original_reviewer": "Lead reviewer"
+              }
+            }
+          ],
+          "device_scale_factor": 1,
+          "fixture_error_counts": [
+            {
+              "name": "small-phone",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "phone",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "landscape",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "tablet",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "laptop",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0
+            },
+            {
+              "name": "fallback",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 1
+            }
+          ],
+          "expected_fallback_console_message": "THREE.WebGLRenderer: Error creating WebGL context."
+        },
+        {
+          "name": "journey-scene",
+          "scope": "scene",
+          "profile": "all",
+          "browser": "chromium",
+          "source_commit": "6d392a51ff0b5cf6ba99d69e2a9a0868f4debe1b",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-scene.zip",
+          "archive_sha256": "0caa48427ed41d31dfaf9141d72c6cf691c4091e035a987a1f450f8893a9d40c",
+          "archive_bytes": 5129,
+          "archive_member_count": 1,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "9913ebf46d0422b018715f9ee665b32d78eb153fcaf85bc9aaef08fc9ae7b11c",
+          "status": "failed",
+          "acceptance": "FAILED. Not accepted for actual 3D.",
+          "started_utc": "2026-12-16T00:47:10.366210+00:00",
+          "finished_utc": "2026-12-16T00:48:12.278917+00:00",
+          "elapsed_seconds": 61.913,
+          "deadline_seconds": 360,
+          "completed_report_checks": 2,
+          "passed_report_checks": 1,
+          "failed_report_checks": 1,
+          "tests": [],
+          "images": [],
+          "failure_stage": "Capturing scene-active-before",
+          "failure_chain": [
+            "The Chromium viewport screenshot exceeded its 30-second deadline.",
+            "During cleanup, the local-asset assertion failed after a document request ended with net::ERR_ABORTED.",
+            "The fallback failure screenshot also exceeded its 5-second deadline."
+          ],
+          "observed_before_failure": {
+            "scene": "ready",
+            "phase": "player",
+            "world": "casino",
+            "canvas": {
+              "width": 1844,
+              "height": 1036,
+              "cssWidth": 1366,
+              "cssHeight": 768
+            },
+            "graphics_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "graphics_error_count": 0
+          },
+          "observation_limit": "A mounted software WebGL scene was observed, but no original scene PNG was captured and the required reward-application comparison did not complete."
+        }
+      ],
+      "scopes_not_repeated": [
+        "integration",
+        "offline"
+      ],
+      "prior_scope_evidence": "The passing first-run integration and offline reports are retained separately. Their runtime files are identical to this run; those tests are not counted as newly rerun here."
+    },
+    {
+      "id": 49687569989,
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49687569989",
+      "source_commit": "47e662d815fac500d1401806b087ea2a5d855783",
+      "build": "a77ab52a1e08",
+      "acceptance_status": "The focused actual 3D feature gate passed. Release readiness remains pending the separate broad 2D image-settle diagnosis.",
+      "runtime_identical_to_candidate": true,
+      "harness_sha256": {
+        "scripts/check_journey.py": "b25d54da0cbf566f1a442b43d1f8f3da827b89f735591e66f8e7695d3b6cb196",
+        "tests/test_journey_integration.py": "41a5f3a1437c22d6606c807283a0657697217303b8433a75af591a7171f12506",
+        ".github/workflows/journey.yml": "369de7515a49866bc6026e57f6937013e5b9da822d637225dd6ebe7023b32339"
+      },
+      "unit_checks": {
+        "job_id": 153052722878,
+        "job_url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49687569989/job/153052722878",
+        "status": "passed",
+        "unit_tests_passed": 42,
+        "command": "node --test tests/journey.test.cjs tests/save-store.test.cjs tests/session-guard.test.cjs",
+        "evidence_basis": "The lead contributor verified this CI job. No separate downloaded unit-test artifact or log hash is included."
+      },
+      "artifacts": [
+        {
+          "name": "journey-scene",
+          "artifact_id": 16950070152,
+          "scope": "scene",
+          "profile": "all",
+          "browser": "chromium",
+          "source_commit": "47e662d815fac500d1401806b087ea2a5d855783",
+          "source_dirty": false,
+          "recorded_source_manifest_matches_candidate": true,
+          "archive_file": "journey-scene.zip",
+          "archive_sha256": "9e3d3e71eb1055b0fe9565cea26430d9128836663a7aadd8797ba01a22abbf70",
+          "archive_bytes": 2901552,
+          "archive_member_count": 4,
+          "all_archive_members_match_extracted_bytes": true,
+          "report_file": "report.json",
+          "report_sha256": "485f7cc541d2fb44eea6b466ec7c58e0ec41b0099b16bdb594497a0bcee8c7a1",
+          "status": "passed",
+          "acceptance": "Accepted for the recorded actual software WebGL active-hand reward application and settlement scope.",
+          "started_utc": "2026-12-16T00:53:54.089040+00:00",
+          "finished_utc": "2026-12-16T00:56:15.533823+00:00",
+          "elapsed_seconds": 141.445,
+          "deadline_seconds": 360,
+          "device_scale_factor": 1,
+          "completed_report_checks": 20,
+          "passed_report_checks": 20,
+          "failed_report_checks": 0,
+          "checks": [
+            {
+              "name": "scene-active-before.png matches the full DPR 1 viewport",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D earned reward keeps canonical game and progress",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D earned reward applies the whole earned design",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D earned reward retains the selected world",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D earned reward preserves the table name",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D earned reward preserves the decoration preference",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D earned reward preserves the other view's design",
+              "passed": true
+            },
+            {
+              "name": "Applying the reward preserves live hand, wagers and training",
+              "passed": true
+            },
+            {
+              "name": "scene-earned-maker.png matches the full DPR 1 viewport",
+              "passed": true
+            },
+            {
+              "name": "scene-active-after.png matches the full DPR 1 viewport",
+              "passed": true
+            },
+            {
+              "name": "Actual table pixels change with the earned design",
+              "passed": true
+            },
+            {
+              "name": "Returning from Maker preserves canonical state",
+              "passed": true
+            },
+            {
+              "name": "Returning from Maker preserves the live hand",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D round pays once",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D round earns exactly one progress receipt",
+              "passed": true
+            },
+            {
+              "name": "Next hand retains one history, payout and Journey award",
+              "passed": true
+            },
+            {
+              "name": "Actual 3D has no graphics console errors",
+              "passed": true
+            },
+            {
+              "name": "actual-3d has no page errors",
+              "passed": true
+            },
+            {
+              "name": "actual-3d has no local asset errors",
+              "passed": true
+            },
+            {
+              "name": "Runtime files remain the tested source",
+              "passed": true
+            }
+          ],
+          "tests": [],
+          "images": [
+            {
+              "file": "scene-active-before.png",
+              "sha256": "e94e16e0061ec12288d148b2095881192d9cdc55348fa9f139e653576d06a310",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "kind": "Original visible viewport with actual table and game UI (Chromium CDP)",
+              "capture_method": "Page.captureScreenshot",
+              "capture_request": {
+                "format": "png",
+                "fromSurface": true,
+                "captureBeyondViewport": false
+              },
+              "capture_timeout_ms": 90000,
+              "capture_elapsed_seconds": 44.746,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually at full viewport.",
+                "reviewers": [
+                  "Lead reviewer",
+                  "UI contributor"
+                ],
+                "finding": "Accepted original active-hand view. The player 10 and king, dealer nine and hidden card, total 20, Main $25 wager, $975 bankroll, and action controls are clear."
+              }
+            },
+            {
+              "file": "scene-earned-maker.png",
+              "sha256": "70b7d88dce0f96ba1ae70ad328891c80c148842124d5d4442a087e0bcf6f91c6",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "kind": "Original visible viewport with actual table and game UI (Chromium CDP)",
+              "capture_method": "Page.captureScreenshot",
+              "capture_request": {
+                "format": "png",
+                "fromSurface": true,
+                "captureBeyondViewport": false
+              },
+              "capture_timeout_ms": 90000,
+              "capture_elapsed_seconds": 3.105,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually at full viewport.",
+                "reviewers": [
+                  "Lead reviewer",
+                  "UI contributor"
+                ],
+                "finding": "Accepted original Maker view. Copper Lounge is shown in the live 3D preview with In use status. Earned and locked designs are distinct, and Use and Done controls are visible and reachable."
+              }
+            },
+            {
+              "file": "scene-active-after.png",
+              "sha256": "f8bfc7fb53a6fc89d62ad183cc818dbcd846d303943b0435ea246487703ce83b",
+              "viewport": {
+                "width": 1366,
+                "height": 768
+              },
+              "png_width": 1366,
+              "png_height": 768,
+              "kind": "Original visible viewport with actual table and game UI (Chromium CDP)",
+              "capture_method": "Page.captureScreenshot",
+              "capture_request": {
+                "format": "png",
+                "fromSurface": true,
+                "captureBeyondViewport": false
+              },
+              "capture_timeout_ms": 90000,
+              "capture_elapsed_seconds": 16.917,
+              "original_bytes_match_report_and_archive": true,
+              "visual_review": {
+                "status": "accepted",
+                "method": "Original PNG inspected individually at full viewport.",
+                "reviewers": [
+                  "Lead reviewer",
+                  "UI contributor"
+                ],
+                "finding": "Accepted original active-hand view after applying Copper Lounge. The same visible cards, totals, $25 wager, and $975 bankroll remain in place; palette, chips, stitching, and card backs visibly change."
+              }
+            }
+          ],
+          "graphics_before": {
+            "stats": {
+              "models": 5,
+              "frames": 16,
+              "calls": 251,
+              "triangles": 270646,
+              "textures": 59
+            },
+            "canvas": {
+              "width": 1844,
+              "height": 1036,
+              "cssWidth": 1366,
+              "cssHeight": 768
+            },
+            "graphics": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "errors": []
+            },
+            "scene": "ready",
+            "world": "casino",
+            "rotated": false,
+            "phase": "player",
+            "bank": 975,
+            "anchors": {
+              "shoe": {
+                "x": 59.57559238287452,
+                "y": 32.14916138786818,
+                "world": [
+                  2.5827977718878183,
+                  0.6014682692307691,
+                  -3.949390409501098
+                ]
+              },
+              "discard": {
+                "x": 40.26811799933774,
+                "y": 33.86353630179659,
+                "world": [
+                  -2.68,
+                  0.23772721153846152,
+                  -4.2
+                ]
+              }
+            }
+          },
+          "graphics_after": {
+            "stats": {
+              "models": 5,
+              "frames": 24,
+              "calls": 252,
+              "triangles": 270646,
+              "textures": 59
+            },
+            "canvas": {
+              "width": 1844,
+              "height": 1036,
+              "cssWidth": 1366,
+              "cssHeight": 768
+            },
+            "graphics": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "errors": []
+            },
+            "scene": "ready",
+            "world": "casino",
+            "rotated": false,
+            "phase": "player",
+            "bank": 975,
+            "anchors": {
+              "shoe": {
+                "x": 59.57559238287452,
+                "y": 32.14916138786818,
+                "world": [
+                  2.5827977718878183,
+                  0.6014682692307691,
+                  -3.949390409501098
+                ]
+              },
+              "discard": {
+                "x": 40.26811799933774,
+                "y": 33.86353630179659,
+                "world": [
+                  -2.68,
+                  0.23772721153846152,
+                  -4.2
+                ]
+              }
+            }
+          },
+          "capture_timing_interpretation": "Capture latency was measured on CI software WebGL. These durations are not gameplay frame times or physical-device performance results.",
+          "fixture_error_counts": [
+            {
+              "name": "actual-3d",
+              "page_errors": 0,
+              "local_asset_errors": 0,
+              "console_errors": 0,
+              "requested_files": 56
+            }
+          ],
+          "coverage": "Native earned-design application in Maker during an active actual 3D hand, return to play, unchanged canonical and live game state, selected world and other-view appearance preservation, a visible table change, and one settlement/history/progress receipt.",
+          "independent_source_and_state_audit": {
+            "status": "passed",
+            "reviewers": [
+              "Model contributor",
+              "UI contributor"
+            ],
+            "recorded_source_hashes_verified": 25,
+            "harness_hashes_verified": 3,
+            "served_file_hashes_verified": 56,
+            "runtime_files_identical_to_candidate": 37,
+            "report_and_three_original_pngs_match_archive": true,
+            "rendered_frames_before": 16,
+            "rendered_frames_after": 24,
+            "graphics_errors_before": [],
+            "graphics_errors_after": [],
+            "post_apply_state": {
+              "live_phase": "player",
+              "live_bank": 975,
+              "persisted_round_bank": 975,
+              "hand_wager": 25,
+              "history_entries": 0,
+              "journey_round_ids": [],
+              "earned_goal_ids": [
+                "lesson1"
+              ]
+            },
+            "post_settlement_state": {
+              "live_phase": "betting",
+              "live_bank": 1025,
+              "saved_profile_bank": 1025,
+              "history_entries": 1,
+              "result_id": "d00231a6ed3c6a6dee6d34da995621c3",
+              "net": 25,
+              "journey_round_ids": [
+                "d00231a6ed3c6a6dee6d34da995621c3"
+              ],
+              "earned_goal_ids": [
+                "lesson1",
+                "round1"
+              ],
+              "new_earned_goal_ids": [
+                "round1"
+              ],
+              "retained_lesson_award_timestamp_unchanged": true
+            },
+            "comparison_limit": "The pre-apply canonical and live snapshots are not separately serialized in the report. Before-and-after equality relies on the passing comparisons in the verified harness. The serialized post-apply and final states were checked independently."
+          }
+        }
+      ],
+      "scopes_not_repeated": [
+        "integration",
+        "ui",
+        "offline"
+      ],
+      "prior_scope_evidence": "The earlier passing integration, UI, and offline reports remain separate. Their runtime files are identical to this run; those scopes are not counted as newly rerun here."
+    }
+  ],
+  "actual_3d_acceptance": {
+    "status": "accepted",
+    "accepted_run_id": 49687569989,
+    "source_commit": "47e662d815fac500d1401806b087ea2a5d855783",
+    "artifact_id": 16950070152,
+    "report_sha256": "485f7cc541d2fb44eea6b466ec7c58e0ec41b0099b16bdb594497a0bcee8c7a1",
+    "passed_checks": 20,
+    "accepted_original_pngs": 3,
+    "reviewers": [
+      "Lead reviewer",
+      "UI contributor"
+    ],
+    "reason": "The completed actual WebGL case preserves canonical and live game state during native earned-design application, visibly changes the table appearance, and verifies one settlement/history/progress receipt. All three originals were accepted.",
+    "earlier_scene_attempts": "Run 49685693905 and run 49686596929 remain failed and are preserved without reclassification.",
+    "state_evidence_limit": "The pre-apply canonical and live snapshots are not separately serialized in the report. Before-and-after equality relies on the passing comparisons in the verified harness. The serialized post-apply and final states were checked independently."
+  },
+  "final_release_source_audit": {
+    "status": "PENDING",
+    "accepted_source_commit": null,
+    "note": "The lead contributor will add the final release source identity after the separate broad 2D image-settle diagnosis and required validation complete."
+  },
+  "limitations": [
+    "UI evidence uses simulated browser sizes at device scale factor 1. It is not physical-device performance or Safari certification.",
+    "The forced-fallback fixture intentionally disables WebGL. Its expected WebGL context error is not evidence that actual 3D passed; the separate final scene run provides actual software WebGL evidence.",
+    "Both earlier scene attempts remain failed. The third run completed the required software WebGL comparison. Its screenshot durations are capture latency, not gameplay frame times or physical-device performance.",
+    "Focused feature acceptance is complete, but release readiness remains pending the separate broad 2D image-settle diagnosis and final source audit.",
+    "The pre-apply canonical and live snapshots are not separately serialized in the report. Before-and-after equality relies on the passing comparisons in the verified harness. The serialized post-apply and final states were checked independently.",
+    "This receipt does not claim merge, deployment, or verified public release."
+  ],
+  "acceptance_scope": "Focused JOURNEY-001 feature acceptance only. Release readiness is recorded separately.",
+  "feature_acceptance": {
+    "status": "passed",
+    "complete": true,
+    "accepted_scene_source_commit": "47e662d815fac500d1401806b087ea2a5d855783",
+    "accepted_runtime_commit": "32d072ab061551511688e58e097ac87fd1132092",
+    "scope": "Recorded model, integration, UI, offline, and actual 3D feature evidence with individual original-image review."
+  },
+  "release_readiness": {
+    "status": "PENDING",
+    "reason": "The broader Original 2D and chip harnesses wait for all document images, including hidden lazy badges. A bounded causal probe and representative acceptance are pending; focused Journey feature acceptance is complete.",
+    "required_next_step": "Complete the separate hidden-image causal probe, full desktop/phone Original 2D acceptance and Classic desktop chip scope; then record the final source/release audit.",
+    "feature_acceptance_remains_separate": true
+  }
+}

@@ -138,6 +138,98 @@ STATE = """() => ({bank:__bj.P.bank,bets:{...__bj.bets},phase:__bj.phase,pos:__b
     dealer:__bj.dealer.cards.map(c=>c.r+c.s),history:localStorage.getItem('qc21-history-v1'),
     table:__bj.P.set.table,mode:__bj.P.set.tableView,theme:__bj.P.set.look.theme})"""
 
+# Full-page evidence needs rendered images, including below the viewport, but
+# not images inside closed panels or completely outside a clipped scrollport.
+# Keep zero-size images eligible: a missing intrinsic size must not hide a load failure.
+IMAGE_FACTS = r"""
+const imageFacts = img => {
+    const r=img.getBoundingClientRect(),style=getComputedStyle(img);
+    let reason=img.getClientRects().length?'':'no layout',hiddenBy=null;
+    let left=r.left,top=r.top,right=r.right,bottom=r.bottom;
+    if(['hidden','collapse'].includes(style.visibility))reason='visibility '+style.visibility;
+    for(let node=img;node;node=node.parentElement){
+        const s=getComputedStyle(node),name=node.id?'#'+node.id:node.tagName.toLowerCase();
+        if(s.display==='none'||s.contentVisibility==='hidden'||Number(s.opacity)===0){
+            reason=s.display==='none'?'display none':s.contentVisibility==='hidden'?'content visibility hidden':'opacity zero';
+            hiddenBy=name;break;
+        }
+        if(node===img||node===document.body||node===document.documentElement)continue;
+        const p=node.getBoundingClientRect();
+        if(['hidden','clip','auto','scroll'].includes(s.overflowX)){left=Math.max(left,p.left);right=Math.min(right,p.right);}
+        if(['hidden','clip','auto','scroll'].includes(s.overflowY)){top=Math.max(top,p.top);bottom=Math.min(bottom,p.bottom);}
+        if(r.width>0&&r.height>0&&(right<=left||bottom<=top)){reason='fully clipped';hiddenBy=name;break;}
+    }
+    return {index:[...document.images].indexOf(img),src:img.getAttribute('src'),currentSrc:img.currentSrc,
+        loading:img.loading,decoding:img.decoding,complete:img.complete,naturalWidth:img.naturalWidth,
+        naturalHeight:img.naturalHeight,visible:!reason,reason,hiddenBy,
+        rect:{x:r.x,y:r.y,width:r.width,height:r.height}};
+};
+"""
+
+VISIBLE_IMAGE_SETTLE = "async () => {" + IMAGE_FACTS + r"""
+    const started=performance.now(),result={required:[],hidden_incomplete:[],errors:[]};
+    let timer;
+    const work=(async()=>{
+        await document.fonts.ready;
+        const images=[...document.images],required=images.filter(img=>imageFacts(img).visible);
+        result.required=required.map(imageFacts);
+        result.hidden_incomplete=images.filter(img=>!img.complete&&!imageFacts(img).visible).map(imageFacts);
+        await Promise.all(required.map(img=>img.decode().catch(error=>{
+            result.errors.push({image:imageFacts(img),error:String(error)});
+        })));
+        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        result.after=[...document.images].map(imageFacts).filter(img=>img.visible);
+        for(const img of result.after)if(!img.complete||!img.naturalWidth||!img.naturalHeight)
+            result.errors.push({image:img,error:'Rendered image is incomplete or has no decoded pixels'});
+        return result.errors.length===0;
+    })();
+    try{
+        result.ok=await Promise.race([work,new Promise(resolve=>{
+            timer=setTimeout(()=>{result.timed_out=true;resolve(false);},15000);
+        })]);
+    }catch(error){result.ok=false;result.errors.push({error:String(error)});}
+    finally{clearTimeout(timer);}
+    result.elapsed_ms=Math.round(performance.now()-started);
+    return result;
+}"""
+
+IMAGE_PROBE_START = "() => {" + IMAGE_FACTS + r"""
+    const probe=window.__qc21ImageProbe={started:performance.now(),stage:'fonts',status:'pending',images:[]};
+    probe.original=(async()=>{
+        await document.fonts.ready;
+        probe.stage='images';
+        probe.images=[...document.images].filter(img=>!img.complete).map(img=>({img,status:'pending',before:imageFacts(img)}));
+        // This is the former settle Promise, with observation only. Its catch
+        // continues to swallow decode errors exactly as the original did.
+        await Promise.all(probe.images.map(row=>row.img.decode().then(()=>{row.status='decoded';}).catch(error=>{
+            row.status='rejected';row.error=String(error);
+        })));
+        probe.stage='frames';
+        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        probe.status='fulfilled';probe.elapsed_ms=Math.round(performance.now()-probe.started);
+    })().catch(error=>{probe.status='rejected';probe.error=String(error);});
+    probe.observedPromise=probe.original;
+    return {images:[...document.images].map(imageFacts),status:probe.status,stage:probe.stage};
+}"""
+
+IMAGE_PROBE_SNAPSHOT = "() => {" + IMAGE_FACTS + r"""
+    const p=window.__qc21ImageProbe;
+    return {status:p.status,stage:p.stage,error:p.error,elapsed_ms:Math.round(performance.now()-p.started),
+        same_original_promise:p.original===p.observedPromise,
+        images:p.images.map(row=>({status:row.status,error:row.error,before:row.before,now:imageFacts(row.img)}))};
+}"""
+
+IMAGE_PROBE_PROMOTE = "() => {" + IMAGE_FACTS + r"""
+    const promoted=[];
+    for(const row of window.__qc21ImageProbe.images){
+        const before=imageFacts(row.img);
+        if(row.status==='pending'&&!before.visible&&before.loading==='lazy'){
+            row.img.loading='eager';promoted.push({before,after:imageFacts(row.img)});
+        }
+    }
+    return promoted;
+}"""
+
 
 def overlaps(a, b, tolerance=1):
     return min(a["right"], b["right"]) - max(a["x"], b["x"]) > tolerance and \
@@ -247,7 +339,8 @@ class Capture:
         self.report = {
             "label": args.label, "profile": args.profile, "viewport": self.profile,
             "scope": "Isolated Original 2D checkout; real full-page browser captures. No production writes or physical-device claim.",
-            "mode": ("candidate design checks" if args.scope == "designs" else "candidate acceptance") if args.acceptance else "baseline observation",
+            "mode": "diagnostic only; hidden lazy images promoted to eager" if args.scope == "image-settle-probe" else
+                    ("candidate design checks" if args.scope == "designs" else "candidate acceptance") if args.acceptance else "baseline observation",
             "scenario": args.scope, "checkout": checkout_info(self.root),
             "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "steps": [], "images": [], "page_errors": [], "console": [],
@@ -321,11 +414,9 @@ class Capture:
                 self.report["steps"][-1]["status"] = "timed_out"
                 self.report.setdefault("transient_wait_warnings", []).append(name)
                 self.save()
-        self.step("settle " + name, lambda: self.page.evaluate("""async () => {
-            await document.fonts.ready;
-            await Promise.all([...document.images].filter(img=>!img.complete).map(img=>img.decode().catch(()=>{})));
-            await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-        }"""))
+        readiness = self.step("settle " + name, lambda: self.page.evaluate(VISIBLE_IMAGE_SETTLE))
+        self.report.setdefault("image_readiness", []).append({"capture": name, **readiness})
+        self.check("rendered images decoded before " + name, readiness["ok"], readiness)
         row = {"name": name, "state": self.step("state " + name, lambda: self.page.evaluate(STATE))}
         row["toast_visible"] = self.step("record native toast " + name, lambda: self.page.locator("#toast").evaluate(
             "el=>el.classList.contains('show')"))
@@ -662,6 +753,47 @@ class Capture:
             "read completed occupied-side players", lambda: self.page.evaluate(
                 "__bj.phase==='betting' && __bj.PLS.length===5 && __bj.PLS.every(p=>p.hands.length===0)")))
 
+    def image_settle_probe(self):
+        self.classic()
+        self.check("image diagnostic starts on native Home", self.page.locator("#home").is_visible())
+        before = self.page.evaluate(STATE)
+        probe = self.report["image_settle_probe"] = {
+            "scope": "Diagnostic context only. The eager mutation is never used by candidate acceptance.",
+            "started": self.step("start original all-image decode Promise", lambda: self.page.evaluate(IMAGE_PROBE_START)),
+        }
+        self.step("observe original image wait for two seconds", lambda: self.page.wait_for_timeout(2000))
+        probe["pending"] = self.step("record pending image states", lambda: self.page.evaluate(IMAGE_PROBE_SNAPSHOT))
+        pending = [row for row in probe["pending"]["images"] if row["status"] == "pending"]
+        self.check("original all-image Promise remains pending at image decoding",
+                   probe["pending"]["status"] == "pending" and probe["pending"]["stage"] == "images", probe["pending"])
+        self.check("all unresolved decodes are hidden lazy images", bool(pending) and all(
+            not row["now"]["visible"] and row["now"]["loading"] == "lazy" for row in pending), pending)
+        probe["promoted"] = self.step("diagnostic only: promote pending hidden lazy images", lambda: self.page.evaluate(IMAGE_PROBE_PROMOTE))
+        self.save()
+        self.step("require the same original Promise to resolve", lambda: self.page.wait_for_function(
+            "window.__qc21ImageProbe.status!=='pending'", timeout=12000))
+        probe["resolved"] = self.step("record resolved image states", lambda: self.page.evaluate(IMAGE_PROBE_SNAPSHOT))
+        resolved = probe["resolved"]
+        self.check("eager transition resolves the original Promise with decoded pixels",
+                   len(probe["promoted"]) == len(pending) and resolved["same_original_promise"] and
+                   resolved["status"] == "fulfilled" and all(row["status"] == "decoded" and
+                   row["now"]["complete"] and row["now"]["naturalWidth"] > 0 for row in resolved["images"]), resolved)
+        self.check("image diagnostic preserves game state", self.page.evaluate(STATE) == before)
+
+    def finish_checks(self):
+        assert not self.report["page_errors"], self.report["page_errors"]
+        assert not self.report["console"], self.report["console"]
+        assert not self.report["failed_local_responses"], self.report["failed_local_responses"]
+        self.report["checkout"]["source_unchanged"] = source_hashes(self.root) == self.report["checkout"]["source_sha256"]
+        assert self.report["checkout"]["source_unchanged"], "Runtime changed during capture"
+        if self.args.acceptance:
+            self.check("all measured layout gates", not self.report["geometry_violations"], {
+                "violation_count": len(self.report["geometry_violations"]),
+                "kinds": sorted({v["kind"] for v in self.report["geometry_violations"]}),
+            })
+        self.report["passed"] = True
+        self.save()
+
     def run(self, browser):
         p = self.profile
         context = self.step("create isolated context", lambda: browser.new_context(
@@ -688,6 +820,10 @@ class Capture:
             self.step("open checkout", lambda: self.page.goto("http://table.test", wait_until="domcontentloaded"))
             self.step("wait for game ownership", lambda: self.page.wait_for_function(
                 "!!window.__bj && window.QC21Session?.state==='active'"))
+            if self.args.scope == "image-settle-probe":
+                self.image_settle_probe()
+                self.finish_checks()
+                return
             if self.args.acceptance and not p["mobile"]:
                 self.home_and_training()
             else:
@@ -719,18 +855,7 @@ class Capture:
                     assert row["state"][key] == hand[key], f"Changing design altered {key}"
             if self.args.acceptance and self.args.scope != "designs":
                 self.acceptance()
-            assert not self.report["page_errors"], self.report["page_errors"]
-            assert not self.report["console"], self.report["console"]
-            assert not self.report["failed_local_responses"], self.report["failed_local_responses"]
-            self.report["checkout"]["source_unchanged"] = source_hashes(self.root) == self.report["checkout"]["source_sha256"]
-            assert self.report["checkout"]["source_unchanged"], "Runtime changed during capture"
-            if self.args.acceptance:
-                self.check("all measured layout gates", not self.report["geometry_violations"], {
-                    "violation_count": len(self.report["geometry_violations"]),
-                    "kinds": sorted({v["kind"] for v in self.report["geometry_violations"]}),
-                })
-            self.report["passed"] = True
-            self.save()
+            self.finish_checks()
         except Exception:
             if hasattr(self, "page") and not self.page.is_closed():
                 try:
@@ -757,10 +882,12 @@ def main():
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--acceptance", action="store_true", help="Require geometry gates and complete actual gameplay/stress checks")
     parser.add_argument("--presets", choices=("all", "representative"), default="all")
-    parser.add_argument("--scope", choices=("all", "designs"), default="all",
-                        help="Designs keeps all selected preset/geometry checks; all also runs the full gameplay sequence")
+    parser.add_argument("--scope", choices=("all", "designs", "image-settle-probe"), default="all",
+                        help="All includes gameplay; designs checks presets; image-settle-probe diagnoses hidden lazy image decoding only")
     parser.add_argument("--timeout", type=int, default=240, help="Whole-process deadline, including browser shutdown")
     args = parser.parse_args()
+    if args.scope == "image-settle-probe" and args.acceptance:
+        parser.error("The image-settle probe mutates loading attributes and cannot be candidate acceptance")
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
     capture = Capture(args)
 
