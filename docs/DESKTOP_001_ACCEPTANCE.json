@@ -1,7 +1,7 @@
 {
   "task": "DESKTOP-001",
   "acceptance": "pending",
-  "candidate_source": "pending commit: retained startup hook",
+  "candidate_source": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
   "build": "b09bb9726282",
   "runtime_sha256": {
     "index.html": "b651dd6565068b1a96f58df1c5859564eea091f82cad7539f8545b779d0dac28",
@@ -544,7 +544,9 @@
       "candidate: held deferred renderer then actual3D readiness",
       "exact8c6bbfac index: held renderer reproduces missing mount"
     ],
-    "runtime_change": "Retain one-shot DOMContentLoaded startup hook plus immediate attempt after parsing; pending/mount guards prevent duplicate work."
+    "runtime_change": "Retain one-shot DOMContentLoaded startup hook plus immediate attempt after parsing; pending/mount guards prevent duplicate work.",
+    "run_id": 49679006468,
+    "startup_repeat": "Only the two loading-order cases repeat; runtime unchanged."
   },
   "accepted_checks_so_far": 893,
   "accepted_captures_so_far": 30,
@@ -563,5 +565,25 @@
       "artifact_id": 16943454079,
       "visual_review": "pending original capture inspection"
     }
+  },
+  "startup_setup_failures": {
+    "run_id": 49679006468,
+    "source": "d20238f3b708737ad3ee5bbeb2a825d2ab71656b",
+    "cases": [
+      {
+        "name": "startup-candidate",
+        "artifact_id": 16944713020,
+        "raw_passed": false,
+        "archive_sha256": "3ebcb08989672a14f5bd8d6191e51f9d6f8f9b3dce8bf0295637a4ca0d3ef6ea"
+      },
+      {
+        "name": "startup-old-control",
+        "artifact_id": 16946100231,
+        "raw_passed": false,
+        "archive_sha256": "381cc6f477a98c153629249c48e15337b3d231e9a501b95308ea73f069101554"
+      }
+    ],
+    "cause": "Causality precondition failed before renderer release: sceneApplyQueues empty, inline game initialized while loading.",
+    "correction": "Delay delivery of actually granted native session lock until interactive; observe delivery and original sceneApply queue with API absent."
   }
 }

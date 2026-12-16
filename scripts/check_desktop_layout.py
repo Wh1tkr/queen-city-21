@@ -473,7 +473,7 @@ class Check:
               canvasCount:document.querySelectorAll('#tableScene canvas').length,
               scene3d:document.documentElement.classList.contains('scene3d'),
               athome:document.documentElement.classList.contains('athome'),session:window.QC21Session?.state,
-              sceneApplyQueues:window.__desktopSceneApplyQueues||[]})""")
+              sceneApplyQueues:window.__desktopSceneApplyQueues||[],sessionDelivery:window.__desktopSessionDelivery||null})""")
 
         self.route = route_startup
         context, self.page = self.context(browser, "cinematic")
@@ -482,6 +482,30 @@ class Check:
         # infer when initialization ran from a later document-state snapshot.
         self.page.add_init_script("""(() => {
           const nativeQueue=window.queueMicrotask;window.__desktopSceneApplyQueues=[];
+          window.__desktopSessionDelivery=null;
+          const locks=navigator.locks;
+          if(locks?.request){
+            const nativeRequest=locks.request;
+            locks.request=function(name,options,callback){
+              if(name!=='queen-city-21-game'||typeof callback!=='function')
+                return nativeRequest.apply(locks,arguments);
+              return nativeRequest.call(locks,name,options,async lock=>{
+                if(lock){
+                  const grantedAt=document.readyState;
+                  if(document.readyState==='loading')await new Promise(resolve=>{
+                    const ready=()=>{
+                      if(document.readyState==='loading')return;
+                      document.removeEventListener('readystatechange',ready);resolve();
+                    };
+                    document.addEventListener('readystatechange',ready);ready();
+                  });
+                  window.__desktopSessionDelivery={lockName:lock.name,grantedAt,
+                    documentReadyState:document.readyState,sceneApiLoaded:!!window.QC21Scene};
+                }
+                return callback(lock);
+              });
+            };
+          }
           window.queueMicrotask=function(callback){
             if(callback.name==='sceneApply')window.__desktopSceneApplyQueues.push({
               documentReadyState:document.readyState,sceneApiLoaded:!!window.QC21Scene});
@@ -493,9 +517,12 @@ class Check:
             self.page.wait_for_function("""document.readyState==='interactive'&&!!window.__bj&&
                 window.QC21Session?.state==='active'&&!window.QC21Scene""", timeout=45000)
             before = snapshot()
+            delivery = before["sessionDelivery"]
             self.report["startup"]["held"] = before
             self.check("held renderer exercises inline startup before the deferred API", len(held) == 1 and
                        before["athome"] and not before["sceneApiLoaded"] and before["canvasCount"] == 0 and
+                       delivery is not None and delivery["lockName"] == "queen-city-21-game" and
+                       delivery["documentReadyState"] == "interactive" and not delivery["sceneApiLoaded"] and
                        any(q["documentReadyState"] == "interactive" and not q["sceneApiLoaded"]
                            for q in before["sceneApplyQueues"]), before)
             # Release the original file unchanged: only delivery order differs.
