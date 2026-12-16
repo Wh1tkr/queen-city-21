@@ -1172,9 +1172,10 @@ html[data-chip-art] .maker-mini-chips i{background-image:var(--qc-face-1)}
 html[data-chip-art] .maker-mini-chips i:nth-child(2){background-image:var(--qc-face-25)}
 html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-face-100)}
 </style>
-<!-- Scene assets: 2edb4b8aa7b5ee06 -->
+<!-- Scene assets: 6b9d56609d1aa851 -->
 <link rel="stylesheet" href="table-scene.css?v=728d4a7726cbacb2">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
+<link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
 <script src="table-scene.js?v=9e4f45780e835447" defer></script>
 </head>
@@ -1205,6 +1206,7 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
     <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b><small>Host or join a table</small></button>
     <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small id="hTrainSub"></small><progress id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
    </div>
+   <button type="button" id="hJourney" aria-label="Open Player Journey"></button>
    <div class="lobby-today">
     <button id="hDaily"><b>Today’s shoe</b><small id="hDailySub">20 hands, the same shuffle for everyone</small></button>
     <div class="lobby-last" id="hLast" hidden><small>Latest session</small><b id="hLastTxt"></b><small id="hLastSub"></small></div>
@@ -1299,10 +1301,15 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
   <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Sound, coach &amp; preferences</small></button>
  </div>
+ <button class="mfull" id="bJourney" type="button" data-open="m-journey">Player Journey · Goals &amp; earned designs</button>
  <button class="mfull" id="bExplore3D" type="button" aria-controls="sceneExploreControls" aria-expanded="false">Move and look around</button>
  <div class="mfoot"><button class="mfull" id="bHome"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="ft">Home screen</span></button><button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button></div>
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
+<div class="modal" id="m-journey"><div class="sheet journey-sheet">
+ <h2 id="journeyTitle"><span>Player Journey<small>Goals &amp; earned designs</small></span><button type="button" class="journey-close" data-close aria-label="Close Player Journey">×</button></h2>
+ <div id="journeyRoot"></div>
+</div></div>
 <div class="modal" id="m-look" data-maker-step="choose"><div class="sheet">
  <h2><button type="button" id="casinoMakerBack" aria-label="Choose 2D Table or 3D World" hidden>←</button><span class="studio-heading">Casino Maker<span class="studio-sub" id="casinoMakerMode">Choose your view</span></span><button class="studio-close" type="button" data-close aria-label="Close Casino Maker">×</button></h2>
  <div id="casinoMakerChoose">
@@ -1333,7 +1340,7 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
   </div>
   <div class="studio-controls" id="studioControls" role="region" aria-label="Design settings">
    <section class="studio-section" id="studioWorlds"><h3>Choose your world</h3><p>Six surroundings, each with its own full 360° view.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
-   <section class="studio-section" id="studioThemes"><h3>Table styles</h3><p>Start with a preset, then adjust the materials, cards and lighting.</p><div class="studio-theme-grid" id="studioThemesGrid"></div></section>
+   <section class="studio-section" id="studioThemes"><h3>Table styles</h3><p>Start with a preset, then adjust the materials, cards and lighting.</p><div class="studio-theme-grid" id="studioThemesGrid"></div><div id="journeyMakerRewards"></div></section>
    <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
     <div class="studio-fields"><label class="studio-field">Felt texture<select data-studio="texture"><option value="baize">Casino baize</option><option value="velvet">Velvet</option><option value="linen">Woven linen</option><option value="diamond">Diamond quilt</option><option value="topography">Contour lines</option><option value="hex">Cyber grid</option><option value="marble">Marble veins</option></select></label>
@@ -1437,6 +1444,8 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
 </div>
 <script src="chip-art.js?v=af94b6167520778d"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
+<script src="journey.js?v=0497b1f388467b17"></script>
+<script src="journey-ui.js?v=5509bfb44eec8c44"></script>
 <script>
 (async()=>{
 await window.QC21Session.ready;
@@ -1474,6 +1483,7 @@ const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=savedGame.profile;
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
+let journeyReady=false,journeyUI=null;
 P.stats={...DEF.stats,...P.stats};
 /* the same counts split by solo play and shared tables, from the day this split was added */
 const newBy=()=>({since:Date.now(),solo:{},shared:{}});if(!P.stats.by||!P.stats.by.solo)P.stats.by=newBy();
@@ -1491,7 +1501,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · b09bb9726282';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · a77ab52a1e08';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1548,12 +1558,17 @@ const save=(roundCheckpoint=false)=>{
  try{
   if(canTbl()&&phase!=='betting'&&!roundCheckpoint){
    // Settings can change while payouts animate. Keep the accounting and cards from the same saved step.
-   const profile=window.QC21Save.load()?.profile;
-   return profile?window.QC21Save.commit({profile:{...profile,set:P.set}}):false
+   const canonical=window.QC21Save.load(),profile=canonical?.profile;
+   if(!profile)return false;
+   journeyReconcile({...profile,set:P.set},canonical.history);
+   const saved=window.QC21Save.commit({profile:{...profile,set:P.set,journey:P.journey}});
+   if(saved)journeyRender();return saved
   }
   const settled=phase==='betting'||(!canTbl()&&(phase==='done'||NET.meIn===false));
   const bank=settled?cash(P.bank+sum(bets)):roundStart;
-  return window.QC21Save.commit({profile:{bank,stats:P.stats,set:P.set,train:P.train,buy:P.buy,stash:P.stash},table:tableSnapshot(),history:journal})
+  journeyReconcile(P,journal);
+  const saved=window.QC21Save.commit({profile:{bank,stats:P.stats,set:P.set,train:P.train,journey:P.journey,buy:P.buy,stash:P.stash},table:tableSnapshot(),history:journal});
+  if(saved)journeyRender();return saved
  }catch{window.QC21Session.blockStorage();return false}
 };
 window.QC21Session.setCheckpoint(()=>NET.on||NET.client?'shared':save());
@@ -2933,6 +2948,7 @@ function recordRound(){if(!gameSessionActive())return null;const net=cash(P.bank
  if(!statSnap&&SH.snap)statSnap=SH.snap;delete SH.snap;
  if(statSnap){const B=S.by[NET.on?'shared':'solo'];for(const k of BYKEYS)B[k]=cash((B[k]||0)+(S[k]||0)-(statSnap[k]||0));B.net=cash((B.net||0)+net);B.best=Math.max(B.best||0,net);B.worst=Math.min(B.worst||0,net);statSnap=null}
  lastResultId=ledger?.id||null;
+ if(journeyReady&&ledger)P.journey=window.QC21Journey.recordRound(P.journey,ledger,Date.now());
  if(!snapRound('settled'))return null;
  if(ledger)roundSharing.settled(ledger,ME.hands,ins);
  return net}
@@ -3258,6 +3274,7 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
  <h3 id="r-bu">Buster Blackjack</h3><p class="note">Wins if the dealer busts, paid on the number of cards in the dealer's busted hand. The dealer always plays out the hand while a Buster bet is up, even if every player has busted or has blackjack. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*busterEdge(t)).toFixed(2)}%.</p>${pt(BU)}
  <p class="note">Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
 function openM(id){const m=$('#'+id);
+ if(id==='m-journey')journeyRender();
  if(id==='m-set'){
   for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
   $('#oCoach').disabled=NET.on;$('#bReset').textContent='Reset bankroll and stats'}
@@ -4235,7 +4252,7 @@ function studioApply(){
  $('#studioImprint').textContent=STUDIO_MARK[L.mark];
  $('#studioPrintName').textContent=name.toUpperCase();
  $('#studioPrintMark').textContent=(STUDIO_MARK[L.mark]?STUDIO_MARK[L.mark]+'  ·  ':'')+'BLACKJACK';
- const theme=STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
+ const theme=journeyAppliedReward()?.name||STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
  const world=STUDIO_WORLDS.find(w=>w[0]===L.world)?.[1]||'Grand Casino';
  $('#studioActive').textContent=makerView()==='classic'?theme:world+' · '+theme;
  $('#hStudioCurrent').textContent=makerView()==='classic'?'2D Table · '+theme:'3D World · '+world;
@@ -4275,7 +4292,7 @@ function studioRefresh(){
  $$('[data-studio]').forEach(el=>{const k=el.dataset.studio;if(el.type==='checkbox')el.checked=!!L[k];else el.value=L[k]});
  $$('[data-studio-den]').forEach(el=>el.value=L.chipColors[el.dataset.studioDen]);
  $$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioPreset===L.theme)));
- $('#studioIntensity').textContent=L.intensity+'%';studioLibrary();
+ $('#studioIntensity').textContent=L.intensity+'%';studioLibrary();journeyRender();
 }
 function studioChange(k,v,refresh=true){P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail'||k==='trim')$$((k==='rail'?'#swRail':'#swTrim')+' .swb').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}save()}
 function studioPreset(key){
@@ -4288,6 +4305,7 @@ function studioWorldPreset(key){
  if(makerView()!=='cinematic')return;
  const world=STUDIO_WORLDS.find(w=>w[0]===key);if(!world)return;
  P.set.look=studioNormalize({...P.set.look,...world[4],world:key,theme:'custom'});
+ if(journeyReady&&gameSessionActive())P.journey=window.QC21Journey.visitWorld(P.journey,key,Date.now());
  applyLook();drawSwatches();save();layout();
 }
 function studioRoundCue(){
@@ -4324,7 +4342,8 @@ function studioInit(){
   if(i<0&&a.filter(v=>v.view===view).length>=12){status.textContent='This view has 12 saved designs. Delete one before saving another.';return}
   const profile={name,title:String(P.set.name||'Queen City 21').slice(0,24),look:studioNormalize(P.set.look),view,xmas:P.set.xmas!==false};
   if(i>=0)a[i]=profile;else a.push(profile);
-  save();input.value='';studioLibrary();status.textContent=(i>=0?'Updated ':'Saved ')+name;
+  if(journeyReady&&gameSessionActive())P.journey=window.QC21Journey.saveDesign(P.journey,Date.now());
+  if(!save())return;input.value='';studioLibrary();status.textContent=(i>=0?'Updated ':'Saved ')+name;
  };
  $('#hStudio').onclick=()=>openM('m-look');
  $('#casinoMakerBack').onclick=()=>casinoMakerChoose();
@@ -4902,6 +4921,81 @@ function accUI(){
  $('#drillMisses').hidden=!misses||phase!=='betting'||busy;
 }
 $('#drillMisses').onclick=()=>{if(phase!=='betting'||busy)return;$('#m-glance').classList.remove('open');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
+/* Journey shares the canonical save. Progress never changes bets, payouts, or the shoe. */
+function journeyFacts(profile,history){
+ const train=profile?.train||{},set=profile?.set||{},done=train.done||{},flash=train.fc||{};
+ return{
+  history,
+  lessons:lessons().reduce((n,_,i)=>n+(done[i]===1||done[i]===true?1:0),0),
+  strategyCorrect:train.sd?.ok,
+  flashcardsLearned:cards().filter(card=>Array.isArray(flash[card.id])&&Number.isFinite(flash[card.id][0])&&flash[card.id][0]>=3).length,
+  workouts:train.wk?.n,
+  worlds:[set.look?.world],
+  savedDesigns:Array.isArray(set.studioLooks)?set.studioLooks.filter(item=>item&&typeof item.name==='string'&&item.name.trim()&&item.look&&typeof item.look==='object').length:0
+ };
+}
+function journeyReconcile(profile,history){
+ if(journeyReady)P.journey=window.QC21Journey.reconcile(P.journey,journeyFacts(profile,history),Date.now());
+}
+function journeyAppliedReward(){
+ if(!journeyReady)return null;
+ const view=window.QC21Journey.view(P.journey),look=P.set.look;
+ if(view.unsupported||!look)return null;
+ return view.rewards.find(reward=>reward.earned&&Object.entries(reward.look).every(([key,value])=>
+  key==='chipColors'?Object.entries(value).every(([den,color])=>look.chipColors?.[den]===color):look[key]===value))||null;
+}
+function journeyRender(){
+ if(!journeyReady||!journeyUI)return;
+ const view=window.QC21Journey.view(P.journey);
+ view.appliedReward=journeyAppliedReward()?.id||null;
+ view.badges=BADGES.map(([id,glyph,name,detail])=>({id,glyph,name,detail,
+  earnedAt:Number.isSafeInteger(P.train.badges?.[id])&&P.train.badges[id]>0?P.train.badges[id]:null}));
+ journeyUI.render(view);
+}
+function journeyOpenMaker(rewardId,goalId){
+ $('#m-journey').classList.remove('open');
+ openM('m-look');
+ casinoMakerSelect(goalId==='worlds3'?'cinematic':makerView());
+ makerSection(goalId==='worlds3'?'studioWorlds':goalId==='design1'?'studioLibrary':'studioThemes');
+ journeyRender();
+ if(rewardId)requestAnimationFrame(()=>journeyUI.focusReward(rewardId));
+}
+function journeyGoal(action,id){
+ if(action==='maker')return journeyOpenMaker(null,id);
+ if(!gameSessionActive())return;
+ if(action==='play'){
+  $('#m-journey').classList.remove('open');
+  if(!$('#train').hidden)closeTrain();
+  hideHome();return;
+ }
+ if(phase!=='betting'||busy)return toast('Finish this hand first.');
+ if(NET.on&&NET.readyMe)return toast('You’re dealt in to the next hand. Open the Training room between hands.');
+ $('#m-journey').classList.remove('open');hideHome(false);$('#bTrain').onclick();
+ if(action==='lessons'){TR.tab='lessons';TR.lesson=null;TR.view=null;renderTrain()}
+ else if(action==='strategy')startStrat('all');
+ else if(action==='flashcards'){TR.tab='flash';TR.view=null;renderTrain()}
+ else if(action==='workout'){
+  if(!wkOpen()&&TR.wkSaved){clearTimeout(QZ.tm);Object.assign(QZ,TR.wkSaved);TR.wkSaved=null}
+  if(wkOpen()){TR.view='quiz';renderTrain()}else startWorkout();
+ }
+}
+function journeyApplyReward(id){
+ if(!gameSessionActive())return;
+ const model=window.QC21Journey,view=model.view(P.journey),reward=model.reward(id);
+ if(!reward||view.unsupported||!view.rewards.some(item=>item.id===id&&item.earned))return;
+ P.set.look=studioNormalize({...P.set.look,...reward.look,theme:'custom'});
+ applyLook();xmasApply();drawSwatches();
+ if(!save())return;
+ $('#studioStatus').textContent='Applied '+reward.name;
+ journeyUI.announce(reward.name+' applied.');
+}
+function journeyInit(){
+ journeyReady=true;
+ journeyReconcile(P,journal);
+ journeyUI=window.QC21JourneyUI.create({root:$('#journeyRoot'),home:$('#hJourney'),maker:$('#journeyMakerRewards'),
+  onGoal:journeyGoal,onReward:id=>journeyOpenMaker(id),onApply:journeyApplyReward});
+ journeyRender();
+}
 /* ---------- home screen: what everyone sees when they open the game ---------- */
 function showHome(){if(DE.classList.contains('scene-explore'))sceneExplore(false);$('#modePick').value=P.set.coach?'practice':'casino';$('#hSpeed').value=String(P.set.speed);const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
  const name=(P.set.name||'').trim().slice(0,24)||'Queen City 21';$('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
@@ -4918,12 +5012,13 @@ function showHome(){if(DE.classList.contains('scene-explore'))sceneExplore(false
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
  /* Sharing preference is available in Settings; it does not occupy the home screen. */
  $('#homeShare').hidden=true;
- $('#home').hidden=false;DE.classList.add('athome');sceneSync()}
+ $('#home').hidden=false;DE.classList.add('athome');sceneSync();journeyRender()}
 function hideHome(resume=true){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return resume===false?false:startResume()}
 $('#hPlay').onclick=hideHome;$('#hDaily').onclick=async()=>{const on=SH.daily&&!SH.daily.done;await hideHome();if(!on)startDaily()};
 $('#hShareSet').onclick=()=>{hideHome();$('#m-set').dataset.back='home';openM('m-set');setTimeout(()=>$('#oShareHands').scrollIntoView({block:'center'}),50)};
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
+$('#hJourney').onclick=()=>openM('m-journey');
 $('#hJoin').onclick=()=>{hideHome();openM('m-play');toast('Enter your name, then tap Join.')};
 $('#diag').textContent='Version '+BUILD+' · tap for screen info';$('#diag').onclick=()=>{$('#diag').textContent='Version '+BUILD+' · '+diag()};
 /* ---------- stay current ----------
@@ -5014,6 +5109,7 @@ addEventListener('orientationchange',()=>setTimeout(relayout,120));
 /* iPhone Home Screen apps report the status bar's height a moment after launch, so measure again */
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 
+journeyInit();
 badgesOn=true;checkBadges(!P.train.badges);const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);seatBots();placeOpps();layout();prepResume();
 // Finish importing a legacy save before this page accepts any new actions.

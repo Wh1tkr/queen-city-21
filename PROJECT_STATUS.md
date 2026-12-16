@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:28:21Z (UTC)\
+**Status snapshot:** 2026-12-16T00:37:46Z (UTC)\
 **Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
 **Active feature:** JOURNEY-001 — Player Journey goals and earned cosmetics\
-**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:28:21Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:37:46Z\
 **Active branch:** `codex/journey-001-player-progress`\
 **Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
 **Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
@@ -21,7 +21,11 @@ Scope: a responsive Journey view from Home/Menu, visible skill/exploration/custo
 
 Root owns index.html integration, canonical-save boundaries, build/offline/native resource lists, README and shared release/handoff docs. The model contributor owns journey.js and focused model tests; the UI contributor owns journey-ui.js and journey-ui.css; the validator owns new Journey integration/browser tests and its focused workflow. All work is isolated on the active branch. A safe checkpoint must atomically retain progress with its game state; mid-hand appearance/view operations must preserve wagers, shoe, cards and history. The concrete gate includes model/idempotence/migration checks, real save/reload/ownership interactions, responsive browser captures and actual3D reward application, preserving Original2D/fallback.
 
-This is the initial claim, not an implementation or acceptance result. Existing authorization covers publication after source/browser/visual review and exact live verification. POLISH-001 follows; accounts remain last.
+**Candidate implementation checkpoint:** build `a77ab52a1e08` on the active branch, based on claim `25314dccdca369d1d166b9c6489cc8a6bec4dc91`. Ten finite goals total 1,200 points; four additional curated designs unlock at100/350/700/1,200. Home/Menu Journey contains Goals, Rewards and existing Badges. Earned designs open the existing Maker Table styles section and preserve the selected world/name/rules. Existing cosmetics remain available. Progress is serialized with the canonical game; the completed ledger is credited before the settled checkpoint. Active-hand appearance saves retain the saved accounting/table/history and reconcile training from the saved profile. No separate Journey storage key is used.
+
+Local checks completed:42 model/save/session unit tests; inline/module syntax;105-test browser inventory; whitespace; and new runtime inclusion in all36 fingerprinted assets, versioned HTML, core offline cache, native file references/copy resources and iOS byte checks. The existing session VM initially failed/hung because its extracted production save had no Journey helper bindings. The fixture now extracts the real helpers with Journey intentionally before initialization; all existing assertions remain and17 session methods pass. Source review found and fixed two navigation defects: a partial workout now resumes, and an earned reward focuses/scrolls its visible Maker control. These results are not browser acceptance.
+
+The focused browser gate is pending: native save/reload/migration/ownership/failure-retry interactions, five Home viewport profiles, Original2D/fallback reward use, one actual3D active-hand application/settlement, and offline reload. No usable local Chromium binary is installed; the available wrapper targets a missing file. Browser evidence will run in GitHub Actions with bounded processes, original screenshots and exact source identities. This candidate is not merged or published. Existing authorization covers publication after source/browser/visual review and exact live verification. POLISH-001 follows; accounts remain last.
 
 ## DESKTOP-001 complete — published and verified live
 
@@ -41,7 +45,7 @@ The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 
 
 **Limits:** browser coverage uses simulated Chromium sizes/software WebGL, including DPR1 tablet evidence; it does not certify physical iPhone/Safari frame rate or gesture performance. Occupied3D side-result captions remain compact at320px. Historical panorama/material limitations remain. No new native binary is distributed by this web release.
 
-DESKTOP-001 ownership is released. JOURNEY-001 is next queued and remains unclaimed; accounts stay last. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. Refresh remote refs and open pull requests before the next claim. Earlier release sections retain their historical observations.
+DESKTOP-001 ownership is released. At that completion checkpoint JOURNEY-001 was next queued; its current claim is recorded above. Accounts stay last. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. Refresh remote refs and open pull requests before the next claim. Earlier release sections retain their historical observations.
 
 ## CAMERA-003 complete — two-finger movement published
 

@@ -1,0 +1,172 @@
+name: Player Journey evidence
+
+on:
+  push:
+    branches: [codex/journey-001-player-progress]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Focused scope to run
+        type: choice
+        options: [all, integration, ui, scene, offline]
+        default: all
+      profile:
+        description: Journey Home layout profile (UI scope)
+        type: choice
+        options: [all, small-phone, phone, landscape, tablet, laptop]
+        default: all
+      test:
+        description: Optional single integration method for a bounded follow-up
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[journey')
+    name: Journey model and source checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check finite goals, migration, idempotence and reward boundaries
+        run: node --test tests/journey.test.cjs tests/save-store.test.cjs tests/session-guard.test.cjs
+      - name: Check script syntax
+        run: |
+          node --check journey.js
+          node --check journey-ui.js
+          python -m py_compile scripts/check_journey.py tests/test_journey_integration.py
+
+  integration:
+    if: (github.event_name == 'workflow_dispatch' && (inputs.scope == 'all' || inputs.scope == 'integration')) || contains(github.event.head_commit.message, '[journey]') || contains(github.event.head_commit.message, '[journey-integration]')
+    name: Journey save, reload and ownership
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise native progress and atomic saves in Original 2D
+        timeout-minutes: 7
+        env:
+          JOURNEY_TEST: ${{ inputs.test || '' }}
+        run: >-
+          timeout --signal=TERM --kill-after=10s 390s
+          python scripts/check_journey.py --scope integration --browser chromium
+          --test "$JOURNEY_TEST" --timeout 360
+          --output "${{ runner.temp }}/journey-integration"
+      - name: Save persistence evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journey-integration
+          path: ${{ runner.temp }}/journey-integration/
+          if-no-files-found: warn
+          retention-days: 7
+
+  ui:
+    if: (github.event_name == 'workflow_dispatch' && (inputs.scope == 'all' || inputs.scope == 'ui')) || contains(github.event.head_commit.message, '[journey]') || contains(github.event.head_commit.message, '[journey-ui]')
+    name: Journey phone, tablet and laptop layouts
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+      - name: Check Home layouts and 2D/fallback reward selection
+        timeout-minutes: 5
+        env:
+          JOURNEY_PROFILE: ${{ inputs.profile || 'all' }}
+        run: >-
+          timeout --signal=TERM --kill-after=10s 270s
+          python scripts/check_journey.py --scope ui --browser chromium
+          --profile "$JOURNEY_PROFILE" --timeout 240
+          --output "${{ runner.temp }}/journey-ui"
+      - name: Save original Journey captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journey-ui
+          path: ${{ runner.temp }}/journey-ui/
+          if-no-files-found: warn
+          retention-days: 7
+
+  scene:
+    if: (github.event_name == 'workflow_dispatch' && (inputs.scope == 'all' || inputs.scope == 'scene')) || contains(github.event.head_commit.message, '[journey]') || contains(github.event.head_commit.message, '[journey-scene]')
+    name: Earned design during one actual 3D hand
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Check actual rendering and active-hand preservation
+        timeout-minutes: 7
+        run: >-
+          timeout --signal=TERM --kill-after=10s 390s
+          python scripts/check_journey.py --scope scene --browser chromium
+          --timeout 360 --output "${{ runner.temp }}/journey-scene"
+      - name: Save original 3D captures and game state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journey-scene
+          path: ${{ runner.temp }}/journey-scene/
+          if-no-files-found: warn
+          retention-days: 7
+
+  offline:
+    if: (github.event_name == 'workflow_dispatch' && (inputs.scope == 'all' || inputs.scope == 'offline')) || contains(github.event.head_commit.message, '[journey]') || contains(github.event.head_commit.message, '[journey-offline]')
+    name: Journey dependencies after offline reload (WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps webkit
+      - name: Run existing real offline reload and resource check
+        timeout-minutes: 4
+        run: >-
+          timeout --signal=TERM --kill-after=10s 210s
+          python scripts/check_journey.py --scope offline --browser webkit
+          --timeout 180 --output "${{ runner.temp }}/journey-offline"
+      - name: Save offline test receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journey-offline
+          path: ${{ runner.temp }}/journey-offline/
+          if-no-files-found: warn
+          retention-days: 7
