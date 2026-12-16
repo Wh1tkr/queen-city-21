@@ -1,14 +1,14 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T02:38:12Z (UTC)\
-**Current public release:** POLISH-001 shared seating — build `1fd1ea343e51`, release `6b9dab6d42ac35a2fa9f919f7602955e2f69e678`\
-**Active feature:** VIEW-CHAT — wider zoom, new replies and bubbles\
-**Current owner:** Codex on feature/wider-view-chat, claimed 2026-12-16T02:42:12Z, updated 2026-12-16T02:47:05Z. Files: table-scene.js, index.html, camera and chat tests, status and work log.\
+**Status snapshot:** 2026-12-16T02:54:13Z (UTC)\
+**Current public release:** VIEW-CHAT build 909649e353c3, release 0ad0b891c543923f1a3ccf5d4a28090f9b05fe45\
+**Active feature:** None\
+**Current owner:** Unclaimed\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
 
 ## VIEW-CHAT — 2026-12-16T02:46:10Z
 
-Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Commit b5a60ca2 passed the final Chromium WebGL zoom, reset and chat rerun. Full rail visible at 390×844. Next review PR and CI. Public version unchanged.
+Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Commit b5a60ca2 passed the final Chromium WebGL zoom, reset and chat rerun. Full rail visible at 390×844. PR 45 merged as 3b62eea1. Pages run 49705094055 succeeded. Verified public site and renderer byte-for-byte. Next review broader CI and physical iPhone.
 
 ## POLISH-001 shared 3D layout
 

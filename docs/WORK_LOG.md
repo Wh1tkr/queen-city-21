@@ -1179,3 +1179,9 @@ Initial desktop and phone WebGL zoom/reset test and chat passed. At 390×844 the
 
 ## 2026-12-16T02:48:19Z — VIEW-CHAT verification
 feature/wider-view-chat b5a60ca2d9f7241a91a5ec2d2cf6e780087d0d3a, build 909649e353c3. Final test_webgl_chat passed on Chromium 131 with SwiftShader, including zoom/reset at 390×844 and 1280×800 and sending a preset. Portrait capture shows the entire rail. Physical iPhone and WebKit untested. Next review CI. No merge or deployment.
+
+## 2026-12-16T02:51:04Z — VIEW-CHAT publication
+PR 45 merged at 3b62eea187774310dea85f97f464f38c85fd219c. Publish build 909649e353c3 to gh-pages from 6b9dab6. Only index.html and table-scene.js changed at runtime. Verify live page and renderer next. Broader CI was still running at merge.
+
+## 2026-12-16T02:54:13Z — VIEW-CHAT live verification
+PR 45 merge 3b62eea1, gh-pages 0ad0b891c543923f1a3ccf5d4a28090f9b05fe45. Pages run 49705094055 succeeded. Public root and index.html matched build 909649e353c3 byte-for-byte, as did table-scene.js?v=9a3542a3eadc3f34 against the tested renderer. Broader PR checks still pending. Next review CI and physical iPhone gameplay.
