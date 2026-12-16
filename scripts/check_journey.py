@@ -6,6 +6,8 @@ Browser checks do not establish physical-device performance or visual approval.
 """
 
 import argparse
+import base64
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -44,6 +46,32 @@ def digest(path):
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
+
+
+@contextmanager
+def capture_deadline(seconds):
+    """Bound a CDP call without extending the existing whole-case alarm."""
+    previous_handler = signal.getsignal(signal.SIGALRM)
+    remaining, interval = signal.getitimer(signal.ITIMER_REAL)
+    started = time.monotonic()
+    whole_case_first = 0 < remaining <= seconds
+
+    def expired(signum, frame):
+        if whole_case_first and callable(previous_handler):
+            previous_handler(signum, frame)
+        raise TimeoutError(f"Chromium viewport capture exceeded its {seconds:g}s deadline")
+
+    signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, min(remaining, seconds) if remaining > 0 else seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        if remaining > 0:
+            left = remaining - (time.monotonic() - started)
+            if left > 0:
+                signal.setitimer(signal.ITIMER_REAL, left, interval)
 
 
 class Evidence:
@@ -94,12 +122,43 @@ class Evidence:
     def capture(self, name, page):
         self.stage("Capturing " + name)
         path = self.output / (name + ".png")
-        page.screenshot(path=path, timeout=30000)
+        metadata = self.viewport_png(page, path, timeout=30000)
         self.report["images"].append({"name": name, "file": path.name,
                                       "sha256": digest(path), "viewport": page.viewport_size,
-                                      "kind": "Original viewport screenshot with game UI"})
+                                      **metadata})
         self.write()
         return path
+
+    def viewport_png(self, page, path, timeout):
+        started = time.monotonic()
+        if self.args.scope == "scene" and self.args.browser == "chromium":
+            request = {"format": "png", "fromSurface": True, "captureBeyondViewport": False}
+            with capture_deadline(timeout / 1000):
+                cdp = page.context.new_cdp_session(page)
+                png = base64.b64decode(cdp.send("Page.captureScreenshot", request)["data"])
+                # Successful sessions detach inside the same deadline. A failed
+                # session belongs to the page context and closes with that context;
+                # a second cleanup call must not extend a timed-out capture.
+                cdp.detach()
+            path.write_bytes(png)
+            metadata = {"kind": "Original visible viewport with actual table and game UI (Chromium CDP)",
+                        "capture_method": "Page.captureScreenshot", "capture_request": request}
+        else:
+            png = page.screenshot(path=path, timeout=timeout)
+            metadata = {"kind": "Original viewport screenshot with game UI",
+                        "capture_method": "Playwright page.screenshot"}
+        if png[:8] != b"\x89PNG\r\n\x1a\n":
+            raise AssertionError("Viewport capture did not return an original PNG")
+        metadata.update({"png_width": int.from_bytes(png[16:20], "big"),
+                         "png_height": int.from_bytes(png[20:24], "big"),
+                         "capture_timeout_ms": timeout,
+                         "capture_elapsed_seconds": round(time.monotonic() - started, 3)})
+        viewport = page.viewport_size
+        self.check(path.name + " matches the full DPR 1 viewport", bool(viewport)
+                   and metadata["png_width"] == viewport["width"]
+                   and metadata["png_height"] == viewport["height"],
+                   {"viewport": viewport, "png_width": metadata["png_width"], "png_height": metadata["png_height"]})
+        return metadata
 
     def fixture_result(self, name, fixture):
         item = {"name": name, "page_errors": fixture.errors, "asset_errors": fixture.asset_errors,
@@ -114,8 +173,9 @@ class Evidence:
     def failed_page(self, page):
         try:
             path = self.output / "failure.png"
-            page.screenshot(path=path, timeout=5000)
-            self.report["images"].append({"name": "failure", "file": path.name, "sha256": digest(path)})
+            metadata = self.viewport_png(page, path, timeout=5000)
+            self.report["images"].append({"name": "failure", "file": path.name,
+                                          "sha256": digest(path), **metadata})
         except Exception as error:
             self.report["failure_capture_error"] = str(error)
         self.write()
@@ -175,6 +235,10 @@ def check_reward_patch(evidence, page, before, name):
     evidence.check(name + " applies the whole earned design", all(actual.get(key) == value
                    for key, value in expected.items()), {"expected_patch": expected, "actual_look": actual})
     evidence.check(name + " retains the selected world", actual["world"] == before["profile"]["set"]["look"]["world"])
+    evidence.check(name + " preserves the table name", after["profile"]["set"].get("name")
+                   == before["profile"]["set"].get("name"))
+    evidence.check(name + " preserves the decoration preference", after["profile"]["set"].get("xmas")
+                   == before["profile"]["set"].get("xmas"))
     mode = after["profile"]["set"]["tableView"]
     other = "cinematic" if mode == "classic" else "classic"
     evidence.check(name + " preserves the other view's design", after["profile"]["set"]["casinoLooks"][other]
@@ -192,6 +256,25 @@ def ui_case(evidence, browser, profile_name):
         page = fixture.page()
         fixture.ready(page)
         before = saved_game(page)
+        if profile_name in ("phone", "laptop"):
+            check_control(evidence, page, "#hJourney", profile_name + " Home Journey entry")
+            home = page.locator("#hJourney").evaluate("""el => {
+                const rect = r => ({x:r.x,right:r.right,width:r.width});
+                const text = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+                    if (!node.textContent.trim()) continue;
+                    const range = document.createRange();range.selectNodeContents(node);
+                    for (const r of range.getClientRects()) text.push({text:node.textContent.trim(),...rect(r)});
+                }
+                return {card:rect(el.getBoundingClientRect()),viewportWidth:innerWidth,text};
+            }""")
+            evidence.check(profile_name + " Home Journey card fits horizontally",
+                           home["card"]["x"] >= -1 and home["card"]["right"] <= home["viewportWidth"] + 1, home["card"])
+            clipped = [item for item in home["text"] if item["x"] < max(0, home["card"]["x"]) - 1
+                       or item["right"] > min(home["viewportWidth"], home["card"]["right"]) + 1]
+            evidence.check(profile_name + " Home Journey text fits inside the card", not clipped, home)
+            evidence.capture(profile_name + "-home-journey", page)
         fixture.open_journey(page)
         expect(page.locator("#m-journey")).to_have_attribute("role", "dialog")
         expect(page.locator("#m-journey")).to_have_attribute("aria-labelledby", "journeyTitle")

@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:37:46Z (UTC)\
+**Status snapshot:** 2026-12-16T00:45:45Z (UTC)\
 **Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
 **Active feature:** JOURNEY-001 — Player Journey goals and earned cosmetics\
-**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:37:46Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:45:45Z\
 **Active branch:** `codex/journey-001-player-progress`\
 **Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
 **Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
@@ -25,7 +25,9 @@ Root owns index.html integration, canonical-save boundaries, build/offline/nativ
 
 Local checks completed:42 model/save/session unit tests; inline/module syntax;105-test browser inventory; whitespace; and new runtime inclusion in all36 fingerprinted assets, versioned HTML, core offline cache, native file references/copy resources and iOS byte checks. The existing session VM initially failed/hung because its extracted production save had no Journey helper bindings. The fixture now extracts the real helpers with Journey intentionally before initialization; all existing assertions remain and17 session methods pass. Source review found and fixed two navigation defects: a partial workout now resumes, and an earned reward focuses/scrolls its visible Maker control. These results are not browser acceptance.
 
-The focused browser gate is pending: native save/reload/migration/ownership/failure-retry interactions, five Home viewport profiles, Original2D/fallback reward use, one actual3D active-hand application/settlement, and offline reload. No usable local Chromium binary is installed; the available wrapper targets a missing file. Browser evidence will run in GitHub Actions with bounded processes, original screenshots and exact source identities. This candidate is not merged or published. Existing authorization covers publication after source/browser/visual review and exact live verification. POLISH-001 follows; accounts remain last.
+**Initial focused run [49685693905](https://github.com/Wh1tkr/queen-city-21/actions/runs/49685693905):**42 unit tests passed; all7 native browser integration cases passed; five viewport profiles plus2D/fallback use passed172 report checks; and the existing WebKit offline reload/resource case passed. All20 original UI PNGs were reviewed individually by root and the UI reviewer with no material visual blocker. Source/archive/report/image hashes are verified. The small landscape opening puts cards below the rank summary and requires scrolling; this is a recorded nonblocking density limit.
+
+The actual3D scope remains **failed**, not accepted: it reached a ready WebGL2 canvas and an active native hand, then Playwright’s first viewport screenshot timed out after fonts loaded. No3D PNG or reward-application/settlement result was produced. Its raw report is retained. The follow-up changes only the evidence harness: Chromium scene captures use the existing project’s `Page.captureScreenshot` compositor method with the same30-second per-capture bound and360-second case bound, original PNG bytes, exact viewport dimensions and unchanged rendering/state/accounting assertions. It also adds two previously missing Home screenshots and precise Home-card bounds, plus explicit name/decoration preservation checks. Runtime remains byte-identical to32d072ab/builda77ab52a1e08. Next: targeted UI and3D reruns, original-image review, then acceptance/merge/publication. No usable local Chromium binary is installed; the available wrapper targets a missing file. Browser evidence will run in GitHub Actions with bounded processes, original screenshots and exact source identities. This candidate is not merged or published. Existing authorization covers publication after source/browser/visual review and exact live verification. POLISH-001 follows; accounts remain last.
 
 ## DESKTOP-001 complete — published and verified live
 
