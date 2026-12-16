@@ -1149,3 +1149,6 @@ ChatGPT, codex/table-chat from d534dfe. Added host-relayed typed chat and 12 one
 
 ### 2026-12-16 01:39 UTC — CHAT-001 verification
 PR 43, codex/table-chat, runtime c3ac719c6d0d4e007ea62fa386406d34e0a0c941, build 280b897c903e. Actions run 49694189478, job 153075186608 step 5 passed both Chromium tests. Three isolated profiles on a local relay exchanged typed and preset chat and cleared history on close. Separate mobile WebGL host check sent a preset and opened Players through the code. Local bounds, cleanup, rate and default-label checks passed. Broader checks still running. No physical iPhone or production chat test. Main d534dfe and gh-pages cf98e07 remain unchanged. Next review checks and coordinate release.
+
+### 2026-12-16T01:42:55Z — CHAT-001 released
+User authorized publishing. Merged codex/table-chat at b01fc56f via PR 43 into main (6aa18079). Published gh-pages fe10a1ea4c04e0d1093ad36fc001ba2e4e5f6f2d with index.html and the two handoff documents. Pages run 49694935615 succeeded. Public root and index.html matched build 280b897c903e with SHA-256 8b7831a7f5912ab446db4c0d06730b0c5e3ed33426330c6b05c10b08b83193fd. Chromium chat checks passed in job 153075186608. Full regression results and physical iPhone play remain unverified. Next review broader checks during POLISH-001.

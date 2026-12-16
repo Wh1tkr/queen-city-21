@@ -1,17 +1,14 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T01:18:54Z (UTC)\
-**Current public release:** JOURNEY-001 — build `a77ab52a1e08`, release `cf98e07f0eef4f2139328515bdf258bd45ab5cca`\
-**Active feature:** CHAT-001 — shared-table messages, index.html, build stamp, tests and handoff
-**Current owner:** ChatGPT on `codex/table-chat` from d534dfe, started 2026-12-16T01:20Z, updated 01:39Z, [PR 43](https://github.com/Wh1tkr/queen-city-21/pull/43)
+**Status snapshot:** 2026-12-16T01:42:55Z (UTC)\
+**Current public release:** CHAT-001 — build `280b897c903e`, release `fe10a1ea4c04e0d1093ad36fc001ba2e4e5f6f2d`\
+**Active feature:** None\
+**Current owner:** Unclaimed\
+**Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
 
-CHAT-001 build `280b897c903e` at `c3ac719c` passed both Chromium chat tests. Broader checks pending. Next review the remaining checks before merge and release. Public site unchanged.
-**Completed branch:** `codex/journey-001-player-progress` — [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42), merged\
-**Accepted runtime:** `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`\
-**Validation head:** `fa201df42f49625dbbc646b1857b2915a09a5665`; actual PR test checkout `282eb334931d2b41d401a38f3e77dc68c30101fc` has the identical tree\
-**Feature acceptance:** [JOURNEY_001_ACCEPTANCE.json](docs/JOURNEY_001_ACCEPTANCE.json)\
-**Current public receipt:** [JOURNEY_001_DEPLOYMENT.json](docs/JOURNEY_001_DEPLOYMENT.json)\
-**Next queued feature:** POLISH-001 — broader polish and operation; account development remains last
+## CHAT-001 published and verified live
+
+[PR 43](https://github.com/Wh1tkr/queen-city-21/pull/43) merged as 6aa18079. [Pages deployment](https://github.com/Wh1tkr/queen-city-21/actions/runs/49694935615) succeeded. Public HTML byte-matched the tested game. Shared tables support typed messages and 12 one-tap replies. Recent history clears on exit. Both Chromium chat checks passed on c3ac719c. Physical device and production multiplayer testing remain unverified.
 
 ## JOURNEY-001 complete — published and verified live
 
