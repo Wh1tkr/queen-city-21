@@ -1,14 +1,14 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T02:28:38Z (UTC)\
-**Current public release:** CHAT-001 — build `280b897c903e`, release `fe10a1ea4c04e0d1093ad36fc001ba2e4e5f6f2d`\
-**Active feature:** POLISH-001 shared 3D seating, index.html, table-scene.js/css, tests and handoff\
-**Current owner:** ChatGPT on codex/shared-3d-seating, claimed 2026-12-16T02:12:13Z\
+**Status snapshot:** 2026-12-16T02:38:12Z (UTC)\
+**Current public release:** POLISH-001 shared seating — build `1fd1ea343e51`, release `6b9dab6d42ac35a2fa9f919f7602955e2f69e678`\
+**Active feature:** None\
+**Current owner:** Unclaimed\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
 
 ## POLISH-001 shared 3D layout
 
-Build 1fd1ea343e51 in PR 44. Hosted Chromium seating and chat passed on b38db33b. Caption and total badge follow-up pending final checks. Production unchanged.
+Build 1fd1ea343e51 merged in PR 44 at a8735742. Verified public root, index.html and both versioned table-scene assets byte-for-byte. Next review broader CI and confirm iPhone play. Chromium seating and chat passed. WebKit session handoff timed out.
 
 ## CHAT-001 published and verified live
 

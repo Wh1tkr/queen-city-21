@@ -1161,3 +1161,9 @@ PR 44 branch codex/shared-3d-seating. Initial ec0f858c passed the 390x844 seat c
 
 ### 2026-12-16T02:28:38Z — POLISH-001 hosted layout checks
 PR 44 at b38db33b0fd641617fc52a7878894f8e3162a756 passed the shared Chromium step in job 153098543877, including five viewports, camera movement, split seat fixture, 320x568 status containment and existing chat checks. A phone drag capture showed a line intersecting the amount. Cut the ring behind captions, restore the original audio guard and use the existing numeric badge for the active total. Build 1fd1ea343e51 passes local syntax, whitespace and 1,440 modeled projection cases with no bet centers under guest panels. Verify the new head in CI. No public deployment or physical iPhone test.
+
+### 2026-12-16T02:35:43Z — POLISH-001 publishing
+User authorized release. PR 44 head c15d8fb1e2c1ea21545649c6b3905cdaa98690cf merged as a87357427caa2ea183db46e82c0e97e19e7dbd9b. Chromium shared layout and chat step passed in job 153101408308. WebKit session handoff for staged chips timed out in 153101408153. Broader checks incomplete, no physical iPhone check. Release index.html and table-scene.js/css plus handoff files from gh-pages fe10a1ea. Verify Pages and build 1fd1ea343e51.
+
+### 2026-12-16T02:38:12Z — POLISH-001 live verification
+Published PR 44 (c15d8fb1, merge a8735742) on gh-pages 6b9dab6d42ac35a2fa9f919f7602955e2f69e678. Public root and index.html matched build 1fd1ea343e51, SHA-256 be52ff78ac97da7a8447a5626ffc28f7e38fcc291d493b55310b0ff4e1d1234d. Both browser-requested renderer and CSS URLs byte-matched the tested files. No Pages run ID returned. Shared Chromium step passed. WebKit staged-chip takeover timed out. Next review broader checks and physical iPhone layout.
