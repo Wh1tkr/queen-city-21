@@ -938,6 +938,15 @@ class CinematicTableTests(unittest.TestCase):
         # Each world can have its own seated composition. Reset must return
         # to the current world's home view without changing the active hand.
         grove_home = page.evaluate("QC21Scene.anchor('shoe')")
+        # A dealt hand uses the closer hand framing (CAMERA-004). Record the
+        # world's betting seat, which Reset must restore once betting reopens.
+        page.evaluate("QC21Scene.handFocus = false")
+        page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
+            return QC21Scene.stats.handFocus === 0 && Math.hypot(a.x - p.x, a.y - p.y) > 0.1 }""", arg=grove_home)
+        grove_seat = page.evaluate("QC21Scene.anchor('shoe')")
+        page.evaluate("QC21Scene.handFocus = true")
+        page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
+            return QC21Scene.stats.handFocus === 1 && Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=grove_home)
 
         # Keep the control strip open and make a real decision by keyboard,
         # then play both hands by touch without resetting the camera.
@@ -967,7 +976,7 @@ class CinematicTableTests(unittest.TestCase):
         frames_before_reset = page.evaluate("QC21Scene.stats.frames")
         page.locator("#sceneResetView").click()
         page.wait_for_function("""a => { const p = QC21Scene.anchor('shoe');
-            return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=grove_home)
+            return Math.hypot(a.x - p.x, a.y - p.y) < 0.1 }""", arg=grove_seat)
         # Camera anchors update synchronously; the native hit targets follow
         # during the next rendered frame. Check their actual alignment too.
         page.wait_for_function("""frames => {
