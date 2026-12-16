@@ -1,21 +1,37 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-15T13:57:55Z (UTC)\
-**Current public release:** CAMERA-002 — build `75a86dd0320e`, release `61539141ad1a93a59f282c537e06f5116704e63e`\
-**Active feature:** CAMERA-003 — accepted; publication pending\
-**Current owner:** ChatGPT\
-**Active branch:** `codex/camera-003-table-position`\
-**Accepted candidate build:** `99a9d15c0ae2` — source, native input/gameplay and visual review complete\
-**Final evidence source:** `9da6bbf6fd4174c4571575842cf560b48945d7bd` — [final tablet run 49554854074](https://github.com/Wh1tkr/queen-city-21/actions/runs/49554854074) succeeded\
-**Acceptance:** [CAMERA_003_ACCEPTANCE.json](docs/CAMERA_003_ACCEPTANCE.json)\
-**Last public receipt:** [CAMERA_002_DEPLOYMENT.json](docs/CAMERA_002_DEPLOYMENT.json)\
-**Next queued feature:** DESKTOP-001 — hosted-table code and layout reachability
+**Status snapshot:** 2026-12-16T00:07:13Z (UTC)\
+**Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
+**Active feature:** DESKTOP-001 — focused acceptance complete; source merge and publication pending\
+**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-16T00:07:13Z\
+**Active branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41)\
+**Candidate runtime:** `b09bb9726282` — runtime source `d20238f3b708737ad3ee5bbeb2a825d2ab71656b`\
+**Latest focused harness:** `02ef36d84eccb831f8d7ffbbeffc8d6c32086be7`; runtime bytes unchanged\
+**Acceptance:** [DESKTOP_001_ACCEPTANCE.json](docs/DESKTOP_001_ACCEPTANCE.json)\
+**Current public receipt:** [CAMERA_003_DEPLOYMENT.json](docs/CAMERA_003_DEPLOYMENT.json)\
+**Next queued feature:** JOURNEY-001 — Player Journey; account development remains last
 
-This is a dated handoff, not an automatic deployment monitor. Refresh remote refs and open pull requests before continuing. Source, main, release branch and observed public build are separate states. Older release sections retain their dated observations.
+## DESKTOP-001 accepted — publication pending
 
-## CAMERA-003 accepted — publish the reviewed camera controls
+The complete hosted-table code now sits beside Menu in a native44px header button, clear of the cards and central felt. It opens the existing Players/invitation sheet, follows code replacement, and hides when leaving the shared table or exploring the camera. Original2D retains its existing compact placement/suppression behavior and Players access.
 
-Claim/start: **2026-12-15T12:53:34Z**. Latest update: **2026-12-15T13:57:55Z**. The owner requests easier movement toward/over the table with two fingers and has authorized publication. The isolated feature preserves main `869bceeb0d356938a073c791012ceafa4fb8e2f2`; the public parent remains `61539141ad1a93a59f282c537e06f5116704e63e` until the explicit release update and HTTP verification.
+Split hands in3D now each have a consistently sized Main wager. Occupied side bets and their result labels share a separate row between dealer and player; empty side circles do not crowd the first hand. The table imprint gives that row space while occupied and is explicitly restored in Maker preview. The lightweight fallback uses equal split columns and, on a short occupied-split portrait screen, uses decorative equipment space to keep side results inside the table. Rules, payouts, bankroll accounting, saves and camera controls are unchanged.
+
+Testing also exposed an actual startup-order gap. Async session ownership can resolve while the document is interactive before the deferred renderer exists. The old immediate attempt then returns without another startup hook. The candidate retains a one-shot DOMContentLoaded hook and also attempts immediately once parsing ends; existing pending/mount guards prevent duplicate work. The deterministic browser pair delays delivery of the real acquired game lock until interactive while holding the renderer. Both sources record that exact ordering. After release, the candidate mounts one ready3D canvas; the pinned old index loads its API but never mounts. The old blocked image exactly matches the earlier portrait failure.
+
+**Focused acceptance:**11 completed layout/gameplay scopes plus2 startup scopes; **1,105 candidate checks and7 old-control checks**, with **38 original PNGs individually reviewed**. The composed evidence preserves each source/run/artifact/report/image identity: Original2D/empty fallback/guest in49672282792; phone, narrow phone, landscape, laptop, occupied3D/Maker and occupied fallback in49675973865; tablet in49677696698; final portrait tablet in49679006468; controlled startup pair in49679784909. Earlier raw failures remain failed, including first visually rejected split layouts, timing deadlines and the first startup setup that did not exercise the intended ordering.
+
+Native host/invite/guest/code replacement, all betting targets, four split hands, occupied side results, camera exploration/Reset and Maker return have completed scoped evidence. Deliberate rounds settle exactly once with expected wagers, bank balances and one history entry. All accepted reports have no page or local-asset errors. The last portrait round passed99 checks; root and an independent reviewer accepted its three originals at768x1024/DPR1. The startup pair passes14 candidate and7 negative-control checks. Source mapping verifies all33 stamped runtime assets remain identical after the accepted layout source; the final index difference is only the startup hook/comments and generated stamp.
+
+The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 failed and16 pending. WebKit phone-designs observed the native First hand badge, then lost it during font/image/frame settling before capture; the exact same assertion and gameplay passed in a separate job on the same runtime. Badge/toast/classic source is unchanged; the precise timing cause is not established. The failed capture remains a limitation and no full general-suite success is claimed. No demonstrated production blocker was found. Source merge, the actual six-file public-tree audit, Pages success and observed public bytes remain distinct publication steps under the owner's existing authorization. Production still serves99a9d15c0ae2 at this checkpoint.
+
+**Limits:** browser coverage uses simulated Chromium sizes/software WebGL, including DPR1 tablet evidence; it does not certify physical iPhone/Safari frame rate or gesture performance. Occupied3D side-result captions remain compact at320px. Historical panorama/material limitations remain. No new native binary is distributed by this web release.
+
+This is a dated handoff. Refresh remote refs and open pull requests before continuing; do not treat it as an automatic deployment monitor. Earlier release sections retain their historical observations.
+
+## CAMERA-003 complete — two-finger movement published
+
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **build `99a9d15c0ae2`**. Reviewed PR40 merged at `8d5c63ac27f7cb60668ae87d2f3359645b203c17`. The authorized expected-head update published `75c513d56e909973a76554dc3434d90cd001aa8d` over the verified `61539141` parent. [Pages run49557968146](https://github.com/Wh1tkr/queen-city-21/actions/runs/49557968146) succeeded at14:03:25UTC on2026-12-15. At14:04:19UTC, all17 checked public URLs returned HTTP200 and exact release bytes/build. No live-user wager, hand or preference change was made.
 
 Build `99a9d15c0ae2` lets two fingers move toward/over the felt or sideways while pinch still zooms and one finger looks around. Downward motion gives a steeper view from the existing eye height. On desktop, Shift-drag and modified arrows move the viewpoint. Menu → Move and look around provides input-specific hints, Reset and Done. Gesture-start position/zoom/gaze anchors prevent interleaved-contact drift; a second finger cancels chip ownership, and contact-count changes rebase. Reset restores the original seat and clears held input. The existing Done zoom clamp and independent Maker preview remain.
 
@@ -25,11 +41,11 @@ Native phone, rotated tablet with saved hand signals, desktop and pinned public 
 
 **Maker scope:** completed prefixes verify active-hand Maker save preservation, its existing revision increment and return pose. New same-run pixel pairs use fresh betting fixtures. This is the documented bounded composition, not an uninterrupted original active-hand Maker pixel pair. Closer phone/tablet views intentionally crop some outer chips and betting artwork; the cards, relevant play actions and recovery controls remain clear, and Reset restores the full seated layout.
 
-[Independent source mapping](docs/CAMERA_003_SOURCE_AUDIT.json) verifies the three runtime files, build/dependency stamps, unchanged helpers/resources and the final test-only commits. Runtime changes are restricted to camera/input in table-scene.js, camera UI/key branches and generated stamps in index.html, and five hint-style lines in table-scene.css. Worlds, artwork, rules, accounting, chip/card rendering, save/session code and 2D behavior remain unchanged. The planned public overlay is exactly those three runtime files plus this dated status and WORK_LOG:197 entries total, five changes,192 preserved, no additions/deletions/mode changes.
+[Independent source mapping](docs/CAMERA_003_SOURCE_AUDIT.json) verifies the three runtime files, build/dependency stamps, unchanged helpers/resources and the final test-only commits. Runtime changes are restricted to camera/input in table-scene.js, camera UI/key branches and generated stamps in index.html, and five hint-style lines in table-scene.css. Worlds, artwork, rules, accounting, chip/card rendering, save/session code and 2D behavior remain unchanged. The actual public overlay is exactly those three runtime files plus the dated status and WORK_LOG:197 entries total, five changes,192 preserved, no additions/deletions/mode changes. The independent actual-GitHub release audit passes14 checks; all five overlay blobs match the accepted head and main merge. Public root/index, plain/versioned dependencies, service worker and release notes match their committed bytes.
 
 Automatic 2D and iPhone simulator workflows also passed. The broader chip workflow has21 successful jobs and two incomplete deadlines, without a failed functional assertion. General WebKit takeover, shared-coach wording and rotated-Maker threshold failures have exact earlier-run matches and unchanged relevant source; they remain documented limitations, not fixed or passing results. These are separate from the completed focused camera acceptance. Evidence uses simulated browser sizes and software WebGL; it does not certify physical iPhone/Safari gesture performance or frame rate.
 
-**Next action:** merge reviewed PR40, prepare and independently compare the exact five-file production overlay against the current public parent, publish under the owner's existing authorization, and verify Pages plus public bytes/build. Only then mark CAMERA-003 live and release ownership. DESKTOP-001 remains queued; account development stays last.
+**Publication is complete.** [The deployment receipt](docs/CAMERA_003_DEPLOYMENT.json) separates accepted source, main merge, release tree, successful Pages and observed HTTP bytes. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. CAMERA-003 ownership is released. DESKTOP-001 is next queued; account development stays last.
 
 ## CAMERA-002 complete — zoomed indoor room coverage published
 
@@ -308,7 +324,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 2 | TABLE-2D-001 | Responsive 2D table overhaul | All 12 designs, phone/desktop proportions, crowded states and playable controls | Live; 12 layout/gameplay jobs passed, public bytes verified |
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
-| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Queued |
+| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Accepted; publication pending, PR #41 |
 | 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
@@ -319,13 +335,13 @@ Testing applies to each release. Deferring accounts is not a reason to postpone 
 
 - **TABLE-2D-001 — all 2D tables:** completed and live. All 12 designs received the responsive overhaul described above; full approval and pre-publication browser review were honored.
 
-- **DESKTOP-001 — hosted-table code:** the owner reports that the table number is in the middle of the 3D view. Source inspection confirms `#tcode` is placed in the equipment-caption row between Discard and Shoe, with no dedicated 3D relocation rule. Move it to an unobtrusive header location, keep the cards and central playing area clear, and retain easy access to the table code and invite action. Check laptop, phone and tablet layouts in both orientations; preserve the 2D layout. The relocation is requested, not implemented.
+- **DESKTOP-001 — hosted-table code:** the central equipment-row code is replaced in cinematic presentation by a compact header button opening Players. The branch implementation preserves the existing 2D placement. Full code readability, invitations, laptop/phone/tablet orientations and crowded-hand usability have completed focused browser review; publication remains pending.
 - **DESKTOP-001 — camera reachability:** the specific historical post-Reset TriLux failure was resolved by commit `71dbf3f9d45fbf1b9e06c5024ac995a466a9c70a`: camera matrices update immediately, while DOM targets align on the next painted frame. The preserved bounds/accounting test passed without a skip in runs 49222907591 and the final TABLE-2D acceptance. Retain that post-render check; investigate any new layout failure from current evidence before changing the renderer.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. WORLD-002 now publishes the reviewed six-world improvement above; remaining panorama resolution, simple terrain and procedural vegetation are explicitly documented. Future art work should use actual rendered comparisons and preserve that acceptance standard.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
-The hosted-code and reachability requests remain queued in DESKTOP-001. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
+The hosted-code and reachability requests are the active DESKTOP-001 work. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
 
 ### Decisions carried forward
 

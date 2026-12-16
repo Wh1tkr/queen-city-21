@@ -1172,11 +1172,11 @@ html[data-chip-art] .maker-mini-chips i{background-image:var(--qc-face-1)}
 html[data-chip-art] .maker-mini-chips i:nth-child(2){background-image:var(--qc-face-25)}
 html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-face-100)}
 </style>
-<!-- Scene assets: 0619368269e01514 -->
-<link rel="stylesheet" href="table-scene.css?v=3e63fba2fcb72c75">
+<!-- Scene assets: 2edb4b8aa7b5ee06 -->
+<link rel="stylesheet" href="table-scene.css?v=728d4a7726cbacb2">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=5e8e5415c37e06f1" defer></script>
+<script src="table-scene.js?v=9e4f45780e835447" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1278,6 +1278,7 @@ html[data-chip-art] .maker-mini-chips i:nth-child(3){background-image:var(--qc-f
 </footer>
 <nav id="tableNav" aria-label="Table navigation"><button class="icon" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
 <button id="tableGlance" type="button" aria-haspopup="dialog" aria-controls="m-glance"><span class="glanceBadge" aria-hidden="true"></span><span class="glanceCopy"><b></b><small></small></span><i aria-hidden="true"></i></button>
+<button id="tableCodeButton" type="button" aria-haspopup="dialog" aria-controls="m-play" hidden><span>Table</span><b></b></button>
 <span id="tableInfo"><span id="tableLimits"></span><span id="dealerPolicy"></span></span></nav>
 </main>
 <div id="train" hidden>
@@ -1490,7 +1491,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 99a9d15c0ae2';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b09bb9726282';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3856,7 +3857,11 @@ function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=N
 const LOADERR='Playing with friends needs the web version of the game. Open wh1tkr.github.io/queen-city-21 in Safari or Chrome and try again from there.';
 function setPlay(t){NET.err=t;renderPlay();ui()}
 function inviteURL(){const h=location.hostname,base=!nativeTable&&/github\.io$|^localhost$|^127\./.test(h)?location.origin+location.pathname:'https://wh1tkr.github.io/queen-city-21/';return base+'?join='+NET.code+'&room=4'}
-function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';const box=$('#mpBox');if(!box)return;const lock=phase!=='betting'||busy;
+function renderPlay(){const tc=$('#tcode');tc.hidden=!NET.on;tc.innerHTML=NET.on?`Table <i>${esc(NET.code)}</i>`:'';
+ const codeButton=$('#tableCodeButton');codeButton.hidden=!NET.on;codeButton.querySelector('b').textContent=NET.on?NET.code:'';
+ codeButton.setAttribute('aria-label',NET.on?`Table ${NET.code}. Open Players`:'Open Players');
+ $('#tableNav').dataset.shared=String(NET.on);
+ const box=$('#mpBox');if(!box)return;const lock=phase!=='betting'||busy;
  const who=p=>p.kind==='bot'?'computer':p===ME?(NET.host?'host':'you'):(NET.client&&p.id==='host'?'host':'friend'),src=p=>p.kind==='bot'?'':(p===ME?P.stash==null:p.own)?' · own bankroll':' · table chips';
  const list=()=>`<ul class="plist">${[...PLS].sort(bySeat).map(p=>`<li><i style="--a:${esc(p===ME?'#b8860b':p.color)}"></i>${esc(p===ME?myName()+' (you)':p.name)}<span>${fm(p===ME?P.bank+sum(bets):p.bank)}${who(p)==='computer'?' · computer':src(p)}${(p===ME?NET.sitOut:p.sitOut)?' · sitting out':''}</span></li>`).join('')}${NET.pend.map(p=>`<li><i style="--a:${esc(p.color)}"></i>${esc(p.name)}<span>sits down next hand</span></li>`).join('')}</ul>`;
  let h='';
@@ -3951,6 +3956,7 @@ fullUI();
 $$('[data-open]').forEach(b=>b.onclick=()=>{$('#m-menu').classList.remove('open');openM(b.dataset.open)});
 function menuUI(){const left=buyLeft(),tc=P.stash!=null;$('#mBank').textContent=fm(P.bank+sum(bets));$('#mBuyLbl').textContent=tc?'Your own bankroll':'Left to buy today';$('#mLeft').textContent=fm(tc?P.stash:left);$('#bBuyMenu').disabled=NET.readyMe;$('#mBuySub').textContent=NET.readyMe?'Available after this hand':tc?'Not with table chips':left?`${fm(left)} left today`:`More at midnight`}
 $('#bMenu').onclick=()=>{hideMsg();menuUI();openM('m-menu')};
+$('#tableCodeButton').onclick=()=>openM('m-play');
 $('#bMenu').addEventListener('click',()=>{delete $('#m-set').dataset.back},true);
 $$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.closest('[data-close]')){m.classList.remove('open');/* a sheet opened from the lobby goes back to the lobby */if(m.dataset.back==='home'){delete m.dataset.back;if(!NET.on&&!busy&&phase==='betting')showHome()}}});
 /* Treat Home, the table and training as separate focus surfaces. Dialogs are opened by both
@@ -4404,7 +4410,10 @@ function setTableView(value){
  }
  $('#oName').value=P.set.name||'';applyLook();if(phase==='betting')markTarget();xmasApply();drawSwatches();save();layout();ui();
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sceneApply,{once:true});else queueMicrotask(sceneApply);
+// Session ownership can resolve before or after deferred scene scripts.
+// Keep the load hook even when initialization resumes during "interactive".
+document.addEventListener('DOMContentLoaded',sceneApply,{once:true});
+if(document.readyState!=='loading')queueMicrotask(sceneApply);
 new MutationObserver(()=>{layout();sceneMove()}).observe($('#m-look'),{attributes:true,attributeFilter:['class']});
 $('#tableScene').addEventListener('qc21scene',sceneMove);
 new MutationObserver(()=>{
