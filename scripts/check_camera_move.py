@@ -337,6 +337,9 @@ class PositionCheck(CameraCheck):
         self.home=self.pose("default-seat")
         self.check("the initial exact seated distance is unchanged",abs(self.home["radius"]-15)<.002,self.home)
         self.check("viewport rotation matches the requested profile",self.home["rotated"]==(self.args.profile=="tablet"),self.home)
+        # These movement contracts are defined from the seated betting view.
+        # Hold it through the hand; check_hand_focus.py covers the close framing.
+        self.page.evaluate("QC21Scene.handFocus=false")
         untouched=self.state()
         self.check("the isolated fixture begins with no settled round",untouched["game"]["save"]["history"]==[] and
                    all(untouched["game"]["live"]["profile"]["stats"][key]==0 for key in ("hands","lost","net")))

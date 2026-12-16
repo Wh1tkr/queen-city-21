@@ -582,6 +582,13 @@ class CameraCheck(WorldCheck):
 
     def active_hand(self, home, staged):
         active = self.prepared_hand()
+        # Dealt hands use the closer hand framing. Look and Reset contracts
+        # during the hand are measured from that framing, not the betting seat.
+        seat = home
+        home = self.pose("hand-home")
+        if not self.args.negative_control:
+            self.check("dealt hand frames the cards closer than the betting seat",
+                       home["radius"] < seat["radius"] - .5, {"betting": seat["radius"], "hand": home["radius"]})
         if self.args.profile == "tablet":
             self.check("saved hand signals remain enabled before camera controls", self.page.evaluate("__bj.P.set.sig===true"))
             self.controls(True)
