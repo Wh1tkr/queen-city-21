@@ -1543,7 +1543,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 8bd9d49836d7';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 280b897c903e';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3400,14 +3400,14 @@ const tableChat=(()=>{
   const body=clean(value);
   if(!NET.on||!body)return;
   if(performance.now()<nextSend){error.textContent='Give it a second, then send again.';return}
+  if(!NET.host&&(NET.lost||!NET.hc?.open)){error.textContent='Reconnecting. Try again shortly.';return}
+  // The host receives the local echo synchronously, so close before dispatch.
+  open(false);
   if(NET.host)relay(ME,body);
-  else{
-   if(NET.lost||!NET.hc?.open){error.textContent='Reconnecting. Try again shortly.';return}
-   netSend({t:'chat',body})
-  }
+  else netSend({t:'chat',body})
   nextSend=performance.now()+850;
   if(value===input.value)input.value='';
-  open(false);toggle.focus({preventScroll:true})
+  toggle.focus({preventScroll:true})
  }
  toggle.onclick=()=>open(panel.hidden);
  $('#chatClose').onclick=()=>{open(false);toggle.focus()};
