@@ -10,6 +10,15 @@ python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
 
+## Hand focus (CAMERA-004)
+
+`scripts/check_hand_focus.py` plays a real round in Chromium WebGL. It checks that betting keeps the room view, the dealt hand frames the cards closer, every card, occupied wager and all six wallet chips stay on screen, Reset returns to the hand framing, and `QC21Scene.handFocus=false` holds the room view.
+
+```sh
+python scripts/check_hand_focus.py --profile phone --output /tmp/qc21-focus
+python scripts/check_hand_focus.py --profile phone --sides --output /tmp/qc21-focus
+```
+
 ## Hosted-table layout acceptance
 
 `scripts/check_desktop_layout.py` uses the production page and actual Chromium WebGL in an isolated browser, with the existing local relay fixture and an intercepted clipboard. It checks the hosted code's readable header placement and Players/invite access, native wagers, action reachability and a crowded four-hand split. It also checks phone orientation changes, Original 2D compatibility, deliberate no-WebGL fallback, and occupied side wagers through split settlement. The deterministic shoe is prepared while Home is open, before its first renderer paint (Home may already allocate a canvas). Screenshots and JSON reports record the observed layout and runtime hashes; software rendering does not establish physical-device frame rate.
