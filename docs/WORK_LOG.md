@@ -1146,3 +1146,6 @@ ChatGPT, codex/table-chat from d534dfe. Added host-relayed typed chat and 12 one
 - 01:31 UTC, 6471eccc confirmed the Menu intercepted the chat button in cinematic fallback and WebGL. Increased shared navigation selector specificity to retain the fourth grid column after scene CSS loads. Rechecking.
 
 - 01:35 UTC, d931cc68. Header taps and three-player guest delivery passed in Chromium. Host local popup was missing because the panel was open during synchronous dispatch. Close before dispatch and rerun both browser tests.
+
+### 2026-12-16 01:39 UTC — CHAT-001 verification
+PR 43, codex/table-chat, runtime c3ac719c6d0d4e007ea62fa386406d34e0a0c941, build 280b897c903e. Actions run 49694189478, job 153075186608 step 5 passed both Chromium tests. Three isolated profiles on a local relay exchanged typed and preset chat and cleared history on close. Separate mobile WebGL host check sent a preset and opened Players through the code. Local bounds, cleanup, rate and default-label checks passed. Broader checks still running. No physical iPhone or production chat test. Main d534dfe and gh-pages cf98e07 remain unchanged. Next review checks and coordinate release.
