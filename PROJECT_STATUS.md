@@ -1,17 +1,20 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:07:13Z (UTC)\
-**Current public release:** CAMERA-003 — build `99a9d15c0ae2`, release `75c513d56e909973a76554dc3434d90cd001aa8d`\
-**Active feature:** DESKTOP-001 — focused acceptance complete; source merge and publication pending\
-**Current owner:** ChatGPT; claimed/start 2026-12-15T21:39:00Z; latest update 2026-12-16T00:07:13Z\
-**Active branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41)\
-**Candidate runtime:** `b09bb9726282` — runtime source `d20238f3b708737ad3ee5bbeb2a825d2ab71656b`\
-**Latest focused harness:** `02ef36d84eccb831f8d7ffbbeffc8d6c32086be7`; runtime bytes unchanged\
+**Status snapshot:** 2026-12-16T00:12:46Z (UTC)\
+**Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
+**Active feature:** None — DESKTOP-001 complete; next feature not yet claimed\
+**Current owner:** Unclaimed; DESKTOP-001 ownership released at2026-12-16T00:12:46Z\
+**Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
+**Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
+**Main merge:** `deadf79620e30a60695f5b42321b10a0e899de38`\
+**Live build:** `b09bb9726282` — Pages succeeded; public bytes verified\
 **Acceptance:** [DESKTOP_001_ACCEPTANCE.json](docs/DESKTOP_001_ACCEPTANCE.json)\
-**Current public receipt:** [CAMERA_003_DEPLOYMENT.json](docs/CAMERA_003_DEPLOYMENT.json)\
+**Current public receipt:** [DESKTOP_001_DEPLOYMENT.json](docs/DESKTOP_001_DEPLOYMENT.json)\
 **Next queued feature:** JOURNEY-001 — Player Journey; account development remains last
 
-## DESKTOP-001 accepted — publication pending
+## DESKTOP-001 complete — published and verified live
+
+[Queen City 21](https://wh1tkr.github.io/queen-city-21/) serves **buildb09bb9726282**. Accepted PR41 merged atdeadf79620e30a60695f5b42321b10a0e899de38. The expected-head update published releasee983fe33343c565a04809c759ee34f3f58196c97 over75c513d. [Pages run49680958677](https://github.com/Wh1tkr/queen-city-21/actions/runs/49680958677) succeeded at00:11:42UTC on2026-12-16. At00:12:16UTC, all18 public checks returnedHTTP200 and exact committed bytes/build. No live-user game or preference changes were made.
 
 The complete hosted-table code now sits beside Menu in a native44px header button, clear of the cards and central felt. It opens the existing Players/invitation sheet, follows code replacement, and hides when leaving the shared table or exploring the camera. Original2D retains its existing compact placement/suppression behavior and Players access.
 
@@ -23,11 +26,11 @@ Testing also exposed an actual startup-order gap. Async session ownership can re
 
 Native host/invite/guest/code replacement, all betting targets, four split hands, occupied side results, camera exploration/Reset and Maker return have completed scoped evidence. Deliberate rounds settle exactly once with expected wagers, bank balances and one history entry. All accepted reports have no page or local-asset errors. The last portrait round passed99 checks; root and an independent reviewer accepted its three originals at768x1024/DPR1. The startup pair passes14 candidate and7 negative-control checks. Source mapping verifies all33 stamped runtime assets remain identical after the accepted layout source; the final index difference is only the startup hook/comments and generated stamp.
 
-The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 failed and16 pending. WebKit phone-designs observed the native First hand badge, then lost it during font/image/frame settling before capture; the exact same assertion and gameplay passed in a separate job on the same runtime. Badge/toast/classic source is unchanged; the precise timing cause is not established. The failed capture remains a limitation and no full general-suite success is claimed. No demonstrated production blocker was found. Source merge, the actual six-file public-tree audit, Pages success and observed public bytes remain distinct publication steps under the owner's existing authorization. Production still serves99a9d15c0ae2 at this checkpoint.
+The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 failed and16 pending. WebKit phone-designs observed the native First hand badge, then lost it during font/image/frame settling before capture; the exact same assertion and gameplay passed in a separate job on the same runtime. Badge/toast/classic source is unchanged; the precise timing cause is not established. The failed capture remains a limitation and no full general-suite success is claimed. No demonstrated production blocker was found. Source, merge and release identities are recorded separately in [the deployment receipt](docs/DESKTOP_001_DEPLOYMENT.json). Root and independent actual-GitHub audits confirm197 public files: exactlysix accepted overlays,191 identical remaining files, and no additions/deletions/mode/type changes. Allsix release blobs match accepted source41c6848 and the merge tree. Publication and exact public-byte verification are complete under the owner's existing authorization.
 
 **Limits:** browser coverage uses simulated Chromium sizes/software WebGL, including DPR1 tablet evidence; it does not certify physical iPhone/Safari frame rate or gesture performance. Occupied3D side-result captions remain compact at320px. Historical panorama/material limitations remain. No new native binary is distributed by this web release.
 
-This is a dated handoff. Refresh remote refs and open pull requests before continuing; do not treat it as an automatic deployment monitor. Earlier release sections retain their historical observations.
+DESKTOP-001 ownership is released. JOURNEY-001 is next queued and remains unclaimed; accounts stay last. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. Refresh remote refs and open pull requests before the next claim. Earlier release sections retain their historical observations.
 
 ## CAMERA-003 complete — two-finger movement published
 
@@ -324,7 +327,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 2 | TABLE-2D-001 | Responsive 2D table overhaul | All 12 designs, phone/desktop proportions, crowded states and playable controls | Live; 12 layout/gameplay jobs passed, public bytes verified |
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
-| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Accepted; publication pending, PR #41 |
+| 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Complete and published; PR #41 |
 | 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
@@ -335,13 +338,13 @@ Testing applies to each release. Deferring accounts is not a reason to postpone 
 
 - **TABLE-2D-001 — all 2D tables:** completed and live. All 12 designs received the responsive overhaul described above; full approval and pre-publication browser review were honored.
 
-- **DESKTOP-001 — hosted-table code:** the central equipment-row code is replaced in cinematic presentation by a compact header button opening Players. The branch implementation preserves the existing 2D placement. Full code readability, invitations, laptop/phone/tablet orientations and crowded-hand usability have completed focused browser review; publication remains pending.
+- **DESKTOP-001 — hosted-table code:** the central equipment-row code is replaced in cinematic presentation by a compact header button opening Players. The released implementation preserves the existing 2D placement. Full code readability, invitations, laptop/phone/tablet orientations and crowded-hand usability passed focused browser review and are published in buildb09bb9726282.
 - **DESKTOP-001 — camera reachability:** the specific historical post-Reset TriLux failure was resolved by commit `71dbf3f9d45fbf1b9e06c5024ac995a466a9c70a`: camera matrices update immediately, while DOM targets align on the next painted frame. The preserved bounds/accounting test passed without a skip in runs 49222907591 and the final TABLE-2D acceptance. Retain that post-render check; investigate any new layout failure from current evidence before changing the renderer.
 - **WORLD-001 — believable worlds:** the owner reports that the new 3D environments look artificial. The visual target is convincing materials, lighting, object scale, depth and detail across the whole scene. Greater resolution alone does not satisfy this request. Assess representative actual renders and performance before accepting a redesign. WORLD-002 now publishes the reviewed six-world improvement above; remaining panorama resolution, simple terrain and procedural vegetation are explicitly documented. Future art work should use actual rendered comparisons and preserve that acceptance standard.
 
 A read-only review of the unchanged live-baseline renderer found simple primitive silhouettes, generic finishes on several distinct surfaces, shared lighting/reflection treatment, limited grounding shadows for furnishing batches, and different perspective treatment for distant artwork. These are source facts and plausible contributors, not a visual diagnosis from the owner's device. Establish one representative world to a convincing rendered standard before extending the redesign. The held procedural draft is not automatically an approved solution.
 
-The hosted-code and reachability requests are the active DESKTOP-001 work. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
+The hosted-code and scoped reachability requests are completed DESKTOP-001 work. WORLD-002 addresses the six-world visual improvement within the scope and limitations recorded above.
 
 ### Decisions carried forward
 
