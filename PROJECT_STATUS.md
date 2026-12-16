@@ -2,9 +2,13 @@
 
 **Status snapshot:** 2026-12-16T02:38:12Z (UTC)\
 **Current public release:** POLISH-001 shared seating — build `1fd1ea343e51`, release `6b9dab6d42ac35a2fa9f919f7602955e2f69e678`\
-**Active feature:** None\
-**Current owner:** Unclaimed\
+**Active feature:** VIEW-CHAT — wider zoom, new replies and bubbles\
+**Current owner:** Codex on feature/wider-view-chat, claimed 2026-12-16T02:42:12Z, updated 2026-12-16T02:47:05Z. Files: table-scene.js, index.html, camera and chat tests, status and work log.\
 **Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
+
+## VIEW-CHAT — 2026-12-16T02:46:10Z
+
+Build 909649e353c3 on feature/wider-view-chat. Wider camera and 34 quick replies. Three-player chat and five shared layouts passed in Chromium. Initial captures passed except for portrait rail cropping. Increased portrait zoom range, final verification pending. Public version unchanged.
 
 ## POLISH-001 shared 3D layout
 

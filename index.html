@@ -1186,7 +1186,18 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPops{top:calc(var(--it) + 76px);z-index:31;pointer-events:none;display:grid;justify-items:end;gap:5px}
 #chatPops:empty,#chatPanel:not([hidden]) + #chatPops{display:none}
 #chatPops div,#chatPanel{background:linear-gradient(145deg,#203230fa,#0d1415fa);border:1px solid #ebcd8966;border-radius:16px;box-shadow:0 6px 24px #0008}
-#chatPops div{padding:10px 14px;border-top-right-radius:4px}
+#chatPops div{max-width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid #ffcf63;border-top-right-radius:4px;background:#fff6db;color:#161c22;font-size:clamp(16px,1.3vw,19px);font-weight:650;box-shadow:0 2px 0 2px #211a11,0 7px 20px #0009}
+#chatPops div b{color:#006050;margin-right:5px;font-weight:850}
+#chatPops{gap:9px}
+@media(max-width:700px),(max-height:540px){
+ #chatPops{top:calc(var(--it) + 62px);right:calc(var(--ir) + 64px);width:min(320px,100vw - var(--il) - var(--ir) - 76px)}
+ #chatPops div{padding:7px 10px}
+ #chatPops div:not(:last-child){display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #chatPops div{animation:chatArrival .18s ease-out}
+ @keyframes chatArrival{from{transform:translateY(-7px);opacity:.4}to{transform:none;opacity:1}}
+}
 #chatPops div,#chatLog div{overflow-wrap:anywhere;white-space:normal;text-align:left}
 #chatPops b,#chatLog b,#chatPanel strong{color:#ffda91}
 #chatPanel:not([hidden]){z-index:18;display:flex;flex-direction:column;gap:8px;top:calc(var(--it) + 70px);max-height:calc(100dvh - var(--it) - var(--ib) - 84px);padding:12px}
@@ -1198,19 +1209,26 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatLog{max-height:130px}
 #chatLog div{padding:4px}
 #chatLog:empty:before{content:'Everyone at this table can read your messages.';color:#c6d4d2}
-#chatLines{max-height:176px}
+#chatLines{max-height:240px;flex:1 1 auto}
+#chatPanel #chatMood{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#chatPanel #chatMood button{padding:4px 1px;min-height:36px;font-weight:700;font-size:13px}
+#chatPanel #chatMood button[aria-pressed=true]{background:#ffda91;color:#201506}
+@media(max-height:440px){
+ #chatPanel:not([hidden]){gap:4px;padding:6px}
+ #chatLog{max-height:56px}
+}
 #chatLines button{display:block;width:100%;text-align:left;margin-bottom:4px}
 #chatPanel form{display:flex;gap:6px}
 #chatPanel input{flex:1;min-width:0;background:#070f10;font-size:16px;cursor:text;user-select:text;-webkit-user-select:text}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: cf01c0422ca3a645 -->
+<!-- Scene assets: 4ca2d1d5b694e7cd -->
 <link rel="stylesheet" href="table-scene.css?v=e5309b7d0e7be0a7">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=d8462113edbeef38" defer></script>
+<script src="table-scene.js?v=9a3542a3eadc3f34" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1327,6 +1345,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <div id="chatLog" role="log"></div>
  <form id="chatForm"><input id="chatText" placeholder="Say something…" aria-label="Message" maxlength="140" autocomplete="off" enterkeyhint="send"><button id="chatSend">Send</button></form>
  <div id="chatError" role="status"></div>
+ <div id="chatMood" role="group" aria-label="Reply category"></div>
  <div id="chatLines" aria-label="Quick replies"></div>
 </aside>
 <div id="chatPops" aria-live="polite"></div>
@@ -1543,7 +1562,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 1fd1ea343e51';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 909649e353c3';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3375,7 +3394,7 @@ const tableChat=(()=>{
   if(!panel.hidden)return;
   const bubble=row.cloneNode(true);pops.append(bubble);
   if(pops.childElementCount>3)pops.firstChild.remove();
-  setTimeout(()=>bubble.remove(),Math.min(9500,4200+body.length*38))
+  setTimeout(()=>bubble.remove(),Math.min(12000,6000+body.length*45))
  }
  function relay(player,value){
   const body=clean(value),now=performance.now();
@@ -3416,22 +3435,65 @@ const tableChat=(()=>{
  $('#chatForm').onsubmit=e=>{e.preventDefault();send(input.value)};
  panel.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'&&!e.isComposing)$('#chatClose').click()};
  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))open(false)},true);
- for(const line of [
-  'I’d like to speak to the shuffle manager.',
-  'That 16 was a 21 before taxes.',
-  'I’m counting cards. So far there are seven.',
-  'Dealer, blink twice if you have a ten.',
-  'My gut said hit. Turns out I was hungry.',
-  'Nice hand. Do you take Venmo?',
-  'I split those so they could lose separately.',
-  'I’m on a hot streak. Two pushes.',
-  'Who taught the dealer to draw? Picasso?',
-  'I doubled down for twice the character development.',
-  'Can we run that one back with different math?',
-  'I came for the free drinks. I’m in my kitchen.'
- ]){
-  const button=document.createElement('button');button.textContent=line;button.onclick=()=>send(line);$('#chatLines').append(button)
+ const replies={
+  Congrats:[
+   'HOLY SHRIMP. Somebody get this legend a tiny crown.',
+   'You beautiful, mathematically suspicious goose.',
+   'I stood up to applaud. My pants did not.',
+   'The dealer just Googled “how to unpay someone.”',
+   'You did it! The prophecy was weirdly specific.',
+   'That hand deserves its own parking spot.',
+   'I’m so proud of you I could lay an egg.',
+   'You magnificent bastard. Teach me your ways.',
+   'My last chip wants your autograph.',
+   'BLACKJACK! Release the ceremonial hamsters.'
+  ],
+  Roast:[
+   'That took guts. Or a raccoon operating your phone.',
+   'Who let a haunted calculator sit at this table?',
+   'Blink twice if a goose made you hit.',
+   'Bold move for someone with access to numbers.',
+   'Your strategy just bit a kid at the zoo.',
+   'Did you mean to do that or did a nipple hit the screen?',
+   'I’ve seen better decisions from a moth near a lamp.',
+   'Somewhere, a math teacher just woke up screaming.'
+  ],
+  Ouch:[
+   'I have been financially pantsed.',
+   'My chips went to live on a farm. With the dealer.',
+   'I just split a pair of emotional support eights.',
+   'I doubled down and now I live in a birdhouse.',
+   'That bust was sponsored by my stupid little feelings.',
+   'Dealer got 21 again. Check the sleeves. Then the armpits.',
+   'My last two brain cells just filed for divorce.',
+   'Please respect my privacy during this extremely public loss.'
+  ],
+  Chaos:[
+   'I need a five. Nobody breathe or do long division.',
+   'Quick, everybody hit before the dealer notices.',
+   'I’m standing. Mostly because my chair just broke.',
+   'I have a 16 and the confidence of a toddler with scissors.',
+   'I licked this chip. It’s legally mine.',
+   'One more hand. My parole officer is parking.',
+   'The vibes say double. The vibes are drunk.',
+   'If I bust, delete my calculator history.'
+  ]
+ };
+ const moods=$('#chatMood'),lines=$('#chatLines');
+ function chooseMood(tab){
+  for(const item of moods.children)item.setAttribute('aria-pressed',String(item===tab));
+  lines.replaceChildren();
+  for(const line of replies[tab.textContent]){
+   const button=document.createElement('button');
+   button.textContent=line;button.onclick=()=>send(line);lines.append(button)
+  }
+  lines.scrollTop=0
  }
+ for(const name of Object.keys(replies)){
+  const tab=document.createElement('button');
+  tab.textContent=name;tab.onclick=()=>chooseMood(tab);moods.append(tab)
+ }
+ chooseMood(moods.firstChild);
  return {show,relay,reset(){open(false);toggle.hidden=true;input.value='';nextSend=0;lastReceived.delete(ME);log.replaceChildren();pops.replaceChildren()}}
 })();
 function netSend(m){try{NET.hc&&NET.hc.open&&NET.hc.send(m)}catch(e){}}
