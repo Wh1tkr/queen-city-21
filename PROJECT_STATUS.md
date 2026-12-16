@@ -3,7 +3,7 @@
 **Status snapshot:** 2026-12-16T01:18:54Z (UTC)\
 **Current public release:** JOURNEY-001 — build `a77ab52a1e08`, release `cf98e07f0eef4f2139328515bdf258bd45ab5cca`\
 **Active feature:** CHAT-001 — shared-table messages, index.html, build stamp, tests and handoff
-**Current owner:** ChatGPT on `codex/table-chat` from d534dfe, started 2026-12-16T01:20Z, updated 01:26Z, PR 43
+**Current owner:** ChatGPT on `codex/table-chat` from d534dfe, started 2026-12-16T01:20Z, updated 01:31Z, PR 43
 **Completed branch:** `codex/journey-001-player-progress` — [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42), merged\
 **Accepted runtime:** `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`\
 **Validation head:** `fa201df42f49625dbbc646b1857b2915a09a5665`; actual PR test checkout `282eb334931d2b41d401a38f3e77dc68c30101fc` has the identical tree\
