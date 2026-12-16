@@ -133,6 +133,8 @@ class TableChatTests(unittest.TestCase):
                     const seat=opp.querySelector('.seat');
                     seat.parentNode.append(seat.cloneNode(true));
                   }
+                  QC21Scene.resetView();
+                  if(count===2){QC21Scene.orbitBy(6,-2);QC21Scene.moveBy(.025,.04)}
                   QC21Scene.redraw();
                 }""",guests)
                 page.wait_for_function("""n=>document.querySelectorAll('.opp').length===n&&
@@ -154,8 +156,9 @@ class TableChatTests(unittest.TestCase):
                     }
                   });
                   const first=document.querySelector('.opp'),card=rect(first.querySelector('.card'));
+                  if(card.bottom>rect(first.querySelector('.ohands')).bottom+1)failures.push(['clipped first card',card.toJSON(),rect(first).toJSON()]);
                   if(!card.width||intersect(card,rect(first.querySelector('.res'))))failures.push('covered card');
-                  if(rect(first.querySelector('.onote')).bottom>rect(first).bottom+1)failures.push('detached side bet');
+                  if(rect(first.querySelector('.onote')).bottom>rect(first).bottom+1)failures.push(['detached side bet',rect(first).toJSON(),rect(first.querySelector('.onote')).toJSON()]);
                   return failures;
                 }""")
                 self.assertFalse(issues,(width,height,issues))

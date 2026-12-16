@@ -1155,3 +1155,6 @@ User authorized publishing. Merged codex/table-chat at b01fc56f via PR 43 into m
 
 ### 2026-12-16T02:18:15Z — POLISH-001 shared seating
 ChatGPT claimed codex/shared-3d-seating at 02:12:13 UTC from main eeae69b95cfb2c964c34729ed4f2fd98458549d0. Replaced detached guest labels and tiny stakes with complete side panels using the live hand, adjusted table framing, chip contrast, captions, action spacing and menu invitation access. Preserved compact hosted code, totals preference and 2D view. Build 0ec14eed044c stamped after reproducing original 280b897c903e. Syntax, test compilation and whitespace checked. Local Chromium binary unavailable. Check new hosted WebGL fixture and other PR checks next. No production change.
+
+### 2026-12-16T02:22:31Z — POLISH-001 compact seats
+PR 44 branch codex/shared-3d-seating. Initial ec0f858c passed the 390x844 seat case and existing chat tests. Job 153096384974 caught the note overflowing on 320x568. Reserve the projected wagering arc, allow side seats to share space, keep status and balance fixed around scrollable split hands, clear the shoe labels, separate split card and stake spacing. Added camera movement and card clipping assertions. Local syntax, test compilation, whitespace and stamp passed for 1b5fa8cd55db. Recheck hosted Chromium. Production unchanged.

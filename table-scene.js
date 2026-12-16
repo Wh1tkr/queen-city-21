@@ -447,7 +447,7 @@
     // the cards when the player changes the viewing angle or distance.
     const span=width>height*1.12?8:Math.min(6.4,Math.max(4.2,width/height*10.7));
     const myWidth=span*(shared?.79:1);
-    const hand=(el,center,z,slot)=>{
+    const hand=(el,center,z,slot,betCenter=center)=>{
       if(!el)return;
       const cards=el.querySelector('.cards');
       if(!cards)return;
@@ -456,7 +456,7 @@
       // Reserve the opening pair from the first deal. The dealer's cards have
       // separate places on the felt; a hole card never lands through an upcard.
       const count=dealer?Math.max(2,n):n,step=dealer?1.12:.345;
-      const space=shared?Math.min(slot,span*.51):slot;
+      const space=shared?Math.min(slot,span*.51/(dealer?1:seats.length)):slot;
       const size=Math.min(dealer?1.14:1.28,(space-.09)/(1+step*Math.max(0,count-1)+extra));
       layout.set(cards,{center,z,slot,size,n,count,step,extra,dealer,el});
       const split=!dealer&&seats.length>1;
@@ -469,14 +469,18 @@
       if(!bets.length)return;
       const pitch=Math.min(1.58,slot/bets.length);
       bets.forEach((b,i)=>{
-        const main=b.classList.contains('spot'),x=center+(i-(bets.length-1)/2)*pitch;
+        const main=b.classList.contains('spot'),x=betCenter+(i-(bets.length-1)/2)*pitch;
         const ring=Math.min(main?.588:.54,pitch*.38);
         const rz=2.96-.032*x*x;
         spots.set(b,{x,z:rz,ring,diameter:ring*1.22});
       });
     };
     hand(document.querySelector('#dhand')?.parentElement,0,-1.63,span);
-    seats.forEach((el,i)=>hand(el,(i-(seats.length-1)/2)*myWidth/seats.length,1.26,myWidth/seats.length));
+    const cardSpan=shared?span*.51:myWidth;
+    seats.forEach((el,i)=>{
+      const offset=(i-(seats.length-1)/2)/seats.length;
+      hand(el,offset*cardSpan,1.26,myWidth/seats.length,offset*myWidth);
+    });
     // Side wagers belong to the round. Give each split hand the same Main
     // circle, and keep occupied side wagers together between dealer and player.
     // The .has marker also retains settled side-bet results until the clear.
@@ -680,15 +684,33 @@
     // actual content (including splits) before moving either side of the HUD.
     const panels=[...document.querySelectorAll('#srow .oside:not(:empty)')];
     const fieldWidth=right-left;
-    const panelWidth=Math.max(66,Math.min(148,fieldWidth*.224));
+    const panelWidth=Math.max(66,Math.min(148,fieldWidth*.216));
+    const seatBounds=[];
+    const nav=document.querySelector('#tableNav');
+    const navEnd=nav?nav.offsetTop+nav.offsetHeight+5:54;
     for(const side of panels){
       const edge=side.id==='oL'?left:right-panelWidth;
       const set=(key,value)=>{if(side.style.getPropertyValue(key)!==value)side.style.setProperty(key,value)};
       set('--seat-width',panelWidth.toFixed(1)+'px');
       const wide=fieldWidth>height*1.1;
-      const start=Math.max(54,height*(wide?.16:.187)),end=height*(wide?.80:.49);
-      set('--seat-height',Math.floor((end-start-5)/side.children.length)+'px');
-      pin(side,edge+panelWidth/2,(start+end)/2);
+      const start=Math.max(navEnd,height*(wide?.16:.17));
+      let end=height*(wide?.80:.56);
+      // Reserve the projected betting arc, including the chip radius. The
+      // camera can be moved well above the default seated eye position.
+      for(const item of controls.values()){
+        const p=projectPoint(item.point),v=item.point.clone();
+        v.x+=item.radius;
+        const radius=Math.max(18,Math.abs(projectPoint(v).x-p.x));
+        if(!p.inFront||p.x+radius<edge||p.x-radius>edge+panelWidth||p.y<start)continue;
+        end=Math.min(end,p.y-radius-7);
+      }
+      const count=side.children.length;
+      end=Math.max(start+count*44+5,end);
+      set('--side-height',Math.floor(end-start)+'px');
+      const h=side.offsetHeight;
+      const y=wide?(start+end)/2:clamp(height*.425,start+h/2,end-h/2);
+      seatBounds.push({left:edge,right:edge+panelWidth,top:y-h/2,bottom:y+h/2});
+      pin(side,edge+panelWidth/2,y);
     }
     for(const hand of layout.values()){
       const {center,z,slot,size,n,count,step,extra,el,dealer}=hand;
@@ -718,7 +740,12 @@
       const p=projectPoint(object.parent.localToWorld(new THREE.Vector3(0,.08,1.22)));
       const margin=el.offsetWidth*.5+4;
       const shift=width>height*1.12?(id==='shoeTxt'?23:-23):0;
-      pin(el,clamp(p.x+shift,left+margin,right-margin),p.y+9,p.inFront&&p.x>left-20&&p.x<right+20&&p.y>top&&p.y<bottom-28);
+      const x=clamp(p.x+shift,left+margin,right-margin);
+      let y=p.y+9;
+      for(const seat of seatBounds){
+        if(x+margin>seat.left&&x-margin<seat.right&&y>seat.top-12&&y<seat.bottom+12)y=seat.top-12;
+      }
+      pin(el,x,y,p.inFront&&p.x>left-20&&p.x<right+20&&p.y>top&&p.y<bottom-28&&y>navEnd);
     }
     for(const el of hud)if(!occupied.has(el)){
       for(const key of ['--qc-x','--qc-y','--qc-vis'])el.style.removeProperty(key);
