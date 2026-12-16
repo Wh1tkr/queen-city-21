@@ -1,16 +1,35 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:12:46Z (UTC)\
+**Status snapshot:** 2026-12-16T01:12:07Z (UTC)\
 **Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
-**Active feature:** None — DESKTOP-001 complete; next feature not yet claimed\
-**Current owner:** Unclaimed; DESKTOP-001 ownership released at2026-12-16T00:12:46Z\
-**Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
-**Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
-**Main merge:** `deadf79620e30a60695f5b42321b10a0e899de38`\
-**Live build:** `b09bb9726282` — Pages succeeded; public bytes verified\
-**Acceptance:** [DESKTOP_001_ACCEPTANCE.json](docs/DESKTOP_001_ACCEPTANCE.json)\
+**Active feature:** JOURNEY-001 — accepted; publication pending\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T01:12:07Z\
+**Active branch:** `codex/journey-001-player-progress` — [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42)\
+**Accepted runtime:** `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`\
+**Validation head:** `fa201df42f49625dbbc646b1857b2915a09a5665`; actual PR test checkout `282eb334931d2b41d401a38f3e77dc68c30101fc` has the identical tree\
+**Feature acceptance:** [JOURNEY_001_ACCEPTANCE.json](docs/JOURNEY_001_ACCEPTANCE.json)\
 **Current public receipt:** [DESKTOP_001_DEPLOYMENT.json](docs/DESKTOP_001_DEPLOYMENT.json)\
-**Next queued feature:** JOURNEY-001 — Player Journey; account development remains last
+**Next queued feature:** POLISH-001 — broader polish and operation; account development remains last
+
+## JOURNEY-001 accepted — publication pending
+
+Player Journey adds ten finite learning, play, exploration and design goals worth 1,200 points; four additional curated designs unlock at 100, 350, 700 and 1,200 points. Home/Menu expose Goals, Rewards and existing Badges. Earned designs open Casino Maker and preserve the selected world, table name, other view, rules and live game. Existing customization stays available. Progress is stored with the canonical game and finalized round IDs count once. Migration credits supported recorded facts without using the dealt-hand statistic or inventing missing history. Accounts remain deferred.
+
+The runtime has been unchanged since implementation `32d072ab`, build `a77ab52a1e08`. All three new modules/styles are included in versioned HTML, the 36-asset build fingerprint, the offline core, native copy resources and corresponding checks. Subsequent work corrected test fixtures, captured evidence and documented results.
+
+Completed acceptance:
+
+- 42 model/save/session unit tests; seven native-control integration methods covering migration, reload/idempotence, ownership takeover, active-hand appearance changes and failed-write Retry recovery; WebKit offline reload plus plain/versioned Journey dependencies.
+- 204 responsive Journey UI checks across five simulated viewports and 22 accepted current UI originals. Three accepted actual WebGL originals and 20 passing scene checks confirm earned-design application during a hand, protected state, actual pixel changes and exactly one payout/progress receipt.
+- Broader Chromium follow-up run 49688859593 passed complete existing Original 2D acceptance on phone (174 checks, 49 originals) and desktop (169 checks, 47 originals), plus Classic desktop chip acceptance over all five styles (529 checks, 23 originals). These retain their existing geometry, gameplay, accounting, graphics and source gates. Four phone and three desktop/chip originals were visually sampled and accepted; the full broader image inventory was not individually reviewed.
+- Two separate five-check diagnostic probes confirm the old all-image Promise remained pending on 22 hidden lazy badge images and resolved when only those images became eager. Normal acceptance runs in fresh contexts and does not perform that mutation. The shared readiness helper waits for rendered/unclipped images and fails visible decode/load errors within 15 seconds. Both older chip callers reuse it. Earlier failed jobs remain failed in the record.
+- Native simulator run 49686642550 passed the Xcode build, 125 resource byte comparisons, app launch, one quiet-wager UI test and Live Activity verification. Three original iPhone 17 Pro Max simulator images were reviewed. Native publication and physical-device performance are not claimed.
+
+The two initial 3D screenshot timeouts remain recorded. The completed run used the existing desktop allowance of 90 seconds inside the unchanged 360-second case limit; its captures took 44.746, 3.105 and 16.917 seconds. The scene report does not serialize full pre-apply snapshots separately: their equality comes from verified passing harness comparisons, while post-apply/final states were independently inspected.
+
+Broader CI is not described as all green. The WebKit worlds shard completed 26 of 28 methods successfully. One test had an ambiguous descendant heading selector after Earned designs added a nested heading; it now selects the original direct `h3`, with the viewport assertion preserved. That one-line test correction passes compile/static checks but was not rerun in a browser. The other method's normal/rotated camera displacement failures exactly match the Dec 14 original log (`0.5394317601386334` versus `> 1`); renderer/styles/camera test are unchanged from before Journey. That existing unresolved threshold result is retained for POLISH-001, with no camera fix claimed. No new production regression was established by these failures.
+
+Source/archive/report/image identities, failed attempts, independent reviews and coverage limits are retained in the acceptance receipt. The final source commit adds only documentation and the direct-heading test selector after the validated head. Existing owner authorization covers merge and publication after final release-tree review. Next: merge PR 42, prepare the exact public overlay preserving unrelated files, verify Pages for that release, and compare public bytes/build before marking the feature live.
 
 ## DESKTOP-001 complete — published and verified live
 
@@ -30,7 +49,7 @@ The current runtime is frozen. The bounded broader-check snapshot is27 passed,1 
 
 **Limits:** browser coverage uses simulated Chromium sizes/software WebGL, including DPR1 tablet evidence; it does not certify physical iPhone/Safari frame rate or gesture performance. Occupied3D side-result captions remain compact at320px. Historical panorama/material limitations remain. No new native binary is distributed by this web release.
 
-DESKTOP-001 ownership is released. JOURNEY-001 is next queued and remains unclaimed; accounts stay last. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. Refresh remote refs and open pull requests before the next claim. Earlier release sections retain their historical observations.
+DESKTOP-001 ownership is released. At that completion checkpoint JOURNEY-001 was next queued; its current claim is recorded above. Accounts stay last. Final completion notes live on main; production retains its dated publication checkpoint without a receipt-only redeployment. Refresh remote refs and open pull requests before the next claim. Earlier release sections retain their historical observations.
 
 ## CAMERA-003 complete — two-finger movement published
 
@@ -328,7 +347,7 @@ The original combined [candidate workflow](https://github.com/Wh1tkr/queen-city-
 | 3 | WORLD-001 / WORLD-002 | 3D environment realism | Improved materials, lighting, depth and detail; six worlds validated | Live; all six improved and verified, remaining art limitations documented |
 | — | CAMERA-001 | Full phone look-around | Up/down,360° yaw, safe Reset and complete newly visible views | Live; browser/source/visual/public verification complete |
 | 4 | DESKTOP-001 | Desktop and tablet usability | Hosted table code, layouts and input | Complete and published; PR #41 |
-| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | Queued |
+| 5 | JOURNEY-001 | Player Journey | Goals and earned cosmetics | In progress; claimed by ChatGPT |
 | 6 | POLISH-001 | Broader polish and operation | Performance, customization and recovery | Queued |
 | 7 | ACCOUNT-001 | One account across devices | Safe import and shared progress | Deferred to last |
 

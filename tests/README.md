@@ -5,7 +5,7 @@ Run from the repository root with Python 3 and Playwright.
 ```sh
 python -m pip install playwright
 python -m playwright install --with-deps webkit chromium
-node --test tests/session-guard.test.cjs tests/save-store.test.cjs
+node --test tests/journey.test.cjs tests/session-guard.test.cjs tests/save-store.test.cjs
 python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
@@ -81,14 +81,32 @@ The **Wallet visibility evidence** workflow runs only this focused check on push
 python scripts/check_wallet_visibility.py --output /path/to/wallet-visibility
 ```
 
+## Player Journey goals and earned designs
+
+`tests/journey.test.cjs` tests the shipped pure model: finite milestone totals, honest completed-history migration, unique round IDs across reload/duplicate/long-history sequences, monotonic awards, malformed input, immutable rewards, future schemas and exact 100/350/700/1,200-point boundaries. The session fixture still extracts the production save functions and holds Journey before initialization; the separate Journey integration cases exercise initialized progress in the real app.
+
+`tests/test_journey_integration.py` uses native game controls and the canonical save at a secure isolated origin. Seven methods cover lesson completion/replay and paused-workout continuation; round settlement/Next/reload; held-result reload; active-hand named design save and earned-look application; honest legacy facts and all milestone mappings; stale-tab takeover; and a failed settlement write followed by native **Retry saving**. Test fixtures prepare recorded legacy evidence or upcoming saved-shoe cards. They never call production award or settlement functions to earn progress.
+
+The **Player Journey evidence** workflow has bounded, independently uploaded scopes. `[journey]` runs the complete focused gate; `[journey-integration]`, `[journey-ui]`, `[journey-scene]` and `[journey-offline]` select one browser scope. Manual dispatch can narrow a UI follow-up to one profile or an integration follow-up to one method. Phone/laptop Home captures also verify the new entry’s44px reachability and every rendered text range inside its card. UI captures use Home at 320×568, 390×844, 844×390, 768×1024 and 1366×768, with actual controls, focus/keyboard checks and Original 2D/fallback reward use. One actual WebGL scope applies an earned design during a deterministic hand, compares protected canonical and live game state, records visible pixel change, then settles exactly once. Reports retain source/build/harness identities, original screenshots, checks, state and failures. Chromium scene captures use the existing project’s CDP compositor viewport method with 90-second calls, matching the accepted desktop screenshot allowance while retaining the 360-second whole-case deadline; original PNG dimensions must equal the viewport. The scene fixture waits for the first native update probe to finish before reloading its prepared shoe, avoiding an interrupted startup probe without suppressing requests or changing the asset-error gate. Primary failures are persisted before diagnostics and remain authoritative if final fixture checks also fail. Screenshots require visual review; DPR1 software-rendered evidence does not certify physical-device performance.
+
+```sh
+node --test --test-timeout=20000 tests/journey.test.cjs tests/session-guard.test.cjs tests/save-store.test.cjs
+python scripts/check_journey.py --scope integration --browser chromium --timeout 360 --output /path/to/journey-integration
+python scripts/check_journey.py --scope ui --browser chromium --timeout 240 --output /path/to/journey-ui
+python scripts/check_journey.py --scope scene --browser chromium --timeout 360 --output /path/to/journey-scene
+python scripts/check_journey.py --scope offline --browser webkit --timeout 180 --output /path/to/journey-offline
+```
+
+Journey's model, UI and stylesheet must all be included in content versions, the build fingerprint, service-worker core caching, the public release and native copy resources. The existing offline reload test fetches both plain and page-versioned Journey assets with the network disabled. Native resource validation compares copied bytes with source.
+
 ## Parallel CI groups
 
-CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 85 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 98 WebKit tests in total. These are the current counts, not fixed limits in the runner.
+CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 92 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 105 WebKit tests in total. These are the current counts, not fixed limits in the runner.
 
 | Group | Browser | Current tests | Command from the repository root |
 | --- | --- | ---: | --- |
 | Worlds | WebKit | 28 | `python scripts/run_browser_tests.py worlds` |
-| Core and platform | WebKit | 37 | `python scripts/run_browser_tests.py core` |
+| Core and platform | WebKit | 44 | `python scripts/run_browser_tests.py core` |
 | Shared tables | WebKit | 20 | `QC21_SERVICE=http://127.0.0.1:8787 python scripts/run_browser_tests.py shared` |
 | Session safety | WebKit | 13 | `QC21_SESSION_BROWSER=webkit python scripts/run_browser_tests.py session` |
 | Session safety | Chromium | 13 | `QC21_SESSION_BROWSER=chromium python scripts/run_browser_tests.py session` |

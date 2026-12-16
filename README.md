@@ -11,9 +11,10 @@ A casino blackjack game that runs in any phone or desktop browser. No install, n
 - Six immersive 3D worlds: Grand Casino, Astral Station, Everdawn Grove, Ocean Observatory, Ember Citadel, and Christmas Lodge
 - Physical table equipment, playing cards and wager chips, with camera look, position and zoom controls throughout normal play
 - Casino Maker: one editor for 2D tables and 3D worlds, with live previews, presets, saved designs, materials, lighting, chips, cards and table rules
+- Player Journey: ten learning, play and design goals, existing skill badges, and four earned table designs
 - Portrait and landscape layouts
 
-Each player's bankroll, stats and settings are saved in their own browser.
+Each player's bankroll, stats, settings and Journey progress are saved in their own browser.
 
 ## Saved-game reliability
 
@@ -43,6 +44,14 @@ Each view remembers its own appearance, name and Christmas decoration preference
 
 Casino Maker is the only place to change appearance or select the game table. Its **Table rules** section contains table choice, custom rules and side-bet offerings. Rules remain shared between views and unlock only between solo hands. Changing the game table or its rules starts a fresh shoe. Appearance changes preserve the shoe. Settings contains sound, coaching and gameplay preferences. The camera toolbar contains camera controls only.
 
+## Player Journey
+
+Open **Player Journey** on Home or in the game menu. **Goals** shows exact progress and points for completing rounds, lessons, strategy practice, flashcards, a workout, exploring worlds and saving a design. **Rewards** previews four earned designs, and **Badges** brings the existing skill badges into the same view. The Home card shows your rank and next reward. Progress updates quietly; Journey does not interrupt a hand with reward dialogs.
+
+The ten goals award 1,200 points in total. **Copper Lounge** unlocks at 100 points, **Midnight Sapphire** at 350, **Ivory Atelier** at 700 and **Violet Crown** at 1,200. These are additional curated designs; every existing preset, world and chip collection remains available. An earned reward opens **Casino Maker → Table styles**, where **Use** changes its visual materials and chip palette. It keeps the current world, table name, rules, cards, wagers and bankroll. Each view continues to remember its own design.
+
+Journey points are separate from chips and payouts. Progress lives in the same atomic browser save as the game. A completed, recorded round counts once, including after reload or another tab takes over. Older saves receive credit from actual completed history, recorded training and saved designs; the lifetime “Rounds played” statistic is not used because it increments before a round finishes. Missing old history cannot be reconstructed. Known goals and earned designs remain earned after resetting bankroll/stats or deleting a saved design. Account backup and cross-device Journey sync remain future work.
+
 ## Chip collections
 
 All five chip collections share detailed denomination inlays and matching edge inserts across wallet stacks, wagers, dealer trays, chip movement, Casino Maker and the 3D table. Original casino and gilded clay use fine molded texture; ceramic has a smoother finish, Neon circuit has restrained fluorescent accents, and Obsidian alloy has a satin dark face. Gilded chips use thin foil details instead of thick metal rims. Chip colors and the four edge patterns remain editable in Casino Maker. Denominations, inventory and payouts are unchanged.
@@ -67,9 +76,9 @@ Choose a world in **Casino Maker → 3D World** without changing the current han
 
 Christmas lights and decorations belong only to **Christmas Lodge** in 3D and **Christmas Table** in 2D. The ready 3D Lodge uses lights mounted on its tree, with no flat light strand across the screen. Original 2D and the lightweight Lodge fallback retain their table decorations. **Casino Maker → Lighting** can turn off the extra decorations. The tree and fireplace remain part of the lodge. Choosing a different 2D preset removes Christmas decorations. The calendar does not add them to other tables or worlds.
 
-After changing the page or runtime assets, run `python scripts/stamp_build.py`. This fingerprints the shared chip artwork, session guard, scene dependencies, `table-2d.css`, offline helper and room materials, refreshes the existing HTML build marker, and adds matching content versions to the guard, casino room builder, renderer and both table stylesheet URLs. The between-hands updater detects changes confined to dependencies, while a newly loaded page requests its matching code and styles even before the offline helper takes control. The offline helper requires both `table-scene.css` and `table-2d.css` when installing its core cache.
+After changing the page or runtime assets, run `python scripts/stamp_build.py`. This fingerprints the shared chip artwork, session guard, Journey model/UI/styles, scene dependencies, `table-2d.css`, offline helper and room materials, refreshes the existing HTML build marker, and adds matching content versions to runtime script and stylesheet URLs. The between-hands updater detects changes confined to dependencies, while a newly loaded page requests its matching code and styles even before the offline helper takes control. The offline helper requires the Journey dependencies and both table stylesheets when installing its core cache.
 
-The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `chip-art.js`, `sw.js`, `session-guard.js`, `casino-room.js`, `table-scene.js`, `table-scene.css`, `table-2d.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation also include the shared chip artwork, guard, scene files, both table stylesheets and vendor directory. The offline browser check fetches the plain and page-versioned stylesheets with the connection disabled; the native check compares every required resource with its source bytes.
+The public website is served from `gh-pages`. A merge to `main` alone does not publish it. A release must update the runtime files on `gh-pages`, confirm the corresponding Pages deployment, and verify the live page's build marker. Include `index.html`, `chip-art.js`, `sw.js`, `session-guard.js`, `journey.js`, `journey-ui.js`, `journey-ui.css`, `casino-room.js`, `table-scene.js`, `table-scene.css`, `table-2d.css`, `vendor/`, and any changed runtime assets. The native resource phase and its CI validation include the same required web modules and styles. The offline browser check fetches the plain and page-versioned modules/styles with the connection disabled; the native check compares every required resource with its source bytes.
 
 ## Credits
 

@@ -20,7 +20,7 @@ from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 from check_chip_art import ChipCheck, SURFACES
-from check_table_2d import GEOMETRY, geometry_violations
+from check_table_2d import GEOMETRY, VISIBLE_IMAGE_SETTLE, geometry_violations
 from capture_world import world_snapshot
 
 
@@ -138,11 +138,8 @@ class OptionCheck(ChipCheck):
             self.check("Original 2D has no WebGL substitution", self.page.evaluate(
                 "__bj.P.set.tableView==='classic' && !document.querySelector('#tableScene canvas')"))
         self.page.wait_for_load_state("networkidle", timeout=45000)
-        self.page.evaluate("""async () => {
-            await document.fonts.ready;
-            await Promise.all([...document.images].filter(i=>!i.complete).map(i=>i.decode()));
-            await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-        }""")
+        images = self.page.evaluate(VISIBLE_IMAGE_SETTLE)
+        self.check("all rendered images load and decode", images["ok"], images)
 
     def state(self):
         return self.page.evaluate("""() => {

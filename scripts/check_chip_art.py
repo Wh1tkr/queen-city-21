@@ -20,7 +20,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_pla
 
 from capture_world import (PROFILES, local_route, require_lit_table, settle_world,
                            source_hashes, table_luminance, world_snapshot)
-from check_table_2d import GEOMETRY, geometry_violations
+from check_table_2d import GEOMETRY, VISIBLE_IMAGE_SETTLE, geometry_violations
 
 
 STYLES = ("photo", "ceramic", "gilded", "neon", "obsidian")
@@ -204,11 +204,9 @@ class ChipCheck:
                 canvas:document.querySelectorAll('#tableScene canvas').length})""")
             self.check("Original 2D remains a distinct view", state == {
                 "mode": "classic", "cinematic": False, "canvas": 0}, state)
-        self.step("finish fonts, images and two paints", lambda: self.page.evaluate("""async()=>{
-            await document.fonts.ready;
-            await Promise.all([...document.images].filter(i=>!i.complete).map(i=>i.decode().catch(()=>{})));
-            await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-        }"""))
+        images = self.step("finish fonts, visible images and two paints",
+                           lambda: self.page.evaluate(VISIBLE_IMAGE_SETTLE))
+        self.check("all rendered images load and decode", images["ok"], images)
 
     def maker(self):
         self.tap("#bMenu")
