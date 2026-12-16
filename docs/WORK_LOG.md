@@ -986,3 +986,71 @@ Accepted sourceaefa8a1d4b4bbfd7191d7ed008e4d2ef0ebbc68d merged through PR40 at8d
 Under the existing owner publication authorization, the expected-head gh-pages update succeeded and was fetched at14:02:59UTC. Pages run49557968146 succeeded for the exact release at14:03:25UTC. At14:04:19.740621UTC, all17 public checks returnedHTTP200 and exact committed release bytes/build99a9d15c0ae2: root/index; plain and versioned renderer/room/chips/both table styles/sessionguard; serviceworker; dated status and worklog. There are no byte mismatches. No production user play, wager or preference action occurred.
 
 CAMERA_003_DEPLOYMENT.json embeds the successful Pages/public-byte evidence and separate accepted-source/merge/release identities. Its33-image/2,531-passing-assertion scoped acceptance is unchanged; original failed/partial reports and broader historical-CI limitations remain documented. This final documentation-only main update closes the handoff without a receipt-only production redeployment. CAMERA-003 is complete. DESKTOP-001 remains queued and account development stays last.
+
+
+## 2026-12-15T21:39:00Z — DESKTOP-001 layout and usability work claimed
+
+Justin authorized number 1 from the agreed roadmap: hosted-table code placement and responsive gameplay usability. Fresh main is bacefd9507e224e95e6f488815980bea0f115146, public remains CAMERA-003 build99a9d15c0ae2, and no open PR was returned. Branch codex/desktop-001-table-layout starts at that verified main. Root owns runtime/header styling, any confirmed renderer layout fix, build stamps, README and handoff docs; a supporting validator owns a focused browser test and a separate read-only reviewer audits the layouts.
+
+Source confirms the hosted code still occupies the equipment-caption row. Move it to an unobtrusive accessible header position with access to Players/invitations, then inspect phone, tablet and laptop layouts, orientation changes, active and crowded hands, and 2D compatibility. Preserve the already-corrected post-Reset TriLux check. No new runtime or validation result is claimed in this entry. The owner’s existing publication authorization applies after review and verification. Player Journey follows; accounts remain last.
+
+
+## 2026-12-15T21:44:37Z — DESKTOP-001 compact shared header ready for browser review
+
+Candidate build1f79a01fa205 adds the full Table code beside Menu, with a native44px control opening the existing Players/invitation sheet. renderPlay updates its visibility, text, accessible name and the shared-header layout together. The code is removed from cinematic equipment captions while Original2D keeps its prior placement. Solo retains only its two visible header controls; exploration hides the header through its existing behavior. Runtime changes are index.html and table-scene.css only.
+
+Independent source review found no blocking CSS, accessibility or runtime issue. Syntax, focused Python compilation,98-test inventory and whitespace checks pass. A focused nine-case Actions workflow tests six WebGL viewport profiles, Original2D, explicit fallback and encrypted local guest/code rotation; short568x320 landscape and wide-code320px checks are included. Review corrected three test-fixture assumptions before execution: shared rounds clear automatically, joining closes Players, and continuous relay polling cannot satisfy global network-idle. The production fixture's four hands10/11/12/13 versus dealer26 and own-bankroll1000 to1100 were independently traced. Browser execution, screenshots and publication remain pending.
+
+
+## 2026-12-15T23:06:56Z — DESKTOP-001 visual review and crowded-hand refinement
+
+First browser run49668258400 at source d5856c80b35e6700ed91cc98922c74af3c659dc4/build1f79a01fa205 completed phone, small-phone, guest and numerical fallback cases. Actual images verified the unobtrusive code and readable controls, but exposed cramped side labels in fallback and a tiny first Main ring in 3D split hands. The 3D cause is tableLayout dividing the first hand's slot among four targets while other hands have only Main.
+
+Refined builda28c2a5dd1e8 separates shared occupied side bets from split Main rings, retaining .has result labels until clearing. In 3D the occupied row uses the dealer/player gap and temporarily replaces the table imprint; fallback uses equal split columns and a reserved side row. Source review caught and corrected Maker preview retaining that hidden imprint: the preview path now explicitly restores it before rendering samples. Empty side targets are omitted during split play. Header behavior is unchanged from reviewed source. Runtime files are index.html, table-scene.css and table-scene.js; public release will overlay these plus README and the dated status/log while preserving other production files.
+
+Original2D's first-run failure was a test expectation that contradicted the unchanged compact code-suppression rule; the follow-up verifies Players/invitation access during that state. Portrait-tablet fixture reload timed out; the shoe is now prepared on Home before mounting WebGL, without increasing its timeout. Laptop/tablet split rendering did not finish and landscape browser installation timed out. These are retained incomplete/failed runs, not accepted results. A narrow-strip artifact in the first 2D failure image also requires a fresh visual comparison. Revised browser acceptance, including occupied sides and exact settlement, remains pending. The site still serves99a9d15c0ae2.
+
+
+## 2026-12-15T23:20:12Z — DESKTOP-001 bounded fallback correction and Home-fixture repair
+
+Run49672282792 at source2b7b67d176cda548979c45ab581acb728ad5fb90/builda28c2a5dd1e8 completed Original2D106checks and empty-side fallback91checks. All seven originals passed independent visual review; the previous 2D narrow-strip image anomaly is absent in the fresh four-split frame. Occupied fallback correctly failed because its side circles and result labels lay below #table's381px clipping edge. Build6f5677e87cab keeps those circles/result labels inset and, only for occupied splits on a short portrait fallback, uses65px top spacing and hides decorative dealer equipment. The 3D renderer remains byte-identical, and the added layout selectors exclude ready3D.
+
+The real3D round cases stopped at the newly added fixture assertion, not gameplay: the production page allocates a canvas on Home while visibility suppresses its first paint. The harness now asserts visible Home, athome, not-ready and zero rendered frames; canvas count is diagnostic. The exact saved shoe, bank1000, zero-wager and45s reload checks remain. Raw failure screenshots/reports are retained. The next run repeats only the six WebGL profiles, occupied3D/Maker and occupied fallback; successful unchanged scopes are not unnecessarily rerun. Runtime publication remains pending and production stays99a9d15c0ae2.
+
+
+## 2026-12-15T23:49:00Z — DESKTOP-001 nine scopes accepted; targeted tablet completion
+
+Current runtime8c6bbfac75f2afd7868deb00b5169f3219648d9f/build6f5677e87cab completed six cases in run49675973865: phone125checks, small-phone99, landscape125 including568x320, laptop93, occupied3D/Maker116 and occupied fallback93. All21 original PNGs were individually reviewed. Main wager rings now have consistent readable sizes, cards/actions/header remain clear, fallback occupied results fit above its footer, and Maker visibly restores the table imprint then returns to the unchanged live hand. The three occupied3D side-result captions remain compact at320px but are separate from cards and Main wagers. Earlier Original2D106/emptyfallback91/guest45 passes retain run49672282792 and exact source2b7b67d identities.
+
+Only two tablet cases remain incomplete. Portrait stopped before the deferred renderer initialized after a commit-only fixture reload; the harness now waits for DOMContentLoaded within the same45s and requires the scene API. Landscape tablet passed native wagers/picking and its Menu visibly opened, but the native tap acknowledgment exceeded30s. The targeted follow-up records DPR1 instead of2 for these same CSS viewports/touch modes, reducing software raster work while keeping every functional oracle and30s/480s deadline. Requested/observed DPR and canvas/CSS dimensions are recorded. The original failures are retained, and no physical-device performance conclusion is claimed. Runtime files are unchanged; the public site still serves99a9d15c0ae2.
+
+
+## 2026-12-15T23:56:59Z — DESKTOP-001 retained startup hook and deterministic loading-order gate
+
+The portrait case in run49677696698/sourcecb53440d55e5229323946ee3b5e0aa0a6182c5a7 again stopped at first actual3D readiness. Its completed Home reload shows document complete and scene API loaded, with canvasCount0, sceneStatenull and frames0. DPR1 and DOMContentLoaded fixture readiness did not repair the underlying missing mount. This raw failure and exact archive/report/image identity are retained.
+
+Source review confirms the game awaits session ownership before registering scene startup. If it resumes interactive before the deferred renderer executes, the old microtask returns without an API and has no later hook. Buildb09bb9726282 always retains the one-shot DOMContentLoaded listener and queues an immediate attempt once parsing ends. Existing sceneApply.pending, mountPromise and mounted-host guards make the two paths idempotent. Only the index startup hook and generated build stamp differ from accepted layout runtime6f5677e87cab; renderer, CSS, gameplay, accounting and camera code remain unchanged.
+
+A focused startup scope holds the actual deferred renderer, records the interactive/session/API ordering, then releases unchanged bytes. The candidate must reach real3D readiness; an exact8c6bbfac index negative must show the missed mount after completed load. Separate source and served-index hashes prevent relabeling old evidence. Landscape tablet subsequently completed its full round atDPR1 in run49677696698; its original captures await visual review. The targeted workflow now retains only the portrait tablet round atDPR1 with existing functional assertions and deadlines. New browser evidence and publication remain pending; public build is still99a9d15c0ae2.
+
+
+## 2026-12-16T00:02:15Z — DESKTOP-001 startup fixture ordering corrected; runtime frozen
+
+In run49679006468 on d20238f3b708737ad3ee5bbeb2a825d2ab71656b, both startup cases stopped before renderer release: the document was interactive when inspected, but sceneApplyQueues was empty. The production inline game had initialized while loading; the first fixture did not exercise the claimed interval. These raw setup failures remain failed and do not demonstrate a runtime regression.
+
+The test-only correction delays delivery of an actually granted native game lock until readystateinteractive, retaining real browser ownership and returning the production held-lock Promise. It records the grant/delivery timing and the real unmodified sceneApply callback queue with API absent. The candidate still requires actual3D readiness; the pinned8c6 old index still requires no mount/canvas/frames after completed load. Assertions and deadlines are unchanged. Only these two startup cases repeat; the normal portrait round continues under original d202 source.
+
+The completed cb534 tablet case has99 passing checks and three individually accepted originals. Total accepted layout evidence is992 checks and33 original captures with their source identities retained. The workspace transport reconnected to an older local snapshot; a fresh isolated worktree was restored from authoritative remote d202, preserving the old checkout. All runtime files remain exact buildb09bb9726282. Publication remains pending.
+
+
+## 2026-12-16T00:07:13Z — DESKTOP-001 focused acceptance complete
+
+Final portrait tablet in run49679006468 on d20238f3b708737ad3ee5bbeb2a825d2ab71656b/buildb09bb9726282 passes99 checks. Root and independent review accept allthree originals: header/code, dealer/player ranks, totals10/11/12/13, four consistent Main rings, captions and actions fit. The cb534 landscape-tablet case has99 checks andthree accepted originals with unchanged post-mount layout provenance.
+
+The corrected controlled-startup pair in run49679784909 on02ef36d84eccb831f8d7ffbbeffc8d6c32086be7 passes14 candidate and7 old-control checks. Both record actual native lock delivery and sceneApply queuing during interactive with the renderer API absent. Candidate then has one ready canvas and3 frames. The exact8c6 index has an API but no mount/canvas/frame; its blocked PNG matches the earlier repeated portrait failure byte-for-byte. Both originals were reviewed, and the candidate preserves the untouched game. The first setup-control failures remain failed and are separately recorded.
+
+The composed acceptance now contains11 successful layout/gameplay scopes plus2 startup scopes:1,105 candidate and7 negative-control checks,38 individually reviewed original PNGs, and empty page/asset error lists in every accepted report. All source/archive/report/image identities are retained. The final source mapping confirms33 unchanged stamped runtime assets after8c6 and only the index startup hook/comments/generated stamp. No rules/accounting/camera change follows accepted layout evidence.
+
+Broader automatic checks receive a bounded separate review; a WebKit first-hand badge-capture expiry failure is not relabeled as a pass. Source merge, exact six-file public overlay, Pages and live-byte verification remain pending. Existing publication authorization applies after the concrete release review. Public still serves99a9d15c0ae2.
+
+The bounded broad-check review observed27 passes,1 failure and16 pending. WebKit phone-designs job153022988919 passed its First hand visibility wait but capture later saw toast_visiblefalse; same-runtime phone-gameplay job153022988698 passed the identical badge assertion and subsequent gameplay. The badge/toast/classic source and3400ms lifetime are unchanged, and classic startup returns before mounting. The precise timing cause is not established; the failed capture remains an evidence limitation. No demonstrated production blocker was identified, and no full broad-suite pass is claimed. Main has no required branch status gate or inherited ruleset in the fresh API snapshot.

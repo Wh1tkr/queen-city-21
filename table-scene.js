@@ -442,7 +442,7 @@
   function tableLayout(){
     const seats=[...document.querySelectorAll('#seats .seat')];
     const guests=[...document.querySelectorAll('#srow .opp .seat')];
-    const layout=new Map(),spots=new Map();
+    const layout=new Map(),spots=new Map(),splitSides=[];
     // Account for the seated viewport on narrow devices, without rescaling
     // the cards when the player changes the viewing angle or distance.
     const span=width>height*1.12?8:Math.min(6.4,Math.max(4.2,width/height*10.7));
@@ -458,7 +458,13 @@
       const count=dealer?Math.max(2,n):n,step=dealer?1.12:.345;
       const size=Math.min(guest?.72:1.28,(slot-.09)/(1+step*Math.max(0,count-1)+extra));
       layout.set(cards,{center,z,slot,size,n,count,step,extra,dealer,guest,el});
-      const bets=[...el.querySelectorAll('.bets .spot,.bets .sb')].filter(b=>b.offsetWidth);
+      const split=!guest&&!dealer&&seats.length>1;
+      const bets=[...el.querySelectorAll('.bets .spot,.bets .sb')].filter(b=>{
+        if(!b.offsetWidth)return false;
+        if(!split||b.classList.contains('spot'))return true;
+        if(b.classList.contains('has'))splitSides.push(b);
+        return false;
+      });
       if(!bets.length)return;
       const pitch=Math.min(1.58,slot/bets.length);
       bets.forEach((b,i)=>{
@@ -470,6 +476,13 @@
     };
     hand(document.querySelector('#dhand')?.parentElement,0,-1.63,span);
     seats.forEach((el,i)=>hand(el,(i-(seats.length-1)/2)*myWidth/seats.length,1.26,myWidth/seats.length));
+    // Side wagers belong to the round. Give each split hand the same Main
+    // circle, and keep occupied side wagers together between dealer and player.
+    // The .has marker also retains settled side-bet results until the clear.
+    const sidePitch=Math.min(.95,myWidth/3),sideRing=Math.min(.28,myWidth/10);
+    splitSides.forEach((b,i)=>spots.set(b,{x:(i-(splitSides.length-1)/2)*sidePitch,z:-.12,
+      ring:sideRing,guest:false,diameter:sideRing*1.22}));
+    brand.visible=!splitSides.length;
     for(const id of ['oL','oR']){
       const side=[...document.querySelectorAll('#'+id+' .seat')];
       side.forEach((el,i)=>hand(el,(id==='oL'?-1:1)*(span*.405),.06+(i%2)*1.78,span*.19,true));
@@ -723,7 +736,7 @@
     return t<1;
   }
   function syncPieces(){
-    if(state.preview)showSamples();else if(samples)samples.visible=false;
+    if(state.preview){brand.visible=true;showSamples()}else if(samples)samples.visible=false;
     if(state.preview||state.visible===false){clearModels();clearHud();controls.forEach((item,b)=>removeControl(b,item));rings.count=0;return false}
     const {layout,spots}=tableLayout(),marker=new THREE.Object3D();
     marker.rotation.x=-Math.PI/2;rings.count=0;

@@ -10,6 +10,22 @@ python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
 
+## Hosted-table layout acceptance
+
+`scripts/check_desktop_layout.py` uses the production page and actual Chromium WebGL in an isolated browser, with the existing local relay fixture and an intercepted clipboard. It checks the hosted code's readable header placement and Players/invite access, native wagers, action reachability and a crowded four-hand split. It also checks phone orientation changes, Original 2D compatibility, deliberate no-WebGL fallback, and occupied side wagers through split settlement. The deterministic shoe is prepared while Home is open, before its first renderer paint (Home may already allocate a canvas). Screenshots and JSON reports record the observed layout and runtime hashes; software rendering does not establish physical-device frame rate.
+
+```sh
+python scripts/check_desktop_layout.py --profile phone --output /tmp/qc21-desktop-phone
+python scripts/check_desktop_layout.py --profile laptop --output /tmp/qc21-desktop-laptop
+python scripts/check_desktop_layout.py --profile phone --view classic --output /tmp/qc21-desktop-2d
+python scripts/check_desktop_layout.py --profile phone --scope split-sides --output /tmp/qc21-desktop-sides
+python scripts/check_desktop_layout.py --profile small-phone --view fallback --scope split-sides --output /tmp/qc21-desktop-fallback-sides
+```
+
+The **Hosted table layout evidence** workflow records representative phone, narrow-phone, landscape, tablet and laptop cases across its dated runs. Its current matrix checks the startup loading order against the candidate and an exact old-index negative control while the normal portrait tablet round retains its separate run; other completed cases retain their original reports. `--device-scale-factor` changes raster density only, and reports record requested/observed DPR and canvas/CSS dimensions. The solo header inventory still requires only the visible wager/turn and Menu controls; shared-table visibility and code lifecycle are checked separately.
+
+`--scope startup` holds delivery of the actual deferred renderer and delays delivery of an actually granted native session lock until the document is interactive. It records that delivery and the real sceneApply queue before releasing the renderer. The production callback and lock ownership are preserved. After release, the candidate must mount real WebGL and preserve the untouched game. The paired `--startup-reference <40-character-SHA> --expect-startup-blocked` control serves that commit's exact index while retaining current asset bytes; it must reproduce an available renderer API with no mount or frames after load. Reports distinguish the served index from checkout source hashes. This checks a startup-order correction, not physical tablet performance.
+
 ## Chip artwork acceptance
 
 The standalone **Chip realism evidence** workflow runs the selected checkout in fresh, isolated browsers. Chromium covers all five chip collections and all six denominations in Original 2D and actual WebGL at desktop 1366×768 and phone 390×844/DPR2. A 1024×768/DPR2 tablet job checks gilded chips in actual 3D. WebKit checks every collection and the custom materials on the phone layout. Its separately pinned baseline is the prior published runtime from main `65af03b56f39ab6c1ab5c7cde6b581d5a0b370cd`.
