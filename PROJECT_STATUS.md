@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T00:45:45Z (UTC)\
+**Status snapshot:** 2026-12-16T00:51:40Z (UTC)\
 **Current public release:** DESKTOP-001 — build `b09bb9726282`, release `e983fe33343c565a04809c759ee34f3f58196c97`\
 **Active feature:** JOURNEY-001 — Player Journey goals and earned cosmetics\
-**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:45:45Z\
+**Current owner:** ChatGPT; claimed/start 2026-12-16T00:28:21Z; latest update 2026-12-16T00:51:40Z\
 **Active branch:** `codex/journey-001-player-progress`\
 **Completed branch:** `codex/desktop-001-table-layout` — [PR41](https://github.com/Wh1tkr/queen-city-21/pull/41) merged\
 **Accepted source:** `41c6848366f0ca3ffdd9db123d90f294e159acb5`; runtime evidence d20238f, final harness02ef36d\
@@ -27,7 +27,13 @@ Local checks completed:42 model/save/session unit tests; inline/module syntax;10
 
 **Initial focused run [49685693905](https://github.com/Wh1tkr/queen-city-21/actions/runs/49685693905):**42 unit tests passed; all7 native browser integration cases passed; five viewport profiles plus2D/fallback use passed172 report checks; and the existing WebKit offline reload/resource case passed. All20 original UI PNGs were reviewed individually by root and the UI reviewer with no material visual blocker. Source/archive/report/image hashes are verified. The small landscape opening puts cards below the rank summary and requires scrolling; this is a recorded nonblocking density limit.
 
-The actual3D scope remains **failed**, not accepted: it reached a ready WebGL2 canvas and an active native hand, then Playwright’s first viewport screenshot timed out after fonts loaded. No3D PNG or reward-application/settlement result was produced. Its raw report is retained. The follow-up changes only the evidence harness: Chromium scene captures use the existing project’s `Page.captureScreenshot` compositor method with the same30-second per-capture bound and360-second case bound, original PNG bytes, exact viewport dimensions and unchanged rendering/state/accounting assertions. It also adds two previously missing Home screenshots and precise Home-card bounds, plus explicit name/decoration preservation checks. Runtime remains byte-identical to32d072ab/builda77ab52a1e08. Next: targeted UI and3D reruns, original-image review, then acceptance/merge/publication. No usable local Chromium binary is installed; the available wrapper targets a missing file. Browser evidence will run in GitHub Actions with bounded processes, original screenshots and exact source identities. This candidate is not merged or published. Existing authorization covers publication after source/browser/visual review and exact live verification. POLISH-001 follows; accounts remain last.
+**Follow-up run [49686596929](https://github.com/Wh1tkr/queen-city-21/actions/runs/49686596929):** all 42 unit tests and 204 UI report checks passed. All 22 original PNGs are accepted: 16 are byte-identical to already reviewed captures; six new or changed originals received fresh individual review, including phone/laptop Home. Both actual 3D attempts remain failed at the first screenshot, with no earned-design application or settlement result. The second failure also recorded an aborted startup update probe; its complete failure chain is retained.
+
+A second harness-only correction matches the established desktop screenshot allowance of 90 seconds while retaining the 360-second whole-case deadline. The scene fixture waits for the first native update probe to complete before its saved-shoe reload, preserving the asset-error gate. Primary capture failures are recorded before diagnostics and cannot be overwritten by finalization errors. All rendering, pixel-change, game-state, reward and settlement assertions remain. No runtime file changes: all 37 files (index plus 36 stamped dependencies) still match runtime source `32d072ab061551511688e58e097ac87fd1132092`, build `a77ab52a1e08`.
+
+Independent evidence review verified every recorded source and served-file hash against its declared commit and frozen runtime. Integration/offline reports do not contain per-request hash lists; their evidence is exact source/harness identity and the completed test results. The draft acceptance receipt retains both failed 3D scopes and remains pending actual 3D acceptance. Draft [PR 42](https://github.com/Wh1tkr/queen-city-21/pull/42) is open. The automatic general/browser/native workflows are still running on the same runtime; no full-suite success is claimed.
+
+Next: the targeted 3D capture/application/settlement result and original-image review, then completed acceptance, merge, publication and exact public-byte verification. No usable local Chromium binary is installed, so isolated browser evidence runs in GitHub Actions. Existing authorization covers publication after review. Public remains DESKTOP-001. POLISH-001 follows; accounts remain last.
 
 ## DESKTOP-001 complete — published and verified live
 

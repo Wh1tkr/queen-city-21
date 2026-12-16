@@ -122,7 +122,10 @@ class Evidence:
     def capture(self, name, page):
         self.stage("Capturing " + name)
         path = self.output / (name + ".png")
-        metadata = self.viewport_png(page, path, timeout=30000)
+        # Match the accepted desktop harness's software-WebGL capture allowance;
+        # the 360-second scene deadline still bounds the complete case.
+        timeout = 90000 if self.args.scope == "scene" else 30000
+        metadata = self.viewport_png(page, path, timeout=timeout)
         self.report["images"].append({"name": name, "file": path.name,
                                       "sha256": digest(path), "viewport": page.viewport_size,
                                       **metadata})
@@ -406,9 +409,17 @@ def run_scene(evidence, browser):
     # view choice mount WebGL; this avoids an active software-3D fixture reload.
     fixture = JourneyFixture(browser, no_webgl=False, profile={"train": {"done": {"0": 1}}})
     page = None
+    primary_error = None
     try:
         evidence.stage("Preparing one deterministic hand before the first WebGL view")
         page = fixture.page()
+        fixture.ready(page)
+        # The app's first update probe starts 2.5 seconds after boot. Finish it
+        # before the fixture reload so that navigation does not abort that fetch.
+        evidence.stage("Waiting for the native update probe before saved-shoe reload")
+        page.wait_for_function("__bj.UPD.at > 0 && !__bj.UPD.busy", timeout=30000)
+        evidence.report["pre_reload_update_probe"] = page.evaluate("({...__bj.UPD})")
+        evidence.write()
         fixture.prepare_shoe(page)
         fixture.open_maker(page, "cinematic")
         page.locator("#studioDone").click()
@@ -455,15 +466,29 @@ def run_scene(evidence, browser):
         graphics_errors = [message for message in fixture.console_errors
                            if any(word in message.lower() for word in ("webgl", "context lost", "gl_invalid"))]
         evidence.check("Actual 3D has no graphics console errors", not graphics_errors, graphics_errors)
-    except Exception:
+    except Exception as error:
+        primary_error = error
+        evidence.report["primary_error"] = {"message": str(error), "traceback": traceback.format_exc()}
+        evidence.write()
         if page:
             evidence.failed_page(page)
         raise
     finally:
         try:
             evidence.fixture_result("actual-3d", fixture)
+        except Exception as error:
+            if primary_error is None:
+                raise
+            evidence.report.setdefault("finalization_errors", []).append({"stage": "fixture checks", "message": str(error)})
+            evidence.write()
         finally:
-            fixture.close()
+            try:
+                fixture.close()
+            except Exception as error:
+                if primary_error is None:
+                    raise
+                evidence.report.setdefault("finalization_errors", []).append({"stage": "context close", "message": str(error)})
+                evidence.write()
 
 
 def run_browser_suite(evidence):
