@@ -1,0 +1,508 @@
+{
+  "feature": "JOURNEY-001",
+  "updated_at_utc": "2026-12-16T01:18:54Z",
+  "state": "Published and verified live",
+  "repository": "Wh1tkr/queen-city-21",
+  "authorization": "Owner-requested continuation and live publication under existing session authorization.",
+  "accepted": {
+    "runtime_source_commit": "32d072ab061551511688e58e097ac87fd1132092",
+    "validation_head": "fa201df42f49625dbbc646b1857b2915a09a5665",
+    "actual_broader_checkout": "282eb334931d2b41d401a38f3e77dc68c30101fc",
+    "source_commit": "be72abb45f1e5c524773d432242d01e4ac7f8f96",
+    "source_tree": "608f0b337afe90d2bc54cd51ad2a6ad72d5fa6bb",
+    "build": "a77ab52a1e08",
+    "runtime_unchanged_since_implementation": true,
+    "runtime_files_verified": 37,
+    "runtime_source_sha256": {
+      "index.html": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+      "chip-art.js": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+      "session-guard.js": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+      "journey.js": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+      "journey-ui.js": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+      "journey-ui.css": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+      "casino-room.js": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+      "table-scene.js": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+      "table-scene.css": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+      "table-2d.css": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+      "vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "sw.js": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+      "img/worlds/casino.png": "3b70956f12e4a62fcd007aa514476822c0bd1ebbd48a8d9f6cebaa95f149b412",
+      "img/worlds/orbital.png": "06bd2fdc6b815e9e6a7740e17561ccc8dd344745a2b60e627bac422663f186e0",
+      "img/worlds/grove.png": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee",
+      "img/worlds/abyss.png": "74e7c3d989748a7fe410abdc69e423f6749f6741bdf008507e1c14fde575f7d0",
+      "img/worlds/volcanic.png": "8faced65c90a74e0df4dbe9af0cece8958cedfb92355354266541d07dd3b3c6c",
+      "img/worlds/christmas.png": "18330f833e671f4fa07c07db8eccc61f9ed7143d4a71c9edeabfe3d68556e0af",
+      "img/worlds/casino-exterior-v2.webp": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+      "img/worlds/casino-preview.webp": "5d4fb9fcefb4e76de4fd7c90e25019ca86308f959fbbb56706f157a2466e13bb",
+      "img/worlds/orbital-preview.webp": "cf694e3279817502acb3a21fafc975d5ac68f46743abcff1a293c6c894ec670f",
+      "img/worlds/grove-preview.webp": "8d42d22c3032fba9cad8689bc757d89e938e3c81037ea8858f6cdabe97023753",
+      "img/worlds/abyss-preview.webp": "fecb26c4080eaf818fbd5bf71c1936b423d078fb95c3da38eab0a4c67fe9210c",
+      "img/worlds/volcanic-preview.webp": "cda9d6ea551c575bb75cfe603d3f0712682b8dc48a5d1bc1b639717187418b35",
+      "img/worlds/christmas-preview.webp": "01619e1a075b995444907d9ab45c641195726d2e0f0270bf6d7d4906f1c3ca43",
+      "img/materials/wooden_floor_01_diff_1k.jpg": "3487144bf5c7d07a5bea07b2b3754420e583d1f3fe128ecf1df25111e50ecbbc",
+      "img/materials/wooden_floor_01_nor_gl_1k.jpg": "4120ac8d1498132e2e631e71cdfb524f18f2835fb19f12c5b452a8432f3f8b3a",
+      "img/materials/wooden_floor_01_rough_1k.jpg": "6fd83a4c6b33f15fe4d4c8f5bd5b03b70215cef2ecba89cb55f300fdf03f989a",
+      "img/materials/stone_wall_diff_1k.jpg": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87",
+      "img/materials/stone_wall_nor_gl_1k.jpg": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e",
+      "img/materials/stone_wall_rough_1k.jpg": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd",
+      "img/materials/dark_wood_diff_1k.jpg": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+      "img/materials/dark_wood_nor_gl_1k.jpg": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+      "img/materials/dark_wood_rough_1k.jpg": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+      "img/materials/marble_01_diff_1k.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+      "img/materials/marble_01_nor_gl_1k.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+      "img/materials/marble_01_rough_1k.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5"
+    },
+    "acceptance_record": "docs/JOURNEY_001_ACCEPTANCE.json",
+    "acceptance_record_sha256": "3fa4770369baa1f11fee2f33edba13ef95b028e5a208738b7ab2741a984ff55c",
+    "counts": {
+      "unit_tests": 42,
+      "native_control_integration_methods": 7,
+      "responsive_journey_ui_checks": 204,
+      "responsive_viewports": 5,
+      "accepted_current_journey_ui_originals": 22,
+      "actual_webgl_scene_checks": 20,
+      "accepted_actual_webgl_originals": 3,
+      "phone_original_2d_checks": 174,
+      "desktop_original_2d_checks": 169,
+      "classic_desktop_chip_checks": 529,
+      "broader_archived_originals": 119,
+      "broader_originals_individually_sampled": 7,
+      "diagnostic_probe_checks": 10,
+      "native_resource_byte_comparisons": 125,
+      "native_simulator_ui_tests": 1,
+      "native_simulator_originals_reviewed": 3
+    },
+    "offline": "WebKit offline reload and plain/versioned Journey dependencies passed.",
+    "validation_scope": "Focused Journey acceptance plus targeted 2D/chip/native checks. No all-green general-suite or all-images visual-review claim."
+  },
+  "previous_public": {
+    "commit": "e983fe33343c565a04809c759ee34f3f58196c97",
+    "tree": "9387a9c7aac916c98ceed6adce3fce00956ebf00",
+    "build": "b09bb9726282"
+  },
+  "source_merge": {
+    "pull_request": 42,
+    "url": "https://github.com/Wh1tkr/queen-city-21/pull/42",
+    "merge_commit": "c95dcf7f22c3bfc734cf2d3f38485df6e2631df1",
+    "tree_equals_accepted_source": true
+  },
+  "prepared_release": {
+    "parent": "e983fe33343c565a04809c759ee34f3f58196c97",
+    "commit": "cf98e07f0eef4f2139328515bdf258bd45ab5cca",
+    "tree": "d384ae288d806465a71f3c512de407a00ee46930",
+    "accepted_source": "be72abb45f1e5c524773d432242d01e4ac7f8f96",
+    "merge": "c95dcf7f22c3bfc734cf2d3f38485df6e2631df1",
+    "total_files": 200,
+    "previous_files": 197,
+    "changed_existing_files": 5,
+    "preserved_files": 192,
+    "overlay_paths": [
+      "PROJECT_STATUS.md",
+      "README.md",
+      "docs/WORK_LOG.md",
+      "index.html",
+      "journey-ui.css",
+      "journey-ui.js",
+      "journey.js",
+      "sw.js"
+    ],
+    "overlay_entries": [
+      {
+        "path": "index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dda0017809de21b826af5803afa4a1d48fe78fb2"
+      },
+      {
+        "path": "sw.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3471ae95711f78d672635be098fab0b311f138af"
+      },
+      {
+        "path": "journey.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4347ae4f353b9e104b3bd3894aa6cddf53b1b404"
+      },
+      {
+        "path": "journey-ui.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01a03fd6d74e1bad25b0d9ff682029107b7b5090"
+      },
+      {
+        "path": "journey-ui.css",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9de1e1b260f808853684dc5dc248b4383aa35f69"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97113f0fc57953746e54878a010d64ef1b90f410"
+      },
+      {
+        "path": "PROJECT_STATUS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e1e82909a140a46f2799173885d9e01f7c87b054"
+      },
+      {
+        "path": "docs/WORK_LOG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e019c6000747619a8dac4dcca66f61b5232d81cf"
+      }
+    ],
+    "additions": [
+      "journey.js",
+      "journey-ui.js",
+      "journey-ui.css"
+    ],
+    "deletions": [],
+    "mode_or_type_changes": [],
+    "source_blobs_match": true,
+    "root_actual_tree_audit": {
+      "passed": true,
+      "commit": "cf98e07f0eef4f2139328515bdf258bd45ab5cca",
+      "tree": "d384ae288d806465a71f3c512de407a00ee46930",
+      "parent": "e983fe33343c565a04809c759ee34f3f58196c97",
+      "overlay_paths": [
+        "PROJECT_STATUS.md",
+        "README.md",
+        "docs/WORK_LOG.md",
+        "index.html",
+        "journey-ui.css",
+        "journey-ui.js",
+        "journey.js",
+        "sw.js"
+      ],
+      "base_blobs": 197,
+      "public_blobs": 200,
+      "unchanged": 192
+    },
+    "independent_actual_tree_audit": {
+      "passed": true,
+      "reviewer": "journey_model",
+      "commit": "cf98e07f0eef4f2139328515bdf258bd45ab5cca",
+      "tree": "d384ae288d806465a71f3c512de407a00ee46930",
+      "parent": "e983fe33343c565a04809c759ee34f3f58196c97",
+      "source": "be72abb45f1e5c524773d432242d01e4ac7f8f96",
+      "merge": "c95dcf7f22c3bfc734cf2d3f38485df6e2631df1",
+      "base_blobs": 197,
+      "release_blobs": 200,
+      "added": 3,
+      "modified": 5,
+      "deleted": 0,
+      "preserved": 192,
+      "source_merge_overlay_entries_exact": true,
+      "all_eight_local_blob_ids_and_bytes_match_source_merge": true,
+      "scope": "Actual GitHub commit and untruncated recursive tree objects, plus eight release blob byte comparisons; no branch write."
+    }
+  },
+  "publication": {
+    "verified_live": true,
+    "expected_head_ref_update_completed": true,
+    "public_branch_commit": "cf98e07f0eef4f2139328515bdf258bd45ab5cca",
+    "ref_update_verified_at_utc": "2026-12-16T01:17:39Z",
+    "pages_run": {
+      "id": 49691413081,
+      "url": "https://github.com/Wh1tkr/queen-city-21/actions/runs/49691413081",
+      "head_sha": "cf98e07f0eef4f2139328515bdf258bd45ab5cca",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T01:17:39Z",
+      "updated_at": "2026-12-16T01:18:11Z"
+    },
+    "public_http_verification": {
+      "checked_at_utc": "2026-12-16T01:18:21.603786+00:00",
+      "release_commit": "cf98e07f0eef4f2139328515bdf258bd45ab5cca",
+      "build": "a77ab52a1e08",
+      "urls_checked": 24,
+      "results": [
+        {
+          "path": "index.html",
+          "url": "https://wh1tkr.github.io/queen-city-21/",
+          "expected_sha256": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/",
+          "sha256": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+          "matches_release": true,
+          "build_present": true,
+          "passed": true
+        },
+        {
+          "path": "index.html",
+          "url": "https://wh1tkr.github.io/queen-city-21/index.html",
+          "expected_sha256": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/index.html",
+          "sha256": "954ae84c1f52a492418a6b8d14b145b22a10cd34762251d833215f9819c25f5c",
+          "matches_release": true,
+          "build_present": true,
+          "passed": true
+        },
+        {
+          "path": "chip-art.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/chip-art.js",
+          "expected_sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/chip-art.js",
+          "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "chip-art.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/chip-art.js?v=af94b6167520778d",
+          "expected_sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/chip-art.js?v=af94b6167520778d",
+          "sha256": "af94b6167520778d1624fc8e3693c51db9ea9ec09ccb6c3b0ba9c641c8c3e469",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "session-guard.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js",
+          "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/session-guard.js",
+          "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "session-guard.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/session-guard.js?v=43479568a1d36002",
+          "expected_sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/session-guard.js?v=43479568a1d36002",
+          "sha256": "43479568a1d36002ad9d259e60bfa372f0f245b9ac6834ff34f4922aaf03148b",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "journey.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/journey.js",
+          "expected_sha256": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/journey.js",
+          "sha256": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "journey.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/journey.js?v=0497b1f388467b17",
+          "expected_sha256": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/journey.js?v=0497b1f388467b17",
+          "sha256": "0497b1f388467b1709dc13cca7ef08892e88e1605f9a6f98b4a0071c7a0c5be7",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "journey-ui.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/journey-ui.js",
+          "expected_sha256": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/journey-ui.js",
+          "sha256": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "journey-ui.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/journey-ui.js?v=5509bfb44eec8c44",
+          "expected_sha256": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/journey-ui.js?v=5509bfb44eec8c44",
+          "sha256": "5509bfb44eec8c449987e8df72ac56763137afafec63244ee479d4345881ee50",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "journey-ui.css",
+          "url": "https://wh1tkr.github.io/queen-city-21/journey-ui.css",
+          "expected_sha256": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/journey-ui.css",
+          "sha256": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "journey-ui.css",
+          "url": "https://wh1tkr.github.io/queen-city-21/journey-ui.css?v=b5fe54f2f6934497",
+          "expected_sha256": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/journey-ui.css?v=b5fe54f2f6934497",
+          "sha256": "b5fe54f2f69344973078c8f762d64d174534d3dbc506dfa8df070b281f420124",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "casino-room.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
+          "expected_sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/casino-room.js",
+          "sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "casino-room.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/casino-room.js?v=9ac5cdc5e9406fcd",
+          "expected_sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/casino-room.js?v=9ac5cdc5e9406fcd",
+          "sha256": "9ac5cdc5e9406fcd175d68025d25efe76e9bf8866c02b971c691680e080951d5",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "table-scene.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
+          "expected_sha256": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.js",
+          "sha256": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "table-scene.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-scene.js?v=9e4f45780e835447",
+          "expected_sha256": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.js?v=9e4f45780e835447",
+          "sha256": "9e4f45780e8354478f4831d476fc3966c90e90f4e552f80c6f8970e1d7706329",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "table-scene.css",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css",
+          "expected_sha256": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.css",
+          "sha256": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "table-scene.css",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-scene.css?v=728d4a7726cbacb2",
+          "expected_sha256": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/table-scene.css?v=728d4a7726cbacb2",
+          "sha256": "728d4a7726cbacb2efc5c764ecb2aefb03e7c2312f57e27b948b1e896c412fad",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "table-2d.css",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-2d.css",
+          "expected_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/table-2d.css",
+          "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "table-2d.css",
+          "url": "https://wh1tkr.github.io/queen-city-21/table-2d.css?v=9745628ce219e064",
+          "expected_sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/table-2d.css?v=9745628ce219e064",
+          "sha256": "9745628ce219e0640b79c7dd5c7b9786cc1c5c863d2a827450622505cd759523",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "sw.js",
+          "url": "https://wh1tkr.github.io/queen-city-21/sw.js",
+          "expected_sha256": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/sw.js",
+          "sha256": "c13da0f01cd5b5f5c70c434d08a91ecfe1a8809ad0b070d38f290a0ccb6c67eb",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "README.md",
+          "url": "https://wh1tkr.github.io/queen-city-21/README.md",
+          "expected_sha256": "40af39201225a67c918f88359c0ce6a1f3d508d56ac457e29456eb52fd533b2c",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/README.md",
+          "sha256": "40af39201225a67c918f88359c0ce6a1f3d508d56ac457e29456eb52fd533b2c",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "PROJECT_STATUS.md",
+          "url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md",
+          "expected_sha256": "614a2e0952804e68ddf686d631a4dd6fa4d52b676d879b7ad392e4bcdf00520d",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/PROJECT_STATUS.md",
+          "sha256": "614a2e0952804e68ddf686d631a4dd6fa4d52b676d879b7ad392e4bcdf00520d",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        },
+        {
+          "path": "docs/WORK_LOG.md",
+          "url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md",
+          "expected_sha256": "0ea380bb4d91add0242b8fd56995e59558edab7c9eb306678fccf5c36307c9b2",
+          "status": 200,
+          "final_url": "https://wh1tkr.github.io/queen-city-21/docs/WORK_LOG.md",
+          "sha256": "0ea380bb4d91add0242b8fd56995e59558edab7c9eb306678fccf5c36307c9b2",
+          "matches_release": true,
+          "build_present": null,
+          "passed": true
+        }
+      ],
+      "all_passed": true
+    },
+    "public_http_receipt_sha256": "c1f0e939a623ac215ec3c4a84df807daa8652e4afa8d619a1cb72c1988ffd640"
+  },
+  "live_url": "https://wh1tkr.github.io/queen-city-21/",
+  "observed_live_build": "a77ab52a1e08",
+  "limits": [
+    "Progress stays in the current browser/device canonical save; account and cross-device synchronization remain deferred.",
+    "Browser coverage uses isolated GitHub Actions Chromium/software WebGL and WebKit, plus an iPhone 17 Pro Max simulator. Physical-device gesture performance or frame rate is not certified.",
+    "All changed current Journey UI and scene originals were reviewed. Seven broader 2D/chip originals were visually sampled; the other broader originals have integrity and automated checks, not individual visual acceptance.",
+    "The broader WebKit worlds shard passed 26/28 methods. The nested-heading test selector is corrected and statically verified, but that corrected browser method was not rerun.",
+    "Normal/rotated camera displacement failures match the original Dec 14 log exactly, with relevant runtime/test bytes unchanged. The pre-existing threshold result is unresolved and retained for POLISH-001; no camera fix or new production regression is claimed.",
+    "Earlier capture timeouts remain failed evidence. Completed actual 3D captures use the established 90-second desktop allowance within the unchanged case limit.",
+    "The web release does not publish a new native app binary."
+  ],
+  "live_user_actions": "No production user wager, hand, preference or account mutation was made during release verification.",
+  "final_handoff": "Documentation-only main completion update. Production retains its dated acceptance checkpoint without a receipt-only redeployment. JOURNEY-001 ownership is released; POLISH-001 is next queued and ACCOUNT-001 remains last."
+}
