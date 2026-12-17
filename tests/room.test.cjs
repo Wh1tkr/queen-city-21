@@ -6,27 +6,6 @@ const html = require('node:fs').readFileSync(require('node:path').join(__dirname
 const section = (start,end) => html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
 const worlds = ['casino','orbital','grove','abyss','volcanic','christmas'];
 
-test('dealer reactions stay in 3D and follow the main hand, never a split or ordinary loss',()=>{
-  const set={look:{}};
-  let active=true;
-  const remark=vm.runInNewContext(section('const dealerLines=', 'function showRoundResult')+'dealerRemark',
-    {P:{set},document:{documentElement:{classList:{contains:key=>active&&key==='scene3d'}}}});
-  const single={hands:[{}]};
-  for(const verdict of ['Blackjack','Dealer busted with 24','Push at 18','Your 21 · Dealer 20']){
-    const lines=worlds.map(world=>{
-      set.look.world=world;
-      assert.equal(remark({hands:[{},{}]},verdict),'');
-      assert.equal(remark(single,'Your 17 · Dealer 18'),'');
-      const text=remark(single,verdict);
-      assert.ok(text.length>0&&text.length<40);
-      return text;
-    });
-    assert.equal(new Set(lines).size,6);
-  }
-  active=false;
-  assert.equal(remark(single,'Blackjack'),'');
-});
-
 for(const stereo of [true,false])test('room activity alternates and shuts down on mute or world change, stereo='+stereo,()=>{
   const set={look:{},tableView:'cinematic',ambience:true};
   const timers=new Set(),live=new Set();
@@ -53,4 +32,38 @@ for(const stereo of [true,false])test('room activity alternates and shuts down o
   assert.equal(pans,stereo?12:0);
   set.ambience=false;sync();
   assert.equal(timers.size,0);assert.equal(live.size,0);
+});
+
+test('the dealer calls soft totals and outcomes without describing a hidden card',()=>{
+  const calls=[];
+  const {total,finish}=vm.runInNewContext(
+    section('function callTotal(h)','function loadSounds()')+';({total:callTotal,finish:callResult})',
+    {dealerCall:k=>calls.push(k),hv:cards=>cards,alternateCall:k=>k,dBJ:()=>false,dealer:{cards:{t:18}}});
+  total({cards:{t:17,soft:true}});
+  total({cards:{t:17,soft:false}});
+  total({cards:{t:21,soft:true}});
+  finish({hands:[{result:'win'}]});
+  finish({hands:[{result:'push'}]});
+  finish({hands:[{result:'win'},{result:'lose'}]});
+  assert.deepEqual(calls,['s17','p17','twentyone','win2','push']);
+});
+
+test('fast play drops superseded calls and mute cancels pending speech',async()=>{
+  const starts=[],pending=[];
+  const node=()=>({connect(){return this},disconnect(){},gain:{setTargetAtTime(){}},playbackRate:{},
+    start(when,offset){starts.push(Math.round(offset*1000))},stop(){}});
+  const {say,stop,cues}=vm.runInNewContext(
+    section('const dealerCues=', 'function callTotal(')+
+    ';dealerAudio={};({say:dealerCall,stop:quietDealer,cues:dealerCues})',
+    {effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
+     ac:{currentTime:0,createBufferSource:node,createGain:node},P:{set:{dealerVoice:true,speed:1}},
+     performance:{now:()=>0},sleep:()=>new Promise(resolve=>pending.push(resolve))});
+  await Promise.all([say('p14'),say('p19')]);
+  assert.deepEqual(starts,[cues.p19[0]]);
+  const next=say('d17');
+  await new Promise(resolve=>setImmediate(resolve));
+  stop();
+  pending.forEach(resolve=>resolve());
+  await next;
+  assert.equal(starts.length,1);
 });
