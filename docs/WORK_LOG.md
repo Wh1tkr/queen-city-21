@@ -1220,3 +1220,11 @@ On codex/dealer-mobile-audio after 1c8c8ad. Curved deals, reveal and collection,
 ## 2026-12-17T04:55Z — POLISH-001 verification after merge cf64e1b
 
 PR 49 implementation 9855cc6. 57 Node checks passed, all six mocked audio profiles switched and stopped on mute. Chromium phone and desktop split/double payouts and drag passed, as did the 2D workflow, WebKit saves, dealer peek and reduced motion. The WebKit payout test sampled one frame only; slow the fixture for settlement and add 48 deterministic Three.js path checks (passed locally). Production timing unchanged. The prior WebKit panorama and rotated camera failures recur. iPhone simulator OCR reached bets open but expected lobby. Chip badge and timeout jobs retried. No physical iPhone check. Pages pending.
+
+## 2026-12-17T04:56Z — POLISH-001 publication
+
+Publishing index.html and table-scene.js from 9855cc6 (merged cf64e1b) with status/log over c29f426. Test update 45c5abe on main. Check Pages and build marker next.
+
+## 2026-12-17T05:11Z — POLISH-001 initial deployment receipt and first-frame correction
+
+Pages 49979625293 succeeded. Public root, index.html and table-scene.js matched build 83ea430bf485 at 04:57:49Z. Chrome showed the live Grand Casino preview. All 44 core WebKit checks and both save jobs passed. Chip rerun 21/23, remaining hidden badge failures (phone obsidian and desktop gilded). Shared coach and Ready checks failed as before. WebKit job 154057081477 sampled the full payout path but detected a zero-position anchor before the first visible frame. Compute the positions even at hidden endpoints and extend all 48 trajectories to check both endpoints. 58 Node tests passed. No changes to the game clock or payout accounting. Publish follow-up d5c9bccdfa53 after verification.

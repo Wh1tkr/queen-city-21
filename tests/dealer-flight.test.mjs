@@ -14,7 +14,6 @@ for(const paying of [false,true])for(let k=0;k<6;k++)for(let index=0;index<4;ind
   const t=i/100;
   flight(THREE,el,spots,rolls,k,t,Math.sin(t*Math.PI),m,.086,.088);
   assert.equal(m.root.visible,i!==0&&i!==100);
-  if(!m.root.visible)continue;
   const {x,y,z}=m.root.position;
   assert.ok(Number.isFinite(x+y+z)&&y>0);
   assert.ok(paying?z>last:z<last);last=z;

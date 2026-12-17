@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T04:55Z UTC
-**Current public release:** TABLE-001 9d4bba0dc51a (c29f426)
-**Active feature:** POLISH-001 dealer, mobile performance and world audio
-**Owner:** ChatGPT on codex/dealer-mobile-audio from 4430019, claimed 2026-12-17T04:33Z UTC. Scope index.html, table-scene.js, tests and status/log. Build 83ea430bf485. PR 49 merged cf64e1b. Phone and desktop split/double payouts passed. Next publish and confirm Pages. Accounts remain last.
+**Status snapshot:** 2026-12-17T05:11Z UTC
+**Current public release:** POLISH-001 83ea430bf485 (3016f6c)
+**Active feature:** POLISH-001 dealer chip initialization 
+**Owner:** ChatGPT on main after 45c5abe. Next verify and publish d5c9bccdfa53. Accounts remain last.
 
 ## TABLE-001 — six world-specific tables (published)
 
