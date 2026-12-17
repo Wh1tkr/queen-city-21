@@ -1248,3 +1248,7 @@ On codex/stability-001 after claim a50071e70995338ea9c8818be91a304fa269e6e7, add
 ## 2026-12-17T13:50Z — STABILITY-001 follow-up
 
 PR #50, codex/stability-001 after eff0998. Keep the editable guest wager visible when cancelling Ready, including the first host broadcast. Apply final preview release coordinates when moves are coalesced. Retain the short pitch check and add a reverse drag. 61 Node checks passed including cancellation, old connections, duplicated messages and rotated preview releases. Browser CI pending for b90f71426f54. No merge or deployment.
+
+## 2026-12-17T14:13Z — STABILITY-001 camera verification
+
+On 60ad52c, PR #50, WebKit rendered the full compass correctly. Both preview orientations showed the same small rear equipment displacement on a short drag. Check yaw and pitch in radians using projected axes at the actual preview target, and retain equipment displacement for horizontal and reverse travel. The Three.js projection probe recovered .61, .76 and .35 radians within .00002. Runtime unchanged. iPhone simulator, WebKit saves, both previously failing chip styles, and 16 active 2D jobs passed. Remaining browser and retry results pending. No publication.

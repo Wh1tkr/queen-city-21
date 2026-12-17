@@ -1,5 +1,6 @@
 """Playable 3D/fallback table coverage; appearance must never change the shoe or money."""
 import json
+import math
 import re
 import unittest
 
@@ -814,7 +815,17 @@ class CinematicTableTests(unittest.TestCase):
                 self.require_scene(page)
 
                 def pose():
-                    return page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+                    # Derive angles from projected axes at the preview target.
+                    # Ratios cancel the lens adjustment that fits the table.
+                    return page.evaluate("""() => {
+                        const {anchor, project} = QC21Scene;
+                        const o = project(0, -.2, -.5);
+                        const x = project(.001, -.2, -.5), y = project(0, -.199, -.5);
+                        const z = project(0, -.2, -.499);
+                        const yaw = Math.atan2(o.x-z.x, x.x-o.x);
+                        const pitch = Math.atan2(Math.hypot(x.y-o.y, z.y-o.y), o.y-y.y);
+                        return [anchor('shoe'), anchor('discard'), {x:yaw,y:pitch}];
+                    }""")
 
                 def preview_drag(start, end):
                     box = page.locator('#studioDemo #tableScene').bounding_box()
@@ -836,8 +847,13 @@ class CinematicTableTests(unittest.TestCase):
                 vertical = pose()
                 preview_drag((.50, .75), (.50, .25))
                 reverse = pose()
-                for previous, current in ((initial, horizontal), (horizontal, vertical), (vertical, reverse)):
-                    self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous, current)
+                # A 15% vertical drag should pitch by .15 radians without yaw.
+                self.assertAlmostEqual(horizontal[2]['x'] - initial[2]['x'], -.18 * math.pi, delta=.03)
+                self.assertAlmostEqual(vertical[2]['y'] - horizontal[2]['y'], .15, delta=.02)
+                self.assertAlmostEqual(vertical[2]['x'], horizontal[2]['x'], delta=.01)
+                self.assertAlmostEqual(reverse[2]['y'], .35, delta=.02)
+                for previous, current in ((initial, horizontal), (vertical, reverse)):
+                    self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous[:2], current[:2])
                                            for k in ('x', 'y')), 1)
                 preview_poses.append((initial, horizontal, vertical, reverse))
                 self.assertEqual(self.game_state(page), before)
