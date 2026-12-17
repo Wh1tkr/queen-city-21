@@ -17,7 +17,7 @@
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
   let shoePile, shoeLip, discardPile, discardTop, equipmentMats, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
-  let hidden = false, epoch = 0, lastBack='', backLoad=0, backTexture=null;
+  let softwareGL = false, hidden = false, epoch = 0, lastBack='', backLoad=0, backTexture=null;
   const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
   const resources = new Set();
   const keep = value => (resources.add(value), value);
@@ -965,7 +965,7 @@
     const eased=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     focus=t>=1?goal:focusFrom+(goal-focusFrom)*eased;
     if(t>=1)focusStart=0;
-    view();return true;
+    view(false);return focus!==goal;
   }
   // Keep the eye below the room ceiling. Beyond the safe orbit, widen
   // the lens to continue the same apparent change in table size.
@@ -973,7 +973,7 @@
   function zoomLimit(){return Math.min(54,Math.max(32,23*height/width))}
   function clampZoom(value){return Math.min(zoomLimit(),Math.max(exploring?7:11.8,value))}
   const pointers=new Map();
-  function view(){
+  function view(schedule=true){
     if(!mounted||state.preview||!width||!height)return;
     const wide=width>height*1.12,land=document.documentElement.classList.contains('land');
     const home=wide&&!land&&!(worldIndex===0&&wide&&!land)?16.8:15;
@@ -983,7 +983,7 @@
     const eased=focus*focus*(3-2*focus);
     if(framed!==eased*focusFit){framed=eased*focusFit;shadowDirty=true}
     ({slideX,slideZ,lookTilt}=place(framed,yaw,lookTilt,slideX,slideZ,distance));
-    requestPaint();
+    if(schedule)requestPaint();
   }
   // Positions the camera for a framing and returns the clamped look and
   // slide values. The live view keeps them; the focus fit only probes.
@@ -2566,7 +2566,7 @@
   function paint() {
     frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
     try { if(stepFocus(performance.now()))requestPaint();presentWorld();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
-      if(!rendered){rendered=true;requestPaint();host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.2.0'}}));}
+      if(!rendered){rendered=true;host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.2.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
   }
@@ -2651,15 +2651,21 @@
     const rect=host.getBoundingClientRect(),rot=document.documentElement.classList.contains('rot');
     const scale=(rot?rect.height:rect.width)/w||1;
     const compact=matchMedia('(pointer:coarse)').matches||Math.min(w,h)<550;
-    const budget=compact?2800000:8400000;
+    // Bound fill cost on CPU rasterizers only. Keep physical GPUs at the
+    // original phone/desktop density, including native Retina displays.
+    const budget=softwareGL?1000000:compact?2800000:8400000;
     // Browser zoom-out can expose more CSS pixels than the physical display.
     // Honour that density instead of supersampling a large virtual viewport.
     const density=window.devicePixelRatio||1;
     const target=compact||density<1?density:Math.max(1.35,density);
     const dpr=Math.min(target*scale,Math.sqrt(budget/(w*h)));
-    shadowDirty=true;const changed=w!==width||h!==height;
+    const changed=w!==width||h!==height;
+    if(changed)shadowDirty=true;
     if(changed&&rendered){rendered=false;host.dataset.scene='resizing';}
-    width=w;height=h;if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr);if(changed)renderer.setSize(w,h,false);camera.aspect=w/h;
+    // Update size and density together to avoid allocating an intermediate
+    // framebuffer when rotating a phone or switching into Maker.
+    if(changed||renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(w,h,dpr);
+    width=w;height=h;camera.aspect=w/h;
 
     camera.clearViewOffset();
     if(state.preview){previewCamera();return}
@@ -2773,6 +2779,8 @@
       try {
         THREE=await import(libraryURL);if(disposed||generation!==epoch)return false;
         renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
+        const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
+        softwareGL=!!info&&/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
         renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
@@ -2787,7 +2795,8 @@
             mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint();
           }catch(error){console.warn(error);fail()}
         });
-        host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);paint();
+        host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);
+        if(frame)cancelAnimationFrame(frame);paint();
         if(!mounted)return false;
         resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
         visibleObserver=new IntersectionObserver(entries=>{hidden=!entries[0]?.isIntersecting;if(!hidden)requestPaint()});visibleObserver.observe(host);
@@ -2808,7 +2817,7 @@
     // betting framing; check_hand_focus.py covers the close framing.
     get handFocus(){return handFocusOn},
     set handFocus(value){handFocusOn=!!value;focusStart=0;requestPaint()},
-    get stats(){return renderer?{models:models.size,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,handFocus:focus,handFocusFit:focusFit}:null},
+    get stats(){return renderer?{models:models.size,frames,softwareGL,pixels:renderer.domElement.width*renderer.domElement.height,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,handFocus:focus,handFocusFit:focusFit}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},
     pick,
     anchor(name){if(!camera||!THREE)return null;
