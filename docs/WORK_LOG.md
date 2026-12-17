@@ -1280,3 +1280,7 @@ PR #51 e81b6d5 WebKit phone job 154508908732 saw First hand at geometry measurem
 ## 2026-12-17T17:27Z — STABILITY-002 image verification
 
 WebKit job 154511645788 captured the correct badge. Inspection of artifact 17141833603 showed the delayed DOM check failed after the screenshot. Check text and geometry before capture and require the light background and dark lettering in the actual PNG. Measured background coverage 68% in the captured badge and 0% after expiry. Wait for trusted release and click without two redundant software WebGL frames after every press. Keep pre-input hit tests, wager accounting and screenshot paint checks. Runtime remains 0db42d380c2b. Browser runs pending.
+
+## 2026-12-17T17:58Z — STABILITY-002 shared timing
+
+PR 51 b64e09c passed 16 active 2D jobs including WebKit phone badge capture. Shared job 154517939985 missed Ready and sit-out deadlines on two default desktop views. Use two 390×844 reduced-motion phones for timing-sensitive relay scenarios, preserve real game input, rendering and relay, poll the round counter independently of animation frames, and wait for both players to finish before a new round. Keep existing 5/10 second deal deadlines and desktop join, buy-in, coach and card style checks. No runtime changes. Pending shared rerun.
