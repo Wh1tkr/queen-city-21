@@ -181,7 +181,10 @@ class ChipCheck:
                 self.native_touch_tap(before["x"], before["y"])
             else:
                 self.page.mouse.click(before["x"], before["y"])
-            self.page.wait_for_timeout(250)
+            # Wait for actual delivery before inspecting the wager. Never retry a bet.
+            self.page.wait_for_function(
+                "window.__chipPointerEvents.some(e=>e.type==='pointerup' && e.trusted) && "
+                "window.__chipPointerEvents.some(e=>e.type==='click')", polling=50, timeout=15000)
         finally:
             action["events"] = self.page.evaluate("window.__chipPointerEvents||[]")
             action["after"] = self.page.evaluate("""() => ({bank:__bj.P.bank,bets:{...__bj.bets},

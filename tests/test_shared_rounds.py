@@ -5,7 +5,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import edit_saved_game, table_tap
+from test_table import edit_saved_game, table_tap, wait_for_game
 
 from test_multiplayer_relay import BLOCK_PEER, relay_room
 
@@ -31,6 +31,7 @@ def stage_hand(page, sequence):
       table.shoe = cards.join('');
     }""", sequence)
     page.reload()
+    wait_for_game(page)
     page.locator('#hPlay').click()
 
 
@@ -68,6 +69,7 @@ class SharedRoundTests(unittest.TestCase):
         ctx.route('**/*', self.route)
         page = ctx.new_page()
         page.goto('https://table.test')
+        wait_for_game(page)
         page.locator('#hPlay').click()
         return page
 
@@ -94,11 +96,14 @@ class SharedRoundTests(unittest.TestCase):
         self.host(host)
         host.locator('#bDeal').click()
         host.locator('#acts [data-a="stand"]').click()
-        expect(host.locator('#roundResult strong')).to_have_text('You won $25')
+        receipt = host.locator('#roundResult')
+        expect(receipt).to_be_visible(timeout=20000)
+        expect(receipt.locator('strong')).to_have_text('You won $25')
         host.locator('#oTotals').dispatch_event('change')
         self.assertEqual(host.evaluate("JSON.parse(localStorage.getItem('bj-cincy')).bank"), 1025)
         self.assertEqual(host.evaluate("localStorage.getItem('bj-cincy-table')"), original_shoe)
         host.reload()
+        wait_for_game(host)
         host.locator('#hPlay').click()
         self.assertEqual(host.evaluate('__bj.P.bank + __bj.bets.main'), 1025)
         self.assertEqual(host.evaluate("JSON.parse(localStorage.getItem('qc21-history-v1')).map(h=>h.net)"), [25])

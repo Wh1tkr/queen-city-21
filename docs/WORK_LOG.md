@@ -1264,3 +1264,23 @@ PR #50, codex/stability-001, implementation a7b6e5a619a568d2145ec4d7e890a84b1642
 ## 2026-12-17T15:57Z — STABILITY-001 live
 
 Implementation a7b6e5a, PR #50 merged 8079645 on main. Published 3584e73 on gh-pages. Pages run 50094656312 succeeded. Public root, index.html and versioned table-scene.js and CSS matched build b33d8215d99a byte for byte. 61 local tests and four workflows passed with CI retries as described above. Investigate intermittent timing and verify on physical iPhone next.
+
+## 2026-12-17T17:09Z — STABILITY-002
+
+ChatGPT claimed codex/stability-002 from 59c991f for shared timing and chip/badge reliability. Testing pending.
+
+## 2026-12-17T17:13Z — STABILITY-002 candidate
+
+Build 0db42d380c2b on codex/stability-002. Gate delayed wager updates on betting state, protect current stake during shuffle, release the previous gesture guard on a new press, give opening badges a reading interval after the deal. Browser checks wait for active sessions, shared hand, receipt and chip input and verify badge text through capture. Local 42 Node checks, inline JS syntax, Python compilation, build marker passed. Browser runs pending on GitHub (no local Chromium or Playwright WebKit executable). No deployment yet.
+
+## 2026-12-17T17:18Z — STABILITY-002 capture timing
+
+PR #51 e81b6d5 WebKit phone job 154508908732 saw First hand at geometry measurement but failed the new post-capture assertion after report writes. Buffer the report in memory for this capture and verify immediately after the PNG, without stopping the game clock or changing the DOM. Added rapid second press regression tests in Original 2D and 3D. All 59 local Node tests passed. Build unchanged. Await fresh browser results.
+
+## 2026-12-17T17:27Z — STABILITY-002 image verification
+
+WebKit job 154511645788 captured the correct badge. Inspection of artifact 17141833603 showed the delayed DOM check failed after the screenshot. Check text and geometry before capture and require the light background and dark lettering in the actual PNG. Measured background coverage 68% in the captured badge and 0% after expiry. Wait for trusted release and click without two redundant software WebGL frames after every press. Keep pre-input hit tests, wager accounting and screenshot paint checks. Runtime remains 0db42d380c2b. Browser runs pending.
+
+## 2026-12-17T17:58Z — STABILITY-002 shared timing
+
+PR 51 b64e09c passed 16 active 2D jobs including WebKit phone badge capture. Shared job 154517939985 missed Ready and sit-out deadlines on two default desktop views. Use two 390×844 reduced-motion phones for timing-sensitive relay scenarios, preserve real game input, rendering and relay, poll the round counter independently of animation frames, and wait for both players to finish before a new round. Keep existing 5/10 second deal deadlines and desktop join, buy-in, coach and card style checks. No runtime changes. Pending shared rerun.
