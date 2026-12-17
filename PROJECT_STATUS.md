@@ -1,9 +1,13 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T15:57Z
-**Current public release:** STABILITY-001 build b33d8215d99a, gh-pages 3584e73 (verified)
-**Active feature:** STABILITY-001 published. STABILITY-002 claimed by ChatGPT on codex/stability-002, started and updated 2026-12-17T17:58Z. Scope shared rounds, chips and badges in tests, scripts and index.html if needed, plus status and log.
-**Next:** Verify PR #51 shared phone timing and STABILITY-002 candidate 0db42d380c2b. Physical iPhone checks pending. Accounts last.
+**Status snapshot:** 2026-12-17T18:45Z
+**Current public release:** STABILITY-002 build 0db42d380c2b (verified)
+**Active feature:** Published. No active claim.
+**Next:** Investigate software WebGL screenshot timeouts and simulator Settings automation. Physical iPhone pending. Accounts last.
+
+## STABILITY-002 (published)
+
+PR #51 c467376 merged b4c0ded. Pages 50125774054 deployed 099720e and 50126118776 published documentation 2ae1114. Both public entry points verified twice. All 23 shared checks passed on rerun. Two chip captures passed only on the preceding revision with identical game and chip code. See work log.
 
 ## STABILITY-001 (published)
 
