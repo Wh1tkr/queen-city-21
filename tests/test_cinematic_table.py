@@ -827,6 +827,13 @@ class CinematicTableTests(unittest.TestCase):
                         return [anchor('shoe'), anchor('discard'), {x:yaw,y:pitch}];
                     }""")
 
+                page.evaluate("""() => {
+                    window.previewEvents = [];
+                    for (const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])
+                        window.addEventListener(type, e => previewEvents.push(
+                            [type,e.target.id,e.clientX,e.clientY,e.pointerId]), true);
+                }""")
+
                 def preview_drag(start, end):
                     box = page.locator('#studioDemo #tableScene').bounding_box()
                     def point(uv):
@@ -834,9 +841,14 @@ class CinematicTableTests(unittest.TestCase):
                         if rotated:
                             u, v = 1 - v, u
                         return box['x'] + u * box['width'], box['y'] + v * box['height']
-                    page.mouse.move(*point(start))
+                    # Pace real mouse input across frames on software WebGL.
+                    x, y = point(start)
+                    ex, ey = point(end)
+                    page.mouse.move(x, y)
                     page.mouse.down()
-                    page.mouse.move(*point(end), steps=5)
+                    for step in range(1, 6):
+                        page.mouse.move(x + (ex-x)*step/5, y + (ey-y)*step/5)
+                        page.evaluate("() => new Promise(requestAnimationFrame)")
                     page.mouse.up()
                     page.evaluate("async () => { QC21Scene.redraw(); await new Promise(requestAnimationFrame); }")
 
@@ -849,7 +861,8 @@ class CinematicTableTests(unittest.TestCase):
                 reverse = pose()
                 # A 15% vertical drag should pitch by .15 radians without yaw.
                 self.assertAlmostEqual(horizontal[2]['x'] - initial[2]['x'], -.18 * math.pi, delta=.03)
-                self.assertAlmostEqual(vertical[2]['y'] - horizontal[2]['y'], .15, delta=.02)
+                self.assertAlmostEqual(vertical[2]['y'] - horizontal[2]['y'], .15, delta=.02,
+                                       msg=page.evaluate("previewEvents"))
                 self.assertAlmostEqual(vertical[2]['x'], horizontal[2]['x'], delta=.01)
                 self.assertAlmostEqual(reverse[2]['y'], .35, delta=.02)
                 for previous, current in ((initial, horizontal), (vertical, reverse)):

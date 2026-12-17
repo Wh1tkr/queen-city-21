@@ -2629,6 +2629,9 @@
     if(e.type==='pointerdown'){
       if(e.button!==0)return;
       const [x,y]=localPoint(e.clientX,e.clientY);
+      // Maker is outside #app. Suppress native mouse selection and drag
+      // handling there too, including a second drag at the same position.
+      if(e.cancelable)e.preventDefault();
       previewDrag={id:e.pointerId,x,y,yaw:previewYaw,pitch:previewPitch};
       host.setPointerCapture(e.pointerId);
     }else if(previewDrag?.id===e.pointerId){

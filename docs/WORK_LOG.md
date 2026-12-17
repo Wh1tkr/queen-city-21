@@ -1252,3 +1252,7 @@ PR #50, codex/stability-001 after eff0998. Keep the editable guest wager visible
 ## 2026-12-17T14:13Z — STABILITY-001 camera verification
 
 On 60ad52c, PR #50, WebKit rendered the full compass correctly. Both preview orientations showed the same small rear equipment displacement on a short drag. Check yaw and pitch in radians using projected axes at the actual preview target, and retain equipment displacement for horizontal and reverse travel. The Three.js projection probe recovered .61, .76 and .35 radians within .00002. Runtime unchanged. iPhone simulator, WebKit saves, both previously failing chip styles, and 16 active 2D jobs passed. Remaining browser and retry results pending. No publication.
+
+## 2026-12-17T14:36Z — STABILITY-001 short drag
+
+9ef9fcb on codex/stability-001 passed shared (23), core, panorama and 2D. Measured WebKit pitch travel .032 vs .15 in both orientations. Prevent native selection/drag in Maker outside the play container, pace the five mouse moves across frames and retain pointer diagnostics. New candidate b33d8215d99a passed 61 Node tests. Verify via PR #50. Earlier stale-tab and chip timing failures require recheck. Unpublished.

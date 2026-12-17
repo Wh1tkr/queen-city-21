@@ -531,7 +531,7 @@ html.cinematic.scene3d.narrow #app #acts .btn .ai{width:16px;height:16px}
 #m-look #studioDemo .studio-cards{top:50%;height:40%}
 #m-look[data-maker-mode=cinematic] #studioDemo{aspect-ratio:1.38;max-height:calc(100% - 104px)}
 html.scene3d.scene-preview #m-look #studioDemo .studio-surface{visibility:hidden;pointer-events:none}
-html.scene3d.scene-preview #m-look #studioDemo #tableScene{pointer-events:auto;touch-action:none;cursor:grab}
+html.scene3d.scene-preview #m-look #studioDemo #tableScene{pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 html.scene3d.scene-preview #m-look #studioDemo #tableScene:active{cursor:grabbing}
 #m-look #sceneViewNote{font-size:13px;line-height:1.3;margin:0 auto;color:#c5d3cc}
 #m-look[data-maker-mode=classic] #sceneViewNote{display:none}

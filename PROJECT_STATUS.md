@@ -3,7 +3,7 @@
 **Status snapshot:** 2026-12-17T05:35Z UTC
 **Current public release:** POLISH-001 build d5c9bccdfa53, gh-pages d4cc31a (verified)
 **Active feature:** STABILITY-001
-**Current owner:** ChatGPT, codex/stability-001. Claimed 2026-12-17T13:43Z, updated 14:13Z from 5fbc1b1. PR #50, candidate b90f71426f54. Panorama, 2D and iOS simulator passed on 60ad52c. Recheck preview angles and remaining CI. No deployment.
+**Current owner:** ChatGPT, codex/stability-001. Claimed 2026-12-17T13:43Z, updated 14:36Z from 5fbc1b1. PR #50, candidate b33d8215d99a. Verify preview drag, saves and remaining CI. No deployment.
 
 ## POLISH-001 — dealer, mobile rendering and atmosphere (published)
 

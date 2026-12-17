@@ -18,9 +18,11 @@ for (const rotated of [false, true]) {
       setPointerCapture(){},
       getBoundingClientRect:()=>({left:20, top:30, width:rotated?200:400, height:rotated?400:200})
     });
-    const at = (type, x, y) => send({type, isPrimary:true, button:0, pointerId:7,
+    let prevented = 0;
+    const at = (type, x, y) => send({type, isPrimary:true, button:0, pointerId:7, cancelable:true, preventDefault(){prevented++;},
       clientX:20+(rotated?200-y:x), clientY:30+(rotated?x:y)});
     at('pointerdown',200,100);
+    assert.equal(prevented,1);
     at('pointermove',210,106);
     const end=at('pointerup',240,130);
     assert.deepEqual(end,[-Math.PI/10, .76]);
