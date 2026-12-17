@@ -1,15 +1,14 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-16T12:51:17Z (UTC)\
-**Current public release:** CAMERA-004 build 390eb7850695, release a5797a8 (gh-pages)\
-**Active feature:** TABLE-001 — six world-specific tables\
-**Current owner:** Codex on codex/world-tables\
-**Next queued feature:** POLISH-001 — broader polish and operation. Account development remains last.
+**Status snapshot:** 2026-12-17T04:56Z UTC
+**Current public release:** TABLE-001 9d4bba0dc51a (c29f426)
+**Active feature:** POLISH-001 dealer, mobile performance and world audio
+**Owner:** ChatGPT on codex/dealer-mobile-audio from 4430019, claimed 2026-12-17T04:33Z UTC. Scope index.html, table-scene.js, tests and status/log. Build 83ea430bf485. PR 49 merged cf64e1b. Phone and desktop split/double payouts passed. Publishing 83ea430bf485, confirm Pages next. Accounts remain last.
 
-## TABLE-001
+## TABLE-001 — six world-specific tables (published)
 
 Claimed 2026-12-16T12:28Z from ad3ebee. Scope table-scene.js, index.html, focused browser check, tests README, status and log. Preserve hand focus and custom finishes.
-PR 48 merged as c901bd0. Build 9d4bba0dc51a submitted for Pages deployment. Verification pending.
+PR 48 merged as c901bd0. Pages run 49800862378 succeeded. Verified the public root, index.html and renderer at 12:52:43Z. Follow up on the camera Reset assertion in test_webgl_chat and chip and 2D reruns. Physical iPhone pending.
 
 ## CAMERA-004 — closer 3D framing during a hand (published)
 

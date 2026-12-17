@@ -1204,3 +1204,23 @@ Passed Node regression tests (42), syntax, repeat stamp, and a local drawing che
 ## 2026-12-16T12:51:17Z — TABLE-001 publication
 
 Justin requested publication. PR 48 merged as c901bd0 from 57eda0f. Publish index.html and table-scene.js over a5797a8 with these records. The existing WebKit 2D first-hand badge timing assertion failed and was restarted. Check Pages and compare public bytes next.
+
+## 2026-12-16T12:53:16Z — TABLE-001 live verification
+
+Release c29f426 deployed by Pages 49800862378. At 12:52:43Z the public root and index.html matched the candidate (SHA-256 81a4bb46…), and table-scene.js?v=7e67169d3eacfcc4 matched the renderer (7e67169d…). Follow up on PR CI. The Chromium save job failed in test_webgl_chat at the camera Reset comparison, not a saved balance assertion. Chip jobs included badge readiness failures and process timeouts. WebKit 2D badge retry and other jobs still pending at verification.
+
+## 2026-12-17T04:33Z — POLISH-001 claimed
+
+ChatGPT on codex/dealer-mobile-audio from 4430019. Justin requested dealer motion, mobile performance and atmosphere together, then publication. Tests and deployment pending.
+
+## 2026-12-17T04:38Z — POLISH-001 candidate 83ea430bf485
+
+On codex/dealer-mobile-audio after 1c8c8ad. Curved deals, reveal and collection, tray-to-felt settlement, cached lighting and shadow work, touch module preload and six optional audio profiles. Build stamp and syntax checked. Added WebKit payout flight coverage. Chromium executable absent locally, hosted tests and release pending. Physical iPhone untested.
+
+## 2026-12-17T04:55Z — POLISH-001 verification after merge cf64e1b
+
+PR 49 implementation 9855cc6. 57 Node checks passed, all six mocked audio profiles switched and stopped on mute. Chromium phone and desktop split/double payouts and drag passed, as did the 2D workflow, WebKit saves, dealer peek and reduced motion. The WebKit payout test sampled one frame only; slow the fixture for settlement and add 48 deterministic Three.js path checks (passed locally). Production timing unchanged. The prior WebKit panorama and rotated camera failures recur. iPhone simulator OCR reached bets open but expected lobby. Chip badge and timeout jobs retried. No physical iPhone check. Pages pending.
+
+## 2026-12-17T04:56Z — POLISH-001 publication
+
+Publishing index.html and table-scene.js from 9855cc6 (merged cf64e1b) with status/log over c29f426. Test update 45c5abe on main. Check Pages and build marker next.

@@ -1223,12 +1223,12 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: 07a34868a185751b -->
+<!-- Scene assets: 54344ca267dbbf27 -->
 <link rel="stylesheet" href="table-scene.css?v=e5309b7d0e7be0a7">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=7e67169d3eacfcc4" defer></script>
+<script src="table-scene.js?v=e61d906b3146664d" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1489,7 +1489,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
- <p class="note" id="ambienceNote">Quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
+ <p class="note" id="ambienceNote">World sounds and quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
  <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach"></label>
@@ -1543,6 +1543,10 @@ const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst
  set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=savedGame.profile;
+// Fetch the renderer while the rest of the game initializes on touch devices.
+if(P?.set?.tableView!=='classic'&&matchMedia('(pointer:coarse)').matches&&!navigator.connection?.saveData){
+ const link=document.createElement('link');link.rel='modulepreload';link.href='vendor/three.module.min.js';document.head.append(link);
+}
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
 let journeyReady=false,journeyUI=null;
 P.stats={...DEF.stats,...P.stats};
@@ -1562,7 +1566,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 9d4bba0dc51a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 83ea430bf485';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1851,6 +1855,7 @@ let ac=null,mg=null,effectBus=null,woke=false;
 const SFX_GAIN=.69;
 const effectsEnabled=()=>P.set.sound&&!document.hidden;
 function silenceEffects(){
+ stopSoundscape();
  if(mg)mg.gain.value=0;
  // Old voices keep their original bus, including any notes scheduled to start later.
  if(effectBus){effectBus.gain.value=0;effectBus.disconnect();effectBus=null}
@@ -1859,7 +1864,7 @@ function syncEffects(){
  if(!mg)return;
  if(!effectsEnabled()||ac.state==='interrupted')return silenceEffects();
  if(!effectBus){effectBus=ac.createGain();effectBus.connect(mg)}
- mg.gain.value=SFX_GAIN;
+ mg.gain.value=SFX_GAIN;syncSoundscape();
 }
 function delayedSound(kind,delay){
  const bus=effectBus;if(bus)setTimeout(()=>{if(effectBus===bus)snd(kind)},delay);
@@ -1961,7 +1966,77 @@ function captureTableMedia(){
  try{session.playbackState='playing'}catch{}
  syncTableMedia(getTableGlance());
 }
+// A quiet, moving layer under the recorded room track. One graph per
+// active room, owned by the same interruptible bus as the short effects.
+let soundscape=null,roomNoise=null;
+function stopSoundscape(){
+ const room=soundscape;if(!room)return;
+ soundscape=null;clearTimeout(room.timer);
+ room.out.disconnect();
+ for(const node of room.sources){try{node.stop()}catch{}}
+}
+function syncSoundscape(){
+ const world=P.set.look?.world||'casino';
+ if(!effectBus||!soundUnlocked||!wantsAmbience()||trackHeld||P.set.tableView==='classic'||
+    (!nativeTable&&(!tableTrack||tableTrack.paused||trackFailed)))return stopSoundscape();
+ if(soundscape?.world===world)return;
+ stopSoundscape();
+ try{
+  const room=soundscape={world,out:ac.createGain(),sources:new Set()};
+  const {out,sources}=room;
+  out.connect(effectBus);
+  const now=ac.currentTime;
+  out.gain.setValueAtTime(0,now);out.gain.linearRampToValueAtTime(1,now+1.5);
+  if(!roomNoise){
+   roomNoise=ac.createBuffer(1,44100,22050);
+   const a=roomNoise.getChannelData(0);
+   for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+  }
+  function play(node,start,end){
+   sources.add(node);node.onended=()=>sources.delete(node);
+   node.start(start);if(end)node.stop(end);
+  }
+  const [hz,level,period]=({
+   casino:[540,.055,8],orbital:[145,.13,13],grove:[1600,.045,7],
+   abyss:[310,.16,5],volcanic:[115,.24,9],christmas:[830,.05,4]
+  })[world]||[540,.055,8];
+  const wind=ac.createBufferSource(),filter=ac.createBiquadFilter(),swell=ac.createOscillator(),depth=ac.createGain(),bed=ac.createGain();
+  wind.buffer=roomNoise;wind.loop=true;
+  filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.85;
+  swell.frequency.value=1/period;depth.gain.value=hz*.42;
+  swell.connect(depth).connect(filter.frequency);bed.gain.value=level;
+  wind.connect(filter).connect(bed).connect(out);play(wind,now);play(swell,now);
+  // Short envelopes keep distant activity separate from player feedback.
+  function note(delay,duration,start,end,level,noise=false){
+   const t=ac.currentTime+delay,voice=noise?ac.createBufferSource():ac.createOscillator(),gain=ac.createGain();
+   if(noise){voice.buffer=roomNoise;voice.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=start;voice.connect(f).connect(gain)}
+   else{voice.frequency.setValueAtTime(start,t);voice.frequency.exponentialRampToValueAtTime(end,t+duration);voice.connect(gain)}
+   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+duration*.12);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+duration);gain.connect(out);play(voice,t,t+duration+.02);
+  }
+  function activity(){
+   if(room!==soundscape)return;
+   const r=Math.random();
+   switch(world){
+    case 'grove': for(let i=0;i<3;i++)note(i*.17,.14,1700+r*400+i*180,3100-i*280,.012);break;
+    case 'abyss': for(let i=0;i<4;i++)note(i*.14,.15,320+i*65,610+r*240,.017);break;
+    case 'volcanic': note(0,1.8,110,90,.33,true);note(.24,.7,420,300,.06,true);break;
+    case 'orbital': note(0,3.2,105,103,.026);note(.3,2.7,157,158,.012);break;
+    case 'christmas': for(let i=0;i<5;i++)note(Math.random()*.9,.04+r*.065,1200+Math.random()*1900,0,.085,true);
+     if(r>.65){note(1,1.8,1046,1046,.009);note(1.45,1.5,1318,1318,.008)}break;
+    default:{
+     const buffer=BUF[r>.5?'stack1':'shove1'];
+     if(buffer){const src=ac.createBufferSource(),gain=ac.createGain();src.buffer=buffer;gain.gain.value=.095;src.connect(gain).connect(out);play(src,ac.currentTime)}
+    }
+   }
+   room.timer=setTimeout(activity,3400+Math.random()*6200);
+  }
+  room.timer=setTimeout(activity,1800);
+ }catch{stopSoundscape()}
+}
+
 function updateAmbience(){
+ syncSoundscape();
  if(nativeTable){
   const playing=!!(soundUnlocked&&wantsAmbience());
   if(nativeAmbience&&playing!==lastNativeAmbience){
@@ -1978,23 +2053,26 @@ function updateAmbience(){
   tableTrack=new Audio('snd/table-ambience.mp3');tableTrack.loop=true;tableTrack.setAttribute('playsinline','');
   tableTrack.addEventListener('playing',()=>{
    if(!wantsAmbience()){updateAmbience();return}
-   if(!tableTrack.paused)captureTableMedia();
+   if(!tableTrack.paused){captureTableMedia();syncSoundscape()}
   });
   tableTrack.addEventListener('pause',()=>{
    if(!tableTrack.paused)return;
+  stopSoundscape();
    if(wantsAmbience()&&mediaOwned){trackHeld=true;try{navigator.mediaSession.playbackState='paused'}catch{}}
    else releaseTableMedia();
   });
   tableTrack.addEventListener('error',()=>{
-   trackFailed=true;releaseTableMedia();audioCategory('ambient');
+   trackFailed=true;stopSoundscape();releaseTableMedia();audioCategory('ambient');
    if(wantsAmbience())toast('Table ambience could not load. Toggle it off and on to retry.');
   });
  }
  if(!tableTrack.paused)return;
+  stopSoundscape();
  audioCategory('playback');trackStarting=true;
  tableTrack.play().catch(()=>{if(tableTrack.paused){releaseTableMedia();audioCategory('ambient')}}).finally(()=>{trackStarting=false});
 }
 const tableAudioView=new MutationObserver(()=>{updateAmbience();syncNativeTable()});
+tableAudioView.observe(DE,{attributes:true,attributeFilter:['data-world']});
 for(const surface of ['#home','#app','#train'])tableAudioView.observe($(surface),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('visibilitychange',updateAmbience);
 addEventListener('pagehide',()=>{if(tableTrack)tableTrack.pause();releaseTableMedia()});
@@ -2019,6 +2097,7 @@ function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(wi
  const one=name=>fetch(`snd/${name}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{});
  const first=[],rest=[];for(const[base,n]of Object.values(TAKES))for(let i=1;i<=Math.max(n,1);i++)(i===1?first:rest).push(n?base+i:base);
  const idle=window.requestIdleCallback||(f=>setTimeout(f,1500));
+ if(navigator.connection?.saveData){first.forEach(one);return}
  Promise.all(first.map(one)).then(()=>idle(()=>{(async()=>{for(const name of rest)await one(name)})()}))}
 function smp(kind,{g=1,at=0,rate=1,vary=.05}={}){if(!effectBus||!effectsEnabled())return null;const[base,n]=TAKES[kind];let i=n?1+Math.floor(Math.random()*n):0;if(n>1&&i===lastTake[kind])i=i%n+1;lastTake[kind]=i;
  const bf=BUF[n?base+i:base]||BUF[n?base+1:base];if(!bf)return null;const src=ac.createBufferSource(),gn=ac.createGain();src.buffer=bf;src.playbackRate.value=rate*(1+(Math.random()*2-1)*vary);gn.gain.value=g;src.connect(gn).connect(effectBus);src.start(ac.currentTime+at+.005);return{src,gn}}
@@ -2155,7 +2234,9 @@ function stackHTML(v,stake){
   c.forEach((d,k)=>h.push(`<span class="cx c${d<1?'change':d}" style="--k:${k};--x:${X[ci]};--j:${(((k*7+ci*3)%5)-2)*.6}px">${d<1&&k===c.length-1?`<b>${Math.round(d*100)}¢</b>`:''}</span>`))}
  return h.join('')}
 const topDen=v=>[...DEN].reverse().find(d=>d<=v)||1;
-function chipFly(from,to,d,delay=0,dur=T(330)){if(reduced||!from||!to)return;const a=ctr(from),b=ctr(to),g=document.createElement('span');g.className='chip ghost c'+d;ROOT.append(g);
+function chipFly(from,to,d,delay=0,dur=T(330),index=0){if(reduced||!from||!to)return;const a=ctr(from),b=ctr(to),g=document.createElement('span');g.className='chip ghost c'+d;
+ if(from.id==='tray'||to.id==='tray')g.dealerFlight={spot:from.id==='tray'?to:from,paying:from.id==='tray',index};
+ ROOT.append(g);
  const an=g.animate([{transform:`translate(${a[0]-17}px,${a[1]-17}px)`},{transform:`translate(${b[0]-17}px,${b[1]-17}px)`}],{duration:dur,delay,easing:'ease-in-out',fill:'both'});
  an.onfinish=()=>g.remove();setTimeout(()=>g.remove(),dur+delay+500)}
 function wagerTransfer(spot,net,stake){
@@ -2165,8 +2246,8 @@ function wagerTransfer(spot,net,stake){
  if(!quick&&!reduced){
   const from=net>0?$('#tray'):spot,to=net>0?spot:$('#tray');
   let left=Math.abs(net),i=0;
-  if(net>0){const{flight,gap}=payPace();while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,gap*i,flight);left-=den;i++}payBusyUntil=Math.max(payBusyUntil,performance.now()+gap*Math.max(0,i-1)+flight)}
-  else while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,T(i*68));left-=den;i++}
+  if(net>0){const{flight,gap}=payPace();while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,gap*i,flight,i);left-=den;i++}payBusyUntil=Math.max(payBusyUntil,performance.now()+gap*Math.max(0,i-1)+flight)}
+  else while(left>=1&&i<4){const den=topDen(left);chipFly(from,to,den,T(i*68),T(330),i);left-=den;i++}
  }
  setTimeout(()=>badge.remove(),quick?500:net>0&&!reduced?T(1900):1150)
 }
@@ -2259,7 +2340,7 @@ async function dealDealer(down){const c=await takeCard(down);dealer.cards.push(c
 async function revealHole(){if(!dealer.hidden)return;
  if(NET.client&&dealer.cards[1]?.unknown)setHole((await netNext('hole')).c);
  else if(NET.host&&!holeOut){holeOut=true;bcast({t:'hole',rn:NET.rn,c:encC([dealer.cards[1]])})}
- dealer.hidden=false;dealer.hole.classList.remove('down');if(!reduced)cardMotion(dealer.hole.querySelector('.in'),'reveal',[{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:T(280),easing:'ease-out'});dealer.hole.setAttribute('aria-label',dealer.cards[1].r+' of '+SN[dealer.cards[1].s]);rc+=hilo(dealer.cards[1]);if(cv(dealer.cards[1])===10)tensSeen++;snd('flip');trays();await sleep(T(480));updDealer()}
+ dealer.hidden=false;dealer.hole.classList.remove('down');if(!reduced)cardMotion(dealer.hole.querySelector('.in'),'reveal',[{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:T(DE.classList.contains('scene3d')?390:280),easing:DE.classList.contains('scene3d')?'ease-in-out':'ease-out'});dealer.hole.setAttribute('aria-label',dealer.cards[1].r+' of '+SN[dealer.cards[1].s]);rc+=hilo(dealer.cards[1]);if(cv(dealer.cards[1])===10)tensSeen++;snd('flip');trays();await sleep(T(480));updDealer()}
 async function clearTable(){const cs=$$('#table .card');if(cs.length){const t=sceneOrigin('discard',$('#discard .box'));snd('collect');
   cs.forEach((el,i)=>{const b=ctr(el),r=(el.classList.contains('side')?90:0)+(+el.dataset.r||0);
    if(reduced){cardMotion(el,'collect',[{opacity:1},{opacity:0}],{duration:T(260),fill:'forwards'});return}
@@ -4211,7 +4292,7 @@ $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGla
 function syncSoundSettings(){
  $('#oAmbience').disabled=!P.set.sound;
  $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
- if(nativeTable)$('#ambienceNote').textContent='Quiet cards and chips from nearby tables. The Dynamic Island follows your hand even with sound off.';
+ if(nativeTable)$('#ambienceNote').textContent='World sounds and quiet cards and chips from nearby tables. The Dynamic Island follows your hand even with sound off.';
 }
 $('#oSound').onchange=e=>{
  P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
@@ -4546,6 +4627,7 @@ function sceneSync(){
  window.QC21Scene.update(state);
 }
 function sceneApply(){
+ syncSoundscape();
  const on=P.set.tableView!=='classic',host=$('#tableScene');
  P.set.tableView=on?'cinematic':'classic';DE.classList.toggle('cinematic',on);
  makerModeUI();
