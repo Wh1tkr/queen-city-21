@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T05:34Z UTC
-**Current public release:** POLISH-001 83ea430bf485 (3016f6c)
-**Active feature:** POLISH-001 dealer chip initialization 
-**Owner:** ChatGPT on main after 45c5abe. Publishing d5c9bccdfa53 from 4c9bfaf after WebKit payout acceptance. Verify Pages next. Accounts remain last.
+**Status snapshot:** 2026-12-17T15:55Z
+**Current public release:** Publishing STABILITY-001 b33d8215d99a from merge 8079645.
+**Active feature:** STABILITY-001
+**Owner:** ChatGPT on gh-pages. Verify live files next.
 
 ## TABLE-001 — six world-specific tables (published)
 

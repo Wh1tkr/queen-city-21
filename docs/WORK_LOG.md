@@ -1232,3 +1232,7 @@ Pages 49979625293 succeeded. Public root, index.html and table-scene.js matched 
 ## 2026-12-17T05:34Z — POLISH-001 final publication
 
 4c9bfaf on main passed real WebKit dealer chip flight, balance, peek, reveal and reduced-motion tests (job 154064453116), WebKit core and saves. Prior panorama, rotated camera, shared coach and simulator launch checks still fail. Publishing d5c9bccdfa53 over 3016f6c. Confirm public bytes next.
+
+## 2026-12-17T15:55Z — STABILITY-001 publication
+
+Publishing a7b6e5a via PR #50 merge 8079645, build b33d8215d99a. Four workflows passed after retries. Live verification pending.
