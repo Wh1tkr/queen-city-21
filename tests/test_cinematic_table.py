@@ -129,6 +129,32 @@ class CinematicTableTests(unittest.TestCase):
         return page.evaluate("""() => [...document.querySelectorAll('#dhand .card')]
             .map(el => QC21Scene.anchor(el)?.world || null)""")
 
+    def test_dealer_chip_flight_uses_tray_and_felt(self):
+        page = self.open(width=390, height=844, no_webgl=False, motion="no-preference",
+                         profile={"set": {"sound": False, "coach": False, "speed": .7, "keep": False}})
+        self.stage_hand(page, ["TS", "9D", "KH", "9C"])
+        self.require_scene(page)
+        page.locator("#bDeal").click()
+        page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
+        page.evaluate("""() => {
+            window.payoutFrames = [];
+            function sample() {
+                const chip = [...document.querySelectorAll('.chip.ghost')].find(el => el.dealerFlight?.paying);
+                const p = chip && QC21Scene.anchor(chip);
+                if (p) payoutFrames.push(p.world);
+                if (__bj.phase !== 'betting') requestAnimationFrame(sample);
+            }
+            sample();
+        }""")
+        page.locator('#acts [data-a="stand"]').click()
+        page.wait_for_function("__bj.phase === 'betting' && !__bj.busy", timeout=60000)
+        frames = page.evaluate("payoutFrames")
+        self.assertTrue(any(z < -2 for x, y, z in frames), frames)
+        self.assertTrue(any(z > 0 for x, y, z in frames), frames)
+        self.assertTrue(all(y > 0 for x, y, z in frames), frames)
+        self.assertEqual(page.evaluate("__bj.P.bank"), 1025)
+        self.assertEqual(page.locator(".chip.ghost").count(), 0)
+
     def test_dealer_peek_reveals_in_place_and_never_redeals_the_hole_card(self):
         page = self.open(no_webgl=False, motion="no-preference", profile={
             "set": {"sound": False, "coach": False, "speed": 0.7, "keep": True}

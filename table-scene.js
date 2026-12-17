@@ -408,7 +408,7 @@
     field.addEventListener('scroll',requestPaint);
   }
   function dropModel(el,m){
-    m.root.removeFromParent();if(m.coin)shadowDirty=true;
+    m.root.removeFromParent();if(m.coin&&m.coin.castShadow)shadowDirty=true;
     for(const item of [m.face?.material.map,m.face?.material,m.shadow?.material])if(item){item.dispose();resources.delete(item)}
     (el.querySelector('.in')||el).style.removeProperty('opacity');models.delete(el);
   }
@@ -422,7 +422,9 @@
       m.back=mesh(cardShape,backMat,leaf);m.back.rotation.y=Math.PI;m.back.position.z=-.004;
       m.shadow=mesh(shadowGeo,keep(soft.clone()),root);m.shadow.position.set(.035,-.05,-.003);
     }else{
-      m.coin=mesh(coinShape,chipMats[k],root);m.coin.castShadow=m.coin.receiveShadow=true;shadowDirty=true;
+      m.coin=mesh(coinShape,chipMats[k],root);m.coin.receiveShadow=true;
+      m.coin.castShadow=!el.classList.contains('ghost');
+      if(m.coin.castShadow)shadowDirty=true;
     }
     return m;
   }
@@ -796,7 +798,16 @@
       if(anim.playState==='running'||anim.pending)moving=true;
       return anim.effect.getComputedTiming().progress??0;
     };
-    for(const el of document.querySelectorAll('#table .card,#table .chips .cx:not(.cchange),#root>.chip.ghost')){
+    // Keep each profit chip out of the resting pile until its flight lands.
+    const pieces=document.querySelectorAll('#table .card,#table .chips .cx:not(.cchange),#root>.chip.ghost');
+    const incoming=new Map();
+    for(const el of pieces){
+      const flight=el.dealerFlight;
+      if(flight?.paying&&spots.has(flight.spot)){
+        incoming.set(flight.spot,Math.min(incoming.get(flight.spot)??Infinity,flight.index));
+      }
+    }
+    for(const el of pieces){
       const isCard=el.classList.contains('card'),ghost=el.classList.contains('ghost');
       const k=DEN.findIndex(d=>el.classList.contains('c'+d));
       const hand=layout.get(el.parentElement),bet=spots.get(el.closest('.spot,.sb'));
@@ -818,22 +829,27 @@
         const check=peek===null?0:Math.sin(peek*Math.PI),i=+el.style.getPropertyValue('--i');
         const side=el.classList.contains('side');
         const angle=((+el.dataset.r||0)+(side?90:0))*Math.PI/180;
-        m.root.rotation.set(-Math.PI/2,0,-angle+.4*arc,'XYZ');
+        // Lift the leading edge, then let the stock slide flat for the last part of the deal.
+        const sweeping=collect!==null;
+        const lift=sweeping?arc:arc*(1-t);
+        m.root.rotation.set(-Math.PI/2,0,-angle+(sweeping?-.18:.24)*arc,'XYZ');
         const turn=flip!==null?1-flip:down?1:0;
         m.leaf.rotation.y=Math.PI*turn;
-        m.leaf.rotation.x=.24*arc+.08*check;
+        m.leaf.rotation.x=.12*lift+.10*check;
         // Preserve the stock's clearance continuously while it turns over.
         // A peek only tips the existing face-down card in its own place.
-        m.leaf.position.z=.53*Math.sin(turn*Math.PI)+.018*turn+.12*check;
-        m.leaf.position.x=.4*Math.sin(turn*Math.PI);
+        m.leaf.position.z=.54*Math.sin(turn*Math.PI)+.018*turn+.14*check;
+        m.leaf.position.x=.48*Math.sin(turn*Math.PI);
         const {center,z,count,size,step,extra,dealer}=hand;
         const x=center+size*((i-(count-1)/2)*step+(side?.5:-.5)*extra);
         if(placeCard(m,new THREE.Vector3(x,.067+(dealer?0:i*.031),z),size,split,reduced,now))moving=true;
         let scale=m.restScale;
         if(t!==null){
           const target=(collect!==null?discardTop:shoeLip).getWorldPosition(new THREE.Vector3());
-          const u=collect!==null?t:1-t;
-          m.root.position.lerp(target,u);m.root.position.y+=arc*.91+.04*u;
+          const u=sweeping?t*t*(3-2*t):1-t;
+          m.root.position.lerp(target,u);
+          m.root.position.x+=(sweeping?-.34:.26)*arc;
+          m.root.position.y+=(sweeping?.32+.035*i:.46)*lift+.04*u;
           scale+=(.76-scale)*u;
         }
         m.root.scale.setScalar(scale);
@@ -842,8 +858,24 @@
         m.shadow.position.x=.035+m.leaf.position.x;
         m.shadow.scale.x=Math.max(.08,Math.abs(Math.cos(turn*Math.PI)));
         m.shadow.material.opacity=.63*(1-.78*Math.sin(turn*Math.PI)-.25*check);
+      }else if(ghost&&el.dealerFlight&&spots.has(el.dealerFlight.spot)){
+        // The DOM flight owns timing. Use the matching tray column and live
+        // felt position so camera movements cannot detach the chip.
+        const {spot,paying,index}=el.dealerFlight;
+        const dest=spots.get(spot),roll=rolls[k];
+        const at=t??1,u=paying?at:1-at;
+        m.root.visible=t!==null&&at>0&&at<1;
+        if(!m.root.visible){el.style.opacity='0';continue;}
+        const top=Math.ceil(roll.count/3);
+        const tray=roll.parent.localToWorld(new THREE.Vector3((k-2.5)*.65,.39+.592*CHIP_STEP*top,.335));
+        const size=dest.diameter;
+        m.root.position.set(dest.x+(paying&&spot.classList.contains('paid')?.44:0)*size,.063+size*(CHIP_THICKNESS/2+index*CHIP_STEP),dest.z);
+        m.root.position.lerp(tray,1-u);
+        m.root.position.y+=arc*(.58+.055*index);
+        m.root.position.x+=arc*(paying?.22:-.22);
+        m.root.rotation.set(.13*arc,Math.PI/2+u*.68+index*.17,-.08*arc);
+        m.root.scale.setScalar(.47+(size-.47)*u);
       }else if(ghost){
-        shadowDirty=true;
         // The flight follows projected controls. Unproject at the
         // camera's focal distance so the first frame originates at the tap.
         const r=el.getBoundingClientRect(),b=host.getBoundingClientRect();
@@ -856,6 +888,9 @@
       }else{
         const pile=el.parentElement,k=Number(el.style.getPropertyValue('--k'))||0;
         const dx=(Number(el.style.getPropertyValue('--x'))||0)+(pile.closest('.paid')?(pile.classList.contains('p')?.44:-.44):0);
+        const pending=pile.classList.contains('p')?incoming.get(pile.parentElement):undefined;
+        const show=pending===undefined||k<pending;
+        if(m.root.visible!==show){m.root.visible=show;shadowDirty=true;}
         progress(pile);
         const placement=[bet.x,bet.z,bet.diameter,dx,k].join('/');
         if(placement!==m.chipPlacement){m.chipPlacement=placement;shadowDirty=true;}
@@ -1075,7 +1110,7 @@
   }
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
-  let globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,panorama;
+  let festiveLights,globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,panorama;
   // A single dye layer below the logo and wager planes. Units match the
   // physical table, including the half-unit offset of the oval's centre.
   let dye,railInlays;
@@ -2016,7 +2051,7 @@
     }
     const treeX=7.7,treeZ=-11.4;
     part('column','#543b29',treeX,-1.75,treeZ,.2,7.5,.2,'wood');
-    const lights=new THREE.Group();lights.name='festive';scenery.add(lights);
+    const lights=festiveLights=new THREE.Group();lights.name='festive';scenery.add(lights);
     const bulbs=furnishing(lights),halos=[];
     for(let i=0;i<12;i++){
       const y=-4.69+i*.6,r=2.5*(1-i/13.5),branches=18-Math.floor(i*.65);
@@ -2469,7 +2504,7 @@
     scenery.add(new THREE.Points(geo,keep(new THREE.PointsMaterial({size:reef?.031:.038,color:reef?'#9dbdc0':'#b1ad73',transparent:true,opacity:.39,depthWrite:false}))));
   }
   function buildWorld(index){
-    worldIndex=index;
+    festiveLights=null;worldIndex=index;
     scene.environment=environment;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;
     cabinet.visible=index!==0;
     if(scenery){
@@ -2526,7 +2561,7 @@
   function presentWorld(){
     globe.position.copy(camera.position);
     roomCut.normal.set(-camera.position.x,0,-camera.position.z).normalize();
-    const lights=scenery.getObjectByName('festive');
+    const lights=festiveLights;
     if(lights)lights.visible=state.xmas!==false;
   }
   function paint() {
@@ -2687,9 +2722,13 @@
       stamp.needsUpdate=true;stamp.userData.titleKey=titleKey;
     }
     const full=Math.max(1,Number(state.shoeTotal)||416);
-    if(Number.isFinite(state.shoeRemaining)){const f=Math.max(0,Math.min(1,state.shoeRemaining/full));shoePile.scale.y=Math.max(.002,.755*f);shoePile.position.y=.32+.185*f;shoeLip.rotation.x=-Math.PI/2+Math.asin(.405*f);shoeLip.position.set(0,.39+.33*f,.32);shoePile.visible=shoeLip.visible=f>0;shadowDirty=true;}
-    if(Number.isFinite(state.discarded)){const f=Math.max(0,Math.min(1,state.discarded/full));discardPile.scale.y=Math.max(.003,f);discardPile.position.y=.287+.31*f;discardTop.position.y=.292+.62*f;discardPile.visible=discardTop.visible=f>0;shadowDirty=true;}
-    if(state.chipCounts){DEN.forEach((d,i)=>{const raw=Array.isArray(state.chipCounts)?state.chipCounts[i+2]:state.chipCounts[d];if(!Number.isFinite(raw))return;const total=Math.max(0,Math.min(40,Math.floor(raw))),loose=looseStacks.find(s=>s.index===i),reserve=loose?Math.min(loose.max,Math.floor(total/4)):0;if(loose)loose.mesh.count=reserve;rolls[i].count=total-reserve;});shadowDirty=true;}
+    if(Number.isFinite(state.shoeRemaining)&&shoePile.userData.fill!==state.shoeRemaining/full){shoePile.userData.fill=state.shoeRemaining/full;const f=Math.max(0,Math.min(1,state.shoeRemaining/full));shoePile.scale.y=Math.max(.002,.755*f);shoePile.position.y=.32+.185*f;shoeLip.rotation.x=-Math.PI/2+Math.asin(.405*f);shoeLip.position.set(0,.39+.33*f,.32);shoePile.visible=shoeLip.visible=f>0;shadowDirty=true;}
+    if(Number.isFinite(state.discarded)&&discardPile.userData.fill!==state.discarded/full){discardPile.userData.fill=state.discarded/full;const f=Math.max(0,Math.min(1,state.discarded/full));discardPile.scale.y=Math.max(.003,f);discardPile.position.y=.287+.31*f;discardTop.position.y=.292+.62*f;discardPile.visible=discardTop.visible=f>0;shadowDirty=true;}
+    if(state.chipCounts){DEN.forEach((d,i)=>{const raw=Array.isArray(state.chipCounts)?state.chipCounts[i+2]:state.chipCounts[d];if(!Number.isFinite(raw))return;const total=Math.max(0,Math.min(40,Math.floor(raw))),loose=looseStacks.find(s=>s.index===i),reserve=loose?Math.min(loose.max,Math.floor(total/4)):0;if(rolls[i].count!==total-reserve||loose&&loose.mesh.count!==reserve){
+        if(loose)loose.mesh.count=reserve;
+        rolls[i].count=total-reserve;shadowDirty=true;
+      }
+    });}
     requestPaint();
   }
   function fail() {
@@ -2754,7 +2793,7 @@
     return mountPromise;
   }
   function destroy(){
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;scenery=null;worldResources=null;releasePanorama();
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
