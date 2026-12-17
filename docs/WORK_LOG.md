@@ -1244,3 +1244,7 @@ ChatGPT claimed codex/stability-001 from 5fbc1b1. Reproduce camera, panorama, ch
 ## 2026-12-17T13:47Z — STABILITY-001 candidate
 
 On codex/stability-001 after claim a50071e70995338ea9c8818be91a304fa269e6e7, added shared coach notice and tested editable wagers against guest bank and host funds. Inspect actual panorama draw before occlusion, use full pitch gesture, and allow slow software WebGL two frames with stage diagnostics. Candidate 7fdf739b5fb5. 58 Node tests passed. Local browser executables missing, run PR CI. Unpublished.
+
+## 2026-12-17T13:50Z — STABILITY-001 follow-up
+
+PR #50, codex/stability-001 after eff0998. Keep the editable guest wager visible when cancelling Ready, including the first host broadcast. Apply final preview release coordinates when moves are coalesced. Retain the short pitch check and add a reverse drag. 61 Node checks passed including cancellation, old connections, duplicated messages and rotated preview releases. Browser CI pending for b90f71426f54. No merge or deployment.

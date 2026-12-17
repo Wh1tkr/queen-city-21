@@ -832,14 +832,14 @@ class CinematicTableTests(unittest.TestCase):
                 initial = pose()
                 preview_drag((.50, .50), (.68, .50))
                 horizontal = pose()
-                # Exercise a full pitch gesture. Lens auto-fit can hold the
-                # shoe near the same projected position on a short drag.
-                preview_drag((.50, .25), (.50, .75))
+                preview_drag((.50, .50), (.50, .65))
                 vertical = pose()
-                for previous, current in ((initial, horizontal), (horizontal, vertical)):
+                preview_drag((.50, .75), (.50, .25))
+                reverse = pose()
+                for previous, current in ((initial, horizontal), (horizontal, vertical), (vertical, reverse)):
                     self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous, current)
                                            for k in ('x', 'y')), 1)
-                preview_poses.append((initial, horizontal, vertical))
+                preview_poses.append((initial, horizontal, vertical, reverse))
                 self.assertEqual(self.game_state(page), before)
                 page.locator('#studioDone').click()
                 self.require_scene(page)

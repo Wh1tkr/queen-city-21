@@ -2632,10 +2632,13 @@
       previewDrag={id:e.pointerId,x,y,yaw:previewYaw,pitch:previewPitch};
       host.setPointerCapture(e.pointerId);
     }else if(previewDrag?.id===e.pointerId){
-      if(e.type!=='pointermove'){previewDrag=null;return}
+      // A release may arrive beyond the last delivered move, especially on
+      // a busy frame. Only a real release supplies a final position.
+      if(e.type!=='pointermove'&&e.type!=='pointerup'){previewDrag=null;return}
       const [x,y]=localPoint(e.clientX,e.clientY);
       previewYaw=previewDrag.yaw+(previewDrag.x-x)*Math.PI/width;
       previewPitch=Math.max(.35,Math.min(1.15,previewDrag.pitch+(y-previewDrag.y)/height));
+      if(e.type==='pointerup')previewDrag=null;
       previewCamera();
     }
   }
