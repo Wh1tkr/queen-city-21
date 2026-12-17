@@ -53,7 +53,7 @@ test('fast play drops superseded calls and mute cancels pending speech',async()=
   const node=()=>({connect(){return this},disconnect(){},gain:{setTargetAtTime(){}},playbackRate:{},
     start(when,offset){starts.push(Math.round(offset*1000))},stop(){}});
   const {say,stop,cues}=vm.runInNewContext(
-    section('const dealerCues=', 'function callTotal(')+
+    section('const dealerPacks=', 'function callTotal(')+
     ';dealerAudio={};({say:dealerCall,stop:quietDealer,cues:dealerCues})',
     {effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
      ac:{currentTime:0,createBufferSource:node,createGain:node},P:{set:{dealerVoice:true,speed:1}},
@@ -91,4 +91,24 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
   other.result('win',19);
   other.result('win',19);
   assert.deepEqual(other.calls,['break5','loss','win2','nice2']);
+});
+
+test('switching dealers while the first recording loads cannot replace the new voice',async()=>{
+ const pending=[],P={set:{sound:false,dealerName:'unknown'}},select={};
+ const code=section('const dealerPacks=', 'function canCall(')+
+   section("$('#oDealerName').onchange=", "$('#bDealerTest').onclick=")+
+   ';({load:loadDealer,active:selectedDealer,audio:()=>dealerAudio,points:()=>dealerCues})';
+ const voice=vm.runInNewContext(code,{P,$:()=>select,save:()=>{},
+  fetch:url=>new Promise(resolve=>pending.push(()=>resolve({ok:true,arrayBuffer:()=>url}))),
+  window:{OfflineAudioContext:class{decodeAudioData(data,ok){ok(data)}}}});
+ assert.equal(voice.active(),'holly');
+ const old=voice.load(),oldPoints=voice.points();
+ select.onchange({target:{value:'michael'}});
+ const fresh=voice.load();
+ assert.notEqual(oldPoints,voice.points());
+ pending[1]();
+ assert.equal(await fresh,'snd/michael-v1.mp3');
+ pending[0]();
+ assert.equal(await old,null);
+ assert.equal(voice.audio(),'snd/michael-v1.mp3');
 });

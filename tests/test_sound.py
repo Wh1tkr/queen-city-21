@@ -96,7 +96,7 @@ class SoundTests(unittest.TestCase):
 
     def test_recordings_decode_and_cues_have_headroom(self):
         page = self.open_table()
-        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1", "dealer-v2"}}
+        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1", "dealer-v2", "michael-v1"}}
         self.assertEqual(len(files), 36)
         page.wait_for_function("Object.keys(__bj.BUF).length >= 36")
         decoded = page.evaluate("""() => Object.keys(__bj.BUF).filter(key =>
@@ -121,6 +121,16 @@ class SoundTests(unittest.TestCase):
             self.assertLess(peak, .99, name)
         page.locator("#bMenu").click()
         page.locator('[data-open="m-set"]').click()
+        choice = page.locator('#oDealerName')
+        self.assertEqual(choice.input_value(), 'holly')
+        choice.select_option('michael')
+        page.wait_for_function("dealerProbe.ready() && dealerProbe.talking()")
+        second = page.evaluate('dealerProbe.peaks()')
+        self.assertEqual(second.keys(), peaks.keys())
+        self.assertNotEqual(second, peaks)
+        for name, peak in second.items():
+            self.assertGreater(peak, .01, name)
+            self.assertLess(peak, .99, name)
         page.locator('#bDealerTest').click()
         page.wait_for_function("dealerProbe.talking()")
         page.locator('#oDealerVoice').uncheck()
@@ -131,3 +141,7 @@ class SoundTests(unittest.TestCase):
         page.locator('#oSound').uncheck()
         self.assertFalse(page.evaluate('dealerProbe.talking()'))
         self.assertTrue(page.locator('#bDealerTest').is_disabled())
+
+        page.reload()
+        wait_for_game(page)
+        self.assertEqual(page.evaluate('__bj.P.set.dealerName'), 'michael')
