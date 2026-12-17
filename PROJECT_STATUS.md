@@ -1,9 +1,8 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T15:55Z
-**Current public release:** Publishing STABILITY-001 b33d8215d99a from merge 8079645.
-**Active feature:** STABILITY-001
-**Owner:** ChatGPT on gh-pages. Verify live files next.
+**Status snapshot:** 2026-12-17T18:26Z
+**Current public release:** STABILITY-002 build 0db42d380c2b, PR #51, main b4c0ded, gh-pages 099720e. Pages 50125774054 succeeded and both public entry points verified.
+**Next:** See main for follow-up. Physical iPhone pending. Accounts last.
 
 ## TABLE-001 — six world-specific tables (published)
 

@@ -1240,3 +1240,7 @@ Publishing a7b6e5a via PR #50 merge 8079645, build b33d8215d99a. Four workflows 
 ## 2026-12-17T18:25Z — STABILITY-002 publication
 
 Publishing build 0db42d380c2b from PR #51, c467376 merged b4c0ded. Runtime e81b6d5. Shared phone timing, wager and receipt checks passed. All 16 active 2D checks and iPhone simulator passed. Combined identical runtime coverage across b64e09c and c467376 includes all 23 chip jobs. Coach zero-turn and two chip timeouts in reruns under review. Physical iPhone untested. Check Pages and public bytes next.
+
+## 2026-12-17T18:26Z — STABILITY-002 live
+
+Pages 50125774054 passed for 099720e. Both public entry points matched build 0db42d380c2b at 18:26:10Z. Refreshing the release status only. See main for test follow-up.
