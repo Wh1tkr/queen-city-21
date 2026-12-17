@@ -96,7 +96,7 @@ class SoundTests(unittest.TestCase):
 
     def test_recordings_decode_and_cues_have_headroom(self):
         page = self.open_table()
-        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1"}}
+        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1", "dealer-v2"}}
         self.assertEqual(len(files), 36)
         page.wait_for_function("Object.keys(__bj.BUF).length >= 36")
         decoded = page.evaluate("""() => Object.keys(__bj.BUF).filter(key =>
@@ -115,7 +115,7 @@ class SoundTests(unittest.TestCase):
         page.locator("#hPlay").click()
         page.wait_for_function("window.dealerProbe?.ready()")
         peaks = page.evaluate("dealerProbe.peaks()")
-        self.assertGreaterEqual(len(peaks), 68)
+        self.assertGreaterEqual(len(peaks), 90)
         for name, peak in peaks.items():
             self.assertGreater(peak, .01, name)
             self.assertLess(peak, .99, name)
