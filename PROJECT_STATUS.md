@@ -1,9 +1,13 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T05:11Z UTC
-**Current public release:** POLISH-001 83ea430bf485 (3016f6c)
-**Active feature:** POLISH-001 dealer chip initialization 
-**Owner:** ChatGPT on main after 45c5abe. Next verify and publish d5c9bccdfa53. Accounts remain last.
+**Status snapshot:** 2026-12-17T05:35Z UTC
+**Current public release:** POLISH-001 build d5c9bccdfa53, gh-pages d4cc31a (verified)
+**Active feature:** None
+**Current owner:** Unclaimed
+
+## POLISH-001 — dealer, mobile rendering and atmosphere (published)
+
+PR 49 merged cf64e1b, follow-ups 45c5abe and 4c9bfaf. Pages run 49984714069 passed. Live root, page and renderer matched at 05:35:01Z. WebKit verified dealer payout motion and balance. Follow up on previous panorama, rotated camera, shared coach, hidden badge and simulator OCR failures. Physical iPhone performance and listening checks pending. Accounts last.
 
 ## TABLE-001 — six world-specific tables (published)
 

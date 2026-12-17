@@ -1228,3 +1228,11 @@ Publishing index.html and table-scene.js from 9855cc6 (merged cf64e1b) with stat
 ## 2026-12-17T05:11Z — POLISH-001 initial deployment receipt and first-frame correction
 
 Pages 49979625293 succeeded. Public root, index.html and table-scene.js matched build 83ea430bf485 at 04:57:49Z. Chrome showed the live Grand Casino preview. All 44 core WebKit checks and both save jobs passed. Chip rerun 21/23, remaining hidden badge failures (phone obsidian and desktop gilded). Shared coach and Ready checks failed as before. WebKit job 154057081477 sampled the full payout path but detected a zero-position anchor before the first visible frame. Compute the positions even at hidden endpoints and extend all 48 trajectories to check both endpoints. 58 Node tests passed. No changes to the game clock or payout accounting. Publish follow-up d5c9bccdfa53 after verification.
+
+## 2026-12-17T05:34Z — POLISH-001 final publication
+
+4c9bfaf on main passed real WebKit dealer chip flight, balance, peek, reveal and reduced-motion tests (job 154064453116), WebKit core and saves. Prior panorama, rotated camera, shared coach and simulator launch checks still fail. Publishing d5c9bccdfa53 over 3016f6c. Confirm public bytes next.
+
+## 2026-12-17T05:35Z — POLISH-001 deployment receipt
+
+Pages 49984714069 succeeded (d4cc31a). Live public root and index.html SHA-256 3a4d4f739426549b… and renderer b95124cda948f353… matched the candidate byte-for-byte at 05:35:01Z. 58 local tests passed including flight endpoints. No measured on-device speed claim. Released ownership on main.
