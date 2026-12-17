@@ -69,7 +69,7 @@ class ChipCheck:
         self.output = args.output.resolve()
         self.output.mkdir(parents=True, exist_ok=True)
         self.profile = PROFILES[args.profile]
-        self.cdp_captures = False
+        self.cdp_captures = args.view == "cinematic" and args.browser == "chromium"
         self.started = time.monotonic()
         self.report = {
             "label": args.label, "view": args.view, "profile": args.profile,
@@ -139,7 +139,9 @@ class ChipCheck:
         physical = target.evaluate("""el => document.documentElement.classList.contains('scene3d') &&
             el.matches('#rack .chip, #seats .spot, #seats .sb')""")
         if physical:
-            self.page.evaluate("QC21Scene.redraw()")
+            # The live renderer observes wager mutations. Picking uses its current
+            # geometry after the two animation frames below. Do not enqueue an
+            # extra full scene render for every touch on a software GPU.
             self.page.wait_for_function("QC21Scene.ready && document.querySelector('#tableScene').dataset.scene==='ready'", timeout=45000)
         else:
             target.wait_for(state="visible", timeout=30000)
@@ -281,7 +283,7 @@ class ChipCheck:
                 self.save()
         cdp = self.page.context.new_cdp_session(self.page)
         try:
-            data = cdp.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False, "fromSurface": True})
+            data = cdp.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False, "fromSurface": True, "optimizeForSpeed": True})
             png = base64.b64decode(data["data"])
             path.write_bytes(png)
             return png, "Unmodified visible viewport with actual table and UI (Chromium CDP)"
