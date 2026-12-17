@@ -1567,7 +1567,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · b33d8215d99a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 0db42d380c2b';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2141,7 +2141,15 @@ function placeToast(e){e.style.top='';e.style.left='';e.style.maxWidth='';try{
  const point=ctr(mid);e.style.left=point[0].toFixed(1)+'px';e.style.top=point[1].toFixed(1)+'px';
  if(changed&&e.classList.contains('show'))requestAnimationFrame(layout);
  }catch(x){}}
-function toast(t,kind=''){const e=$('#toast');e.dataset.kind=kind;e.textContent=t;e.classList.add('show');placeToast(e);clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('show');if(!DE.classList.contains('cinematic'))layout()},kind==='coach'?6500:3400)}
+function expireToast(e,ms){
+ clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('show');if(!DE.classList.contains('cinematic'))layout()},ms)
+}
+function toast(t,kind=''){const e=$('#toast');e.dataset.kind=kind;e.textContent=t;e.classList.add('show');placeToast(e);
+ // The opening deal may take longer than the badge itself on a busy device.
+ // Give the player a full reading interval once the deal is over.
+ clearTimeout(toast.t);toast.awaitDeal=kind==='badge'&&phase==='dealing';
+ if(!toast.awaitDeal)expireToast(e,kind==='coach'?6500:3400)
+}
 /* Inventory is counted in cents. The first two pockets hold loose change and half dollars. */
 const chipValues=[1,50,...DEN.map(d=>d*100)];
 const openingFloat=()=>[100,40,32,33,29,31,17,14];
@@ -3156,7 +3164,7 @@ const BADGES=[
 let badgesOn=false;
 function checkBadges(quiet){if(!badgesOn)return;const B=P.train.badges||(P.train.badges={}),fresh=[];
  for(const[id,,name,,test]of BADGES){if(B[id])continue;let ok=false;try{ok=test()}catch(e){}if(ok){B[id]=Date.now();fresh.push(name)}}
- if(fresh.length&&!quiet){toast(fresh.length>1?`Badges earned: ${andJoin(fresh)}`:`Badge earned: ${fresh[0]}`);snd('pay')}}
+ if(fresh.length&&!quiet){toast(fresh.length>1?`Badges earned: ${andJoin(fresh)}`:`Badge earned: ${fresh[0]}`,'badge');snd('pay')}}
 function badgesHTML(){const B=P.train.badges||{},n=BADGES.filter(b=>B[b[0]]).length;
  return`<h3>Badges · ${n} of ${BADGES.length}</h3><div class="badges">${BADGES.map(([id,g,name,how])=>`<div class="bdg${B[id]?' on':''}"><i aria-hidden="true"${[...g].length>2?' class="sm"':''}>${g}</i><b>${name}</b><small>${B[id]?'Earned '+new Date(B[id]).toLocaleDateString():how}</small></div>`).join('')}</div>`}
 /* ---------- completed shoe and estimated decision costs ---------- */
@@ -3306,6 +3314,7 @@ $('#tableGlance').onclick=()=>{openM('m-glance');renderTableGlance()};
 $('#glanceSettings').onclick=()=>{$('#m-glance').classList.remove('open');openM('m-set')};
 $('#glanceJournal').onclick=()=>{$('#m-glance').classList.remove('open');openJournal()};
 function ui(wait){
+ if(toast.awaitDeal&&phase!=='dealing'){toast.awaitDeal=false;expireToast($('#toast'),3400)}
  /* no strategy chart or drills in the middle of a hand: a hand that starts (a shared table deals on its own) closes the Training room */
  if(phase!=='betting'&&!$('#train').hidden)closeTrain();
  if($('#m-menu').classList.contains('open'))menuUI();
@@ -3908,7 +3917,7 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
   const used=new Set(PLS.concat(NET.pend).map(p=>p.color)),p=newPl({seen:Date.now(),own:!!d.own,cid,id,name:cleanName(d.name)||'Guest',kind:'net',seat,conn:c,bank:d.own?ownBank(d.bank):was?Math.max(0,Math.round(was.bank*100)/100):NET.stake,color:COLORS.find(x=>!used.has(x))||'#555'});
   p.funds=p.bank;NET.conns.set(id,c);const mid=!(phase==='betting'&&!busy);if(mid)NET.pend.push(p);else seatNet(p);
   c.send({t:'welcome',pv:PROTO,buyAck:1,sit:1,unready:1,progress:shoeProgress(),float:dealerFloat,you:id,seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,bank:p.own?undefined:p.bank,players:roster()});bcastSeats();toast(`${p.name} sat down at your table.`);renderPlay();break}
- case'bets':if(pl&&!pl.gone&&phase==='betting'&&!NET.ready.has(id)&&!NET.pend.includes(pl)){const b=sanBets(d.bets);if(sum(b)>fundsOf(pl)){nope(c,'Those bets are more than your chips at this table.');break}
+ case'bets':if(pl&&!pl.gone&&!pl.sitOut&&phase==='betting'&&!NET.ready.has(id)&&!NET.pend.includes(pl)){const b=sanBets(d.bets);if(sum(b)>fundsOf(pl)){nope(c,'Those bets are more than your chips at this table.');break}
   pl.bets=b;pl.betStack=validBag(d.stake)&&chipValue(d.stake)===pl.bets.main*100?d.stake:null;pl.bank=cash(fundsOf(pl)-sum(b));oppTag(pl);showOppBet(pl);bcast({t:'bets',id,bets:pl.bets,stake:pl.betStack,bank:pl.bank},id)}break;
  case'ready':{if(!pl||pl.gone)return;const rid=typeof d.rid==='string'?d.rid.slice(0,12):'';if(rid&&rid===pl.usedReady)return;const b=sanBets(d.bets);if(b.main<TB.min||b.main>TB.max){try{c.send({t:'nope',why:`Bets at this table are ${fm(TB.min)} to ${fm(TB.max)}. Fix your bet and tap Ready again.`})}catch(e){}return}
   /* a guest can tap Ready before the dealer has finished the last hand; their chips are counted again when it ends (endRound) */
@@ -4111,7 +4120,8 @@ function sitOut(out){if(!NET.on||(NET.client&&!NET.sitOk)||NET.sitOut===out)retu
  /* a Ready (even one left over from a hand that was dealt without this phone) is taken back, and so is any bet */
  if(out){NET.readyMe=false;NET.status='';clearTimeout(NET.bt)}
  if(NET.client)netSend({t:'sit',out});
- if(out&&sum(bets)){clearBet();snd('chips')}
+ // During a shuffle the current stake is still on the felt until the deal consumes it.
+ if(out&&sum(bets)&&(!NET.meIn||phase==='betting'&&!busy)){clearBet();snd('chips')}
  if(NET.host){bcastSeats();checkReady()}else if(phase==='betting'&&!busy&&!out)netBets();
  toast(out?(phase==='betting'&&!busy?'You’re sitting out. The table deals without you, and your seat and chips are kept.':'You’ll sit out from the next hand. Your seat and chips are kept.'):'You’re back in. Place your bet'+(phase==='betting'&&!busy?' and tap '+(NET.host?'Deal':'Ready')+'.':' when this hand ends.'));
  markTarget();ui();renderPlay()}
@@ -4120,7 +4130,13 @@ function sitUI(){const b=$('#bSit');if(!b)return;b.hidden=!(NET.on&&(NET.host||N
 $('#bSit').onclick=()=>sitOut(!NET.sitOut);
 /* every send of the same Ready carries one id, so the dealer never books it for two hands */
 function sendReady(){NET.readySent=true;netSend({t:'ready',rid:NET.readyId,ezOffer:!!(P.set.ezBust&&P.set.side),bets,bank:P.bank,stake:wagerBag('main',bets.main)})}
-function netBets(){if(!NET.on||phase!=='betting'||NET.readyMe)return;clearTimeout(NET.bt);NET.bt=setTimeout(()=>{const stake=wagerBag('main',bets.main);if(NET.client)netSend({t:'bets',bets,bank:P.bank,stake});else bcast({t:'bets',id:ME.id,bets,bank:P.bank,stake})},150)}
+function netBets(){
+ clearTimeout(NET.bt);
+ const canShare=()=>NET.on&&phase==='betting'&&!busy&&!NET.readyMe&&!NET.sitOut;
+ if(!canShare())return;
+ NET.bt=setTimeout(()=>{
+  if(!canShare())return;
+  const stake=wagerBag('main',bets.main);if(NET.client)netSend({t:'bets',bets,bank:P.bank,stake});else bcast({t:'bets',id:ME.id,bets,bank:P.bank,stake})},150)}
 function netAfterRound(){setTimeout(readyMarks,0);/* ready, but the hand was dealt without this phone: still ready for the next one */
  const again=NET.client&&NET.readyMe&&NET.meIn===false&&!NET.rounds.some(sp=>sp.players?.some(x=>x.id===ME.id))&&bets.main>=TB.min&&bets.main<=TB.max;NET.readyMe=again;NET.status=again?waitMsg(NET.who):'';if(again)sendReady();
  if(NET.host){PLS=PLS.filter(p=>!p.gone);for(const p of NET.pend.splice(0))if(!p.gone)seatNet(p);seatBots();placeOpps();
@@ -4175,6 +4191,8 @@ $('#oBots').onchange=e=>{if(phase!=='betting'||busy||NET.client)return renderPla
 /* ---------- chips in your hand: drag from the rack onto a circle, drag a chip off a bet to take it back,
    press and hold a chip in the rack to flip it ---------- */
 const DRG={on:false,moved:false,skip:false};
+// Suppress the click generated by a drag or hold, never the next intentional tap.
+addEventListener('pointerdown',e=>{if(e.isPrimary&&!DRG.on)DRG.skip=false},true);
 const chipsFree=()=>phase==='betting'&&!busy&&!NET.readyMe&&!NET.sitOut&&!$('#app').inert&&!$('#app').hidden;
 function topChip(v){let d=1;for(const x of[...DEN].reverse())while(v>=x){v-=x;d=x}return d}
 function grab(e,from,d,el){if(!chipsFree()||DRG.on||!e.isPrimary||e.button>0)return;Object.assign(DRG,{pointer:e.pointerId,on:true,moved:false,from,d,el,x:e.clientX,y:e.clientY,started:e.timeStamp,g:null,hov:null})}

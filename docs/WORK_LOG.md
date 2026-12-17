@@ -1236,3 +1236,7 @@ Pages 49979625293 succeeded. Public root, index.html and table-scene.js matched 
 ## 2026-12-17T15:55Z — STABILITY-001 publication
 
 Publishing a7b6e5a via PR #50 merge 8079645, build b33d8215d99a. Four workflows passed after retries. Live verification pending.
+
+## 2026-12-17T18:25Z — STABILITY-002 publication
+
+Publishing build 0db42d380c2b from PR #51, c467376 merged b4c0ded. Runtime e81b6d5. Shared phone timing, wager and receipt checks passed. All 16 active 2D checks and iPhone simulator passed. Combined identical runtime coverage across b64e09c and c467376 includes all 23 chip jobs. Coach zero-turn and two chip timeouts in reruns under review. Physical iPhone untested. Check Pages and public bytes next.
