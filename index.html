@@ -484,10 +484,7 @@ html.land #seats.n1 .tot,html.land #dtot{left:100%;bottom:12%;transform:none;mar
 #roundResult[data-outcome=win] strong{color:#d5edbc;text-shadow:0 0 18px #9fd27a40}
 #roundResult[data-outcome=loss] strong{color:#ffd0bf}
 #roundResult small{display:block;margin-top:3px;color:#dfdccd;font:550 11px/1.25 system-ui}
-#roundResult .round-result-compact,#roundResult .dealer-remark{display:none}
-@media(min-height:560px){
- html.scene3d:not(.land) #roundResult .dealer-remark:not(:empty){display:block;font:italic 13px/1.3 Georgia,serif;color:#e9cf9c;margin-top:3px;white-space:normal}
-}
+#roundResult .round-result-compact{display:none}
 .mid:has(#roundResult:not([hidden])) .table-imprint{opacity:.12}
 .mid:has(#msg.show) #roundResult{visibility:hidden}
 /* Both ends of the table are cut from a single piece of baize inside one rail. */
@@ -1226,7 +1223,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: d15e4f5c712f1752 -->
+<!-- Scene assets: 1a620aebced453a7 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1307,7 +1304,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
    <text id="bjTxt" x="310" y="154" text-anchor="middle"></text>
   </svg>
 
-  <div id="roundResult" role="status" aria-live="polite" aria-atomic="true" hidden><strong></strong><small></small><span class="dealer-remark"></span><div class="round-result-compact" aria-hidden="true"><span class="round-result-amount"></span><span class="round-result-verdict"></span></div></div>
+  <div id="roundResult" role="status" aria-live="polite" aria-atomic="true" hidden><strong></strong><small></small><div class="round-result-compact" aria-hidden="true"><span class="round-result-amount"></span><span class="round-result-verdict"></span></div></div>
   <div id="msg" role="status" aria-live="polite"></div>
  </div>
  <div id="srow"><div class="oside" id="oL"></div><div id="seats"></div><div class="oside" id="oR"></div></div>
@@ -1491,6 +1488,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote"></label>
  <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
+ <label class="opt">Dealer voice<input type="checkbox" id="oDealerVoice" aria-describedby="dealerNote"></label>
+ <div class="opt"><span class="note" id="dealerNote">Hear hand totals and table calls in 2D and 3D.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Stereo world sounds and quiet play at nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
@@ -1544,7 +1543,7 @@ function sideCostSay(){const m=edgeOf(TB.edge),o=openingEdges[TB.decks],c=e=>'$'
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
- set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,dealerVoice:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=savedGame.profile;
 // Fetch the renderer while the rest of the game initializes on touch devices.
@@ -1570,7 +1569,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · ff8ebbc8a712';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · f21cf8856e2d';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1859,6 +1858,7 @@ let ac=null,mg=null,effectBus=null,woke=false;
 const SFX_GAIN=.69;
 const effectsEnabled=()=>P.set.sound&&!document.hidden;
 function silenceEffects(){
+ quietDealer();
  stopSoundscape();
  if(mg)mg.gain.value=0;
  // Old voices keep their original bus, including any notes scheduled to start later.
@@ -2110,7 +2110,7 @@ function updateAmbience(){
  audioCategory('playback');trackStarting=true;
  tableTrack.play().catch(()=>{if(tableTrack.paused){releaseTableMedia();audioCategory('ambient')}}).finally(()=>{trackStarting=false});
 }
-const tableAudioView=new MutationObserver(()=>{updateAmbience();syncNativeTable()});
+const tableAudioView=new MutationObserver(()=>{if(!atTable())quietDealer();updateAmbience();syncNativeTable()});
 tableAudioView.observe(DE,{attributes:true,attributeFilter:['data-world']});
 for(const surface of ['#home','#app','#train'])tableAudioView.observe($(surface),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('visibilitychange',updateAmbience);
@@ -2132,6 +2132,82 @@ const TAKES={deal:['slide',8],flip:['place',4],collect:['shove',4],chip:['lay',3
 let shufH=null;
 /* With sound off nothing is fetched. With sound on, one take of each sound loads first and the rest follow when the phone is idle. */
 let soundsLoading=false;
+// Local recorded calls. Offsets and durations are milliseconds in dealer-v1.
+// No synthetic speech service, player names, network messages or game delays.
+const dealerCues={"welcome":[200,2152],"bets":[2552,945],"closed":[3697,921],"good":[4818,1234],"shuffle":[6252,1301],"insurance":[7753,1242],"even":[9195,834],"clear":[10229,1005],"natural":[11435,1439],"natural2":[13074,2222],"house":[15496,1279],"both":[16975,1684],"double":[18859,1580],"split":[20640,1007],"aces":[21846,1952],"bust":[23999,698],"bust2":[24896,778],"twentyone":[25874,1522],"dbust":[27595,956],"dbust2":[28751,1132],"push":[30083,828],"push2":[31111,1467],"win":[32778,577],"win2":[33556,848],"win3":[34603,1023],"loss":[35826,869],"loss2":[36896,1000],"ll":[38096,1201],"tri":[39497,1110],"bu":[40807,914],"first":[41921,890],"next":[43011,888],"test":[44099,2598],"casino":[46898,1678],"orbital":[48775,1161],"grove":[50136,1507],"abyss":[51843,1375],"volcanic":[53418,1249],"christmas":[54867,1314],"p4":[56381,601],"p5":[57182,642],"p6":[58024,655],"p7":[58879,627],"p8":[59706,584],"p9":[60490,613],"p10":[61303,558],"p11":[62062,670],"p12":[62931,660],"p13":[63792,763],"p14":[64754,770],"p15":[65725,726],"p16":[66651,776],"p17":[67627,882],"p18":[68709,678],"p19":[69588,784],"p20":[70572,706],"s12":[71477,936],"s13":[72613,977],"s14":[73790,1028],"s15":[75018,1011],"s16":[76229,1020],"s17":[77449,1063],"s18":[78713,955],"s19":[79868,1015],"s20":[81082,931],"d17":[82213,1245],"d18":[83658,1119],"d19":[84978,1211],"d20":[86389,1128],"d21":[87718,1292]};
+let dealerAudio=null,dealerLoading=null,callSerial=0,speaking=null;
+const callCounts=new Map();
+function alternateCall(...choices){
+ const n=callCounts.get(choices[0])||0;
+ callCounts.set(choices[0],n+1);
+ return choices[n%choices.length];
+}
+function loadDealer(){
+ if(dealerAudio)return Promise.resolve(dealerAudio);
+ if(!dealerLoading){
+  dealerLoading=fetch('snd/dealer-v1.mp3').then(r=>{
+   if(!r.ok)throw Error('Dealer audio unavailable');
+   return r.arrayBuffer();
+  }).then(bytes=>{
+   const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+   const decoder=new Decoder(1,1,24000);
+   return new Promise((ok,fail)=>decoder.decodeAudioData(bytes,ok,fail));
+  }).then(buffer=>dealerAudio=buffer).catch(()=>null).finally(()=>dealerLoading=null);
+ }
+ return dealerLoading;
+}
+function quietDealer(){
+ callSerial++;
+ if(!speaking)return;
+ const {source,volume}=speaking;speaking=null;
+ try{
+  volume.gain.setTargetAtTime(0,ac.currentTime,.008);
+  source.stop(ac.currentTime+.04);
+ }catch{}
+}
+function canCall(key){
+ return P.set.dealerVoice&&effectsEnabled()&&effectBus&&gameSessionActive()&&
+  (key==='test'?$('#m-set').classList.contains('open'):atTable()&&!$('.modal.open'));
+}
+// Keep only the latest call. Short gaps let the previous word land without
+// queuing outdated announcements behind a fast player's decisions.
+async function dealerCall(key){
+ if(!Object.hasOwn(dealerCues,key)||!canCall(key))return;
+ const serial=++callSerial,bus=effectBus,start=performance.now();
+ try{
+  const buffer=await loadDealer();
+  if(serial!==callSerial||bus!==effectBus||!canCall(key))return;
+  if(!buffer){if(key==='test')toast('Dealer audio could not load. Try again.');return}
+  if(key==='welcome'||key==='bets'){
+   if(phase!=='betting'||busy)return;
+  }else if(key!=='test'&&performance.now()-start>1800)return;
+  if(speaking){
+   const remaining=speaking.end-ac.currentTime;
+   if(remaining>0&&remaining<1.32)await sleep(remaining*1000+55);
+   if(serial!==callSerial||bus!==effectBus||!canCall(key))return;
+   if(speaking)quietDealer();
+  }
+  const [offset,duration]=dealerCues[key],source=ac.createBufferSource(),volume=ac.createGain();
+  source.buffer=buffer;volume.gain.value=.86;source.connect(volume).connect(bus);
+  const when=ac.currentTime+.045,rate=key==='test'?1:Math.min(1.12,1+.06*(P.set.speed-1));
+  source.playbackRate.value=rate;
+  source.onended=()=>{if(speaking?.source===source)speaking=null;source.disconnect();volume.disconnect()};
+  source.start(when,offset/1000,duration/1000);
+  speaking={source,volume,end:when+duration/1000/rate};
+ }catch{if(key==='test')toast('Dealer audio unavailable on this device.')}
+}
+function callTotal(h){
+ const {t,soft}=hv(h.cards);
+ dealerCall(t===21?'twentyone':(soft?'s':'p')+t);
+}
+function callResult(entry){
+ if(entry?.hands?.length!==1)return;
+ const result=entry.hands[0].result;
+ if(result==='push'&&!dBJ())dealerCall(alternateCall('push','push2'));
+ else if(result==='win'&&hv(dealer.cards).t<=21)dealerCall(alternateCall('win2','win','win3'));
+ else if(result==='lose'&&!dBJ())dealerCall(alternateCall('loss','skip','loss2'));
+}
+
 function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}soundsLoading=true;
  const one=name=>fetch(`snd/${name}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{});
  const first=[],rest=[];for(const[base,n]of Object.values(TAKES))for(let i=1;i<=Math.max(n,1);i++)(i===1?first:rest).push(n?base+i:base);
@@ -2776,6 +2852,7 @@ $('#modePick').value=P.set.coach?'practice':'casino';$('#modePick').onchange=e=>
 let roundP=null;
 async function runRound(spec){busy=true;roundP=playRound(spec).catch(e=>recover(e));await roundP;roundP=null;if(NET.client)pumpRounds()}
 async function playRound(spec){
+ quietDealer();
  if(NET.client){TB=sanTb(spec.tb)||TB;if(validBag(spec.float))dealerFloat=spec.float.slice();renderFloat();if(spec.roster)syncRoster(spec.roster);
   /* always deal from the host's own shoe, and drop any decisions left over from a hand this phone was not part of */
   syncShoe(spec);shoe=[];
@@ -2787,6 +2864,7 @@ async function playRound(spec){
  if(NET.client&&meIn&&NET.readyMe&&NET.readyId&&NET.unreadyOk)netSend({t:'unready',rid:NET.readyId});/* a Ready tapped after this hand was dealt (a canceled one, then a new bet) must not carry into the next hand; the dealer ignores this for a Ready it just used */
  if(NET.client&&!meIn&&sum(bets)>0&&!NET.readyMe)toast('The dealer started this hand without you. Tap Ready to be in the next one.');
  lastResultId=null;$('#roundResult').hidden=true;phase='dealing';markTarget();ui('Dealing…');hideMsg();
+ if(meIn)dealerCall(spec.shuffled?'shuffle':alternateCall('closed','good','skip','skip'));
  if(spec.shuffled){ui('Shuffling…');msg('Shuffling',`${TB.decks} decks`,0);snd('shuffle');$('#shoe').classList.add('shuf');await sleep(T(shufH?2900:1600));stopShuffle();$('#shoe').classList.remove('shuf');msg('Burn card','',T(700));await ghostCard($('#shoe .box'),$('#discard .box'));hideMsg();await sleep(T(200))}
  for(const pl of order){const b=pl.rb;pl.ins=0;pl.even=false;pl.side={ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};
   if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0)+(b.tri||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),contribution:roundSharing.enroll(spec),shoe:SH.journalId,when:Date.now(),table:TB.name,mode:NET.on?'shared':'solo',src:NET.on?{code:NET.code,host:NET.host?myName():NET.hostName||'',chips:P.stash!=null?'table':'own'}:undefined,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0,decisions:[]};last={main:b.main,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*openingEdges[TB.decks].lucky-(b.bu||0)*busterEdge(TB)-(b.tri||0)*triEdge(TB.decks);bets={main:0,ll:0,tri:0,bu:0};hist=[];statSnap={...P.stats};delete statSnap.by;SH.snap=statSnap;P.stats.hands++;const h=mkHand(b.main,seat0());h.stake=pl.betStack;hands=[h];ME.hands=hands;spot(h.seat,h.bet,0,h.stake);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
@@ -2858,7 +2936,7 @@ function settleEzBust(order){
  }
 }
 /* insurance: everyone at the table decides, then the dealer peeks */
-function askMeIns(){phase='insurance';busy=false;msg(pBJ&&R.bjp===1.5?'Blackjack. Even money?':'Insurance?','Insurance pays 2 to 1',0);ui();return new Promise(r=>meWait=r)}
+function askMeIns(){dealerCall(pBJ&&R.bjp===1.5?'even':'insurance');phase='insurance';busy=false;msg(pBJ&&R.bjp===1.5?'Blackjack. Even money?':'Insurance?','Insurance pays 2 to 1',0);ui();return new Promise(r=>meWait=r)}
 async function collectIns(order){stillHere();const mine=order.includes(ME)?askMeIns():null;
  if(!mine)ui('Players decide on insurance…');
  /* at a shared table the host closes insurance for everyone at once. A phone that hasn't answered by then took none. */
@@ -2897,6 +2975,7 @@ async function peekAll(order){
   }
   if(insured.includes(ME))insSettled=true;for(const pl of insured)houseExchange(pl.ins);
   if(insured.length)snd('take');
+  if(order.includes(ME)&&dealer.cards[0].r==='A')dealerCall('clear');
   msg('No blackjack',ME.ins?`Insurance loses ${fm(ME.ins)}`:'',T(1100));await sleep(T(650));
  }
  for(const pl of naturals){const h=pl.hands[0];if(!h.settled){settle(pl,h);h.done=true}}
@@ -2951,6 +3030,8 @@ async function announceNatural(players,house){
  }
  call.querySelector('strong').textContent=who;call.querySelector('small').textContent=detail;
  call.classList.toggle('house',house);hideMsg();call.hidden=false;
+ if(house)dealerCall(players.includes(ME)&&!ME.even?'both':'house');
+ else if(players.includes(ME))dealerCall(alternateCall('natural','natural2',DE.classList.contains('scene3d')?P.set.look.world:'natural'));
  $('#bj-live').textContent=who+'. Blackjack. '+detail;
  ui(house?'Dealer shows blackjack':'Paying blackjack…');
  DE.classList.toggle('house-bj',house);DE.classList.add('bjon');
@@ -2987,8 +3068,10 @@ function waitMe(){return new Promise(r=>meWait=r)}
 function meDone(v){const r=meWait;meWait=null;if(r)r(v)}
 async function getAction(pl,h){snapRound('turns');const hi=pl.hands.indexOf(h),n=h.cards.length;let a,automatic=false;
  if(pl===ME){phase='player';active=hi;busy=false;turnOn(ME,h);ui();
+  callTotal(h);
   if(NET.client){NET.sent=false;const tm=setTimeout(()=>{if(phase==='player'&&!busy&&!NET.sent)toast('15 seconds left to play this hand, then the dealer stands it for you.')},30000);
    try{const decision=await relayAct(ME,h);a=decision.a;automatic=decision.automatic??(!NET.sent&&a==='stand')}finally{clearTimeout(tm)}if(automatic)toast('The dealer stood your hand.')}else{a=await waitMe();if(NET.host)bcast({t:'act',pid:ME.id,a,hi,n,rn:NET.rn})}
+  callSerial++; // Drop a pending total once this decision has been made.
   phase='others';busy=true;return {a,automatic}}
  turnOn(pl,h);
  if(NET.client){ui(`${pl.name} is playing…`);return await relayAct(pl,h)}
@@ -2997,10 +3080,14 @@ async function getAction(pl,h){snapRound('turns');const hi=pl.hands.indexOf(h),n
   if(!a||!availFor(pl,h)[a]){a='stand';automatic=true}}
  if(NET.host)bcast({t:'act',pid:pl.id,a,automatic,hi,n,rn:NET.rn});return {a,automatic}}
 async function relayAct(pl,h){const m=await netNext('act');if(m.rn!==NET.rn||m.pid!==pl.id||m.hi!==pl.hands.indexOf(h)||m.n!==h.cards.length)throw new Error('desync');return m}
-function bustNow(pl,h){h.result='bust';h.done=true;h.settled=true;h.pay=0;if(pl===ME){P.stats.lost++;msg('Too many',''+hv(h.cards).t,T(900))}wagerTransfer(h.seat.querySelector('.spot'),-h.bet,h.stake);snd('take');updSeat(h)}
+function bustNow(pl,h){h.result='bust';h.done=true;h.settled=true;h.pay=0;if(pl===ME){P.stats.lost++;dealerCall(alternateCall('bust','bust2'));msg('Too many',''+hv(h.cards).t,T(900))}wagerTransfer(h.seat.querySelector('.spot'),-h.bet,h.stake);snd('take');updSeat(h)}
 async function applyAction(pl,h,{a,automatic}){
  if(pl===ME&&!automatic)gradeAction(h,a);
- if(a==='hit'){await dealTo(h);const t=hv(h.cards).t;if(t>21)bustNow(pl,h);else if(t===21)h.done=true}
+ if(pl===ME){
+  if(a==='double')dealerCall('double');
+  if(a==='split')dealerCall(h.cards[0].r==='A'?'aces':'split');
+ }
+ if(a==='hit'){await dealTo(h);const t=hv(h.cards).t;if(t>21)bustNow(pl,h);else if(t===21){h.done=true;if(pl===ME)callTotal(h)}}
  else if(a==='stand')h.done=true;
  else if(a==='double'){pl.bank-=h.bet;if(h.stake)depositChips(h.stake,Math.round(h.bet*100));h.bet*=2;h.doubled=true;snd('chip');updSeat(h);if(pl===ME)ui();else oppTag(pl);await dealTo(h,{side:true});if(hv(h.cards).t>21)bustNow(pl,h);h.done=true}
  else if(a==='split'){pl.bank-=h.bet;snd('chip');if(pl!==ME)oppTag(pl);const moved=h.cards.pop(),hEl=h.seat.querySelector('.cards'),mEl=hEl.lastElementChild,from=ctr(mEl);
@@ -3011,7 +3098,9 @@ async function applyAction(pl,h,{a,automatic}){
   await sleep(T(380));await dealTo(h);if(h.splitAces||hv(h.cards).t===21)h.done=true}
  updSeat(h)}
 async function dealerDraw(){for(;;){const{t,soft}=hv(dealer.cards);if(t<17||(t===17&&soft&&R.h17)){await sleep(T(320));await dealDealer(false)}else break}
- const d=hv(dealer.cards).t;if(d>21){msg('Dealer busts',`${d} on ${dealer.cards.length} cards`,T(1400));await sleep(T(500))}else{msg(`Dealer has ${d}`,'',T(1100));await sleep(T(400))}}
+ const d=hv(dealer.cards).t;
+ dealerCall(d>21?alternateCall('dbust','dbust2'):'d'+d);
+ if(d>21){msg('Dealer busts',`${d} on ${dealer.cards.length} cards`,T(1400));await sleep(T(500))}else{msg(`Dealer has ${d}`,'',T(1100));await sleep(T(400))}}
 async function dealerPlay(order){stillHere();phase='dealer';busy=true;markActive();$$('.opp').forEach(e=>e.classList.remove('turn'));ui('Dealer plays…');await sleep(T(300));await revealHole();
  const live=order.some(pl=>pl.hands.some(h=>!h.settled)),bu=order.some(pl=>pl.side.bu);
  if(ledger)ledger.dealerStopped=!live&&!bu;
@@ -3028,12 +3117,12 @@ async function resolveOpeningSide(pl,key){
  if(!me){houseExchange(-net);if(ev){oppNote(pl,BK[key]+' +'+fm(net),'w');oppTag(pl)}return}
  if(ledger){ledger[key==='tri'?'trilux':'lucky']=net;if(key==='tri'&&ev)ledger.dealerTip=ev[2]}
  P.stats.sideBets++;P.stats.sideNet+=net;wagerTransfer(el,net);
- if(ev){sideSpot(s,key,amt,'+'+fm(net),'w');snd('pay');msg(BK[key]+': '+ev[0],`Pays ${ev[1]} to 1 · +${fm(net)}`+(key==='tri'?' · Dealer tip '+fm(ev[2]):''),T(3600));await sleep(T(400));await waitForPayFlights();await sleep(T(300));sideSpot(s,key,0,'+'+fm(net),'w');await payToBank(el,amt+net,fm(amt+net)+' to you')}
+ if(ev){dealerCall(key);sideSpot(s,key,amt,'+'+fm(net),'w');snd('pay');msg(BK[key]+': '+ev[0],`Pays ${ev[1]} to 1 · +${fm(net)}`+(key==='tri'?' · Dealer tip '+fm(ev[2]):''),T(3600));await sleep(T(400));await waitForPayFlights();await sleep(T(300));sideSpot(s,key,0,'+'+fm(net),'w');await payToBank(el,amt+net,fm(amt+net)+' to you')}
  else{snd('take');sideSpot(s,key,0,'Lost','l');await sleep(T(350))}
  ui()
 }
 async function resolveBusterFor(pl){if(!pl.side.bu)return;const amt=pl.side.bu,me=pl===ME,s=me?pl.hands[0]&&pl.hands[0].seat:null,el=s&&s.querySelector('.sb[data-k="bu"]'),ev=buEval();if(me&&ledger)ledger.buster=amt*(ev?ev[1]:-1);pl.side.bu=0;if(!me)houseExchange(ev?-amt*ev[1]:amt);if(me)P.stats.sideBets++;
- if(ev){const win=amt*ev[1];pl.bank+=amt+win;if(me){holdBank(amt+win);P.stats.sideNet+=win;await sleep(T(600));wagerTransfer(el,win);sideSpot(s,'bu',amt,'+'+fm(win),'w');snd('pay');msg('Buster: dealer busts with '+ev[0],`Pays ${ev[1]} to 1 · +${fm(win)}`,T(3600));await sleep(T(400));await waitForPayFlights();await sleep(T(300));sideSpot(s,'bu',0,'+'+fm(win),'w');await payToBank(el,amt+win,fm(amt+win)+' to you')}else{oppNote(pl,`Buster +${fm(win)}`,'w');oppTag(pl)}}
+ if(ev){const win=amt*ev[1];pl.bank+=amt+win;if(me){holdBank(amt+win);P.stats.sideNet+=win;await sleep(T(600));wagerTransfer(el,win);sideSpot(s,'bu',amt,'+'+fm(win),'w');dealerCall('bu');snd('pay');msg('Buster: dealer busts with '+ev[0],`Pays ${ev[1]} to 1 · +${fm(win)}`,T(3600));await sleep(T(400));await waitForPayFlights();await sleep(T(300));sideSpot(s,'bu',0,'+'+fm(win),'w');await payToBank(el,amt+win,fm(amt+win)+' to you')}else{oppNote(pl,`Buster +${fm(win)}`,'w');oppTag(pl)}}
  else if(me){P.stats.sideNet-=amt;wagerTransfer(el,-amt);snd('take');sideSpot(s,'bu',0,'Lost','l');await sleep(T(350))}
  if(me)ui()}
 /* settling */
@@ -3102,22 +3191,6 @@ function hideRoundResult(){
  $('#app').style.removeProperty('--2d-result-height');
  DE.classList.remove('compactresult2d');
 }
-// Reactions are local to the result banner. Never enter the ledger, chat
-// or action prompts, and leave itemized receipts the full available space.
-const dealerLines={
- casino:['Two cards. No paperwork.','I should’ve stopped.','We split custody of the chips.','Right on the velvet.'],
- orbital:['Cleared for liftoff.','I overshot the moon.','Holding orbit.','Docking was flawless.'],
- grove:['An ace up the oak’s sleeve.','Out on a limb again.','Even the owls agree.','The owls are taking notes.'],
- abyss:['A natural at this depth.','I’m in over my head.','Dead calm.','Even the sharks applauded.'],
- volcanic:['Fresh out of the forge.','I flew too close to the lava.','The forge breaks even.','Tempered to perfection.'],
- christmas:['Straight off the nice list.','I blame the eggnog.','Call it a gift exchange.','The elves want lessons.']
-};
-function dealerRemark(entry,verdict){
- if(!document.documentElement.classList.contains('scene3d')||entry?.hands?.length!==1)return '';
- const i=verdict==='Blackjack'?0:verdict.startsWith('Dealer busted')?1:
-  verdict.startsWith('Push at')?2:verdict.startsWith('Your 21 ·')?3:-1;
- return dealerLines[P.set.look?.world||'casino']?.[i]||'';
-}
 function showRoundResult(net,entry,blackjack){
  clearTimeout(resultTimeout);resultTimeout=setTimeout(hideRoundResult,3200);
  const result=$('#roundResult'),verdict=roundVerdict(entry,blackjack);
@@ -3134,10 +3207,7 @@ function showRoundResult(net,entry,blackjack){
  result.querySelector('small').textContent=line.split(' · ').map(x=>x.replace(/ /g,'\u00a0')).join('\u00a0· ');/* wrap only after a dot, between items, never inside "Buster −$5" */
  result.querySelector('.round-result-amount').textContent=net>0?'+'+fm(net):net<0?'−'+fm(-net):fm(0)+' net';
  result.querySelector('.round-result-verdict').textContent=compactVerdict;
- const remark=line===verdict?dealerRemark(entry,verdict):'';
- const caption=result.querySelector('.dealer-remark');
- caption.textContent=remark?'Dealer · '+remark:'';
- result.setAttribute('aria-label',title+' · '+line+(remark?' · Dealer says '+remark:''));result.title=title+' · '+line;
+ result.setAttribute('aria-label',title+' · '+line);result.title=title+' · '+line;
  const fresh=result.hidden;result.hidden=false;sizeClassicResult();if(fresh)studioRoundCue();
  if(fresh&&!reduced&&result.animate)result.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
@@ -3166,7 +3236,7 @@ async function finish(order){if(window.__rlog)window.__rlog.push(order.map(p=>p.
   hideMsg();
   if($('#toast').dataset.kind==='coach')$('#toast').classList.remove('show');
   await payOutRound();
-  showRoundResult(net,ledger,pBJ);
+  showRoundResult(net,ledger,pBJ);callResult(ledger);
   if(P.set.keep&&!NET.on){
    ui('Tap the table for the next hand');$('#nextHand').hidden=false;
    try{await nap(0)}finally{$('#nextHand').hidden=true}
@@ -3258,7 +3328,7 @@ function showShoeReport(S,reviewing){
 $('#lastShoe').onclick=()=>{if(!P.train.lastShoe)return;$('#m-stats').classList.remove('open');showShoeReport(P.train.lastShoe,true)};
 $('#shoeBody').addEventListener('click',e=>{if(e.target.id==='shoeDrill'){$('#m-shoe').classList.remove('open');openJournal('Practice misses',e.target.dataset.shoe)}});
 /* if the connection to the table breaks mid-hand, give back what was riding and clear the felt */
-async function recover(e){if(e?.message==='session-moved'||!gameSessionActive())return;if(!(e&&(e.message==='desync'||e.message==='gone')))console.error(e);
+async function recover(e){quietDealer();if(e?.message==='session-moved'||!gameSessionActive())return;if(!(e&&(e.message==='desync'||e.message==='gone')))console.error(e);
  if(NET.client)netSend({t:'out',rn:NET.rn});NET.abort=false;
  for(const h of hands)if(!h.settled)P.bank+=h.bet;P.bank+=(ME.ezStake||0);ME.ezStake=0;P.bank+=side.ll+side.bu+side.tri+(insSettled?0:ins);insSettled=false;meWait=null;
  toast(NET.on?'Lost step with the dealer. You will be dealt in again next hand.':'The table closed. Your bet on that hand was returned.');
@@ -3483,11 +3553,11 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
  <h3 id="r-ll">Lucky Lucky</h3><p class="note">Your first two cards plus the dealer's upcard. Aces count 1 or 11. Settled right after the deal. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*openingEdges[t.decks].lucky).toFixed(2)}%.</p>${pt(LL)}
  <h3 id="r-tri">TriLux Bonus</h3><p class="note">Your opening cards and the dealer’s upcard form a three-card poker hand. Only the highest award pays. Ace can be high or low. Lucky George pays the dealer tip pool $10, $5, $2 or $1 respectively. Fresh-shoe house edge ${(100*triEdge(t.decks)).toFixed(2)}%.</p>${pt(TRI)}
  <h3 id="r-bu">Buster Blackjack</h3><p class="note">Wins if the dealer busts, paid on the number of cards in the dealer's busted hand. The dealer always plays out the hand while a Buster bet is up, even if every player has busted or has blackjack. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*busterEdge(t)).toFixed(2)}%.</p>${pt(BU)}
- <p class="note">Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0).</p>`}
-function openM(id){const m=$('#'+id);
+ <p class="note">Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0). Dealer calls use the synthetic Kokoro Heart voice.</p>`}
+function openM(id){quietDealer();const m=$('#'+id);
  if(id==='m-journey')journeyRender();
  if(id==='m-set'){
-  for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
+  for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oDealerVoice:'dealerVoice',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
   $('#oCoach').disabled=NET.on;$('#coachNote').hidden=!NET.on;$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
@@ -4367,6 +4437,8 @@ $('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchan
 $('#oQuiz').onchange=e=>{P.set.quiz=e.target.checked;markTarget();ui();save()};
 $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGlance();save()};
 function syncSoundSettings(){
+ $('#oDealerVoice').disabled=!P.set.sound;
+ $('#bDealerTest').disabled=!P.set.sound||!P.set.dealerVoice;
  $('#oAmbience').disabled=!P.set.sound;
  $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
  if(nativeTable)$('#ambienceNote').textContent='Stereo world sounds and quiet play at nearby tables. The Dynamic Island follows your hand even with sound off.';
@@ -4375,6 +4447,11 @@ $('#oSound').onchange=e=>{
  P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
  if(P.set.sound){audioWake();snd('chips')}
 };
+$('#oDealerVoice').onchange=e=>{
+ P.set.dealerVoice=e.target.checked;quietDealer();syncSoundSettings();save();
+ if(P.set.dealerVoice){audioWake();dealerCall('test')}
+};
+$('#bDealerTest').onclick=()=>{audioWake();dealerCall('test')};
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
  if(trackFailed&&tableTrack){trackFailed=false;tableTrack.load()}
@@ -5342,7 +5419,7 @@ function journeyInit(){
  journeyRender();
 }
 /* ---------- home screen: what everyone sees when they open the game ---------- */
-function showHome(){if(DE.classList.contains('scene-explore'))sceneExplore(false);$('#modePick').value=P.set.coach?'practice':'casino';$('#hSpeed').value=String(P.set.speed);const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
+function showHome(){quietDealer();if(DE.classList.contains('scene-explore'))sceneExplore(false);$('#modePick').value=P.set.coach?'practice':'casino';$('#hSpeed').value=String(P.set.speed);const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
  const name=(P.set.name||'').trim().slice(0,24)||'Queen City 21';$('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  const returning=BACK_AT||NET.on||pos>1||sum(bets)>0;
  $('#hPlay span').textContent=PEND?'Finish your hand':returning?'Back to your table':'Take a seat';
@@ -5359,7 +5436,10 @@ function showHome(){if(DE.classList.contains('scene-explore'))sceneExplore(false
  $('#homeShare').hidden=true;
  $('#home').hidden=false;DE.classList.add('athome');sceneSync();journeyRender()}
 function hideHome(resume=true){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return resume===false?false:startResume()}
-$('#hPlay').onclick=hideHome;$('#hDaily').onclick=async()=>{const on=SH.daily&&!SH.daily.done;await hideHome();if(!on)startDaily()};
+$('#hPlay').onclick=()=>{
+ const resuming=hideHome();
+ if(!resuming&&phase==='betting'&&!busy)dealerCall(alternateCall('welcome','bets'));
+};$('#hDaily').onclick=async()=>{const on=SH.daily&&!SH.daily.done;await hideHome();if(!on)startDaily()};
 $('#hShareSet').onclick=()=>{hideHome();$('#m-set').dataset.back='home';openM('m-set');setTimeout(()=>$('#oShareHands').scrollIntoView({block:'center'}),50)};
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
@@ -5455,7 +5535,7 @@ addEventListener('orientationchange',()=>setTimeout(relayout,120));
 for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListener('pageshow',()=>{layout();ui()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{layout();ui()},100)});
 
 journeyInit();
-badgesOn=true;checkBadges(!P.train.badges);const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
+badgesOn=true;checkBadges(!P.train.badges);const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();if(P.set.sound&&P.set.dealerVoice)loadDealer();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);seatBots();placeOpps();layout();prepResume();
 // Finish importing a legacy save before this page accepts any new actions.
 if(!save(true))return;
