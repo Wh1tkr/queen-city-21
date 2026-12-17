@@ -1,9 +1,13 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T05:35Z UTC
-**Current public release:** POLISH-001 build d5c9bccdfa53, gh-pages d4cc31a (verified)
-**Active feature:** STABILITY-001
-**Current owner:** ChatGPT, codex/stability-001. Claimed 2026-12-17T13:43Z, updated 15:34Z from 5fbc1b1. PR #50 ready for review. Tested a7b6e5a, build b33d8215d99a. All four workflows passed after retries. Awaiting merge and publication decision. No deployment.
+**Status snapshot:** 2026-12-17T15:57Z
+**Current public release:** STABILITY-001 build b33d8215d99a, gh-pages 3584e73 (verified)
+**Active feature:** STABILITY-001 published. No active claim.
+**Next:** Investigate intermittent shared-table timing, chip and badge captures. Physical iPhone checks pending. Accounts last.
+
+## STABILITY-001 (published)
+
+PR #50 merged 8079645. Pages run 50094656312 succeeded. Live root, index and versioned renderer and stylesheet matched the tested files.
 
 ## POLISH-001 — dealer, mobile rendering and atmosphere (published)
 

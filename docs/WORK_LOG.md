@@ -1260,3 +1260,7 @@ On 60ad52c, PR #50, WebKit rendered the full compass correctly. Both preview ori
 ## 2026-12-17T15:34Z — STABILITY-001 verification
 
 PR #50, codex/stability-001, implementation a7b6e5a619a568d2145ec4d7e890a84b1642fd21, build b33d8215d99a. Confirmed remote tree matches locally tested files. 61 local Node tests passed. All four Actions workflows finished successfully. Game and table service 50078691616 passed worlds (29 including both orientations and panorama), core, Chromium and WebKit saves and shared (retry 154414558913). Chip evidence 50078691712 passed 23 jobs after timeouts and retries. 2D 50078691641 passed 16 active jobs after repeating a missed first-hand badge capture. Simulator 50078691530 passed. Earlier shared failures included opening Friends, sit-out timing and payout text. A successful rerun does not establish that intermittent timing problems are gone. No physical iPhone test. No merge or deployment. Next step is publication decision. Main 5fbc1b1 and the public release remain unchanged by this work.
+
+## 2026-12-17T15:57Z — STABILITY-001 live
+
+Implementation a7b6e5a, PR #50 merged 8079645 on main. Published 3584e73 on gh-pages. Pages run 50094656312 succeeded. Public root, index.html and versioned table-scene.js and CSS matched build b33d8215d99a byte for byte. 61 local tests and four workflows passed with CI retries as described above. Investigate intermittent timing and verify on physical iPhone next.
