@@ -1,9 +1,9 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T19:53:54Z
+**Status snapshot:** 2026-12-17T18:45Z
 **Current public release:** STABILITY-002 build 0db42d380c2b (verified)
-**Active feature:** ROOM-001 • Codex • codex/room-performance • claimed and updated 2026-12-17T19:53:54Z from 4e56c08. Renderer, index, chip checks, focused tests and handoff docs.
-**Next:** Profile 3D captures, improve world sound, activity and dealer personality, test and publish. Settings and physical iPhone pending. Accounts last.
+**Active feature:** Published. No active claim.
+**Next:** Investigate software WebGL screenshot timeouts and simulator Settings automation. Physical iPhone pending. Accounts last.
 
 ## STABILITY-002 (published)
 
