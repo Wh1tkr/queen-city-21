@@ -167,25 +167,33 @@ const imageFacts = img => {
 """
 
 VISIBLE_IMAGE_SETTLE = "async () => {" + IMAGE_FACTS + r"""
-    const started=performance.now(),result={required:[],hidden_incomplete:[],errors:[]};
+    const started=performance.now(),result={required:[],hidden_incomplete:[],errors:[],stage:'fonts'};
     let timer;
     const work=(async()=>{
         await document.fonts.ready;
+        result.stage='decode';
         const images=[...document.images],required=images.filter(img=>imageFacts(img).visible);
         result.required=required.map(imageFacts);
         result.hidden_incomplete=images.filter(img=>!img.complete&&!imageFacts(img).visible).map(imageFacts);
         await Promise.all(required.map(img=>img.decode().catch(error=>{
             result.errors.push({image:imageFacts(img),error:String(error)});
         })));
-        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        result.stage='first paint';
+        await new Promise(done=>requestAnimationFrame(done));
+        result.stage='second paint';
+        await new Promise(done=>requestAnimationFrame(done));
+        result.stage='verify';
         result.after=[...document.images].map(imageFacts).filter(img=>img.visible);
         for(const img of result.after)if(!img.complete||!img.naturalWidth||!img.naturalHeight)
             result.errors.push({image:img,error:'Rendered image is incomplete or has no decoded pixels'});
         return result.errors.length===0;
     })();
+    // Software WebGL can spend longer than the image budget drawing the room.
+    // Keep the two actual frame callbacks and all image checks mandatory.
+    const budget=document.documentElement.classList.contains('scene3d')?60000:15000;
     try{
         result.ok=await Promise.race([work,new Promise(resolve=>{
-            timer=setTimeout(()=>{result.timed_out=true;resolve(false);},15000);
+            timer=setTimeout(()=>{result.timed_out=true;resolve(false);},budget);
         })]);
     }catch(error){result.ok=false;result.errors.push({error:String(error)});}
     finally{clearTimeout(timer);}

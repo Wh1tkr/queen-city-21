@@ -1236,3 +1236,27 @@ Pages 49979625293 succeeded. Public root, index.html and table-scene.js matched 
 ## 2026-12-17T05:35Z — POLISH-001 deployment receipt
 
 Pages 49984714069 succeeded (d4cc31a). Live public root and index.html SHA-256 3a4d4f739426549b… and renderer b95124cda948f353… matched the candidate byte-for-byte at 05:35:01Z. 58 local tests passed including flight endpoints. No measured on-device speed claim. Released ownership on main.
+
+## 2026-12-17T13:43Z — STABILITY-001
+
+ChatGPT claimed codex/stability-001 from 5fbc1b1. Reproduce camera, panorama, chip and multiplayer failures before changing code. No open PRs found.
+
+## 2026-12-17T13:47Z — STABILITY-001 candidate
+
+On codex/stability-001 after claim a50071e70995338ea9c8818be91a304fa269e6e7, added shared coach notice and tested editable wagers against guest bank and host funds. Inspect actual panorama draw before occlusion, use full pitch gesture, and allow slow software WebGL two frames with stage diagnostics. Candidate 7fdf739b5fb5. 58 Node tests passed. Local browser executables missing, run PR CI. Unpublished.
+
+## 2026-12-17T13:50Z — STABILITY-001 follow-up
+
+PR #50, codex/stability-001 after eff0998. Keep the editable guest wager visible when cancelling Ready, including the first host broadcast. Apply final preview release coordinates when moves are coalesced. Retain the short pitch check and add a reverse drag. 61 Node checks passed including cancellation, old connections, duplicated messages and rotated preview releases. Browser CI pending for b90f71426f54. No merge or deployment.
+
+## 2026-12-17T14:13Z — STABILITY-001 camera verification
+
+On 60ad52c, PR #50, WebKit rendered the full compass correctly. Both preview orientations showed the same small rear equipment displacement on a short drag. Check yaw and pitch in radians using projected axes at the actual preview target, and retain equipment displacement for horizontal and reverse travel. The Three.js projection probe recovered .61, .76 and .35 radians within .00002. Runtime unchanged. iPhone simulator, WebKit saves, both previously failing chip styles, and 16 active 2D jobs passed. Remaining browser and retry results pending. No publication.
+
+## 2026-12-17T14:36Z — STABILITY-001 short drag
+
+9ef9fcb on codex/stability-001 passed shared (23), core, panorama and 2D. Measured WebKit pitch travel .032 vs .15 in both orientations. Prevent native selection/drag in Maker outside the play container, pace the five mouse moves across frames and retain pointer diagnostics. New candidate b33d8215d99a passed 61 Node tests. Verify via PR #50. Earlier stale-tab and chip timing failures require recheck. Unpublished.
+
+## 2026-12-17T15:34Z — STABILITY-001 verification
+
+PR #50, codex/stability-001, implementation a7b6e5a619a568d2145ec4d7e890a84b1642fd21, build b33d8215d99a. Confirmed remote tree matches locally tested files. 61 local Node tests passed. All four Actions workflows finished successfully. Game and table service 50078691616 passed worlds (29 including both orientations and panorama), core, Chromium and WebKit saves and shared (retry 154414558913). Chip evidence 50078691712 passed 23 jobs after timeouts and retries. 2D 50078691641 passed 16 active jobs after repeating a missed first-hand badge capture. Simulator 50078691530 passed. Earlier shared failures included opening Friends, sit-out timing and payout text. A successful rerun does not establish that intermittent timing problems are gone. No physical iPhone test. No merge or deployment. Next step is publication decision. Main 5fbc1b1 and the public release remain unchanged by this work.

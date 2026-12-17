@@ -2629,13 +2629,19 @@
     if(e.type==='pointerdown'){
       if(e.button!==0)return;
       const [x,y]=localPoint(e.clientX,e.clientY);
+      // Maker is outside #app. Suppress native mouse selection and drag
+      // handling there too, including a second drag at the same position.
+      if(e.cancelable)e.preventDefault();
       previewDrag={id:e.pointerId,x,y,yaw:previewYaw,pitch:previewPitch};
       host.setPointerCapture(e.pointerId);
     }else if(previewDrag?.id===e.pointerId){
-      if(e.type!=='pointermove'){previewDrag=null;return}
+      // A release may arrive beyond the last delivered move, especially on
+      // a busy frame. Only a real release supplies a final position.
+      if(e.type!=='pointermove'&&e.type!=='pointerup'){previewDrag=null;return}
       const [x,y]=localPoint(e.clientX,e.clientY);
       previewYaw=previewDrag.yaw+(previewDrag.x-x)*Math.PI/width;
       previewPitch=Math.max(.35,Math.min(1.15,previewDrag.pitch+(y-previewDrag.y)/height));
+      if(e.type==='pointerup')previewDrag=null;
       previewCamera();
     }
   }

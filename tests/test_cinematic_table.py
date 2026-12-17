@@ -1,5 +1,6 @@
 """Playable 3D/fallback table coverage; appearance must never change the shoe or money."""
 import json
+import math
 import re
 import unittest
 
@@ -814,7 +815,24 @@ class CinematicTableTests(unittest.TestCase):
                 self.require_scene(page)
 
                 def pose():
-                    return page.evaluate("['shoe','discard'].map(name => QC21Scene.anchor(name))")
+                    # Derive angles from projected axes at the preview target.
+                    # Ratios cancel the lens adjustment that fits the table.
+                    return page.evaluate("""() => {
+                        const {anchor, project} = QC21Scene;
+                        const o = project(0, -.2, -.5);
+                        const x = project(.001, -.2, -.5), y = project(0, -.199, -.5);
+                        const z = project(0, -.2, -.499);
+                        const yaw = Math.atan2(o.x-z.x, x.x-o.x);
+                        const pitch = Math.atan2(Math.hypot(x.y-o.y, z.y-o.y), o.y-y.y);
+                        return [anchor('shoe'), anchor('discard'), {x:yaw,y:pitch}];
+                    }""")
+
+                page.evaluate("""() => {
+                    window.previewEvents = [];
+                    for (const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])
+                        window.addEventListener(type, e => previewEvents.push(
+                            [type,e.target.id,e.clientX,e.clientY,e.pointerId]), true);
+                }""")
 
                 def preview_drag(start, end):
                     box = page.locator('#studioDemo #tableScene').bounding_box()
@@ -823,9 +841,14 @@ class CinematicTableTests(unittest.TestCase):
                         if rotated:
                             u, v = 1 - v, u
                         return box['x'] + u * box['width'], box['y'] + v * box['height']
-                    page.mouse.move(*point(start))
+                    # Pace real mouse input across frames on software WebGL.
+                    x, y = point(start)
+                    ex, ey = point(end)
+                    page.mouse.move(x, y)
                     page.mouse.down()
-                    page.mouse.move(*point(end), steps=5)
+                    for step in range(1, 6):
+                        page.mouse.move(x + (ex-x)*step/5, y + (ey-y)*step/5)
+                        page.evaluate("() => new Promise(requestAnimationFrame)")
                     page.mouse.up()
                     page.evaluate("async () => { QC21Scene.redraw(); await new Promise(requestAnimationFrame); }")
 
@@ -834,10 +857,18 @@ class CinematicTableTests(unittest.TestCase):
                 horizontal = pose()
                 preview_drag((.50, .50), (.50, .65))
                 vertical = pose()
-                for previous, current in ((initial, horizontal), (horizontal, vertical)):
-                    self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous, current)
+                preview_drag((.50, .75), (.50, .25))
+                reverse = pose()
+                # A 15% vertical drag should pitch by .15 radians without yaw.
+                self.assertAlmostEqual(horizontal[2]['x'] - initial[2]['x'], -.18 * math.pi, delta=.03)
+                self.assertAlmostEqual(vertical[2]['y'] - horizontal[2]['y'], .15, delta=.02,
+                                       msg=page.evaluate("previewEvents"))
+                self.assertAlmostEqual(vertical[2]['x'], horizontal[2]['x'], delta=.01)
+                self.assertAlmostEqual(reverse[2]['y'], .35, delta=.02)
+                for previous, current in ((initial, horizontal), (vertical, reverse)):
+                    self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous[:2], current[:2])
                                            for k in ('x', 'y')), 1)
-                preview_poses.append((initial, horizontal, vertical))
+                preview_poses.append((initial, horizontal, vertical, reverse))
                 self.assertEqual(self.game_state(page), before)
                 page.locator('#studioDone').click()
                 self.require_scene(page)
@@ -877,18 +908,33 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#studioDone").click()
         expect(page.locator("#tableScene")).to_have_attribute("data-panorama", "grove", timeout=30000)
         samples = page.evaluate("""async () => {
-            const scene = QC21Scene, canvas = document.querySelector('#tableScene canvas');
-            const ctx = document.createElement('canvas').getContext('2d');
+            // Read the actual globe draw before foreground trees or furniture
+            // cover the compass and before WebKit discards the back buffer.
+            const {Mesh} = await import('/vendor/three.module.min.js');
+            const scene = QC21Scene, original = Mesh.prototype.onAfterRender;
             const cards = [...document.querySelectorAll('#dhand .card, #seats .card')];
             const samples = [];
-            scene.resetView();
-            for (const step of [0, 90, 80, 10, 10, 80, 90]) {
-                scene.orbitBy(step, 0);
-                await new Promise(requestAnimationFrame);
-                // Read a small patch above the table before the frame is presented.
-                ctx.drawImage(canvas, canvas.width/2-6, canvas.height*.07, 12, 12, 0, 0, 1, 1);
-                const rgb = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
-                samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
+            let rgb;
+            Mesh.prototype.onAfterRender = function(renderer, ...args) {
+                original.call(this, renderer, ...args);
+                if (this.renderOrder !== -30 || this.geometry.type !== 'SphereGeometry'
+                    || renderer.getRenderTarget()) return;
+                const gl = renderer.getContext(), pixel = new Uint8Array(4);
+                gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1,
+                              1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+                rgb = Array.from(pixel.slice(0, 3));
+            };
+            try {
+                scene.resetView();
+                for (const step of [0, 90, 80, 10, 10, 80, 90]) {
+                    rgb = null;
+                    scene.orbitBy(step, 0);
+                    await new Promise(requestAnimationFrame);
+                    if (!rgb) throw Error('No panorama draw for orbit step ' + step);
+                    samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
+                }
+            } finally {
+                Mesh.prototype.onAfterRender = original;
             }
             return samples;
         }""")

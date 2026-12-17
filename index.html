@@ -1223,12 +1223,12 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: 42932ffa71066929 -->
-<link rel="stylesheet" href="table-scene.css?v=e5309b7d0e7be0a7">
+<!-- Scene assets: ac775790c1ac9229 -->
+<link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=b95124cda948f353" defer></script>
+<script src="table-scene.js?v=37411a570a539c22" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1492,7 +1492,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <p class="note" id="ambienceNote">World sounds and quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
- <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach"></label>
+ <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach" aria-describedby="coachNote"></label>
+ <p class="note" id="coachNote" hidden>Strategy coach is off at shared tables. Your solo preference is saved.</p>
  <label class="opt">Casino hand signals instead of buttons: tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split<input type="checkbox" id="oSig"></label>
  <label class="opt">Show Hi-Lo card count<input type="checkbox" id="oCount"></label>
  <label class="opt">Dealer checks my count every few hands (hides the count display)<input type="checkbox" id="oQuiz"></label>
@@ -1566,7 +1567,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · d5c9bccdfa53';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b33d8215d99a';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3421,7 +3422,7 @@ function openM(id){const m=$('#'+id);
  if(id==='m-journey')journeyRender();
  if(id==='m-set'){
   for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
-  $('#oCoach').disabled=NET.on;$('#bReset').textContent='Reset bankroll and stats'}
+  $('#oCoach').disabled=NET.on;$('#coachNote').hidden=!NET.on;$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
  if(id==='m-look')casinoMakerOpen();
@@ -3933,9 +3934,10 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
  case'sit':if(pl&&!pl.gone){const out=d.out===true;if(!!pl.sitOut===out)break;pl.sitOut=out;
   if(phase==='betting'&&!busy){if(out)unReady(pl);if(!NET.pend.includes(pl)){showOppBet(pl);oppTag(pl);oppNote(pl,out?'Sitting out':'')}}else if(out)NET.ready.delete(id);
   toast(out?`${pl.name} is sitting out.`:`${pl.name} is back in.`);bcastSeats();checkReady();renderPlay()}break;
- /* a guest takes back their Ready before the deal: their chips go back to their stack and the table waits for them again */
  case'unready':{if(!pl||pl.gone)break;const r=NET.ready.get(id);if(!r||(typeof d.rid==='string'&&r.rid&&d.rid.slice(0,12)!==r.rid))break;if(phase!=='betting'||busy){NET.ready.delete(id);break}/* a Ready waiting for the next hand: its chips are counted again when this hand ends */
-  unReady(pl);if(!NET.pend.includes(pl)){showOppBet(pl);oppTag(pl);oppNote(pl,'')}bcastSeats();checkReady();markTarget();renderPlay();break}
+  // Cancel Ready unlocks the wager in place. Broadcasting an empty bet here
+  // would briefly refund the stack until the next editable bet update arrives.
+  NET.ready.delete(id);if(!NET.pend.includes(pl))oppNote(pl,'');bcastSeats();checkReady();markTarget();renderPlay();break}
  case'away':if(pl&&!pl.gone)awayNow(pl);break;
  case'bye':dropConn(id);break}}
 /* The dealer's own record of a guest's chips between hands. Guests report their bankroll too, but the dealer never takes their word for it. */

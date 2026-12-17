@@ -2,8 +2,8 @@
 
 **Status snapshot:** 2026-12-17T05:35Z UTC
 **Current public release:** POLISH-001 build d5c9bccdfa53, gh-pages d4cc31a (verified)
-**Active feature:** None
-**Current owner:** Unclaimed
+**Active feature:** STABILITY-001
+**Current owner:** ChatGPT, codex/stability-001. Claimed 2026-12-17T13:43Z, updated 15:34Z from 5fbc1b1. PR #50 ready for review. Tested a7b6e5a, build b33d8215d99a. All four workflows passed after retries. Awaiting merge and publication decision. No deployment.
 
 ## POLISH-001 — dealer, mobile rendering and atmosphere (published)
 

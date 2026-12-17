@@ -70,7 +70,8 @@ class SharedTableCoachTests(unittest.TestCase):
                 self.assertTrue(page.evaluate("document.querySelector('#bHint2').hidden"))
                 page.evaluate("__bj.openM('m-set')")
                 self.assertTrue(page.evaluate("document.querySelector('#oCoach').disabled"))
-                self.assertIn('coach is off', page.evaluate("document.querySelector('#setNote').textContent"))
+                self.assertTrue(page.locator('#coachNote').is_visible())
+                self.assertIn('coach is off', page.locator('#coachNote').text_content())
             self.assertGreater(turns, 0)
             browser.close()
 
@@ -122,6 +123,9 @@ class SharedTableCoachTests(unittest.TestCase):
                 seen = page.evaluate(WRONG_PLAY)
                 if seen['player']:
                     break
+            page.evaluate("__bj.openM('m-set')")
+            self.assertTrue(page.locator('#oCoach').is_enabled())
+            self.assertTrue(page.locator('#coachNote').is_hidden())
             self.assertTrue(seen['player'])
             self.assertTrue(seen['hint'][0])
             self.assertIn('coach', seen['toast'])
