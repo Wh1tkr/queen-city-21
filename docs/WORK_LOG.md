@@ -1212,3 +1212,7 @@ Release c29f426 deployed by Pages 49800862378. At 12:52:43Z the public root and 
 ## 2026-12-17T04:33Z — POLISH-001 claimed
 
 ChatGPT on codex/dealer-mobile-audio from 4430019. Justin requested dealer motion, mobile performance and atmosphere together, then publication. Tests and deployment pending.
+
+## 2026-12-17T04:38Z — POLISH-001 candidate 83ea430bf485
+
+On codex/dealer-mobile-audio after 1c8c8ad. Curved deals, reveal and collection, tray-to-felt settlement, cached lighting and shadow work, touch module preload and six optional audio profiles. Build stamp and syntax checked. Added WebKit payout flight coverage. Chromium executable absent locally, hosted tests and release pending. Physical iPhone untested.
