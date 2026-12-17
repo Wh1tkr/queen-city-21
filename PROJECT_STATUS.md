@@ -2,7 +2,7 @@
 
 **Status snapshot:** 2026-12-17T15:57Z
 **Current public release:** STABILITY-001 build b33d8215d99a, gh-pages 3584e73 (verified)
-**Active feature:** STABILITY-001 published. No active claim.
+**Active feature:** STABILITY-001 published. STABILITY-002 claimed by ChatGPT on codex/stability-002, started and updated 2026-12-17T17:09Z. Scope shared rounds, chips and badges in tests, scripts and index.html if needed, plus status and log.
 **Next:** Investigate intermittent shared-table timing, chip and badge captures. Physical iPhone checks pending. Accounts last.
 
 ## STABILITY-001 (published)

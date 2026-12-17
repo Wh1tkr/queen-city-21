@@ -1264,3 +1264,7 @@ PR #50, codex/stability-001, implementation a7b6e5a619a568d2145ec4d7e890a84b1642
 ## 2026-12-17T15:57Z — STABILITY-001 live
 
 Implementation a7b6e5a, PR #50 merged 8079645 on main. Published 3584e73 on gh-pages. Pages run 50094656312 succeeded. Public root, index.html and versioned table-scene.js and CSS matched build b33d8215d99a byte for byte. 61 local tests and four workflows passed with CI retries as described above. Investigate intermittent timing and verify on physical iPhone next.
+
+## 2026-12-17T17:09Z — STABILITY-002
+
+ChatGPT claimed codex/stability-002 from 59c991f for shared timing and chip/badge reliability. Testing pending.
