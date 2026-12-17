@@ -865,7 +865,6 @@
         const dest=spots.get(spot),roll=rolls[k];
         const at=t??1,u=paying?at:1-at;
         m.root.visible=t!==null&&at>0&&at<1;
-        if(!m.root.visible){el.style.opacity='0';continue;}
         const top=Math.ceil(roll.count/3);
         const tray=roll.parent.localToWorld(new THREE.Vector3((k-2.5)*.65,.39+.592*CHIP_STEP*top,.335));
         const size=dest.diameter;
