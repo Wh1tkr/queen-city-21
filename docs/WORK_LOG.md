@@ -1256,3 +1256,7 @@ On 60ad52c, PR #50, WebKit rendered the full compass correctly. Both preview ori
 ## 2026-12-17T14:36Z — STABILITY-001 short drag
 
 9ef9fcb on codex/stability-001 passed shared (23), core, panorama and 2D. Measured WebKit pitch travel .032 vs .15 in both orientations. Prevent native selection/drag in Maker outside the play container, pace the five mouse moves across frames and retain pointer diagnostics. New candidate b33d8215d99a passed 61 Node tests. Verify via PR #50. Earlier stale-tab and chip timing failures require recheck. Unpublished.
+
+## 2026-12-17T15:34Z — STABILITY-001 verification
+
+PR #50, codex/stability-001, implementation a7b6e5a619a568d2145ec4d7e890a84b1642fd21, build b33d8215d99a. Confirmed remote tree matches locally tested files. 61 local Node tests passed. All four Actions workflows finished successfully. Game and table service 50078691616 passed worlds (29 including both orientations and panorama), core, Chromium and WebKit saves and shared (retry 154414558913). Chip evidence 50078691712 passed 23 jobs after timeouts and retries. 2D 50078691641 passed 16 active jobs after repeating a missed first-hand badge capture. Simulator 50078691530 passed. Earlier shared failures included opening Friends, sit-out timing and payout text. A successful rerun does not establish that intermittent timing problems are gone. No physical iPhone test. No merge or deployment. Next step is publication decision. Main 5fbc1b1 and the public release remain unchanged by this work.
