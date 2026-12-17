@@ -1492,7 +1492,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <p class="note" id="ambienceNote">World sounds and quiet cards and chips from nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
- <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach"></label>
+ <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach" aria-describedby="coachNote"></label>
+ <p class="note" id="coachNote" hidden>Strategy coach is off at shared tables. Your solo preference is saved.</p>
  <label class="opt">Casino hand signals instead of buttons: tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split<input type="checkbox" id="oSig"></label>
  <label class="opt">Show Hi-Lo card count<input type="checkbox" id="oCount"></label>
  <label class="opt">Dealer checks my count every few hands (hides the count display)<input type="checkbox" id="oQuiz"></label>
@@ -1566,7 +1567,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · d5c9bccdfa53';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 7fdf739b5fb5';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3421,7 +3422,7 @@ function openM(id){const m=$('#'+id);
  if(id==='m-journey')journeyRender();
  if(id==='m-set'){
   for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
-  $('#oCoach').disabled=NET.on;$('#bReset').textContent='Reset bankroll and stats'}
+  $('#oCoach').disabled=NET.on;$('#coachNote').hidden=!NET.on;$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
  if(id==='m-look')casinoMakerOpen();

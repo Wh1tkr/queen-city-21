@@ -274,7 +274,13 @@ class ReadyTests(unittest.TestCase):
             guest.locator('#bDeal').click()
             host.wait_for_function(f'!__bj.NET.ready.has({guest_seat}.id)')
             self.assertFalse(guest.evaluate('__bj.NET.readyMe'))
-            self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start)
+            # Cancel unlocks the wager. The host first releases the reservation,
+            # then receives the guest's editable bets via the debounced bets message.
+            guest_state = guest.evaluate('[__bj.P.bank, __bj.bets.main]')
+            self.assertEqual(guest_state, [start - 25, 25])
+            host.wait_for_function(f'{guest_seat}.bets.main === 25')
+            self.assertEqual(host.evaluate(f'[{guest_seat}.bank, {guest_seat}.bets.main, {guest_seat}.funds]'),
+                             [*guest_state, start])
 
             # The guest can change the bet again, and the host's Deal shows up as a Ready mark on the guest's phone.
             guest.evaluate("document.querySelector('#rack [data-v=\"25\"]').click()")

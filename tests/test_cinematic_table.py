@@ -832,7 +832,9 @@ class CinematicTableTests(unittest.TestCase):
                 initial = pose()
                 preview_drag((.50, .50), (.68, .50))
                 horizontal = pose()
-                preview_drag((.50, .50), (.50, .65))
+                # Exercise a full pitch gesture. Lens auto-fit can hold the
+                # shoe near the same projected position on a short drag.
+                preview_drag((.50, .25), (.50, .75))
                 vertical = pose()
                 for previous, current in ((initial, horizontal), (horizontal, vertical)):
                     self.assertGreater(sum(abs(a[k] - b[k]) for a, b in zip(previous, current)
@@ -877,18 +879,33 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#studioDone").click()
         expect(page.locator("#tableScene")).to_have_attribute("data-panorama", "grove", timeout=30000)
         samples = page.evaluate("""async () => {
-            const scene = QC21Scene, canvas = document.querySelector('#tableScene canvas');
-            const ctx = document.createElement('canvas').getContext('2d');
+            // Read the actual globe draw before foreground trees or furniture
+            // cover the compass and before WebKit discards the back buffer.
+            const {Mesh} = await import('/vendor/three.module.min.js');
+            const scene = QC21Scene, original = Mesh.prototype.onAfterRender;
             const cards = [...document.querySelectorAll('#dhand .card, #seats .card')];
             const samples = [];
-            scene.resetView();
-            for (const step of [0, 90, 80, 10, 10, 80, 90]) {
-                scene.orbitBy(step, 0);
-                await new Promise(requestAnimationFrame);
-                // Read a small patch above the table before the frame is presented.
-                ctx.drawImage(canvas, canvas.width/2-6, canvas.height*.07, 12, 12, 0, 0, 1, 1);
-                const rgb = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
-                samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
+            let rgb;
+            Mesh.prototype.onAfterRender = function(renderer, ...args) {
+                original.call(this, renderer, ...args);
+                if (this.renderOrder !== -30 || this.geometry.type !== 'SphereGeometry'
+                    || renderer.getRenderTarget()) return;
+                const gl = renderer.getContext(), pixel = new Uint8Array(4);
+                gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1,
+                              1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+                rgb = Array.from(pixel.slice(0, 3));
+            };
+            try {
+                scene.resetView();
+                for (const step of [0, 90, 80, 10, 10, 80, 90]) {
+                    rgb = null;
+                    scene.orbitBy(step, 0);
+                    await new Promise(requestAnimationFrame);
+                    if (!rgb) throw Error('No panorama draw for orbit step ' + step);
+                    samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
+                }
+            } finally {
+                Mesh.prototype.onAfterRender = original;
             }
             return samples;
         }""")
