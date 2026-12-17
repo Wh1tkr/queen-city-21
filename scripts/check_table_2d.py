@@ -5,6 +5,7 @@ This records actual full-page browser output and geometry, not a simulated
 render or a 3D fallback. Baseline observations are not candidate acceptance.
 """
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -438,11 +439,31 @@ class Capture:
         png = self.step("full-page screenshot " + name, lambda: self.page.screenshot(
             path=self.output / filename, full_page=True, animations="disabled", timeout=15000))
         if name == "native-first-hand-badge":
-            still_visible = self.page.evaluate(
-                "document.querySelector('#toast.show')?.textContent.includes('First hand')")
+            # WebKit can return the screenshot after the toast has expired.
+            # Inspect the real PNG at the measured location, not a later DOM.
             badge = row["geometry"].get("toast") or {}
+            self.check("first-hand badge text before capture",
+                       row["toast_visible"] and "First hand" in badge.get("text", ""), badge)
+            pixels = self.page.evaluate("""async ([data, rect, scale]) => {
+                const img = new Image();
+                img.src = "data:image/png;base64," + data;
+                await img.decode();
+                const canvas = document.createElement("canvas");
+                const w = canvas.width = Math.round((rect.width - 12) * scale);
+                const h = canvas.height = Math.round((rect.height - 6) * scale);
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, -Math.round((rect.x+6)*scale), -Math.round((rect.y+3)*scale));
+                const rgba = ctx.getImageData(0,0,w,h).data;
+                let paper=0, ink=0;
+                for(let i=0;i<rgba.length;i+=4) {
+                    const [r,g,b,a]=[rgba[i],rgba[i+1],rgba[i+2],rgba[i+3]];
+                    if(a>240 && Math.abs(r-244)<14 && Math.abs(g-239)<14 && Math.abs(b-226)<14) paper++;
+                    if(a>240 && r<90 && g<90 && b<90) ink++;
+                }
+                return {paper:paper/(w*h), ink:ink/(w*h)};
+            }""", [base64.b64encode(png).decode("ascii"), badge, self.profile["dpr"]])
             self.check("native first-hand badge captured before expiry",
-                       row["toast_visible"] and "First hand" in badge.get("text", "") and still_visible, badge)
+                       pixels["paper"] > 0.50 and pixels["ink"] > 0.015, pixels)
         row.update(screenshot=filename, sha256=hashlib.sha256(png).hexdigest(),
                    capture_kind="unmodified full page, all game UI included", expected_surface=surface)
         self.check("capture uses requested surface " + name, row["geometry"]["activeSurface"] == surface,

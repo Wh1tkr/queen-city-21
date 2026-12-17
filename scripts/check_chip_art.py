@@ -183,8 +183,8 @@ class ChipCheck:
                 self.page.mouse.click(before["x"], before["y"])
             # Wait for actual delivery before inspecting the wager. Never retry a bet.
             self.page.wait_for_function(
-                "window.__chipPointerEvents.some(e=>e.type==='pointerup' && e.trusted)", timeout=10000)
-            self.page.evaluate("() => new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
+                "window.__chipPointerEvents.some(e=>e.type==='pointerup' && e.trusted) && "
+                "window.__chipPointerEvents.some(e=>e.type==='click')", polling=50, timeout=15000)
         finally:
             action["events"] = self.page.evaluate("window.__chipPointerEvents||[]")
             action["after"] = self.page.evaluate("""() => ({bank:__bj.P.bank,bets:{...__bj.bets},

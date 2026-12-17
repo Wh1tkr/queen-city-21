@@ -1276,3 +1276,7 @@ Build 0db42d380c2b on codex/stability-002. Gate delayed wager updates on betting
 ## 2026-12-17T17:18Z — STABILITY-002 capture timing
 
 PR #51 e81b6d5 WebKit phone job 154508908732 saw First hand at geometry measurement but failed the new post-capture assertion after report writes. Buffer the report in memory for this capture and verify immediately after the PNG, without stopping the game clock or changing the DOM. Added rapid second press regression tests in Original 2D and 3D. All 59 local Node tests passed. Build unchanged. Await fresh browser results.
+
+## 2026-12-17T17:27Z — STABILITY-002 image verification
+
+WebKit job 154511645788 captured the correct badge. Inspection of artifact 17141833603 showed the delayed DOM check failed after the screenshot. Check text and geometry before capture and require the light background and dark lettering in the actual PNG. Measured background coverage 68% in the captured badge and 0% after expiry. Wait for trusted release and click without two redundant software WebGL frames after every press. Keep pre-input hit tests, wager accounting and screenshot paint checks. Runtime remains 0db42d380c2b. Browser runs pending.
