@@ -1223,7 +1223,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: 1a620aebced453a7 -->
+<!-- Scene assets: c09f2bdbf2184ac4 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1489,7 +1489,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Dealer voice<input type="checkbox" id="oDealerVoice" aria-describedby="dealerNote"></label>
- <div class="opt"><span class="note" id="dealerNote">Hear hand totals and table calls in 2D and 3D.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
+ <div class="opt"><span class="note" id="dealerNote">Hand totals, table calls and the occasional wisecrack. Tap to hear different lines.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Stereo world sounds and quiet play at nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
@@ -1569,7 +1569,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · f21cf8856e2d';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 0ae98a4acd70';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2132,9 +2132,9 @@ const TAKES={deal:['slide',8],flip:['place',4],collect:['shove',4],chip:['lay',3
 let shufH=null;
 /* With sound off nothing is fetched. With sound on, one take of each sound loads first and the rest follow when the phone is idle. */
 let soundsLoading=false;
-// Local recorded calls. Offsets and durations are milliseconds in dealer-v1.
+// Local recorded calls. Offsets and durations are milliseconds in dealer-v2.
 // No synthetic speech service, player names, network messages or game delays.
-const dealerCues={"welcome":[200,2152],"bets":[2552,945],"closed":[3697,921],"good":[4818,1234],"shuffle":[6252,1301],"insurance":[7753,1242],"even":[9195,834],"clear":[10229,1005],"natural":[11435,1439],"natural2":[13074,2222],"house":[15496,1279],"both":[16975,1684],"double":[18859,1580],"split":[20640,1007],"aces":[21846,1952],"bust":[23999,698],"bust2":[24896,778],"twentyone":[25874,1522],"dbust":[27595,956],"dbust2":[28751,1132],"push":[30083,828],"push2":[31111,1467],"win":[32778,577],"win2":[33556,848],"win3":[34603,1023],"loss":[35826,869],"loss2":[36896,1000],"ll":[38096,1201],"tri":[39497,1110],"bu":[40807,914],"first":[41921,890],"next":[43011,888],"test":[44099,2598],"casino":[46898,1678],"orbital":[48775,1161],"grove":[50136,1507],"abyss":[51843,1375],"volcanic":[53418,1249],"christmas":[54867,1314],"p4":[56381,601],"p5":[57182,642],"p6":[58024,655],"p7":[58879,627],"p8":[59706,584],"p9":[60490,613],"p10":[61303,558],"p11":[62062,670],"p12":[62931,660],"p13":[63792,763],"p14":[64754,770],"p15":[65725,726],"p16":[66651,776],"p17":[67627,882],"p18":[68709,678],"p19":[69588,784],"p20":[70572,706],"s12":[71477,936],"s13":[72613,977],"s14":[73790,1028],"s15":[75018,1011],"s16":[76229,1020],"s17":[77449,1063],"s18":[78713,955],"s19":[79868,1015],"s20":[81082,931],"d17":[82213,1245],"d18":[83658,1119],"d19":[84978,1211],"d20":[86389,1128],"d21":[87718,1292]};
+const dealerCues={"welcome":[200,1704],"bets":[2104,945],"closed":[3250,921],"good":[4370,1205],"shuffle":[5775,1301],"insurance":[7276,1242],"even":[8718,834],"clear":[9753,1237],"natural":[11189,1439],"natural2":[12829,2222],"house":[15251,1097],"both":[16548,1957],"double":[18705,2005],"split":[20910,1267],"aces":[22377,1952],"bust":[24530,698],"bust2":[25427,1035],"twentyone":[26662,1522],"dbust":[28384,696],"dbust2":[29280,952],"push":[30432,828],"push2":[31460,790],"win":[32449,797],"win2":[33446,848],"win3":[34494,1023],"loss":[35717,985],"loss2":[36902,924],"ll":[38026,1201],"tri":[39427,1110],"bu":[40737,914],"first":[41852,890],"next":[42942,888],"test":[44029,2598],"casino":[46828,2122],"orbital":[49150,1912],"grove":[51262,1946],"abyss":[53408,2084],"volcanic":[55692,1801],"christmas":[57693,1590],"p4":[59484,601],"p5":[60284,642],"p6":[61127,655],"p7":[61982,627],"p8":[62809,584],"p9":[63593,613],"p10":[64406,558],"p11":[65164,670],"p12":[66034,660],"p13":[66894,763],"p14":[67857,770],"p15":[68827,726],"p16":[69754,776],"p17":[70730,882],"p18":[71812,678],"p19":[72690,784],"p20":[73674,706],"s12":[74580,936],"s13":[75716,977],"s14":[76893,1028],"s15":[78121,1011],"s16":[79332,1020],"s17":[80552,1063],"s18":[81815,955],"s19":[82970,1015],"s20":[84185,931],"d17":[85316,1430],"d18":[86946,1021],"d19":[88167,1010],"d20":[89377,969],"d21":[90547,1304],"break1":[92050,2134],"break2":[94385,2166],"break3":[96750,1753],"break4":[98703,2075],"break5":[100978,2576],"break6":[103754,2382],"byOne1":[106335,2262],"byOne2":[108797,2154],"byOne3":[111151,2194],"tie1":[113545,1493],"tie2":[115238,1809],"tie3":[117248,1825],"nice1":[119273,2171],"nice2":[121644,2000],"nice3":[123844,1941],"tie20":[125985,1839],"beat20":[128024,2339],"naturalJ":[130563,2215],"naturalK":[132978,2170],"exact22":[135348,2852],"exact22b":[138401,2749]};
 let dealerAudio=null,dealerLoading=null,callSerial=0,speaking=null;
 const callCounts=new Map();
 function alternateCall(...choices){
@@ -2145,7 +2145,7 @@ function alternateCall(...choices){
 function loadDealer(){
  if(dealerAudio)return Promise.resolve(dealerAudio);
  if(!dealerLoading){
-  dealerLoading=fetch('snd/dealer-v1.mp3').then(r=>{
+  dealerLoading=fetch('snd/dealer-v2.mp3').then(r=>{
    if(!r.ok)throw Error('Dealer audio unavailable');
    return r.arrayBuffer();
   }).then(bytes=>{
@@ -2171,41 +2171,63 @@ function canCall(key){
 }
 // Keep only the latest call. Short gaps let the previous word land without
 // queuing outdated announcements behind a fast player's decisions.
-async function dealerCall(key){
- if(!Object.hasOwn(dealerCues,key)||!canCall(key))return;
+async function dealerCall(key,preview=false){
+ const context=preview?'test':key;
+ if(!Object.hasOwn(dealerCues,key)||!canCall(context))return;
  const serial=++callSerial,bus=effectBus,start=performance.now();
  try{
   const buffer=await loadDealer();
-  if(serial!==callSerial||bus!==effectBus||!canCall(key))return;
-  if(!buffer){if(key==='test')toast('Dealer audio could not load. Try again.');return}
+  if(serial!==callSerial||bus!==effectBus||!canCall(context))return;
+  if(!buffer){if(context==='test')toast('Dealer audio could not load. Try again.');return}
   if(key==='welcome'||key==='bets'){
    if(phase!=='betting'||busy)return;
-  }else if(key!=='test'&&performance.now()-start>1800)return;
+  }else if(context!=='test'&&performance.now()-start>1800)return;
   if(speaking){
    const remaining=speaking.end-ac.currentTime;
-   if(remaining>0&&remaining<1.32)await sleep(remaining*1000+55);
-   if(serial!==callSerial||bus!==effectBus||!canCall(key))return;
+   if(remaining>0&&remaining<1.65)await sleep(remaining*1000+55);
+   if(serial!==callSerial||bus!==effectBus||!canCall(context))return;
    if(speaking)quietDealer();
   }
   const [offset,duration]=dealerCues[key],source=ac.createBufferSource(),volume=ac.createGain();
   source.buffer=buffer;volume.gain.value=.86;source.connect(volume).connect(bus);
-  const when=ac.currentTime+.045,rate=key==='test'?1:Math.min(1.12,1+.06*(P.set.speed-1));
+  const when=ac.currentTime+.045,rate=context==='test'?1:Math.min(1.12,1+.06*(P.set.speed-1));
   source.playbackRate.value=rate;
   source.onended=()=>{if(speaking?.source===source)speaking=null;source.disconnect();volume.disconnect()};
   source.start(when,offset/1000,duration/1000);
   speaking={source,volume,end:when+duration/1000/rate};
- }catch{if(key==='test')toast('Dealer audio unavailable on this device.')}
+ }catch{if(context==='test')toast('Dealer audio unavailable on this device.')}
 }
 function callTotal(h){
  const {t,soft}=hv(h.cards);
  dealerCall(t===21?'twentyone':(soft?'s':'p')+t);
 }
+// Humor follows only public outcomes. A quiet hand between remarks keeps
+// the next call clear. No card/shuffle randomness is consumed by speech.
+let banterRest=0;
+function tableLine(short,...remarks){
+ if(banterRest>0){banterRest--;return short}
+ const line=alternateCall(...remarks);
+ banterRest=alternateCall('restOne','restTwo')==='restOne'?1:2;
+ return line;
+}
+function callBust(total){
+ const brief=alternateCall('dbust','dbust2');
+ dealerCall(total===22?tableLine(brief,'exact22','exact22b','break3'):
+  tableLine(brief,'break5','break1','break4','break2','break6','break3'));
+}
 function callResult(entry){
- if(entry?.hands?.length!==1)return;
- const result=entry.hands[0].result;
- if(result==='push'&&!dBJ())dealerCall(alternateCall('push','push2'));
- else if(result==='win'&&hv(dealer.cards).t<=21)dealerCall(alternateCall('win2','win','win3'));
- else if(result==='lose'&&!dBJ())dealerCall(alternateCall('loss','skip','loss2'));
+ if(entry?.hands?.length!==1||dBJ())return;
+ const hand=entry.hands[0],d=hv(dealer.cards).t;
+ if(hand.result==='push'){
+  const brief=alternateCall('push','push2');
+  dealerCall(d===20?tableLine(brief,'tie20','tie2','tie3'):tableLine(brief,'tie1','tie3','tie2'));
+ }else if(hand.result==='win'&&d<=21){
+  const brief=alternateCall('win2','win','win3');
+  const margin=hv(decC(hand.cards)).t-d;
+  if(margin===1)dealerCall(d===20?tableLine(brief,'beat20','byOne3','byOne2'):
+   tableLine(brief,'byOne2','byOne1','byOne3'));
+  else dealerCall(tableLine(brief,'nice2','nice1','nice3'));
+ }else if(hand.result==='lose')dealerCall(alternateCall('loss','skip','loss2'));
 }
 
 function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}soundsLoading=true;
@@ -3031,7 +3053,8 @@ async function announceNatural(players,house){
  call.querySelector('strong').textContent=who;call.querySelector('small').textContent=detail;
  call.classList.toggle('house',house);hideMsg();call.hidden=false;
  if(house)dealerCall(players.includes(ME)&&!ME.even?'both':'house');
- else if(players.includes(ME))dealerCall(alternateCall('natural','natural2',DE.classList.contains('scene3d')?P.set.look.world:'natural'));
+ else if(players.includes(ME))dealerCall(tableLine(alternateCall('natural','natural2'),'naturalJ',
+  DE.classList.contains('scene3d')?P.set.look.world:'natural2','naturalK'));
  $('#bj-live').textContent=who+'. Blackjack. '+detail;
  ui(house?'Dealer shows blackjack':'Paying blackjack…');
  DE.classList.toggle('house-bj',house);DE.classList.add('bjon');
@@ -3099,7 +3122,7 @@ async function applyAction(pl,h,{a,automatic}){
  updSeat(h)}
 async function dealerDraw(){for(;;){const{t,soft}=hv(dealer.cards);if(t<17||(t===17&&soft&&R.h17)){await sleep(T(320));await dealDealer(false)}else break}
  const d=hv(dealer.cards).t;
- dealerCall(d>21?alternateCall('dbust','dbust2'):'d'+d);
+ if(d>21){if(ME.side?.bu)dealerCall('dbust');else callBust(d)}else dealerCall('d'+d);
  if(d>21){msg('Dealer busts',`${d} on ${dealer.cards.length} cards`,T(1400));await sleep(T(500))}else{msg(`Dealer has ${d}`,'',T(1100));await sleep(T(400))}}
 async function dealerPlay(order){stillHere();phase='dealer';busy=true;markActive();$$('.opp').forEach(e=>e.classList.remove('turn'));ui('Dealer plays…');await sleep(T(300));await revealHole();
  const live=order.some(pl=>pl.hands.some(h=>!h.settled)),bu=order.some(pl=>pl.side.bu);
@@ -4451,7 +4474,10 @@ $('#oDealerVoice').onchange=e=>{
  P.set.dealerVoice=e.target.checked;quietDealer();syncSoundSettings();save();
  if(P.set.dealerVoice){audioWake();dealerCall('test')}
 };
-$('#bDealerTest').onclick=()=>{audioWake();dealerCall('test')};
+$('#bDealerTest').onclick=()=>{
+ audioWake();quietDealer();
+ dealerCall(alternateCall('break5','byOne2','tie1','d19','naturalJ','test'),true);
+};
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
  if(trackFailed&&tableTrack){trackFailed=false;tableTrack.load()}
