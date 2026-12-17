@@ -38,14 +38,14 @@ test('the dealer calls soft totals and outcomes without describing a hidden card
   const calls=[];
   const {total,finish}=vm.runInNewContext(
     section('function callTotal(h)','function loadSounds()')+';({total:callTotal,finish:callResult})',
-    {dealerCall:k=>calls.push(k),hv:cards=>cards,alternateCall:k=>k,dBJ:()=>false,dealer:{cards:{t:18}}});
+    {dealerCall:k=>calls.push(k),hv:cards=>cards,decC:cards=>cards,alternateCall:k=>k,dBJ:()=>false,dealer:{cards:{t:18}}});
   total({cards:{t:17,soft:true}});
   total({cards:{t:17,soft:false}});
   total({cards:{t:21,soft:true}});
-  finish({hands:[{result:'win'}]});
+  finish({hands:[{result:'win',cards:{t:19}}]});
   finish({hands:[{result:'push'}]});
   finish({hands:[{result:'win'},{result:'lose'}]});
-  assert.deepEqual(calls,['s17','p17','twentyone','win2','push']);
+  assert.deepEqual(calls,['s17','p17','twentyone','byOne2','push']);
 });
 
 test('fast play drops superseded calls and mute cancels pending speech',async()=>{
@@ -66,4 +66,29 @@ test('fast play drops superseded calls and mute cancels pending speech',async()=
   pending.forEach(resolve=>resolve());
   await next;
   assert.equal(starts.length,1);
+});
+
+test('banter matches the outcome, rotates and leaves quiet hands between jokes',()=>{
+  function room(d){
+    const calls=[];
+    const api=vm.runInNewContext(
+      section('const callCounts=', 'function loadDealer(')+section('function callTotal(h)','function loadSounds()')+
+      ';({finish:callResult,bust:callBust})',{dealerCall:k=>calls.push(k),dealer:{cards:{t:d}},
+       dBJ:()=>false,hv:x=>x,decC:x=>x});
+    return {calls,bust:api.bust,result:(result,t)=>api.finish({hands:[{result,cards:{t}}]})};
+  }
+  const table=room(20);
+  table.result('win',21);
+  table.result('push',20);
+  table.result('push',20);
+  table.bust(22);
+  table.bust(23);
+  table.bust(22);
+  assert.deepEqual(table.calls,['beat20','push','tie20','dbust','dbust2','exact22']);
+  const other=room(17);
+  other.bust(24);
+  other.result('lose',16);
+  other.result('win',19);
+  other.result('win',19);
+  assert.deepEqual(other.calls,['break5','loss','win2','nice2']);
 });

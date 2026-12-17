@@ -6,7 +6,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
-assets = ("snd/dealer-v1.mp3", "chip-art.js", "session-guard.js", "journey.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "sw.js",
+assets = ("snd/dealer-v2.mp3", "chip-art.js", "session-guard.js", "journey.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "sw.js",
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
           "img/worlds/casino-exterior-v2.webp",
