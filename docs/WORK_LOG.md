@@ -1272,3 +1272,7 @@ ChatGPT claimed codex/stability-002 from 59c991f for shared timing and chip/badg
 ## 2026-12-17T17:13Z — STABILITY-002 candidate
 
 Build 0db42d380c2b on codex/stability-002. Gate delayed wager updates on betting state, protect current stake during shuffle, release the previous gesture guard on a new press, give opening badges a reading interval after the deal. Browser checks wait for active sessions, shared hand, receipt and chip input and verify badge text through capture. Local 42 Node checks, inline JS syntax, Python compilation, build marker passed. Browser runs pending on GitHub (no local Chromium or Playwright WebKit executable). No deployment yet.
+
+## 2026-12-17T17:18Z — STABILITY-002 capture timing
+
+PR #51 e81b6d5 WebKit phone job 154508908732 saw First hand at geometry measurement but failed the new post-capture assertion after report writes. Buffer the report in memory for this capture and verify immediately after the PNG, without stopping the game clock or changing the DOM. Added rapid second press regression tests in Original 2D and 3D. All 59 local Node tests passed. Build unchanged. Await fresh browser results.

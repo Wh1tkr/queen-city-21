@@ -174,6 +174,18 @@ for (const physical of [false, true]) {
     }
   });
 
+  test(`${view}: a new press inside the prior hold's click guard still bets once`, () => {
+    const f = fixture(physical);
+    f.fire('pointerdown', {timeStamp:100});
+    f.release(600);
+    assert.equal(f.snapshot().bank, 10000);
+    f.advance(20);
+    f.fire('pointerdown', {timeStamp:620, pointerId:2});
+    f.release(630, {pointerId:2});
+    assert.equal(f.snapshot().bank, 9975);
+    assert.equal(f.snapshot().flips, 1);
+  });
+
   test(`${view}: a hold suppresses its click, then permits the next tap`, () => {
     const f = fixture(physical);
     f.fire('pointerdown', {timeStamp:100});

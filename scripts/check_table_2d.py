@@ -357,7 +357,11 @@ class Capture:
         }
         self.save()
 
+    defer_report = False
+
     def save(self):
+        if self.defer_report:
+            return
         self.report["elapsed_seconds"] = round(time.monotonic() - self.started, 3)
         target = self.output / (self.args.label + "-" + self.args.profile + ".json")
         temporary = target.with_suffix(".tmp")
@@ -433,6 +437,12 @@ class Capture:
         filename = self.args.label + "-" + self.args.profile + "-" + name + ".png"
         png = self.step("full-page screenshot " + name, lambda: self.page.screenshot(
             path=self.output / filename, full_page=True, animations="disabled", timeout=15000))
+        if name == "native-first-hand-badge":
+            still_visible = self.page.evaluate(
+                "document.querySelector('#toast.show')?.textContent.includes('First hand')")
+            badge = row["geometry"].get("toast") or {}
+            self.check("native first-hand badge captured before expiry",
+                       row["toast_visible"] and "First hand" in badge.get("text", "") and still_visible, badge)
         row.update(screenshot=filename, sha256=hashlib.sha256(png).hexdigest(),
                    capture_kind="unmodified full page, all game UI included", expected_surface=surface)
         self.check("capture uses requested surface " + name, row["geometry"]["activeSurface"] == surface,
@@ -473,16 +483,22 @@ class Capture:
         self.step("require one actual $25 wager", lambda: self.page.wait_for_function(
             "__bj.bets.main===25 && __bj.P.bank===975"))
         self.stage_shoe(['8S', '9D', '8H', '7C', '2S', '3D', '4H', '5C', 'TS'])
-        self.deal()
-        if self.args.acceptance:
+        if not self.args.acceptance:
+            self.deal()
+            return
+        # Writing the full growing JSON report around each browser operation can
+        # outlast the real badge. Keep the game clock running and flush once.
+        self.report["current_step"] = "deal and capture native first-hand badge"
+        self.save()
+        self.defer_report = True
+        try:
+            self.deal()
             self.step("require first native hand badge", lambda: self.page.wait_for_function(
                 "document.querySelector('#toast.show')?.textContent.includes('First hand')", timeout=3000))
-            row = self.capture("native-first-hand-badge", wait_toast=False)
-            badge = row["geometry"].get("toast") or {}
-            self.check("native first-hand badge captured before expiry",
-                       row["toast_visible"] and "First hand" in badge.get("text", "") and
-                       self.page.locator("#toast").evaluate(
-                           "el=>el.classList.contains('show') && el.textContent.includes('First hand')"), badge)
+            self.capture("native-first-hand-badge", wait_toast=False)
+        finally:
+            self.defer_report = False
+            self.save()
 
     def surface_capture(self, name, selector):
         row = self.capture(name, surface=name)
