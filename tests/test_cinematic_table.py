@@ -137,6 +137,17 @@ class CinematicTableTests(unittest.TestCase):
         page.locator("#bDeal").click()
         page.wait_for_function("__bj.phase === 'player' && !__bj.busy")
         page.evaluate("""() => {
+            // Software WebGL can render fewer than two frames during a
+            // normal payout. Give the real flight time to cross the table.
+            const speed = __bj.P.set.speed;
+            __bj.P.set.speed = .10;
+            const watch = new MutationObserver(() => {
+                if ([...document.querySelectorAll('.chip.ghost')].some(el => el.dealerFlight?.paying)) {
+                    __bj.P.set.speed = speed;
+                    watch.disconnect();
+                }
+            });
+            watch.observe(document.querySelector('#root'), {childList:true});
             window.payoutFrames = [];
             function sample() {
                 const chip = [...document.querySelectorAll('.chip.ghost')].find(el => el.dealerFlight?.paying);

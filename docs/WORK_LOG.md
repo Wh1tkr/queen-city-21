@@ -1216,3 +1216,7 @@ ChatGPT on codex/dealer-mobile-audio from 4430019. Justin requested dealer motio
 ## 2026-12-17T04:38Z — POLISH-001 candidate 83ea430bf485
 
 On codex/dealer-mobile-audio after 1c8c8ad. Curved deals, reveal and collection, tray-to-felt settlement, cached lighting and shadow work, touch module preload and six optional audio profiles. Build stamp and syntax checked. Added WebKit payout flight coverage. Chromium executable absent locally, hosted tests and release pending. Physical iPhone untested.
+
+## 2026-12-17T04:55Z — POLISH-001 verification after merge cf64e1b
+
+PR 49 implementation 9855cc6. 57 Node checks passed, all six mocked audio profiles switched and stopped on mute. Chromium phone and desktop split/double payouts and drag passed, as did the 2D workflow, WebKit saves, dealer peek and reduced motion. The WebKit payout test sampled one frame only; slow the fixture for settlement and add 48 deterministic Three.js path checks (passed locally). Production timing unchanged. The prior WebKit panorama and rotated camera failures recur. iPhone simulator OCR reached bets open but expected lobby. Chip badge and timeout jobs retried. No physical iPhone check. Pages pending.
