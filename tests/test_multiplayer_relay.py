@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
-from test_table import serve_checkout
+from test_table import serve_checkout, wait_for_game
 
 
 BLOCK_PEER = """
@@ -74,6 +74,7 @@ class SharedTableRelayTests(unittest.TestCase):
             host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
+                wait_for_game(page)
                 page.locator('#hFriends').click()
             host.locator('#mpTab [data-tab="host"]').click()
             host.locator('#bHost').click()
@@ -94,6 +95,7 @@ class SharedTableRelayTests(unittest.TestCase):
             host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
+                wait_for_game(page)
                 page.locator('#hFriends').click()
             guest.evaluate('__bj.P.set.mpOwn = true')
             host.locator('#mpTab [data-tab="host"]').click()
@@ -151,6 +153,7 @@ class SitOutTests(unittest.TestCase):
         host, guest = relay_players(browser)
         for page in [host, guest]:
             page.goto('https://table.test')
+            wait_for_game(page)
             page.locator('#hFriends').click()
             page.evaluate('__bj.P.set.speed = 4')
         host.locator('#mpTab [data-tab="host"]').click()
@@ -188,7 +191,8 @@ class SitOutTests(unittest.TestCase):
             host.locator('#bDeal').click()
             host.wait_for_function("__bj.phase !== 'betting'", timeout=5000)
             self.assertTrue(host.evaluate(PLAY_OUT))
-            guest.wait_for_function('__bj.NET.meIn === false && __bj.phase === "betting" && !__bj.busy', timeout=30000)
+            rn = host.evaluate('__bj.NET.rn')
+            guest.wait_for_function(f'__bj.NET.rn === {rn} && __bj.NET.meIn === false && __bj.phase === "betting" && !__bj.busy', timeout=30000)
             self.assertEqual(guest.evaluate('__bj.P.bank'), start)
             self.assertEqual(host.evaluate(f'{guest_seat}.bank'), start)
             self.assertTrue(host.evaluate(f'!{guest_seat}.gone && !{guest_seat}.away'))
@@ -232,10 +236,13 @@ class SitOutTests(unittest.TestCase):
             host.locator('#bDeal').click()
             self.bet(guest)
             guest.locator('#bDeal').click()
-            guest.wait_for_function("__bj.phase !== 'betting'", timeout=10000)
+            host.wait_for_function("__bj.phase !== 'betting'", timeout=10000)
+            rn = host.evaluate('__bj.NET.rn')
+            guest.wait_for_function(f"__bj.NET.rn === {rn} && __bj.NET.meIn && __bj.phase !== 'betting'", timeout=10000)
             self.assertEqual(guest.evaluate("document.querySelector('#bSit').textContent"), 'Sit out next hand')
             guest.locator('#bSit').click()
             host.wait_for_function(f'{guest_seat}.sitOut === true')
+            self.assertEqual(guest.evaluate('__bj.ME.rb.main'), 25)
             # still in this hand: the guest plays it out
             for page in [guest, host]:
                 page.evaluate(f'() => {{ window.__done = null; ({PLAY_OUT})().then(v => window.__done = v); }}')

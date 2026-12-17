@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
-from test_table import ROOT
+from test_table import ROOT, wait_for_game
 
 SERVICE = os.environ.get("QC21_SERVICE", "").rstrip("/")
 BLOCK_PEER = """
@@ -50,6 +50,7 @@ class TableServiceTests(unittest.TestCase):
             host, guest = host_ctx.new_page(), guest_ctx.new_page()
             for page in (host, guest):
                 page.goto("https://table.test/")
+                wait_for_game(page)
                 page.locator("#hFriends").click()
             host.locator('#mpTab [data-tab="host"]').click()
             host.locator("#bHost").click()

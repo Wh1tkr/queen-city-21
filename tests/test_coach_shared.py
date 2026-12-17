@@ -45,6 +45,7 @@ class SharedTableCoachTests(unittest.TestCase):
             host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
+                wait_for_game(page)
                 page.locator('#hFriends').click()
                 page.evaluate('__bj.P.set.speed = 4; __bj.P.set.coach = true; __bj.P.set.sig = false')
             host.locator('#mpTab [data-tab="host"]').click()
@@ -81,6 +82,7 @@ class SharedTableCoachTests(unittest.TestCase):
             host, guest = relay_players(browser)
             for page in [host, guest]:
                 page.goto('https://table.test')
+                wait_for_game(page)
                 page.locator('#hFriends').click()
                 page.evaluate('__bj.P.set.speed = 4')
             host.locator('#mpTab [data-tab="host"]').click()

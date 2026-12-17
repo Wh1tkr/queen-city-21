@@ -478,7 +478,11 @@ class Capture:
             self.step("require first native hand badge", lambda: self.page.wait_for_function(
                 "document.querySelector('#toast.show')?.textContent.includes('First hand')", timeout=3000))
             row = self.capture("native-first-hand-badge", wait_toast=False)
-            self.check("native first-hand badge captured before expiry", row["toast_visible"], row["geometry"].get("toast"))
+            badge = row["geometry"].get("toast") or {}
+            self.check("native first-hand badge captured before expiry",
+                       row["toast_visible"] and "First hand" in badge.get("text", "") and
+                       self.page.locator("#toast").evaluate(
+                           "el=>el.classList.contains('show') && el.textContent.includes('First hand')"), badge)
 
     def surface_capture(self, name, selector):
         row = self.capture(name, surface=name)
