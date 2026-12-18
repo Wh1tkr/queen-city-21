@@ -124,6 +124,7 @@ function game(guard, storage, profile) {
   const production = section('function tableSnapshot(){', 'function restoreTable(){') + '\n' +
     section('function journeyReconcile(profile,history){', 'function journeyAppliedReward(){') + '\n' +
     section('function journeyRender(){', 'function journeyOpenMaker(') + '\n' +
+    section('function clubFacts(profile){', 'function clubHome(') + '\n' +
     section('const save=(roundCheckpoint=false)=>{', 'window.QC21Session.setCheckpoint(');
   const store = createSaveStore({storage, canWrite:()=>guard.canWrite(), onError:()=>guard.blockStorage()});
   const context = vm.createContext({guard, localStorage: storage, initial: profile,
@@ -134,7 +135,7 @@ function game(guard, storage, profile) {
     // Exercise the real Journey hooks before feature initialization in this
     // session-only fixture. journey.test.cjs and test_journey_integration.py
     // cover initialized Journey progress and its canonical-save integration.
-    const journeyReady=false,journeyUI=null;
+    const journeyReady=false,journeyUI=null,clubReady=false;
     const cash=n=>Math.round(n*100)/100,sum=o=>o.main+o.ll+o.bu+(o.tri||0);
     let phase='betting',roundStart=1000,bets={main:0,ll:0,tri:0,bu:0};
     const TK='bj-cincy-table',PLS=[],STYLES=[],TB={decks:8},ME={chips:[]},wallet=p=>p.chips;

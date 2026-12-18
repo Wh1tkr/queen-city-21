@@ -23,6 +23,13 @@ python -m unittest discover -s tests -p test_training.py -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_training.py -v
 ```
 
+Club levels: `node --test tests/club.test.cjs` covers the level curve, points paid once per round and per new training best, unlock order and future saves. `tests/test_club.py` (3 tests, Original 2D) checks the home badge at five sizes, locked frames, decks and chips staying locked, a saved locked look falling back, a round's points counted once across reload with one level-up message, and unlocked frames, dealer looks, four-colour cards, card backs and chips applying at the table and in Training.
+
+```sh
+node --test tests/club.test.cjs
+QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_club.py -v
+```
+
 ## Hand focus (CAMERA-004)
 
 `scripts/check_hand_focus.py` plays a real round in Chromium WebGL. It checks that betting keeps the room view, the dealt hand frames the cards closer, every card, occupied wager and all six wallet chips stay on screen, Reset returns to the hand framing, and `QC21Scene.handFocus=false` holds the room view.

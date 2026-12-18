@@ -18,7 +18,7 @@
   let shoePile, shoeLip, discardPile, discardTop, equipmentMats, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
   let softwareGL = false, hidden = false, epoch = 0, lastBack='', backLoad=0, backTexture=null;
-  const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
+  const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp',riverboat:'cards/back-riverboat.webp',peacock:'cards/back-peacock.webp',celestial:'cards/back-celestial.webp',botanical:'cards/back-botanical.webp',koi:'cards/back-koi.webp',glass:'cards/back-glass.webp'};
   const resources = new Set();
   const keep = value => (resources.add(value), value);
   function canvas(w, h = w) {
@@ -344,7 +344,7 @@
   }
   function finishChip(mats) {
     const style=state.look?.chipStyle||'photo';
-    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01]};
+    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02]};
     const [edgeRoughness,faceRoughness,metalness]=finishes[style]||finishes.photo;
     mats.forEach((m,face)=>{
       m.roughness=face?faceRoughness:edgeRoughness;
@@ -550,14 +550,14 @@
   let shadowGeo,cardShape,cardBody,cardEdge,coinShape,controlPlane,controlShade,disabledInk,restingInk,backMat,plate,linen,worn,soft,observer,layoutObserver,playing;
   const models=new Map();
   function cardPrint(el,deck){
-    const [c,x]=canvas(600,840),modern=deck==='modern',aged=deck==='worn';
+    const [c,x]=canvas(600,840),modern=deck==='modern'||deck==='bold4',aged=deck==='worn',four=deck==='four'||deck==='bold4';
     x.scale(2,2);
     x.fillStyle=modern?'white':'#fffaf1';x.fillRect(0,0,300,420);
     const stock=aged?worn:linen;
     if(!modern&&stock.naturalWidth){x.globalAlpha=aged?.58:.78;x.drawImage(stock,0,0,300,420);x.globalAlpha=1}
     if(deck==='gold'){x.strokeStyle='#be9038';x.lineWidth=2;x.beginPath();x.roundRect(6,6,288,408,12);x.stroke()}
     x.scale(300/250,420/362);
-    const svg=el.querySelector('.front svg'),ink=svg.getAttribute('fill');
+    const svg=el.querySelector('.front svg'),suit=el.dataset.suit,ink=four&&suit==='♣'?'#1c7a3e':four&&suit==='♦'?'#1f5fb4':svg.getAttribute('fill');
     x.fillStyle=ink;
     const engraving=!modern&&plate.naturalWidth&&el.querySelector('.engraving');
     if(engraving){

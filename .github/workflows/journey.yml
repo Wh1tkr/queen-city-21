@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check finite goals, migration, idempotence and reward boundaries
-        run: node --test tests/daily.test.cjs tests/journey.test.cjs tests/save-store.test.cjs tests/session-guard.test.cjs
+        run: node --test tests/club.test.cjs tests/daily.test.cjs tests/journey.test.cjs tests/save-store.test.cjs tests/session-guard.test.cjs
       - name: Check script syntax
         run: |
           node --check journey.js

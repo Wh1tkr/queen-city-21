@@ -1,4 +1,9 @@
-**Status snapshot:** 2026-12-18T22:10Z
+**Status snapshot:** 2026-12-18T22:55Z
+
+## CLUB-001 — Club levels, claimed by Claude 2026-12-18T22:20Z, updated 22:55Z
+
+Owner Claude, branch claude/project-thread-07ivsc from main 91de479. Justin chose Club levels as the second part of the rewards rethink. Build 65910bc8c814. Never-ending Club level (club.js, saved as profile.club) earned from finished rounds and real Training progress, unlocking 22 new items to level 40: 8 avatar frames, 6 card backs and 4 Training dealers (images by GPT Image 2.6 Sunburst, 10/10 accepted), two four-colour card faces and two chip collections (Art deco, Mother of pearl). Home Club button with progress ring; Club sheet; locks in Tables & Worlds; frames at shared tables. No effect on wagers, payouts or bankroll. Files: club.js, index.html, chip-art.js, table-scene.js, sw.js, scripts/stamp_build.py, scripts/run_browser_tests.py, cards/back-*.webp, img/club/, ios project, workflows, tests. Tests: test_club 3/3, Training 33/33, Daily 8/8, Journey 7/7, home 1/1, offline 4/4, Node 81/81 (Chromium in the cloud). Gemini 4 Neon review: 3 findings, 3 fixed. Not run: WebKit, iPhone, shared-table suites. Next: PR, merge, publish to gh-pages, Justin checks on his iPhone.
+
 
 ## DAILY-001 — Daily Challenge published by Claude, 2026-12-18T22:10Z
 

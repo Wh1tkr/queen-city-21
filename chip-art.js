@@ -29,7 +29,7 @@
   function options(value, input = {}) {
     const d = DEN.includes(+value) ? +value : 1;
     return { value: d, color: /^#[0-9a-f]{6}$/i.test(input.color) ? input.color.toLowerCase() : COLORS[DEN.indexOf(d)],
-      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian'].includes(input.style) ? input.style : 'photo',
+      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian', 'deco', 'pearl'].includes(input.style) ? input.style : 'photo',
       edge: ['classic', 'wide', 'fine', 'solid'].includes(input.edge) ? input.edge : 'classic', lighting: input.lighting !== false };
   }
   const keyOf = o => [o.value, o.color, o.style, o.edge, +o.lighting].join('|');
@@ -40,13 +40,13 @@
   }
   function luminance(c) { const a = c.slice(1).match(/../g).map(v => parseInt(v, 16) / 255); return a[0] * .2126 + a[1] * .7152 + a[2] * .0722; }
   function palette(o) {
-    const dark = o.style === 'obsidian', neon = o.style === 'neon', gilt = o.style === 'gilded';
-    const base = dark ? '#262c32' : neon ? mix(o.color, '#102028', .72) : o.color;
-    const accent = dark || neon ? mix(o.color, '#f7faf4', .28) : gilt ? '#d9bf80' : '#f1eddf';
+    const dark = o.style === 'obsidian', neon = o.style === 'neon', gilt = o.style === 'gilded' || o.style === 'deco', pearl = o.style === 'pearl';
+    const base = dark ? '#262c32' : neon ? mix(o.color, '#102028', .72) : pearl ? mix(o.color, '#f4efe6', .16) : o.color;
+    const accent = dark || neon ? mix(o.color, '#f7faf4', .28) : gilt ? '#d9bf80' : pearl ? '#f7f1ea' : '#f1eddf';
     const secondary = o.value === 1 ? '#264c75' : o.value === 1000 ? '#704d30' : mix(o.color, '#f2d49c', .53);
-    const paper = dark ? '#171e25' : neon ? '#142329' : o.style === 'ceramic' ? '#f6f3e9' : '#eee8d9';
-    const ink = dark || neon ? '#f1f0e5' : '#222c32';
-    return { base, accent, secondary, paper, ink, line: gilt ? '#b99a54' : dark ? '#8396a2' : neon ? accent : mix(o.color, '#172329', .52) };
+    const paper = dark ? '#171e25' : neon ? '#142329' : o.style === 'ceramic' || pearl ? '#f6f3e9' : o.style === 'deco' ? '#16191d' : '#eee8d9';
+    const ink = dark || neon ? '#f1f0e5' : o.style === 'deco' ? '#e8cf8c' : '#222c32';
+    return { base, accent, secondary, paper, ink, line: gilt ? '#b99a54' : dark ? '#8396a2' : neon ? accent : pearl ? mix(o.color, '#8a7f86', .45) : mix(o.color, '#172329', .52) };
   }
   function segments(input = {}) {
     const o = options(input.value || 1, input), p = palette(o), out = [];
@@ -99,7 +99,7 @@
         x.save(); x.rotate(s.center); x.fillStyle = s.color;
         x.fillRect(173, -Math.tan(s.width / 2) * r, 85, Math.tan(s.width / 2) * r * 2); x.restore();
       }
-      grain(x, 512, 1781 + o.value, o.style === 'ceramic' ? .055 : .13);
+      grain(x, 512, 1781 + o.value, o.style === 'ceramic' || o.style === 'pearl' ? .055 : .13);
       x.restore();
       circle(x, 253, null, '#10182048', 2);
       circle(x, 248, null, '#fff7e932', 2);
@@ -112,6 +112,31 @@
       x.save(); circle(x, 158); x.clip(); grain(x, 512, 7919 + o.value, .055); x.restore();
       circle(x, 150, null, p.line, o.style === 'gilded' ? 2.7 : 1.5);
       if (o.style === 'ceramic') circle(x, 143, null, mix(o.color, '#f6f2e8', .64), 2);
+      if (o.style === 'deco') {
+        // Art deco: a gold sunburst fan behind the value and stepped double rings.
+        x.save(); circle(x, 149); x.clip();
+        for (let i = 0; i < 36; i++) {
+          x.save(); x.rotate(i * TAU / 36); x.fillStyle = i % 2 ? '#c9a44c2e' : '#e8cf8c1c';
+          x.beginPath(); x.moveTo(0, 0); x.lineTo(150, -13); x.lineTo(150, 13); x.closePath(); x.fill(); x.restore();
+        }
+        x.restore();
+        circle(x, 143, null, '#c9a44c', 1.4); circle(x, 137, null, '#c9a44c99', 1);
+        x.fillStyle = '#d9bd74';
+        for (let i = 0; i < 4; i++) {
+          x.save(); x.rotate(i * TAU / 4 + TAU / 8); x.beginPath();
+          x.moveTo(0, -205); x.lineTo(9, -192); x.lineTo(0, -179); x.lineTo(-9, -192); x.closePath(); x.fill(); x.restore();
+        }
+      }
+      if (o.style === 'pearl') {
+        // Mother of pearl: a soft iridescent inlay with growth rings.
+        x.save(); circle(x, 149); x.clip();
+        const sheen = x.createLinearGradient(-150, -150, 150, 150);
+        sheen.addColorStop(0, '#f6d9e866'); sheen.addColorStop(.35, '#d7f0ee55'); sheen.addColorStop(.62, '#f3ecd466'); sheen.addColorStop(1, '#d9dcf466');
+        circle(x, 150, sheen);
+        for (let i = 0; i < 9; i++) circle(x, 30 + i * 14, null, i % 2 ? '#ffffff38' : '#b8a9c022', 1.2);
+        x.restore();
+        circle(x, 143, null, mix(o.color, '#f7f1ea', .55), 2.2);
+      }
       if (o.style === 'neon') {
         x.strokeStyle = p.accent; x.lineWidth = 2;
         for (let i = 0; i < 8; i++) { x.save(); x.rotate(i * TAU / 8); x.beginPath(); x.moveTo(202, -8); x.lineTo(217, -8); x.lineTo(226, 0); x.lineTo(234, 0); x.stroke(); x.restore(); }

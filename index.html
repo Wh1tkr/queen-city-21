@@ -96,6 +96,10 @@ html.land .dz,html.land #seats{position:relative;z-index:1}
 [data-deck=worn]{--stock:url("cards/worn-face.webp");--stock-c:#eadfc4;--ink-op:.8;--ink-blend:multiply;--ink-filter:sepia(.2);--eng-op:.72}
 [data-deck=modern]{--stock:none;--stock-c:#fff;--d-cl:none;--d-md:inline;--eng-d:none}
 [data-deck=gold]{--gilt:block}
+/* Club decks: four-colour faces. Clubs print green and diamonds blue; bold uses the big modern indexes. */
+[data-deck=bold4]{--stock:none;--stock-c:#fff;--d-cl:none;--d-md:inline;--eng-d:none}
+:is([data-deck=four],[data-deck=bold4]) :is(.card[data-suit="♣"] .front,.face.front[data-suit="♣"])>svg{fill:#1c7a3e}
+:is([data-deck=four],[data-deck=bold4]) :is(.card[data-suit="♦"] .front,.face.front[data-suit="♦"])>svg{fill:#1f5fb4}
 .face.front>svg{mix-blend-mode:var(--ink-blend,normal);filter:var(--ink-filter,none)}.face .fld{opacity:var(--ink-op,1)}
 .face .cl{display:var(--d-cl,inline)}.face .md{display:var(--d-md,none)}
 .face.front::after{content:"";display:var(--gilt,none);position:absolute;inset:1.5% 2.1%;border:1.2px solid #b8913c;border-radius:4.6% / 3.3%;box-shadow:inset 0 0 0 1px #f3dc9a66;pointer-events:none}
@@ -1136,6 +1140,8 @@ html[data-studio-buttons]:not([data-studio-buttons=classic]) footer .btn:disable
 [data-studio-chips=gilded]{--studio-chip-accent:#f0d187;--studio-chip-rim:#593b1d}
 [data-studio-chips=neon]{--studio-chip-accent:#e3fcff;--studio-chip-rim:#09111b}
 [data-studio-chips=obsidian]{--studio-chip-accent:#bfc9d3;--studio-chip-rim:#101113}
+[data-studio-chips=deco]{--studio-chip-accent:#e8cf8c;--studio-chip-rim:#1a1714}
+[data-studio-chips=pearl]{--studio-chip-accent:#f7f1ea;--studio-chip-rim:#5d5560}
 
 /* Distinct metal edge finishes, with the selected trim color retained for lettering. */
 [data-studio-metal=brass]{--studio-metal-line:#e9bd73;--studio-metal-sheen:#f5e1a1}
@@ -1362,13 +1368,58 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  #chatPanel #chatLines{flex:none;max-height:145px}
  #chatPanel #chatLog{flex:none;max-height:50px}
 }
+
+/* ---------- Club levels ---------- */
+#hClub{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;margin-left:auto;background:none;border:0;color:#fff4da;font:600 13px Inter,system-ui;text-shadow:0 1px 4px #000;position:relative;border-radius:10px}
+#hClub:hover{background:#fff1c412}
+#hClub .club-ring{--club-p:0%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e9c77a var(--club-p),#ffffff2e 0);box-shadow:0 1px 4px #000a}
+#hClub .club-ring b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#102119;font:700 12px/1 Inter,system-ui;color:#f6e3b0;text-shadow:none}
+#hClub.club-has-new::after{content:"";position:absolute;top:7px;left:30px;width:9px;height:9px;border-radius:50%;background:#e25b4a;box-shadow:0 0 0 2px #102119}
+@media (max-width:359px){#hClub .club-word{display:none}}
+#m-club .club-sheet{display:grid;grid-template-rows:auto minmax(0,1fr);width:min(620px,100%);max-height:100%;padding:0;overflow:hidden;color:#f4ecdc;border:1px solid #b7a26c70;border-radius:20px;background:linear-gradient(135deg,#20382d,#12271f 70%);box-shadow:0 30px 90px #0009;text-align:left}
+#m-club .club-sheet>h2{position:static;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:14px 18px;border:0;border-bottom:1px solid #c7b88838;background:#1b3027;font:600 22px/1.15 Georgia,serif;color:#f4ecdc}
+#m-club .club-sheet>h2>span{display:grid;gap:4px}#m-club .club-sheet>h2 small{font:400 12px/1.3 Inter,system-ui,sans-serif;color:#c3cbbd}
+#m-club .club-close{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #bfb98a4d;border-radius:50%;background:#10261d80;color:#f0e4ca;font:300 29px/1 system-ui;cursor:pointer}
+#clubRoot{overflow:auto;overscroll-behavior:contain;padding:4px 18px 20px;min-height:0}
+.club-sheet h3{margin:18px 0 4px;font:600 15px Inter,system-ui;color:#f1dca8}
+.club-note{margin:0 0 8px;color:#cbbd9f;font:13px/1.4 Inter,system-ui}
+.club-head{display:flex;gap:14px;align-items:center;margin:6px 0 10px}
+.club-head>div{flex:1;min-width:0}.club-head b{display:block;font:700 19px/1.2 Inter,system-ui;color:#fff3d6}.club-head b span{display:block;font:500 13px Inter,system-ui;color:#d8c08a}
+.club-head small{display:block;margin-top:5px;color:#cbbd9f;font:12px Inter,system-ui}
+.club-bar{height:8px;border-radius:5px;background:#ffffff1f;margin-top:7px;overflow:hidden}.club-bar i{display:block;height:100%;background:linear-gradient(90deg,#b98a35,#f0d488);border-radius:5px}
+.club-next{margin:0 0 4px;padding:9px 11px;border-radius:10px;background:#ffffff0d;color:#e9dcc0;font:13px/1.4 Inter,system-ui}
+.club-picks{display:flex;flex-wrap:wrap;gap:8px}
+.club-pick{width:74px;padding:6px 2px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:#e9dcc0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.club-pick small{font:600 10.5px/1.2 Inter,system-ui;text-align:center}
+.club-pick.on{border-color:#e9c77a;background:#e9c77a1f}.club-pick[data-lock]{opacity:.5}
+.club-pick .avatar{width:44px;height:44px}
+.avatar.club-dealer img{width:100%;height:100%;object-fit:cover;display:block}
+.club-av{position:relative;display:inline-grid;place-items:center;width:var(--av,44px);height:var(--av,44px);flex:none;border-radius:50%;background:#10241b;box-shadow:0 0 0 1px #ffffff30}
+.club-av>span{font:calc(var(--av,44px)*.55)/1 system-ui}
+.club-av.club-big{--av:64px;margin:10px}
+.club-av.club-pv{--av:34px;margin:6px}
+[data-frame]{position:relative}
+[data-frame]::after{content:"";position:absolute;inset:-23.5%;background:center/100% 100% no-repeat;pointer-events:none;z-index:1}
+[data-frame=bronze]::after{background-image:var(--frame-bronze)}[data-frame=laurel]::after{background-image:var(--frame-laurel)}[data-frame=gold]::after{background-image:var(--frame-gold)}[data-frame=neon]::after{background-image:var(--frame-neon)}
+[data-frame=ruby]::after{background-image:var(--frame-ruby)}[data-frame=sapphire]::after{background-image:var(--frame-sapphire)}[data-frame=emerald]::after{background-image:var(--frame-emerald)}[data-frame=diamond]::after{background-image:var(--frame-diamond)}
+.club-av[data-frame]{box-shadow:none}
+.club-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.club-list li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;background:#ffffff08;opacity:.62}
+.club-list li.on{opacity:1;background:#e9c77a14}
+.club-list li>span{flex:1;min-width:0}.club-list b{display:block;font:600 13.5px Inter,system-ui;color:#fff1d2}.club-list small{display:block;font:12px/1.35 Inter,system-ui;color:#cbbd9f}
+.club-list em{font:600 11.5px Inter,system-ui;font-style:normal;color:#e9c77a;white-space:nowrap}
+.club-pv{flex:none}.club-pv.back{width:32px;height:45px;border-radius:3px}.club-pv.chip{width:42px;height:42px;border-radius:50%}.club-pv.dealer{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.club-pv.deck{display:block;width:32px;height:45px;position:relative}.club-pv.deck .face{position:relative;display:block;width:32px;height:45px;overflow:hidden}
+.club-earn{list-style:none;margin:0;padding:0;display:grid;gap:3px}.club-earn li{display:flex;justify-content:space-between;gap:10px;font:13px Inter,system-ui;color:#e3d6bb;padding:3px 0;border-bottom:1px solid #ffffff12}.club-earn b{color:#f0d488;font-weight:600;white-space:nowrap}
+.swb.club-locked{position:relative;opacity:.55;filter:saturate(.6)}
+.club-lock{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#1d120b;border:1px solid #e9c77a;color:#f0d488;font:700 10px/16px Inter,system-ui;font-style:normal}
 </style>
-<!-- Scene assets: c2839f5cab9e4be6 -->
+<!-- Scene assets: 6fec98a10d9ec18a -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=b36efd2416f6b1b9" defer></script>
+<script src="table-scene.js?v=dbe572fd33ff23ec" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1388,6 +1439,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
     <div class="lobby-last" id="hLast" hidden><small>Latest session</small><b id="hLastTxt"></b><small id="hLastSub"></small></div>
     </div>
    </details>
+   <button id="hClub" type="button" aria-haspopup="dialog" aria-label="Club level"><span class="club-ring" aria-hidden="true"><b id="hClubLv">1</b></span><span class="club-word" aria-hidden="true">Club</span></button>
    <button id="hSettings" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.7 2.5 2 .9 2.4-1.1 2.1 3.6-2 1.9v4.4l2 1.9-2.1 3.6-2.4-1.1-2 .9L14 22h-4l-.7-2.5-2-.9-2.4 1.1-2.1-3.6 2-1.9V9.8l-2-1.9 2.1-3.6 2.4 1.1 2-.9Z"/></svg>Settings</button>
   </div>
   <header class="lobby-hero">
@@ -1511,6 +1563,10 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <div class="mfoot"><button class="mfull" id="bHome"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="ft">Home screen</span></button><button class="mfull" id="bFull"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ft">Full screen</span></button></div>
 </div></div>
 <div class="modal" id="m-buy"><div class="sheet"><h2>Buy chips</h2><p class="note" id="buyNote"></p><div class="buys" id="buyBtns"></div><div class="row"><button class="btn" data-close>Not now</button></div></div></div>
+<div class="modal" id="m-club"><div class="sheet club-sheet">
+ <h2><span>Club<small>Your level, unlocks and look</small></span><button type="button" class="club-close" data-close aria-label="Close Club">×</button></h2>
+ <div id="clubRoot"></div>
+</div></div>
 <div class="modal" id="m-journey"><div class="sheet journey-sheet">
  <h2 id="journeyTitle"><span>Player Journey<small>Goals &amp; earned designs</small></span><button type="button" class="journey-close" data-close aria-label="Close Player Journey">×</button></h2>
  <div id="journeyRoot"></div>
@@ -1556,7 +1612,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
     <p class="note" id="xRailNote" hidden>Christmas table decorations are on. Adjust them under Lighting here in Tables &amp; Worlds.</p>
    </section>
    <section class="studio-section" id="studioChips"><h3>Chips &amp; materials</h3><p>Detailed clay, ceramic and metal collections with matching inlays and edges. Denominations never change.</p>
-    <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
+    <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option><option value="deco">Art deco</option><option value="pearl">Mother of pearl</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
     <div class="studio-chip-colors" id="studioChipColors"></div><p class="note" style="margin-top:9px">Changing a chip color or edge pattern switches Original casino to custom ceramic. Chip values and game rules never change.</p>
    </section>
    <section class="studio-section" id="studioCards"><h3>Playing cards</h3><p>Choose a face design and an independent back.</p>
@@ -1658,9 +1714,10 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <div class="row"><button class="btn pri" data-close>Done</button></div>
 </div></div>
 </div>
-<script src="chip-art.js?v=af94b6167520778d"></script>
+<script src="chip-art.js?v=b00ac4239d963f3e"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
 <script src="journey.js?v=e58a3e412afc5c01"></script>
+<script src="club.js?v=36f779b21889cc27"></script>
 <script src="daily.js?v=16c513da20279051"></script>
 <script src="journey-ui.js?v=72129748ac677fdc"></script>
 <script>
@@ -1696,7 +1753,7 @@ function sideCostSay(){const m=edgeOf(TB.edge),o=openingEdges[TB.decks],c=e=>'$'
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
- set:{table:'floor',dailyName:true,tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',tableFace:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,dealerVoice:true,dealerName:'jessica',ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',dailyName:true,tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',tableFace:'',frame:'',dealerLook:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,dealerVoice:true,dealerName:'jessica',ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},mastered:{},watched:false,testPassed:'',sd:{n:0,ok:0,streak:0,best:0},de:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=savedGame.profile;
 // Fetch the renderer while the rest of the game initializes on touch devices.
@@ -1704,7 +1761,7 @@ if(P?.set?.tableView!=='classic'&&matchMedia('(pointer:coarse)').matches&&!navig
  const link=document.createElement('link');link.rel='modulepreload';link.href='vendor/three.module.min.js';document.head.append(link);
 }
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
-let journeyReady=false,journeyUI=null;
+let journeyReady=false,journeyUI=null,clubReady=false;
 P.stats={...DEF.stats,...P.stats};
 /* the same counts split by solo play and shared tables, from the day this split was added */
 const newBy=()=>({since:Date.now(),solo:{},shared:{}});if(!P.stats.by||!P.stats.by.solo)P.stats.by=newBy();
@@ -1722,7 +1779,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 4f8a4061c6bb';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 65910bc8c814';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1784,14 +1841,15 @@ const save=(roundCheckpoint=false)=>{
    const canonical=window.QC21Save.load(),profile=canonical?.profile;
    if(!profile)return false;
    journeyReconcile({...profile,set:P.set},canonical.history);
-   const saved=window.QC21Save.commit({profile:{...profile,set:P.set,journey:P.journey}});
-   if(saved)journeyRender();return saved
+   clubReconcile({...profile,set:P.set},canonical.history,profile.club);
+   const saved=window.QC21Save.commit({profile:{...profile,set:P.set,journey:P.journey,club:P.club}});
+   if(saved){journeyRender();clubAfterSave()}return saved
   }
   const settled=phase==='betting'||(!canTbl()&&(phase==='done'||NET.meIn===false));
   const bank=settled?cash(P.bank+sum(bets)):roundStart;
-  journeyReconcile(P,journal);
-  const saved=window.QC21Save.commit({profile:{bank,stats:P.stats,set:P.set,train:P.train,journey:P.journey,buy:P.buy,stash:P.stash},table:tableSnapshot(),history:journal});
-  if(saved)journeyRender();return saved
+  journeyReconcile(P,journal);clubReconcile(P,journal);
+  const saved=window.QC21Save.commit({profile:{bank,stats:P.stats,set:P.set,train:P.train,journey:P.journey,club:P.club,buy:P.buy,stash:P.stash},table:tableSnapshot(),history:journal});
+  if(saved){journeyRender();clubAfterSave()}return saved
  }catch{window.QC21Session.blockStorage();return false}
 };
 window.QC21Session.setCheckpoint(()=>NET.on||NET.client?'shared':save());
@@ -1986,10 +2044,131 @@ function cardSVG(c){
  return `<svg aria-hidden="true" viewBox="0 0 250 362" preserveAspectRatio="none" fill="${ink}"><g class="cl"><g class="fld${court||ornate?' underprint':''}">${field}</g>${index}<g transform="rotate(180 125 181)">${index}</g></g><g class="md">${mid}${mi}<g transform="rotate(180 125 181)">${mi}</g></g></svg>`
 }
 const BACK=`<svg viewBox="0 0 250 362">${BASE}<rect x="14" y="14" width="222" height="334" rx="10" fill="#842034"/><rect x="14" y="14" width="222" height="334" rx="10" fill="url(#lat)"/><ellipse cx="125" cy="181" rx="36" ry="21" fill="#802436" stroke="#e5cbaa" stroke-width="3"/><path d="m109 181 16-9 16 9-16 9z" fill="none" stroke="#e5cbaa" stroke-width="2"/></svg>`;
-const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp'};
+const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp',
+ riverboat:'cards/back-riverboat.webp',peacock:'cards/back-peacock.webp',celestial:'cards/back-celestial.webp',botanical:'cards/back-botanical.webp',koi:'cards/back-koi.webp',glass:'cards/back-glass.webp'};
 // Card styles. Picking one also picks its matching back; the back can still be changed after.
-const DECKS={classic:['Classic','red'],worn:['Old and worn','worn'],modern:['Modern','modern'],gold:['Black and gold','gold']};
+const DECKS={classic:['Classic','red'],worn:['Old and worn','worn'],modern:['Modern','modern'],gold:['Black and gold','gold'],four:['Four-colour','red'],bold4:['Four-colour bold','modern']};
 const backSrc=()=>BACKS[P.set.look.back]||BACKS.red;
+/* ---------- Club levels: a level that never ends, earned by playing and practising ---------- */
+/* Club progress shares the canonical save. Points never change bets, payouts, the shoe or the bankroll. */
+function clubOK(){return!!window.QC21Club}
+/* Without club.js only the Club's own items stay locked; everything else is always available. */
+const CLUB_ONLY={deck:['four','bold4'],back:['riverboat','peacock','celestial','botanical','koi','glass'],chips:['deco','pearl'],dealer:['emerald','tuxedo','riverboat','evening'],frame:['bronze','laurel','gold','neon','ruby','sapphire','emerald','diamond']};
+function clubHas(kind,id){if(!clubOK())return!(kind&&id&&CLUB_ONLY[kind]?.includes(id));const item=window.QC21Club.item(kind,id);if(!item)return true;return!!(typeof P==='object'&&P&&window.QC21Club.unlocked(P.club,kind,id))}
+function clubLockLevel(kind,id){if(!kind||!clubOK())return 0;const item=window.QC21Club.item(kind,id);if(!item)return 0;return clubHas(kind,id)?0:item.level}
+const CLUB_DEALERS={'':['Classic',null],emerald:['Emerald waistcoat','img/club/dealer-emerald.webp'],tuxedo:['Tuxedo','img/club/dealer-tuxedo.webp'],riverboat:['Riverboat dealer','img/club/dealer-riverboat.webp'],evening:['Evening dealer','img/club/dealer-evening.webp']};
+function dealerLookId(){const id=P?.set?.dealerLook||'';return CLUB_DEALERS[id]&&(!id||clubHas('dealer',id))?id:''}
+function dealerAV(id=dealerLookId()){const src=CLUB_DEALERS[id]?.[1];return src?`<div class="avatar club-dealer"><img src="${src}" alt="" draggable="false"></div>`:AV}
+/* Avatar frames are drawn once as small SVG rings and reused by every avatar. */
+const CLUB_FRAMES=['bronze','laurel','gold','neon','ruby','sapphire','emerald','diamond'];
+function clubFrameSVG(id){
+ const ring=(c,w=6,line='#00000055')=>`<circle cx="50" cy="50" r="41" fill="none" stroke="${c}" stroke-width="${w}"/><circle cx="50" cy="50" r="${41+w/2}" fill="none" stroke="${line}" stroke-width=".8"/><circle cx="50" cy="50" r="${41-w/2}" fill="none" stroke="${line}" stroke-width=".8"/>`;
+ const gems=(metal,gem)=>ring(metal,6)+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4-Math.PI/2,x=(50+41*Math.cos(a)).toFixed(1),y=(50+41*Math.sin(a)).toFixed(1);return`<circle cx="${x}" cy="${y}" r="4.6" fill="${gem}" stroke="${metal}" stroke-width="1.2"/><circle cx="${(+x-1.4).toFixed(1)}" cy="${(+y-1.5).toFixed(1)}" r="1.2" fill="#ffffffcc"/>`}).join('');
+ let body='';
+ if(id==='bronze')body=ring('#a8683a',6,'#4a2a12')+'<circle cx="50" cy="50" r="41" fill="none" stroke="#e7b07d" stroke-width="1.2" stroke-dasharray="3 5"/>';
+ else if(id==='laurel'){body=ring('#c9d2d9',3.5,'#55606a');for(const side of[-1,1])for(let i=0;i<8;i++){const t=(205+i*17)*Math.PI/180,x=50+side*-45*Math.sin(t),y=50-45*Math.cos(t),rot=Math.atan2(y-50,x-50)*180/Math.PI+90+side*35;body+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="2.7" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#e6ebef" stroke="#6f7c86" stroke-width=".7"/>`}}
+ else if(id==='gold')body=ring('#d8b45a',6,'#6b4d14')+'<path d="M36 13 33 2l9 6 8-8 8 8 9-6-3 11z" fill="#e8c76c" stroke="#6b4d14" stroke-width="1"/><circle cx="50" cy="4" r="2" fill="#c2273a"/>';
+ else if(id==='neon')body='<circle cx="50" cy="50" r="42" fill="none" stroke="#3ff0ff" stroke-width="7" opacity=".35"/><circle cx="50" cy="50" r="41" fill="none" stroke="#7ff7ff" stroke-width="3"/><circle cx="50" cy="50" r="46" fill="none" stroke="#ff4fd8" stroke-width="1.4"/>';
+ else if(id==='ruby')body=gems('#d6b25e','#c0162f');
+ else if(id==='sapphire')body=gems('#dfe4ea','#1f4fbf');
+ else if(id==='emerald')body=gems('#d6b25e','#138a4c');
+ else if(id==='diamond')body=gems('#e7ecf1','#f4fbff');
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${body}</svg>`;
+}
+function clubFrameStyles(){CLUB_FRAMES.forEach(id=>DE.style.setProperty('--frame-'+id,`url("data:image/svg+xml,${encodeURIComponent(clubFrameSVG(id))}")`))}
+function validFrame(id){return typeof id==='string'&&CLUB_FRAMES.includes(id)?id:''}
+function myFrame(){const id=validFrame(P.set.frame);return id&&clubHas('frame',id)?id:''}
+function frameOf(p){return p===ME?myFrame():validFrame(p?.frame)}
+function clubAvatar(face,frame,cls=''){return`<span class="club-av${cls?' '+cls:''}"${frame?` data-frame="${frame}"`:''}><span>${face}</span></span>`}
+const CLUB_KIND={deck:'Card faces',back:'Card back',chips:'Chip collection',dealer:'Training dealer',frame:'Avatar frame'};
+function clubPreview(u){
+ if(u.kind==='back')return`<img class="club-pv back" src="${BACKS[u.id]}" alt="" loading="lazy">`;
+ if(u.kind==='deck')return`<span class="club-pv deck" data-deck="${u.id}"><span class="face front" data-suit="♦">${cardSVG({r:'A',s:'D'})}</span></span>`;
+ if(u.kind==='chips')return`<img class="club-pv chip" src="${window.QCChipArt?window.QCChipArt.faceURL(25,{style:u.id,color:STUDIO_COLORS[25]}):''}" alt="">`;
+ if(u.kind==='dealer')return`<img class="club-pv dealer" src="${CLUB_DEALERS[u.id][1]}" alt="" loading="lazy">`;
+ return clubAvatar(faceOf(ME),u.id,'club-pv');
+}
+function clubFacts(profile){
+ const train=profile?.train||{},done=train.done||{},flash=train.fc||{},ok=v=>Number.isFinite(v)&&v>0?v:0;
+ return{
+  strategy:ok(train.sd?.ok),
+  drill:ok(train.cd?.ok)+ok(train.de?.ok)+ok(train.dk?.ok)+ok(train.tq?.ok),
+  flashcard:cards().filter(card=>Array.isArray(flash[card.id])&&Number.isFinite(flash[card.id][0])&&flash[card.id][0]>=3).length,
+  lesson:lessons().reduce((n,_,i)=>n+(done[i]===1||done[i]===true?1:0),0),
+  mastered:Object.values(train.mastered||{}).filter(v=>v===1||v===true).length,
+  watched:train.watched?1:0,
+  workout:ok(train.wk?.n),
+  shoe:ok(train.shoes),
+  test:train.testPassed?1:0,
+  daily:ok(train.dly?.n)
+ };
+}
+function clubReconcile(profile,history,stored){
+ if(!clubReady)return;
+ /* Start from whichever copy holds more: the saved one wins if it is newer or ahead. */
+ const C=window.QC21Club,base=stored&&(C.view(stored).unsupported||C.normalize(stored).xp>C.normalize(P.club).xp)?stored:P.club;
+ try{P.club=C.reconcile(base,{...clubFacts(profile),history})}catch(e){}
+}
+/* A level-up is told once, quietly, the next time the game saves. */
+function clubAfterSave(){
+ if(!clubReady)return;clubHome();
+ const due=window.QC21Club.pending(P.club);
+ if(due.to<=due.from)return;
+ P.club=window.QC21Club.markShown(P.club);
+ const names=due.items.map(u=>u.name);
+ const intro=due.from===1&&due.to>2?`Welcome to the Club: your play and practice so far puts you at level ${due.to}.`:`Club level ${due.to}!`;
+ toast(names.length?`${intro} Unlocked: ${andJoin(names)}. Open Club on the home screen to use ${names.length>1?'them':'it'}.`:`${intro} Keep playing and practising to reach the next unlock.`,'badge');
+ if(window.QC21Save)try{window.QC21Save.commit({profile:{...window.QC21Save.load().profile,club:P.club}})}catch(e){}
+}
+function clubHome(){
+ const b=$('#hClub');if(!b||!clubReady)return;
+ const v=window.QC21Club.view(P.club),pct=v.need?v.into/v.need:0,fresh=clubFresh(v);
+ b.style.setProperty('--club-p',(pct*100).toFixed(1)+'%');
+ if(v.unsupported){$('#hClubLv').textContent='★';b.classList.remove('club-has-new');b.setAttribute('aria-label','Club, saved by a newer version of the game');b.title='Club';return}
+ $('#hClubLv').textContent=v.level;b.classList.toggle('club-has-new',fresh);
+ b.setAttribute('aria-label',`Club level ${v.level}, ${v.toNext.toLocaleString('en-US')} points to level ${v.level+1}${fresh?', new unlocks':''}`);
+ b.title=`Club level ${v.level} · ${v.title}`;
+}
+function clubFresh(v){if(v.unsupported)return false;const seen=+P.set.clubSeen||1;return v.unlocks.some(u=>u.unlocked&&u.level>seen)}
+const CLUB_EARN=[['Finish a round','round',' each'],['Every decision by the book','perfect',' bonus a round'],['Finish a Daily Challenge','daily',' each'],['Finish a lesson','lesson',' each'],['Pass a lesson check','mastered',' each'],['Finish a workout','workout',' each'],['Learn a flashcard','flashcard',' each'],['Right strategy drill answer','strategy',' each'],['Right counting answer','drill',' each'],['Finish a shoe at the table','shoe',' each'],['Pass the 60-hand shoe test','test',' once']];
+function clubRender(){
+ const root=$('#clubRoot');if(!root||!clubReady)return;
+ const v=window.QC21Club.view(P.club),E=window.QC21Club.EARN,frame=myFrame(),dl=dealerLookId();
+ const pct=v.need?Math.round(v.into/v.need*100):0,face=faceOf(ME);
+ const pick=(kind,list,cur)=>list.map(([id,name])=>{const lock=id?clubLockLevel(kind,id):0;return`<button type="button" class="club-pick${cur===id?' on':''}" data-club-kind="${kind}" data-club-id="${id}" aria-pressed="${cur===id}"${lock?` aria-disabled="true" data-lock="${lock}"`:''}>${kind==='frame'?clubAvatar(face,id):dealerAV(id)}<small>${name}${lock?`<br>Level ${lock}`:''}</small></button>`}).join('');
+ if(v.unsupported){root.innerHTML=`<p class="club-next">Your Club level was saved by a newer version of the game. Reload to update it. Until then every unlock stays available.</p>`;return}
+ root.innerHTML=`<div class="club-head">${clubAvatar(face,frame,'club-big')}<div><b>Club level ${v.level}<span>${v.title}${v.stars?' '+'★'.repeat(Math.min(v.stars,9)):''}</span></b>
+  <div class="club-bar" role="progressbar" aria-label="Progress to level ${v.level+1}" aria-valuemin="0" aria-valuemax="${v.need}" aria-valuenow="${v.into}"><i style="width:${pct}%"></i></div>
+  <small>${v.into.toLocaleString('en-US')} of ${v.need.toLocaleString('en-US')} points to level ${v.level+1} · ${v.xp.toLocaleString('en-US')} in all</small></div></div>
+  ${v.nextUnlock?`<p class="club-next">Next unlock at level ${v.nextUnlock.level}: <b>${v.nextUnlock.name}</b> (${CLUB_KIND[v.nextUnlock.kind].toLowerCase()})</p>`:`<p class="club-next">Every unlock is yours. Each tenth level adds a star to your title.</p>`}
+  <h3>Avatar frame</h3><p class="club-note">Shown around your face at shared tables and in chat.</p><div class="club-picks">${pick('frame',[['','None'],...CLUB_FRAMES.map(id=>[id,window.QC21Club.item('frame',id).name])],frame)}</div>
+  <h3>Training dealer</h3><p class="club-note">Who teaches you in the Training room.</p><div class="club-picks">${pick('dealer',Object.entries(CLUB_DEALERS).map(([id,[n]])=>[id,n]),dl)}</div>
+  <h3>Cards and chips</h3><p class="club-note">Unlocked card faces, backs and chip collections appear in Tables &amp; Worlds.</p><button type="button" class="btn" id="clubToMaker">Open Tables &amp; Worlds</button>
+  <h3>Unlocks</h3><ol class="club-list">${v.unlocks.map(u=>`<li class="${u.unlocked?'on':''}">${clubPreview(u)}<span><b>${u.name}</b><small>${CLUB_KIND[u.kind]} · ${u.detail}</small></span><em>${u.unlocked?'Unlocked':'Level '+u.level}</em></li>`).join('')}</ol>
+  <h3>How you earn points</h3><ul class="club-earn">${CLUB_EARN.map(([t,k,s])=>`<li><span>${t}</span><b>+${E[k]}${s}</b></li>`).join('')}</ul>
+  <p class="club-note">Points come only from finished rounds and real practice, never from buying chips. Your level never resets, and it never changes the cards, odds or payouts.</p>`;
+}
+function clubOpen(){
+ if(!clubReady)return;
+ const v=window.QC21Club.view(P.club);
+ if((+P.set.clubSeen||1)<v.level){P.set.clubSeen=v.level;save()}
+ clubRender();clubHome();openM('m-club');
+}
+function clubInit(){
+ if(!clubOK()){const b=$('#hClub');if(b)b.style.display='none';return}
+ clubReady=true;clubFrameStyles();
+ P.club=window.QC21Club.normalize(P.club);
+ clubReconcile(P,journal);clubHome();
+ $('#hClub').onclick=clubOpen;
+ $('#clubRoot').addEventListener('click',e=>{
+  if(e.target.closest('#clubToMaker')){$('#m-club').classList.remove('open');openM('m-look');casinoMakerSelect(makerView());makerSection('studioCards');return}
+  const b=e.target.closest('[data-club-kind]');if(!b||!gameSessionActive())return;
+  if(b.dataset.lock)return toast(`Reach Club level ${b.dataset.lock} to unlock this.`);
+  if(b.dataset.clubKind==='frame')P.set.frame=b.dataset.clubId;else P.set.dealerLook=b.dataset.clubId;
+  save();clubRender();if(NET.host&&phase==='betting'&&!busy)try{bcastSeats()}catch(e){}
+  $(`#clubRoot [data-club-kind="${b.dataset.clubKind}"][data-club-id="${b.dataset.clubId}"]`)?.focus();
+ });
+}
 function cardEl(c,down){
  const d=document.createElement('div');d.className='card'+(down?' down':'');
  if(!down){d.dataset.rank=c.r;d.dataset.suit=({S:'♠',H:'♥',D:'♦',C:'♣'})[c.s]}
@@ -2853,7 +3032,7 @@ function resetOpp(pl){if(!pl.el)mkOpp(pl);const hs=pl.el.querySelector('.ohands'
 function oppTag(pl){if(!pl.el)return;
  if(pl.kind==='net'){
   const icon=pl.el.querySelector('.otag i');
-  icon.textContent='';icon.dataset.face=faceOf(pl);icon.title=faceNames[faces.indexOf(icon.dataset.face)];icon.setAttribute('aria-hidden','true')
+  icon.textContent='';icon.dataset.face=faceOf(pl);if(frameOf(pl))icon.dataset.frame=frameOf(pl);else delete icon.dataset.frame;icon.title=faceNames[faces.indexOf(icon.dataset.face)];icon.setAttribute('aria-hidden','true')
  }
  renderWallet(pl.el.querySelector('.bank-stack'),pl);const name=pl.el.querySelector('.otag b');name.textContent=pl.name;name.title=pl.name;name.setAttribute('aria-label',pl.name);pl.el.querySelector('.ob').textContent=fm(pl.bank);pl.el.title=pl.kind==='bot'?`${pl.name} (computer player)`:pl.name}
 /* each other player's result shows under their cards once the hand settles */
@@ -3526,6 +3705,7 @@ function recordRound(){if(!gameSessionActive())return null;const net=cash(P.bank
  if(statSnap){const B=S.by[NET.on?'shared':'solo'];for(const k of BYKEYS)B[k]=cash((B[k]||0)+(S[k]||0)-(statSnap[k]||0));if(!dailyOn()){B.net=cash((B.net||0)+net);B.best=Math.max(B.best||0,net);B.worst=Math.min(B.worst||0,net)}statSnap=null}
  lastResultId=ledger?.id||null;
  if(journeyReady&&ledger)P.journey=window.QC21Journey.recordRound(P.journey,ledger,Date.now());
+ if(clubReady&&ledger)P.club=window.QC21Club.recordRound(P.club,ledger);
  if(!snapRound('settled'))return null;
  if(ledger)roundSharing.settled(ledger,ME.hands,ins);
  return net}
@@ -4178,7 +4358,7 @@ const tableChat=(()=>{
   if(!body||typeof packet.name!=='string')return;
   const row=document.createElement('div'),label=document.createElement('b');
   label.textContent=cleanName(clean(packet.name))||'Player';
-  if(validFace(packet.face))label.dataset.face=packet.face;
+  if(validFace(packet.face))label.dataset.face=packet.face;if(validFrame(packet.frame))label.dataset.frame=packet.frame;
   if(reactions.has(body)){
    row.className='reacted';
    const icon=others().find(p=>p.id===packet.sender&&p.kind==='net')?.el?.querySelector('.otag i');
@@ -4197,7 +4377,7 @@ const tableChat=(()=>{
   if(!NET.host||!body||!player||player.gone||now-lastReceived.get(player)<750)return;
   lastReceived.set(player,now);
   const name=player===ME?myName():player.name;
-  const packet={t:'chat',sender:player.id,face:faceOf(player),name:name==='Player'?(player===ME?'Host':'Seat '+(player.seat+1)):name,body};
+  const packet={t:'chat',sender:player.id,face:faceOf(player),frame:frameOf(player)||undefined,name:name==='Player'?(player===ME?'Host':'Seat '+(player.seat+1)):name,body};
   bcast(packet);show(packet)
  }
  function open(on){
@@ -4334,7 +4514,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!NET.on)re
 let wl=null;async function wakeOn(){try{if(NET.on&&'wakeLock'in navigator&&!document.hidden&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null}
 function netAbort(){for(const t in NET.W){NET.W[t].forEach(w=>w.no(new Error('gone')));NET.W[t]=[];NET.Q[t]=[]}for(const f of[...NET.waits.values()])f(null);NET.waits.clear()}
-function roster(){return PLS.concat(NET.pend).map(p=>({away:p.away||undefined,out:(p===ME?NET.sitOut:p.sitOut)||undefined,own:p===ME?P.stash==null:!!p.own,id:p.id,face:faceOf(p),name:p===ME?myName():p.name,seat:p.seat,kind:p.kind==='bot'?'bot':'net',bank:Math.round(p.bank*100)/100,color:p===ME?'#b8860b':p.color,pend:NET.pend.includes(p)||undefined,bets:p===ME?bets:p.bets}))}
+function roster(){return PLS.concat(NET.pend).map(p=>({away:p.away||undefined,out:(p===ME?NET.sitOut:p.sitOut)||undefined,own:p===ME?P.stash==null:!!p.own,id:p.id,face:faceOf(p),frame:frameOf(p)||undefined,name:p===ME?myName():p.name,seat:p.seat,kind:p.kind==='bot'?'bot':'net',bank:Math.round(p.bank*100)/100,color:p===ME?'#b8860b':p.color,pend:NET.pend.includes(p)||undefined,bets:p===ME?bets:p.bets}))}
 const bcastSeats=()=>{if(NET.host){bcast({t:'seats',tb:TB,players:roster(),progress:phase==='betting'&&!busy?shoeProgress():undefined});bcastWait()}};
 /* who hasn't tapped Ready yet, the host included, so nobody sits looking at a vague "waiting for the dealer" */
 function waitList(){const w=PLS.filter(p=>p.kind==='net'&&!p.gone&&!p.away&&!p.sitOut&&!NET.ready.has(p.id)).map(p=>({id:p.id,name:p.name}));if(!NET.readyMe&&!NET.sitOut)w.unshift({id:'host',name:myName()});return w}
@@ -4343,7 +4523,7 @@ const andJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.leng
 /* a client keeps its list of the other players in step with the host's */
 function syncRoster(list){
  const keep=[ME];for(const r of list){if(r.pend||r.id===ME.id)continue;let p=PLS.find(x=>x.id===r.id);
-  if(!p)p=newPl({id:r.id,kind:r.kind==='bot'?'bot':'net'});p.own=!!r.own;p.face=validFace(r.face);p.name=cleanName(r.name)||'Player';p.seat=+r.seat;p.color=/^#[0-9a-f]{6}$/i.test(r.color)?r.color:'#555';p.bank=+r.bank||0;
+  if(!p)p=newPl({id:r.id,kind:r.kind==='bot'?'bot':'net'});p.own=!!r.own;p.face=validFace(r.face);p.frame=validFrame(r.frame);p.name=cleanName(r.name)||'Player';p.seat=+r.seat;p.color=/^#[0-9a-f]{6}$/i.test(r.color)?r.color:'#555';p.bank=+r.bank||0;
   if(!p.el)mkOpp(p);if(phase==='betting'&&r.bets){p.bets=sanBets(r.bets);showOppBet(p)}oppTag(p);p.sitOut=!!r.out;const note=r.away?'Away':r.out?'Sitting out':'';if(note){oppNote(p,note);p.awayN=1}else if(p.awayN){oppNote(p,'');p.awayN=0}keep.push(p)}
  PLS=keep;placeOpps();renderPlay()}
 // PeerJS delivers connection metadata over signaling even if ICE cannot open
@@ -4575,7 +4755,7 @@ async function connectRoomGuest(room,rejoining){
    else if(NET.hc===conn&&NET.client&&!NET.lost)linkLost()
   });
   // A queued hello can reach the host on its first poll.
-  conn.send({t:'hello',re:rejoining?1:0,cid:CID,name:myName(),face:validFace(P.set.tableFace),own:rejoining?P.stash==null:!!P.set.mpOwn,
+  conn.send({t:'hello',re:rejoining?1:0,cid:CID,name:myName(),face:validFace(P.set.tableFace),frame:myFrame(),own:rejoining?P.stash==null:!!P.set.mpOwn,
    bank:P.bank+sum(bets),v:PROTO,activeRn:rejoining&&(roundP||phase!=='betting')?NET.rn:null,lastRn:NET.rn,ready:rejoining&&(NET.readyMe||NET.readySent),out:rejoining&&NET.sitOut})
  })
 }
@@ -4621,7 +4801,7 @@ function hostRecv(c,d){if(!NET.host||!d||typeof d!=='object')return;const id=c.p
   if(seat==null){try{c.send({t:'full'})}catch(e){}if(c.finishSending)c.finishSending();else setTimeout(()=>c.close(),600);return}
   /* someone who sat here earlier tonight gets the table chips they left with */
   const cid=typeof d.cid==='string'?d.cid.slice(0,64):'',was=cid&&NET.left.get(cid);if(cid)NET.left.delete(cid);
-  const used=new Set(PLS.concat(NET.pend).map(p=>p.color)),p=newPl({seen:Date.now(),own:!!d.own,cid,id,face:validFace(d.face),name:cleanName(d.name)||'Guest',kind:'net',seat,conn:c,bank:d.own?ownBank(d.bank):was?Math.max(0,Math.round(was.bank*100)/100):NET.stake,color:COLORS.find(x=>!used.has(x))||'#555'});
+  const used=new Set(PLS.concat(NET.pend).map(p=>p.color)),p=newPl({seen:Date.now(),own:!!d.own,cid,id,face:validFace(d.face),frame:validFrame(d.frame),name:cleanName(d.name)||'Guest',kind:'net',seat,conn:c,bank:d.own?ownBank(d.bank):was?Math.max(0,Math.round(was.bank*100)/100):NET.stake,color:COLORS.find(x=>!used.has(x))||'#555'});
   p.funds=p.bank;NET.conns.set(id,c);const mid=!(phase==='betting'&&!busy);if(mid)NET.pend.push(p);else seatNet(p);
   c.send({t:'welcome',pv:PROTO,buyAck:1,sit:1,unready:1,progress:shoeProgress(),float:dealerFloat,you:id,seat,tb:TB,code:NET.code,host:myName(),mid,stake:NET.stake,bank:p.own?undefined:p.bank,players:roster()});bcastSeats();toast(`${p.name} sat down at your table.`);renderPlay();break}
  case'bets':if(pl&&!pl.gone&&!pl.sitOut&&phase==='betting'&&!NET.ready.has(id)&&!NET.pend.includes(pl)){const b=sanBets(d.bets);if(sum(b)>fundsOf(pl)){nope(c,'Those bets are more than your chips at this table.');break}
@@ -4716,7 +4896,7 @@ async function joinTable(code){code=String(code||'').toUpperCase().replace(/[^A-
    selected=k;answered=true;NET.hc=k;
    for(const other of probes.values())if(other!==k)closeProbe(other);
    setPlay('Table found. Joining…');
-   k.send({t:'hello',cid:CID,name:myName(),face:validFace(P.set.tableFace),own:!!P.set.mpOwn,bank:P.bank+sum(bets),v:prefix===PFX?3:2})});
+   k.send({t:'hello',cid:CID,name:myName(),face:validFace(P.set.tableFace),frame:myFrame(),own:!!P.set.mpOwn,bank:P.bank+sum(bets),v:prefix===PFX?3:2})});
   k.on('data',d=>{if(NET.hc!==k||NET.peer!==peer)return;
    if(!finished){if(d?.t!=='welcome'&&d?.t!=='full')return;
     finish();if(d.t==='welcome'){NET.legacy=prefix===OLD_PFX;DE.classList.toggle('legacy-table',NET.legacy)}}
@@ -4747,7 +4927,7 @@ function relink(){clearTimeout(NET.rlT);if(!NET.client||!NET.lost)return;const p
  if(peer.directory)return reconnectDirectory(peer);
  NET.rlT=setTimeout(relink,peer.open&&!NET.legacy?40000:5000);if(peer.disconnected){try{peer.reconnect()}catch(e){}return}if(!peer.open)return;
  const old=NET.hc,k=tableConnection(peer,(NET.legacy?OLD_PFX:PFX)+NET.code,NET.legacy,old?.viaRelay);if(!k)return;NET.hc=k;try{old&&old.close()}catch(e){}
- k.on('open',()=>{if(NET.hc===k)try{k.send({t:'hello',re:1,activeRn:roundP||phase!=='betting'?NET.rn:null,lastRn:NET.rn,ready:NET.readyMe||NET.readySent,out:NET.sitOut,cid:CID,name:myName(),face:validFace(P.set.tableFace),own:P.stash==null,bank:P.bank+sum(bets),v:NET.legacy?2:3})}catch(e){}});
+ k.on('open',()=>{if(NET.hc===k)try{k.send({t:'hello',re:1,activeRn:roundP||phase!=='betting'?NET.rn:null,lastRn:NET.rn,ready:NET.readyMe||NET.readySent,out:NET.sitOut,cid:CID,name:myName(),face:validFace(P.set.tableFace),frame:myFrame(),own:P.stash==null,bank:P.bank+sum(bets),v:NET.legacy?2:3})}catch(e){}});
  k.on('data',d=>{if(NET.hc===k)clientRecv(d)});k.on('error',()=>{});
  k.on('close',()=>{if(NET.hc===k&&NET.client&&!NET.lost)linkLost()})}
 function relinked(d){clearTimeout(NET.rlT);NET.lost=0;NET.heard=Date.now();NET.hostBusy=!!d.mid;NET.buyAck=!!d.buyAck;NET.sitOk=!!d.sit;NET.unreadyOk=!!d.unready;
@@ -4877,7 +5057,7 @@ function renderPlay(){$('#chatToggle').hidden=!NET.on;const tc=$('#tcode');tc.hi
  const box=$('#mpBox');if(!box)return;
  if(dailyOn()){box.textContent='Go Home between hands to pause your Daily Challenge before playing with others.';$('#oBots').disabled=true;return}const lock=phase!=='betting'||busy;
  const who=p=>p.kind==='bot'?'computer':p===ME?(NET.host?'host':'you'):(NET.client&&p.id==='host'?'host':'friend'),src=p=>p.kind==='bot'?'':(p===ME?P.stash==null:p.own)?' · own bankroll':' · table chips';
- const list=()=>`<ul class="plist">${[...PLS].sort(bySeat).map(p=>`<li><i aria-hidden="true" ${p.kind==='bot'?'':'data-face'} style="--a:${esc(p===ME?'#b8860b':p.color)}">${p.kind==='bot'?'':faceOf(p)}</i>${esc(p===ME?myName()+' (you)':p.name)}<span>${fm(p===ME?P.bank+sum(bets):p.bank)}${who(p)==='computer'?' · computer':src(p)}${(p===ME?NET.sitOut:p.sitOut)?' · sitting out':''}</span></li>`).join('')}${NET.pend.map(p=>`<li><i style="--a:${esc(p.color)}"></i>${esc(p.name)}<span>sits down next hand</span></li>`).join('')}</ul>`;
+ const list=()=>`<ul class="plist">${[...PLS].sort(bySeat).map(p=>`<li><i aria-hidden="true" ${p.kind==='bot'?'':'data-face'}${p.kind!=='bot'&&frameOf(p)?` data-frame="${frameOf(p)}"`:''} style="--a:${esc(p===ME?'#b8860b':p.color)}">${p.kind==='bot'?'':faceOf(p)}</i>${esc(p===ME?myName()+' (you)':p.name)}<span>${fm(p===ME?P.bank+sum(bets):p.bank)}${who(p)==='computer'?' · computer':src(p)}${(p===ME?NET.sitOut:p.sitOut)?' · sitting out':''}</span></li>`).join('')}${NET.pend.map(p=>`<li><i style="--a:${esc(p.color)}"></i>${esc(p.name)}<span>sits down next hand</span></li>`).join('')}</ul>`;
  let h='';
  if(NET.host)h=`<p class="code">Table code <b>${NET.code}</b></p><p class="note">${NET.peer?.disconnected?'Reconnecting. Friends can join again when this message clears. ':''}Everyone who takes table chips starts with <b>${fm(NET.stake)}</b>. Friends open the game, tap Menu → Players, and enter this code, or use the invite link.</p>
   <div class="row"><button class="btn pri" id="bInvite"${NET.peer?.disconnected?' disabled':''}>Send invite link</button><button class="btn" id="bCloseT"${lock?' disabled':''}>Close table</button></div>${list()}`;
@@ -5093,7 +5273,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- customize: name, felt, rail, card backs, lettering ---------- */
 const FELTS=[['Classic green','#14764a'],['Royal blue','#1c4f9c'],['Burgundy','#7d1f2e'],['Purple','#4b2a7a'],['Teal','#0f6f73'],['Charcoal','#2e3136']],
  RAILS=[['Black','#1d1d20'],['Brown','#6b3a1a'],['Oxblood','#7c2d1a'],['Tan','#b08a55'],['Gray','#6f675c']],
- TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern']];
+ TRIMS=[['Gold','#ecd28e'],['Silver','#d9dde3'],['Cream','#f4efe2']],BACKN=[['Suspension bridge','red'],['Classic red','classic'],['Blue','blue'],['Black','black'],['Green','green'],['Worn red','worn'],['Black and gold','gold'],['Navy','modern'],['Riverboat','riverboat'],['Peacock','peacock'],['Celestial','celestial'],['Botanical','botanical'],['Koi','koi'],['Stained glass','glass']];
 const hexOK=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
 /* Additional festive table decorations belong only to the Christmas world. */
 // Each photographed lamp hangs at a different point in its cell. Light only the glass.
@@ -5140,7 +5320,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classL
 const STUDIO_DEN=[1,5,25,100,500,1000];
 const STUDIO_COLORS={1:'#ece8de',5:'#c62828',25:'#1f7a3a',100:'#24252a',500:'#5b2a86',1000:'#dfa225'};
 const STUDIO_DEFAULT={world:'casino',texture:'baize',railMaterial:'wood',lighting:'off',room:'classic',lightColor:'#e8c580',intensity:35,motion:false,reaction:false,stitch:false,stitchColor:'#bd9864',chipStyle:'photo',chipEdge:'classic',cardEdge:'classic',equipment:'classic',metal:'classic',font:'classic',mark:'bridge',buttons:'classic',chipColors:{...STUDIO_COLORS},theme:'classic'};
-const STUDIO_ENUM={world:['casino','orbital','grove','abyss','volcanic','christmas'],texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
+const STUDIO_ENUM={world:['casino','orbital','grove','abyss','volcanic','christmas'],texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian','deco','pearl'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
 const STUDIO_WORLDS=[
  ['casino','Grand Casino','Walnut, leather & champagne light','♠',{felt:'#103e31',rail:'#262522',trim:'#e2c48a',texture:'baize',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#f0c681',intensity:45,stitch:true,stitchColor:'#c3a16e',chipStyle:'gilded',equipment:'brass',metal:'brass',buttons:'wood'}],
  ['orbital','Astral Station','A seat above an alien horizon','✦',{felt:'#122c3b',rail:'#17202b',trim:'#9eddeb',texture:'baize',railMaterial:'metal',lighting:'edge',room:'midnight',lightColor:'#75d8ff',intensity:60,stitch:false,chipStyle:'obsidian',equipment:'chrome',metal:'chrome',buttons:'glass'}],
@@ -5174,6 +5354,8 @@ function studioNormalize(value){
  L.deck=typeof input.deck==='string'&&Object.prototype.hasOwnProperty.call(DECKS,input.deck)?input.deck:'classic';
  L.back=typeof input.back==='string'&&Object.prototype.hasOwnProperty.call(BACKS,input.back)?input.back:'red';
  L.chipColors=Object.fromEntries(STUDIO_DEN.map(d=>[d,color(input.chipColors?.[d],STUDIO_COLORS[d])]));
+ // Club content stays locked until the player reaches its level.
+ if(!clubHas('deck',L.deck))L.deck='classic';if(!clubHas('back',L.back))L.back='red';if(!clubHas('chips',L.chipStyle))L.chipStyle=STUDIO_DEFAULT.chipStyle;
  L.theme=STUDIO_THEMES.some(t=>t[0]===input.theme)?input.theme:'custom';
  if(input.theme==null&&['felt','rail','trim','deck','back'].every(k=>L[k]===DEF.set.look[k])&&Object.entries(STUDIO_ENUM).every(([k])=>L[k]===STUDIO_DEFAULT[k]))L.theme='classic';
  return L;
@@ -5313,12 +5495,13 @@ function studioLibrary(){
 }
 function studioRefresh(){
  const L=P.set.look;
+ $$('[data-studio=chipStyle] option').forEach(o=>{const lock=clubLockLevel('chips',o.value);o.disabled=!!lock;o.textContent=o.textContent.replace(/ · Club level \d+$/,'')+(lock?` · Club level ${lock}`:'')});
  $$('[data-studio]').forEach(el=>{const k=el.dataset.studio;if(el.type==='checkbox')el.checked=!!L[k];else el.value=L[k]});
  $$('[data-studio-den]').forEach(el=>el.value=L.chipColors[el.dataset.studioDen]);
  $$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioPreset===L.theme)));
  $('#studioIntensity').textContent=L.intensity+'%';studioLibrary();journeyRender();
 }
-function studioChange(k,v,refresh=true){P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail'||k==='trim')$$((k==='rail'?'#swRail':'#swTrim')+' .swb').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}save()}
+function studioChange(k,v,refresh=true){if(k==='chipStyle'&&!clubHas('chips',v)){toast(`Reach Club level ${clubLockLevel('chips',v)} to unlock this chip collection.`);studioRefresh();return}P.set.look[k]=v;if(k==='chipEdge'&&v!=='classic'&&P.set.look.chipStyle==='photo')P.set.look.chipStyle='ceramic';P.set.look.theme='custom';applyLook();if(refresh)drawSwatches();else{$$('[data-studio-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));if(k==='rail'||k==='trim')$$((k==='rail'?'#swRail':'#swTrim')+' .swb').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}save()}
 function studioPreset(key){
  if(key==='christmas'&&makerView()!=='classic')return;
  const world=makerView()==='classic'?(key==='christmas'?'christmas':'casino'):P.set.look.world;
@@ -5471,12 +5654,12 @@ function applyLook(){const L=P.set.look=studioNormalize(P.set.look);L.felt=hexOK
  DE.style.setProperty('--felt',L.felt);DE.style.setProperty('--rail',L.rail);DE.style.setProperty('--trim',L.trim);DE.style.setProperty('--trimline',L.trim+'99');
  const nm=(P.set.name||'').trim().slice(0,24),fn=$('#feltName');fn.textContent=nm.toUpperCase();fn.style.fontSize=(nm.length<=14?57:57*14/nm.length)+'px';$('#menuName').textContent=nm||'Blackjack';
  $$('.face.back img').forEach(i=>{if(!i.src.endsWith(backSrc()))i.src=backSrc()});DE.style.setProperty('--cback',`url(${backSrc()})`);studioApply();sceneApply()}
-function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>`<button class="swb${cls}${L[key]===v?' on':''}" data-key="${key}" data-v="${v}" aria-label="${n}" aria-pressed="${L[key]===v}" title="${n}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}"></button>`).join('');
+function drawSwatches(){const L=P.set.look,mk=(list,key,cls='')=>list.map(([n,v])=>{const lock=key==='back'?clubLockLevel('back',v):0;return `<button class="swb${cls}${L[key]===v?' on':''}${lock?' club-locked':''}" data-key="${key}" data-v="${v}"${lock?` data-lock="${lock}"`:''} aria-label="${n}${lock?`, locked until Club level ${lock}`:''}" aria-pressed="${L[key]===v}" title="${n}${lock?` · Club level ${lock}`:''}" style="${key==='back'?`background-image:url(${BACKS[v]})`:`--c:${v}`}">${lock?`<i class="club-lock" aria-hidden="true">${lock}</i>`:''}</button>`}).join('');
  $('#swFelt').innerHTML=mk(FELTS,'felt')+`<label><input type="color" id="oFeltC" value="${L.felt}" aria-label="Any felt color">Any color</label>`;
- $('#swDeck').innerHTML=Object.entries(DECKS).map(([k,[n]])=>`<button class="swb dk${L.deck===k?' on':''}" data-key="deck" data-v="${k}" data-deck="${k}" aria-label="${n}" aria-pressed="${L.deck===k}"><span class="face front">${cardSVG({r:'A',s:'H'})}</span><small>${n}</small></button>`).join('');
+ $('#swDeck').innerHTML=Object.entries(DECKS).map(([k,[n]])=>{const lock=clubLockLevel('deck',k),four=k==='four'||k==='bold4';return `<button class="swb dk${L.deck===k?' on':''}${lock?' club-locked':''}" data-key="deck" data-v="${k}" data-deck="${k}"${lock?` data-lock="${lock}"`:''} aria-label="${n}${lock?`, locked until Club level ${lock}`:''}" aria-pressed="${L.deck===k}" title="${n}${lock?` · Club level ${lock}`:''}"><span class="face front" data-suit="${four?'♦':'♥'}">${cardSVG({r:'A',s:four?'D':'H'})}</span><small>${n}${lock?` · Level ${lock}`:''}</small></button>`}).join('');
  $('#swRail').innerHTML=mk(RAILS,'rail');$('#swBack').innerHTML=mk(BACKN,'back',' cb');$('#swTrim').innerHTML=mk(TRIMS,'trim');
  $('#oFeltC').oninput=e=>{studioChange('felt',e.target.value,false);$$('#swFelt .swb').forEach(b=>{const on=b.dataset.v===e.target.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})};studioRefresh()}
-$('#m-look').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;P.set.look[b.dataset.key]=b.dataset.v;P.set.look.theme='custom';if(b.dataset.key==='deck'){P.set.look.back=DECKS[b.dataset.v][1];new Image().src=backSrc()}applyLook();drawSwatches();save();$(`#m-look .swb[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`)?.focus()});
+$('#m-look').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;if(b.dataset.lock)return toast(`Reach Club level ${b.dataset.lock} to unlock ${b.title.split(' · ')[0]}. Open Club on the home screen to see how.`);P.set.look[b.dataset.key]=b.dataset.v;P.set.look.theme='custom';if(b.dataset.key==='deck'){P.set.look.back=DECKS[b.dataset.v][1];new Image().src=backSrc()}applyLook();drawSwatches();save();$(`#m-look .swb[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`)?.focus()});
 $('#oName').oninput=e=>{P.set.name=e.target.value.slice(0,24);applyLook();save()};
 $('#bSurprise').onclick=()=>{const choices=STUDIO_THEMES.filter(t=>t[0]!=='classic'&&t[0]!==P.set.look.theme&&(makerView()==='classic'||t[0]!=='christmas'));studioPreset(choices[rnd(choices.length)][0])};
 $('#bClassic').onclick=()=>studioPreset('classic');
@@ -5484,7 +5667,7 @@ studioInit();
 /* ================= TRAINING ROOM ================= */
 const TR={tab:'learn',page:null,view:null,lesson:null,step:0,hideChart:false,fill:null,cvd:{state:'idle',per:1},dk:{state:'idle'},cq:null,qIn:4,cnt:{state:'idle',cards:[],i:0,guess:0,timer:0,per:1}};
 const AV='<div class="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 62Q8 40 30 40Q52 40 52 62Z" fill="#191919"/><path d="M22 41L30 56L38 41Z" fill="#f4f1ea"/><circle cx="30" cy="24" r="12" fill="#d9a67c"/><circle cx="25.5" cy="24" r="1.4" fill="#2b1a10"/><circle cx="34.5" cy="24" r="1.4" fill="#2b1a10"/><path d="M25.5 29.5Q30 33 34.5 29.5" fill="none" stroke="#7a4a2e" stroke-width="1.4" stroke-linecap="round"/><path d="M18 22Q18 10 30 10Q42 10 42 22Q38 15 30 15Q22 15 18 22Z" fill="#2b1a10"/><path d="M30 44L22 40V48ZM30 44L38 40V48Z" fill="#a3131f"/><circle cx="30" cy="44" r="2" fill="#7a0b14"/></svg></div>';
-const says=t=>`<div class="tdealer">${AV}<div class="bubble">${t}</div></div>`;
+const says=t=>`<div class="tdealer">${dealerAV()}<div class="bubble">${t}</div></div>`;
 const ACTS=[['hit','Hit'],['stand','Stand'],['double','Double'],['split','Split']];
 const pc=s=>s==='??'?null:{r:s.slice(0,-1),s:s.slice(-1)};
 function putCards(box,list){if(!box)return;box.innerHTML='';box.style.setProperty('--n',list.length);list.forEach((s,i)=>{const c=typeof s==='string'?pc(s):s,el=cardEl(c||{r:'A',s:'S'},!c);if(c)el.setAttribute('aria-label',`${RN(c.r)} of ${SN[c.s]}`);else el.querySelector('.front').remove();el.style.setProperty('--i',i);box.append(el)})}
@@ -6571,6 +6754,7 @@ for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListene
 
 migrateTraining();
 journeyInit();
+clubInit();
 P.train.dly=repairDaily(P.train.dly);P.set.dailyName=P.set.dailyName!==false;
 badgesOn=true;checkBadges(!P.train.badges);const firstVisit=!P.stats.hands;applyLook();layout();xmasApply();if(P.set.sound&&P.set.dealerVoice)loadDealer();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);seatBots();placeOpps();layout();prepResume();
