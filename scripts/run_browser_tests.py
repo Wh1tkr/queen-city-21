@@ -12,7 +12,7 @@ TESTS = Path(__file__).resolve().parents[1] / "tests"
 GROUPS = {
     "worlds": ("test_cinematic_table", "test_table_studio"),
     "core": (
-        "test_table", "test_trilux", "test_count_plays", "test_round_collection",
+        "test_table", "test_daily", "test_trilux", "test_count_plays", "test_round_collection",
         "test_viewport", "test_offline", "test_sound", "test_now_playing", "test_ios_bridge",
         "test_journey_integration", "test_home_lounge", "test_training",
     ),

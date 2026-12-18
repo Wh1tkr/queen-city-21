@@ -1,6 +1,7 @@
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
+import os
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
@@ -85,7 +86,7 @@ class TableTests(unittest.TestCase):
     def setUpClass(cls):
         playwright = sync_playwright().start()
         cls.addClassCleanup(playwright.stop)
-        cls.browser = playwright.webkit.launch()
+        cls.browser = getattr(playwright, os.getenv("QC21_SESSION_BROWSER", "webkit")).launch()
         cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):
@@ -153,16 +154,14 @@ class TableTests(unittest.TestCase):
         page.locator("#hPlay").click()
         page.evaluate("__bj.startDaily()")
         self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('bj-cincy-table')).shoe"), first)
-        # The last of the 20 hands ends the daily shoe and starts a streak.
-        self.page.evaluate("__bj.SH.hands = 19")
+        other.close()  # Keep the playing table in the foreground.
+        # Finish all 20 real rounds. A fabricated shoe counter no longer represents a completed challenge.
+        from test_daily import PLAY
         table_tap(self.page, '#rack [data-v="25"]')
-        self.page.locator("#bDeal").click()
-        self.page.evaluate("""() => new Promise(done => { const t = setInterval(() => {
-            const ph = __bj.phase;
-            if (ph === 'insurance' && !__bj.busy) document.querySelector('#bInsN').click();
-            else if (ph === 'player' && !__bj.busy) document.querySelector('#acts [data-a="stand"]').click();
-            else if (ph === 'betting' && !__bj.busy) { clearInterval(t); done(); }
-        }, 100); })""")
+        self.page.evaluate("__bj.P.set.speed = 100")
+        result = self.page.evaluate(PLAY, dict(seed=1, random=False))
+        self.assertEqual(len(result["checks"]), 20)
+        self.page.locator("#dailyShare + button").click()
         train = self.saved("bj-cincy")["train"]
         self.assertEqual(train["dly"]["n"], 1)
         self.assertEqual(train["dly"]["streak"], 1)

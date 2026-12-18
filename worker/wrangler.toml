@@ -21,6 +21,17 @@ class_name = "Mailbox"
 name = "HANDS"
 class_name = "Hands"
 
+[[durable_objects.bindings]]
+name = "DAILY"
+class_name = "Daily"
+
+[[ratelimits]]
+name = "RATE_DAILY"
+namespace_id = "2105"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
 # Per-address limits on calls that create tables, mailboxes, hand-sharing sessions and stored hands.
 # namespace_id is any number unique to your Cloudflare account. Needs Wrangler 4.36 or later.
 [[ratelimits]]
@@ -55,3 +66,7 @@ namespace_id = "2104"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Table", "Mailbox", "Hands"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Daily"]

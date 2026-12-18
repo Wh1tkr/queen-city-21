@@ -1,14 +1,15 @@
 // Queen City 21 table service, run on your own Cloudflare account.
 //
-// It does two jobs for the game:
+// It does three jobs for the game:
 //   1. Shared tables: hands out six-character table codes and passes encrypted
 //      messages between the host's phone and each guest's phone.
 //   2. Hand sharing (opt-in): stores completed hands that players chose to share.
-//
+//   3. Daily Challenge: replays submitted choices and ranks finished scores.
 // The phones encrypt every table message end to end (ECDH + AES-GCM), so this
 // service only ever sees opaque packets.
 
 import {DurableObject} from 'cloudflare:workers';
+import daily from '../../daily.js';
 
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const HEX32 = /^[a-f0-9]{32}$/;
@@ -30,7 +31,7 @@ const ALARM_REFRESH_MS = 10 * 60_000;                 // move an idle alarm forw
 const TABLE_SAVE_MS = 60_000;                         // persist a host's "last seen" at most this often
 
 // Requests allowed per client address, per minute, when the RATE_* bindings exist (see wrangler.toml).
-const LIMITS = {open: 'RATE_OPEN', session: 'RATE_SESSION', rounds: 'RATE_ROUNDS', join: 'RATE_JOIN'};
+const LIMITS = {daily: 'RATE_DAILY', open: 'RATE_OPEN', session: 'RATE_SESSION', rounds: 'RATE_ROUNDS', join: 'RATE_JOIN'};
 
 // The fields a shared round may carry. Anything else is dropped before storage.
 const ROUND_FIELDS = new Set(['version', 'id', 'player', 'deal', 'day', 'table', 'mode', 'decks', 'h17', 'das', 'ls', 'bjRatio',
@@ -181,6 +182,12 @@ async function route(request, env) {
 
   if (request.method === 'GET' && path === '/') return json({ok: true, service: 'queen-city-21'});
   if (request.method === 'GET' && path === '/rounds/export') return exportRounds(request, env, url);
+  if ((request.method === 'POST' && path === '/daily/score') ||
+      (request.method === 'GET' && path === '/daily/board')) {
+    if (!await allowed(request, env, 'daily')) return slowDown();
+    if (!await verify(env, 'hands1', bearer(request))) return fail(401, 'bad token');
+    return dailyRequest(request, env, url);
+  }
   if (request.method !== 'POST') return fail(405, 'method not allowed');
 
   switch (path) {
@@ -193,6 +200,72 @@ async function route(request, env) {
     case '/session': return await allowed(request, env, 'session') ? session(env) : slowDown();
     case '/rounds': return await allowed(request, env, 'rounds') ? storeRounds(request, env) : slowDown();
     default: return fail(404, 'not found');
+  }
+}
+
+async function dailyRequest(request, env, url) {
+  const score = request.method === 'POST';
+  if (url.search.length > 1200) return fail(400, 'bad query');
+  const data = score ? await readJson(request, 16384) : Object.fromEntries(url.searchParams);
+  const {day, id, name, rounds} = data;
+  const today = Math.floor(Date.now() / 86400000);
+  if (!daily.validDay(day) || Math.abs(Date.parse(day) / 86400000 - today) > 1) return fail(400, 'bad day');
+  if (typeof id !== 'string' || !HEX32.test(id)) return fail(400, 'bad id');
+  const board = env.DAILY.get(env.DAILY.idFromName(day));
+  const code = await dailyCode(env, id);
+  if (score) {
+    if (Object.keys(data).length !== 4 || typeof name !== 'string' || !name.trim() ||
+        name.length > 16 || /[\x00-\x1f\x7f]/.test(name) || !daily.validRounds(rounds)) return fail(400, 'bad score');
+    const result = daily.replay(day, rounds);
+    if (!result.ok || !result.ended) return fail(400, 'invalid challenge');
+    return json({...await board.submit(id, code, name.trim(), result.chips), code});
+  }
+  const friends = data.friends ? data.friends.split(',') : [];
+  if (friends.length > 50 || !friends.every(daily.validCode)) return fail(400, 'bad friends');
+  return json({day, code, ...await board.read(id, friends)});
+}
+
+// A friend code is keyed with the service's secret, so nobody can choose an id that takes over someone else's code.
+async function dailyCode(env, id) {
+  const bits = parseInt((await hmac(env.SIGNING_SECRET, 'daily-code:' + id)).slice(0, 8), 16) >>> 2;
+  return [25, 20, 15, 10, 5, 0].map(n => daily.CODE_ALPHABET[(bits >>> n) & 31]).join('');
+}
+
+// One object per day. SQLite row order breaks ties even within one millisecond.
+export class Daily extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS scores (seq INTEGER PRIMARY KEY, id TEXT UNIQUE, code TEXT, name TEXT, chips REAL)');
+    this.sql.exec('CREATE INDEX IF NOT EXISTS standings ON scores(chips DESC, seq)');
+    this.sql.exec('CREATE INDEX IF NOT EXISTS codes ON scores(code)');
+  }
+
+  standing(id) {
+    const [row] = this.sql.exec('SELECT seq, chips FROM scores WHERE id=?', id);
+    if (!row) return null;
+    const {rank} = this.sql.exec('SELECT count(*)+1 AS rank FROM scores WHERE chips>? OR (chips=? AND seq<?)',
+      row.chips, row.chips, row.seq).one();
+    return {chips: row.chips, rank};
+  }
+
+  count() {
+    return this.sql.exec('SELECT count(*) AS n FROM scores').one().n;
+  }
+
+  submit(id, code, name, chips) {
+    this.sql.exec('INSERT OR IGNORE INTO scores(id,code,name,chips) VALUES (?,?,?,?)', id, code, name, chips);
+    return {...this.standing(id), of: this.count()};
+  }
+
+  read(id, codes) {
+    const top = this.sql.exec('SELECT name,chips FROM scores ORDER BY chips DESC,seq LIMIT 10')
+      .toArray().map((row, i) => ({rank: i+1, ...row}));
+    const friends = codes.map(code => {
+      const [row] = this.sql.exec('SELECT id,name FROM scores WHERE code=? ORDER BY seq LIMIT 1', code);
+      return row ? {code, name: row.name, ...this.standing(row.id)} : {code, played: false};
+    });
+    return {of: this.count(), top, me: this.standing(id), friends};
   }
 }
 

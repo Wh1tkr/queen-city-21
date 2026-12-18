@@ -1,9 +1,10 @@
 # Queen City 21 table service
 
-A small Cloudflare Worker that the game uses for two things:
+A small Cloudflare Worker that the game uses for three things:
 
 - **Shared tables.** The host's phone gets a six-character table code. A guest who enters the code is introduced to the host, and the two phones then pass messages through the service. The phones encrypt every message end to end (ECDH key exchange, then AES-GCM), so the service only relays sealed packets. This works on any network, including cell data, because it is plain HTTPS.
 - **Hand sharing.** Players with **Share anonymous hand data** on in Settings (on by default; a player can turn it off) send completed hands here. Only a fixed list of round fields is kept. They are kept in the Worker's own SQLite database.
+- **Daily Challenge.** The game submits a separate random player ID, a display name or “Player”, and the wagers and decisions from a finished challenge. The service replays the rounds with the shared `daily.js` and keeps the first valid score per player and day. Rankings are public to players. Friend lists stay on the device.
 
 It replaces the ChatGPT-hosted server the game used briefly in December 2026. It runs on Cloudflare's free Workers plan.
 
@@ -36,7 +37,7 @@ The answer has `rounds`, `next` and `cursor`. Start with `cursor=0`, then pass `
 
 ## Abuse limits
 
-`wrangler.toml` sets per-address rate limits (Cloudflare's Rate Limiting binding, Wrangler 4.36 or later) on opening tables and mailboxes, joining, hand-sharing sessions and stored hands. Request bodies are capped before they are read, each mailbox direction holds at most 4 MB, and only the published game and the iPhone app may call the service from a browser (`ALLOWED_ORIGINS`). For local testing, `.dev.vars` sets `ALLOWED_ORIGINS="*"`.
+`wrangler.toml` sets per-address rate limits (Cloudflare's Rate Limiting binding, Wrangler 4.36 or later) on opening tables and mailboxes, joining, sessions, Daily rankings and stored hands. Request bodies are capped before they are read, each mailbox direction holds at most 4 MB, and only the published game and the iPhone app may call the service from a browser (`ALLOWED_ORIGINS`). For local testing, `.dev.vars` sets `ALLOWED_ORIGINS="*"`.
 
 ## Free-plan capacity
 
@@ -68,4 +69,6 @@ QC21_SERVICE=http://127.0.0.1:8787 python -m unittest tests.test_table_service -
 | `POST /table/open` | PeerJS tables (five-character codes) | A token for each end of a mailbox when the direct connection stalls |
 | `POST /table/close` `{code}` + owner token | host | Closes the table |
 | `POST /session`, `POST /rounds` | players sharing hands | Shared hands |
+| `POST /daily/score` + session token | Daily players | Replay a finished challenge and return chips, rank and player count |
+| `GET /daily/board?day=…&id=…&friends=…` + session token | Daily players | Top ten, personal rank and up to 50 friend codes |
 | `GET /rounds/export` + admin token | you | Download shared hands |

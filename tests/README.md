@@ -10,6 +10,10 @@ python -m unittest discover -s tests -v
 QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_session_safety.py -v
 ```
 
+## Daily Challenge
+
+Run `node --test tests/daily.test.cjs` for shuffle and replay rules. Run `python -m unittest discover -s tests -p test_daily.py -v` in WebKit and repeat with `QC21_SESSION_BROWSER=chromium`. The Original 2D tests use fixed local dates and randomized bets and actions. Each real settlement is compared with replay before the table clears. They also cover an interrupted split, ownership transfer, pausing, a midnight finish, offline delivery, friend names, privacy, focus and save repair. For the rankings endpoints, run the Worker tests in [worker/README.md](../worker/README.md).
+
 ## Training room
 
 `tests/test_training.py` has 33 tests in Original 2D. They cover the four tabs, keyboard navigation and return paths, deck estimation and save repair, picture flashcards and answer records, the laptop chart and hidden answers, practice restart confirmation, test count checks, the guided hand, lesson pictures and mastery, coached shoe isolation and settlement, visible-card counts, high-count shoes, the 60-hand test and Ready badge, workout scoring and resume, unique questions, keyboard focus, the guard for a saved hand, phone touch targets and card size, the bet ramp, Learn and Speed modes, and migration of older saved progress. It uses WebKit by default.
