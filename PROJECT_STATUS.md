@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-18T14:30Z
+**Status snapshot:** 2026-12-18T15:00Z
+
+## TRAINING-REVIEW — review delivered by Claude, 2026-12-18T15:00Z, no code changed
+
+Read-only review of the Training room on main 9052eb7 at Justin's request. Review doc: https://claude.ai/artifact/4FCpkKF21pop3v11i7ENfc. Found confirmed scoring/progress defects (workout 21 of 20, mastery not keyed to table rules, impossible true-count questions, repeated flashcards, Enter overriding focus, Plan steps 4 and 7) plus a four-release improvement plan (fixes and clear start; teaching pictures; guided hand and coached practice shoe; tab consolidation). Details in the work log. Nothing claimed yet; next action is Justin choosing which release to build.
 
 ## SETTINGS-001 — published by Claude, claude/project-thread-7ge7dl from ee02ce5, claimed 2026-12-18T13:05Z, updated 2026-12-18T14:30Z
 
