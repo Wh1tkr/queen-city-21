@@ -451,11 +451,11 @@ html.shortm #bj-call b{font-size:24px}
 .xgreet{display:none}
 /* Table rail and round journal */
 .rail-tools{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
-.rail-tools button,#modePick{color:#fff3d4;background:#112b24;border:1px solid #a98851;border-radius:8px;padding:5px 8px;font:600 12px system-ui}
+.rail-tools button{color:#fff3d4;background:#112b24;border:1px solid #a98851;border-radius:8px;padding:5px 8px;font:600 12px system-ui}
 .rail-tools button:disabled{opacity:.45}.rail-tools{margin:3px 0}
 #journalRows details{border-top:1px solid #bdab84;padding:10px 0}#journalRows summary{cursor:pointer;font-weight:700}#journalRows p{margin:6px 0}
 #journalRows button,#replayBox button{margin:4px}#replayBox{padding:12px;background:#17372e;color:#fff;border-radius:10px;margin:10px 0}
-#splitLabel{color:#fff4cd;font-weight:700;text-align:center}#modePick{margin:6px auto}
+#splitLabel{color:#fff4cd;font-weight:700;text-align:center}
 
 html.narrow #acts .btn{grid-column:span 3}
 html:not(.land) #seats.n1 .tot,html:not(.land) #dtot{left:100%;bottom:12%;transform:none;margin-left:3px}
@@ -864,66 +864,81 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
  outline:2px solid #edd698;outline-offset:1px;border-color:#ddc789;box-shadow:none}
 
 /* Game lobby */
-#home{
- position:absolute;inset:0;z-index:15;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;
- padding:calc(var(--it) + 20px) calc(var(--ir) + 16px) calc(var(--ib) + 20px) calc(var(--il) + 16px);
- background:radial-gradient(ellipse at 65% 0%,#224137 0%,transparent 63%),#0a1815;color:#faf1dc;
-}
-.lobby{width:min(100%,476px);margin:auto;display:grid;gap:12px}
-html:not(.land) .lobby{margin-block:clamp(0px,2vh,16px) auto}
-.lobby button,.lobby select{cursor:pointer}
-.lobby button:focus-visible,.lobby select:focus-visible,.lobby input:focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
-.lobby button:active{filter:brightness(.94)}
-.lobby-hero{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;border-radius:18px;
- border:1px solid #ab99667a;background:#112b22 url(img/lobby-riverfront.webp) center/cover no-repeat;box-shadow:0 8px 24px #020e0a66}
-.lobby-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061911a6,#07191030 51%,transparent 63%)}
-.lobby-title{position:relative;width:55%;min-height:210px;min-height:clamp(195px,58cqw,270px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:28px 0 22px clamp(15px,5cqw,26px)}
-.lobby-kicker,.lobby-bank small,.lobby-invite small{margin:0;text-transform:uppercase;font:700 10px/1.45 Inter,system-ui,sans-serif;letter-spacing:.13em;color:#e6cb92}
-#homeName{margin:12px 0 0;color:#fff3d8;font:normal 56px/.91 Georgia,serif;font-size:clamp(45px,15.5cqw,78px);letter-spacing:-.055em;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 7px #00180f69}
-#homeName.custom-name{font-size:clamp(28px,10cqw,51px);line-height:1.03}
+#home{position:absolute;inset:0;z-index:15;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;
+ background:#051412;color:#faf1dc}
+.lobby{position:relative;isolation:isolate;min-height:100%;flex:none;display:flex;flex-direction:column;align-items:center;
+ padding:calc(var(--it) + 10px) calc(var(--ir) + 18px) calc(var(--ib) + 18px) calc(var(--il) + 18px)}
+.lobby::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;height:min(70%,145vw);background:linear-gradient(#03141788,#0314179e 19%,transparent 33%,transparent 70%,#051412),url(img/terrace-tall.webp) center 38%/cover}
+.lobby-account,.lobby-actions{width:min(100%,490px)}
+.lobby button,.lobby summary{cursor:pointer;color:inherit;background:none;border:none;font:inherit}
+.lobby :is(button,summary):focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
+.lobby button:active{filter:brightness(.91)}
+.lobby-hero{width:100%;text-align:center;flex:1;min-height:115px;padding:10px 0 20px}
+.lobby-kicker,.lobby-invite small{margin:0;text-transform:uppercase;font:700 10px/1.45 Inter,system-ui;letter-spacing:.22em;color:#f6d191}
+.lobby-kicker:before,.lobby-kicker:after{content:"";display:inline-block;width:32px;height:1px;background:#e6cb9288;vertical-align:middle;margin:0 10px}
+#homeName{margin:4px 0;color:#fff3d8;font:500 min(10.5vw,64px)/1.15 Cinzel,Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere;text-shadow:0 2px 12px #00100e,0 1px 4px #000}
+#homeName.custom-name{font-size:min(7vw,42px)}
 .lobby-title .xgreet{display:none}
-html.xmas .lobby-title .xgreet{display:block;margin:16px 0 0;color:#f2d395;font:italic 15px/1.2 Georgia,serif}
-.lobby-actions{display:grid;align-content:start;gap:10px}
-.lobby-play,.lobby-invite button{font-family:inherit;color:#231e15;border-radius:13px;border:1px solid #e5cb91;background:linear-gradient(110deg,#f8e5b4,#d3ac68);box-shadow:inset 0 1px #fff6d6,0 3px 10px #04100c70}
-.lobby-play{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:4px 10px;text-align:left;padding:14px 18px;min-height:76px}
-.lobby-play span{font:700 23px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.04em}
-.lobby-play small{font:500 12px/1.35 Inter,system-ui,sans-serif;color:#51442e;grid-column:1}
-.lobby-play i{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border:1px solid #80664065;border-radius:50%;font:normal 21px/1 system-ui}
-.lobby-play:not(.pri){background:#22392f;border-color:#526b56;color:#f4ebd9;box-shadow:none}
+.lobby-account{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lobby-account summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font:600 13px Inter,system-ui;color:#bfd0c6}
+.lobby-account summary::-webkit-details-marker{display:none}
+.lobby-account summary:after{content:"";border:solid #d9bd84;border-width:0 1px 1px 0;width:6px;height:6px;transform:rotate(45deg) translateY(-2px)}
+.lobby-account details[open] summary:after{transform:rotate(225deg)}
+#hBank{font:600 19px Inter,system-ui;color:#ffdfa1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.lobby-balance{position:absolute;top:100%;left:0;z-index:2;background:#132c26;padding:16px;border:1px solid #c4b38770;border-radius:12px;box-shadow:0 12px 26px #0006;font:14px/1.6 Inter,system-ui}
+.lobby-last{display:grid;margin-top:8px;border-top:1px solid #ffffff26;padding-top:8px}
+#hSettings,#hFriends{display:flex;align-items:center;justify-content:center;gap:9px;font:600 14px Inter,system-ui;min-height:44px;padding:0 8px}
+.lobby svg{display:block;width:22px;height:22px;color:#ebce91}
+.lobby-actions{display:grid;gap:12px;min-width:0}
+.lobby .lobby-play,.lobby-invite button{color:#241b0e;border-radius:14px;border:1px solid #e5cb91;background:linear-gradient(110deg,#fbe6b2,#d7ad65);box-shadow:inset 0 1px #fff6d6,0 4px 15px #04100c70}
+.lobby .lobby-play{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;text-align:left;padding:16px 20px}
+.lobby-play span{font:700 23px/1.1 Inter,system-ui;letter-spacing:-.04em}
+.lobby-play small{font:500 12px/1.35 Inter,system-ui;color:#51442e;grid-column:1}
+.lobby-play i{grid-area:1/2/3/3;font:normal 26px/1 system-ui}
+.lobby .lobby-play:not(.pri){background:#22392f;border-color:#526b56;color:#f4ebd9;box-shadow:none}
 .lobby-play:not(.pri) small{color:#d1cbba}
-.lobby-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lobby-today{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lobby-today>*{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-height:76px;padding:12px 14px;border:1px solid #99916761;border-radius:13px;color:#f7efde;background:linear-gradient(130deg,#2c2f26,#1f261f)}
-.lobby-today button{border-color:#d8b56e99;background:linear-gradient(130deg,#3b3420,#26261a)}.lobby-today button.done{border-color:#99916761;background:linear-gradient(130deg,#2c2f26,#1f261f)}
-.lobby-today b{font:650 15px/1.2 Inter,system-ui,sans-serif}.lobby-today small{color:#d1d6c9;font:400 12px/1.4 Inter,system-ui,sans-serif;margin-top:3px}
-.lobby-today:has(#hLast[hidden]){grid-template-columns:1fr}
-.lobby-share{margin:10px 0 0;font:500 12px/1.4 Inter,sans-serif;color:#d9e2d3cc}.lobby-share button{font:600 12px Inter,sans-serif;color:#e8c98c;background:none;border:0;padding:12px 4px;text-decoration:underline;cursor:pointer;display:inline-block;margin:-12px 0;vertical-align:baseline}
-.lobby-paths button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:116px;padding:14px;border:1px solid #657d6b70;border-radius:13px;color:#f7efde;background:linear-gradient(130deg,#27493b,#1a332a)}
-.lobby-paths button::after{content:"";position:absolute;right:15px;top:19px;width:7px;height:7px;border:solid #a8b6a3;border-width:1px 1px 0 0;transform:rotate(45deg)}
-.lobby-paths button+button{background:linear-gradient(130deg,#323b32,#222d26);border-color:#99916761}
-.lobby-paths i{display:flex;align-items:center;color:#e4c587;margin-bottom:11px}.lobby-paths svg{width:22px;height:22px}
-.lobby-paths b{font:650 16px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.025em}
-.lobby-paths small{color:#d1d6c9;font:400 12px/1.4 Inter,system-ui,sans-serif;margin-top:3px}
-.lobby-paths progress{appearance:none;-webkit-appearance:none;width:100%;height:3px;margin-top:8px;border:0;border-radius:10px;background:#69746477;color:#e1be7c;overflow:hidden}
-.lobby-paths progress::-webkit-progress-bar{background:#69746477}.lobby-paths progress::-webkit-progress-value{background:#e1be7c}.lobby-paths progress::-moz-progress-bar{background:#e1be7c}
-.lobby-invite{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 16px;border:1px solid #d8b56e;border-radius:13px;background:#1d392b}
+#hFriends{min-height:56px;border:1px solid #bfa57488;border-radius:14px;background:#ffffff06;font-size:16px}
+.lobby-invite{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 16px;border:1px solid #d8b56e;border-radius:13px;background:#1d392b}
 .lobby-invite b{grid-row:2;letter-spacing:.13em;font-size:21px}.lobby-invite button{grid-area:1/2/3/3;font-weight:700;padding:0 13px;min-height:44px}
-.lobby-account{border-block:1px solid #c4b38750;padding:0 3px}
-.lobby-bank,.lobby-mode{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.lobby-bank{padding:15px 1px;border-bottom:1px solid #b4c0a72f;font-variant-numeric:tabular-nums}
-.lobby-bank>div{display:grid;gap:2px}.lobby-bank>div+div{text-align:right}
-.lobby-bank small{color:#bfcabe;font-size:9px}
-.lobby-bank b{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.035em}
-.lobby-bank strong{font:600 16px/1.35 Inter,system-ui,sans-serif;color:#e2decf}
-.lobby-mode{font:600 13px/1.3 Inter,system-ui,sans-serif;color:#efe9d8}
-.lobby-mode{min-height:48px}
-.lobby-mode #modePick{margin:0;padding:6px 10px;min-height:36px;background:#1b3229;border:1px solid #73846e70;color:#f2e8cf;border-radius:8px;font:600 12px system-ui}
-html.land .lobby{width:min(100%,900px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:13px 18px}
-html.land .lobby-hero{align-self:stretch}html.land .lobby-title{min-height:100%}
-html.land .lobby-account{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-html.land .lobby-bank{border:0}
-@media(max-width:360px){.lobby-paths button{padding:12px}.lobby-paths b{font-size:15px}.lobby-kicker{font-size:9px}}
+.lobby-links{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;padding-top:12px;border-top:1px solid #dbc18438}
+#home .lobby-links button{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 6px;min-height:52px;text-align:left;border-radius:10px;box-shadow:none}
+#home .lobby-links b{font:600 clamp(12px,3.6vw,15px)/1.25 Inter,system-ui;letter-spacing:-.02em}
+#home .journey-home-mark{width:auto;height:auto;border:none;background:none}
+#home :is(.journey-home-detail,.journey-home-points,.journey-home-progress,.journey-home-arrow){display:none}
+#home .lobby-links button:hover,#home #hFriends:hover,#home #hSettings:hover{background:#fff1c412;border-radius:10px}
 
-
+.lobby-account{color:#fff4da;text-shadow:0 1px 4px #000}
+.lobby-account summary{color:#faf0da}
+#hSettings{color:#fff9e9;text-shadow:0 1px 4px #000}
+#hFriends{background:#0c231feb}
+.lobby-links{margin-top:3px;padding-top:8px}
+@media(max-height:730px),(max-width:360px){
+ .lobby-actions{gap:7px}
+ .lobby-links{margin-top:4px;padding-top:5px}
+ #home .lobby-links button{min-height:44px;gap:6px;padding-inline:3px}
+ .lobby .lobby-play{padding:11px 14px}
+ .lobby-play span{font-size:20px}
+ #hFriends{min-height:46px}
+}
+@media(min-aspect-ratio:11/10) and (min-width:620px){
+ .lobby{align-items:flex-start;justify-content:center;padding-inline:calc(var(--il) + 6vw) calc(var(--ir) + 6vw);padding-block:calc(var(--it) + 16px) calc(var(--ib) + 16px)}
+ .lobby::before{height:100%;background:linear-gradient(90deg,#031412ed,#031412c9 35%,transparent 59%),url(img/terrace-wide.webp) 54% center/cover}
+ .lobby-account,.lobby-actions,.lobby-hero{width:clamp(275px,36vw,476px)}
+ .lobby-hero{flex:none;text-align:left;min-height:0;padding:clamp(20px,6vh,72px) 0 clamp(16px,4vh,42px)}
+ .lobby-kicker:before{display:none}
+ #homeName{font-size:clamp(34px,4.65vw,61px)}
+ #homeName.custom-name{font-size:clamp(25px,3vw,40px)}
+ #home .lobby-links b{font-size:clamp(12px,1.3vw,15px)}
+}
+@media(max-height:490px) and (min-width:620px){
+ .lobby{padding-block:calc(var(--it) + 2px) calc(var(--ib) + 4px)}
+ .lobby-hero{padding:0 0 6px}
+ .lobby-kicker{display:none}
+ #homeName{font-size:32px}
+ .lobby-actions{gap:5px}
+ .lobby .lobby-play{padding:7px 14px}
+ .lobby-links{margin:0;padding:0;gap:0}
+}
 /* Review fixes, Dec 11: the felt print keeps its size when cards are out, side-bet names stay with their circles,
    the dealer's chip float keeps one size, and chips you can't add right now stay readable. */
 html.land .table-imprint{height:84px;max-height:none;top:50%;bottom:auto;transform:translateY(-50%)}
@@ -937,14 +952,6 @@ html.land .lobby-hero{background-position:center 75%}
 .rack .chip:disabled,.rack .chip[data-n]:disabled{opacity:.62;filter:grayscale(.55) brightness(.72) drop-shadow(0 1.5px 1px #100a06a3)}
 
 /* TABLE STUDIO — local appearance, independent of the shoe, bankroll and shared rules. */
-#hStudio{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 76px;gap:5px 12px;align-items:center;width:100%;text-align:left;padding:15px 17px;min-height:92px;border-radius:15px;border:1px solid #bca374;background:radial-gradient(ellipse at 90% 12%,#a57b4540,transparent 60%),linear-gradient(117deg,#252a28,#101d1b 54%,#141717);color:#fff1d2;box-shadow:inset 0 1px #ffffff22,0 6px 18px #07100e70;cursor:pointer}
-#hStudio::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 28%,#e9d5a30b 48%,transparent 68%)}
-#hStudio .studio-kicker{color:#e4c88e;font:700 9px/1.3 Inter,sans-serif;letter-spacing:.19em;text-transform:uppercase}
-#hStudio b{font:700 22px/1.15 Cinzel,Georgia,serif;letter-spacing:-.035em}#hStudio small{color:#d5d9cd;font:500 11px/1.35 Inter,sans-serif}
-#hStudio .studio-kicker,#hStudio b,#hStudio small{grid-column:1}
-#hStudio .studio-icon{grid-area:1/2/4/3;display:grid;place-items:center;width:74px;height:66px;border:1px solid #debf7c77;border-radius:50% 50% 23% 23%;background:radial-gradient(ellipse at 50% 0,#4b805b,#183a2c 65%,#0c1711);box-shadow:0 6px 10px #0006,inset 0 0 0 4px #171714,inset 0 0 0 5px #e0c18c88;color:#f2d799;transform:rotate(-7deg)}
-#hStudio .studio-icon svg{width:41px;height:41px}#hStudio:hover{border-color:#ffdda0}
-#hStudio .studio-current{font-weight:700;color:#e9d4a7}
 :root,[data-studio-room=classic]{--studio-room:linear-gradient(transparent,transparent)}
 [data-studio-room=midnight]{--studio-room:radial-gradient(ellipse at 7% 0,#728ae644,transparent 55%)}
 [data-studio-room=amber]{--studio-room:radial-gradient(ellipse at 22% 0,#ffb66738,transparent 68%)}
@@ -1099,13 +1106,6 @@ html[data-studio-metal]:not([data-studio-metal=classic]) #app::after,.studio-dem
 
 
 /* Signature visual polish. Keep the art separate from functional cards and betting controls. */
-#hStudio{min-height:102px;background:radial-gradient(ellipse at 90% 20%,#a75fe145,transparent 55%),linear-gradient(115deg,#292222,#15141f 56%,#201728);border:1px solid #ddba79;box-shadow:0 0 0 1px #f6d18e20,inset 0 1px #ffefc344,0 5px 18px #100a1466}
-#hStudio .studio-kicker{color:#e7c98f;letter-spacing:.13em}
-#hStudio b{font-size:23px;color:#fff0cc;text-shadow:0 2px 8px #f2bf5740}
-#hStudio small{color:#f0e3d0}
-#hStudio .studio-icon{background:radial-gradient(ellipse at 45% 5%,#794cc1,#311b55 55%,#131018);box-shadow:0 0 17px #9c5ed044,inset 0 0 0 4px #1e1729,inset 0 0 0 5px #f7d288a0,0 5px 8px #0006}
-#hStudio.has-scene .studio-icon{background-image:linear-gradient(#100b1933,#100b1977),url(img/studio-scenes.webp);background-size:auto,200% 300%;background-position:center,var(--studio-art-pos);background-repeat:no-repeat}
-#hStudio.has-scene .studio-icon svg{filter:drop-shadow(0 1px 2px #000)}
 .studio-theme.has-scene .theme-art{border:1px solid var(--theme-trim);border-radius:7px;background-image:url(img/studio-scenes.webp);background-size:200% 300%;background-position:var(--studio-art-pos);background-repeat:no-repeat;background-blend-mode:normal}
 .studio-theme.has-scene .theme-art::before,.studio-theme.has-scene .theme-art i{display:none}
 .studio-theme .theme-art{height:auto;aspect-ratio:1.9;min-height:51px;max-height:96px}
@@ -1135,14 +1135,11 @@ html[data-studio-buttons]:not([data-studio-buttons=classic]) footer .btn.pri{col
 html[data-studio-motion=true]:is(.athome) #studioAura{animation-play-state:paused}
 html[data-studio-light=off] #studioAura{opacity:0;box-shadow:none}
 .studio-print{z-index:1}
-@media(max-width:350px){#hStudio b{font-size:20px}.studio-heading{font-size:21px}.studio-sub{font-size:9px!important}.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.studio-heading{font-size:21px}.studio-sub{font-size:9px!important}.studio-chip-colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.studio-theme .theme-art,.studio-demo{transition:none}}
 
 
 /* Final material-detail pass: every denomination has a swatch; preview accents never cover controls. */
-#hStudio b{letter-spacing:-.025em}
-#hStudio .studio-icon{position:relative}
-#hStudio .studio-icon::after{content:"";position:absolute;inset:3px;border:1px solid #f4d58f70;border-radius:inherit;pointer-events:none}
 .studio-theme .theme-art{isolation:isolate}
 .studio-theme:not(.has-scene) .theme-art{background:radial-gradient(ellipse at 50% 0%,var(--theme-light),transparent 70%),url(img/baize.webp) center/85px,linear-gradient(145deg,var(--theme-felt),#11171a);background-blend-mode:screen,soft-light,normal;box-shadow:inset 0 0 0 1px var(--theme-trim),inset 0 0 18px #0009}
 .studio-theme:not(.has-scene) .theme-art::after{content:"";position:absolute;left:15%;right:15%;bottom:-45%;height:90%;border:3px solid var(--theme-trim);border-radius:50%;box-shadow:0 0 8px var(--theme-light)}
@@ -1223,7 +1220,14 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 #seatFaces,#chatReactions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-#seatFaces{margin:8px 0 15px}
+#seatFaces{margin:8px 0;grid-template-rows:repeat(3,auto)}
+@media(max-height:720px){
+ #m-play .sheet>h2+.note{display:none}
+ #mpBox .lbl{margin-top:7px}
+ #seatFaces{gap:3px;margin:4px 0}
+ #mpBox #faceCaption{margin-bottom:6px}
+}
+#faceCaption{display:block;text-align:center;font:600 13px/1.4 Inter,system-ui;color:#ffda91;margin-bottom:14px}
 #seatFaces button,#chatPanel #chatReactions button{font-size:22px;line-height:1;min-height:42px;padding:0;border-radius:12px;cursor:pointer;background:#ffffff0a;border:1px solid #eddaaf40}
 #seatFaces button[aria-pressed=true],#chatPanel #chatReactions button:hover{border-color:#ffda91;background:#ffda9129;box-shadow:inset 0 0 0 1px #ffda91}
 #mpBox .plist i[data-face]{width:26px;height:26px;display:grid;place-items:center;font:20px/1 system-ui;background:#121718;box-shadow:0 0 0 1px var(--a)}
@@ -1241,7 +1245,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  #chatPanel #chatLog{flex:none;max-height:50px}
 }
 </style>
-<!-- Scene assets: e9593706775209fb -->
+<!-- Scene assets: e73716653a59656a -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1260,6 +1264,14 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 <div id="root">
 <div id="home" hidden>
  <div class="lobby">
+  <div class="lobby-account">
+   <details id="hBalance"><summary>Bankroll <b id="hBank"></b></summary>
+    <div class="lobby-balance">Available to buy today · <strong id="hBuy"></strong>
+    <div class="lobby-last" id="hLast" hidden><small>Latest session</small><b id="hLastTxt"></b><small id="hLastSub"></small></div>
+    </div>
+   </details>
+   <button id="hSettings" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.7 2.5 2 .9 2.4-1.1 2.1 3.6-2 1.9v4.4l2 1.9-2.1 3.6-2.4-1.1-2 .9L14 22h-4l-.7-2.5-2-.9-2.4 1.1-2.1-3.6 2-1.9V9.8l-2-1.9 2.1-3.6 2.4 1.1 2-.9Z"/></svg>Settings</button>
+  </div>
   <header class="lobby-hero">
    <div class="lobby-title">
     <p class="lobby-kicker">Casino blackjack</p>
@@ -1270,22 +1282,13 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
   <div class="lobby-actions">
    <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
    <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
-   <button id="hStudio" type="button" aria-label="Casino Maker"><span class="studio-kicker">2D tables · 3D worlds</span><b>Casino Maker</b><small><span class="studio-current" id="hStudioCurrent">House Classic</span> · Table, chips, cards &amp; more</small><span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg></span></button>
-   <div class="lobby-paths">
-    <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b><small>Host or join a table</small></button>
-    <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small id="hTrainSub"></small><progress id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
-   </div>
+    <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b></button>
+   <nav class="lobby-links" aria-label="More ways to play">
+    <button id="hStudio" aria-label="Casino Maker"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg><b>Casino Maker</b><small hidden id="hStudioCurrent"></small></button>
+    <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small hidden id="hTrainSub"></small><progress hidden id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
+    <button id="hDaily"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><b>Today’s shoe</b><small hidden id="hDailySub"></small></button>
    <button type="button" id="hJourney" aria-label="Open Player Journey"></button>
-   <div class="lobby-today">
-    <button id="hDaily"><b>Today’s shoe</b><small id="hDailySub">20 hands, the same shuffle for everyone</small></button>
-    <div class="lobby-last" id="hLast" hidden><small>Latest session</small><b id="hLastTxt"></b><small id="hLastSub"></small></div>
-   </div>
-  </div>
-  <div class="lobby-account">
-   <div class="lobby-bank"><div><small>Bankroll</small><b id="hBank"></b></div><div><small>Available to buy today</small><strong id="hBuy"></strong></div></div>
-   <p class="lobby-share" id="homeShare" hidden><span id="homeShareT">Completed hands are shared anonymously with the game’s owner.</span> <button id="hShareSet">Change in Settings</button></p>
-   <label class="lobby-mode">Deal speed<select id="hSpeed"><option value="0.7">Relaxed</option><option value="1">Casino</option><option value="1.8">Fast</option><option value="3">Quick play</option></select></label>
-   <label class="lobby-mode">Table mode<select id="modePick"><option value="casino">Casino</option><option value="practice">Practice with coach</option></select></label>
+   </nav>
   </div>
  </div>
 </div>
@@ -1474,7 +1477,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  </div>
 </div></div>
 <div class="modal" id="m-play"><div class="sheet"><h2>Players</h2>
- <h3>Play with friends</h3><p class="note">One phone hosts the table and deals. Up to 4 friends join with the table code on their own phones, all dealt from the same shoe. Everyone gets the same table chips, or plays from their own bankroll.</p>
+ <p class="note">Host up to four friends or join with a table code.</p>
  <div id="mpBox"></div>
  <h3>Computer players</h3>
  <label class="opt">Computer players at the table<select id="oBots"><option value="0">None, just me</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
@@ -1589,7 +1592,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · bc400385dbdb';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b2b85406239f';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2717,7 +2720,7 @@ function resetOpp(pl){if(!pl.el)mkOpp(pl);const hs=pl.el.querySelector('.ohands'
 function oppTag(pl){if(!pl.el)return;
  if(pl.kind==='net'){
   const icon=pl.el.querySelector('.otag i');
-  icon.textContent='';icon.dataset.face=faceOf(pl);icon.setAttribute('aria-hidden','true')
+  icon.textContent='';icon.dataset.face=faceOf(pl);icon.title=faceNames[faces.indexOf(icon.dataset.face)];icon.setAttribute('aria-hidden','true')
  }
  renderWallet(pl.el.querySelector('.bank-stack'),pl);const name=pl.el.querySelector('.otag b');name.textContent=pl.name;name.title=pl.name;name.setAttribute('aria-label',pl.name);pl.el.querySelector('.ob').textContent=fm(pl.bank);pl.el.title=pl.kind==='bot'?`${pl.name} (computer player)`:pl.name}
 /* each other player's result shows under their cards once the hand settles */
@@ -3009,7 +3012,6 @@ $('#journalExport').onclick=async()=>{const btn=$('#journalExport'),data=JSON.st
  setTimeout(()=>btn.textContent='Export hand history',3000)};
 $('#statView').onchange=()=>openM('m-stats');$('#journalLast').onclick=()=>openJournal();$('#journalAll').onclick=()=>{$('#m-stats').classList.remove('open');openJournal()};$('#journalFilter').onchange=()=>{reviewShoe=null;$('#replayBox').hidden=true;renderJournal()};
 $('#placard').onclick=()=>openM('m-rules');
-$('#modePick').value=P.set.coach?'practice':'casino';$('#modePick').onchange=e=>{P.set.coach=e.target.value==='practice';save()};
 let roundP=null;
 async function runRound(spec){busy=true;roundP=playRound(spec).catch(e=>recover(e));await roundP;roundP=null;if(NET.client)pumpRounds()}
 async function playRound(spec){
@@ -3756,8 +3758,9 @@ function loadPeer(){if(window.Peer)return Promise.resolve();
  const one=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('load'))};document.head.append(s)});
  return one(PEER_JS[0]).catch(()=>one(PEER_JS[1]))}
 const CID=(()=>{try{let v=localStorage.getItem('qc21-cid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('qc21-cid',v)}return v}catch(e){return''}})();
-const faces=['🦊','🦉','🐼','🦈','🐯','🐸'];
-const faceNames=['Fox','Owl','Panda','Shark','Tiger','Frog'];
+const faces=['🦊','🦉','🐼','🦈','🐯','🐸','👩🏻','👨🏽','👩🏾‍🦱','🧔🏻','👱🏼‍♀️','👨🏿‍🦲','🥸','🤡','🌭','🦖','🧻','🗿'];
+const faceNames=['Fox','Owl','Panda','Shark','Tiger','Frog','Mia','Leo','Avery','Jack','Sophie','Marcus',
+ 'Definitely Not Counting','Hit Me on 20','Frank Furter, Attorney at Slaw','Tyrannosaurus Bets','On a Roll','My Face When the Dealer Pulls a Five-Card 21'];
 const validFace=value=>faces.includes(value)?value:'';
 const faceOf=p=>validFace(p===ME?P.set.tableFace:p.face)||faces[p.seat]||faces[0];
 const myName=()=>cleanName(P.set.pname)||'Player';
@@ -4491,7 +4494,8 @@ function renderPlay(){$('#chatToggle').hidden=!NET.on;const tc=$('#tcode');tc.hi
  else if(NET.client)h=`<p class="code">At ${esc(NET.hostName)}'s table · <b>${esc(NET.code)}</b></p><p class="note">${P.stash!=null?`Playing ${fm(NET.stake)} in table chips. Your own bankroll of ${fm(P.stash)} is set aside until you leave.`:'Playing from your own bankroll.'}</p>${list()}<div class="row"><button class="btn" id="bLeaveT"${lock?' disabled':''}>Leave table</button></div>`;
  else h=`<label class="opt">Your name at the table<input type="text" id="oPName" maxlength="14" autocomplete="nickname" spellcheck="false" value="${esc(P.set.pname||'')}" placeholder="Player"></label>
   <p class="lbl">Your avatar</p>
-  <div id="seatFaces" role="group" aria-label="Your avatar">${faces.map((face,i)=>`<button type="button" data-choice="${i}" aria-label="${faceNames[i]}" aria-pressed="${face===P.set.tableFace}">${face}</button>`).join('')}</div>
+  <div id="seatFaces" role="group" aria-label="Your avatar">${[6,7,8,9,10,11,0,1,2,3,4,5,12,13,14,15,16,17].map(i=>`<button type="button" data-choice="${i}" title="${faceNames[i]}" aria-label="${faceNames[i]}" aria-pressed="${faces[i]===P.set.tableFace}">${faces[i]}</button>`).join('')}</div>
+  <output id="faceCaption">${faceNames[faces.indexOf(P.set.tableFace)]||'Choose a face or let the table pick'}</output>
   <div class="seg mptabs" id="mpTab" role="tablist"><button role="tab" data-tab="join" class="${NET.mpTab==='host'?'':'on'}" aria-selected="${NET.mpTab!=='host'}">Join a table</button><button role="tab" data-tab="host" class="${NET.mpTab==='host'?'on':''}" aria-selected="${NET.mpTab==='host'}">Host a table</button></div>
   <p class="lbl">Chips at a shared table</p><div class="seg" id="segOwn"><button data-own="0" class="${P.set.mpOwn?'':'on'}">Table chips<small>Same for everyone</small></button><button data-own="1" class="${P.set.mpOwn?'on':''}">My bankroll<small>${fm(P.bank+sum(bets))}</small></button></div>
   ${NET.mpTab==='host'?`<label class="opt">Everyone who takes table chips gets<select id="oStake">${STAKES.map(v=>`<option value="${v}"${+P.set.stake===v?' selected':''}>${fm(v)}</option>`).join('')}</select></label>
@@ -4501,7 +4505,7 @@ function renderPlay(){$('#chatToggle').hidden=!NET.on;const tc=$('#tcode');tc.hi
  const bs=$('#oBots');if(bs){bs.value=String(P.set.bots||0);bs.disabled=lock||NET.client;$('#botNote').textContent=NET.client?'The host chooses computer players at a shared table.':lock?'You can change this between hands.':''}}
 $('#mpBox').addEventListener('click',e=>{const id=e.target.id,sg=e.target.closest('[data-own]'),tb=e.target.closest('[data-tab]');if(tb){NET.mpTab=tb.dataset.tab;renderPlay();if(NET.mpTab==='join')$('#oCode')?.focus();return}if(sg){P.set.mpOwn=sg.dataset.own==='1';save();renderPlay();return}
  if(e.target.matches('#seatFaces button')){
-  P.set.tableFace=faces[+e.target.dataset.choice];save();
+  P.set.tableFace=faces[+e.target.dataset.choice];$('#faceCaption').textContent=e.target.title;save();
   $$('#seatFaces button').forEach(b=>b.setAttribute('aria-pressed',String(b===e.target)));return
  }
  if(id==='bHost')startHost();
@@ -4673,10 +4677,10 @@ $('#bSndTest').onclick=()=>{
  delayedSound('chips',60);delayedSound('deal',410);
  setTimeout(()=>{if(effectsEnabled())toast(!ac?'This browser has no audio engine for the game.':ac.state==='running'?'Playing chips and a card now. If you hear nothing, turn up the media volume.':'The phone is holding sound back ('+ac.state+'). Tap Test sound once more.')},60)
 };
-$('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save();if(!P.set.keep&&phase==='done'&&napR)napR()};$('#hSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};
+$('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save();if(!P.set.keep&&phase==='done'&&napR)napR()};
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
  if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
- lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
+ lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;if(!$('#home').hidden)showHome();$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
 document.addEventListener('keydown',e=>{
  if($('#home').hidden&&$('#train').hidden&&!$$('.modal.open').length&&!e.target.closest('input,select,textarea')&&window.QC21Session.repeatedAction(e,phase)){e.preventDefault();return}
  if(phase==='done'&&napR&&!$$('.modal.open').length&&!e.target.closest('button:not(#nextHand),input,select,textarea,a')&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return napR()}const dialog=$$('.modal.open').at(-1);
@@ -4886,7 +4890,7 @@ function studioApply(){
  const theme=journeyAppliedReward()?.name||STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
  const world=STUDIO_WORLDS.find(w=>w[0]===L.world)?.[1]||'Grand Casino';
  $('#studioActive').textContent=makerView()==='classic'?theme:world+' · '+theme;
- $('#hStudioCurrent').textContent=makerView()==='classic'?'2D Table · '+theme:'3D World · '+world;
+ $('#hStudio').title=$('#hStudioCurrent').textContent=makerView()==='classic'?'2D Table · '+theme:'3D World · '+world;
  $$('[data-studio-world]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioWorld===L.world)));
  if(worldChanged)xmasApply();
  const art=STUDIO_ART[L.theme];for(const el of [$('#hStudio'),$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
@@ -5629,12 +5633,12 @@ function journeyInit(){
  journeyRender();
 }
 /* ---------- home screen: what everyone sees when they open the game ---------- */
-function showHome(){quietDealer();if(DE.classList.contains('scene-explore'))sceneExplore(false);$('#modePick').value=P.set.coach?'practice':'casino';$('#hSpeed').value=String(P.set.speed);const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
+function showHome(){quietDealer();if(DE.classList.contains('scene-explore'))sceneExplore(false);$('#hBalance').open=false;const fresh=!P.stats.hands&&!Object.keys(P.train.done).length&&!P.train.sd.n,left=buyLeft();
  const name=(P.set.name||'').trim().slice(0,24)||'Queen City 21';$('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  const returning=BACK_AT||NET.on||pos>1||sum(bets)>0;
  $('#hPlay span').textContent=PEND?'Finish your hand':returning?'Back to your table':'Take a seat';
  $('#hTbl').textContent=PEND?`${TB.name} · your hand is waiting`:returning?`${TB.name} · ${(Math.max(0,shoeSize()-pos)/52).toFixed(1)} decks left`:TB.name;
- const mastered=masteredN();$('#hMastery').value=mastered;$('#hMastery').hidden=fresh;
+ const mastered=masteredN();$('#hMastery').value=mastered;
  {const L=P.train.dly,on=SH.daily&&!SH.daily.done,done=dailyDone(),y=new Date();y.setDate(y.getDate()-1);const streak=L&&(L.last===dayStr()||L.last===dayStr(y))?L.streak:0;
   $('#hDaily b').textContent=on?'Back to today’s shoe':done?'Today’s shoe: done':'Today’s shoe';$('#hDaily').classList.toggle('done',done&&!on);
   $('#hDailySub').textContent=on?`Hand ${SH.hands+1} of ${DAILY_N}`:done?`${L.days[dayStr()].ok} of ${L.days[dayStr()].dec} by the book · streak ${streak} day${streak===1?'':'s'}`:streak?`Keep your ${streak}-day streak going`:`${DAILY_N} hands, the same shuffle for everyone`;
@@ -5643,14 +5647,15 @@ function showHome(){quietDealer();if(DE.classList.contains('scene-explore'))scen
  $('#hBank').textContent=fm(P.bank+sum(bets));$('#hBuy').textContent=fm(left);
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
  /* Sharing preference is available in Settings; it does not occupy the home screen. */
- $('#homeShare').hidden=true;
+ $('#hTrain').title=$('#hTrainSub').textContent;$('#hDaily').title=$('#hDailySub').textContent;
  $('#home').hidden=false;DE.classList.add('athome');sceneSync();journeyRender()}
 function hideHome(resume=true){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return resume===false?false:startResume()}
 $('#hPlay').onclick=()=>{
  const resuming=hideHome();
  if(!resuming&&phase==='betting'&&!busy)dealerCall(alternateCall('welcome','bets'));
 };$('#hDaily').onclick=async()=>{const on=SH.daily&&!SH.daily.done;await hideHome();if(!on)startDaily()};
-$('#hShareSet').onclick=()=>{hideHome();$('#m-set').dataset.back='home';openM('m-set');setTimeout(()=>$('#oShareHands').scrollIntoView({block:'center'}),50)};
+$('#hSettings').onclick=()=>{$('#hSettings').focus({preventScroll:true});openM('m-set');$('#m-set .sheet').scrollTop=0};
+$('#home').addEventListener('click',e=>{if(!e.target.closest('#hBalance'))$('#hBalance').open=false});
 $('#hTrain').onclick=()=>{hideHome();$('#bTrain').onclick()};
 $('#hFriends').onclick=()=>{hideHome();openM('m-play')};
 $('#hJourney').onclick=()=>openM('m-journey');
