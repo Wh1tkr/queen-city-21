@@ -348,12 +348,12 @@
         action.setAttribute('aria-label', 'Use ' + name + (earned ? '' : '. Unlocks at ' + format(reward.threshold) + ' Journey points.'));
         action.setAttribute('aria-pressed', String(applied));
       } else {
-        action.textContent = earned ? 'Open in Casino Maker' : 'Unlocks at ' + format(reward.threshold) + ' points';
-        action.setAttribute('aria-label', earned ? 'Open ' + name + ' in Casino Maker' : name + '. Unlocks at ' + format(reward.threshold) + ' Journey points.');
+        action.textContent = earned ? 'Open in Tables & Worlds' : 'Unlocks at ' + format(reward.threshold) + ' points';
+        action.setAttribute('aria-label', earned ? 'Open ' + name + ' in Tables & Worlds' : name + '. Unlocks at ' + format(reward.threshold) + ' Journey points.');
       }
       if (earned) action.append(icon('arrow'));
       const remaining = Math.max(0, number(reward.threshold) - number(current.points));
-      const caption = el('p', 'journey-reward-caption', earned ? (inMaker ? (applied ? 'This design is in use at your table.' : 'Ready to use at your table.') : 'Choose this look in Casino Maker.') : format(remaining) + ' more Journey points to unlock');
+      const caption = el('p', 'journey-reward-caption', earned ? (inMaker ? (applied ? 'This design is in use at your table.' : 'Ready to use at your table.') : 'Choose this look in Tables & Worlds.') : format(remaining) + ' more Journey points to unlock');
       body.append(action, caption);
       card.append(lookPreview(reward), body);
       return card;
