@@ -1153,8 +1153,8 @@
   // so they never jump, and Reset returns to the framing for the phase.
   // The closest framing is reduced until every card row and occupied
   // wager stays on screen, so narrow phones never lose a side bet.
-  let focus=0,focusFrom=0,focusStart=0,focusFit=1,framed=0,fitKey='',keepPoints=[];
-  const walletTuck=f=>1-.42*f,walletDraw=f=>.4*f,walletLow=.97;
+  let focus=0,focusFrom=0,focusStart=0,focusFit=1,framed=0,fitKey='',keepPoints=[],walletFloor=0;
+  const walletTuck=f=>1-.5*f,walletDraw=f=>1.05*f,walletLow=.97;
   const focusMs=520,FOCUS={near:.42,pitch:.15,z:-.2};
   function keepInView(layout,spots){
     const points=[];
@@ -1171,7 +1171,11 @@
     // inert chips may sit low, near the action bar, but never leave view.
     const rack=document.querySelectorAll('#rack [data-v]').length,gap=Math.min(1.08,width/height*1.53);
     for(let i=0;i<rack;i++){const x=(i-(rack-1)/2)*gap;points.push([x,4.68-.045*x*x,1],[x,4.68-.045*x*x+.45*gap,1])}
-    const key=width+'x'+height+':'+worldIndex+':'+points.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(';');
+    // The inert wallet stays above the action bar and its rail labels, so
+    // Bankroll, Coach hint and Table rules never print over the chips.
+    const bar=document.querySelector('footer')?.getBoundingClientRect(),stage=renderer?.domElement.getBoundingClientRect();
+    walletFloor=bar&&stage&&bar.width>width*.6&&bar.top>stage.top+height*.5?bar.top-stage.top-4:0;
+    const key=width+'x'+height+':'+worldIndex+':'+Math.round(walletFloor)+':'+points.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(';');
     if(key===fitKey)return;
     fitKey=key;keepPoints=points;
     focusFit=fitFocus();
@@ -1186,7 +1190,7 @@
     const at=f=>{place(f,0,0,0,0,homeDistance);const tuck=walletTuck(f);
       return keepPoints.map(([x,z,w])=>projectPoint(new THREE.Vector3(w?x*tuck:x,.03,w?z-walletDraw(f):z)))};
     const base=at(0);
-    const fits=f=>at(f).every((p,i)=>{const b=base[i],low=keepPoints[i][2]?height*walletLow:bottom;
+    const fits=f=>at(f).every((p,i)=>{const b=base[i],low=keepPoints[i][2]?(walletFloor?Math.min(walletFloor,height*walletLow):height*walletLow):bottom;
       return p.x>=Math.min(edge,b.x)-.5&&p.x<=Math.max(width-edge,b.x)+.5&&p.y>=Math.min(top,b.y)-.5&&p.y<=Math.max(low,b.y)+.5});
     let lo=0,hi=1;
     if(fits(1))lo=1;
