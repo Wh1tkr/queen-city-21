@@ -8,6 +8,7 @@ page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
 assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3', "snd/jessica-v1.mp3", "snd/roger-v1.mp3", "chip-art.js", "session-guard.js", "journey.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "sw.js",
           "img/terrace-wide.webp", "img/terrace-tall.webp",
+          "img/train/lesson1.webp", "img/train/lesson2.webp", "img/train/lesson3.webp", "img/train/lesson4.webp", "img/train/lesson5.webp", "img/train/lesson6.webp",
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
           "img/worlds/casino-exterior-v2.webp",
