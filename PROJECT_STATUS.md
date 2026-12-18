@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-18T19:10Z
+**Status snapshot:** 2026-12-18T19:40Z
+
+## DAILY-001 — Daily Challenge, claimed by Claude 2026-12-18T19:40Z
+
+Owner Claude (implementation by Codex Astra 6.3 on Justin's laptop), branch claude/project-thread-u68ghy from main e59438d. Justin chose this as the first part of the rewards rethink (decision card 19:23Z). Spec: [docs/DAILY_CHALLENGE_SPEC.md](docs/DAILY_CHALLENGE_SPEC.md): same shuffle and $1,000 for everyone, 20 hands, rankings for everyone and friends through the Worker (server replays every score with the shared daily.js engine), share text, streak with one free miss a week, real bankroll untouched. Intended files: daily.js, index.html, sw.js, scripts/stamp_build.py, ios resources, worker/, tests. Weekly challenges and Club levels are later releases. Next: build and test, PR, Worker deploy from the laptop, publish.
 
 ## TRAINING-R3/R4 — published by Claude, 2026-12-18T19:10Z
 
