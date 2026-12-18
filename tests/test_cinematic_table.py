@@ -394,7 +394,7 @@ class CinematicTableTests(unittest.TestCase):
 
     def test_casino_maker_is_the_only_appearance_editor_and_starts_with_mode_choice(self):
         page = self.open(start=False)
-        expect(page.locator("#hStudio")).to_contain_text("Casino Maker")
+        expect(page.locator("#hStudio")).to_have_attribute("aria-label", "Tables & Worlds: change your table and world")
         expect(page.locator("#hTableView, #mTableView, #oTableView, #sceneView, #sceneWorldPick")).to_have_count(0)
         original = page.evaluate("__bj.P.set.tableView")
         page.locator("#hStudio").tap()

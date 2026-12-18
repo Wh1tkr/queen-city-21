@@ -173,6 +173,8 @@ html[data-g=wait] #acc{display:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .grid div{background:#ffffff0c;border-radius:10px;padding:10px}.grid small{display:block;color:var(--mut);font-size:12px}.grid b{font-size:19px;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px}
+#m-set .setHead{font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:22px 0 2px}#m-set h2+.setHead{margin-top:4px}
+#m-set .opt>span small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:3px}#m-set .opt>span{min-width:0}#m-set .sub[hidden]{display:none}#m-set .opt select{flex:none;max-width:none}#m-set .opt .btn{flex:none;white-space:nowrap}
 /* ---------- training room ---------- */
 #train{min-height:var(--vh,100dvh);display:flex;flex-direction:column;max-width:920px;margin:0 auto;padding:var(--it) var(--ir) var(--ib) var(--il);--cw:calc(var(--cwb)*.92)}
 .tbar{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}
@@ -911,6 +913,16 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
 .lobby-account summary{color:#faf0da}
 #hSettings{color:#fff9e9;text-shadow:0 1px 4px #000}
 #hFriends{background:#0c231feb}
+/* The table and world you play in: shown on the home screen with one tap to change it. */
+#home .lobby-world{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:60px;padding:7px 12px 7px 7px;border:1px solid #bfa57488;border-radius:14px;background:#0c231feb;text-align:left;color:#f6eedc}
+#home .lobby-world:hover{background:#163128}
+.lw-art{width:76px;height:46px;border-radius:9px;background:var(--lw-img,linear-gradient(145deg,var(--felt,#103e31),#0b1612)) center/cover no-repeat;box-shadow:inset 0 0 0 1px #e2c48a66}
+.lw-art.scene{background:url(img/studio-scenes.webp) var(--studio-art-pos)/200% 300% no-repeat}
+.lw-text{display:grid;gap:1px;min-width:0}.lw-text small{font:600 10.5px/1.2 Inter,system-ui;letter-spacing:.12em;text-transform:uppercase;color:#d8bd83}
+.lw-text b{font:700 16px/1.2 Inter,system-ui;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-go{display:flex;align-items:center;gap:6px;font:600 13px Inter,system-ui;color:#e6cf9a}.lw-go i{font:normal 22px/1 system-ui}
+.lobby-links{grid-template-columns:repeat(3,1fr)}
+#home .lobby-links button{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
 .lobby-links{margin-top:3px;padding-top:8px}
 @media(max-height:730px),(max-width:360px){
  .lobby-actions{gap:7px}
@@ -919,6 +931,7 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
  .lobby .lobby-play{padding:11px 14px}
  .lobby-play span{font-size:20px}
  #hFriends{min-height:46px}
+ #home .lobby-world{min-height:50px;padding-block:5px}.lw-art{width:64px;height:38px}
 }
 @media(min-aspect-ratio:11/10) and (min-width:620px){
  .lobby{align-items:flex-start;justify-content:center;padding-inline:calc(var(--il) + 6vw) calc(var(--ir) + 6vw);padding-block:calc(var(--it) + 16px) calc(var(--ib) + 16px)}
@@ -1245,7 +1258,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  #chatPanel #chatLog{flex:none;max-height:50px}
 }
 </style>
-<!-- Scene assets: e72fd4041e0d0b8d -->
+<!-- Scene assets: 1d06601d069f2423 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1283,8 +1296,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
    <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
    <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
     <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b></button>
+   <button id="hStudio" class="lobby-world" aria-label="Tables &amp; Worlds: change your table and world"><span class="lw-art" id="hStudioArt" aria-hidden="true"></span><span class="lw-text"><small id="hStudioKind">Your 3D world</small><b id="hStudioCurrent">Grand Casino</b></span><span class="lw-go">Change<i aria-hidden="true">›</i></span></button>
    <nav class="lobby-links" aria-label="More ways to play">
-    <button id="hStudio" aria-label="Casino Maker"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg><b>Casino Maker</b><small hidden id="hStudioCurrent"></small></button>
     <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small hidden id="hTrainSub"></small><progress hidden id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
     <button id="hDaily"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><b>Today’s shoe</b><small hidden id="hDailySub"></small></button>
    <button type="button" id="hJourney" aria-label="Open Player Journey"></button>
@@ -1379,10 +1392,10 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <div class="tiles">
   <button class="tile" data-open="m-play"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Players</b><small>Friends and computer players</small></button>
   <button class="tile" id="bBuyMenu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v3.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6.5M4.5 10v3.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V10M4.5 13.5V17c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-3.5"/></svg></i><b>Buy chips</b><small id="mBuySub">$5,000 left today</small></button>
-  <button class="tile" data-open="m-look"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a3.5 3.5 0 003.5-3.5c0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.2" r="1.1"/><circle cx="14.5" cy="7.2" r="1.1"/></svg></i><b>Casino Maker</b><small>2D table, 3D world &amp; every detail</small></button>
+  <button class="tile" data-open="m-look"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a3.5 3.5 0 003.5-3.5c0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.2" r="1.1"/><circle cx="14.5" cy="7.2" r="1.1"/></svg></i><b>Tables &amp; Worlds</b><small>2D tables, 3D worlds &amp; every detail</small></button>
   <button class="tile" data-open="m-rules"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg></i><b>Rules</b><small>And payouts</small></button>
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
-  <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Sound, coach &amp; preferences</small></button>
+  <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Sound, play, coaching &amp; privacy</small></button>
  </div>
  <button class="mfull" id="bJourney" type="button" data-open="m-journey">Player Journey · Goals &amp; earned designs</button>
  <button class="mfull" id="bExplore3D" type="button" aria-controls="sceneExploreControls" aria-expanded="false">Move and look around</button>
@@ -1394,7 +1407,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <div id="journeyRoot"></div>
 </div></div>
 <div class="modal" id="m-look" data-maker-step="choose"><div class="sheet">
- <h2><button type="button" id="casinoMakerBack" aria-label="Choose 2D Table or 3D World" hidden>←</button><span class="studio-heading">Casino Maker<span class="studio-sub" id="casinoMakerMode">Choose your view</span></span><button class="studio-close" type="button" data-close aria-label="Close Casino Maker">×</button></h2>
+ <h2><button type="button" id="casinoMakerBack" aria-label="Choose 2D Table or 3D World" hidden>←</button><span class="studio-heading">Tables &amp; Worlds<span class="studio-sub" id="casinoMakerMode">Choose your view</span></span><button class="studio-close" type="button" data-close aria-label="Close Tables &amp; Worlds">×</button></h2>
  <div id="casinoMakerChoose">
   <div class="maker-intro"><h3>What will you create?</h3><p>Start with a 2D table or step into a 3D world. Customize every detail in one place.</p></div>
   <div class="maker-choices">
@@ -1410,7 +1423,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
   <p class="maker-choose-note">Your 2D and 3D designs are saved separately.</p>
  </div>
  <div id="casinoMakerEditor" hidden>
-   <nav class="studio-nav" aria-label="Casino Maker sections"><button type="button" data-studio-jump="studioWorlds" data-maker-only="cinematic" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table styles</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioRules">Table rules</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
+   <nav class="studio-nav" aria-label="Tables &amp; Worlds sections"><button type="button" data-studio-jump="studioWorlds" data-maker-only="cinematic" class="on">Worlds</button><button type="button" data-studio-jump="studioThemes">Table styles</button><button type="button" data-studio-jump="studioSurface">Surface</button><button type="button" data-studio-jump="studioChips">Chips</button><button type="button" data-studio-jump="studioCards">Cards</button><button type="button" data-studio-jump="studioLights">Lighting</button><button type="button" data-studio-jump="studioDetails">Details</button><button type="button" data-studio-jump="studioRules">Table rules</button><button type="button" data-studio-jump="studioLibrary">Saved</button></nav>
  <div class="studio-body">
   <div class="studio-preview" id="studioPreview"><div class="studio-preview-head"><span>Live materials preview</span><span id="studioActive">House Classic</span><button type="button" id="makerExpand" aria-controls="studioDemo" aria-expanded="false">Expand</button>
     <button id="studioExploreWorld" type="button" data-maker-only="cinematic" aria-label="Play in this world">Play<span class="maker-play-extra"> in this world</span> <span aria-hidden="true">↗</span></button></div>
@@ -1431,7 +1444,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
     <div class="optc"><span>Armrest color</span><div class="sw" id="swRail"></div></div>
     <div class="studio-fields"><label class="studio-field">Custom rail color<input type="color" data-studio="rail"></label><label class="studio-field">Stitch color<input type="color" data-studio="stitchColor"></label></div>
     <label class="studio-check"><input type="checkbox" data-studio="stitch"> Visible rail stitching</label>
-    <p class="note" id="xRailNote" hidden>Christmas table decorations are on. Adjust them under Lighting here in Casino Maker.</p>
+    <p class="note" id="xRailNote" hidden>Christmas table decorations are on. Adjust them under Lighting here in Tables &amp; Worlds.</p>
    </section>
    <section class="studio-section" id="studioChips"><h3>Chips &amp; materials</h3><p>Detailed clay, ceramic and metal collections with matching inlays and edges. Denominations never change.</p>
     <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
@@ -1503,36 +1516,41 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <h2 id="glanceTitle">Table status</h2><p id="glanceDetail"></p>
  <dl><dt>Table</dt><dd id="glanceLimits"></dd><dt>Dealer</dt><dd id="glanceRules"></dd><dt>Shoe</dt><dd id="glanceShoe"></dd><dt id="glanceCountLabel" hidden>Hi-Lo</dt><dd id="glanceCount" hidden></dd></dl>
  <div id="glanceTraining" hidden><p id="acc"></p><button type="button" id="drillMisses" hidden>Drill missed decisions</button></div>
- <div class="glanceActions"><button type="button" id="glanceSettings">Sound settings</button><button type="button" id="glanceJournal">Hand history</button><button type="button" data-close>Done</button></div>
+ <div class="glanceActions"><button type="button" id="glanceSettings">Settings</button><button type="button" id="glanceJournal">Hand history</button><button type="button" data-close>Done</button></div>
 </div></div>
 <div class="modal" id="m-rules"><div class="sheet"><h2>House rules</h2><div id="rulesBody"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-set"><div class="sheet"><h2>Settings</h2>
- <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote"></label>
- <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
- <label class="opt">Sound<input type="checkbox" id="oSound"></label>
- <label class="opt">Dealer voice<input type="checkbox" id="oDealerVoice" aria-describedby="dealerNote"></label>
- <label class="opt">Your dealer<select id="oDealerName" aria-describedby="dealerNote"><option value="jessica">Jessica · Playful</option><option value="roger">Roger · Dry wit</option></select></label>
- <div class="opt"><span class="note" id="dealerNote">Your dealer reacts to streaks and close calls. Switch anytime.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
- <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
- <p class="note" id="ambienceNote">Hear nearby chatter, chips, distant cheers and sounds unique to each world. Follow your hand in Now Playing on supported devices.</p>
- <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
- <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
- <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach" aria-describedby="coachNote"></label>
- <p class="note" id="coachNote" hidden>Strategy coach is off at shared tables. Your solo preference is saved.</p>
- <label class="opt">Casino hand signals instead of buttons: tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split<input type="checkbox" id="oSig"></label>
- <label class="opt">Show Hi-Lo card count<input type="checkbox" id="oCount"></label>
- <label class="opt">Dealer checks my count every few hands (hides the count display)<input type="checkbox" id="oQuiz"></label>
- <label class="opt">Show hand totals (a real table doesn't)<input type="checkbox" id="oTotals"></label>
- <label class="opt">Leave the cards out until I tap (solo play)<input type="checkbox" id="oKeep"></label>
+ <h3 class="setHead">Sound</h3>
+ <label class="opt"><span>Sound<small id="oSoundNote">Cards, chips and your dealer. Turn off for a silent game.</small></span><input type="checkbox" id="oSound" aria-label="Sound" aria-describedby="oSoundNote"></label>
+ <div class="sub" id="soundMore">
+  <label class="opt"><span>Dealer voice<small id="dealerNote">Calls your cards and reacts to streaks and close calls.</small></span><select id="oDealerName" aria-label="Dealer voice" aria-describedby="dealerNote"><option value="off">Off</option><option value="jessica">Jessica · Playful</option><option value="roger">Roger · Dry wit</option></select></label>
+  <label class="opt"><span>Casino crowd in the background<small id="ambienceNote">Chatter, chips and distant cheers, plus sounds unique to each world.</small></span><input type="checkbox" id="oAmbience" aria-label="Casino crowd in the background" aria-describedby="ambienceNote"></label>
+  <div class="opt"><span class="note">No sound? Tap Test, then check the media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
+ </div>
+ <h3 class="setHead">Playing</h3>
  <label class="opt">Deal speed<select id="oSpeed"><option value="0.7">Relaxed</option><option value="1">Casino</option><option value="1.8">Fast</option><option value="3">Quick play</option></select></label>
+ <label class="opt"><span>Show hand totals<small id="oTotalsNote">A real table doesn’t show them.</small></span><input type="checkbox" id="oTotals" aria-label="Show hand totals" aria-describedby="oTotalsNote"></label>
+ <label class="opt"><span>Leave the cards out until I tap<small id="oKeepNote">Solo play only.</small></span><input type="checkbox" id="oKeep" aria-label="Leave the cards out until I tap" aria-describedby="oKeepNote"></label>
+ <label class="opt"><span>Hand signals instead of buttons<small id="oSigNote">Tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split.</small></span><input type="checkbox" id="oSig" aria-label="Hand signals instead of buttons" aria-describedby="oSigNote"></label>
+ <label class="opt"><span>Sideways mode<small id="oRotNote">Use only if turning your phone doesn’t rotate the game.</small></span><input type="checkbox" id="oRot" aria-label="Sideways mode" aria-describedby="oRotNote"></label>
+ <h3 class="setHead">Coaching and practice</h3>
+ <label class="opt"><span>Strategy coach<small id="oCoachNote">Flags mistakes as you play.</small></span><input type="checkbox" id="oCoach" aria-label="Strategy coach" aria-describedby="oCoachNote"></label>
+ <p class="note" id="coachNote" hidden>Strategy coach is off at shared tables. Your solo preference is saved.</p>
+ <label class="opt">Show the Hi-Lo card count<input type="checkbox" id="oCount"></label>
+ <label class="opt"><span>Dealer checks my count<small id="oQuizNote">Asks for the running count every few hands and hides the count display.</small></span><input type="checkbox" id="oQuiz" aria-label="Dealer checks my count" aria-describedby="oQuizNote"></label>
+ <h3 class="setHead">Privacy</h3>
+ <label class="opt"><span>Share anonymous hand data<small id="shareHandNote">On by default. Cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</small></span><input type="checkbox" id="oShareHands" aria-label="Share anonymous hand data" aria-describedby="shareHandNote"></label>
+ <h3 class="setHead">Table and bankroll</h3>
+ <div class="opt"><span class="note">Table look, 3D world and house rules are in Tables &amp; Worlds.</span><button class="btn" id="bSetMaker">Tables &amp; Worlds</button></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button></div>
  <button type="button" id="diag">Version and screen info</button>
- <div class="row" style="margin-top:12px"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button></div><div class="row"><button class="btn pri" data-close>Done</button></div>
+ <div class="row"><button class="btn pri" data-close>Done</button></div>
 </div></div>
 </div>
 <script src="chip-art.js?v=af94b6167520778d"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
-<script src="journey.js?v=0497b1f388467b17"></script>
-<script src="journey-ui.js?v=5509bfb44eec8c44"></script>
+<script src="journey.js?v=e58a3e412afc5c01"></script>
+<script src="journey-ui.js?v=72129748ac677fdc"></script>
 <script>
 (async()=>{
 await window.QC21Session.ready;
@@ -1592,7 +1610,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 15f430a854f5';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 81f919b13815';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3412,7 +3430,7 @@ async function endRound(){hideRoundResult();NET.abort=false;hurry=false;napR=nul
    if(sum(r.bets)>fundsOf(p)){NET.ready.delete(id);const c=NET.conns.get(id);if(c)nope(c,'Those bets are more than your chips at this table.')}else r.bank=cash(fundsOf(p)-sum(r.bets))}}bankHold=null;await clearTable();SNAP=null;if(reshuffle){if(SH.daily&&!SH.daily.done)finishDaily();if(SH.hands>0&&!window.__noShoeReport)shoeReport();SH=newSH()}phase='betting';busy=false;ins=0;insSettled=false;even=false;side={ll:0,tri:0,bu:0};roundStart=P.bank;target='main';/* each new round starts on the main bet, so a chip never lands on last round's side bet by surprise */
  netAfterRound();showBets();ui();save();botsBetSoon();
  if(!reshuffle&&!NET.on&&P.set.quiz&&P.bank>=TB.min&&--TR.qIn<=0){TR.qIn=4+rnd(4);countCheck()}
- if(P.bank+sum(bets)<TB.min){const tip=P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Casino Maker → Table rules`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`;msg(P.stash!=null?'Out of table chips':'Out of chips for this table',tip,0)}
+ if(P.bank+sum(bets)<TB.min){const tip=P.stash!=null?`Tap the button below for another ${fm(NET.stake||2500)}`:buyAmt()?`Tap Buy ${fm(buyAmt())} in chips, or pick a lower-limit table in Tables & Worlds → Table rules`:`You’ve bought today’s ${fm(DAYCAP)}. More at midnight, in ${untilMidnight()}. The training room is open meanwhile.`;msg(P.stash!=null?'Out of table chips':'Out of chips for this table',tip,0)}
  checkUpdate()}
 /* ---------- daily shoe: one shuffle per date, the same for everyone at the same table, kept on this phone ---------- */
 const DAILY_N=20,dayStr=(d=new Date())=>d.toLocaleDateString('en-CA');
@@ -3722,7 +3740,7 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
  <li>With perfect basic strategy the house edge on the main bet is ${esc(t.edge)}.</li>
  <li>Tap a chip to bet it, or drag chips onto any circle. Drag a chip off a bet to take it back. Press and hold a chip to flip it.</li>
  <li>Keyboard: H hit, S stand, D double, P split, Enter to deal or rebet.</li></ul>
- <h3>EZ Bust</h3><p class="note">Enable the offer in Casino Maker under Table rules. After the dealer shows 2 through 6, choose a whole-dollar wager or skip. A dealer bust pays 1 to 1. If every player hand busts or has a natural blackjack, the wager pushes. Simulator limits are $1 up to the smaller of your main bet and the side-bet maximum.</p>
+ <h3>EZ Bust</h3><p class="note">Enable the offer in Tables &amp; Worlds under Table rules. After the dealer shows 2 through 6, choose a whole-dollar wager or skip. A dealer bust pays 1 to 1. If every player hand busts or has a natural blackjack, the wager pushes. Simulator limits are $1 up to the smaller of your main bet and the side-bet maximum.</p>
  <h3 id="r-ll">Lucky Lucky</h3><p class="note">Your first two cards plus the dealer's upcard. Aces count 1 or 11. Settled right after the deal. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*openingEdges[t.decks].lucky).toFixed(2)}%.</p>${pt(LL)}
  <h3 id="r-tri">TriLux Bonus</h3><p class="note">Your opening cards and the dealer’s upcard form a three-card poker hand. Only the highest award pays. Ace can be high or low. Lucky George pays the dealer tip pool $10, $5, $2 or $1 respectively. Fresh-shoe house edge ${(100*triEdge(t.decks)).toFixed(2)}%.</p>${pt(TRI)}
  <h3 id="r-bu">Buster Blackjack</h3><p class="note">Wins if the dealer busts, paid on the number of cards in the dealer's busted hand. The dealer always plays out the hand while a Buster bet is up, even if every player has busted or has blackjack. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*busterEdge(t)).toFixed(2)}%.</p>${pt(BU)}
@@ -3730,7 +3748,7 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
 function openM(id){quietDealer();const m=$('#'+id);
  if(id==='m-journey')journeyRender();
  if(id==='m-set'){
-  for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oDealerVoice:'dealerVoice',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
+  for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
   $('#oCoach').disabled=NET.on;$('#coachNote').hidden=!NET.on;$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
@@ -4644,33 +4662,28 @@ $('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchan
 $('#oQuiz').onchange=e=>{P.set.quiz=e.target.checked;markTarget();ui();save()};
 $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGlance();save()};
 function syncSoundSettings(){
- $('#oDealerName').value=selectedDealer();
- $('#oDealerVoice').disabled=!P.set.sound;
- $('#bDealerTest').disabled=!P.set.sound||!P.set.dealerVoice;
- $('#oAmbience').disabled=!P.set.sound;
- $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
- if(nativeTable)$('#ambienceNote').textContent='Hear nearby chatter, chips, distant cheers and sounds unique to each world. The Dynamic Island follows your hand even with sound off.';
+ $('#oDealerName').value=P.set.dealerVoice?selectedDealer():'off';
+ $('#soundMore').hidden=!P.set.sound;
+ if(nativeTable)$('#ambienceNote').textContent='Chatter, chips and distant cheers, plus sounds unique to each world. The Dynamic Island follows your hand even with sound off.';
 }
 $('#oSound').onchange=e=>{
  P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
  if(P.set.sound){audioWake();snd('chips')}
 };
-$('#oDealerVoice').onchange=e=>{
- P.set.dealerVoice=e.target.checked;quietDealer();syncSoundSettings();save();
- if(P.set.dealerVoice){audioWake();dealerCall('test')}
-};
+// One control picks the voice or turns it off. Keep the last chosen dealer when muted.
 $('#oDealerName').onchange=e=>{
  quietDealer();
- P.set.dealerName=e.target.value;
- dealerAudio=dealerLoading=null;
- dealerCues=dealerPacks[selectedDealer()];
+ const pick=e.target.value;
+ P.set.dealerVoice=pick!=='off';
+ if(P.set.dealerVoice&&pick!==selectedDealer()){
+  P.set.dealerName=pick;
+  dealerAudio=dealerLoading=null;
+  dealerCues=dealerPacks[selectedDealer()];
+ }
  save();
  if(P.set.sound&&P.set.dealerVoice){audioWake();dealerCall('test')}
 };
-$('#bDealerTest').onclick=()=>{
- audioWake();quietDealer();
- dealerCall(alternateCall('ice','hot','back','twins','doubled','narrow','tied','fire'),true);
-};
+$('#bSetMaker').onclick=()=>{$('#m-set').classList.remove('open');openM('m-look')};
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
  if(trackFailed&&tableTrack){trackFailed=false;tableTrack.load()}
@@ -4680,6 +4693,7 @@ $('#oRot').onchange=e=>{P.set.rot=e.target.checked;layout();ui();save()};
 $('#bSndTest').onclick=()=>{
  P.set.sound=true;$('#oSound').checked=true;syncSoundSettings();save();audioWake();
  delayedSound('chips',60);delayedSound('deal',410);
+ if(P.set.dealerVoice)setTimeout(()=>dealerCall('test'),900);
  setTimeout(()=>{if(effectsEnabled())toast(!ac?'This browser has no audio engine for the game.':ac.state==='running'?'Playing chips and a card now. If you hear nothing, turn up the media volume.':'The phone is holding sound back ('+ac.state+'). Tap Test sound once more.')},60)
 };
 $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save();if(!P.set.keep&&phase==='done'&&napR)napR()};
@@ -4895,10 +4909,13 @@ function studioApply(){
  const theme=journeyAppliedReward()?.name||STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
  const world=STUDIO_WORLDS.find(w=>w[0]===L.world)?.[1]||'Grand Casino';
  $('#studioActive').textContent=makerView()==='classic'?theme:world+' · '+theme;
- $('#hStudio').title=$('#hStudioCurrent').textContent=makerView()==='classic'?'2D Table · '+theme:'3D World · '+world;
+ {const flat=makerView()==='classic',art=$('#hStudioArt'),scene=flat&&STUDIO_ART[L.theme];
+  $('#hStudioKind').textContent=flat?'Your 2D table':'Your 3D world';$('#hStudioCurrent').textContent=$('#hStudio').title=flat?theme:world;
+  art.classList.toggle('scene',!!scene);if(scene)art.style.setProperty('--studio-art-pos',STUDIO_ART[L.theme]);
+  if(flat)art.style.removeProperty('--lw-img');else art.style.setProperty('--lw-img','url(img/worlds/'+(STUDIO_WORLDS.some(w=>w[0]===L.world)?L.world:'casino')+'-preview.webp)')}
  $$('[data-studio-world]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioWorld===L.world)));
  if(worldChanged)xmasApply();
- const art=STUDIO_ART[L.theme];for(const el of [$('#hStudio'),$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
+ const art=STUDIO_ART[L.theme];for(const el of [$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
  $('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  $('#studioIntensity').textContent=L.intensity+'%';makerRemember();makerModeUI();
 }

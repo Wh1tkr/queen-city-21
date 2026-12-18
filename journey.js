@@ -50,9 +50,9 @@
     {id:'workout1', metric:'workouts', target:1, points:150, title:'Complete a workout',
       detail:'Finish one Training workout.', action:'workout', actionLabel:'Start a workout'},
     {id:'worlds3', metric:'worlds', target:3, points:100, title:'Explore the worlds',
-      detail:'Choose three different worlds in Casino Maker.', action:'maker', actionLabel:'Explore worlds'},
+      detail:'Choose three different worlds in Tables & Worlds.', action:'maker', actionLabel:'Explore worlds'},
     {id:'design1', metric:'savedDesigns', target:1, points:100, title:'Make it yours',
-      detail:'Save a named design in Casino Maker.', action:'maker', actionLabel:'Open Casino Maker'}
+      detail:'Save a named design in Tables & Worlds.', action:'maker', actionLabel:'Open Tables & Worlds'}
   ]);
 
   // These are additional curated combinations of existing visual options. The

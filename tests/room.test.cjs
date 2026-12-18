@@ -111,7 +111,7 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
 test('switching dealers while the first recording loads cannot replace the new voice',async()=>{
  const pending=[],P={set:{sound:false,dealerName:'unknown'}},select={};
  const code=section('const dealerPacks=', 'function canCall(')+
-   section("$('#oDealerName').onchange=", "$('#bDealerTest').onclick=")+
+   section("$('#oDealerName').onchange=", "$('#bSetMaker').onclick=")+
    ';({load:loadDealer,active:selectedDealer,audio:()=>dealerAudio,points:()=>dealerCues})';
  const voice=vm.runInNewContext(code,{P,$:()=>select,save:()=>{},
   fetch:url=>new Promise(resolve=>pending.push(()=>resolve({ok:true,arrayBuffer:()=>url}))),
