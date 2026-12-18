@@ -1386,3 +1386,11 @@ Passed syntax, stable stamp and 73 Node tests. Browser inventory validated (112 
 Following 03af96928a461ca9e9039201be6a232316aed4a6 on PR #62, build 1da7b4af8ebb replaces the warped fireplace texture with three overlapping procedural flame layers, six split logs with emissive cracks, 104 coals and rising sparks. Added a swimming ray with flexible wings and tail, fish fins and varied strokes, slow pine movement, cloud drift, moving mist, molten surface breakup and shaped candle flames.
 
 Passed 74 Node tests, WebGL2 direction checks and close-up hearth renders. Checked ray, Lodge and changing rooms in Chromium on 598de66c6de5. Final fire placement and fade adjusted after close inspection. Next complete browser checks and publish.
+
+## 2026-12-18T04:52Z — WORLD-005 merged
+
+PR #62 implementation d4ee4dd3fcad2e2888659a138cbf84aef4aee774 merged as c7ab1975eb1ee1418233a628b8e13ec703aee88c. All six desktop samples and phone motion toggle checks plus a dealt hand passed on 598de66c6de5. Rechecked final Lodge build 1da7b4af8ebb in phone Chromium with motion toggling and a dealt hand. Merged tree matches tested files. Publishing over gh-pages bee21ee9f28ee2d968640f4de7bd0375f1d631fb. Next verify public files.
+
+## 2026-12-18T04:56Z — WORLD-005 published
+
+Verified live at 04:56Z. Pages run 50227913751 succeeded on e3ad610e92fbff548584722d1773209b403bcad9. Public root, index.html and versioned table-scene.js match 1da7b4af8ebb byte for byte after one transient 503 on the script. Claim released. Next review remaining CI and physical iPhone performance.

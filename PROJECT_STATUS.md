@@ -1,11 +1,15 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:49Z
-## WORLD-005 — render review by Codex, fix/world-physics from 218cbca, claimed 2026-12-18T04:39Z, updated 2026-12-18T04:49Z
+**Status snapshot:** 2026-12-18T04:56Z
+## WORLD-005 — published by Codex, fix/world-physics from 218cbca, claimed 2026-12-18T04:39Z, updated 2026-12-18T04:56Z
+
+Verified live at 04:56Z. Pages run 50227913751 succeeded on e3ad610e92fbff548584722d1773209b403bcad9. Public root, index.html and versioned table-scene.js match 1da7b4af8ebb byte for byte after one transient 503 on the script. Claim released. Next review remaining CI and physical iPhone performance.
+
+PR #62 implementation d4ee4dd3fcad2e2888659a138cbf84aef4aee774 merged as c7ab1975eb1ee1418233a628b8e13ec703aee88c. All six desktop samples and phone motion toggle checks plus a dealt hand passed on 598de66c6de5. Rechecked final Lodge build 1da7b4af8ebb in phone Chromium with motion toggling and a dealt hand. Merged tree matches tested files. Published over gh-pages bee21ee9f28ee2d968640f4de7bd0375f1d631fb.
 
 Following 03af96928a461ca9e9039201be6a232316aed4a6 on PR #62, build 1da7b4af8ebb replaces the warped fireplace texture with three overlapping procedural flame layers, six split logs with emissive cracks, 104 coals and rising sparks. Added a swimming ray with flexible wings and tail, fish fins and varied strokes, slow pine movement, cloud drift, moving mist, molten surface breakup and shaped candle flames.
 
-Passed 74 Node tests, WebGL2 direction checks and close-up hearth renders. Checked ray, Lodge and changing rooms in Chromium on 598de66c6de5. Final fire placement and fade adjusted after close inspection. Next complete browser checks and publish.
+Passed 74 Node tests, WebGL2 direction checks and close-up hearth renders. Checked ray, Lodge and changing rooms in Chromium on 598de66c6de5. Final fire placement and fade adjusted after close inspection.
 
 Build ae389862fbb9 from 218cbca0e1f9681681c263c725e91d41f057d84f. Snow falls from above the Lodge roof with varied speeds, sizes and light crosswind. Independent phase and speed for drifting particles. Fish follow the tangent to each path. Meteor heads travel steadily while their trails change length.
 
