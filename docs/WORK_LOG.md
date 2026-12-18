@@ -1346,3 +1346,9 @@ PR #59 28622c8 merged as f026aa2, identical to tested tree 72f5772. Publishing i
 ## 2026-12-18T04:06Z — TABLE-002 verified live and GitHub approval recorded
 
 Pages run 50221807880 succeeded for gh-pages 8abeaf8. At 04:06Z the live root, index.html and versioned table-scene.js matched build 78582e95f66c byte for byte. Released claim. Broader PR workflows still running. Physical device checks pending. Recorded Justin’s standing GitHub and publication approval for requested Queen City 21 updates in AGENTS.md.
+
+## 2026-12-18T04:16Z — TABLE-003 tested
+
+Build 5d24443273fd on feature/table-forms from a0376fecd98167711f26b0d95ae2da3f86816d5a. Six tabletop meshes with matching rails, aprons, lighting and bases. Casino twin pedestals, orbital V-frame, Grove roots, ocean fluted column, volcanic basalt cluster and Lodge trestles. Maker preview follows the contour. Wager positions and game rules unchanged.
+
+Passed syntax, stable stamp, 71 Node tests and browser inventory (112 discovered). Chromium SwiftShader rendered all six at desktop and phone sizes on a73df11c3eb0 and dealt on phone. After tapering Grove root tips, rechecked low angles, phone Grove and a dealt hand on 5d24443273fd. Physical iOS and full browser suite outstanding. Next merge and verify Pages.

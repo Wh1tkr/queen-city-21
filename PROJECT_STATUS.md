@@ -1,6 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:06Z
+**Status snapshot:** 2026-12-18T04:16Z
+## TABLE-003 — tested by Codex, feature/table-forms from a0376fe, claimed 2026-12-18T04:09Z, updated 2026-12-18T04:16Z
+
+Build 5d24443273fd on feature/table-forms from a0376fecd98167711f26b0d95ae2da3f86816d5a. Six tabletop meshes with matching rails, aprons, lighting and bases. Casino twin pedestals, orbital V-frame, Grove roots, ocean fluted column, volcanic basalt cluster and Lodge trestles. Maker preview follows the contour. Wager positions and game rules unchanged.
+
+Passed syntax, stable stamp, 71 Node tests and browser inventory (112 discovered). Chromium SwiftShader rendered all six at desktop and phone sizes on a73df11c3eb0 and dealt on phone. After tapering Grove root tips, rechecked low angles, phone Grove and a dealt hand on 5d24443273fd. Physical iOS and full browser suite outstanding. Next merge and verify Pages.
+
 ## TABLE-002 — published by Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:06Z
 
 TABLE-002 build 78582e95f66c on feature/world-craft from 5e3d5c9. Four reusable instanced batches dress the rails. Illustrated felt, world titles and six wager treatments preserve chip and card positions, hit areas and Maker finishes. No rule, save, 2D or camera changes.
