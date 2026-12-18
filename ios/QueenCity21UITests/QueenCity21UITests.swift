@@ -22,13 +22,20 @@ final class QueenCity21UITests: XCTestCase {
             )).firstMatch
         }
 
+        // Sheets slide in, so wait for a control before tapping it instead of relying on XCUITest's short retry.
+        func tap(startingWith text: String) {
+            let target = button(startingWith: text)
+            XCTAssertTrue(target.waitForExistence(timeout: 10), "\(text) button should appear")
+            target.tap()
+        }
+
         let seat = button(startingWith: "Take a seat")
         XCTAssertTrue(seat.waitForExistence(timeout: 20))
         seat.tap()
         let menu = button(startingWith: "Menu")
         XCTAssertTrue(menu.waitForExistence(timeout: 10))
         menu.tap()
-        button(startingWith: "Settings").tap()
+        tap(startingWith: "Settings")
 
         let sound = checkbox("Sound")
         let ambience = checkbox("Casino crowd in the background")
@@ -36,10 +43,10 @@ final class QueenCity21UITests: XCTestCase {
         // The game shows this dependent control exactly when the master sound switch is on.
         if ambience.waitForExistence(timeout: 3) { sound.tap() }
         XCTAssertTrue(ambience.waitForNonExistence(timeout: 5), "The wager should be placed with game sound disabled.")
-        button(startingWith: "Done").tap()
+        tap(startingWith: "Done")
 
         menu.tap()
-        button(startingWith: "Home screen").tap()
+        tap(startingWith: "Home screen")
         XCTAssertTrue(seat.waitForExistence(timeout: 5))
         Logger(subsystem: "com.wh1tkr.queencity21", category: "UITest").notice("Muted table re-entry")
         seat.tap()
