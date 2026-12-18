@@ -1,9 +1,23 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:31Z
-## WORLD-004 — merged by Codex, feature/living-worlds from b6ea021, claimed 2026-12-18T04:24Z, updated 2026-12-18T04:31Z
+**Status snapshot:** 2026-12-18T04:52Z
+## WORLD-005 — merged by Codex, fix/world-physics from 218cbca, claimed 2026-12-18T04:39Z, updated 2026-12-18T04:52Z
 
-PR #61 implementation cfc2c2518a6a7a458e6f5a2b91d16c6a6c84a97a merged as b9ce6ff94e3ecdacd58ae908634206f5a4e4772a. Tree matches tested files. Casino motion toggle and dealt hand with wallet passed on a fresh phone session on 1768da9cd5a7. Final desktop sampled meteor, waterfall and Casino without shader errors. Publishing over gh-pages 396b2b36b83ce3d895853be1720d466bb5434e20. Next verify public files.
+PR #62 implementation d4ee4dd3fcad2e2888659a138cbf84aef4aee774 merged as c7ab1975eb1ee1418233a628b8e13ec703aee88c. All six desktop samples and phone motion toggle checks plus a dealt hand passed on 598de66c6de5. Rechecked final Lodge build 1da7b4af8ebb in phone Chromium with motion toggling and a dealt hand. Merged tree matches tested files. Publishing over gh-pages bee21ee9f28ee2d968640f4de7bd0375f1d631fb. Next verify public files.
+
+Following 03af96928a461ca9e9039201be6a232316aed4a6 on PR #62, build 1da7b4af8ebb replaces the warped fireplace texture with three overlapping procedural flame layers, six split logs with emissive cracks, 104 coals and rising sparks. Added a swimming ray with flexible wings and tail, fish fins and varied strokes, slow pine movement, cloud drift, moving mist, molten surface breakup and shaped candle flames.
+
+Passed 74 Node tests, WebGL2 direction checks and close-up hearth renders. Checked ray, Lodge and changing rooms in Chromium on 598de66c6de5. Final fire placement and fade adjusted after close inspection.
+
+Build ae389862fbb9 from 218cbca0e1f9681681c263c725e91d41f057d84f. Snow falls from above the Lodge roof with varied speeds, sizes and light crosswind. Independent phase and speed for drifting particles. Fish follow the tangent to each path. Meteor heads travel steadily while their trails change length.
+
+Passed syntax, stable stamp and 73 Node tests. Browser inventory validated (112 tests discovered). New WebGL2 transform feedback regression reproduced 2023 upward snow samples on 1768da9cd5a7. Corrected renderer measured 2040 falling, zero rising and eight faded resets. Sparks and bubbles rise, fireflies drift both ways. Sampled six desktop worlds at two times on 11249c6c703a with an injected clock and rechecked Lodge after final tuning. Strongest window flake displacement was seven pixels down in 250 ms. Phone motion checks and a dealt hand passed on ae389862fbb9 before the additional realism pass. Physical iOS and full CI outstanding.
+
+## WORLD-004 — published by Codex, feature/living-worlds from b6ea021, claimed 2026-12-18T04:24Z, updated 2026-12-18T04:35Z
+
+Verified live at 04:35Z. Pages run 50225378747 succeeded on bee21ee9f28ee2d968640f4de7bd0375f1d631fb. Public root, index.html and versioned table-scene.js match 1768da9cd5a7 byte for byte. Final phone Chromium --motion checks passed across all six rooms in two sessions. Claim released. Next review remaining CI and check battery usage and animation smoothness on physical iOS.
+
+PR #61 implementation cfc2c2518a6a7a458e6f5a2b91d16c6a6c84a97a merged as b9ce6ff94e3ecdacd58ae908634206f5a4e4772a. Tree matches tested files. Casino motion toggle and dealt hand with wallet passed on a fresh phone session on 1768da9cd5a7. Final desktop sampled meteor, waterfall and Casino without shader errors. Published over gh-pages 396b2b36b83ce3d895853be1720d466bb5434e20.
 
 Build 1768da9cd5a7 on feature/living-worlds from b6ea021abfa40dd85cd860c45e838382a697315f. Instanced swimming schools, bubbles, waterfall currents and mist, fireflies, a rotating planet and intermittent meteors, rising sparks, glowing lava, snow, hearth, candle flames and moving city lights. The active room has one capped clock. Visibility, preview and reduced motion pause it. Ambient renders bypass gameplay synchronization.
 
