@@ -37,10 +37,10 @@ for(const stereo of [true,false])test('room activity alternates and shuts down o
 });
 
 test('the dealer calls soft totals and outcomes without describing a hidden card',()=>{
-  const calls=[];
+  const calls=[],P={set:{totals:true}};
   const {total,finish}=vm.runInNewContext(
     section('function callTotal(h)','function loadSounds()')+';({total:callTotal,finish:callResult})',
-    {dealerCall:k=>calls.push(k),hv:cards=>cards,decC:cards=>cards,alternateCall:k=>k,dBJ:()=>false,dealer:{cards:{t:18}}});
+    {P,dealerCall:k=>calls.push(k),hv:cards=>cards,decC:cards=>cards,alternateCall:k=>k,dBJ:()=>false,dealer:{cards:{t:18}}});
   total({cards:{t:17,soft:true}});
   total({cards:{t:17,soft:false}});
   total({cards:{t:21,soft:true}});
@@ -48,6 +48,11 @@ test('the dealer calls soft totals and outcomes without describing a hidden card
   finish({hands:[{result:'push'}]});
   finish({hands:[{result:'win'},{result:'lose'}]});
   assert.deepEqual(calls,['s17','p17','twentyone','byOne2','push']);
+  // With hand totals hidden for practice, the dealer does not speak the count.
+  P.set.totals=false;calls.length=0;
+  total({cards:{t:16,soft:false}});
+  total({cards:{t:21,soft:false}});
+  assert.deepEqual(calls,['twentyone']);
 });
 
 test('fast play drops superseded calls and mute cancels pending speech',async()=>{

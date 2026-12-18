@@ -1,6 +1,16 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:56Z
+**Status snapshot:** 2026-12-18T06:16Z
+## REVIEW-001 — Claude, claude/project-thread-n48h9w from b0c94b3, claimed 2026-12-18T05:40Z, updated 2026-12-18T06:16Z
+
+Whole-game review requested by Justin (graphics, 3D and 2D worlds, animation, play, avatars), including today's TABLE-002 through WORLD-005 work, plus a new home-screen icon. Outside reviews: Grok 4.7 screenshot critique (15 points, 4 accepted), Codex Astra 6.3 read-only code review of b0c94b3 (16 findings, 5 fixed, 1 rejected, 10 left as follow-ups). Build 15f430a854f5.
+
+Changes: 3D wallet chips stay above the footer and rail labels during a hand (tuck 0.5, draw 1.05, fit floor at the footer top); empty side-bet circles are skipped during portrait hands so they no longer clip at the screen edge; won and lost side-bet captions are tinted green and rose; 2D cards grow on tall screens (cap up to 150 px from 96); avatar reactions show as a small badge beside the face instead of replacing it; new gold chip app icon (icons ?v=3, sw cache v13, iOS AppIcon). Game fixes: a guest's Ready clears when their bets change after Ready, Reset bankroll is refused at a shared table, settled insurance no longer shows in the wager readout, the EZ Bust offer follows the player's own setting at shared tables, and the 21 call respects the totals setting.
+
+Hand focus check passed on five sizes (phone card growth 1.34, small phone 1.28, landscape 1.10, tablet 1.50, desktop 1.46). 74 Node tests pass. Chromium stand-in browser tests: table chat 4/4, shared rounds 10/10, cinematic 3D 21/21, TriLux 2/2; table 12/13 and multiplayer relay 3/6, where all four errors (a home-screen click timeout in a second browser context) fail identically on unchanged main b0c94b3 in this browser. WebKit not available here. Physical iPhone check of the icon and wallet pending.
+
+Follow-ups not fixed (Codex leads, need reproduction): hosted shoe can rewind after host reload (#1), plus #6-#10 and #13-#16 recorded in the work log.
+
 ## WORLD-005 — published by Codex, fix/world-physics from 218cbca, claimed 2026-12-18T04:39Z, updated 2026-12-18T04:56Z
 
 Verified live at 04:56Z. Pages run 50227913751 succeeded on e3ad610e92fbff548584722d1773209b403bcad9. Public root, index.html and versioned table-scene.js match 1da7b4af8ebb byte for byte after one transient 503 on the script. Claim released. Next review remaining CI and physical iPhone performance.

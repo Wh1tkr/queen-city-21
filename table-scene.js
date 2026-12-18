@@ -753,7 +753,10 @@
     const trim=cleanColor(state.look?.trim,'#ecd28e');
     const compactAmount=worldIndex===0||button.dataset.k==='main';
     const insetCaption=compactAmount&&width<=height*1.12&&!document.documentElement.classList.contains('land')&&['ll','tri'].includes(button.dataset.k);
-    const key=[worldIndex,button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
+    // Settled side bets read at a glance: wins in bright mint, losses in a
+    // muted rose, matching the 2D receipt colours.
+    const sa=button.querySelector?.('.sa'),outcome=sa?.classList.contains('w')?'win':sa?.classList.contains('l')?'loss':'';
+    const key=[worldIndex,button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption,outcome].join('/');
     if(key===item.key)return;
     item.key=key;
     x.clearRect(0,0,384,448);
@@ -803,16 +806,17 @@
         x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,center,0,w);
         x.fillStyle=color;x.fillText(s,center,0,w);x.restore();
       };
+      const tone=outcome==='win'?'#8ff0b0':outcome==='loss'?'#f0a59c':accent;
       if(amount){
         // Cut a window in both ring strokes so the wager caption stays
         // legible even on the lower Casino viewing angle.
         x.clearRect(0,278,384,170);
         // In portrait, move the two outer captions inward without changing
         // their circles or hit targets. Keep the text stroke inside its map.
-        if(compactAmount)text(label+' '+amount,318,64,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
+        if(compactAmount)text(label+' '+amount,318,64,insetCaption?320:364,tone,insetCaption?(button.dataset.k==='ll'?220:164):192);
         else{
           text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
-          text(amount,411,68,364,accent);
+          text(amount,411,68,364,tone);
         }
       }else if(button.dataset.k==='ll'){
         text('Lucky',140,66,239,'#fff9e8');text('Lucky',221,66,239,'#fff9e8');
@@ -863,7 +867,14 @@
       item.radius=r;item.height=top*r;
       item.hasAmount=!!amount;item.piles=[];
     }
-    for(const [button,{x,z,ring}] of spots)place(button,x,z,ring,false);
+    // In a portrait hand the closer camera crops the outer side-bet circles.
+    // Empty ones are inert until betting reopens, so they step aside rather
+    // than show as clipped fragments at the screen edges.
+    const portraitHand=phase!=='betting'&&phase!=='bet'&&width<=height*1.12&&!document.documentElement.classList.contains('land');
+    for(const [button,{x,z,ring}] of spots){
+      if(portraitHand&&button.classList.contains('sb')&&!button.classList.contains('has')&&!(button.dataset.amount||button.querySelector('.sa')?.textContent))continue;
+      place(button,x,z,ring,false);
+    }
     // Keep every denomination selector in place throughout a hand, including
     // empty stacks the dealer can exchange for when betting reopens.
     const buttons=[...document.querySelectorAll('#rack [data-v]')];
