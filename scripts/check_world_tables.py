@@ -28,7 +28,12 @@ def run(args):
         }""")
         prints = {}
         page = check.page = context.new_page()
-        page.on("console", lambda m: print(m.text[:250], flush=True) if m.type in ("warning", "error") else None)
+        def console(message):
+            if message.type in ('warning', 'error'):
+                print(message.text[:1200], flush=True)
+                if message.type == 'error':
+                    errors.append(message.text)
+        page.on("console", console)
         page.set_default_timeout(120000)
         errors = []
         page.on('pageerror', lambda e: (errors.append(str(e)), print(e, flush=True)))
@@ -66,6 +71,18 @@ def run(args):
             assert digest not in prints or prints[digest] == world, (prints, world, digest)
             prints[digest] = world
             check.shot(world)
+            if args.motion:
+                # Exercise live media changes without reloading or changing seats.
+                page.emulate_media(reduced_motion='no-preference')
+                start = page.evaluate('QC21Scene.stats.frames')
+                page.wait_for_function('n=>QC21Scene.stats.frames>=n+4', arg=start)
+                check.shot(world+'-moving')
+                page.emulate_media(reduced_motion='reduce')
+                page.wait_for_timeout(600)
+                still = page.evaluate('QC21Scene.stats.frames')
+                page.wait_for_timeout(500)
+                assert page.evaluate('QC21Scene.stats.frames') == still, world
+                assert page.evaluate(state) == before
             assert not errors, errors
             print(args.profile, world, page.evaluate('QC21Scene.stats'), flush=True)
         if args.hand:
@@ -87,6 +104,7 @@ if __name__ == '__main__':
     parser.add_argument('--executable')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--worlds', nargs='+', default=['orbital','grove','abyss','volcanic','christmas','casino'])
+    parser.add_argument('--motion', action='store_true')
     parser.add_argument('--hand', action='store_true')
     parser.set_defaults(sides=False)
     run(parser.parse_args())

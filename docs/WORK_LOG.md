@@ -1360,3 +1360,9 @@ PR #60 implementation a3247fa90e25df5f8d1e843d042d5131a1b65705 merged as 96f2df1
 ## 2026-12-18T04:21Z — TABLE-003 published
 
 Build 5d24443273fd verified live at 04:21Z. gh-pages 396b2b36b83ce3d895853be1720d466bb5434e20 deployed successfully in run 50223725412. Public root, index.html and versioned table-scene.js match the tested files byte for byte. Claim released. Follow up on remaining CI and physical iPhone play testing.
+
+## 2026-12-18T04:29Z — WORLD-004 tested
+
+Build 1768da9cd5a7 on feature/living-worlds from b6ea021abfa40dd85cd860c45e838382a697315f. Instanced swimming schools, bubbles, waterfall currents and mist, fireflies, a rotating planet and intermittent meteors, rising sparks, glowing lava, snow, hearth, candle flames and moving city lights. The active room has one capped clock. Visibility, preview and reduced motion pause it. Ambient renders bypass gameplay synchronization.
+
+Passed syntax, stable stamp, 73 Node tests and browser inventory (112 discovered). Checked six desktop Chromium scenes at two clock positions with a local time override on 1f3ccdd0eab3. Rechecked the brighter meteor and waterfall flow after tuning. Phone motion toggle checks passed for five worlds so far. Next check Casino, deal, merge and verify Pages. Physical iOS and full browser suite outstanding.
