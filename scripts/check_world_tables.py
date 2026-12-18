@@ -16,6 +16,17 @@ def run(args):
         context.add_init_script("""localStorage.setItem('qc21-share-rounds','off');
             localStorage.setItem('bj-cincy',JSON.stringify({bank:1000,set:{
               tableView:'cinematic',look:{world:'orbital'},sound:false,speed:3,coach:false}}));""")
+        # Inspect the ink separately from the panorama and lighting. A change
+        # of room alone must not count as a new design on the felt.
+        context.add_init_script("""{
+          const original = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function(type, ...options) {
+            if (type === '2d' && this.width === 2048 && this.height === 1536)
+              window.tablePrint = this;
+            return original.call(this, type, ...options);
+          };
+        }""")
+        prints = {}
         page = check.page = context.new_page()
         page.on("console", lambda m: print(m.text[:250], flush=True) if m.type in ("warning", "error") else None)
         page.set_default_timeout(120000)
@@ -37,6 +48,23 @@ def run(args):
             page.wait_for_timeout(800)
             assert page.evaluate('__bj.P.set.look.world') == world
             assert page.evaluate(state) == before
+            # Sample only the central six units seen at the default phone seat.
+            digest = page.evaluate("""async () => {
+              const canvas = window.tablePrint;
+              const sample = document.createElement('canvas');
+              sample.width = 192; sample.height = 128;
+              const ctx = sample.getContext('2d');
+              ctx.drawImage(canvas, 640, 512, 768, 512, 0, 0, 192, 128);
+              const pixels = ctx.getImageData(0,0,192,128).data;
+              const alpha = pixels.filter((_, i) => i%4 === 3);
+              if (!alpha.some(a => a > 64)) throw Error('Empty seat artwork');
+              // Ignore RGB, so a palette swap fails the distinctness check.
+              let hash = 2166136261;
+              for (const a of alpha) hash = Math.imul(hash ^ a, 16777619);
+              return hash;
+            }""")
+            assert digest not in prints or prints[digest] == world, (prints, world, digest)
+            prints[digest] = world
             check.shot(world)
             assert not errors, errors
             print(args.profile, world, page.evaluate('QC21Scene.stats'), flush=True)

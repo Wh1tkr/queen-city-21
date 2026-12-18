@@ -307,7 +307,7 @@ The rotated-tablet input capsule in run49551810673 reached its600-second limit d
 
 ## World table finishes (TABLE-001)
 
-Run `python scripts/check_world_tables.py --profile phone --hand --output /tmp/world-tables` to select all six world presets on the production page, capture each WebGL view and check a dealt hand in the last world. Use `--worlds orbital grove` to limit the selection or `--executable` for a local Chromium. Check the paired emblems at phone width, the border in wider views and the wager captions. The script checks bank, phase, denomination count, page errors and optional hand anchors. Visual comparison is manual.
+Run `python scripts/check_world_tables.py --profile phone --hand --output /tmp/world-tables` to select all six world presets on the production page, capture each WebGL view and check a dealt hand in the last world. Use `--worlds orbital grove` to limit the selection or `--executable` for a local Chromium. Inspect the central illustrations at phone width, the sculpted rails in wider views and the wager captions. The check compares the alpha masks of the central artwork between worlds so a recolor or a panorama change alone cannot pass. The script checks bank, phase, denomination count, page errors and optional hand anchors. Visual comparison is manual.
 
 ### Dealer reactions and neighboring tables
 

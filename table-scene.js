@@ -549,12 +549,34 @@
       if(hot)circle(169,'#fff',10);
     }else{
       const accent=hot?'#fff':selected?'#ffe28b':trim;
-      circle(156,selected?'#49330680':'#04161757');
-      circle(156,'#0005',13);circle(156,accent,selected||hot?10:5);
-      x.save();
-      x.setLineDash([[8,7],[66,16,9,16],[3,14],[24,10],[43,8,6,8],[9,7,3,7]][worldIndex]||[]);
-      circle(170,accent,4);x.restore();
-      if(selected||hot)circle(139,accent,3);
+      // Printed silhouettes keep the same chip centres and hit radii.
+      x.save();x.translate(192,182);x.lineJoin='round';
+      const rim=(r)=>{
+        x.beginPath();
+        const sides=[8,6,48,64,12,64][worldIndex];
+        for(let j=0;j<sides;j++){
+          const a=2*Math.PI*(j+(worldIndex===0?.5:0))/sides;
+          const size=r*(worldIndex===2?1+.042*Math.cos(8*a):worldIndex===4&&j%2?.88:1);
+          x.lineTo(Math.cos(a)*size,Math.sin(a)*size);
+        }
+        x.closePath();
+      };
+      rim(155);x.fillStyle=selected?'#49330699':'#04161780';x.fill();
+      x.strokeStyle='#0006';x.lineWidth=14;x.stroke();
+      x.strokeStyle=x.fillStyle=accent;x.lineWidth=selected||hot?10:5;x.stroke();
+      x.lineWidth=4;rim(171);
+      if(worldIndex===5)x.setLineDash([15,8]);
+      if(worldIndex===1)x.setLineDash([62,18,8,18]);
+      x.stroke();x.setLineDash([]);
+      for(let i=0;i<8;i++){
+        x.rotate(Math.PI/4);
+        if(worldIndex===3){x.beginPath();x.arc(0,-163,8,0,Math.PI*2);x.fill()}
+        if(worldIndex===5){
+          x.save();x.translate(0,-161);x.rotate(.72);x.fillStyle=i%2?'#c3373c':accent;x.fillRect(-8,-8,16,16);x.restore()
+        }
+      }
+      if(selected||hot){rim(139);x.lineWidth=3;x.stroke()}
+      x.restore();
       const label={ll:'Lucky Lucky',main:'Main',bu:'Buster',tri:'TriLux'}[button.dataset.k];
       const text=(s,y,size,w,color,center=192)=>{
         x.save();x.translate(0,y);x.scale(1,amount?1.08:1.23);
@@ -1122,8 +1144,83 @@
     print.position.set(0,.056,-.5);
     print.renderOrder=-1;
     // Low-profile metalwork set into the crest of the cushion.
-    railInlays=new THREE.InstancedMesh(keep(new THREE.OctahedronGeometry(1)),edgeMat,120);
-    table.add(railInlays);
+    railInlays=makeRailKit();
+  }
+  // Fit reusable components to the tangent of the actual cushion. The
+  // surfaces between them remain the player's chosen leather, wood or metal.
+  function makeRailKit(){
+    const batch=(geo,mat,limit)=>{
+      const m=keep(new THREE.InstancedMesh(keep(geo),mat,limit));
+      table.add(m);return m;
+    };
+    return {
+      panel:batch(new THREE.BoxGeometry(),material({roughness:.39,metalness:.54}),256),
+      lens:batch(new THREE.SphereGeometry(1,12,8),material({roughness:.24,metalness:.26}),224),
+      cut:batch(new THREE.OctahedronGeometry(1),material({roughness:.31,metalness:.34}),320),
+      strip:batch(new THREE.BoxGeometry(),edgeMat,192)
+    };
+  }
+  function fitRail(world,trim,light){
+    const kit=railInlays,pose=new THREE.Object3D(),color=new THREE.Color();
+    for(const batch of Object.values(kit))batch.count=0;
+    const count={casino:32,orbital:24,grove:40,abyss:28,volcanic:36,christmas:32}[world];
+    for(let i=0;i<count;i++){
+      const a=2*Math.PI*i/count,s=Math.sin(a),b=Math.cos(a);
+      const angle=Math.atan2(6.36*s,8.26*b),cs=Math.cos(angle),sn=Math.sin(angle);
+      const span=Math.hypot(8.26*b,6.36*s)*Math.PI*2/count;
+      function set(batch,d,h,r,w,y,z,tint,turn=0,lean=0){
+        pose.position.set(8.26*s+d*cs+r*sn,h,6.36*b-.5+r*cs-d*sn);
+        pose.rotation.set(0,angle+turn,lean,'YXZ');pose.scale.set(w,y,z);pose.updateMatrix();
+        batch.setMatrixAt(batch.count,pose.matrix);
+        if(tint)batch.setColorAt(batch.count,color.set(tint));
+        batch.count++;
+      }
+      switch(world){
+        case 'casino':
+          // Fluted brass clasps with a polished onyx cabochon.
+          for(let j=-2;j<=2;j++)set(kit.panel,j*.084,.505,0,.076,.052,.39-.09*Math.abs(j),trim);
+          set(kit.lens,0,.534,0,.119,.043,.137,'#40161b');
+          set(kit.strip,span*.5,.51,0,span*.61,.016,.021);break;
+        case 'orbital':
+          set(kit.panel,0,.501,0,span*.87,.068,.36,'#324959');
+          set(kit.panel,0,.537,0,span*.69,.012,.13,'#060d16');
+          set(kit.strip,0,.548,0,span*.58,.014,.038);
+          for(const k of [-1,1])set(kit.panel,k*span*.389,.539,0,.04,.02,.26,trim);
+          break;
+        case 'grove':
+          for(let j=-2;j<=2;j++){
+            const side=j%2?1:-1;
+            set(kit.cut,j*span*.18,.509,side*.074,span*.19,.047,.092,j%2?'#387055':'#69934b',side*.37);
+          }
+          set(kit.lens,0,.542,0,.069,.064,.069,trim);break;
+        case 'abyss':
+          // Brass porthole collars, blue enamel and a pearl chain.
+          set(kit.lens,0,.489,0,.215,.064,.215,trim);
+          set(kit.lens,0,.525,0,.158,.055,.158,'#166790');
+          for(let j=-2;j<=2;j++)set(kit.lens,span*(.5+j*.10),.516,.07*Math.sin(j),.051,.048,.051,'#efe8d1');
+          break;
+        case 'volcanic':
+          set(kit.strip,0,.51,0,span*.98,.02,.105);
+          for(let j=-2;j<=2;j++){
+            const k=j%2?1:-1;
+            set(kit.cut,j*span*.18,.504,k*.073,span*.165,.071,.152,k>0?'#48262c':'#241d29',k*.46,k*.21);
+          }
+          set(kit.cut,0,.548,0,.091,.067,.123,light);break;
+        case 'christmas':
+          set(kit.panel,0,.502,0,span*.97,.04,.245,'#781925');
+          for(const k of [-1,1]){
+            set(kit.strip,k*.13,.527,0,.025,.02,.32);
+            set(kit.cut,k*.25,.545,0,.245,.042,.133,'#236143',k*.31);
+          }
+          for(const k of [-1,0,1])set(kit.lens,k*.094,.568,k?-.025:.063,.065,.064,.065,'#d1252d');
+      }
+    }
+    for(const batch of Object.values(kit)){
+      batch.visible=batch.count>0;
+      batch.instanceMatrix.needsUpdate=true;
+      if(batch.instanceColor)batch.instanceColor.needsUpdate=true;
+      batch.computeBoundingSphere();
+    }
   }
   function dressTable(world,trim,light){
     const c=dye.image,x=c.getContext('2d'),tau=Math.PI*2;
@@ -1185,8 +1282,6 @@
       }
     }
     const count={casino:40,orbital:24,grove:48,abyss:36,volcanic:32,christmas:40}[world];
-    const pose=new THREE.Object3D();
-    let n=0;
     x.globalAlpha=.39;ring(7.54,5.65,.03);ring(6.87,5.04);
     x.strokeStyle=light;ring(6.96,5.12,.024);x.strokeStyle=trim;
     for(let i=0;i<count;i++){
@@ -1197,83 +1292,225 @@
         for(let j=-5;j<=5;j++)line([[j*.19,-.24],[j*.19,j%5?-.06:.23]],.046);
       }else motif();
       x.restore();
-      const angle=Math.atan2(6.36*s,8.26*b);
-      pose.rotation.y=angle;
-      const bars=world==='orbital'||world==='volcanic';
-      for(const j of bars?[-1,0,1]:[0]){
-        pose.position.set(8.26*s+j*.115*Math.cos(angle),.51,6.36*b-.5-j*.115*Math.sin(angle));
-        pose.scale.set(bars?.045:world==='grove'?.245:.143,.024,j?.079:.145);
-        pose.updateMatrix();railInlays.setMatrixAt(n++,pose.matrix);
-      }
     }
-    railInlays.count=n;railInlays.instanceMatrix.needsUpdate=true;railInlays.computeBoundingSphere();
-    // The wings stay visible on a portrait phone. Keep the card lanes
-    // quieter than the border and leave the wager captions untouched.
+    // Screen-printed landscapes on the flanks. Origin is the logotype,
+    // positive y points towards the player. No raised objects on the baize.
+    fitRail(world,trim,light);
+    x.save();x.translate(0,.31);
+    const random=rng(8129);
+    function pigment(color,alpha){x.strokeStyle=x.fillStyle=color;x.globalAlpha=alpha}
+    function fill(points){
+      x.beginPath();x.moveTo(...points[0]);for(const p of points.slice(1))x.lineTo(...p);x.closePath();x.fill();
+    }
+    function halo(u,v,size,color,opacity){
+      const g=x.createRadialGradient(u,v,0,u,v,size);
+      g.addColorStop(0,color);g.addColorStop(1,color+'00');
+      pigment(g,opacity);dot(u,v,size);
+    }
+    function gem(u,v,r){fill([[u,v-r],[u+r*.63,v],[u,v+r],[u-r*.63,v]])}
+    function leaf(u,v,turn,size,color){
+      x.save();x.translate(u,v);x.rotate(turn);x.scale(size,size);
+      pigment(color,.68);x.beginPath();x.moveTo(0,0);
+      x.bezierCurveTo(.23,-.42,.53,-.19,.78,0);
+      x.bezierCurveTo(.47,.04,.37,.38,0,0);x.fill();
+      pigment(trim,.61);line([[0,0],[.58,-.015]],.018);x.restore();
+    }
     for(const side of [-1,1]){
-      x.save();x.translate(0,.31);x.scale(side*.82,1);
-      x.strokeStyle=x.fillStyle=light;
-      x.globalAlpha=.24;
+      x.save();x.scale(side,1);
       switch(world){
-        case 'casino':
-          for(let j=0;j<4;j++){
-            const d=j*.17;
-            line([[2.36+d,-.54],[2.88+d,-1.06],[4.02+d,-1.06],[4.5+d,-.58],
-                  [4.5+d,.58],[4.02+d,1.06],[2.88+d,1.06],[2.36+d,.54]],j===0?.042:.017);
+        case 'casino': {
+          // Stepped sunburst marquetry, with alternating satin and foil rays.
+          for(let i=0;i<4;i++){
+            const d=i*.105;
+            pigment(trim,i===0?.76:.4);
+            line([[.19,-.56-d],[1.84,-.56-d],[2.16+d,-.24],[2.16+d,.24],
+                  [1.84,.56+d],[.19,.56+d]],i===0?.034:.016);
+          }
+          for(const k of [-1,1]){
+            x.save();x.scale(1,k);
+            for(let j=0;j<8;j++){
+              const u=.05+j*.16,h=1.79-j*.109;
+              pigment(trim,.17);fill([[u,.96],[u,h],[u+.105,h-.072],[u+.105,.96]]);
+              pigment(trim,.64);line([[u,.96],[u,h],[u+.105,h-.072],[u+.105,.96]],.017);
+            }
+            pigment(trim,.81);gem(0,.72,.165);
+            x.restore();
+          }
+          x.translate(2.59,0);
+          for(let j=-7;j<=7;j++){
+            x.save();x.rotate(j*.193);
+            const l=1.94+.56*Math.cos(j*.84);
+            pigment(j%2?trim:'#94642c',j%2?.23:.35);
+            fill([[.16,0],[l,-l*.092],[l+.19,0],[l,l*.092]]);
+            pigment(trim,.68);line([[.22,0],[l+.19,0]],.019);
+            gem(l-.13,0,.097);x.restore();
+          }
+          pigment(trim,.88);gem(0,0,.48);pigment('#281927',.94);gem(0,0,.37);
+          pigment(trim,.86);gem(0,0,.22);break;
+        }
+        case 'orbital': {
+          // Instrument scales, orbital tracks, and a shaded crescent planet.
+          halo(3,-.08,2.42,'#2472ba',.55);
+          for(let j=0;j<145;j++){
+            pigment(j%3?trim:'#a8beff',.22+random()*.57);
+            dot(1.92+random()*3.24,random()*4.65-2.26,.009+random()**6*.03);
+          }
+          x.translate(2.36,-.04);x.scale(.72,.82);
+          if(side<0){
+            // Seven navigation stars joined by hairline silver stitching.
+            const stars=[[-.76,-.65],[-.44,-.18],[-.34,.38],[.19,.66],[.58,.17],[.39,-.34],[-.44,-.18]];
+            pigment(trim,.66);line(stars,.028);
+            for(const [a,b] of stars.slice(0,-1)){
+              halo(a,b,.26,'#7bdfff',.85);
+              pigment('#e8fcff',.93);gem(a,b,.144);dot(a,b,.057);
+              line([[a-.12,b],[a+.12,b]],.018);
+            }
+            pigment(light,.51);
+            for(let i=0;i<60;i++){
+              x.rotate(tau/60);
+              line([[0,1.12],[0,i%5?1.18:1.31]],.018);
+            }
+            break;
+          }
+          x.rotate(-.49);
+          pigment(light,.56);ring(1.86,.59,.018);ring(2.09,.79,.014);
+          for(let i=0;i<80;i++){
+            x.rotate(tau/80);
+            if(i>22&&i<37)continue;
+            line([[0,-1.14],[0,i%5?-1.2:-1.31]],i%5?.012:.028);
+          }
+          const g=x.createRadialGradient(-.52,-.59,.01,0,0,.88);
+          g.addColorStop(0,'#9af6ff');g.addColorStop(.38,'#447fa6');g.addColorStop(.83,'#122442');g.addColorStop(1,'#080f22');
+          pigment(g,.87);dot(0,0,.88);
+          pigment(trim,.77);ring(.88,.88,.021);
+          for(let i=0;i<4;i++){
+            x.beginPath();x.ellipse(0,0,1.6+i*.086,.23+i*.057,0,0,Math.PI);
+            x.lineWidth=i===1?.056:.019;x.stroke();
+          }
+          dot(1.39,-.77,.12);break;
+        }
+        case 'grove': {
+          // Two arching copper beeches, illuminated from between their roots.
+          x.translate(-.38,0);halo(2.72,-.5,1.93,'#53a778',.42);
+          for(let i=0;i<6;i++){
+            const u=2.43+.115*i;
+            pigment(i%2?trim:'#93612f',.54);
+            x.beginPath();x.moveTo(1.41+i*.17,1.57+Math.sin(i*1.9)*.21);
+            x.bezierCurveTo(4.51,1.22,u-1.19,-.82,u+.43,-1.74);
+            x.lineWidth=i%2?.034:.12;x.stroke();
+          }
+          for(let i=0;i<9;i++){
+            const u=1.73+i*.39,v=-1.12-.74*Math.sin(.46*i);
+            pigment(trim,.51);line([[2.69,-.27],[u*.56+1.22,v*.87],[u,v]],.026);
+            for(let j=-1;j<=1;j++)leaf(u,v,j*1.14-1.57,.6+random()*.6,['#8bd06b','#3c9368','#b5c564'][i%3]);
+            leaf(3.16+i*.28,1.23-.48*Math.sin(i*.76),i*.4-2,.79,'#79a561');
+          }
+          for(let i=0;i<34;i++){
+            const u=1.89+random()*3.84,v=random()*3.6-1.83;
+            halo(u,v,.13,'#d1ff77',.51);pigment('#fff8ab',.85);dot(u,v,.022);
           }
           break;
-        case 'orbital': {
-          const stars=rng(44);
-          for(let i=0;i<68;i++)dot(2.47+stars()*3.6,stars()*4.3-2.15,.01+stars()**5*.046);
-          x.translate(3.26,0);x.rotate(-.48);
-          ring(2.66,.94);ring(2.92,1.07);dot(1.92,-.65,.085);
-          break;
         }
-        case 'grove':
-          for(const dir of [-1,1]){
-            x.save();x.scale(1,dir);
-            x.beginPath();x.moveTo(2.24,.5);x.bezierCurveTo(3.5,2.5,4.7,-.02,6.26,.3);
-            x.lineWidth=.034;x.stroke();
-            for(let j=0;j<4;j++){
-              x.save();x.translate(3.04+j*.8,1.22-j*.24);x.rotate(-.3-j*.14);
-              x.scale(.84,.84);motif();x.restore();
+        case 'abyss': {
+          // Compass roses framed by currents and air bubbles.
+          halo(2.81,0,2.23,'#0789a7',.55);
+          for(const k of [-1,1]){
+            x.save();x.scale(1,k);
+            for(let j=0;j<5;j++){
+              pigment(j===1?trim:light,j===1?.54:.26);
+              x.beginPath();x.moveTo(0,.78+j*.086);
+              x.bezierCurveTo(2.7,.42+j*.2,2.89,2.76-j*.19,5.79,.15+j*.37);
+              x.lineWidth=j===1?.052:.022;x.stroke();
+            }
+            for(let j=0;j<18;j++){
+              const u=1.86+random()*3.78,v=.63+random()*1.53;
+              x.save();x.translate(u,v);pigment(trim,.47);const r=.02+random()**2*.104;ring(r,r,.016);dot(-r*.32,-r*.45,.014);x.restore();
             }
             x.restore();
           }
-          break;
-        case 'abyss':
-          for(const dir of [-1,1])for(let i=0;i<5;i++){
-            x.beginPath();x.moveTo(1.48,dir*(1.18+i*.12));
-            x.bezierCurveTo(3.32,dir*(.13+i*.18),4.27,dir*(2.15-i*.1),6.38,dir*(.46+i*.16));
-            x.lineWidth=.026;x.stroke();
+          x.translate(2.29,0);x.scale(.66,.78);pigment('#062e40',.75);dot(0,0,.94);
+          pigment(trim,.69);ring(.95,.95,.036);ring(.71,.71,.012);
+          for(let j=0;j<48;j++){
+            x.rotate(tau/48);line([[0,-.89],[0,j%3?-.84:-.76]],.022);
           }
-          break;
-        case 'volcanic':
-          for(const dir of [-1,1]){
-            line([[1.86,dir*1.85],[2.95,dir*.94],[3.65,dir*1.15],[4.34,dir*.22],
-                  [5.32,dir*.69],[6.46,dir*.22]],.065);
-            line([[2.95,dir*.94],[3.91,dir*2.03],[3.78,dir*1.58],[5.99,dir*2.4]]);
-            line([[4.34,dir*.22],[4.64,dir*1.5],[5.32,dir*.69],[5.99,dir*2.4]]);
+          for(let j=0;j<8;j++){
+            x.rotate(tau/8);const l=j%2?1.18:.61;
+            pigment(trim,.86);fill([[0,0],[.13,-.14],[0,-l]]);
+            pigment('#399eaf',.81);fill([[0,0],[-.13,-.14],[0,-l]]);
           }
-          break;
-        case 'christmas':
-          for(const dir of [-1,1]){
-            for(let j=0;j<3;j++){
-              const y=dir*(.98+j*.23);
-              line([[1.95,y],[5.86,y]],j===1?.092:.021);
+          pigment(trim,.94);dot(0,0,.092);break;
+        }
+        case 'volcanic': {
+          // Basalt shards divided by hot, branching faults.
+          for(let j=0;j<17;j++){
+            const u=2.67+random()*2.87,v=random()*3.7-1.86;
+            pigment(j%2?'#100e19':'#81402f',.42);fill([[u-.57,v+.3],[u,v-.66],[u+.27,v+.21],[u,v+.57]]);
+          }
+          for(const k of [-1,1]){
+            const fork=[[1.75,k*.93],[1.48,k*1.11],[1.57,k*1.35],[1.18,k*1.61],[1.23,k*1.69],[.74,k*1.94]];
+            for(const [w,col,alpha] of [[.12,'#fb3f06',.18],[.029,'#ff9843',.83]]){
+              pigment(col,alpha);line(fork,w);line([[1.57,k*1.35],[1.86,k*1.58],[1.9,k*2.02]],w*.56);
             }
-            for(let j=0;j<8;j++){
-              const u=2+j*.5;
-              line([[u,dir*.98],[u+.25,dir*1.44],[u+.5,dir*.98]],.04);
+            for(let i=0;i<27;i++){
+              const u=.8+random()*2.76,v=k*(.84+random()*1.3);
+              pigment('#ff9f3b',random()*.75);gem(u,v,.012+random()*.036);
+            }
+            const crack=[[.02,k*.64],[.42,k*.77],[.55,k*.66],[.76,k*.73],[1.32,k*.63],[1.75,k*.93],[2.26,k*.65],[2.55,k*.18],
+              [3.07,k*.49],[3.53,k*.33],[4.22,k*1.22],[5.46,k*.8]];
+            for(const pts of [crack,[[2.26,k*.65],[2.78,k*1.32],[3.23,k*1.17],[3.57,k*1.85],[4.61,k*2.02]]]){
+              for(const [w,col,opacity] of [[.3,'#b62110',.12],[.14,'#ec3518',.31],[.06,'#ff650e',.77],[.017,'#ffdf88',.95]]){
+                pigment(col,opacity);line(pts,w);
+              }
             }
           }
+          halo(2.64,0,1.15,'#ff4507',.57);
+          pigment('#ffae57',.96);gem(2.65,0,.72);
+          pigment('#321423',.91);gem(2.65,0,.63);
+          x.translate(2.65,0);pigment(light,.91);motif();break;
+        }
+        case 'christmas': {
+          // Woven tartan ribbon, fir boughs and clusters of red holly berries.
+          for(const k of [-1,1]){
+            const v=k*.97;
+            pigment('#991f27',.72);line([[0,v],[5.94,v]],.41);
+            for(let j=0;j<29;j++){
+              const u=.11+j*.2; pigment(j%2?'#191a16':trim,j%2?.44:.68);
+              line([[u,v-.2],[u,v+.2]],j%2?.091:.018);
+            }
+            pigment(trim,.66);
+            for(const d of [-.21,-.15,.15,.21])line([[0,v+d],[5.94,v+d]],.019);
+            for(let j=0;j<6;j++){
+              const u=1.28+j*.68;
+              x.save();x.translate(u,k*1.52);x.scale(.42,.42);motif();x.restore();
+            }
+          }
+          for(let j=-2;j<=2;j++){
+            x.save();x.translate(2.07,0);x.rotate(j*.51);
+            for(let i=0;i<20;i++){
+              const u=.06+i*.06;
+              pigment(i%2?'#79a76d':'#41815c',.92);
+              line([[u+.34,-.19],[u,0],[u+.34,.19]],.041);
+            }
+            x.restore();
+          }
+          for(const [u,v] of [[2.15,.05],[2.41,-.17],[2.52,.12]]){
+            pigment('#c82e35',.97);dot(u,v,.173);pigment('#ffe6be',.86);dot(u-.05,v-.07,.041);
+          }
+          break;
+        }
       }
       x.restore();
     }
-    // Larger paired ornaments frame the house name in the seated view.
-    for(const side of [-1,1]){
-      x.save();x.translate(side*2.43,.31);x.scale(side*.80,.80);
-      x.globalAlpha=.78;motif();x.restore();
+    if(world==='orbital'){
+      // Fade the instrument ticks and orbits before the lettering, including
+      // long custom casino names and the close view during a hand.
+      const knockout=x.createLinearGradient(-1.94,0,1.94,0);
+      knockout.addColorStop(0,'transparent');knockout.addColorStop(.063,'black');
+      knockout.addColorStop(.937,'black');knockout.addColorStop(1,'transparent');
+      x.globalCompositeOperation='destination-out';pigment(knockout,1);
+      x.fillRect(-1.94,-.35,3.88,.8);
     }
+    x.restore();
     x.restore();dye.needsUpdate=true;
   }
   function makeWorld(){
@@ -2728,8 +2965,8 @@
       ctx.font=['bold 96px Georgia','bold 98px monospace','italic bold 104px Georgia',
         'bold 88px Arial','900 103px Georgia','italic bold 101px Georgia'][nextWorld];
       ctx.fillText(String(state.name||'Queen City 21').toUpperCase(),512,137,910);
-      ctx.font='bold 34px system-ui';
-      ctx.fillText('B L A C K J A C K',512,209);
+      ctx.font='bold 46px system-ui';
+      ctx.fillText(['GRAND CASINO','ASTRAL STATION','EVERDAWN GROVE','OCEAN OBSERVATORY','EMBER CITADEL','CHRISTMAS LODGE'][nextWorld].split('').join(' '),512,209,840);
       stamp.needsUpdate=true;stamp.userData.titleKey=titleKey;
     }
     const full=Math.max(1,Number(state.shoeTotal)||416);
