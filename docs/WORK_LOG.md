@@ -1302,3 +1302,9 @@ Bundled 24 ElevenLabs lines (Jessica, Roger), four conversations and two cheers.
 ## 2026-12-18T01:27Z — AUDIO-003 verified live
 
 AUDIO-003 build d688fdac2693 published. PR #56 ae98781 merged as 5a43cf8. Pages run 50201074534 succeeded for gh-pages ded740c. Live root and index.html matched the tested SHA-256 ce7911dc49e6f5df40376f3e65cb9e6101238ccac70d9e877e183703e17e007d. The live sw.js, floor-v1.mp3, jessica-reactions-v1.mp3 and roger-reactions-v1.mp3 also matched byte for byte. Local checks passed (70 Node, 7 WebKit, Chromium Original 2D and six WebGL rooms). PR CI still in progress at release. Physical iPhone listening pending. Feature claim released.
+
+## 2026-12-18T03:06Z — SOCIAL-001 ready for review
+
+SOCIAL-001 build bc400385dbdb on feature/social-seats from efc3a6d. Six saved avatar choices before joining or hosting, seat icons, six shared chat reactions with timed seat feedback, active player name and steady turn highlights. The host supplies sender identity. No changes to rules or relay service.
+
+Passed 70 Node tests, Chromium three-player chat and reactions with seat expiry, mixed Original 2D and WebGL turn handoff, WebGL chat and camera, and five WebGL seat layouts. Used simulated relay and SwiftShader, no physical iPhone or production multiplayer session. Next merge and verify Pages. Prior PR 56 chip check timed out in Chromium cinematic phone sides.

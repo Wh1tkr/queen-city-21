@@ -8,6 +8,53 @@ from test_multiplayer_relay import BLOCK_PEER, relay_room
 
 
 class TableChatTests(unittest.TestCase):
+    @unittest.skipUnless(os.getenv('QC21_CHROMIUM'), 'Requires Chromium WebGL')
+    def test_shared_turn_handoff(self):
+        from test_shared_rounds import stage_hand, open_sheet, close_sheet
+        from test_table import table_tap
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.environ['QC21_CHROMIUM'],
+                args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+            relay, pages = relay_room(), []
+            for name, view in [('Ada','classic'), ('Sam','cinematic')]:
+                ctx = browser.new_context(viewport=dict(width=390,height=844), is_mobile=True,
+                    has_touch=True, reduced_motion='reduce', service_workers='block')
+                ctx.route('**/*', relay)
+                ctx.add_init_script(BLOCK_PEER)
+                profile = json.dumps(dict(bank=1000, set=dict(pname=name,tableView=view,sound=False)))
+                ctx.add_init_script(f"if(!localStorage.getItem('bj-cincy'))localStorage.setItem('bj-cincy',JSON.stringify({profile}))")
+                page = ctx.new_page()
+                page.set_default_timeout(60000)
+                pages.append(page)
+                page.goto('https://table.test')
+                wait_for_game(page)
+                page.locator('#hPlay').click()
+            host, guest = pages
+            stage_hand(host, ['5S','TS','6H','6D','KH','9C','5H','TD'])
+            guest.wait_for_function("window.QC21Scene?.ready && document.documentElement.classList.contains('scene3d')")
+            for page in pages:
+                open_sheet(page,'m-play')
+                page.locator('[data-own="1"]').click()
+            host.locator('#mpTab [data-tab="host"]').click()
+            host.locator('#bHost').click()
+            host.wait_for_function('__bj.NET.host')
+            close_sheet(host,'m-play')
+            guest.locator('#oCode').fill(host.evaluate('__bj.NET.code'))
+            guest.locator('#bJoin').click()
+            guest.wait_for_function('__bj.NET.client')
+            table_tap(guest, '#rack [data-v="25"]')
+            guest.locator('#bDeal').click()
+            host.wait_for_function('__bj.NET.ready.size===1')
+            host.locator('#bDeal').click()
+            for current, waiting, name in [(guest,host,'Sam'),(host,guest,'Ada')]:
+                expect(current.locator('#tableGlance b')).to_have_text('Your turn', timeout=30000)
+                expect(waiting.locator('#tableGlance b')).to_have_text('▶ '+name, timeout=20000)
+                expect(waiting.locator('.opp.turn .otag b')).to_have_text(name)
+                current.locator('#acts [data-a="stand"]').click()
+            for page in pages:
+                expect(page.locator('.opp.turn')).to_have_count(0, timeout=20000)
+            browser.close()
+
     def test_three_players(self):
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=os.getenv('QC21_CHROMIUM'),
@@ -32,6 +79,8 @@ class TableChatTests(unittest.TestCase):
                 wait_for_game(page)
                 expect(page.locator('#chatToggle')).to_be_hidden()
                 page.locator('#hFriends').click()
+                face = {'Ada':'Fox','Sam':'Shark','Jo':'Frog'}[name]
+                page.locator(f'#seatFaces [aria-label="{face}"]').click()
                 if len(pages) == 1:
                     page.locator('#mpTab [data-tab="host"]').click()
                     page.locator('#bHost').click()
@@ -42,6 +91,9 @@ class TableChatTests(unittest.TestCase):
                     page.locator('#bJoin').click()
                     page.wait_for_function('__bj.NET.client && __bj.NET.hc.viaRelay')
             host, phone, tablet = pages
+            expect(host.locator('.otag i[data-face="🦈"]')).to_be_visible()
+            expect(phone.locator('.otag i[data-face="🦊"]')).to_be_visible()
+            expect(phone.locator('.otag i[data-face="🐸"]')).to_be_visible()
             phone.locator('#chatToggle').tap()
             phone.locator('#chatText').fill(' <b>Hit me</b> 😂 ')
             phone.locator('#chatText').press('Enter')
@@ -61,6 +113,15 @@ class TableChatTests(unittest.TestCase):
             tablet.locator('#chatSend').tap()
             for page in pages:
                 expect(page.locator('#chatLog b')).to_have_text(['Sam', 'Ada', 'Jo'])
+            phone.wait_for_timeout(900)
+            phone.locator('#chatToggle').tap()
+            phone.locator('#chatReactions [aria-label="On fire"]').tap()
+            for page in pages:
+                expect(page.locator('#chatLog .reacted')).to_have_text('Sam 🔥')
+                expect(page.locator('#chatLog .reacted b')).to_have_attribute('data-face','🦈')
+            for page in [host, tablet]:
+                expect(page.locator('.otag i[data-face="🦈"]')).to_have_attribute('data-reaction','🔥')
+            expect(host.locator('[data-reaction]')).to_have_count(0)
             host.locator('#bMenu').click()
             host.locator('[data-open=m-play]').click()
             host.locator('#bCloseT').click()
