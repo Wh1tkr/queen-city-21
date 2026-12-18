@@ -1,8 +1,8 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T18:26Z
-**Current public release:** STABILITY-002 build 0db42d380c2b, PR #51, main b4c0ded, gh-pages 099720e. Pages 50125774054 succeeded and both public entry points verified.
-**Next:** See main for follow-up. Physical iPhone pending. Accounts last.
+**Release checkpoint** 2026-12-18T01:25Z
+
+AUDIO-003 build d688fdac2693. PR #56 ae98781 merged as 5a43cf8. Releasing the tested index, offline helper and three audio packs onto gh-pages from 6b1ed03. Pages deployment and live checks pending at this checkpoint. Physical iPhone listening pending.
 
 ## TABLE-001 — six world-specific tables (published)
 

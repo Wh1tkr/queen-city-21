@@ -1244,3 +1244,7 @@ Publishing build 0db42d380c2b from PR #51, c467376 merged b4c0ded. Runtime e81b6
 ## 2026-12-17T18:26Z — STABILITY-002 live
 
 Pages 50125774054 passed for 099720e. Both public entry points matched build 0db42d380c2b at 18:26:10Z. Refreshing the release status only. See main for test follow-up.
+
+## 2026-12-18T01:25Z — AUDIO-003 release
+
+AUDIO-003 build d688fdac2693. PR #56 ae98781 merged as 5a43cf8. Releasing the tested index, offline helper and three audio packs onto gh-pages from 6b1ed03. Pages deployment and live checks pending at this checkpoint. Physical iPhone listening pending.
