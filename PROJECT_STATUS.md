@@ -1,11 +1,19 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:02Z
-## TABLE-002 — Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:02Z
+**Status snapshot:** 2026-12-18T04:18Z
+## TABLE-003 — merged by Codex, feature/table-forms from a0376fe, claimed 2026-12-18T04:09Z, updated 2026-12-18T04:18Z
+
+PR #60 implementation a3247fa90e25df5f8d1e843d042d5131a1b65705 merged as 96f2df15d64460e7d82c02c9de575321f8a0d29d. Tree matches tested files. Ocean tablet Chromium render passed. Publishing 5d24443273fd over gh-pages 8abeaf8cc1feb967e7bc20d748f95ef7f8464559. Next verify public files and record deployment.
+
+Build 5d24443273fd on feature/table-forms from a0376fecd98167711f26b0d95ae2da3f86816d5a. Six tabletop meshes with matching rails, aprons, lighting and bases. Casino twin pedestals, orbital V-frame, Grove roots, ocean fluted column, volcanic basalt cluster and Lodge trestles. Maker preview follows the contour. Wager positions and game rules unchanged.
+
+Passed syntax, stable stamp, 71 Node tests and browser inventory (112 discovered). Chromium SwiftShader rendered all six at desktop and phone sizes on a73df11c3eb0 and dealt on phone. After tapering Grove root tips, rechecked low angles, phone Grove and a dealt hand on 5d24443273fd. Physical iOS and full browser suite outstanding. Next merge and verify Pages.
+
+## TABLE-002 — published by Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:06Z
 
 TABLE-002 build 78582e95f66c on feature/world-craft from 5e3d5c9. Four reusable instanced batches dress the rails. Illustrated felt, world titles and six wager treatments preserve chip and card positions, hit areas and Maker finishes. No rule, save, 2D or camera changes.
 
-70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. PR #59 28622c8 merged as f026aa2. Pages deployment pending verification.
+70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. PR #59 28622c8 merged as f026aa2. Pages run 50221807880 succeeded for gh-pages 8abeaf8. At 04:06Z the live root, index.html and versioned table-scene.js matched build 78582e95f66c byte for byte. Released claim. Broader PR workflows still running. Physical device checks pending. Recorded Justin’s standing GitHub and publication approval for requested Queen City 21 updates in AGENTS.md.
 
 ## HOME-001 — published by Codex on feature/home-lounge from 053db54, claimed and updated 2026-12-18T03:27Z
 

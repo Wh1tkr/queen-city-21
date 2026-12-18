@@ -90,13 +90,245 @@
     const geo=new THREE.ExtrudeGeometry(shape,{depth:d-2*bevel,steps:1,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2});geo.translate(0,0,-d/2+bevel);
     const b = mesh(geo, mat, parent); b.position.set(...position); b.castShadow = b.receiveShadow = true; return b;
   }
-  function oval(rx, rz, y, tube, mat, parent = table) {
-    const points = []; for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; points.push(new THREE.Vector3(Math.sin(a)*rx, y, Math.cos(a)*rz - .5)); }
-    const curve = new THREE.CatmullRomCurve3(points, true);
-    const m = mesh(new THREE.TubeGeometry(curve, 160, tube, 10, true), mat, parent); m.castShadow = m.receiveShadow = true; return m;
+  // Rail centrelines in table space, starting at the player's seat. The
+  // dealer, chip rack and all active hands stay on the same horizontal plane.
+  function tableOutline(world){
+    const half=(points,rounds)=>{
+      const path=points.concat(points.slice(1,-1).reverse().map(([x,z])=>[-x,z]));
+      // Round the join between straight runs without rounding the whole slab.
+      let p=path;
+      for(let pass=0;pass<rounds;pass++){
+        p=p.flatMap(([x,z],i)=>{
+          const [a,b]=p[(i+1)%p.length];
+          return [[.83*x+.17*a,.83*z+.17*b],[.17*x+.83*a,.17*z+.83*b]];
+        });
+      }
+      // Each subdivision moves the first vertex. Rotate the loop back to
+      // the crossing at the player's seat before spacing the inlays.
+      const first=p.findIndex(([x,z],i)=>x>0&&z>0&&p[(i+p.length-1)%p.length][0]<=0);
+      const [u,v]=p[(first+p.length-1)%p.length],[x,z]=p[first];
+      const loop=p.slice(first).concat(p.slice(0,first));
+      if(Math.abs(u)<1e-8)loop.pop();
+      return [[0,v-u*(z-v)/(x-u)],...loop];
+    };
+    const wave=fn=>Array.from({length:256},(_,i)=>fn(2*Math.PI*i/256));
+    switch(world){
+      case 'casino': // Straight dealer bank and broad, horseshoe-shaped bow.
+        return half([[0,6.81],[2.4,6.57],[4.64,5.53],[6.63,3.92],[7.89,1.99],
+          [8.13,.26],[8.13,-4.88],[7.81,-5.66],[6.96,-5.92],[0,-5.92]],3);
+      case 'orbital': // Recessed pilot seat, swept wings, clipped shoulders.
+        return half([[0,6.48],[1.26,6.48],[2.23,6.94],[4.63,6.12],[8.06,2.3],
+          [8.06,.94],[7.31,.29],[7.31,-2.31],[5.43,-5.59],[3.57,-6.07],
+          [1.62,-6.07],[1.17,-5.72],[0,-5.72]],1);
+      case 'grove': // Asymmetric burl with flowing lobes and a natural waist.
+        return wave(a=>{
+          const r=1+.081*Math.sin(5*a+.18)+.047*Math.sin(8*a+.4)+.028*Math.cos(13*a);
+          return [7.5*Math.sin(a)*r,6.54*Math.cos(a)*(1+.034*Math.sin(6*a-.36)+.023*Math.cos(9*a))];
+        });
+      case 'abyss': // A fan shell, broad across the player side, narrow at the hinge.
+        return wave(a=>{
+          const s=Math.sin(a),c=Math.cos(a),r=1+.055*Math.cos(10*a)+.011*Math.cos(20*a);
+          return [7.13*s*(1+.255*c)*r,6.23*c*r+.79*Math.pow(Math.max(0,c),6)*(1-.5*Math.cos(10*a))];
+        });
+      case 'volcanic': // Broken basalt facets and a projecting central keystone.
+        return half([[0,7.02],[1.8,6.31],[3.09,6.38],[6.65,3.41],[8.56,.14],
+          [6.76,-3.55],[4.18,-5.94],[1.68,-5.94],[0,-6.59]],1);
+      case 'christmas': // Wide farmhouse top with clipped timber corners.
+        return half([[0,6.64],[5.24,6.64],[6.49,5.39],[6.49,-4.84],
+          [5.24,-6],[0,-6]],1);
+    }
   }
-  function disk(rx, rz, y, depth, mat, parent = table) {
-    const m = mesh(new THREE.CylinderGeometry(1, 1, depth, 128), mat, parent); m.scale.set(rx, 1, rz); m.position.set(0, y, -.5); m.receiveShadow = true; return m;
+
+  let frameGroup,perimeter,printMaterial;
+  function buildFrame(index){
+    frameGroup?.removeFromParent();
+    const body=frameGroup=new THREE.Group();
+    table.add(body);
+    const world=worlds[index],path=tableOutline(world);
+    const points=path.map(([x,z])=>new THREE.Vector2(x,z));
+    points.push(points[0]);
+    const length=[0];
+    for(let i=1;i<points.length;i++)length.push(length[i-1]+points[i].distanceTo(points[i-1]));
+    const total=length.at(-1);
+    function at(t){
+      const d=((t%1)+1)%1*total;
+      let lo=0,hi=points.length-1;
+      while(hi-lo>1){const mid=(lo+hi)>>1;if(length[mid]<=d)lo=mid;else hi=mid}
+      return points[lo].clone().lerp(points[hi],(d-length[lo])/(length[hi]-length[lo]));
+    }
+    perimeter={at,total};
+    // Preserve sharp corners, but subdivide long flats for the print and seams.
+    const rim=[];
+    for(let i=0;i<points.length-1;i++){
+      const n=Math.ceil((length[i+1]-length[i])/.19);
+      for(let j=0;j<n;j++)rim.push(points[i].clone().lerp(points[i+1],j/n));
+    }
+    rim.push(rim[0]);
+    const run=[0];
+    for(let i=1;i<rim.length;i++)run.push(run.at(-1)+rim[i].distanceTo(rim[i-1]));
+    // Cross-section swept along the actual perimeter. Scale about the centre
+    // so returns in the stone and the shell cannot invert an offset corner.
+    const edge=(p,d,h)=>[p.x*(1+d/8.1),h,p.y*(1+d/6.28)-.5];
+    function surface(rows,mat,cap=false){
+      const v=[],uv=[],indices=[],falloff=[],stride=rows.length;
+      for(let i=0;i<rim.length;i++){
+        const p=rim[i];
+        for(let j=0;j<stride;j++){
+          const [d,h]=rows[j],k=i*stride+j;
+          if(cap){
+            const u=p.x*d,z=p.y*d;
+            v.push(u,h,z-.5);falloff.push(d);
+            if(mat===printMaterial){
+              // Only the printed perimeter follows the outline. Preserve
+              // the centre art's proportions beside the card lanes.
+              const ellipse=Math.hypot(p.x/7.79,p.y/5.9);
+              const blend=Math.max(0,(d-.64)/.32);
+              const scale=1+blend*(1/(.96*ellipse)-1);
+              uv.push(.5+u*scale/16,.5-z*scale/12);
+            }else uv.push(.5+u/16.26,.5-z/12.46);
+          }else{
+            v.push(...edge(p,d,h));uv.push(run[i]/total*8,j/(stride-1));
+          }
+          if(i&&j)indices.push(k-stride-1,k-stride,k,k-stride-1,k,k-1);
+        }
+      }
+      const g=new THREE.BufferGeometry();
+      g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+      g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+      if(mat===feltMat)g.setAttribute("rimDistance",new THREE.Float32BufferAttribute(falloff,1));
+      g.setIndex(indices);g.computeVertexNormals();
+      // The UV seam needs two vertices, but one shared lighting normal.
+      const normals=g.getAttribute('normal'),normal=new THREE.Vector3(),other=new THREE.Vector3();
+      for(let j=0;j<stride;j++){
+        const k=normals.count-stride+j;
+        normal.fromBufferAttribute(normals,j).add(other.fromBufferAttribute(normals,k)).normalize();
+        for(const i of [j,k])normals.setXYZ(i,normal.x,normal.y,normal.z);
+      }
+      const m=mesh(g,mat,body);
+      m.castShadow=!cap;m.receiveShadow=mat!==printMaterial;
+      return m;
+    }
+    const top=(mat,y)=>surface([0,.64,.73,.83,.91,.96].map(r=>[r,y]),mat,true);
+    top(feltMat,.055).name='playing-surface';
+    top(printMaterial,.056).renderOrder=-1;
+    const band=(r,y,width,depth,mat)=>surface([[r-width,y],[r,y],[r,y-depth],[r-width,y-depth]],mat);
+    const roll=(r,h,w,height,mat)=>surface(Array.from({length:17},(_,j)=>{
+      const a=Math.PI-j*Math.PI/8;return [r+w*Math.cos(a),h+height*Math.sin(a)];
+    }),mat);
+    const beam=(w,h,mat)=>surface([[-w,.052],[-w+.08,h-.08],[-w+.16,h],[w-.12,h],
+      [w,h-.09],[w,-.12],[-w,-.12],[-w,.052]],mat);
+    // Solid apron and underside, with a different reveal for each construction.
+    const depth=[1.01,.64,1.26,.89,1.38,.96][index];
+    const outer=[.56,.63,.69,.51,.51,.55][index];
+    surface([[-.48,.051],[outer-.06,.051],[outer,-.025],[outer,-depth+.1],
+      [outer-.09,-depth],[-5.9,-depth],[-6.26,-depth]],woodMat);
+    const bottom=surface([[.32,-depth],[0,-depth]],woodMat,true);
+    bottom.name='underside';
+    const seam=[];
+    for(let i=0;i<230;i++)for(const t of [i/230,(i+.51)/230])
+      seam.push(new THREE.Vector3(...edge(at(t),0,.512)));
+    stitchLines=new THREE.LineSegments(keep(new THREE.BufferGeometry().setFromPoints(seam)),
+      keep(new THREE.LineBasicMaterial({color:'#a98c5c',transparent:true,opacity:.48})));
+    body.add(stitchLines);
+    const post=(x,z,top,bottom,y1,y2,mat,n=28)=>{
+      const m=mesh(new THREE.CylinderGeometry(top,bottom,y1-y2,n),mat,body);
+      m.position.set(x,(y1+y2)/2,z-.5);m.castShadow=m.receiveShadow=true;return m;
+    };
+    const bar=(x,y,z,w,h,d,mat,tilt=0)=>{
+      const m=box(w,h,d,mat,body,[x,y,z-.5]);m.rotation.z=tilt;return m;
+    };
+    switch(world){
+      case 'casino':
+        roll(0,.14,.405,.37,railMat);
+        for(const r of [-.24,.24])roll(r,.44,.018,.018,trimMat);
+        band(.58,-.13,.16,.52,railMat);band(.62,-.66,.15,.067,trimMat);
+        band(.53,-.9,.17,.09,trimMat);
+        for(const side of [-1,1]){
+          const x=side*3.75;
+          post(x,0,1.85,1.42,-.98,-1.65,woodMat);
+          post(x,0,1.5,1.5,-1.61,-1.81,trimMat);
+          post(x,0,1.3,1.52,-1.81,-4.99,woodMat,16);
+          post(x,0,1.58,1.74,-4.88,-5.06,trimMat);
+          post(x,0,1.76,1.99,-5.06,-5.5,woodMat);
+        }
+        break;
+      case 'orbital':
+        beam(.42,.51,railMat);
+        band(.665,.075,.26,.096,trimMat);band(.68,-.22,.06,.115,edgeMat);
+        band(.44,-.62,.48,.21,railMat);
+        for(const side of [-1,1]){
+          bar(side*3.31,-2.8,0,1.25,5.3,5.4,railMat,-side*.46);
+          bar(side*3.31,-2.8,2.72,.17,5.1,.09,edgeMat,-side*.46);
+        }
+        post(0,0,3.94,4.55,-4.96,-5.39,railMat,8);
+        post(0,0,4.55,4.55,-5.39,-5.5,edgeMat,8);
+        break;
+      case 'grove': {
+        roll(0,.23,.34,.28,woodMat);
+        roll(.42,.07,.27,.23,woodMat);
+        roll(.63,-.32,.105,.32,railMat);roll(.59,-.88,.13,.27,woodMat);
+        post(0,0,3.66,1.54,-1.19,-3.31,woodMat,13);
+        post(0,0,1.54,2.71,-3.31,-5.5,woodMat,13);
+        for(let j=0;j<8;j++){
+          const a=j*Math.PI/4,s=Math.sin(a),c=Math.cos(a);
+          const root=new THREE.CatmullRomCurve3([[4.9,-1.12],[2.98,-2.13],[1.61,-3.48],[2.62,-4.94],[4.87+.47*Math.cos(3*a),-5.57]]
+            .map(([r,y])=>new THREE.Vector3(r*s,y,r*c-.5)));
+          // Flare the root into the trunk, tapering to a tip below the floor.
+          const tube=new THREE.TubeGeometry(root,20,.47,8);
+          const pos=tube.attributes.position,v=new THREE.Vector3();
+          for(let ring=0;ring<=20;ring++){
+            const t=ring/20,center=root.getPointAt(t);
+            const radius=1.15-.32*Math.sin(t*2*Math.PI)-1.12*Math.pow(t,3);
+            for(let j=0;j<=8;j++){
+              const k=ring*9+j;
+              v.fromBufferAttribute(pos,k).sub(center).multiplyScalar(radius).add(center);
+              pos.setXYZ(k,v.x,v.y,v.z);
+            }
+          }
+          tube.computeVertexNormals();
+          mesh(tube,woodMat,body).castShadow=true;
+        }
+        break;
+      }
+      case 'abyss':
+        roll(0,.21,.36,.3,railMat);roll(.39,.08,.14,.14,trimMat);
+        roll(.49,-.21,.16,.16,edgeMat);roll(.43,-.6,.16,.23,railMat);
+        post(0,0,5.63,3.75,-.84,-1.68,trimMat);
+        post(0,0,3.75,3.75,-1.67,-5.12,railMat);
+        for(const y of [-1.72,-4.98])post(0,0,3.86,3.86,y,y-.13,edgeMat);
+        for(let j=0;j<12;j++){
+          const a=j*Math.PI/6;
+          post(3.74*Math.sin(a),3.74*Math.cos(a),.14,.14,-1.6,-5.16,trimMat,10);
+        }
+        post(0,0,3.82,4.76,-5.08,-5.5,trimMat);
+        break;
+      case 'volcanic':
+        surface([[-.5,.05],[-.25,.51],[.16,.51],[.57,.19],[.48,-.16]],railMat);
+        band(.57,-.22,.12,.09,edgeMat);
+        surface([[.48,-.33],[.74,-.59],[.38,-1.23]],railMat);
+        for(let j=0;j<9;j++){
+          const a=j*2*Math.PI/9,r=j%2?3.23:3.79;
+          post(r*Math.sin(a),r*Math.cos(a),1.66,1.31,-1.2,-5.5,railMat,6);
+        }
+        post(0,0,2.63,2.7,-1.23,-5.5,woodMat,7);
+        break;
+      case 'christmas':
+        beam(.5,.51,woodMat);
+        roll(-.36,.46,.093,.07,railMat);roll(.34,.46,.093,.07,railMat);
+        band(.59,-.39,.09,.14,trimMat);
+        for(const side of [-1,1]){
+          const x=side*4.84;
+          bar(x,-1.18,0,1.06,.63,9.59,woodMat);
+          bar(x,-5.21,0,1.16,.58,9.34,woodMat);
+          for(const k of [-1,1]){
+            const beam=bar(x,-3.21,0,.71,.77,9,woodMat);
+            beam.rotation.x=k*.44;
+          }
+        }
+        bar(0,-3.21,0,11.48,.61,.68,woodMat);
+        break;
+    }
+    roll(-.47,.063,.033,.014,trimMat);
   }
   function chipMap(value, color, edge = false) {
     const art=window.QCChipArt,L=state.look||{};
@@ -292,32 +524,19 @@
     woodMat = material({color:'#543728',map:woodTexture,roughness:.38,metalness:.08});
     trimMat = material({color:'#c8a96a',roughness:.27,metalness:.76});
     edgeMat = material({color:'#d9bd82',emissive:'#b38940',emissiveIntensity:.32,roughness:.45,metalness:.5});
-    // Elliptic rail occlusion and overlapping pools of light in felt space.
+    // Perimeter occlusion and overlapping pools of light in felt space.
     feltMat.onBeforeCompile=shader=>{
-      shader.vertexShader='varying vec2 vBaize;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBaize=position.xz;');
-      shader.fragmentShader='varying vec2 vBaize;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
-        float d=length(vBaize);
+      shader.vertexShader='attribute float rimDistance; varying float radius; varying vec2 vBaize;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nradius=rimDistance;vBaize=vec2(position.x/8.13,(position.z+.5)/6.23);');
+      shader.fragmentShader='varying float radius; varying vec2 vBaize;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+        float d=radius;
         vec2 keyUV=(vBaize-vec2(-.095,.025))*vec2(2.7,1.57);
         float keyLight=exp(-dot(keyUV,keyUV)*1.55);
-        float rail=1.-smoothstep(.835,.981,d);
+        float rail=1.-smoothstep(.80,.98,d);
         vec2 bounceUV=(vBaize-vec2(.25,-.45))*vec2(4.2,3.);
         vec3 tint=vec3(.12,.21,.23)+vec3(1.18,1.45,1.52)*keyLight+vec3(.13,.52,.72)*exp(-dot(bounceUV,bounceUV));
         outgoingLight*=tint*(.11+.89*rail);
-        outgoingLight+=vec3(.06,.024,.005)*exp(-abs(d-.94)*90.);
         #include <opaque_fragment>`);
     };
-    disk(8.45,6.55,-.37,.62,woodMat); disk(8.13,6.23,-.035,.18,feltMat);
-    oval(8.26,6.36,.14,.37,railMat);
-    oval(8.07,6.17,.451,.016,trimMat);
-    oval(8.48,6.58,.437,.019,trimMat);
-    oval(8.77,6.87,-.11,.21,woodMat);
-    oval(8.96,7.06,-.08,.033,trimMat);
-    oval(8.66,6.76,-.025,.04,edgeMat);
-    oval(7.83,5.93,.058,.028,trimMat);
-    oval(7.72,5.82,.057,.008,edgeMat); oval(7.92,6.02,.055,.027,trimMat); oval(8.38,6.48,-.21,.027,trimMat); oval(7.89,6.0,.061,.009,edgeMat);
-    // Fine stitched seams on the cushion, actual three-dimensional segments.
-    const seamPoints=[]; for(let i=0;i<210;i++){const a=i/210*Math.PI*2;for(const b of [a,a+.013])seamPoints.push(new THREE.Vector3(Math.sin(b)*8.27,.511,Math.cos(b)*6.37-.5));}
-    const seam=keep(new THREE.BufferGeometry().setFromPoints(seamPoints));stitchLines=new THREE.LineSegments(seam,keep(new THREE.LineBasicMaterial({color:'#a98c5c',transparent:true,opacity:.48})));table.add(stitchLines);
     makeInlays();
     makeEquipment();
     hemisphere=new THREE.HemisphereLight('#c4dbe3','#12201d',1.02);scene.add(hemisphere);
@@ -1131,18 +1350,15 @@
   }
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
-  let festiveLights,globe,scenery,worldIndex=-1,worldResources,facade,cabinet,brand,panorama;
+  let festiveLights,globe,scenery,worldIndex=-1,worldResources,facade,brand,panorama;
   // A single dye layer below the logo and wager planes. Units match the
   // physical table, including the half-unit offset of the oval's centre.
   let dye,railInlays;
   function makeInlays(){
     dye=texture(canvas(2048,1536)[0]);
-    const print=mesh(new THREE.PlaneGeometry(16,12),keep(new THREE.MeshBasicMaterial({
+    printMaterial=keep(new THREE.MeshBasicMaterial({
       map:dye,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1
-    })),table);
-    print.rotation.x=-Math.PI/2;
-    print.position.set(0,.056,-.5);
-    print.renderOrder=-1;
+    }));
     // Low-profile metalwork set into the crest of the cushion.
     railInlays=makeRailKit();
   }
@@ -1165,11 +1381,13 @@
     for(const batch of Object.values(kit))batch.count=0;
     const count={casino:32,orbital:24,grove:40,abyss:28,volcanic:36,christmas:32}[world];
     for(let i=0;i<count;i++){
-      const a=2*Math.PI*i/count,s=Math.sin(a),b=Math.cos(a);
-      const angle=Math.atan2(6.36*s,8.26*b),cs=Math.cos(angle),sn=Math.sin(angle);
-      const span=Math.hypot(8.26*b,6.36*s)*Math.PI*2/count;
+      const span=perimeter.total/count,t=i/count;
+
       function set(batch,d,h,r,w,y,z,tint,turn=0,lean=0){
-        pose.position.set(8.26*s+d*cs+r*sn,h,6.36*b-.5+r*cs-d*sn);
+        const u=t+d/perimeter.total,point=perimeter.at(u);
+        const axis=perimeter.at(u+.08/count).sub(perimeter.at(u-.08/count)).normalize();
+        const angle=Math.atan2(-axis.y,axis.x);
+        pose.position.set(point.x-r*axis.y,h,point.y-.5+r*axis.x);
         pose.rotation.set(0,angle+turn,lean,'YXZ');pose.scale.set(w,y,z);pose.updateMatrix();
         batch.setMatrixAt(batch.count,pose.matrix);
         if(tint)batch.setColorAt(batch.count,color.set(tint));
@@ -1535,27 +1753,12 @@
     };
 
     facade=new THREE.Group();scene.add(facade);
-    disk(8.87,6.97,-.49,.51,railMat);
-    disk(8.84,6.94,-.78,.07,trimMat);
-    disk(8.67,6.77,-.95,.27,woodMat);
-    disk(7.95,6.05,-1.1,.055,edgeMat);
-    cabinet=new THREE.Group();table.add(cabinet);
-    disk(6.84,5.06,-1.68,1.12,railMat,cabinet);
-    disk(6.99,5.21,-2.26,.08,trimMat,cabinet);
-    disk(7.19,5.41,-2.41,.24,woodMat,cabinet);
     // Keep the gold stamp fixed to the felt as the camera moves.
     const [stamp]=canvas(1024,256);
     const ink=texture(stamp);
     brand=mesh(new THREE.PlaneGeometry(4.4,1.1),keep(new THREE.MeshBasicMaterial({map:ink,depthWrite:false,transparent:true,opacity:.73})),facade);
     brand.rotation.x=-Math.PI/2;brand.position.set(0,.059,-.19);
 
-    const peg=keep(new THREE.CylinderGeometry(.057,.057,.16,12));
-    const studs=new THREE.InstancedMesh(peg,trimMat,64),dummy=new THREE.Object3D();
-    for(let i=0;i<64;i++){
-      const a=i*Math.PI/32;
-      dummy.position.set(8.83*Math.sin(a),-.51,6.94*Math.cos(a)-.5);dummy.rotation.set(Math.PI/2,0,-a);dummy.updateMatrix();studs.setMatrixAt(i,dummy.matrix);
-    }
-    table.add(studs);
   }
   function releasePanorama(){
     if(!panorama)return;
@@ -1981,12 +2184,6 @@
       scanSurface(floor.material,'wooden_floor_01',index===0?3:5,index===0?{color:'#b8aa95',normal:.2,roughness:.84}:{normal:.24,roughness:.88});
     }
     floor.position.y=natural?0:-5.725;floor.receiveShadow=true;floor.userData.keepFloor=true;
-    // A full pedestal joins the cabinet to the floor, with contact shade.
-    const supports=index===0?[[3.1,-3.29,4.34,woodMat],[3.94,-5.32,.055,trimMat],[4.05,-5.40,.16,woodMat]]:
-      [[5.35,-3.72,2.52,railMat],[5.62,-4.93,.14,trimMat],[6.05,-5.21,.56,woodMat]];
-    for(const [r,y,h,m] of supports){
-      const support=disk(r,r*.78,y,h,m,scenery);support.castShadow=index===0;support.userData.keepFloor=true;
-    }
     const [shade,s]=canvas(256),g=s.createRadialGradient(128,128,52,128,128,128);
     g.addColorStop(0,'#000e');g.addColorStop(.64,'#0009');g.addColorStop(1,'#0000');
     s.fillStyle=g;s.fillRect(0,0,256,256);
@@ -2742,13 +2939,13 @@
   function buildWorld(index){
     festiveLights=null;worldIndex=index;
     scene.environment=environment;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;
-    cabinet.visible=index!==0;
     if(scenery){
       scenery.removeFromParent();
       for(const item of worldResources){resources.delete(item);item.dispose()}
     }
     releasePanorama();
     const old=new Set(resources);
+    buildFrame(index);
     scenery=new THREE.Group();scene.add(scenery);
     const random=rng(1951+index);
     scene.background.set(index===1?'#020611':'#070d11');
@@ -2852,10 +3049,11 @@
     // inside the room even when the editor is very narrow.
     let extent=.01;
     const point=new THREE.Vector3();
-    for(let i=0;i<56;i++){
-      const a=i/56*Math.PI*2;
-      for(const y of [-.84,.56]){
-        point.set(Math.sin(a)*8.94,y,Math.cos(a)*7.08-.5).applyMatrix4(camera.matrixWorldInverse);
+    if(!perimeter)return;
+    for(let i=0;i<128;i++){
+      const p=perimeter.at(i/128);
+      for(const y of [-1.38,.66]){
+        point.set(p.x*1.10,y,p.y*1.12-.5).applyMatrix4(camera.matrixWorldInverse);
         extent=Math.max(extent,Math.abs(point.x)/(-point.z*camera.aspect*.96),Math.abs(point.y)/(-point.z*.91));
       }
     }
@@ -2930,7 +3128,6 @@
       const strength=Math.max(0,Math.min(100,+L.intensity||35))/100;edgeMat.emissiveIntensity=L.lighting==='off'?.15:.18+strength*.8;
       glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=10+strength*18;
       rim.color.set(['aurora','ocean','midnight'].includes(L.room)?cleanColor(L.lightColor,'#a2cbd9'):'#a2cbd9');
-      stitchLines.visible=!!L.stitch;stitchLines.material.color.set(cleanColor(L.stitchColor,'#a98c5c'));
       DEN.forEach((d,i)=>{
         const color=cleanColor(L.chipColors?.[d],DEFAULT_COLORS[i]),appearance=chipAppearance(color);
         if(chipMats[i][0].userData.color===appearance)return;
@@ -2951,9 +3148,10 @@
       shadowDirty=true;
     }
     const nextWorld=Math.max(0,worlds.indexOf(L.world));
-    if(worldIndex!==nextWorld){buildWorld(nextWorld);shadowDirty=true}
+    if(worldIndex!==nextWorld){buildWorld(nextWorld);if(state.preview)previewCamera();shadowDirty=true}
     else if(lookChanged)worldLighting(nextWorld);
     if(lookChanged){
+      stitchLines.visible=!!L.stitch;stitchLines.material.color.set(cleanColor(L.stitchColor,'#a98c5c'));
       finishEquipment(L);
       dressTable(worlds[nextWorld],cleanColor(L.trim,'#ecd28e'),cleanColor(L.lightColor,'#efcd90'));
     }
@@ -3044,7 +3242,7 @@
     return mountPromise;
   }
   function destroy(){
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
