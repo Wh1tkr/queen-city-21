@@ -77,6 +77,14 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
        dBJ:()=>false,hv:x=>x,decC:x=>x});
     return {calls,bust:api.bust,result:(result,t)=>api.finish({hands:[{result,cards:{t}}]})};
   }
+  for (const [action,expected] of [
+    [r=>r.bust(22),'overJoke'],[r=>r.result('push',17),'tieJoke'],
+    [r=>r.result('win',18),'oneJoke'],[r=>r.result('win',20),'winJoke']
+  ]){
+    const r=room(17);
+    action(r);action(r);action(r);
+    assert.ok(r.calls.includes(expected));
+  }
   const table=room(20);
   table.result('win',21);
   table.result('push',20);
@@ -101,14 +109,14 @@ test('switching dealers while the first recording loads cannot replace the new v
  const voice=vm.runInNewContext(code,{P,$:()=>select,save:()=>{},
   fetch:url=>new Promise(resolve=>pending.push(()=>resolve({ok:true,arrayBuffer:()=>url}))),
   window:{OfflineAudioContext:class{decodeAudioData(data,ok){ok(data)}}}});
- assert.equal(voice.active(),'holly');
+ assert.equal(voice.active(),'jessica');
  const old=voice.load(),oldPoints=voice.points();
- select.onchange({target:{value:'michael'}});
+ select.onchange({target:{value:'roger'}});
  const fresh=voice.load();
  assert.notEqual(oldPoints,voice.points());
  pending[1]();
- assert.equal(await fresh,'snd/michael-v1.mp3');
+ assert.equal(await fresh,'snd/roger-v1.mp3');
  pending[0]();
  assert.equal(await old,null);
- assert.equal(voice.audio(),'snd/michael-v1.mp3');
+ assert.equal(voice.audio(),'snd/roger-v1.mp3');
 });

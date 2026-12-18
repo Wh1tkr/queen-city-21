@@ -96,7 +96,7 @@ class SoundTests(unittest.TestCase):
 
     def test_recordings_decode_and_cues_have_headroom(self):
         page = self.open_table()
-        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1", "dealer-v2", "michael-v1"}}
+        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1", "dealer-v2", "jessica-v1", "roger-v1"}}
         self.assertEqual(len(files), 36)
         page.wait_for_function("Object.keys(__bj.BUF).length >= 36")
         decoded = page.evaluate("""() => Object.keys(__bj.BUF).filter(key =>
@@ -115,15 +115,15 @@ class SoundTests(unittest.TestCase):
         page.locator("#hPlay").click()
         page.wait_for_function("window.dealerProbe?.ready()")
         peaks = page.evaluate("dealerProbe.peaks()")
-        self.assertGreaterEqual(len(peaks), 90)
+        self.assertEqual(len(peaks), 95)
         for name, peak in peaks.items():
             self.assertGreater(peak, .01, name)
             self.assertLess(peak, .99, name)
         page.locator("#bMenu").click()
         page.locator('[data-open="m-set"]').click()
         choice = page.locator('#oDealerName')
-        self.assertEqual(choice.input_value(), 'holly')
-        choice.select_option('michael')
+        self.assertEqual(choice.input_value(), 'jessica')
+        choice.select_option('roger')
         page.wait_for_function("dealerProbe.ready() && dealerProbe.talking()")
         second = page.evaluate('dealerProbe.peaks()')
         self.assertEqual(second.keys(), peaks.keys())
@@ -144,4 +144,4 @@ class SoundTests(unittest.TestCase):
 
         page.reload()
         wait_for_game(page)
-        self.assertEqual(page.evaluate('__bj.P.set.dealerName'), 'michael')
+        self.assertEqual(page.evaluate('__bj.P.set.dealerName'), 'roger')
