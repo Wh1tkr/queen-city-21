@@ -1434,3 +1434,7 @@ PR #66 build-and-launch failed at QueenCity21UITests.swift:35: the native test l
 ## 2026-12-18T14:15Z — SETTINGS-001 native test timing (Claude)
 
 On head 41ce490, PR #66 build-and-launch got past the Settings labels but failed at QueenCity21UITests.swift:31: it tapped "Settings" about 2 seconds after opening Menu, before the menu sheet's tile could be found. On 9532abd the same tap found the tile after about 1 second. The UI test now waits up to 10 seconds for the Settings, Done and Home screen buttons before tapping them. Test-only change; no runtime or build-stamp change. Other PR #66 failures (WebKit phone-designs first-hand badge capture, Chromium after-hit takeover on 9532abd) match known intermittent failures on unchanged main and are explained on the PR. Not published.
+
+## 2026-12-18T14:30Z — SETTINGS-001 published (Claude)
+
+Justin chose Publish at 14:22Z. PR #66 merged as c9ee4c2 (main had no newer commits). gh-pages 6184226 overlays index.html, journey.js, journey-ui.js, PROJECT_STATUS.md and docs/WORK_LOG.md from main; checked that every runtime file on main is present on gh-pages. Pages run 50314562076 succeeded; live build 81f919b13815. Public bytes not fetched (cloud proxy blocks github.io). Remaining PR CI on a2ebf24 (WebKit groups, Save reliability, iPhone build-and-launch) was still running at merge. Next: Justin checks Settings, the home world card and the Tables & Worlds name on his iPhone.
