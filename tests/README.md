@@ -12,7 +12,7 @@ QC21_SESSION_BROWSER=chromium python -m unittest discover -s tests -p test_sessi
 
 ## Training room
 
-`tests/test_training.py` covers the Training room on a phone-sized page in Original 2D: workout scoring and resume, unique workout questions, realistic running counts, keyboard focus, the guard for a saved hand, phone touch targets and card size, the bet ramp, Learn and Speed modes, and migration of older saved progress. It uses WebKit by default.
+`tests/test_training.py` has 33 tests in Original 2D. They cover the four tabs, keyboard navigation and return paths, deck estimation and save repair, picture flashcards and answer records, the laptop chart and hidden answers, practice restart confirmation, test count checks, the guided hand, lesson pictures and mastery, coached shoe isolation and settlement, visible-card counts, high-count shoes, the 60-hand test and Ready badge, workout scoring and resume, unique questions, keyboard focus, the guard for a saved hand, phone touch targets and card size, the bet ramp, Learn and Speed modes, and migration of older saved progress. It uses WebKit by default.
 
 ```sh
 python -m unittest discover -s tests -p test_training.py -v
@@ -119,12 +119,12 @@ Journey's model, UI and stylesheet must all be included in content versions, the
 
 ## Parallel CI groups
 
-CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 108 tests; the session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 121 WebKit tests in total. These are the current counts, not fixed limits in the runner.
+CI runs the same browser tests in five independent jobs, with sibling jobs allowed to finish if another fails. The three general WebKit groups cover 122 tests. The session group runs 13 tests in WebKit and the same 13 in Chromium. This covers 135 WebKit tests in total. These counts can change as tests are added.
 
 | Group | Browser | Current tests | Command from the repository root |
 | --- | --- | ---: | --- |
 | Worlds | WebKit | 29 | `python scripts/run_browser_tests.py worlds` |
-| Core and platform | WebKit | 55 | `python scripts/run_browser_tests.py core` |
+| Core and platform | WebKit | 69 | `python scripts/run_browser_tests.py core` |
 | Shared tables | WebKit | 24 | `QC21_SERVICE=http://127.0.0.1:8787 python scripts/run_browser_tests.py shared` |
 | Session safety | WebKit | 13 | `QC21_SESSION_BROWSER=webkit python scripts/run_browser_tests.py session` |
 | Session safety | Chromium | 13 | `QC21_SESSION_BROWSER=chromium python scripts/run_browser_tests.py session` |

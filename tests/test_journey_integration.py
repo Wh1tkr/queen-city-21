@@ -205,8 +205,8 @@ class JourneyFixture:
         else:
             page.locator("#bMenu").click()
             page.locator("#bTrain").click()
-        page.locator('#tTabs [data-tab="lessons"]').click()
-        page.locator(f'#tBody [data-l="{number}"]').click()
+        page.locator('#tTabs [data-tab="learn"]').click()
+        page.locator(f'#tBody .lcard[data-l="{number}"]').click()
         steps = page.evaluate("n => __bj.lessons()[n].steps.map(s => s.q ? String(s.q.a) : null)", number)
         for answer in steps:
             if answer is not None:
