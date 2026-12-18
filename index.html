@@ -256,7 +256,43 @@ html[data-g=wait] #acc{display:none}
 .tctl select{font:16px Inter,sans-serif;background:#2b1b10;color:var(--ink);border:1px solid #ffffff44;border-radius:8px;padding:8px}
 .tctl label{display:flex;gap:8px;align-items:center;font-weight:600}
 .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-/* on a phone all seven tabs show at once, in two rows, instead of running off the side */
+#tTabs button{flex:1;padding-inline:2px}
+#train .mrs{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#train .mrs .btn{white-space:normal}
+#train .subHead{color:var(--gold);font-size:20px;margin:22px 0 12px}
+#sideChart{display:none}
+@media(min-width:1100px){
+ #train.withChart{max-width:1360px}
+ .withChart #tBody{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:start;gap:24px}
+ .withChart #tBody>.ps{width:100%;margin:0;gap:8px}
+ .withChart .psHands.many .cards{--cw:42px}
+ #train.withChart .tgrid{grid-template-columns:minmax(0,1fr)}
+ #train.withChart .tstage{grid-area:auto;--cw:78px}
+ #sideChart{display:block;background:#10231d;border-radius:10px;padding:6px 12px 10px}
+ #sideChart .chart{border-spacing:2px 1px;font:700 12px/15px Inter,sans-serif;margin-bottom:0}
+ #sideChart caption{padding:3px 0 0;font-size:14px;color:var(--gold)}
+ #sideChart th,#sideChart td{padding:0}
+ #sideChart th[aria-current]{background:#fff;color:#14291e;text-decoration:underline}
+ #sideChart th[aria-current][scope=row]::before{content:"▸ "}
+ #sideChart td.up{box-shadow:inset 2px 0 #14291e,inset -2px 0 #14291e;outline:1px solid white}
+ #sideChart th[aria-current]~td{outline:2px solid white}
+ #sideChart td.blank{background:#394740}
+ #sideChart th[aria-current]~td.up{box-shadow:inset 0 0 0 3px #111;outline:2px solid #ffe498}
+}
+#train .fcPic{grid-template-columns:minmax(0,1fr)}
+#train .fcPic .tstage{grid-area:auto}
+#train .deDrill{display:grid;justify-items:center;gap:10px;text-align:center}
+.discardTray{display:block;width:min(100%,230px,32dvh);margin:auto}
+#psForm .trayAsk{flex-wrap:nowrap}
+#psForm .trayAsk .discardTray{width:84px;flex:none;margin:0}
+#train [data-page=practice]{margin-bottom:12px}
+#train .deDrill .fb:empty{display:none}
+@media(max-height:620px){
+ #train .deDrill{gap:6px}
+ #train .deDrill .discardTray{width:min(145px,25dvh)}
+}
+#train .practiceList{display:grid;gap:10px}
+#train .practiceList .wkc{margin:0}
 @media(max-width:600px){html:not(.land) .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}html:not(.land) .tabs button{min-width:0;padding-left:2px;padding-right:2px;font-size:13px;white-space:nowrap}}
 .opts.col{flex-direction:column;align-items:stretch;width:100%;max-width:580px}.opts.col .btn{text-align:left;height:auto;min-height:46px;padding:10px 14px;line-height:1.3;font-weight:600}
 .fb{line-height:1.45;max-width:62ch}.fb .tm{font-weight:500;opacity:.7;margin-left:4px;font-size:13px;white-space:nowrap}.fb .mem{display:block;margin-top:6px;color:#f2d690;font-weight:700}
@@ -1422,8 +1458,12 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 </main>
 <div id="train" hidden>
  <div class="tbar"><button class="icon" id="tBack">Back to the casino</button><h1>Training room</h1>
-  <div class="tabs" id="tTabs"><button class="icon" data-tab="plan">Plan</button><button class="icon" data-tab="lessons">Lessons</button><button class="icon" data-tab="rules">Rules</button><button class="icon" data-tab="flash">Flashcards</button><button class="icon" data-tab="drill">Strategy</button><button class="icon" data-tab="chart">Chart</button><button class="icon" data-tab="count">Counting</button></div></div>
- <div class="troom" id="tBody" tabindex="-1"></div>
+  <div class="tabs" id="tTabs" role="tablist" aria-label="Training room">
+   <button class="icon" role="tab" id="tab-learn" data-tab="learn" aria-controls="tBody" aria-selected="true">Learn</button>
+   <button class="icon" role="tab" id="tab-practice" data-tab="practice" aria-controls="tBody" aria-selected="false" tabindex="-1">Practice</button>
+   <button class="icon" role="tab" id="tab-chart" data-tab="chart" aria-controls="tBody" aria-selected="false" tabindex="-1">Chart</button>
+   <button class="icon" role="tab" id="tab-count" data-tab="count" aria-controls="tBody" aria-selected="false" tabindex="-1">Counting</button></div></div>
+ <div class="troom" id="tBody" role="tabpanel" aria-labelledby="tab-learn" tabindex="-1"></div>
 </div>
 <aside id="chatPanel" aria-label="Table chat" hidden>
  <strong>Table chat <button id="chatClose" aria-label="Close chat">×</button></strong>
@@ -1636,7 +1676,7 @@ const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or 
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
  set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',tableFace:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,dealerVoice:true,dealerName:'jessica',ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
- train:{ps:0,shoes:0,cost:{},done:{},mastered:{},watched:false,testPassed:'',sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
+ train:{ps:0,shoes:0,cost:{},done:{},mastered:{},watched:false,testPassed:'',sd:{n:0,ok:0,streak:0,best:0},de:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=savedGame.profile;
 // Fetch the renderer while the rest of the game initializes on touch devices.
 if(P?.set?.tableView!=='classic'&&matchMedia('(pointer:coarse)').matches&&!navigator.connection?.saveData){
@@ -1661,7 +1701,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 67aaae5c50bc';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 68f70ae790c5';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -5166,7 +5206,7 @@ $('#bSurprise').onclick=()=>{const choices=STUDIO_THEMES.filter(t=>t[0]!=='class
 $('#bClassic').onclick=()=>studioPreset('classic');
 studioInit();
 /* ================= TRAINING ROOM ================= */
-const TR={tab:'plan',view:null,lesson:null,step:0,hideChart:false,fill:null,cvd:{state:'idle',per:1},dk:{state:'idle'},cq:null,qIn:4,cnt:{state:'idle',cards:[],i:0,guess:0,timer:0,per:1}};
+const TR={tab:'learn',page:null,view:null,lesson:null,step:0,hideChart:false,fill:null,cvd:{state:'idle',per:1},dk:{state:'idle'},cq:null,qIn:4,cnt:{state:'idle',cards:[],i:0,guess:0,timer:0,per:1}};
 const AV='<div class="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 62Q8 40 30 40Q52 40 52 62Z" fill="#191919"/><path d="M22 41L30 56L38 41Z" fill="#f4f1ea"/><circle cx="30" cy="24" r="12" fill="#d9a67c"/><circle cx="25.5" cy="24" r="1.4" fill="#2b1a10"/><circle cx="34.5" cy="24" r="1.4" fill="#2b1a10"/><path d="M25.5 29.5Q30 33 34.5 29.5" fill="none" stroke="#7a4a2e" stroke-width="1.4" stroke-linecap="round"/><path d="M18 22Q18 10 30 10Q42 10 42 22Q38 15 30 15Q22 15 18 22Z" fill="#2b1a10"/><path d="M30 44L22 40V48ZM30 44L38 40V48Z" fill="#a3131f"/><circle cx="30" cy="44" r="2" fill="#7a0b14"/></svg></div>';
 const says=t=>`<div class="tdealer">${AV}<div class="bubble">${t}</div></div>`;
 const ACTS=[['hit','Hit'],['stand','Stand'],['double','Double'],['split','Split']];
@@ -5244,10 +5284,10 @@ function lessons(){const h17=TB.h17,b32=TB.bjp>=1.5;return[
  {say:"What would you look for when choosing a table?",q:{ask:'Which rule helps the player?',opts:['Blackjack pays 6 to 5','Dealer stands on soft 17','Eight decks instead of six'],a:'Dealer stands on soft 17',why:`Pick your table first. Play 3 to 2 games only. A dealer who stands on soft 17 is better for you than one who hits it. Fewer decks are better than more. In this building the six-deck high limit game costs about 0.4% and the eight-deck main floor game about 0.65%. Standing on soft 17 is worth about 0.2% to you. A 6 to 5 payout costs you about 1.4%, more than everything else combined.`}},
  {say:"Then the routine. One: play every hand by the chart. Two: skip insurance and the side bets. Three: keep the count, bet small when it is low and big when it is high. Four: bring a bankroll that can ride out a long losing stretch. Five: stop when you are tired, because mistakes erase the edge."},
  {say:"What happens if you keep the count in your head?",q:{ask:'Is counting cards in your head against the law?',opts:['Yes','No, but the casino can ask you to stop playing'],a:'No, but the casino can ask you to stop playing',why:`One more thing. Counting is legal. It is just thinking. But a casino is private property and can ask a counter to stop playing blackjack, so keep it quiet and friendly. Eight decks and a cut card make it harder here too. Using your brain is legal. Devices and partners signalling hole cards are another matter.`}},
- {say:"That's the course. Now go to the Plan tab. It lays out eight steps from here to beating the house, with a drill for each and a bar that fills as you master it. Do the daily workout every day: five minutes of mixed practice is what keeps it all from slipping."}]}]}
+ {say:"That's the course. Now go to the plan at the top of the Learn tab. It lays out eight steps from here to beating the house, with a drill for each and a bar that fills as you master it. Do the daily workout every day: five minutes of mixed practice is what keeps it all from slipping."}]}]}
 function rLessons(){const L=lessons(),B=$('#tBody');
- if(TR.lesson==null){B.innerHTML=says("Pull up a chair. Pick a lesson and I'll walk you through it. Start at the top if you're new. If you already know the chart, skip ahead to counting.")+
-  `<div class="llist"><button class="lcard" id="watchGo"><b>Watch a full hand</b><span>Follow a win and a bust, one step at a time</span>${P.train.watched?'<i>Done</i>':''}</button>${L.map((l,i)=>`<div class="lessonCard"><button class="lcard cov" data-l="${i}"><img src="img/train/lesson${i+1}.webp" alt="" loading="lazy" width="96" height="54"><b>${i+1}. ${l.t}</b><span>${l.s}</span>${P.train.done[i]||P.train.mastered[i]?`<i>${P.train.mastered[i]?'Done · Mastered':'Done'}</i>`:''}</button>${P.train.done[i]&&!P.train.mastered[i]?`<button class="btn" data-check="${i}">Take the 3-question check</button>`:''}</div>`).join('')}</div>`;return}
+ if(TR.lesson==null){B.insertAdjacentHTML('beforeend','<h2 class="subHead" id="tLessons" tabindex="-1">Lessons</h2>'+says("Pull up a chair. Pick a lesson and I'll walk you through it. Start at the top if you're new. If you already know the chart, skip ahead to counting.")+
+  `<div class="llist"><button class="lcard" id="watchGo"><b>Watch a full hand</b><span>Follow a win and a bust, one step at a time</span>${P.train.watched?'<i>Done</i>':''}</button>${L.map((l,i)=>`<div class="lessonCard"><button class="lcard cov" data-l="${i}"><img src="img/train/lesson${i+1}.webp" alt="" loading="lazy" width="96" height="54"><b>${i+1}. ${l.t}</b><span>${l.s}</span>${P.train.done[i]||P.train.mastered[i]?`<i>${P.train.mastered[i]?'Done · Mastered':'Done'}</i>`:''}</button>${P.train.done[i]&&!P.train.mastered[i]?`<button class="btn" data-check="${i}">Take the 3-question check</button>`:''}</div>`).join('')}</div>`);return}
  const l=L[TR.lesson],st=l.steps[TR.step],q=st.q,lastStep=TR.step===l.steps.length-1,stage=st.d||st.p;
  B.innerHTML=`<div class="tgrid${stage?'':' nostage'}">${TR.step===0?`<img class="lhero" src="img/train/lesson${TR.lesson+1}.webp" alt="">`:''}${says(st.say)}${st.pic&&(!q||st.pic==='hilo')?tpic(st.pic):''}${stage?`<div class="tstage">${st.d?'<div class="trow"><small>Dealer</small><div class="cards" id="tD"></div></div>':''}${st.p?'<div class="trow"><small>You</small><div class="cards" id="tP"></div></div>':''}</div>`:''}
   <div class="tctl"><div class="prog">Lesson ${TR.lesson+1}: ${l.t} · step ${TR.step+1} of ${l.steps.length}</div>
@@ -5368,7 +5408,7 @@ function migrateTraining(){
  const date=t.testPassed;
  if(typeof date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)t.testPassed='';
  t.mastered=Object.fromEntries(Object.entries(obj(t.mastered)?t.mastered:{}).filter(([k,v])=>/^[0-5]$/.test(k)&&v===1));
- for(const k of ['sd','cd','cv','dk','dv','tcb','tq','wk','done','cost','rows','fc','cells']){
+ for(const k of ['sd','de','cd','cv','dk','dv','tcb','tq','wk','done','cost','rows','fc','cells']){
   if(!obj(t[k]))t[k]={};
   for(const [field,v] of Object.entries(DEF.train[k]))if(typeof v==='number')t[k][field]=num(t[k][field])}
  for(const k of ['b1','b2'])t.cv[k]=num(t.cv[k]);
@@ -5470,8 +5510,13 @@ const fcProg=G=>{const C=cards().filter(c=>!G||G.includes(c.g));return C.reduce(
 function whenTxt(ts){const m=(ts-Date.now())/6e4;return m<60?`in ${Math.max(1,Math.round(m))} minute${Math.round(m)>1?'s':''}`:m<1440?`in ${Math.round(m/60)} hour${Math.round(m/60)>1?'s':''}`:`in ${Math.round(m/1440)} day${Math.round(m/1440)>1?'s':''}`}
 /* ================= QUESTION ITEMS ================= */
 const anyRank=x=>({r:x===11?'A':x===10?['10','J','Q','K'][rnd(4)]:''+x,s:SUITS[rnd(4)]});
+function flashPicture(id){
+ if(id==='a7h')return{p:['AS','7H'],d:['9D']};
+ if(!id.startsWith('dv'))return;
+ const hand=DEVS().find(d=>d.id===id);
+ if(hand)return{p:hand.h[0].map((v,i)=>v+(i?'H':'S')),d:[(hand.u===11?'A':hand.u)+'D']}}
 function flashItem(c){const opts=shuf([c.a,...shuf(c.w.filter(x=>x!==c.a)).slice(0,3)]);
- return{kind:'fc',id:c.id,say:c.q,col:true,opts:opts.map(o=>[o,o]),a:c.a,auto:false,tag:GN[c.g],
+ return{kind:'fc',id:c.id,...flashPicture(c.id),say:c.q,col:true,opts:opts.map(o=>[o,o]),a:c.a,auto:false,tag:GN[c.g],
   why:ok=>`${ok?'Right.':`The answer is: ${c.a}.`} ${c.why}`,
   rec:ok=>{fcGrade(c,ok);if(!ok&&QZ.title==='Flashcards'&&QZ.items&&!QZ.req.has(c.id)){QZ.req.add(c.id);QZ.items.splice(QZ.i+3,0,()=>flashItem(c))}}}}
 function cellW(k){const c=chartCells()[k],x=1+Math.min(4,(P.train.cost[k]||0)*8);if(!c)return 3;if(c[2]<2&&c[0]>c[1])return(c[2]===0?8:2.5)*x;return c[2]===0?(c[0]>c[1]?8:3):c[2]===1?2.5:c[2]===2?1:.3}
@@ -5502,23 +5547,23 @@ function betItem(){const tc=-2+rnd(9),ramp=betRamp(),u=ramp.units(tc);
  return{kind:'bet',say:`True count ${sgI(tc)}. One betting unit is the table minimum, ${fm(TB.min)}.`,ask:'What do you bet?',
   opts:[1,2,4,8].map(x=>[String(x),fm(x*TB.min)]),a:String(u),auto:1400,rec:tcbRec,
   why:ok=>`${ok?'Right.':'Not quite.'} At ${sgI(tc)} that's ${u===1?'the minimum':u+' units'}. ${ramp.text}`}}
-const DEVS=()=>[{n:'16 vs 10',h:[[10,6],[9,7]],u:10,act:'stand',when:'0 or higher',lo:-3,hi:2},
- {n:'16 vs 9',h:[[10,6],[9,7]],u:9,act:'stand',when:'+5 or higher',lo:3,hi:7},
- {n:'13 vs 2',h:[[10,3],[9,4],[8,5]],u:2,act:'hit',when:'below −1',lo:-4,hi:1},
- {n:'13 vs 3',h:[[10,3],[9,4],[8,5]],u:3,act:'hit',when:'below −2',lo:-5,hi:0},
- {n:'12 vs 5',h:[[10,2],[9,3],[8,4],[7,5]],u:5,act:'hit',when:'below −2',lo:-5,hi:0},
- {n:'12 vs 6',h:[[10,2],[9,3],[8,4],[7,5]],u:6,act:'hit',when:'below −1',lo:-4,hi:1},
- {n:'10 vs Ace',h:[[6,4],[7,3],[8,2]],u:11,act:'double',when:'+4 or higher',lo:2,hi:6},
- {n:'9 vs 7',h:[[5,4],[6,3],[7,2]],u:7,act:'double',when:'+3 or higher',lo:1,hi:5},
- {n:'Tens vs 5',h:[[10,10]],u:5,act:'split',when:'+5 or higher',lo:3,hi:7,pair:true},
- {n:'Tens vs 6',h:[[10,10]],u:6,act:'split',when:'+4 or higher',lo:2,hi:6,pair:true},
- {n:'15 vs 10',h:[[10,5],[9,6],[8,7]],u:10,act:'stand',when:'+4 or higher',lo:2,hi:6},
- {n:'12 vs 3',h:[[10,2],[9,3],[8,4],[7,5]],u:3,act:'stand',when:'+2 or higher',lo:0,hi:4},
- {n:'12 vs 2',h:[[10,2],[9,3],[8,4],[7,5]],u:2,act:'stand',when:'+3 or higher',lo:1,hi:5},
- {n:'12 vs 4',h:[[10,2],[9,3],[8,4],[7,5]],u:4,act:'hit',when:'below 0',lo:-3,hi:2},
- {n:'10 vs 10',h:[[6,4],[7,3],[8,2]],u:10,act:'double',when:'+4 or higher',lo:2,hi:6},
- {n:'9 vs 2',h:[[5,4],[6,3],[7,2]],u:2,act:'double',when:'+1 or higher',lo:-1,hi:3},
- ...(TB.h17?[]:[{n:'11 vs Ace',h:[[6,5],[7,4],[8,3],[9,2]],u:11,act:'double',when:'+1 or higher',lo:-1,hi:3}])];
+const DEVS=()=>[{id:'dv16',n:'16 vs 10',h:[[10,6],[9,7]],u:10,act:'stand',when:'0 or higher',lo:-3,hi:2},
+ {id:'dv169',n:'16 vs 9',h:[[10,6],[9,7]],u:9,act:'stand',when:'+5 or higher',lo:3,hi:7},
+ {id:'dv132',n:'13 vs 2',h:[[10,3],[9,4],[8,5]],u:2,act:'hit',when:'below −1',lo:-4,hi:1},
+ {id:'dv133',n:'13 vs 3',h:[[10,3],[9,4],[8,5]],u:3,act:'hit',when:'below −2',lo:-5,hi:0},
+ {id:'dv125',n:'12 vs 5',h:[[10,2],[9,3],[8,4],[7,5]],u:5,act:'hit',when:'below −2',lo:-5,hi:0},
+ {id:'dv126',n:'12 vs 6',h:[[10,2],[9,3],[8,4],[7,5]],u:6,act:'hit',when:'below −1',lo:-4,hi:1},
+ {id:'dv10a',n:'10 vs Ace',h:[[6,4],[7,3],[8,2]],u:11,act:'double',when:'+4 or higher',lo:2,hi:6},
+ {id:'dv97',n:'9 vs 7',h:[[5,4],[6,3],[7,2]],u:7,act:'double',when:'+3 or higher',lo:1,hi:5},
+ {id:'dvt5',n:'Tens vs 5',h:[[10,10]],u:5,act:'split',when:'+5 or higher',lo:3,hi:7,pair:true},
+ {id:'dvt6',n:'Tens vs 6',h:[[10,10]],u:6,act:'split',when:'+4 or higher',lo:2,hi:6,pair:true},
+ {id:'dv15',n:'15 vs 10',h:[[10,5],[9,6],[8,7]],u:10,act:'stand',when:'+4 or higher',lo:2,hi:6},
+ {id:'dv123',n:'12 vs 3',h:[[10,2],[9,3],[8,4],[7,5]],u:3,act:'stand',when:'+2 or higher',lo:0,hi:4},
+ {id:'dv122',n:'12 vs 2',h:[[10,2],[9,3],[8,4],[7,5]],u:2,act:'stand',when:'+3 or higher',lo:1,hi:5},
+ {id:'dv124',n:'12 vs 4',h:[[10,2],[9,3],[8,4],[7,5]],u:4,act:'hit',when:'below 0',lo:-3,hi:2},
+ {id:'dv1010',n:'10 vs 10',h:[[6,4],[7,3],[8,2]],u:10,act:'double',when:'+4 or higher',lo:2,hi:6},
+ {id:'dv92',n:'9 vs 2',h:[[5,4],[6,3],[7,2]],u:2,act:'double',when:'+1 or higher',lo:-1,hi:3},
+ ...(TB.h17?[]:[{id:'dv11a',n:'11 vs Ace',h:[[6,5],[7,4],[8,3],[9,2]],u:11,act:'double',when:'+1 or higher',lo:-1,hi:3}])];
 function devItem(){const L=DEVS(),d=L[rnd(L.length)],cs=d.h[rnd(d.h.length)].map(anyRank),tc=d.lo+rnd(d.hi-d.lo+1),o={dbl:true,split:!!d.pair,das:TB.das,h17:TB.h17},a=bestPlay(cs,d.u,{...o,tc}),basic=bestPlay(cs,d.u,o);
  return{kind:'dev',say:`True count ${sgI(tc)}. What is your play?`,d:[anyRank(d.u),'??'],p:cs,plabel:'You: '+totTxt(cs,true),opts:ACTS.map(([k,l])=>[k,l,k==='split'&&!d.pair]),a,auto:1300,rec:dvRec,
   why:ok=>`${ok?'Right.':'Not this time.'} ${d.n}: ${NAMES[basic].toLowerCase()} by the book, ${d.act} when the true count is ${d.when}. At ${sgI(tc)}: ${NAMES[a].toLowerCase()}.`}}
@@ -5536,8 +5581,8 @@ function rQuiz(){const B=$('#tBody');if(QZ.i>=qCount())return rQuizEnd();
  const table=[ruleKey(),TB.decks,TB.min,TB.edge].join('/');
  if(QZ.table!==table&&!QZ.ans)QZ.q=null;QZ.table=table;
  const q=QZ.q||(QZ.q=QZ.items?QZ.items[QZ.i]():QZ.gen(QZ.i));if(!QZ.ans)QZ.t0=performance.now();
- const stage=q.d||q.p||q.html,A=QZ.ans;
- B.innerHTML=`<div class="tgrid${stage?'':' nostage'}">${says(q.say)}${stage?`<div class="tstage">${q.d?'<div class="trow"><small>Dealer</small><div class="cards" id="tD"></div></div>':''}${q.p?`<div class="trow"><small>${q.plabel||'You'}</small><div class="cards" id="tP"></div></div>`:''}${q.html||''}</div>`:''}
+ const stage=q.d||q.p||q.html,A=QZ.ans,picture=q.kind==='fc'&&stage;
+ B.innerHTML=`<div class="tgrid${picture?' fcPic':stage?'':' nostage'}">${picture?'':says(q.say)}${stage?`<div class="tstage">${q.d?'<div class="trow"><small>Dealer</small><div class="cards" id="tD"></div></div>':''}${q.p?`<div class="trow"><small>${q.plabel||'You'}</small><div class="cards" id="tP"></div></div>`:''}${q.html||''}</div>`:''}${picture?says(q.say):''}
   <div class="tctl">${QZ.paced?paceSwitch():''}<div class="prog">${quizProgress(q)}</div>
   ${q.ask?`<p class="ask">${q.ask}</p>`:''}
   <div class="row opts${q.col?' col':''}">${q.opts.map(([k,l,dis])=>`<button class="btn" data-qo="${k}"${A||dis?' disabled':''}>${l}</button>`).join('')}</div>
@@ -5549,7 +5594,7 @@ function quizFeedback(){const q=QZ.q,k=QZ.ans,f=$('#tBody .fb'),ms=QZ.times.at(-
  $('#tBody .prog').textContent=quizProgress(q);$('#qNext').disabled=false;
  f.className='fb '+(k===q.a?'ok':'no');f.innerHTML=QZ.fb+(speedQuiz()&&ms<60000?` <span class="tm">${(ms/1000).toFixed(1)}s</span>`:'')}
 function qAnswer(k){if(QZ.ans||!QZ.q)return;const q=QZ.q,ok=k===q.a,ms=performance.now()-QZ.t0;QZ.ans=k;if(ok)QZ.ok++;QZ.times.push(ms);if(q.rec)q.rec(ok,ms);
- QZ.fb=q.why(ok,k);snd(ok?'good':'bad');save();quizFeedback();$('#qNext').focus({preventScroll:true});
+ QZ.fb=q.why(ok,k);snd(ok?'good':'bad');save();quizFeedback();if(!QZ.items)sideChart();$('#qNext').focus({preventScroll:true});
  if(ok&&q.auto&&speedQuiz()){const i=QZ.i;clearTimeout(QZ.tm);QZ.tm=setTimeout(()=>{if(TR.view==='quiz'&&QZ.i===i&&QZ.ans&&!$('#train').hidden)qNext()},T(q.auto))}}
 function qNext(){if(!QZ.ans)return;clearTimeout(QZ.tm);QZ.i++;QZ.q=null;QZ.ans=null;QZ.fb='';renderTrain()}
 function rQuizEnd(){const n=qCount(),avg=QZ.times.length?QZ.times.reduce((a,b)=>a+b,0)/QZ.times.length/1000:0;if(QZ.endTxt==null)QZ.endTxt=QZ.end?QZ.end():'';
@@ -5590,7 +5635,7 @@ function lessonItems(i,previous=[]){
   ['What should you expect even with a small edge?','Large swings','No losing sessions','Steady profit']];
  return pick(pool.map(([key,a,...rest])=>({key,say:key,a,opts:shuf([a,...rest]).map(v=>[v,v]),col:true,why:ok=>ok?'Right.':`The answer is ${a}.`})))}
 function lessonCheck(i){
- TR.lesson=null;const sets=TR.checkSets??={},items=lessonItems(i,sets[i]);sets[i]=items.map(q=>q.key);
+ TR.page='lessons';TR.lesson=null;const sets=TR.checkSets??={},items=lessonItems(i,sets[i]);sets[i]=items.map(q=>q.key);
  startQuiz({title:`Lesson ${i+1} check`,paced:true,restart:()=>lessonCheck(i),
   items:items.map((q,j)=>()=>({...q,auto:1500,rec:()=>{if(j===2&&QZ.ok===3)P.train.mastered[i]=1}})),
   end:()=>P.train.mastered[i]?'Lesson mastered.':'Lesson done. Get all three right in one try to master it.'})}
@@ -5602,6 +5647,7 @@ function startStrat(mode){if(mode==='weak'&&!weakKeys().length){toast('No weak s
 function startCountDrill(k){
  if(k==='tcb')return startQuiz({title:'True count and bet',items:Array.from({length:10},(_,i)=>i%3===2?betItem:tcItem),restart:()=>startCountDrill('tcb'),extra:()=>`streak ${P.train.tcb.streak}`});
  if(k==='dv')return startQuiz({title:'Count plays',items:Array.from({length:10},(_,i)=>i===3||i===7?insItem:devItem),restart:()=>startCountDrill('dv'),extra:()=>`streak ${P.train.dv.streak}`});
+ if(k==='de')return deNext();
  TR.view=k;if(k==='rc')TR.cnt.state='idle';else TR[k].state='idle';renderTrain()}
 const workoutOrder=['fc','fc','fc','strat','strat','strat','strat','cv','cv','fc','fc','fc','strat','strat','strat','strat','tc','tc','bet','dev'];
 function startWorkout(){
@@ -5633,18 +5679,29 @@ function planSteps(){const T0=P.train,m=masteredN(),les=[0,1,2].filter(i=>T0.don
  {t:'Convert to a true count and bet',d:'10 true count and bet questions right in a row.',p:Math.min(1,T0.tcb.best/10),s:`Best streak ${T0.tcb.best}`,b:'Drill'},
  {t:'Learn the count plays',d:'The few hands you play differently when the count is high.',p:(fcProg(['dev'])+Math.min(1,T0.dv.best/10))/2,s:`Best streak ${T0.dv.best} · ${fcLearned(['dev'])} of ${fcN(['dev'])} cards learned`,b:'Drill'},
  {t:'Prove it at the table',d:'Turn on the dealer count check and get 5 checks right in a row.',p:Math.min(1,T0.tq.best/5),s:T0.tq.n?`${T0.tq.ok} of ${T0.tq.n} checks right · best streak ${T0.tq.best}`:(P.set.quiz?'On. Play some hands':'Not started'),b:P.set.quiz?'Go to the table':'Turn it on'}]}
-function rPlan(){const W=P.train.wk,due=fcQueue(null,99).filter(c=>fcRecord(c)).length,st=planSteps(),today=new Date().toLocaleDateString('en-CA');
- const firstLesson=![0,1,2,3,4,5].some(i=>P.train.done[i]),ready=st[0].p===1,resume=wkOpen()?QZ:TR.wkSaved;
- const workout=`<div class="wkc"><div><b>Daily workout</b><span>${workoutOrder.length} mixed questions · About 5 minutes</span><span>${W.last===today?'Done today. ':''}${W.days?`${W.days}-day streak`:'Start a streak today'}${due?` · ${due} flashcard${due>1?'s':''} due`:''}</span></div>${resume?`<button class="btn pri" id="wkGo">Resume · ${resume.i+1} of ${resume.items.length}</button><button class="btn" id="wkNew">Restart</button>`:`<button class="btn ${ready?'pri':''}" id="wkGo">${W.last===today?'Do it again':'Start workout'}</button>`}</div>`;
+function workoutCard(ready){const W=P.train.wk,due=fcQueue(null,99).filter(c=>fcRecord(c)).length,today=new Date().toLocaleDateString('en-CA');
+ const resume=wkOpen()?QZ:TR.wkSaved;
+ return `<div class="wkc"><div><b>Daily workout</b><span>${workoutOrder.length} mixed questions · About 5 minutes</span><span>${W.last===today?'Done today. ':''}${W.days?`${W.days}-day streak`:'Start a streak today'}${due?` · ${due} flashcard${due>1?'s':''} due`:''}</span></div>${resume?`<button class="btn pri" id="wkGo">Resume · ${resume.i+1} of ${resume.items.length}</button><button class="btn" id="wkNew">Restart</button>`:`<button class="btn ${ready?'pri':''}" id="wkGo">${W.last===today?'Do it again':'Start workout'}</button>`}</div>`}
+function rPlan(){const st=planSteps(),ready=st[0].p===1,workout=workoutCard(ready),firstLesson=![0,1,2,3,4,5].some(i=>P.train.done[i]);
  $('#tBody').innerHTML=(firstLesson?'<button class="btn pri startLesson" data-l="0">Start Lesson 1<small>Learn how a hand works</small></button>':says('Choose a skill below or start the daily workout to practice strategy, counting and bet sizing.'))+
  `${psLinks()}${ready?workout:''}
  ${SESS.dec?`<div class="wkc"><div><b>Session strategy</b><span>${sessionStrategySummary()}</span></div>${SESS.ok<SESS.dec?'<button class="btn" data-sm="'+(weakKeys().length?'weak':'all')+'">Drill missed decisions</button>':''}</div>`:''}
  <ol class="ladder">${st.map((s,i)=>`<li class="${s.p>=1?'done':''}"><div class="lt"><b>${i+1}. ${s.t}</b><span>${s.d}</span><div class="meter"><i style="width:${Math.round(Math.min(1,s.p)*100)}%"></i></div><small>${s.p>=1?'Mastered · ':''}${s.s}</small></div><div class="planActions"><button class="btn" data-go="${i}">${s.b}</button>${i===6?'<button class="btn" data-fg="dev">Flashcards</button>':''}</div></li>`).join('')}</ol>${ready?'':workout}`}
-function planGo(i){if(i===0){TR.tab='lessons';TR.view=null;return renderTrain()}if(i===1)return startFlash(['pairs','hard','soft']);if(i===2)return startStrat('all');
+function rPractice(){
+ if(TR.page==='drill'||TR.page==='flash'){
+  (TR.page==='drill'?rStrat:rFlash)();
+  $('#tBody').insertAdjacentHTML('afterbegin','<button class="btn" data-page="practice">Back</button>');return}
+ const ready=P.train.testPassed;
+ $('#tBody').innerHTML=`<div class="practiceList">${workoutCard(true)}
+ <button class="lcard" data-page="drill"><b>Strategy drill</b><span>${masteredN()} of ${NCELLS} squares mastered</span></button>
+ <button class="lcard" data-page="flash"><b>Flashcards</b><span>${fcLearned(null)} of ${fcN(null)} cards learned</span></button>
+ <button class="lcard" data-shoe="coach"><b>Coached practice shoe</b><span>${psCurrent(false)?'Resume practice':'Get advice after each play.'}</span></button>
+ <button class="lcard" data-shoe="exam"><b>Full shoe test</b><span>${psCurrent(true)?'Resume test':'Play 60 hands without hints.'}</span>${ready?`<strong class="ready">Ready · ${ready}</strong>`:''}</button></div>`}
+function planGo(i){if(i===0)return trainTab('lessons');if(i===1)return startFlash(['pairs','hard','soft']);if(i===2)return startStrat('all');
  if(i===3)return startCountDrill('cvd');if(i===4)return startCountDrill('dk');if(i===5)return startCountDrill('tcb');if(i===6)return startCountDrill('dv');
  if(!P.set.quiz){P.set.quiz=true;save();toast('Every few hands I will ask for the running count. The count display stays hidden.')}$('#tBack').click()}
-function rRules(){$('#tBody').innerHTML=says("Every rule on one page, phrased to stick. Read a section out loud, cover it, and say it back. Then tap Quiz me to lock it in. These are the rules for this table; they change if you switch tables.")+
- `<div class="mrs">${memRules().map(s=>`<section><h3>${s.h}</h3>${s.items.map(i=>`<div class="mr"><b>${i.say}</b>${i.why?`<span>${i.why}</span>`:''}</div>`).join('')}<button class="btn" data-fg="${s.g}">Quiz me on ${s.h.toLowerCase()}</button></section>`).join('')}</div>`}
+function rRules(){$('#tBody').insertAdjacentHTML('beforeend','<h2 class="subHead" id="tRules" tabindex="-1">Rules</h2>'+says("Every rule on one page, phrased to stick. Read a section out loud, cover it, and say it back. Then tap Quiz me to lock it in. These are the rules for this table; they change if you switch tables.")+
+ `<div class="mrs">${memRules().map(s=>`<section><h3>${s.h}</h3>${s.items.map(i=>`<div class="mr"><b>${i.say}</b>${i.why?`<span>${i.why}</span>`:''}</div>`).join('')}<button class="btn" data-fg="${s.g}">Quiz me on ${s.h.toLowerCase()}</button></section>`).join('')}</div>`)}
 function rFlash(){const C=cards(),now=Date.now(),reviews=C.map(fcRecord).filter(Boolean),due=reviews.filter(r=>r[1]<=now).length,fresh=C.length-reviews.length,l=fcLearned(null),nxt=reviews.map(r=>r[1]).filter(ts=>ts>now).sort((a,b)=>a-b)[0];
  $('#tBody').innerHTML=says('Flashcards for every rule that matters. They come back on a schedule: a card you miss comes back in the same session, and a card you know comes back in 10 minutes, then a day, 3 days, a week and 3 weeks. That spacing is what moves a rule into long-term memory. A card counts as learned once you have it right three times in a row.')+
  `<div class="wkc"><div><b>${l} of ${C.length} cards learned</b><div class="meter"><i style="width:${Math.round(l/C.length*100)}%"></i></div><span>${due?`${due} due now`:'Nothing due right now'}${fresh?` · ${fresh} new`:''}${!due&&nxt?` · next review ${whenTxt(nxt)}`:''}</span></div><button class="btn pri" data-fg="">${due||fresh?'Start review':'Practice anyway'}</button></div>
@@ -5652,15 +5709,33 @@ function rFlash(){const C=cards(),now=Date.now(),reviews=C.map(fcRecord).filter(
 function rStrat(){const D=P.train.sd,m=masteredN(),w=weakKeys().length;
  $('#tBody').innerHTML=says("I'll deal hands from every corner of the chart and keep coming back to the ones you miss. A square counts as mastered once you get it right twice in a row. Choose Learn to review each answer or Speed to move on after a correct play.")+
  `<div class="wkc"><div><b>${m} of ${NCELLS} squares mastered</b><div class="meter"><i style="width:${Math.round(m/NCELLS*100)}%"></i></div><span>${D.n?`${D.ok} of ${D.n} right (${Math.round(D.ok/D.n*100)}%) · best streak ${D.best}`:'No hands yet'}</span></div></div>
- ${psLinks()}<div class="llist">${[['all','All hands','Every kind of hand, weighted toward your misses'],['H','Hard totals','No Ace counted as 11, no pair'],['S','Soft totals','An Ace counted as 11'],['P','Pairs','Split or not'],['weak','My weak squares',w?`${w} square${w>1?'s':''} you've missed`:'Nothing missed yet']].map(([k,t,s])=>`<button class="lcard" data-sm="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`}
-function rChart(){const hide=!!TR.hideChart,M=chartCells(),head=`<tr><th></th>${UPS.map(u=>`<th>${u===11?'A':u}</th>`).join('')}</tr>`;
- const row=r=>`<tr><th>${rowShort(r)}</th>${UPS.map(u=>{const k=chartCode(r,u),c=M[r+'-'+u],m=c?(c[2]>=2?' m':c[0]>c[1]&&c[2]===0?' x':''):'';/* hidden squares hold no answer at all (so VoiceOver can't read it early), only a labeled button that reveals it */
-  return hide?`<td class="k${k}${m} hid"><button type="button" class="rev" data-k="${k}" aria-label="${rowShort(r)} against ${u===11?'Ace':u}: reveal the play"></button></td>`:`<td class="k${k}${m}">${k}</td>`}).join('')}</tr>`;
+ <div class="llist">${[['all','All hands','Every kind of hand, weighted toward your misses'],['H','Hard totals','No Ace counted as 11, no pair'],['S','Soft totals','An Ace counted as 11'],['P','Pairs','Split or not'],['weak','My weak squares',w?`${w} square${w>1?'s':''} you've missed`:'Nothing missed yet']].map(([k,t,s])=>`<button class="lcard" data-sm="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`}
+function chartTables(hide,side=null){
+ const M=chartCells(),current=on=>on?' aria-current="true"':'',
+  head=`<tr><th></th>${UPS.map(u=>`<th scope="col"${current(u===side?.up)}>${u===11?'A':u}</th>`).join('')}</tr>`;
+ const row=r=>`<tr${side?` data-row="${r}"`:''}><th scope="row"${current(r===side?.row)}>${rowShort(r)}</th>${UPS.map(u=>{
+  const col=u===side?.up?' up':'';
+  if(r===side?.row&&!side.show)return `<td class="blank${col}"></td>`;
+  const k=chartCode(r,u),c=!side&&M[r+'-'+u],m=c?(c[2]>=2?' m':c[0]>c[1]&&c[2]===0?' x':''):'';
+  return hide?`<td class="k${k}${m} hid"><button type="button" class="rev" data-k="${k}" aria-label="${rowShort(r)} against ${u===11?'Ace':u}: reveal the play"></button></td>`:`<td class="k${k}${m}${col}">${k}</td>`}).join('')}</tr>`;
  const tbl=(cap,k)=>`<div class="chartwrap${hide?' quiz':''}"><table class="chart"><caption>${cap}</caption>${head}${ROWS.filter(r=>r[0]===k).map(row).join('')}</table></div>`;
+ return tbl('Hard totals','H')+tbl('Soft totals','S')+tbl('Pairs','P')}
+function sideChart(){
+ const s=TR.ps,q=QZ.q,drill=TR.view==='quiz'&&!QZ.items&&q?.kind==='strat',coach=TR.view==='shoe'&&!s.test;
+ $('#train').classList.toggle('withChart',coach||drill);
+ if(!coach&&!drill)return;
+ const playing=coach&&(s.state==='play'||s.state==='coach'),cs=drill?q.p:playing?s.h[s.i].cards:null,
+  // With four hands in play a pair is played as its total, as the coaching says.
+  pair=cs&&rowOf(cs)?.[0]==='P'&&coach&&!psOptions(s).split,
+  row=!cs||hv(cs).t>20?null:pair?'H'+Math.min(17,Math.max(8,hv(cs).t)):rowOf(cs),up=row?cv(drill?q.d[0]:s.d[0]):null,show=drill?!!QZ.ans:s.state==='coach';
+ const html=chartTables(false,{row,up,show});
+ if($('#sideChart'))$('#sideChart').innerHTML=html;
+ else $('#tBody').insertAdjacentHTML('beforeend',`<section id="sideChart" aria-label="Strategy chart">${html}</section>`)}
+function rChart(){const hide=!!TR.hideChart;
  $('#tBody').innerHTML=says(`The book for the ${TB.name.split(' · ')[0].toLowerCase()} game: ${TB.decks} decks, dealer ${TB.h17?'hits':'stands on'} soft 17, double after split ${TB.das?'allowed':'not allowed'}, no surrender. Your hand is down the side, my upcard across the top. ${hide?'Say each play to yourself, then tap the square to check.':'A green dot marks a square you have mastered. A red dot marks one you missed last time.'}`)+
  `<div class="row" style="margin:12px 0"><button class="btn" id="hideC">${hide?'Show the answers':'Hide the answers'}</button><button class="btn pri" id="fillGo">Fill in a row from memory</button><button class="btn" data-sm="weak">Drill my weak squares</button></div>
  <div class="legend"><span><i class="kH"></i>H hit</span><span><i class="kS"></i>S stand</span><span><i class="kD"></i>D double, or hit if you can't</span><span><i class="kD"></i>Ds double, or stand if you can't</span><span><i class="kP"></i>P split</span><span><i class="dm"></i>mastered</span><span><i class="dx"></i>missed last time</span></div>`+
- tbl('Hard totals','H')+tbl('Soft totals','S')+tbl('Pairs','P')}
+ chartTables(hide)}
 const FILLOPTS={H:['H','S','D'],S:['H','S','D','Ds'],P:['P','H','S','D']};
 function pickFillRow(){const sc=r=>(P.train.rows[r]||0)*12+UPS.reduce((a,u)=>{const c=chartCells()[r+'-'+u];return a+(c?Math.min(c[2],3):0)},0)+Math.random()*6;return ROWS.slice().sort((a,b)=>sc(a)-sc(b))[0]}
 function fillLabel(i,v,correct){const names={H:'hit',S:'stand',D:'double or hit',Ds:'double or stand',P:'split'};
@@ -5682,8 +5757,51 @@ function rCounting(){const T0=P.train,cvb=T0.cv.b1,cv2=T0.cv.b2,dkb=T0.dk.best,r
  `<div class="llist">${[['cvd','Speed round',`20 flips against the clock. ${cvb?`Best ${cvb.toFixed(1)}s`:'Goal: under 15 seconds'}${cv2?` · two-card best ${cv2.toFixed(1)}s`:''}`],
   ['dk','Deck countdown',`Count 51 cards, then say whether the hidden one is low, neutral or high. ${dkb?`Best ${Math.round(dkb)}s`:'Goal: under 60 seconds'}`],
   ['rc','Running count',`Cards flip on their own at casino pace. ${rc.n?`${rc.ok} of ${rc.n} right`:'Hold the count, then report it'}`],
+  ['de','Decks left by eye',`Read the discard tray to the nearest half deck. Best streak ${T0.de.best}`],
   ['tcb','True count and bet',`Turn the count into a true count and a bet. Best streak ${T0.tcb.best}`],
   ['dv','Count plays',`The hands you play differently when the count is high. Best streak ${T0.dv.best}`]].map(([k,t,s])=>`<button class="lcard" data-cd="${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`}
+/* The front edge of the top card and the marks share the same scale. */
+function discardTray(seen,decks){
+ const h=166*seen/(52*decks),y=191-h,m=Math.floor(seen/26),desc=seen%26?`between half-deck marks ${m} and ${m+1}`:`at half-deck mark ${m}`;
+ return `<svg class="discardTray" viewBox="0 0 210 212" role="img" aria-label="Discard tray. The stack is ${desc}, counting from the bottom.">
+ <defs>
+  <linearGradient id="trayGlass"><stop stop-color="#d9fbff" stop-opacity=".4"/><stop offset=".18" stop-color="#80b7c8" stop-opacity=".1"/><stop offset=".86" stop-color="#a5e0ed" stop-opacity=".08"/><stop offset="1" stop-color="#eefcff" stop-opacity=".46"/></linearGradient>
+  <pattern id="trayEdges" patternUnits="userSpaceOnUse" width="4" height="2.6"><rect width="4" height="2.6" fill="#fff6da"/><path d="M0 2H4" stroke="#968672" stroke-width=".8"/></pattern>
+  <pattern id="trayBack" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#792e33"/><path d="M0 3L3 0L6 3L3 6Z" fill="none" stroke="#ffc9a6" stroke-width=".6"/></pattern>
+ </defs>
+ <ellipse cx="106" cy="198" rx="91" ry="10" fill="#0005"/>
+ <g stroke="#ddfaff" stroke-linejoin="round">
+  <path d="M22 196V24L51 7H185V180L155 196Z" fill="#86c3da" fill-opacity=".13"/>
+  <path d="M22 196L51 179H185L155 196V202H22Z" fill="#254652"/>
+  <path d="M28 ${y}h121v${h}H28Z" fill="url(#trayEdges)" stroke="#c9bfa4"/>
+  <path d="M149 ${y}l28 -16v${h}l-28 16Z" fill="url(#trayEdges)" stroke="#c9bfa4"/>
+  <path d="M149 ${y}l28 -16v${h}l-28 16Z" fill="#241d1d55" stroke="none"/>
+  <path d="M28 ${y}l28 -16h121l-28 16Z" stroke="#fff6da" stroke-width="3" fill="url(#trayBack)"/>
+  <path d="M22 196V24L51 7V179Z M155 196V24L185 7V180Z M22 24H48V137Q48 157 68 157H108Q128 157 128 137V24H155V196H22Z" fill="url(#trayGlass)" stroke-opacity=".72"/>
+  <path d="M26 28V186M151 28V186M181 15V175" stroke-opacity=".5" stroke-width="2"/>
+ </g>
+ ${Array.from({length:decks*2},(_,i)=>`<path d="M156 ${191-166*(i+1)/(decks*2)}h-${i%2?26:15}" stroke="#17222b" stroke-width="3"/><path d="M156 ${191-166*(i+1)/(decks*2)}h-${i%2?26:15}" stroke="#fff" stroke-width="1.4"/>`).join('')}
+ </svg>`}
+function deNext(){
+ TR.view='de';TR.de={seen:26+rnd(52*(TB.decks-1)+1),guess:TB.decks/2};renderTrain()}
+function rDe(){
+ const d=TR.de;
+ $('#tBody').innerHTML=`<div class="deDrill">${says(`This shoe started with ${TB.decks} ${TB.decks===1?'deck':'decks'}. How many decks are left?`)}
+ ${discardTray(d.seen,TB.decks)}${paceSwitch()}
+ <div class="step"><button class="btn" data-de="-0.5" aria-label="Half a deck less">−</button><b id="deGuess" aria-live="polite">${d.guess}</b><button class="btn" data-de="0.5" aria-label="Half a deck more">+</button></div>
+ <p class="fb" aria-live="polite"></p><div class="row"><button class="btn" id="vBack">Back</button><button class="btn pri" id="deCheck">Check</button></div></div>`;
+ if(d.feedback)deFeedback()}
+function deFeedback(){
+ const d=TR.de,f=$('#tBody .fb'),b=$('#deCheck');
+ f.className='fb '+(d.ok?'ok':'no');f.textContent=d.feedback;
+ $$('#tBody [data-de]').forEach(x=>x.disabled=true);b.id='deNext';b.textContent='Next'}
+function deCheck(){
+ const d=TR.de,D=P.train.de,left=52*TB.decks-d.seen;
+ if(d.feedback)return;
+ d.ok=Math.abs(d.guess*52-left)<=26;D.n++;
+ if(d.ok){D.ok++;D.streak++;D.best=Math.max(D.best,D.streak)}else D.streak=0;
+ d.feedback=`${d.ok?'Right.':'Not quite.'} ${(left/52).toFixed(1)} decks left. ${d.seen} cards discarded. Count whole decks at the long marks and half decks in between.`;
+ save();snd(d.ok?'good':'bad');deFeedback();$('#deNext').focus();trainAdvance(d.ok,$('#deNext'))}
 /* speed round */
 function rCvd(){const c=TR.cvd,B=$('#tBody'),best=P.train.cv['b'+c.per];
  if(c.state==='idle')B.innerHTML=`<div class="tgrid nostage">${says("Speed round: 20 flips. Tap each card's count value as fast as you can: 2 through 6 is +1, 7 through 9 is 0, 10 through Ace is −1. With two cards a flip, tap their total, so a King and a 5 is 0. Seeing pairs that cancel is how fast counters keep up.")}<div class="tctl"><label>Cards per flip <select id="cvPer"><option value="1"${c.per===1?' selected':''}>1</option><option value="2"${c.per===2?' selected':''}>2</option></select></label><div class="prog">${best?`Best clean round: ${best.toFixed(1)} seconds`:'No clean round yet'} · goal: under 15 seconds</div><div class="row"><button class="btn" id="vBack">Back</button><button class="btn pri" id="cvGo">Start</button></div></div></div>`;
@@ -5785,9 +5903,11 @@ function psResults(s){
  ${says([!strategy?'Review your missed plays in the Strategy drill.':'',!count?'Try Running count and True count and bet on the Counting tab.':'',s.sized<s.bets?'Practice bet sizes with True count and bet.':'',pass?'Keep your skills sharp with the daily workout.':''].filter(Boolean).join(' '))}
  <div class="row"><button class="btn" id="vBack">Back</button><button class="btn pri" data-newshoe="exam">Try again</button></div>
  <b>Missed plays (${s.miss.length})</b>${s.miss.map(m=>`<div class="psMiss">Hand ${m.n} · ${m.hand} against ${upN(m.u)}<br>You chose ${m.k}. Correct play: ${m.basic}${m.basic!==m.count?' or '+m.count+' at this count':''}.</div>`).join('')}</div>`}
+const psSeen=s=>s.at-(!s.open&&s.d.length>1?1:0);
 function psForm(s){
  const field=(id,label)=>`<label>${label}<input id="${id}" type="text" inputmode="numeric" pattern="[+\\-]?[0-9]+" required autocomplete="off"></label><button class="btn" type="button" data-sign="${id}" aria-label="Change sign of ${label}">±</button>`;
- return `<form id="psForm"><b>Count check · ${psLeft(s)} cards left (${(psLeft(s)/52).toFixed(2)} decks)</b>
+ return `<form id="psForm">${s.test?`<div class="row trayAsk"><span><b>Count check · ${psSeen(s)} cards seen</b><br><small>Estimate the decks left from the discard tray.</small></span>${discardTray(psSeen(s),s.rules.decks)}</div>`:
+  `<b>Count check · ${psLeft(s)} cards left (${(psLeft(s)/52).toFixed(2)} decks)</b>`}
  <div class="row">${field('psRun','Running count')}</div>
  ${s.rules.decks>1?`<div class="row">${field('psTC','True count')}</div><small>${s.test?'Round to the nearest whole number.':'Divide by decks left and round to the nearest whole number.'} For a tie, choose the higher number.</small>`:''}
  ${s.test?`<label>What do you bet next? <select id="psBet" required><option value="">Pick</option>${[1,2,4,8].map(n=>`<option value="${n}">${fm(n*s.rules.min)}</option>`).join('')}</select></label>`:''}
@@ -5811,7 +5931,7 @@ function rShoe(){
  ${playing?`<div class="psActions">${ACTS.map(([k,l])=>`<button class="btn" data-play="${k}"${k==='double'&&!av.dbl||k==='split'&&!av.split?' disabled':''}>${l}</button>`).join('')}</div>`:''}`}
  <div id="psFeedback" class="fb" aria-live="polite"></div>
  ${ask?psForm(s):playing?'':`<button class="btn pri" id="psNext">${ready?'Deal':waiting?'Continue':s.at>=s.cut?'Shuffle':'Next hand'}</button>`}
- ${!test&&!ready?'<button class="btn" data-newshoe="coach">New practice session</button>':''}</div>`;
+ ${!test&&(!ready||s.n)?'<button class="btn" data-newshoe="coach" aria-live="polite">New practice session</button>':''}</div>`;
  if(!ready){putCards($('#psDealer'),s.open?s.d:[s.d[0],'??']);s.h.forEach((h,i)=>putCards($('#psH'+i),h.cards))}
  if(s.note)psFeedback(s);
  if(ask)$('#psForm').onsubmit=psSubmit}
@@ -5828,7 +5948,7 @@ function psPlay(k){
  s.note=`${ok?'Right.':'Not quite.'} The book says ${basic}. ${cs.length===2&&cv(cs[0])===cv(cs[1])&&s.h.length===4?'With four hands in play, you cannot split again.':why(cs,u,basic)}${basic===count?'':` At a true count of ${sgI(tc)}, ${count} also counts as right.`} You chose ${k}.`;
  $('#tBody .prog').textContent=psProgress(s);
  $('#tBody .psActions').remove();$('#psFeedback').insertAdjacentHTML('afterend','<button class="btn pri" id="psNext">Continue</button>');
- psFeedback(s);$('#psNext').focus({preventScroll:true});trainAdvance(ok,$('#psNext'),2400)}
+ psFeedback(s);sideChart();$('#psNext').focus({preventScroll:true});trainAdvance(ok,$('#psNext'),2400)}
 function psNext(){
  const s=TR.ps;s.note='';
  if(s.state==='coach'){s.state='play';psAct(s,s.pending)}
@@ -5861,10 +5981,34 @@ function countStart(){const c=TR.cnt;c.cards=practiceShoe(TB.decks).slice(0,P.tr
 function countTick(){const c=TR.cnt;clearTimeout(c.timer);if(c.state!=='run'||TR.view!=='rc')return;if(c.i>=c.cards.length){c.state='ask';rCount();return}
  const sl=c.cards.slice(c.i,c.i+c.per);putCards($('#tP'),sl);$('#cProg').textContent=`Cards ${c.i+1}${sl.length>1?'–'+(c.i+sl.length):''} of ${c.cards.length}`;snd('flip');c.i+=sl.length;c.timer=setTimeout(countTick,P.train.csp*1000*(sl.length>1?1.4:1))}
 /* ---------- rendering and input ---------- */
-function renderTrain(){clearTimeout(TR.advance);TR.advance=0;clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);$$('#tTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TR.tab));
- if(TR.view)({watch:rWatch,shoe:rShoe,quiz:rQuiz,cvd:rCvd,dk:rDk,rc:rCount,fill:rFill})[TR.view]();else({plan:rPlan,lessons:rLessons,rules:rRules,flash:rFlash,drill:rStrat,chart:rChart,count:rCounting})[TR.tab]();
- const B=$('#tBody');B.scrollTop=0;
- if(!document.activeElement.closest('#tTabs'))(B.querySelector('.ps h2')||B).focus({preventScroll:true})}
+const trainTabs=['learn','practice','chart','count'];
+function trainRoute(name){
+ // A drill replaces the content, leaving this destination intact for Back.
+ TR.page=['lessons','rules','drill','flash'].includes(name)?name:null;
+ if(trainTabs.includes(name))TR.tab=name;
+ else if(name==='counting')TR.tab='count';
+ else if(name==='rules')TR.tab='chart';
+ else if(name==='flash'||name==='drill')TR.tab='practice';
+ else TR.tab='learn';
+ TR.lesson=null;TR.view=null;TR.cnt.state='idle'}
+function trainTab(name){trainRoute(name);TR.place=null;renderTrain()}
+function renderTrain(){
+ clearTimeout(TR.advance);TR.advance=0;clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);
+ if(!trainTabs.includes(TR.tab))trainRoute(TR.tab);
+ const B=$('#tBody');
+ $$('#tTabs button').forEach(b=>{const on=b.dataset.tab===TR.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ B.setAttribute('aria-labelledby','tab-'+TR.tab);
+ if(TR.view)({watch:rWatch,shoe:rShoe,quiz:rQuiz,cvd:rCvd,dk:rDk,rc:rCount,fill:rFill,de:rDe})[TR.view]();
+ else if(TR.tab==='learn'){if(TR.lesson==null)rPlan();rLessons()}
+ else if(TR.tab==='chart'){rChart();rRules()}
+ else if(TR.tab==='practice')rPractice();else rCounting();
+ sideChart();
+ const anchor=!TR.view&&TR.lesson==null&&(TR.page==='lessons'?$('#tLessons'):TR.page==='rules'?$('#tRules'):null);
+ B.scrollTop=0;
+ // On a phone the page itself scrolls. Go to the top for a new screen, but not for the next question on the same one.
+ const place=[TR.tab,TR.page,TR.view,TR.lesson].join(),moved=place!==TR.place;TR.place=place;
+ if(anchor)anchor.scrollIntoView({block:'start'});else if(moved)$('#train').scrollIntoView({block:'start'});
+ if(!document.activeElement.closest('#tTabs'))(anchor||B.querySelector('.ps h2')||B).focus({preventScroll:true})}
 function trainKey(e,k){
  if((k==='enter'||k===' ')&&![document.body,$('#train'),$('#tBody')].includes(document.activeElement))return;
  if(TR.view==='shoe'){
@@ -5874,31 +6018,44 @@ function trainKey(e,k){
   const m={h:'hit',s:'stand',d:'double',p:'split'}[k],bs=$$('#tBody [data-qo]');let b=m?bs.find(x=>x.dataset.qo===m):null;if(!b&&/^[1-9]$/.test(k))b=bs[+k-1];if(b&&!b.disabled){e.preventDefault();b.click()}}
  else if(TR.view==='cvd'&&TR.cvd.state==='run'){const v={'+':1,'=':1,'0':0,'-':-1}[k];if(v!=null&&TR.cvd.per===1){e.preventDefault();cvTap(v)}}
  else if(TR.view==='dk'&&TR.dk.state==='run'&&(k===' '||k==='enter'||k==='arrowright')){e.preventDefault();dkFlip()}}
-$('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.querySelector('.rev');td.classList.remove('hid');if(b){td.textContent=b.dataset.k;td.setAttribute('aria-live','polite')}return}
+function cancelRestart(){
+ const b=$('#tBody [data-confirm]');
+ if(b){delete b.dataset.confirm;b.textContent='New practice session'}}
+$('#train').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-confirm]'))cancelRestart()});
+$('#tBody').onclick=e=>{if(!e.target.closest('[data-confirm]'))cancelRestart();
+ const td=e.target.closest('td.hid');if(td){const b=td.querySelector('.rev');td.classList.remove('hid');if(b){td.textContent=b.dataset.k;td.setAttribute('aria-live','polite')}return}
  if(TR.view==='dk'&&TR.dk.state==='run'&&e.target.closest('.tstage'))return dkFlip();
  const b=e.target.closest('button');if(!b||b.disabled)return;const c=TR.cnt,ds=b.dataset;
- if(ds.shoe){const test=ds.shoe==='exam',s=psCurrent(test);if(!s)return psStart(test);TR.ps=s;TR.view='shoe';return renderTrain()}
- if(ds.newshoe)return psStart(ds.newshoe==='exam',ds.newshoe==='high');
+ if(ds.shoe){TR.page=null;const test=ds.shoe==='exam',s=psCurrent(test);if(!s)return psStart(test);TR.ps=s;TR.view='shoe';return renderTrain()}
+ if(ds.newshoe){
+  const s=TR.ps;
+  if(!s.test&&(s.n||s.state!=='ready')&&!b.dataset.confirm){
+   clearTimeout(TR.advance);TR.advance=0;b.dataset.confirm='1';b.textContent='Tap again to start over';b.focus({preventScroll:true});return}
+  return psStart(ds.newshoe==='exam',ds.newshoe==='high')}
  if(ds.play)return psPlay(ds.play);
  if(ds.sign){const input=$('#'+ds.sign);input.value=input.value.startsWith('-')?input.value.slice(1):'-'+input.value.replace(/^\+/,'');input.focus();return}
  if(b.id==='psNext')return psNext();
- if(b.id==='watchGo'){TR.step=0;TR.view='watch';return renderTrain()}
+ if(b.id==='watchGo'){TR.page='lessons';TR.step=0;TR.view='watch';return renderTrain()}
  if(ds.watch)return watchAnswer(ds.watch);
  if(b.id==='watchBack'){if(TR.step)TR.step--;else TR.view=null;return renderTrain()}
  if(b.id==='watchNext'){if(++TR.step===watchSteps().length){P.train.watched=true;savePractice();TR.view=null}return renderTrain()}
  if(ds.check!=null)return lessonCheck(+ds.check);
- if(ds.pace){if(ds.pace===P.train.pace)return;if(TR.view==='shoe'){P.train.pace=ds.pace;savePractice();renderTrain();$('#tBody [data-pace="'+ds.pace+'"]').focus();return}P.train.pace=ds.pace;clearTimeout(QZ.tm);save();rQuiz();$('#tBody [data-pace="'+ds.pace+'"]').focus();return}
+ if(ds.pace){if(ds.pace===P.train.pace)return;P.train.pace=ds.pace;if(TR.view==='shoe')savePractice();else save();renderTrain();$('#tBody [data-pace="'+ds.pace+'"]').focus();return}
  if(ds.qo!=null)return qAnswer(ds.qo);
  if(b.id==='qNext')return qNext();
- if(b.id==='qQuit'||b.id==='vBack'){clearTimeout(QZ.tm);clearTimeout(c.timer);if(TR.view==='fill'){TR.view=null;TR.tab='chart'}else TR.view=null;return renderTrain()}
+ if(b.id==='qQuit'||b.id==='vBack'){TR.view=null;return renderTrain()}
+ if(ds.page)return trainTab(ds.page);
  if(b.id==='qAgain')return QZ.restart();
- if(ds.go!=null)return planGo(+ds.go);
- if(b.id==='wkGo'){if(!wkOpen()&&TR.wkSaved){clearTimeout(QZ.tm);Object.assign(QZ,TR.wkSaved);TR.wkSaved=null}if(wkOpen()){TR.view='quiz';return renderTrain()}return startWorkout()}if(b.id==='wkNew')return startWorkout();
- if(ds.fg!=null)return startFlash(ds.fg?ds.fg.split(','):null);
- if(ds.sm)return startStrat(ds.sm);
+ if(ds.go!=null){TR.page=null;return planGo(+ds.go)}
+ if(b.id==='wkGo'){TR.page=null;if(!wkOpen()&&TR.wkSaved){clearTimeout(QZ.tm);Object.assign(QZ,TR.wkSaved);TR.wkSaved=null}if(wkOpen()){TR.view='quiz';return renderTrain()}return startWorkout()}if(b.id==='wkNew'){TR.page=null;return startWorkout()}
+ if(ds.fg!=null){TR.page=b.closest('.mrs')?'rules':TR.tab==='practice'?'flash':null;return startFlash(ds.fg?ds.fg.split(','):null)}
+ if(ds.sm){if(TR.tab!=='practice')TR.page=null;return startStrat(ds.sm)}
  if(ds.cd)return startCountDrill(ds.cd);
- if(b.id==='hideC'){TR.hideChart=!TR.hideChart;return rChart()}
- if(b.id==='fillGo'){TR.fill=null;TR.view='fill';return renderTrain()}
+ if(ds.de){const d=TR.de;d.guess=Math.min(TB.decks-.5,Math.max(.5,d.guess+Number(ds.de)));$('#deGuess').textContent=d.guess;return}
+ if(b.id==='deCheck')return deCheck();
+ if(b.id==='deNext')return deNext();
+ if(b.id==='hideC'){TR.hideChart=!TR.hideChart;TR.page=null;renderTrain();return $('#hideC').focus({preventScroll:true})}
+ if(b.id==='fillGo'){TR.page=null;TR.fill=null;TR.view='fill';return renderTrain()}
  if(ds.fc!=null)return fillCycle(+ds.fc);
  if(ds.brush&&TR.fill){TR.fill.brush=TR.fill.brush===ds.brush?null:ds.brush;return rFill()}
  if(b.id==='fillRow'&&TR.fill?.brush){const F=TR.fill;F.v=F.v.map(x=>x||F.brush);return rFill()}
@@ -5909,7 +6066,7 @@ $('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.qu
  if(b.id==='dkGo')return dkStart();
  if(b.id==='dkFlip')return dkFlip();
  if(ds.dka!=null)return dkAnswer(+ds.dka);
- if(ds.l!=null){TR.tab='lessons';TR.lesson=+ds.l;TR.step=0;return renderTrain()}
+ if(ds.l!=null){TR.page='lessons';TR.lesson=+ds.l;TR.step=0;return renderTrain()}
  if(ds.o!=null)return lessonAnswer(b);
  if(b.id==='tPrev'){if(TR.step)TR.step--;else TR.lesson=null;return renderTrain()}
  if(b.id==='tNext'){const l=lessons()[TR.lesson];if(TR.step<l.steps.length-1){TR.step++;return renderTrain()}
@@ -5919,11 +6076,17 @@ $('#tBody').onclick=e=>{const td=e.target.closest('td.hid');if(td){const b=td.qu
  if(ds.st){c.guess+=+ds.st;$('#cG').textContent=sgI(c.guess);return}
  if(b.id==='cCheck'){const real=c.cards.reduce((a,x)=>a+hilo(x),0);P.train.cd.n++;if(real===c.guess)P.train.cd.ok++;snd(real===c.guess?'good':'bad');save();c.state='res';return rCount()}
  if(b.id==='cAgain')return countStart()};
-$('#tTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;clearTimeout(TR.cnt.timer);TR.cnt.state='idle';TR.tab=b.dataset.tab;TR.view=null;if(TR.tab==='lessons')TR.lesson=null;renderTrain()};
+$('#tTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)trainTab(b.dataset.tab)};
+$('#tTabs').onkeydown=e=>{
+ const bs=$$('#tTabs button'),i=bs.indexOf(e.target),k=e.key;
+ if(i<0||!['Home','End','ArrowLeft','ArrowRight'].includes(k))return;
+ e.preventDefault();e.stopPropagation();
+ const b=bs[k==='Home'?0:k==='End'?bs.length-1:(i+(k==='ArrowLeft'?-1:1)+bs.length)%bs.length];
+ b.focus();trainTab(b.dataset.tab)};
 function openTraining(fromHome=false){if(phase!=='betting'||busy||PEND)return toast('Finish this hand first.');if(NET.on&&NET.readyMe)return toast('You’re dealt in to the next hand. Open the Training room between hands.');
  if(fromHome)hideHome(false);$('#m-menu').classList.remove('open');hideMsg();$('#app').hidden=true;$('#train').hidden=false;TR.cnt.state='idle';TR.view=null;renderTrain()}
 $('#bTrain').onclick=()=>openTraining();
-function closeTrain(){clearTimeout(TR.advance);TR.advance=0;clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout()}
+function closeTrain(){cancelRestart();TR.place=null;clearTimeout(TR.advance);TR.advance=0;clearTimeout(TR.cnt.timer);clearTimeout(QZ.tm);TR.cnt.state='idle';TR.view=null;$('#train').hidden=true;$('#app').hidden=false;layout()}
 $('#tBack').onclick=()=>{closeTrain();ui()};
 /* ---------- the table keeps score of your play and sends misses to the drill ---------- */
 function sessionStrategySummary(){
@@ -5936,7 +6099,7 @@ function accUI(){
  $('#acc').textContent='Session strategy · '+sessionStrategySummary();
  $('#drillMisses').hidden=!misses||phase!=='betting'||busy;
 }
-$('#drillMisses').onclick=()=>{if(phase!=='betting'||busy)return;$('#m-glance').classList.remove('open');$('#bTrain').onclick();startStrat(weakKeys().length?'weak':'all')};
+$('#drillMisses').onclick=()=>{if(phase!=='betting'||busy)return;$('#m-glance').classList.remove('open');$('#bTrain').onclick();trainRoute('drill');startStrat(weakKeys().length?'weak':'all')};
 /* Journey shares the canonical save. Progress never changes bets, payouts, or the shoe. */
 function journeyFacts(profile,history){
  const train=profile?.train||{},set=profile?.set||{},done=train.done||{},flash=train.fc||{};
@@ -5987,10 +6150,11 @@ function journeyGoal(action,id){
  if(phase!=='betting'||busy)return toast('Finish this hand first.');
  if(NET.on&&NET.readyMe)return toast('You’re dealt in to the next hand. Open the Training room between hands.');
  $('#m-journey').classList.remove('open');hideHome(false);$('#bTrain').onclick();
- if(action==='lessons'){TR.tab='lessons';TR.lesson=null;TR.view=null;renderTrain()}
- else if(action==='strategy')startStrat('all');
- else if(action==='flashcards'){TR.tab='flash';TR.view=null;renderTrain()}
+ if(action==='lessons')trainTab('lessons');
+ else if(action==='strategy'){trainRoute('drill');startStrat('all')}
+ else if(action==='flashcards')trainTab('flash');
  else if(action==='workout'){
+  trainRoute('practice');
   if(!wkOpen()&&TR.wkSaved){clearTimeout(QZ.tm);Object.assign(QZ,TR.wkSaved);TR.wkSaved=null}
   if(wkOpen()){TR.view='quiz';renderTrain()}else startWorkout();
  }
@@ -6105,8 +6269,8 @@ $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q
  if(b.dataset.cs){q.g+=+b.dataset.cs;$('#cqG').textContent=sgI(q.g)}
  else if(b.id==='cqCheck'){q.done=true;q.ok=q.g===rc;const T0=P.train.tq;T0.n++;if(q.ok){T0.ok++;T0.streak++;T0.best=Math.max(T0.best,T0.streak)}else T0.streak=0;snd(q.ok?'good':'bad');save();rCq()}
  else if(b.id==='cqDone')$('#m-cq').classList.remove('open')};
-window.__bj={get hands(){return hands},get SH(){return SH},startDaily,get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,bestPlay,lessons,pc,cv,hv,TABLES,
- practice:{fixed:(cards,test=false)=>psStart(test,false,cards),score:psScore,make:psNew,deal:psDeal,act:psAct,grade:psGrade,check:psCheck,trueCount:psTrue,betRamp,
+window.__bj={get hands(){return hands},get SH(){return SH},startDaily,get dealer(){return dealer},get pos(){return pos},get rc(){return rc},get bets(){return bets},get SNAP(){return SNAP},act,get phase(){return phase},get busy(){return busy},get SIG(){return SIG},msg,openM,get PLS(){return PLS},ME,NET,seatBots,botPlay,BUF,ROWS,UPS,chartCode,facts,memRules,cards,DEVS,stratItem,tcItem,betItem,devItem,insItem,QZ,TR,trainTab,renderTrain,journeyGoal,flashItem,bestPlay,lessons,pc,cv,hv,TABLES,
+ practice:{seen:psSeen,fixed:(cards,test=false)=>psStart(test,false,cards),score:psScore,make:psNew,deal:psDeal,act:psAct,grade:psGrade,check:psCheck,trueCount:psTrue,betRamp,
   live:()=>JSON.stringify([P.bank,P.stats,P.journey,journal,SESS,shoe,pos,rc,tensSeen,phase,busy,discN,hist,hands,dealer])},customTable,P,sanTb,get shoeLen(){return shoe.length},get tensSeen(){return tensSeen},UPD,checkUpdate,setTable:k=>{TB=TABLES[k]}};
 /* ---------- start ---------- */
 const relayout=()=>{layout();ui();if(!window.ResizeObserver&&DE.classList.contains('xmas'))lightStrands.forEach(fitBulbs)};addEventListener('resize',relayout);
