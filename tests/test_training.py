@@ -280,6 +280,71 @@ class TrainingTests(unittest.TestCase):
         page.locator('.ladder [data-go="6"]').click()
         expect(page.locator(".prog")).to_contain_text("Count plays")
 
+    def open_step(self, pic=None, say=None):
+        """Open the lesson step that shows a picture (or starts with given words)."""
+        page = self.page
+        where = page.evaluate("""([pic, say]) => {
+            const L=__bj.lessons();
+            for(let i=0;i<L.length;i++)for(let j=0;j<L[i].steps.length;j++){
+                const st=L[i].steps[j];
+                if((pic&&st.pic===pic)||(say&&st.say.startsWith(say)))return [i,j];
+            }
+            return null}""", [pic, say])
+        self.assertIsNotNone(where)
+        if page.locator("#hTrain").is_visible():
+            page.locator("#hTrain").click()
+        self.tab("lessons")
+        page.locator(f'.lcard[data-l="{where[0]}"]').click()
+        page.evaluate("s => { __bj.TR.step = s + 1; }", where[1])
+        page.locator("#tPrev").click()
+
+    def test_lessons_show_covers_and_true_pictures(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        self.tab("lessons")
+        covers = page.locator(".lcard.cov img")
+        expect(covers).to_have_count(6)
+        page.locator('.lcard[data-l="0"]').click()
+        expect(page.locator(".lhero")).to_have_attribute("src", "img/train/lesson1.webp")
+        page.wait_for_function("document.querySelector('.lhero').naturalWidth > 0")
+
+        # Every picture draws real game cards and none is left empty.
+        for pic, cards in (("soft", 3), ("double", 3), ("split", 6), ("hilo", 13)):
+            self.open_step(pic=pic)
+            expect(page.locator(".tpic")).to_have_count(1)
+            self.assertEqual(page.locator(".tpic [data-pc] .card").count(), cards, pic)
+
+        # The bust chart follows the table's soft 17 rule.
+        for table, expected in (("floor", ["36%", "38%", "40%", "42%", "44%", "26%", "24%", "23%", "23%", "20%"]),
+                              ("high", ["35%", "37%", "39%", "42%", "42%", "26%", "24%", "23%", "23%", "17%"])):
+            page.evaluate("k => __bj.setTable(k)", table)
+            self.open_step(pic="bust")
+            bars = page.locator(".bust > div").all_inner_texts()
+            self.assertEqual([b.split("%")[0] + "%" for b in bars], expected)
+            label = page.locator(".bust").get_attribute("aria-label")
+            self.assertIn("Ace " + expected[-1], label)
+
+    def test_count_steps_reveal_the_running_total(self):
+        page = self.page
+        self.open_step(say="Try another.")
+        line = page.locator(".rcline")
+        expect(line).to_be_hidden()
+        page.locator('#tBody [data-o="+3"]').click()
+        expect(line).to_be_visible()
+        self.assertEqual([t.split()[-1] for t in line.locator("span").all_inner_texts()],
+                         ["+1", "+2", "+3", "+2", "+3"])
+
+    def test_strategy_miss_shows_the_whole_chart_row(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        self.tab("drill")
+        page.locator('[data-sm="all"]').click()
+        page.evaluate("""() => [...document.querySelectorAll('[data-qo]')]
+            .find(b => b.dataset.qo !== __bj.QZ.q.a).click()""")
+        row = page.locator(".crow")
+        expect(row).to_have_count(1)
+        expect(row.locator("span:not(.h)")).to_have_count(10)
+        expect(row.locator(".up")).to_have_count(1)
 
 if __name__ == "__main__":
     unittest.main()

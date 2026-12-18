@@ -186,6 +186,20 @@ html[data-g=wait] #acc{display:none}
 .avatar{flex:none;width:56px;height:56px;border-radius:50%;background:#10241b;border:2px solid var(--gold);overflow:hidden}.avatar svg{display:block;width:100%;height:100%}
 .bubble{background:#f7f2e4;color:#1b1206;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:15px;line-height:1.45;max-width:62ch;box-shadow:0 4px 12px #0006}
 .tgrid{display:grid;gap:16px}
+/* teaching pictures: lesson covers and small diagrams built from the real cards and the strategy engine */
+.lcard.cov{grid-template-columns:96px 1fr;column-gap:12px;align-items:center}.lcard.cov img{grid-row:1/4;width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.lhero{width:100%;max-height:220px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #0008}
+.tpic{width:100%;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:flex-end;background:#0006;border:1px solid #e3c06b55;border-radius:12px;padding:12px;--cw:calc(var(--cwb)*.62)}
+.tpic figure{margin:0;display:grid;justify-items:center;gap:4px;text-align:center}.tpic figcaption{font:600 13px/1.3 Inter,sans-serif;color:#f4efe2}
+.tpic .op{font:700 22px Inter,sans-serif;color:var(--gold);align-self:center}
+.tpic .tag{font:800 14px Inter,sans-serif;padding:2px 9px;border-radius:10px;background:#f4efe2;color:#141414}.tpic .tag.p{background:#2e7d32;color:#fff}.tpic .tag.m{background:#c62828;color:#fff}
+.tpic .tchips{display:flex;gap:2px;align-items:flex-end}.tpic .tchips img{width:34px;height:34px}
+.bust{width:100%;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-items:end;height:150px}
+.bust div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font:700 11px Inter,sans-serif;color:#f4efe2}
+.bust i{display:block;width:100%;border-radius:4px 4px 0 0;background:#5d7f6e}.bust .hot i{background:#c62828}.bust b{font-size:13px;margin-top:3px}
+.crow{display:grid;grid-template-columns:auto repeat(10,minmax(0,1fr));gap:2px;margin-top:8px;font:700 12px Inter,sans-serif;text-align:center}
+.crow span{padding:3px 0;border-radius:3px;color:#141414}.crow .h{color:#f4efe2;padding-right:6px;text-align:left}.crow .up{outline:3px solid #fff;outline-offset:-1px}
+.rcline{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font:700 13px Inter,sans-serif;color:#f4efe2}.rcline[hidden]{display:none}.rcline span{min-width:34px;text-align:center;padding:2px 4px;border-radius:6px;background:#0008}
 @media(max-width:600px){#train .tstage{--cw:min(calc(var(--cwb)*1.29),26vw,13dvh)}}
 .planActions{display:grid;gap:6px}
 #train .startLesson{display:grid;width:100%;height:auto;gap:4px;margin-bottom:14px;padding:16px;font-size:20px}
@@ -1266,7 +1280,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  #chatPanel #chatLog{flex:none;max-height:50px}
 }
 </style>
-<!-- Scene assets: 1d06601d069f2423 -->
+<!-- Scene assets: de2b953468b0a6ca -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1618,7 +1632,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · bc34390706ec';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · a7cb80df7f76';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -5133,21 +5147,21 @@ function lessons(){const h17=TB.h17,b32=TB.bjp>=1.5;return[
 {t:'How the game works',s:'Card values, hitting, standing and how the dealer plays',steps:[
  {say:"Welcome to the training table. I'm your dealer, and no money moves in here, so take your time. The game is simple: finish with a hand closer to 21 than mine, without going over."},
  {say:"Cards 2 through 10 count as their number. Jacks, Queens and Kings count as 10. An Ace counts as 1 or 11, whichever helps you more.",p:['KS','7H'],q:{ask:'What is this hand worth?',opts:['7','17','18'],a:'17',why:'The King is 10, plus 7 makes 17.'}},
- {say:"A hand where the Ace counts as 11 is called soft. Ace-6 is a soft 17. One more card can't bust a soft hand, because the Ace can drop back to 1.",p:['AD','6C','9S'],q:{ask:'Ace-6 draws a 9. What is the hand worth now?',opts:['26','16','6'],a:'16',why:'26 would bust, so the Ace drops to 1: 1 + 6 + 9 = 16. It is now a hard 16.'}},
+ {pic:'soft',say:"A hand where the Ace counts as 11 is called soft. Ace-6 is a soft 17. One more card can't bust a soft hand, because the Ace can drop back to 1.",p:['AD','6C','9S'],q:{ask:'Ace-6 draws a 9. What is the hand worth now?',opts:['26','16','6'],a:'16',why:'26 would bust, so the Ace drops to 1: 1 + 6 + 9 = 16. It is now a hard 16.'}},
  {say:"You get two cards face up. I get one up and one face down, my hole card. You act first. Hit to take a card, stand to stop. If you go over 21 you bust and lose right away, even if I bust afterwards. That one rule is where the house gets its edge.",d:['9C','??'],p:['10H','5D']},
  {say:`I get no choices. I must hit until I reach 17 or more. ${h17?'At this table I also hit a soft 17.':'At this table I stand on every 17, soft ones included.'}`,d:['6S','10D'],q:{ask:'I have 16. What must I do?',opts:['Hit','Stand','Dealer chooses'],a:'Hit',why:'The dealer always hits 16 or less. A 6 showing is good news for you: I bust more than 4 times in 10 from there.'}},
  b32?{say:"An Ace with any ten-value card on your first two cards is a blackjack. It beats everything except another blackjack and pays 3 to 2. Walk past any table that pays 6 to 5.",p:['AS','QH'],q:{ask:'You bet $50 and get a blackjack at 3 to 2. What do you win?',opts:['$50','$60','$75'],a:'$75',why:'3 to 2 pays one and a half times your bet: $75. At 6 to 5 the same hand would pay only $60.'}}
  :{say:"An Ace with any ten-value card on your first two cards is a blackjack. It beats everything except another blackjack. This table pays blackjack 6 to 5, which costs you about 1.4% compared with the usual 3 to 2.",p:['AS','QH'],q:{ask:'You bet $50 and get a blackjack at 6 to 5. What do you win?',opts:['$50','$60','$75'],a:'$60',why:'6 to 5 pays one and a fifth times your bet: $60. At a 3 to 2 table the same hand would pay $75.'}},
  {say:"Now you play one. You have 16 and I show a 10. It is one of the worst spots in the game, but one choice loses less.",d:['10C','??'],p:['10S','6D'],q:{acts:1,a:'hit',why:'Against a 10 I probably have a made hand. Standing on 16 loses about 77 times in 100. Hitting loses a little less.'}}]},
 {t:'Doubling and splitting',s:'The two moves that put more money out when you have the advantage',steps:[
- {say:"Doubling down: you double your bet and take exactly one more card. You do it when you are the favorite and one card is likely to finish the job.",d:['6H','??'],p:['6C','5S'],q:{acts:1,a:'double',why:"11 against a 6 is as good as it gets. Any ten-value card gives you 21, and I'm showing a bust card."}},
+ {pic:'double',say:"Doubling down: you double your bet and take exactly one more card. You do it when you are the favorite and one card is likely to finish the job.",d:['6H','??'],p:['6C','5S'],q:{acts:1,a:'double',why:"11 against a 6 is as good as it gets. Any ten-value card gives you 21, and I'm showing a bust card."}},
  {say:`The doubling rules: double 11 against ${h17?'anything':'everything except an Ace'}. Double 10 against a 9 or lower. Double 9 against a 3 through 6.`,d:['KD','??'],p:['6S','4H'],q:{acts:1,a:'hit',why:'10 against a 10 is not a favorite. Just hit.'}},
- {say:"Splitting: when your two cards match, you can put up a second bet and play them as two hands. Always split Aces and 8s.",d:['10H','??'],p:['8C','8D'],q:{acts:1,a:'split',why:'16 is the worst hand in the game. Two hands that each start with 8 lose less than one 16, even against a 10.'}},
+ {pic:'split',say:"Splitting: when your two cards match, you can put up a second bet and play them as two hands. Always split Aces and 8s.",d:['10H','??'],p:['8C','8D'],q:{acts:1,a:'split',why:'16 is the worst hand in the game. Two hands that each start with 8 lose less than one 16, even against a 10.'}},
  {say:"Never split tens, and never split 5s.",d:['6D','??'],p:['KS','QC'],q:{acts:1,a:'stand',why:"20 wins most of the time. Don't break up a winner to chase two maybes."}},
  {say:"Two 5s are not a pair to split. They are a 10.",d:['6C','??'],p:['5H','5S'],q:{acts:1,a:'double',why:'Two 5s make 10 against a bust card. That is a doubling hand.'}},
  {say:TB.das?"At this table split Aces get one card each, you can split up to four hands, and you may double after a split. That last rule makes small pairs worth splitting against my weak cards.":"At this table split Aces get one card each and you can split up to four hands. Small pairs are still worth splitting against my weakest cards.",d:['5S','??'],p:['2D','2C'],q:{acts:1,a:'split',why:TB.das?'With doubling after a split allowed, split 2s, 3s and 7s against a 2 through 7, and 6s against a 2 through 6.':'Without doubling after a split, split 2s and 3s against a 4 through 7, 7s against a 2 through 7, and 6s against a 3 through 6.'}}]},
 {t:'Reading my upcard',s:'When to stand on a bad hand and when to hit it',steps:[
- {say:"My upcard tells you most of what you need. When I show 2 through 6 I have to draw to a weak hand, and I bust roughly 35 to 44 times in 100. When I show 7 through Ace, expect me to make a hand."},
+ {pic:'bust',say:"My upcard tells you most of what you need. When I show 2 through 6 I have to draw to a weak hand, and I bust roughly 35 to 44 times in 100. When I show 7 through Ace, expect me to make a hand."},
  {say:"So with a stiff hand, a hard 12 through 16: stand when I show 2 through 6 and let me take the risk. Hit when I show 7 or better.",d:['5D','??'],p:['10C','3H'],q:{acts:1,a:'stand',why:"I'm showing a bust card. Don't risk busting first."}},
  {say:"Same idea from the other side.",d:['8S','??'],p:['9D','6C'],q:{acts:1,a:'hit',why:'With an 8 up I make 17 or better about three times in four. 15 has to improve.'}},
  {say:"There is one exception to remember.",d:['3C','??'],p:['10D','2S'],q:{acts:1,a:'hit',why:"Hit 12 against a 2 or 3. Only a ten-value card busts you, and I don't bust often enough from a 2 or 3 to justify standing."}},
@@ -5161,8 +5175,8 @@ function lessons(){const h17=TB.h17,b32=TB.bjp>=1.5;return[
  {say:sideCostSay(),q:{ask:'Which bet gives the house the smallest edge?',opts:['Lucky Lucky','Buster','Insurance','The main bet'],a:'The main bet',why:`The main bet costs ${TB.edge} with correct play. Everything else on the layout costs 5% or more.`}}]},
 {t:'Counting cards',s:'The Hi-Lo count: how players get past even',steps:[
  {say:"Basic strategy gets you close to even. Counting is how players get past it. The idea: tens and Aces left in the shoe help you. You get more blackjacks at 3 to 2, your doubles land, and I bust more. Small cards left in the shoe help me."},
- {say:"The Hi-Lo count is the standard. 2 through 6 count +1. 7, 8 and 9 count 0. Tens, face cards and Aces count −1. Add them up as the cards come out. That total is the running count.",p:['KS','4D','9C','2H','AS'],q:{ask:'What is the running count for these five cards?',opts:['−1','0','+1'],a:'0',why:'King −1, 4 +1, 9 is 0, 2 +1, Ace −1. Total 0.'}},
- {say:"Try another.",p:['3C','6D','5S','QH','2D'],q:{ask:'Running count?',opts:['+2','+3','+4'],a:'+3',why:'3, 6, 5 and 2 are +1 each. The Queen is −1. Total +3.'}},
+ {pic:'hilo',rc:1,say:"The Hi-Lo count is the standard. 2 through 6 count +1. 7, 8 and 9 count 0. Tens, face cards and Aces count −1. Add them up as the cards come out. That total is the running count.",p:['KS','4D','9C','2H','AS'],q:{ask:'What is the running count for these five cards?',opts:['−1','0','+1'],a:'0',why:'King −1, 4 +1, 9 is 0, 2 +1, Ace −1. Total 0.'}},
+ {rc:1,say:"Try another.",p:['3C','6D','5S','QH','2D'],q:{ask:'Running count?',opts:['+2','+3','+4'],a:'+3',why:'3, 6, 5 and 2 are +1 each. The Queen is −1. Total +3.'}},
  {say:"A +6 means much more with one deck left than with six. So divide the running count by the decks left. That is the true count, and it is the number you bet on. Judge the decks left by eye, from how much is stacked in the discard tray.",q:{ask:'Running count +9 with 3 decks left. What is the true count?',opts:['+3','+6','+12'],a:'+3',why:'9 divided by 3 decks is +3.'}},
  {say:`Each point of true count moves the odds about half a percent your way. At this table you pull ahead at a true count of about +${beTC()}. ${betRamp().text}`,q:{ask:'The true count is −2. What do you bet?',opts:['Table minimum','Double up to win it back','Maximum'],a:'Table minimum',why:'A negative count means the shoe favors the house. Bet as little as you can.'}},
  {say:"The count also changes a few plays. The big ones: take insurance at +3 or higher. Stand on 16 against a 10 at 0 or higher. Stand on 12 against a 3 at +2, and against a 2 at +3. Double 10 against a 10 at +4.",d:['10D','??'],p:['10C','6H'],tc:2,q:{ask:'The true count is +2. You have 16 against my 10.',acts:1,a:'stand',why:'With extra tens left in the shoe, hitting 16 busts more often. At 0 or higher, stand.'}},
@@ -5175,15 +5189,33 @@ function lessons(){const h17=TB.h17,b32=TB.bjp>=1.5;return[
  {say:"That's the course. Now go to the Plan tab. It lays out eight steps from here to beating the house, with a drill for each and a bar that fills as you master it. Do the daily workout every day: five minutes of mixed practice is what keeps it all from slipping."}]}]}
 function rLessons(){const L=lessons(),B=$('#tBody');
  if(TR.lesson==null){B.innerHTML=says("Pull up a chair. Pick a lesson and I'll walk you through it. Start at the top if you're new. If you already know the chart, skip ahead to counting.")+
-  `<div class="llist">${L.map((l,i)=>`<button class="lcard" data-l="${i}"><b>${i+1}. ${l.t}</b><span>${l.s}</span>${P.train.done[i]?'<i>Done</i>':''}</button>`).join('')}</div>`;return}
+  `<div class="llist">${L.map((l,i)=>`<button class="lcard cov" data-l="${i}"><img src="img/train/lesson${i+1}.webp" alt="" loading="lazy" width="96" height="54"><b>${i+1}. ${l.t}</b><span>${l.s}</span>${P.train.done[i]?'<i>Done</i>':''}</button>`).join('')}</div>`;return}
  const l=L[TR.lesson],st=l.steps[TR.step],q=st.q,lastStep=TR.step===l.steps.length-1,stage=st.d||st.p;
- B.innerHTML=`<div class="tgrid${stage?'':' nostage'}">${says(st.say)}${stage?`<div class="tstage">${st.d?'<div class="trow"><small>Dealer</small><div class="cards" id="tD"></div></div>':''}${st.p?'<div class="trow"><small>You</small><div class="cards" id="tP"></div></div>':''}</div>`:''}
+ B.innerHTML=`<div class="tgrid${stage?'':' nostage'}">${TR.step===0?`<img class="lhero" src="img/train/lesson${TR.lesson+1}.webp" alt="">`:''}${says(st.say)}${st.pic?tpic(st.pic):''}${stage?`<div class="tstage">${st.d?'<div class="trow"><small>Dealer</small><div class="cards" id="tD"></div></div>':''}${st.p?'<div class="trow"><small>You</small><div class="cards" id="tP"></div></div>':''}</div>`:''}
   <div class="tctl"><div class="prog">Lesson ${TR.lesson+1}: ${l.t} · step ${TR.step+1} of ${l.steps.length}</div>
-  ${q?`<p class="ask">${q.ask||'What do you do?'}</p><div class="row opts">${(q.acts?ACTS:q.opts.map(o=>[o,o])).map(([k,lab])=>`<button class="btn" data-o="${k}">${lab}</button>`).join('')}</div><p class="fb" id="tFb" aria-live="polite"></p>`:''}
+  ${q?`<p class="ask">${q.ask||'What do you do?'}</p><div class="row opts">${(q.acts?ACTS:q.opts.map(o=>[o,o])).map(([k,lab])=>`<button class="btn" data-o="${k}">${lab}</button>`).join('')}</div>${st.rc?rcLine(st.p):''}<p class="fb" id="tFb" aria-live="polite"></p>`:''}
   <div class="row"><button class="btn" id="tPrev">${TR.step?'Back':'All lessons'}</button><button class="btn pri" id="tNext"${q?' disabled':''}>${lastStep?'Finish lesson':'Next'}</button></div></div></div>`;
- if(st.d)putCards($('#tD'),st.d);if(st.p)putCards($('#tP'),st.p)}
+ if(st.d)putCards($('#tD'),st.d);if(st.p)putCards($('#tP'),st.p);fillPics(B)}
 function lessonAnswer(b){const q=lessons()[TR.lesson].steps[TR.step].q,ok=b.dataset.o===String(q.a);$$('#tBody [data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===String(q.a))x.classList.add('right')});if(!ok)b.classList.add('wrong');
- const f=$('#tFb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Right. ':'Not quite. ')+q.why;snd(ok?'good':'bad');$('#tNext').disabled=false}
+ const f=$('#tFb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Right. ':'Not quite. ')+q.why;const rl=$('#tBody .rcline');if(rl)rl.hidden=false;snd(ok?'good':'bad');$('#tNext').disabled=false}
+/* dealer bust chance by upcard for this table's soft 17 rule (infinite deck; a 10 or Ace up has already been checked for blackjack) */
+function dealerBust(up,h17){const P13=[0,0,1,1,1,1,1,1,1,1,4,1].map(x=>x/13),memo={};
+ const f=(t,soft)=>{if(t>21){if(soft)return f(t-10,false);return 1}if(t>17||(t===17&&!(soft&&h17)))return 0;const k=t+'-'+soft;if(k in memo)return memo[k];let s=0;
+  for(let c=2;c<=11;c++){let nt=t+c,ns=soft;if(c===11){if(nt>21)nt-=10;else ns=true}s+=P13[c]*f(nt,ns)}return memo[k]=s};
+ let tot=0,w=0;for(let c=2;c<=11;c++){if((up===10&&c===11)||(up===11&&c===10))continue;let t=up+c,soft=up===11||c===11;if(up===11&&c===11)t=12;else if(t>21)t-=10;tot+=P13[c]*f(t,soft);w+=P13[c]}return tot/w}
+const chipImg=n=>Array.from({length:n},()=>'<img src="img/c25.webp" alt="">').join('');
+function tpic(k){
+ if(k==='soft')return`<div class="tpic" role="img" aria-label="Ace and 6 is 7 or 17. Add a 9: 17 plus 9 would bust, so the Ace counts 1 and the hand is 16."><figure><div class="cards" data-pc="AD,6C"></div><figcaption>A + 6 = <b>7 or 17</b><br>soft 17</figcaption></figure><span class="op">+</span><figure><div class="cards" data-pc="9S"></div><figcaption>a 9</figcaption></figure><span class="op">=</span><figure><figcaption>17 + 9 = 26 would bust,<br>so the Ace drops to 1:<br><b>1 + 6 + 9 = hard 16</b></figcaption></figure></div>`;
+ if(k==='double')return`<div class="tpic" role="img" aria-label="Doubling: your bet doubles and you get exactly one more card."><figure><div class="tchips">${chipImg(1)}</div><figcaption>Your bet</figcaption></figure><span class="op">→</span><figure><div class="tchips">${chipImg(2)}</div><figcaption>Double it</figcaption></figure><span class="op">→</span><figure><div class="cards" data-pc="6C,5S,KH"></div><figcaption>Exactly one more card</figcaption></figure></div>`;
+ if(k==='split')return`<div class="tpic" role="img" aria-label="Splitting: one pair becomes two hands, each with its own bet."><figure><div class="cards" data-pc="8C,8D"></div><div class="tchips">${chipImg(1)}</div><figcaption>One pair, one bet</figcaption></figure><span class="op">→</span><figure><div class="cards" data-pc="8C,3H"></div><div class="tchips">${chipImg(1)}</div><figcaption>Hand 1</figcaption></figure><figure><div class="cards" data-pc="8D,KS"></div><div class="tchips">${chipImg(1)}</div><figcaption>Hand 2, same bet again</figcaption></figure></div>`;
+ if(k==='bust'){const B=UPS.map(u=>dealerBust(u,TB.h17)),mx=Math.max(...B);
+  return`<div class="tpic"><figure style="width:100%"><div class="bust" role="img" aria-label="How often I bust by upcard: ${UPS.map((u,i)=>`${upN(u)} ${Math.round(B[i]*100)}%`).join(', ')}">${UPS.map((u,i)=>`<div class="${u<=6?'hot':''}">${Math.round(B[i]*100)}%<i style="height:${Math.round(B[i]/mx*100)}%"></i><b>${u===11?'A':u}</b></div>`).join('')}</div><figcaption>How often I bust, by my upcard, at this table (${TB.h17?'dealer hits':'dealer stands on'} soft 17). Red: my bust cards.</figcaption></figure></div>`}
+ if(k==='hilo')return`<div class="tpic" role="img" aria-label="Hi-Lo values: 2 through 6 count plus 1, 7, 8 and 9 count 0, tens and Aces count minus 1."><figure><div class="cards" data-pc="2H,3S,4D,5C,6H"></div><span class="tag p">+1 each</span><figcaption>Low cards</figcaption></figure><figure><div class="cards" data-pc="7C,8D,9S"></div><span class="tag">0</span><figcaption>Middle cards</figcaption></figure><figure><div class="cards" data-pc="10H,JC,QS,KD,AH"></div><span class="tag m">−1 each</span><figcaption>Tens and Aces</figcaption></figure></div>`;
+ return''}
+function rcLine(list){let run=0;return`<div class="rcline" hidden aria-label="Running count card by card">${list.map(s=>{const c=pc(s);run+=hilo(c);return`<span>${c.r}: ${sgI(hilo(c))}<br>= ${sgI(run)}</span>`}).join('')}</div>`}
+function fillPics(B){B.querySelectorAll('[data-pc]').forEach(el=>putCards(el,el.dataset.pc.split(',')))}
+/* after a miss, show the whole chart row for that hand with the dealer's card outlined */
+function chartRow(r,u){return`<div class="crow" aria-hidden="true"><span class="h">${rowShort(r)}</span>${UPS.map(x=>`<span class="k${chartCode(r,x)}${x===u?' up':''}">${x===11?'A':x}<br>${chartCode(r,x)}</span>`).join('')}</div>`}
 function why(cs,up,play){const{t,soft}=hv(cs),pair=cs.length===2&&cv(cs[0])===cv(cs[1]),v=cv(cs[0]);
  if(pair){if(play==='split')return v===11?'Always split Aces. Two shots at 21 beat one soft 12.':v===8?'Always split 8s. Sixteen is the worst hand there is.':'Against that upcard, two hands starting with this card beat the one hand you have.';
   if(v===10)return'Twenty is a winner. Never break it up.';if(v===5)return'Never split 5s. Treat them as a hard 10.';if(v!==11)return'No split here: it would put more money behind weak hands. Play the total.'}
@@ -5388,7 +5420,7 @@ function handFor(r){const k=r[0],v=+r.slice(1);if(k==='S')return[anyRank(11),any
  for(;;){const a=2+rnd(9),b=t-a;if(b>=2&&b<=10&&a!==b)return[anyRank(a),anyRank(b)]}}
 function stratItem(mode,used){const key=pickCell(mode,used),[r,us]=key.split('-'),u=+us,cs=handFor(r),up=anyRank(u),o={dbl:cs.length===2,split:cs.length===2&&cv(cs[0])===cv(cs[1]),das:TB.das,h17:TB.h17},a=bestPlay(cs,u,o),{t,soft}=hv(cs);
  return{kind:'strat',key,say:'What is your play?',d:[up,'??'],p:cs,plabel:'You: '+totTxt(cs,true),opts:ACTS.map(([k,l])=>[k,l,(k==='double'&&!o.dbl)||(k==='split'&&!o.split)]),a,auto:900,
-  why:(ok,k)=>{const c=ok?0:EV.cost(cs,u,{das:TB.das,h17:TB.h17},k,a);return`${ok?'Correct.':'The book says '+NAMES[a].toLowerCase()+'.'} ${soft?'Soft':'Hard'} ${t} against ${u===11?'an Ace':u===8?'an 8':'a '+u}: ${why(cs,u,a)}${ok?'':`<b class="mem">Remember: ${sayFor(r)}</b>${c>=.001?`<b class="cost">${NAMES[k]||k} here gives away about ${pctTxt(c)} of your bet.</b>`:''}`}`},
+  why:(ok,k)=>{const c=ok?0:EV.cost(cs,u,{das:TB.das,h17:TB.h17},k,a);return`${ok?'Correct.':'The book says '+NAMES[a].toLowerCase()+'.'} ${soft?'Soft':'Hard'} ${t} against ${u===11?'an Ace':u===8?'an 8':'a '+u}: ${why(cs,u,a)}${ok?'':`<b class="mem">Remember: ${sayFor(r)}</b>${chartRow(r,u)}${c>=.001?`<b class="cost">${NAMES[k]||k} here gives away about ${pctTxt(c)} of your bet.</b>`:''}`}`},
   rec:ok=>{cellRec(r,u,ok);const D=P.train.sd;D.n++;if(ok){D.ok++;D.streak++;D.best=Math.max(D.best,D.streak)}else D.streak=0}}}
 function cvItem(rank){const c={r:rank||RANKS[rnd(13)],s:SUITS[rnd(4)]},a=sgI(hilo(c));
  return{kind:'cv',say:'Count value of this card?',p:[c],plabel:'Card',opts:[['+1','+1'],['0','0'],['−1','−1']],a,auto:600,why:ok=>`${ok?'Right.':'No.'} A ${RN(c.r)} counts ${a}.`}}
