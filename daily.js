@@ -15,11 +15,6 @@
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10) === day;
   const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   const validCode = code => typeof code === 'string' && code.length === 6 && [...code].every(c => alphabet.includes(c));
-  // The id is already random. Give friends just its first 30 bits, in Crockford base32.
-  function friendCode(id) {
-    const bits = parseInt(id.slice(0,8),16) >>> 2;
-    return [25,20,15,10,5,0].map(n => alphabet[(bits >>> n) & 31]).join('');
-  }
 
   function seeded(str) {
     let h = 1779033703 ^ str.length;
@@ -138,5 +133,5 @@
     }
     return {ok:true, error:null, chips, rounds:results, pos, ended};
   }
-  return {START,HANDS,MIN,MAX,RULES,seed,shoe,replay,validDay,validRounds,friendCode,validCode};
+  return {START,HANDS,MIN,MAX,RULES,seed,shoe,replay,validDay,validRounds,validCode,CODE_ALPHABET:alphabet};
 });

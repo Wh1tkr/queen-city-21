@@ -1500,3 +1500,15 @@ Failing, also on unchanged b80acc5 on this laptop: test_sound 0/3 (this Windows 
 Existing assertions: the daily-shoe test in test_table.py now plays 20 real rounds instead of setting the hand counter to 19, with its checks kept; test_offline.py also requires daily.js.
 
 Open points: (1) an unfinished challenge from an earlier day must be finished before today's can start, and by then its score may be too old to rank while the result sheet still says rankings will appear when back online; (2) with codes taken straight from the id, someone can pick an id that copies a friend's code, so decide on the code format before launch because changing it later breaks saved codes; (3) daily results are no longer trimmed to 60 days, so the save grows slowly.
+
+## 2026-12-18T21:55Z — DAILY-001 review fixes (Claude)
+
+On claude/project-thread-u68ghy (Codex commit 21f9e74 plus Claude's fixes), build 4f8a4061c6bb. Codex tally: 3 findings from Claude's review on the laptop, all 3 fixed here, 0 of Codex's code rejected.
+
+1. Friend codes: the Worker now derives each code from HMAC-SHA256(SIGNING_SECRET, 'daily-code:'+id) and returns it as `code` from /daily/score and /daily/board; daily.js no longer exports friendCode. The page saves it in P.train.dly.code. Worker test: an id that copies another player's first 8 hex digits gets a different code.
+2. Old unfinished challenge: dropped once its day is more than one day before the UTC date (the Worker's ranking window), on load and when tapping Daily Challenge; the real bankroll returns with a toast, and the result sheet says "This day can no longer be ranked" instead of "back online" for such days. New browser test test_old_unfinished_challenge_expires.
+3. Saved daily results are capped at the latest 120 days.
+
+Also: the result sheet no longer shows a second "Review shoe"/"Close" button under Top 10.
+
+Tests here: test_daily 8/8 and test_session_safety 13/13 in Chromium (Playwright 1.63), Node 79/79, Worker 9/9 against wrangler dev (an immediate second run returns 429 from the daily rate limit, as designed), wrangler deploy --dry-run bundles 33 KiB, run_browser_tests.py --check validates 153. Phone and 1280x800 screenshots of home, start, table and result checked. WebKit and physical iPhone not run on this revision. Next: PR CI, merge, deploy the Worker from the laptop, then publish gh-pages.

@@ -84,5 +84,7 @@ test('reject malformed records, extra choices and illegal wagers or actions',()=
   assert.equal(run('976K976K',[round(['stand'],500),round(['double'],500)]).ok,false);
   assert.equal(run('976K9A7K',[round(['stand'],500),round(['insurance'],500)]).ok,false);
   assert.equal(daily.validDay('2026-02-29'),false);
-  assert.equal(daily.friendCode('f'.repeat(32)),'ZZZZZZ');
+  assert.equal(daily.validCode('ZZZZZZ'),true);
+  assert.equal(daily.validCode('ZZZZZI'),false);
+  assert.equal('friendCode' in daily,false);
 });

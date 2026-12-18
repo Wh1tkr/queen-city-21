@@ -1363,7 +1363,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  #chatPanel #chatLog{flex:none;max-height:50px}
 }
 </style>
-<!-- Scene assets: a108eec98bb4935b -->
+<!-- Scene assets: c2839f5cab9e4be6 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1661,7 +1661,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 <script src="chip-art.js?v=af94b6167520778d"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
 <script src="journey.js?v=e58a3e412afc5c01"></script>
-<script src="daily.js?v=24cff75c2c55e075"></script>
+<script src="daily.js?v=16c513da20279051"></script>
 <script src="journey-ui.js?v=72129748ac677fdc"></script>
 <script>
 (async()=>{
@@ -1722,7 +1722,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 0b78baaea970';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 4f8a4061c6bb';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3556,11 +3556,15 @@ async function endRound(){hideRoundResult();NET.abort=false;hurry=false;napR=nul
 const daily=window.QC21Daily,dailyLog=()=>P.train.dly;
 const dayStr=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const dayGap=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;
+/* The rankings take a day only within one day of the service's (UTC) date, so an unfinished challenge older than that is dropped. */
+const dailyStale=day=>dayGap(new Date().toISOString().slice(0,10),day)>1;
+function dropStaleDaily(){const L=dailyLog(),c=L.cur;if(!c||!dailyStale(c.day)||dailyOn()&&(phase!=='betting'||busy||PEND))return false;
+ L.cur=null;if(dailyOn()){leaveDaily(false);showBets();ui();save()}else savePractice();toast(`Your unfinished Daily Challenge from ${prettyDay(c.day)} expired. Today’s is ready.`);return true}
 const prettyDay=(day,add=0)=>new Date(Date.parse(day)+add*86400000).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const dailyOn=()=>TB===daily.RULES;
 const dailyCount=n=>Number.isSafeInteger(n)&&n>=0?n:0;
 function repairDaily(raw){
- const L={id:typeof raw?.id==='string'&&/^[a-f0-9]{32}$/.test(raw.id)?raw.id:journalId(),days:{},friends:[],queue:[],cur:null};
+ const L={id:typeof raw?.id==='string'&&/^[a-f0-9]{32}$/.test(raw.id)?raw.id:journalId(),code:daily.validCode(raw?.code)?raw.code:'',days:{},friends:[],queue:[],cur:null};
  for(const k of ['n','streak','best','flawless'])L[k]=dailyCount(raw?.[k]);
  for(const k of ['last','miss'])L[k]=daily.validDay(raw?.[k])?raw[k]:'';
  for(const [day,row] of Object.entries(raw?.days||{})){
@@ -3578,7 +3582,7 @@ function repairDaily(raw){
    L.queue.push({day:q.day,rounds:q.rounds,private:q.private===true})
  }
  const c=raw?.cur;
- if(daily.validDay(c?.day)&&!L.days[c.day]){
+ if(daily.validDay(c?.day)&&!L.days[c.day]&&!dailyStale(c.day)){
   const result=daily.replay(c.day,c.rounds);
   if(result.ok&&!result.ended){
    L.cur={day:c.day,rounds:c.rounds,startedAt:dailyCount(c.startedAt)};
@@ -3603,7 +3607,7 @@ function dailyBlocked(){
 }
 function startDaily(){
  if(!gameSessionActive())return;
- if(dailyOn())return hideHome();
+ if(dailyOn()&&!dropStaleDaily())return hideHome();
  const why=dailyBlocked();if(why)return toast(why);
  const L=dailyLog();
  if(!L.cur&&L.days[dayStr()])return dailyResult(dayStr());
@@ -3676,6 +3680,7 @@ function recordDaily(){
  const {dec,ok,net,won,lost,push}=SH;
  const results=SH.daily.results;
  L.days[day]={chips:P.bank,net,ok,dec,hands:c.rounds.length,won,lost,push,results,streak:L.streak,saved};
+ L.days=Object.fromEntries(Object.entries(L.days).sort(([a],[b])=>a<b?-1:1).slice(-120));/* keep the last 120 results so the save stays small */
  L.queue.push({day,rounds:c.rounds,private:!P.set.dailyName});L.cur=null;
  Object.assign(SH.daily,{done:1,ok,dec,streak:L.streak});reshuffle=true;shoeReport(false)
 }
@@ -3696,7 +3701,8 @@ function dailyHome(){
 }
 function openDaily(){
  $('#hDaily').focus({preventScroll:true});
- if(dailyOn())return hideHome();
+ if(dailyOn()&&!dropStaleDaily())return hideHome();
+ dropStaleDaily();
  const L=dailyLog(),day=dayStr();
  if(!L.cur&&L.days[day])return dailyResult(day);
  const why=dailyBlocked();if(why)return toast(why);
@@ -3721,10 +3727,10 @@ function dailyResult(day,review=false){
  <p class="note">${r.saved?'Your free miss kept your '+r.streak+'-day streak. ':''}${dailyStatus(dayStr())}</p>
  ${r.chips==null?'':`<div id="dailyRank" role="status" aria-live="polite">Checking rankings…</div>
  <div class="row"><button class="btn pri" id="dailyShare">Share</button><button class="btn" data-close>${review?'Review shoe':'Done'}</button></div>
- <h3>Friends</h3><p>Your friend code <b id="dailyCode">${daily.friendCode(L.id)}</b></p>
+ <h3>Friends</h3><p id="dailyCodeLine">${L.code?`Your friend code <b id="dailyCode">${L.code}</b>`:'Your friend code appears when you’re online.'}</p>
  <form id="dailyAdd"><input id="dailyFriend" aria-label="Add a friend" maxlength="6" placeholder="Friend code" autocomplete="off" autocapitalize="characters"><button class="btn">Add a friend</button></form>
  <div id="dailyFriends"></div><h3>Top 10</h3><div id="dailyTop"></div>`}
- <button class="btn" data-close>${review?'Review shoe':'Close'}</button>`;
+ ${r.chips==null?`<button class="btn" data-close>${review?'Review shoe':'Close'}</button>`:''}`;
  body.scrollTop=0;openM('m-daily');
  if(r.chips==null)return;
  $('#dailyShare').onclick=async()=>{
@@ -3736,7 +3742,7 @@ function dailyResult(day,review=false){
  };
  $('#dailyAdd').onsubmit=e=>{
   e.preventDefault();const input=$('#dailyFriend'),code=input.value.trim().toUpperCase();
-  if(!daily.validCode(code)||code===daily.friendCode(L.id))return toast('Enter a friend’s six-character code.');
+  if(!daily.validCode(code)||code===L.code)return toast('Enter a friend’s six-character code.');
   if(L.friends.includes(code))return toast('You already added that friend.');
   if(L.friends.length>=50)return toast('You can add up to 50 friends.');
   L.friends.push(code);input.value='';savePractice();dailySync(day)
@@ -3759,10 +3765,11 @@ async function dailyRequest(path,body){
   return await response.json()
  }finally{clearTimeout(timeout)}
 }
-function dailyBoard(board){
+function dailySetCode(code){if(!daily.validCode(code)||code===dailyLog().code)return;dailyLog().code=code;savePractice();const el=$('#dailyCodeLine');if(el)el.innerHTML=`Your friend code <b id="dailyCode">${code}</b>`}
+function dailyBoard(board,late){
  const rank=$('#dailyRank'),me=board?.me;
  rank.dataset.rank=me?dailyRank({rank:dailyCount(me.rank),of:dailyCount(board.of)}):'';
- rank.textContent=rank.dataset.rank||offlineDaily;
+ rank.textContent=rank.dataset.rank||(late?'This day can no longer be ranked.':offlineDaily);
  const line=p=>`<div><b>#${dailyCount(p.rank)}</b> ${esc(String(p.name))} <strong>${fm(p.chips)}</strong></div>`;
  $('#dailyTop').innerHTML=board?board.top.map(line).join(''):'';
  $('#dailyFriends').innerHTML=board?board.friends.map(f=>f.played===false?'<p>'+esc(String(f.code))+' · Not played yet</p>':line(f)).join(''):dailyLog().friends.join(' · ')
@@ -3780,7 +3787,7 @@ async function dailySync(day=visibleDaily()){
    try{
     const score=await dailyRequest('/daily/score',{id:L.id,day:q.day,name:q.private?'Player':dailyName(),rounds:q.rounds});
     if(!dailyCount(score.rank)||!dailyCount(score.of))throw new Error('rank');
-    Object.assign(L.days[q.day],{rank:score.rank,of:score.of})
+    Object.assign(L.days[q.day],{rank:score.rank,of:score.of});dailySetCode(score.code)
    }catch(e){
     // A score outside the server's date window can no longer be submitted.
     if(e.status!==400||dayGap(new Date().toISOString().slice(0,10),q.day)<=1)throw e
@@ -3790,10 +3797,10 @@ async function dailySync(day=visibleDaily()){
   if(day&&visibleDaily()===day&&gameSessionActive()){
    const board=await dailyRequest('/daily/board?'+new URLSearchParams({day,id:L.id,friends:L.friends.join(',')}));
    if(visibleDaily()!==day||!gameSessionActive())return;
-   dailyBoard(board);
+   dailySetCode(board.code);dailyBoard(board);
    if(board.me){Object.assign(L.days[day],{rank:dailyCount(board.me.rank),of:dailyCount(board.of)});savePractice()}
   }
- }catch{if(day&&visibleDaily()===day)dailyBoard(null)}
+ }catch(e){if(day&&visibleDaily()===day)dailyBoard(null,e.status===400&&dailyStale(day))}
  finally{
   dailySending=false;
   if(!$('#home').hidden)dailyHome();

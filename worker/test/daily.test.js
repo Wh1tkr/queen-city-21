@@ -47,7 +47,7 @@ test('Daily preflight, session, size limits and tampered scores',async()=>{
 
 test('first score wins, ties stay in order, top ten and friend codes disclose no ids',async()=>{
   const token=await session(), rounds=play(19), chips=daily.replay(day,rounds).chips;
-  const players=Array.from({length:11},()=>id()), missing=id();
+  const players=Array.from({length:11},()=>id());
   const submit=(i,game=rounds)=>request('/daily/score',token,{day,id:players[i],name:'Player '+i,rounds:game});
   const scores=[];
   for(let i=0;i<players.length;i++){
@@ -61,9 +61,16 @@ test('first score wins, ties stay in order, top ten and friend codes disclose no
   }
   const duplicate=await (await submit(0,play(31))).json();
   assert.deepEqual(duplicate,{...scores[0],of:scores.at(-1).of});
-  const friends=[players[0],missing].map(daily.friendCode);
+  assert.ok(scores.every(score=>daily.validCode(score.code)));
+  // A copied id prefix must not reproduce a friend's code: codes are keyed with the service secret.
+  const lookalike=players[0].slice(0,8)+id().slice(8);
+  const other=await (await request('/daily/board?'+new URLSearchParams({day,id:lookalike}),token)).json();
+  assert.ok(daily.validCode(other.code));
+  assert.notEqual(other.code,scores[0].code);
+  const friends=[scores[0].code,other.code];
   const board=await (await request('/daily/board?'+new URLSearchParams({day,id:players[10],friends}),token)).json();
   assert.equal(board.day,day);
+  assert.equal(board.code,(await (await request('/daily/board?'+new URLSearchParams({day,id:players[10]}),token)).json()).code);
   assert.equal(board.of,scores.at(-1).of);
   assert.equal(board.top.length,10);
   assert.deepEqual(board.top.map(p=>p.rank),[1,2,3,4,5,6,7,8,9,10]);

@@ -212,16 +212,23 @@ async function dailyRequest(request, env, url) {
   if (!daily.validDay(day) || Math.abs(Date.parse(day) / 86400000 - today) > 1) return fail(400, 'bad day');
   if (typeof id !== 'string' || !HEX32.test(id)) return fail(400, 'bad id');
   const board = env.DAILY.get(env.DAILY.idFromName(day));
+  const code = await dailyCode(env, id);
   if (score) {
     if (Object.keys(data).length !== 4 || typeof name !== 'string' || !name.trim() ||
         name.length > 16 || /[\x00-\x1f\x7f]/.test(name) || !daily.validRounds(rounds)) return fail(400, 'bad score');
     const result = daily.replay(day, rounds);
     if (!result.ok || !result.ended) return fail(400, 'invalid challenge');
-    return json(await board.submit(id, name.trim(), result.chips));
+    return json({...await board.submit(id, code, name.trim(), result.chips), code});
   }
   const friends = data.friends ? data.friends.split(',') : [];
   if (friends.length > 50 || !friends.every(daily.validCode)) return fail(400, 'bad friends');
-  return json({day, ...await board.read(id, friends)});
+  return json({day, code, ...await board.read(id, friends)});
+}
+
+// A friend code is keyed with the service's secret, so nobody can choose an id that takes over someone else's code.
+async function dailyCode(env, id) {
+  const bits = parseInt((await hmac(env.SIGNING_SECRET, 'daily-code:' + id)).slice(0, 8), 16) >>> 2;
+  return [25, 20, 15, 10, 5, 0].map(n => daily.CODE_ALPHABET[(bits >>> n) & 31]).join('');
 }
 
 // One object per day. SQLite row order breaks ties even within one millisecond.
@@ -246,8 +253,8 @@ export class Daily extends DurableObject {
     return this.sql.exec('SELECT count(*) AS n FROM scores').one().n;
   }
 
-  submit(id, name, chips) {
-    this.sql.exec('INSERT OR IGNORE INTO scores(id,code,name,chips) VALUES (?,?,?,?)', id, daily.friendCode(id), name, chips);
+  submit(id, code, name, chips) {
+    this.sql.exec('INSERT OR IGNORE INTO scores(id,code,name,chips) VALUES (?,?,?,?)', id, code, name, chips);
     return {...this.standing(id), of: this.count()};
   }
 

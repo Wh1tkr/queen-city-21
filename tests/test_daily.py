@@ -177,6 +177,34 @@ class DailyTests(unittest.TestCase):
             self.assertIsNone(page.evaluate("__bj.P.train.dly.cur"))
             self.assertEqual(page.evaluate("__bj.P.bank"), 2345.5)
 
+    def test_old_unfinished_challenge_expires(self):
+        page = self.game("2026-03-14")
+        self.start(page)
+        page.locator("#bMenu").click()
+        page.locator("#bHome").click()
+        self.assertEqual(page.evaluate("[__bj.P.bank,__bj.P.stash,__bj.P.train.dly.cur.day]"), [2345.5, None, "2026-03-14"])
+        # A challenge from yesterday can still be finished and ranked.
+        page.clock.set_fixed_time("2026-03-15T16:00:00Z")
+        page.locator("#hDaily").click()
+        expect(page.locator("#tableGlance b")).to_have_text("Daily · hand 1 of 20")
+        page.locator("#bMenu").click()
+        page.locator("#bHome").click()
+        # Two days later it is too old to rank, so it is dropped and today's challenge is offered.
+        page.clock.set_fixed_time("2026-03-17T16:00:00Z")
+        page.locator("#hDaily").click()
+        expect(page.locator("#toast")).to_contain_text("from Mar 14 expired")
+        expect(page.locator("#dailyStart")).to_be_visible()
+        self.assertIsNone(page.evaluate("__bj.P.train.dly.cur"))
+        self.assertEqual(page.evaluate("[__bj.P.bank,__bj.P.stash]"), [2345.5, None])
+        page.locator("#dailyStart").click()
+        self.assertEqual(page.evaluate("__bj.P.train.dly.cur.day"), "2026-03-17")
+        # An old challenge still open in a saved game is dropped on load and the real bankroll comes back.
+        page.clock.set_fixed_time("2026-03-20T16:00:00Z")
+        page.reload()
+        wait_for_game(page)
+        self.assertIsNone(page.evaluate("__bj.P.train.dly.cur"))
+        self.assertEqual(page.evaluate("[__bj.P.bank,__bj.P.stash]"), [2345.5, None])
+
     def test_legacy_and_damaged_saves(self):
         page = self.game()
         edit_saved_game(page, """s=>{s.profile.train.dly={n:8,last:'2026-01-29',best:7,streak:4,flawless:1,
@@ -224,9 +252,9 @@ class DailyTests(unittest.TestCase):
                 return route.fulfill(json=dict(token="test", expiresAt=2**51), headers=headers)
             if req.url.endswith("/score"):
                 sent.append(req.post_data_json)
-                return route.fulfill(json=dict(rank=2, of=2, chips=0), headers=headers)
+                return route.fulfill(json=dict(rank=2, of=2, chips=0, code="K7M2Q9"), headers=headers)
             entry = dict(rank=1, name="<img src=x>", chips=1500)
-            route.fulfill(json=dict(day="2026-03-14",of=2,top=[entry],me=dict(rank=2,chips=0),
+            route.fulfill(json=dict(day="2026-03-14",code="K7M2Q9",of=2,top=[entry],me=dict(rank=2,chips=0),
                                     friends=[dict(code="ABCDEF",**entry)] if "ABCDEF" in req.url else []), headers=headers)
 
         page.route("https://*.workers.dev/**", service)
@@ -236,6 +264,11 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(sent[0]["name"], "Player")
         self.assertEqual(sent[0]["day"], "2026-03-14")
         self.assertEqual(page.evaluate("QC21Save.load().profile.train.dly.queue"), [])
+        expect(page.locator("#dailyCode")).to_have_text("K7M2Q9")
+        self.assertEqual(page.evaluate("QC21Save.load().profile.train.dly.code"), "K7M2Q9")
+        page.locator("#dailyFriend").fill("k7m2q9")
+        page.locator("#dailyAdd button").click()
+        expect(page.locator("#toast")).to_contain_text("six-character code")
         page.locator("#dailyFriend").fill("abcdef")
         page.locator("#dailyAdd button").click()
         expect(page.locator("#dailyFriends")).to_contain_text("<img src=x>")

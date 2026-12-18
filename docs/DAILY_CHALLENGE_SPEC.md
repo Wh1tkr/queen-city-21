@@ -23,7 +23,7 @@ One reason to open the game every day: the same shuffle and the same $1,000 for 
   One square per round: 🟨 blackjack, 🟩 win, 🟥 loss (bust included), ⬜ push. Rank line omitted when offline.
 - **Streak:** days with a finished challenge. One free miss per rolling 7 days: if exactly one day was missed and no free miss was used in the 7 days before it, the streak continues and the result sheet says "Your free miss kept your 5-day streak." Shown on home and results ("free miss ready" or "free miss used, back Dec 23").
 - **Bankroll, stats, history:** the real bankroll is never changed by the challenge. Challenge rounds appear in Hand history marked "Daily Challenge" and count toward decision accuracy and badges, but not toward bankroll net, best or worst (same rule as table chips today). Existing badges `daily1`, `daily7`, `dailyP` keep working from the new log.
-- **Reload or app close mid-challenge:** the challenge resumes at the same hand with the same chips (see Resume). Only one challenge per local date; a challenge started before midnight counts for the day it started and can be finished after midnight.
+- **Reload or app close mid-challenge:** the challenge resumes at the same hand with the same chips (see Resume). Only one challenge per local date; a challenge started before midnight counts for the day it started and can be finished after midnight, while its day is still within one day of the UTC date. After that it is dropped ("Your unfinished Daily Challenge from Mar 14 expired"), the real bankroll returns and today's challenge is offered.
 
 ## Shared engine: `daily.js`
 
@@ -44,7 +44,7 @@ New Durable Object class `Daily` (SQLite), migration `v2` with `new_sqlite_class
 
 - `POST /daily/score` `{day, id, name, rounds}`. `id` is a random 32-hex daily player id kept in `P.train.dly.id` (separate from the anonymous hand-sharing id, because rankings are not anonymous: they show a name). `day` must be within one day of the server's UTC date. The Worker replays with `daily.js`, stores `(day, id)` once (first submission wins; a repeat returns the stored result), and returns `{chips, rank, of}`. Tampered rounds are refused with 400.
 - `GET /daily/board?day=…&id=…&friends=CODE1,CODE2` returns `{day, of, top:[{rank,name,chips}] (10), me:{rank,chips}|null, friends:[{code,name,chips,rank}|{code,played:false}]}`.
-- Friend code: 6 characters derived from the id (for example the first 30 bits of SHA-256(id) in Crockford base32), computed the same way on the page and Worker. Friends are stored on the device in `P.train.dly.friends` (max 50 codes). No accounts.
+- Friend code: 6 Crockford base32 characters from the first 30 bits of HMAC-SHA256(SIGNING_SECRET, 'daily-code:'+id), computed only by the Worker and returned as `code` by both endpoints, so nobody can choose an id that takes over someone else's code. The page stores it in `P.train.dly.code` and shows "appears when you're online" until it has one. Friends are stored on the device in `P.train.dly.friends` (max 50 codes). No accounts. (Changed in review 2026-12-18; Codex's first version used the id's own first 30 bits.)
 - Name: `myName()` (already cleaned), max 16 characters. A Settings → Privacy switch "Show my name in Daily rankings" (default on); off sends "Player".
 - Offline or service down: the challenge still plays and the streak still counts; the score is queued and sent when the connection returns; the result sheet says "Rankings will appear when you're back online."
 - Ties: equal chips rank by submission time.
