@@ -198,9 +198,9 @@ class TrainingTests(unittest.TestCase):
                 for(let i=0;i<300;i++){
                     const b=__bj.betItem();bets[+b.say.split(' ')[2].slice(0,-1).replace('−','-')]=+b.a;
                 }
-                return [bets,card('ramp').a,card('ramp').why,card('neg').why,L[4].steps[4].say,
+                return [bets,card('ramp').a,card('ramp').why,card('neg').why,L[4].steps[4].q.why,
                     __bj.memRules().find(s=>s.g==='count').items[3].why,__bj.betItem().why(true),
-                    __bj.chartCode('H11',11),L[1].steps[1].say];
+                    __bj.chartCode('H11',11),L[1].steps[1].q.why];
             }""", table)
             self.assertEqual(data[0], {str(i): 2 ** min(3, max(0, i-threshold+1)) for i in range(-2, 7)})
             self.assertEqual(data[1], f"{data[0]['3']} units")
@@ -311,6 +311,9 @@ class TrainingTests(unittest.TestCase):
         # Every picture draws real game cards and none is left empty.
         for pic, cards in (("soft", 3), ("double", 3), ("split", 6), ("hilo", 13)):
             self.open_step(pic=pic)
+            if pic != "hilo":
+                expect(page.locator(".tpic")).to_have_count(0)
+                page.locator("#tBody [data-o]").first.click()
             expect(page.locator(".tpic")).to_have_count(1)
             self.assertEqual(page.locator(".tpic [data-pc] .card").count(), cards, pic)
 
@@ -345,6 +348,377 @@ class TrainingTests(unittest.TestCase):
         expect(row).to_have_count(1)
         expect(row.locator("span:not(.h)")).to_have_count(10)
         expect(row.locator(".up")).to_have_count(1)
+
+    def start_practice(self, cards, test=False):
+        self.page.evaluate("([cards,test])=>__bj.practice.fixed(cards.split(' '),test)", [cards, test])
+        self.page.locator("#psNext").click()
+
+    def play_session(self, test):
+        return self.page.evaluate(r"""test => {
+            const {practice:p,TR}=__bj, $=q=>document.querySelector(q), click=q=>$(q).click();
+            const s=TR.ps,checks=[],before=p.live(),book=JSON.stringify(__bj.P.train.cells);
+            let seen=0,leaks=0,shuffles=0;
+            for(let n=1;n<=(test?60:16);n++){
+                if(s.state==='over'&&s.at>=s.cut){
+                    click('#psNext');
+                    if(s.state!=='ready'||s.run!==0||!$('#tBody').innerText.includes('shuffled'))throw Error('Cut card');
+                    shuffles++;seen=0;
+                }
+                click('#psNext');
+                const inspect=()=>{
+                    if(test&&($('#psFeedback').textContent||/plays right|counts right|book says|Not quite|Right\./.test($('#tBody').innerText)))leaks++;
+                };
+                inspect();
+                while(s.state==='play'){
+                    const a=p.grade(s,'stand').basic;
+                    click('[data-play="'+a+'"]');
+                    if(!test)click('#psNext');
+                    inspect();
+                }
+                if(!s.open||$('.ps .down'))throw Error('Missing reveal');
+                for(const el of document.querySelectorAll('.ps .card')){
+                    const r=el.dataset.rank;
+                    seen+=['2','3','4','5','6'].includes(r)?1:['7','8','9'].includes(r)?0:-1;
+                }
+                if(s.run!==seen)throw Error('Recount at hand '+n);
+                if($('#psForm')){
+                    const tc=Math.round(seen*52/(s.deck.length-s.at))||0;
+                    if(p.trueCount(s)!==tc)throw Error('True count at hand '+n);
+                    checks.push(n);
+                    $('#psRun').value=String(seen);$('#psTC').value=String(tc);
+                    if(test)$('#psBet').value=String(p.betRamp().units(tc));
+                    click('#psForm [type=submit]');
+                    if(s.state==='check')throw Error('Check did not submit');
+                    if(!test&&!$('#psFeedback').textContent.includes('Right.'))throw Error('Count feedback');
+                    if(s.state!=='end')inspect();
+                }
+            }
+            return [checks,before===p.live(),leaks,s.counts,s.correct,s.sized,book===JSON.stringify(__bj.P.train.cells),s.state,shuffles];
+        }""", test)
+
+    def test_coaching_waits_before_dealing_and_protects_the_hole(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        self.tab("drill")
+        page.locator('[data-shoe="coach"]').click()
+        self.start_practice("5S 6D 6H KH 10C 9D")
+        hole = page.locator("#psDealer .down")
+        expect(hole).to_have_attribute("aria-label", "Face-down card")
+        self.assertFalse(hole.evaluate("e=>!!e.querySelector('.front,svg')||!!e.dataset.rank||!!e.dataset.suit"))
+        feedback = page.locator("#psFeedback").element_handle()
+        self.assertEqual(feedback.get_attribute("aria-live"), "polite")
+        page.keyboard.press("h")
+        self.assertTrue(feedback.evaluate("e=>e.isConnected&&e.textContent.includes('Not quite. The book says double')"))
+        self.assertEqual(page.evaluate("__bj.TR.ps.at"), 4)
+        page.keyboard.press("Enter")
+        expect(page.locator("#psH0 .card")).to_have_count(3)
+        self.start_practice("5S 6D 6H KH 10C 9D")
+        page.keyboard.press("d")
+        expect(page.locator("#psFeedback")).to_contain_text("Right. The book says double")
+        page.keyboard.press("Enter")
+        self.assertEqual(page.evaluate("__bj.TR.ps.h[0].net"), 30)
+        self.assertEqual(page.evaluate("__bj.P.train.cells['H17-DAS']['H11-6']"), [2, 1, 1])
+        # 16 vs 10 at a rounded true count of zero. The unseen 2 must not be counted.
+        self.start_practice("10D QS 6H 2C 9S")
+        self.assertEqual(page.evaluate("__bj.TR.ps.run"), -1)
+        page.keyboard.press("s")
+        expect(page.locator("#psFeedback")).to_contain_text("Right. The book says hit")
+        expect(page.locator("#psFeedback")).to_contain_text("stand also counts")
+        self.assertTrue(page.evaluate("!__bj.P.train.cells['H17-DAS']['H16-10']"))
+
+    def test_practice_fixed_shoes_and_rules(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        actual = page.evaluate("""() => {
+            const p=__bj.practice, $=q=>document.querySelector(q);
+            function play(table,cards,...moves){
+                __bj.setTable(table);
+                p.fixed(cards.split(' '));$('#psNext').click();
+                const s=__bj.TR.ps;
+                for(const move of moves){
+                    const b=$('[data-play="'+move+'"]');
+                    if(!b||b.disabled)throw Error(move+' unavailable');
+                    b.click();$('#psNext').click();
+                }
+                if(!s.open)throw Error('Incomplete '+cards);
+                return [s.d.length,s.h.map(h=>h.net),s.h.map(h=>h.cards.length)];
+            }
+            return [
+                play('floor','AS 9D KH 7S'),
+                play('floor','10S AD 9H KS'),
+                play('floor','AS 10D QH AC'),
+                play('floor','10S 9D 9H KS','stand'),
+                play('floor','5S 6D 6H 10S KH 9S','double'),
+                play('floor','AS 6D AH 10S KH AC 9S','split'),
+                play('floor','8S 6D 8H 10S 8C 8D 3H 2S 4S 5S 9S','split','split','split',
+                     'stand','stand','stand','stand'),
+                play('floor','KS 6D 9H AS 3S','stand'),
+                play('high','KS 6D 9H AS 3S','stand'),
+                play('floor','10S 9C 5H 7D QS','hit'),
+                play('floor','10S 6D QH 10H 9C 9S 9D','split','stand','stand')
+            ];
+        }""")
+        self.assertEqual(actual, [
+            [2, [22.5], [2]], [2, [-15], [2]], [2, [0], [2]], [2, [0], [2]],
+            [3, [30], [3]], [3, [15, 15], [2, 2]], [3, [15] * 4, [2] * 4],
+            [3, [-15], [2]], [2, [50], [2]], [2, [-15], [3]], [3, [15, 15], [2, 2]],
+        ])
+        page.evaluate("""() => {
+            Object.assign(__bj.P.set.custom,{bj65:true,das:false,min:25});
+            __bj.TABLES.custom=__bj.customTable();__bj.setTable('custom');
+        }""")
+        self.start_practice("AS 6D KH 10C")
+        self.assertEqual(page.evaluate("__bj.TR.ps.h[0].net"), 30)
+        self.start_practice("8S AD 8H 6C 3H")
+        expect(page.locator("#tBody")).to_contain_text("Insurance is skipped")
+        page.keyboard.press("p")
+        page.keyboard.press("Enter")
+        expect(page.locator('[data-play="double"]')).to_be_disabled()
+
+    def test_coached_shoe_recounts_visible_cards_without_live_changes(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        page.locator('[data-shoe="coach"]').click()
+        results = self.play_session(False)
+        self.assertEqual(results[:6], [[5, 10, 15], True, 0, 6, 6, 0])
+        self.assertEqual(results[7], "over")
+
+    def test_high_count_shoes(self):
+        good, checks = self.page.evaluate("""() => {
+            const p=__bj.practice;
+            let good=0,checks=0;
+            for(const table of ['floor','high','custom']){
+                __bj.setTable(table);
+                for(let j=0;j<40;j++){
+                    const s=p.make(false,true);
+                    if(s.start!==s.rules.decks*52-s.deck.length)throw Error('Wrong starting count');
+                    let seen=s.start;
+                    while(s.at<s.cut){
+                        p.deal(s);
+                        while(s.state==='play')p.act(s,p.grade(s,'stand').basic);
+                        for(const c of [...s.d,...s.h.flatMap(h=>h.cards)]){
+                            const v=__bj.cv(c);
+                            seen+=v<=6?1:v>=10?-1:0;
+                        }
+                        if(s.run!==seen)throw Error('Starting count plus visible cards');
+                        if(s.state==='check'){
+                            const tc=Math.round(seen*52/(s.deck.length-s.at));
+                            if(tc!==p.trueCount(s))throw Error('Wrong decks left');
+                            checks++;if(tc>=2)good++;
+                            p.check(s,seen,tc);
+                        }
+                    }
+                }
+            }
+            return [good,checks];
+        }""")
+        self.assertGreater(checks, 600)
+        self.assertGreater(good / checks, .6)
+
+    def test_full_shoe_scoring_badge_and_later_failure(self):
+        page = self.page
+        self.assertEqual(page.evaluate("""() => [[950,900],[949,900],[950,899]].map(([right,correct])=>
+            __bj.practice.score({right,plays:1000,correct,counts:1000}).pass)"""), [True, False, False])
+        # Grade the bet against the shoe, even when the player's true count is wrong.
+        self.assertEqual(page.evaluate("""() => {
+            const p=__bj.practice,s=p.make(true,true);
+            p.check(s,0,10,1);
+            return [s.high,s.correct,s.counts,s.sized];
+        }"""), [False, 1, 2, 1])
+        page.evaluate("__bj.setTable('high')")
+        page.locator("#hTrain").click()
+        page.locator('[data-shoe="exam"]').click()
+        expect(page.locator("#tBody")).not_to_contain_text("High-count")
+        results = self.play_session(True)
+        self.assertEqual(results[:8], [list(range(5, 61, 5)), True, 0, 24, 24, 12, True, "end"])
+        self.assertGreaterEqual(results[8], 1)
+        expect(page.locator("#tBody")).to_contain_text("Passed")
+        date = page.evaluate("__bj.P.train.testPassed")
+        self.assertRegex(date, r"^\d{4}-\d\d-\d\d$")
+        self.tab("plan")
+        expect(page.locator("#tBody .ready")).to_contain_text("Ready · " + date)
+        missed, saved = page.evaluate("""() => {
+            const $=q=>document.querySelector(q);
+            __bj.setTable('floor');
+            __bj.practice.fixed(Array(60).fill(['10S','9C','5H','8D']).flat(),true);
+            for(let n=1;n<=60;n++){
+                $('#psNext').click();$('[data-play="stand"]').click();
+                if(n%5===0){
+                    $('#psRun').value='99';$('#psTC').value='99';$('#psBet').value='1';
+                    $('#psForm [type=submit]').click();
+                }
+                if(n<60&&(/book says|plays right|missed plays|not quite/i.test($('#tBody').innerText)
+                    ||$('#tBody').querySelector('.psMiss,.wrong,.right')))throw Error('Early feedback');
+            }
+            return [$('.psMiss').innerText,__bj.P.train.testPassed];
+        }""")
+        self.assertIn("10 + 5 against 9", missed)
+        self.assertIn("stand. Correct play: hit", missed)
+        self.assertEqual(saved, date)
+        page.reload()
+        wait_for_game(page)
+        self.assertEqual(page.evaluate("__bj.P.train.testPassed"), date)
+
+    def test_guided_hand_at_all_tables(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        self.tab("lessons")
+        for table in ("floor", "high", "custom"):
+            lines, h17, watched = page.evaluate("""table => {
+            __bj.setTable(table);
+            const $=q=>document.querySelector(q),next=()=>$('#watchNext').click();
+            $('#watchGo').click();
+            const lines=[],cards=sel=>[...document.querySelectorAll(sel+' .card')].filter(c=>c.dataset.rank).map(c=>({r:c.dataset.rank}));
+            for(let j=0;j<11;j++){
+                const d=cards('#tD'),p=cards('#tP');
+                if(j===3){
+                    const a=__bj.bestPlay(p,__bj.cv(d[0]),{...__bj.TABLES[table],dbl:true});
+                    $('[data-watch="'+a+'"]').click();
+                    if(!$('#tFb').textContent.startsWith('Right'))throw Error('Book choice');
+                }
+                if(j===7&&__bj.bestPlay(p,9,{dbl:true})!=='hit')throw Error('Wrong stiff play');
+                lines.push([$('.bubble').innerText,__bj.hv(d),__bj.hv(p),d.length]);next();
+            }
+            return [lines,__bj.TABLES[table].h17,__bj.P.train.watched];
+        }""", table)
+            self.assertTrue(watched)
+            self.assertEqual(lines[4][1], {"t": 17, "soft": True})
+            self.assertEqual(lines[6][1], {"t": 17, "soft": not h17})
+            self.assertEqual(lines[6][3], 3 if h17 else 2)
+            self.assertEqual(lines[6][2]["t"], 19)
+            self.assertIn("You collect $100", lines[6][0])
+            self.assertEqual(lines[8][2]["t"], 23)
+            self.assertIn("lose $50 right away", lines[8][0])
+            self.assertEqual(lines[10][1]["t"], 26)
+            self.assertIn("still lose $50", lines[10][0])
+            expect(page.locator("#watchGo")).to_contain_text("Done")
+
+    def test_all_lesson_checks_and_workout_resume(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        page.locator("#wkGo").click()
+        self.answer()
+        self.tab("lessons")
+        for i in range(6):
+            a, b, c = page.evaluate("""i => {
+            const $=q=>document.querySelector(q),click=q=>$(q).click(),t=__bj.P.train;
+            click('[data-l="'+i+'"]');
+            for(const st of __bj.lessons()[i].steps){
+                if(st.q)click('[data-o="'+st.q.a+'"]');
+                click('#tNext');
+            }
+            const check=miss=>{
+                const keys=[];
+                for(let j=0;j<3;j++){
+                    const q=__bj.QZ.q;keys.push(q.key);
+                    [...document.querySelectorAll('[data-qo]')].find(b=>!b.disabled&&
+                        (b.dataset.qo===q.a)!==(miss&&j===1)).click();
+                    click('#qNext');
+                }
+                return [keys,__bj.QZ.ok,t.done[i],t.mastered[i]||0];
+            };
+            const a=check(true);click('#qQuit');click('[data-check="'+i+'"]');
+            const b=check(false);click('#qAgain');
+            const c=check(true);click('#qQuit');
+            return [a,b,c];
+        }""", i)
+            self.assertEqual(a[1:], [2, 1, 0])
+            self.assertEqual(b[1:], [3, 1, 1])
+            self.assertEqual(c[1:], [2, 1, 1])
+            self.assertEqual(len(set(a[0] + b[0])), 6)
+            expect(page.locator(f'[data-l="{i}"]')).to_contain_text("Mastered")
+        self.tab("plan")
+        page.locator("#wkGo").click()
+        self.assertEqual(page.evaluate("[__bj.QZ.title,__bj.QZ.ok,__bj.QZ.i]"), ["Daily workout", 1, 0])
+        expect(page.locator("#qNext")).to_be_enabled()
+
+    def test_lessons_wait_for_next_even_at_speed(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        page.evaluate("__bj.P.train.pace='speed'")
+        self.tab("lessons")
+        page.locator('[data-l="1"]').click()
+        page.locator('[data-o="double"]').click()
+        page.wait_for_timeout(1500)  # Longer than any automatic advance at speed 3.
+        self.assertEqual(page.evaluate("__bj.TR.step"), 0)
+        expect(page.locator("#tFb")).to_contain_text("exactly one more card")
+        self.tab("lessons")
+        page.locator("#watchGo").click()
+        for _ in range(3):
+            page.locator("#watchNext").click()
+        page.locator('[data-watch="stand"]').click()
+        page.wait_for_timeout(1500)
+        self.assertEqual(page.evaluate("__bj.TR.step"), 3)
+
+    def test_training_save_repairs_invalid_new_fields(self):
+        page = self.page
+        for train in ({}, {"watched": "yes", "mastered": [1], "testPassed": "2026-02-30"},
+                      {"watched": True, "mastered": {"1": 1, "2": 0, "3": "1", "6": 1}, "testPassed": {}}):
+            edit_saved_game(page, "(saved,t)=>{saved.profile.train=t}", train)
+            for _ in range(2):
+                page.reload()
+                wait_for_game(page)
+                expected = train.get("watched") is True
+                self.assertEqual(page.evaluate("""() => {
+                    const t=__bj.P.train;return [t.watched,t.mastered,t.testPassed]
+                }"""), [expected, {"1": 1} if expected else {}, ""])
+
+    def test_new_screens_fit_and_have_touch_targets(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        for w, h in [(390, 844), (320, 568), (768, 1024), (1366, 768)]:
+            page.set_viewport_size({"width": w, "height": h})
+            page.wait_for_function("w=>innerWidth===w", arg=w)
+            issues = page.evaluate("""() => {
+            const B=document.querySelector('#tBody'),issues=[];
+            const check=name=>{
+                if(B.scrollWidth>B.clientWidth||document.documentElement.scrollWidth>innerWidth)issues.push(name+' overflow');
+                for(const el of document.querySelectorAll('#train button')){
+                    const r=el.getBoundingClientRect();
+                    if(r.width&&(r.width<44||r.height<44))issues.push([name,el.textContent,r.width,r.height]);
+                }
+            };
+            const click=q=>document.querySelector(q).click();
+            click('[data-tab="lessons"]');check('list');click('#watchGo');check('bet');
+            for(let i=0;i<3;i++)click('#watchNext');
+            check('choice');click('[data-tab="plan"]');check('plan');
+            click('[data-shoe="coach"]');if(!document.querySelector('[data-newshoe="high"]'))click('[data-newshoe="coach"]');check('setup');click('[data-newshoe="high"]');check('high');
+            __bj.practice.fixed('8S 6D 8H 10S 8C 8D 3H 2S 4S 5S 9S'.split(' '));
+            click('#psNext');check('play');
+            for(let i=0;i<3;i++){click('[data-play="split"]');check('feedback');click('#psNext')}
+            check('four');
+            __bj.practice.fixed(Array(5).fill(['AS','6D','KH','10S']).flat(),true);
+            for(let i=0;i<5;i++)click('#psNext');
+            check('test count');return issues;
+        }""")
+            self.assertEqual(issues, [], w)
+
+    def test_practice_pause_cancels_speed_and_test_resumes(self):
+        page = self.page
+        page.locator("#hTrain").click()
+        page.evaluate("__bj.P.train.pace='speed'")
+        self.start_practice("5S 6H 6D KS 9C")
+        page.evaluate("""() => {
+            document.querySelector('[data-play=double]').click();
+            document.querySelector('[data-tab=plan]').click();
+        }""")
+        page.wait_for_timeout(650)
+        self.assertEqual(page.evaluate("[__bj.TR.advance,__bj.TR.ps.at]"), [0, 4])
+        self.start_practice("5S 6H 6D KS 9C 9H")
+        page.keyboard.press("h")
+        page.wait_for_timeout(650)
+        self.assertEqual(page.evaluate("[__bj.TR.advance,__bj.TR.ps.at]"), [0, 4])
+        self.start_practice("5S 6H 6D KS 9C 9H")
+        page.keyboard.press("d")
+        page.wait_for_function("__bj.TR.ps.state==='over'")
+        self.assertEqual(page.evaluate("__bj.TR.ps.at"), 6)
+        self.start_practice("8D 6S 8C 10H 3D", True)
+        page.locator('[data-tab="plan"]').press("Enter")
+        page.locator('[data-shoe="exam"]').click()
+        page.keyboard.press("p")
+        page.locator("#tBack").press("Space")
+        expect(page.locator("#train")).to_be_hidden()
+        self.assertEqual(page.evaluate("[__bj.TR.ps.at,__bj.TR.ps.h.length,__bj.TR.advance]"), [5, 2, 0])
 
 if __name__ == "__main__":
     unittest.main()
