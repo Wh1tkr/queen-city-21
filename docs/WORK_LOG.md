@@ -1308,3 +1308,19 @@ AUDIO-003 build d688fdac2693 published. PR #56 ae98781 merged as 5a43cf8. Pages 
 SOCIAL-001 build bc400385dbdb on feature/social-seats from efc3a6d. Six saved avatar choices before joining or hosting, seat icons, six shared chat reactions with timed seat feedback, active player name and steady turn highlights. The host supplies sender identity. No changes to rules or relay service.
 
 Passed 70 Node tests, Chromium three-player chat and reactions with seat expiry, mixed Original 2D and WebGL turn handoff, WebGL chat and camera, and five WebGL seat layouts. Used simulated relay and SwiftShader, no physical iPhone or production multiplayer session. Next merge and verify Pages. Prior PR 56 chip check timed out in Chromium cinematic phone sides.
+
+## 2026-12-18T03:11Z — SOCIAL-001 verified live
+
+PR #57 bf84b24 merged as 0f99329. Pages run 50214733376 succeeded for gh-pages 4925dfb. Both public URLs matched build bc400385dbdb at 03:11Z, SHA-256 14a7c8624703fd0de2c62530e5037ea3f18d3553896475d08921dc93f1ea1185. Shared avatars, chat reactions and named turn highlights are live. Claim released.
+
+Local checks passed on Chromium with a simulated relay including a mixed 2D/WebGL hand, three-player reactions, WebGL chat and five layouts. 70 Node tests passed. Physical iPhone untested. PR workflows still running at verification. Desktop cinematic gilded chip job 154867337850 failed installing browsers. Check final CI and retry infrastructure failures when available. Accounts last.
+
+## 2026-12-18T03:24Z — HOME-001 tested
+
+HOME-001 build b2b85406239f from 053db54 on feature/home-lounge. New wide and portrait riverfront artwork in img (already copied by native folder reference), offline shell and build stamp. Home Settings opens in place. Bankroll expands to show the latest session and remaining allowance. Speed and coaching stay in Settings. Added six people and six comic choices to the original animals.
+
+70 Node checks passed. Chromium verified five home sizes, Settings save and return, all 18 options with selection persistence, and three-player chat and reaction delivery via simulated relay. Build marker passed. No physical device test. Next merge, deploy and check both public URLs and artwork.
+
+## 2026-12-18T03:25Z — HOME-001 publication
+
+PR #58 5e7b384 merged as 30d0789 with the tested tree. Publishing the two images, index and service worker from main onto 4925dfb. Public checks pending.
