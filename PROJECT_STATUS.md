@@ -1,6 +1,8 @@
-**Status snapshot:** 2026-12-18T14:15Z
+**Status snapshot:** 2026-12-18T14:30Z
 
-## SETTINGS-001 — in review by Claude, claude/project-thread-7ge7dl from ee02ce5, claimed 2026-12-18T13:05Z, updated 2026-12-18T14:15Z
+## SETTINGS-001 — published by Claude, claude/project-thread-7ge7dl from ee02ce5, claimed 2026-12-18T13:05Z, updated 2026-12-18T14:30Z
+
+Published 2026-12-18T14:26Z on Justin's approval (decision card 14:22Z). PR #66 merged as c9ee4c23fdc21406c577c7aa568c8806f7a728c9. gh-pages 61842265f05d9fb92026e241943b73a5f4cb721e checks out index.html, journey.js, journey-ui.js and the status/log from main; no runtime asset is missing from gh-pages. Pages run 50314562076 succeeded. Live build 81f919b13815. Public bytes not fetched (proxy blocks github.io). PR CI at merge: WebKit phone-designs first-hand badge capture and Chromium after-hit takeover match known intermittent failures on unchanged main; the iPhone UI test timing fix (a2ebf24) was still running. Justin to check on his iPhone. Claim released.
 
 Justin asked for a cleaner, more logical Settings page and asked whether Sound, Dealer voice and ambience all need to exist. Build 58df5fc14ee8 (index.html, tests/room.test.cjs, tests/test_sound.py). Settings now has five headed groups: Sound, Playing, Coaching and practice, Privacy, Table and bankroll. Sound is the master switch; Dealer voice (Off / Jessica / Roger) and the background casino crowd (was "Table ambience") sit under it and hide when Sound is off. The separate Dealer voice switch and Hear dealer button are gone; Test sound now also plays the dealer when the voice is on. Short titles with one-line explanations replace the long labels. A Casino Maker button points to table look and rules. Saved settings keys and defaults are unchanged (dealerVoice/dealerName kept; hand sharing still on by default).
 
