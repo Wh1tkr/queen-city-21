@@ -1308,3 +1308,9 @@ AUDIO-003 build d688fdac2693 published. PR #56 ae98781 merged as 5a43cf8. Pages 
 SOCIAL-001 build bc400385dbdb on feature/social-seats from efc3a6d. Six saved avatar choices before joining or hosting, seat icons, six shared chat reactions with timed seat feedback, active player name and steady turn highlights. The host supplies sender identity. No changes to rules or relay service.
 
 Passed 70 Node tests, Chromium three-player chat and reactions with seat expiry, mixed Original 2D and WebGL turn handoff, WebGL chat and camera, and five WebGL seat layouts. Used simulated relay and SwiftShader, no physical iPhone or production multiplayer session. Next merge and verify Pages. Prior PR 56 chip check timed out in Chromium cinematic phone sides.
+
+## 2026-12-18T03:11Z — SOCIAL-001 verified live
+
+PR #57 bf84b24 merged as 0f99329. Pages run 50214733376 succeeded for gh-pages 4925dfb. Both public URLs matched build bc400385dbdb at 03:11Z, SHA-256 14a7c8624703fd0de2c62530e5037ea3f18d3553896475d08921dc93f1ea1185. Shared avatars, chat reactions and named turn highlights are live. Claim released.
+
+Local checks passed on Chromium with a simulated relay including a mixed 2D/WebGL hand, three-player reactions, WebGL chat and five layouts. 70 Node tests passed. Physical iPhone untested. PR workflows still running at verification. Desktop cinematic gilded chip job 154867337850 failed installing browsers. Check final CI and retry infrastructure failures when available. Accounts last.
