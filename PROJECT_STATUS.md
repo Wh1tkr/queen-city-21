@@ -1,6 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T03:11Z
+**Status snapshot:** 2026-12-18T03:24Z
+## HOME-001 — Codex on feature/home-lounge from 053db54, claimed and updated 2026-12-18T03:24Z
+
+HOME-001 build b2b85406239f from 053db54 on feature/home-lounge. New wide and portrait riverfront artwork in img (already copied by native folder reference), offline shell and build stamp. Home Settings opens in place. Bankroll expands to show the latest session and remaining allowance. Speed and coaching stay in Settings. Added six people and six comic choices to the original animals.
+
+70 Node checks passed. Chromium verified five home sizes, Settings save and return, all 18 options with selection persistence, and three-player chat and reaction delivery via simulated relay. Build marker passed. No physical device test. Next merge, deploy and check both public URLs and artwork.
+
 
 ## SOCIAL-001 — published
 
