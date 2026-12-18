@@ -1332,3 +1332,9 @@ On main after 30d0789. Added test_home_lounge to the core group in scripts/run_b
 ## 2026-12-18T03:27Z — HOME-001 verified live
 
 Pages run 50217064155 succeeded for 65aded3. At 03:27Z both public entry points matched b2b85406239f (SHA-256 bbb43fb55b4d23a13d1c4165f7c33b473d84c725352707280eacafcbc04f469b), and sw.js and both terrace images matched byte for byte. Test registration corrected in 613a943. Full CI and physical iPhone checks pending. Feature claim released.
+
+## 2026-12-18T04:02Z — TABLE-002 ready for publication
+
+TABLE-002 build 78582e95f66c on feature/world-craft from 5e3d5c9. Four reusable instanced batches dress the rails. Illustrated felt, world titles and six wager treatments preserve chip and card positions, hit areas and Maker finishes. No rule, save, 2D or camera changes.
+
+70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. Next merge and check Pages.
