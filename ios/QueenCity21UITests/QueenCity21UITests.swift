@@ -31,12 +31,11 @@ final class QueenCity21UITests: XCTestCase {
         button(startingWith: "Settings").tap()
 
         let sound = checkbox("Sound")
-        let ambience = checkbox("Table ambience")
+        let ambience = checkbox("Casino crowd in the background")
         XCTAssertTrue(sound.waitForExistence(timeout: 5))
-        XCTAssertTrue(ambience.exists)
-        // The game enables this dependent control exactly when the master sound switch is on.
-        if ambience.isEnabled { sound.tap() }
-        XCTAssertFalse(ambience.isEnabled, "The wager should be placed with game sound disabled.")
+        // The game shows this dependent control exactly when the master sound switch is on.
+        if ambience.waitForExistence(timeout: 3) { sound.tap() }
+        XCTAssertTrue(ambience.waitForNonExistence(timeout: 5), "The wager should be placed with game sound disabled.")
         button(startingWith: "Done").tap()
 
         menu.tap()
