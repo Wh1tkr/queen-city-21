@@ -1,11 +1,17 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T03:24Z
-## HOME-001 — Codex on feature/home-lounge from 053db54, claimed and updated 2026-12-18T03:24Z
+**Status snapshot:** 2026-12-18T04:02Z
+## TABLE-002 — Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:02Z
+
+TABLE-002 build 78582e95f66c on feature/world-craft from 5e3d5c9. Four reusable instanced batches dress the rails. Illustrated felt, world titles and six wager treatments preserve chip and card positions, hit areas and Maker finishes. No rule, save, 2D or camera changes.
+
+70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. PR #59 28622c8 merged as f026aa2. Pages deployment pending verification.
+
+## HOME-001 — published by Codex on feature/home-lounge from 053db54, claimed and updated 2026-12-18T03:27Z
 
 HOME-001 build b2b85406239f from 053db54 on feature/home-lounge. New wide and portrait riverfront artwork in img (already copied by native folder reference), offline shell and build stamp. Home Settings opens in place. Bankroll expands to show the latest session and remaining allowance. Speed and coaching stay in Settings. Added six people and six comic choices to the original animals.
 
-70 Node checks passed. Chromium verified five home sizes, Settings save and return, all 18 options with selection persistence, and three-player chat and reaction delivery via simulated relay. Build marker passed. No physical device test. PR #58 5e7b384 merged as 30d0789. Pages publication pending verification.
+70 Node checks passed. Chromium verified five home sizes, Settings save and return, all 18 options with selection persistence, and three-player chat and reaction delivery via simulated relay. Build marker passed. No physical device test. PR #58 5e7b384 merged as 30d0789. Pages run 50217064155 succeeded for 65aded3. At 03:27Z both public entry points matched b2b85406239f (SHA-256 bbb43fb55b4d23a13d1c4165f7c33b473d84c725352707280eacafcbc04f469b), and sw.js and both terrace images matched byte for byte. Test registration corrected in 613a943. Full CI and physical iPhone checks pending. Feature claim released. Registered the new home test in the core group after PR CI reported a missing assignment. All 112 browser tests accounted for by --check. Full CI pending.
 
 
 ## SOCIAL-001 — published
