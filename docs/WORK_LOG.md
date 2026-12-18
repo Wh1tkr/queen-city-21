@@ -1233,18 +1233,78 @@ Pages 49979625293 succeeded. Public root, index.html and table-scene.js matched 
 
 4c9bfaf on main passed real WebKit dealer chip flight, balance, peek, reveal and reduced-motion tests (job 154064453116), WebKit core and saves. Prior panorama, rotated camera, shared coach and simulator launch checks still fail. Publishing d5c9bccdfa53 over 3016f6c. Confirm public bytes next.
 
-## 2026-12-17T15:55Z — STABILITY-001 publication
+## 2026-12-17T05:35Z — POLISH-001 deployment receipt
 
-Publishing a7b6e5a via PR #50 merge 8079645, build b33d8215d99a. Four workflows passed after retries. Live verification pending.
+Pages 49984714069 succeeded (d4cc31a). Live public root and index.html SHA-256 3a4d4f739426549b… and renderer b95124cda948f353… matched the candidate byte-for-byte at 05:35:01Z. 58 local tests passed including flight endpoints. No measured on-device speed claim. Released ownership on main.
 
-## 2026-12-17T18:25Z — STABILITY-002 publication
+## 2026-12-17T13:43Z — STABILITY-001
 
-Publishing build 0db42d380c2b from PR #51, c467376 merged b4c0ded. Runtime e81b6d5. Shared phone timing, wager and receipt checks passed. All 16 active 2D checks and iPhone simulator passed. Combined identical runtime coverage across b64e09c and c467376 includes all 23 chip jobs. Coach zero-turn and two chip timeouts in reruns under review. Physical iPhone untested. Check Pages and public bytes next.
+ChatGPT claimed codex/stability-001 from 5fbc1b1. Reproduce camera, panorama, chip and multiplayer failures before changing code. No open PRs found.
 
-## 2026-12-17T18:26Z — STABILITY-002 live
+## 2026-12-17T13:47Z — STABILITY-001 candidate
 
-Pages 50125774054 passed for 099720e. Both public entry points matched build 0db42d380c2b at 18:26:10Z. Refreshing the release status only. See main for test follow-up.
+On codex/stability-001 after claim a50071e70995338ea9c8818be91a304fa269e6e7, added shared coach notice and tested editable wagers against guest bank and host funds. Inspect actual panorama draw before occlusion, use full pitch gesture, and allow slow software WebGL two frames with stage diagnostics. Candidate 7fdf739b5fb5. 58 Node tests passed. Local browser executables missing, run PR CI. Unpublished.
 
-## 2026-12-18T01:25Z — AUDIO-003 release
+## 2026-12-17T13:50Z — STABILITY-001 follow-up
 
-AUDIO-003 build d688fdac2693. PR #56 ae98781 merged as 5a43cf8. Releasing the tested index, offline helper and three audio packs onto gh-pages from 6b1ed03. Pages deployment and live checks pending at this checkpoint. Physical iPhone listening pending.
+PR #50, codex/stability-001 after eff0998. Keep the editable guest wager visible when cancelling Ready, including the first host broadcast. Apply final preview release coordinates when moves are coalesced. Retain the short pitch check and add a reverse drag. 61 Node checks passed including cancellation, old connections, duplicated messages and rotated preview releases. Browser CI pending for b90f71426f54. No merge or deployment.
+
+## 2026-12-17T14:13Z — STABILITY-001 camera verification
+
+On 60ad52c, PR #50, WebKit rendered the full compass correctly. Both preview orientations showed the same small rear equipment displacement on a short drag. Check yaw and pitch in radians using projected axes at the actual preview target, and retain equipment displacement for horizontal and reverse travel. The Three.js projection probe recovered .61, .76 and .35 radians within .00002. Runtime unchanged. iPhone simulator, WebKit saves, both previously failing chip styles, and 16 active 2D jobs passed. Remaining browser and retry results pending. No publication.
+
+## 2026-12-17T14:36Z — STABILITY-001 short drag
+
+9ef9fcb on codex/stability-001 passed shared (23), core, panorama and 2D. Measured WebKit pitch travel .032 vs .15 in both orientations. Prevent native selection/drag in Maker outside the play container, pace the five mouse moves across frames and retain pointer diagnostics. New candidate b33d8215d99a passed 61 Node tests. Verify via PR #50. Earlier stale-tab and chip timing failures require recheck. Unpublished.
+
+## 2026-12-17T15:34Z — STABILITY-001 verification
+
+PR #50, codex/stability-001, implementation a7b6e5a619a568d2145ec4d7e890a84b1642fd21, build b33d8215d99a. Confirmed remote tree matches locally tested files. 61 local Node tests passed. All four Actions workflows finished successfully. Game and table service 50078691616 passed worlds (29 including both orientations and panorama), core, Chromium and WebKit saves and shared (retry 154414558913). Chip evidence 50078691712 passed 23 jobs after timeouts and retries. 2D 50078691641 passed 16 active jobs after repeating a missed first-hand badge capture. Simulator 50078691530 passed. Earlier shared failures included opening Friends, sit-out timing and payout text. A successful rerun does not establish that intermittent timing problems are gone. No physical iPhone test. No merge or deployment. Next step is publication decision. Main 5fbc1b1 and the public release remain unchanged by this work.
+
+## 2026-12-17T15:57Z — STABILITY-001 live
+
+Implementation a7b6e5a, PR #50 merged 8079645 on main. Published 3584e73 on gh-pages. Pages run 50094656312 succeeded. Public root, index.html and versioned table-scene.js and CSS matched build b33d8215d99a byte for byte. 61 local tests and four workflows passed with CI retries as described above. Investigate intermittent timing and verify on physical iPhone next.
+
+## 2026-12-17T17:09Z — STABILITY-002
+
+ChatGPT claimed codex/stability-002 from 59c991f for shared timing and chip/badge reliability. Testing pending.
+
+## 2026-12-17T17:13Z — STABILITY-002 candidate
+
+Build 0db42d380c2b on codex/stability-002. Gate delayed wager updates on betting state, protect current stake during shuffle, release the previous gesture guard on a new press, give opening badges a reading interval after the deal. Browser checks wait for active sessions, shared hand, receipt and chip input and verify badge text through capture. Local 42 Node checks, inline JS syntax, Python compilation, build marker passed. Browser runs pending on GitHub (no local Chromium or Playwright WebKit executable). No deployment yet.
+
+## 2026-12-17T17:18Z — STABILITY-002 capture timing
+
+PR #51 e81b6d5 WebKit phone job 154508908732 saw First hand at geometry measurement but failed the new post-capture assertion after report writes. Buffer the report in memory for this capture and verify immediately after the PNG, without stopping the game clock or changing the DOM. Added rapid second press regression tests in Original 2D and 3D. All 59 local Node tests passed. Build unchanged. Await fresh browser results.
+
+## 2026-12-17T17:27Z — STABILITY-002 image verification
+
+WebKit job 154511645788 captured the correct badge. Inspection of artifact 17141833603 showed the delayed DOM check failed after the screenshot. Check text and geometry before capture and require the light background and dark lettering in the actual PNG. Measured background coverage 68% in the captured badge and 0% after expiry. Wait for trusted release and click without two redundant software WebGL frames after every press. Keep pre-input hit tests, wager accounting and screenshot paint checks. Runtime remains 0db42d380c2b. Browser runs pending.
+
+## 2026-12-17T17:58Z — STABILITY-002 shared timing
+
+PR 51 b64e09c passed 16 active 2D jobs including WebKit phone badge capture. Shared job 154517939985 missed Ready and sit-out deadlines on two default desktop views. Use two 390×844 reduced-motion phones for timing-sensitive relay scenarios, preserve real game input, rendering and relay, poll the round counter independently of animation frames, and wait for both players to finish before a new round. Keep existing 5/10 second deal deadlines and desktop join, buy-in, coach and card style checks. No runtime changes. Pending shared rerun.
+
+## 2026-12-17T18:45Z — STABILITY-002 verified live
+
+Runtime e81b6d5, PR #51 head c467376 merged b4c0ded. Published gh-pages 099720e via Pages 50125774054. Documentation 2ae1114 via 50126118776. Root and index.html both matched 0db42d380c2b (SHA256 2b43c4f236c949e7ad493fdd950ef670b7d0bed879d58b4632df50050c0c4c31) at 18:26 and 18:40 UTC. Publication proceeded with reruns outstanding on the strength of combined identical-runtime coverage.
+
+59 Node checks passed locally. PR game workflow 50120304282 passed all five jobs including 23 shared checks on retry 154558842817 after the coach fixture initially saw zero decisions. PR and main passed all 16 active 2D jobs including WebKit phone badge (main needed two installation retries). PR iPhone simulator 50120304214 passed, main simulator 50125640909 missed the Settings button. No physical iPhone test. Chip workflow 50120304195 passed 21 of 23 after retries. Phone side bets and tablet gilded hit whole-process deadlines. Same game and capture scripts passed both in jobs 154535375142 and 154535373790 on b64e09c, before the relay-test-only change. Main game workflow 50125640910 still running at handoff. Investigate slow software WebGL readback, stage a guaranteed coach decision, and check simulator menu readiness. No rule or payout changes.
+
+## 2026-12-18T01:17Z — AUDIO-003 on feature/dealer-room
+
+Codex from main f05a8c3, candidate d688fdac2693. The prior dealer selection landed in PR 55 and the Pages branch carried 410675bff10c. No merge or publication for AUDIO-003.
+
+Bundled 24 ElevenLabs lines (Jessica, Roger), four conversations and two cheers. The original 95 cues per voice remain. Session memory uses settled main results, combines splits and expires after 30 minutes of inactivity or page reload. No rules, payouts, accounts or telemetry changes. Optional table ambience adds spatialized neighbors and a third scene per world. The new layers duck during dealer speech. The iOS folder reference copies snd. New assets included in the offline shell and build stamp.
+
+70 Node checks, WebKit sound suite, Now Playing and the two native bridge paths passed. Chromium checked Original 2D and all six actual WebGL worlds, both selected reaction recordings, all 30 cue peaks, volume recovery and mute. The WebKit no-handler reload reported sample request errors on main and the candidate. Canceling idle requests on pagehide alone was too late. The unchanged no-handler test passed after adding beforeunload cancellation. No physical phone, subjective listening or full CI sign-off. Next step is review and phone listening.
+
+## 2026-12-18T01:27Z — AUDIO-003 verified live
+
+AUDIO-003 build d688fdac2693 published. PR #56 ae98781 merged as 5a43cf8. Pages run 50201074534 succeeded for gh-pages ded740c. Live root and index.html matched the tested SHA-256 ce7911dc49e6f5df40376f3e65cb9e6101238ccac70d9e877e183703e17e007d. The live sw.js, floor-v1.mp3, jessica-reactions-v1.mp3 and roger-reactions-v1.mp3 also matched byte for byte. Local checks passed (70 Node, 7 WebKit, Chromium Original 2D and six WebGL rooms). PR CI still in progress at release. Physical iPhone listening pending. Feature claim released.
+
+## 2026-12-18T03:06Z — SOCIAL-001 ready for review
+
+SOCIAL-001 build bc400385dbdb on feature/social-seats from efc3a6d. Six saved avatar choices before joining or hosting, seat icons, six shared chat reactions with timed seat feedback, active player name and steady turn highlights. The host supplies sender identity. No changes to rules or relay service.
+
+Passed 70 Node tests, Chromium three-player chat and reactions with seat expiry, mixed Original 2D and WebGL turn handoff, WebGL chat and camera, and five WebGL seat layouts. Used simulated relay and SwiftShader, no physical iPhone or production multiplayer session. Next merge and verify Pages. Prior PR 56 chip check timed out in Chromium cinematic phone sides.
