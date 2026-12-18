@@ -1,13 +1,23 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:18Z
-## TABLE-003 — merged by Codex, feature/table-forms from a0376fe, claimed 2026-12-18T04:09Z, updated 2026-12-18T04:18Z
+**Status snapshot:** 2026-12-18T04:31Z
+## WORLD-004 — merged by Codex, feature/living-worlds from b6ea021, claimed 2026-12-18T04:24Z, updated 2026-12-18T04:31Z
 
-PR #60 implementation a3247fa90e25df5f8d1e843d042d5131a1b65705 merged as 96f2df15d64460e7d82c02c9de575321f8a0d29d. Tree matches tested files. Ocean tablet Chromium render passed. Publishing 5d24443273fd over gh-pages 8abeaf8cc1feb967e7bc20d748f95ef7f8464559. Next verify public files and record deployment.
+PR #61 implementation cfc2c2518a6a7a458e6f5a2b91d16c6a6c84a97a merged as b9ce6ff94e3ecdacd58ae908634206f5a4e4772a. Tree matches tested files. Casino motion toggle and dealt hand with wallet passed on a fresh phone session on 1768da9cd5a7. Final desktop sampled meteor, waterfall and Casino without shader errors. Publishing over gh-pages 396b2b36b83ce3d895853be1720d466bb5434e20. Next verify public files.
+
+Build 1768da9cd5a7 on feature/living-worlds from b6ea021abfa40dd85cd860c45e838382a697315f. Instanced swimming schools, bubbles, waterfall currents and mist, fireflies, a rotating planet and intermittent meteors, rising sparks, glowing lava, snow, hearth, candle flames and moving city lights. The active room has one capped clock. Visibility, preview and reduced motion pause it. Ambient renders bypass gameplay synchronization.
+
+Passed syntax, stable stamp, 73 Node tests and browser inventory (112 discovered). Checked six desktop Chromium scenes at two clock positions with a local time override on 1f3ccdd0eab3. Rechecked the brighter meteor and waterfall flow after tuning. Phone motion toggle checks passed for five worlds before a local page reload during the Casino check. Physical iOS and full browser suite outstanding.
+
+## TABLE-003 — published by Codex, feature/table-forms from a0376fe, claimed 2026-12-18T04:09Z, updated 2026-12-18T04:21Z
+
+Build 5d24443273fd verified live at 04:21Z. gh-pages 396b2b36b83ce3d895853be1720d466bb5434e20 deployed successfully in run 50223725412. Public root, index.html and versioned table-scene.js match the tested files byte for byte. Claim released. Follow up on remaining CI and physical iPhone play testing.
+
+PR #60 implementation a3247fa90e25df5f8d1e843d042d5131a1b65705 merged as 96f2df15d64460e7d82c02c9de575321f8a0d29d. Tree matches tested files. Ocean tablet Chromium render passed. Published 5d24443273fd over gh-pages 8abeaf8cc1feb967e7bc20d748f95ef7f8464559.
 
 Build 5d24443273fd on feature/table-forms from a0376fecd98167711f26b0d95ae2da3f86816d5a. Six tabletop meshes with matching rails, aprons, lighting and bases. Casino twin pedestals, orbital V-frame, Grove roots, ocean fluted column, volcanic basalt cluster and Lodge trestles. Maker preview follows the contour. Wager positions and game rules unchanged.
 
-Passed syntax, stable stamp, 71 Node tests and browser inventory (112 discovered). Chromium SwiftShader rendered all six at desktop and phone sizes on a73df11c3eb0 and dealt on phone. After tapering Grove root tips, rechecked low angles, phone Grove and a dealt hand on 5d24443273fd. Physical iOS and full browser suite outstanding. Next merge and verify Pages.
+Passed syntax, stable stamp, 71 Node tests and browser inventory (112 discovered). Chromium SwiftShader rendered all six at desktop and phone sizes on a73df11c3eb0 and dealt on phone. After tapering Grove root tips, rechecked low angles, phone Grove and a dealt hand on 5d24443273fd. Physical iOS and full browser suite outstanding.
 
 ## TABLE-002 — published by Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:06Z
 

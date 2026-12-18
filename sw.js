@@ -19,7 +19,7 @@ const SHELL = [
   'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',
   'cards/court-engraving.webp', 'cards/linen-stock.webp', 'cards/linen-back-classic.webp',
-  'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp', 'img/terrace-wide.webp', 'img/terrace-tall.webp',
+  'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp', 'img/lobby-riverfront.webp',
   'img/c1.webp', 'img/c5.webp', 'img/c25.webp', 'img/c100.webp', 'img/c500.webp', 'img/c1000.webp', 'img/chip-inlays.webp', 'img/badge.webp', 'img/studio-scenes.webp',
   'cards/linen-back-bridge.webp', 'cards/linen-back-blue.webp', 'cards/linen-back-black.webp', 'cards/linen-back-green.webp',
   'cards/worn-back.webp', 'cards/worn-face.webp', 'cards/gold-back.webp', 'cards/modern-back.webp'
