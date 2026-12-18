@@ -269,7 +269,10 @@ class TrainingTests(unittest.TestCase):
         page.locator("#qNext").click()
         page.locator('[data-pace="speed"]').click()
         self.answer()
-        page.wait_for_function("__bj.QZ.i===2")
+        # Speed shows the timer, but flashcards still wait so the explanation can be read.
+        expect(page.locator(".fb .tm")).to_have_count(1)
+        page.wait_for_timeout(1800)
+        self.assertEqual(page.evaluate("__bj.QZ.i"), 1)
         page.reload()
         wait_for_game(page)
         self.assertEqual(page.evaluate("__bj.P.train.pace"), "speed")

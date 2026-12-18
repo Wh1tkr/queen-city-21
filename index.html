@@ -1618,7 +1618,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · e1ec08e98823';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · bc34390706ec';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -5213,7 +5213,6 @@ const sgI=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
 const RN=r=>({A:'Ace',J:'Jack',Q:'Queen',K:'King'})[r]||r;
 const fmtD=x=>x%1?x.toFixed(1):''+x;
 const beTC=()=>{const e=parseFloat(String(TB.edge).replace(/[^0-9.]/g,''))||.6;return Math.max(1,Math.ceil(e/.5-1e-9))};
-const units=tc=>tc>=4?8:tc>=3?4:tc>=2?2:1; // The separate at-table dealer check.
 function betRamp(){const be=beTC();
  return{units:tc=>tc>=be+2?8:tc>=be+1?4:tc>=be?2:1,
   text:`Bet 1 unit below +${be}, 2 units at +${be}, 4 units at +${be+1} and 8 units at +${be+2} or higher.`}}
@@ -5375,7 +5374,7 @@ function whenTxt(ts){const m=(ts-Date.now())/6e4;return m<60?`in ${Math.max(1,Ma
 /* ================= QUESTION ITEMS ================= */
 const anyRank=x=>({r:x===11?'A':x===10?['10','J','Q','K'][rnd(4)]:''+x,s:SUITS[rnd(4)]});
 function flashItem(c){const opts=shuf([c.a,...shuf(c.w.filter(x=>x!==c.a)).slice(0,3)]);
- return{kind:'fc',id:c.id,say:c.q,col:true,opts:opts.map(o=>[o,o]),a:c.a,auto:1400,tag:GN[c.g],
+ return{kind:'fc',id:c.id,say:c.q,col:true,opts:opts.map(o=>[o,o]),a:c.a,auto:false,tag:GN[c.g],
   why:ok=>`${ok?'Right.':`The answer is: ${c.a}.`} ${c.why}`,
   rec:ok=>{fcGrade(c,ok);if(!ok&&QZ.title==='Flashcards'&&QZ.items&&!QZ.req.has(c.id)){QZ.req.add(c.id);QZ.items.splice(QZ.i+3,0,()=>flashItem(c))}}}}
 function cellW(k){const c=chartCells()[k],x=1+Math.min(4,(P.train.cost[k]||0)*8);if(!c)return 3;if(c[2]<2&&c[0]>c[1])return(c[2]===0?8:2.5)*x;return c[2]===0?(c[0]>c[1]?8:3):c[2]===1?2.5:c[2]===2?1:.3}
@@ -5809,7 +5808,7 @@ DE.classList.toggle('sig',!!P.set.sig);
 function countCheck(){clearTimeout(toast.t);$('#toast').classList.remove('show');TR.cq={g:0,done:false,ok:false};rCq();$('#m-cq').classList.add('open')}
 function rCq(){const q=TR.cq,B=$('#cqBody');
  if(!q.done)B.innerHTML=`${says("Quick check before the next hand. What's the running count?")}<div class="step" style="justify-content:center;margin:16px 0"><button class="btn" data-cs="-1" aria-label="Lower">−</button><b id="cqG">${sgI(q.g)}</b><button class="btn" data-cs="1" aria-label="Higher">+</button></div><div class="row"><button class="btn pri" id="cqCheck">Check</button></div>`;
- else{const left=(shoeSize()-pos)/52,tc=tcInt(),u=units(tc),T0=P.train.tq;
+ else{const left=(shoeSize()-pos)/52,tc=tcInt(),u=betRamp().units(tc),T0=P.train.tq;
   B.innerHTML=`${says(`${q.ok?'Right on.':`It's ${sgI(rc)}. You said ${sgI(q.g)}.`} With about ${fmtD(Math.round(left*2)/2)} decks left the true count is ${sgI(tc)}, so bet ${u===1?'the minimum':u+' units'}, ${fm(Math.min(TB.max,u*TB.min))}.${T0.streak>1?` That's ${T0.streak} in a row.`:''}`)}<div class="row" style="margin-top:14px"><button class="btn pri" id="cqDone">Back to the table</button></div>`}}
 $('#cqBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=TR.cq;
  if(b.dataset.cs){q.g+=+b.dataset.cs;$('#cqG').textContent=sgI(q.g)}

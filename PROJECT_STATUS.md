@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-18T15:00Z
+**Status snapshot:** 2026-12-18T17:30Z
+
+## TRAINING-R1 — Training room fixes, claimed by Claude on claude/project-thread-3m09pl from 9052eb7, 2026-12-18T15:20Z, updated 17:30Z
+
+Justin asked (15:19Z) to build all four review releases without per-release approval and publish each after tests. Release 1 build bc34390706ec: workout score capped at questions answered and always 20 unique questions; chart mastery stored per rule set (H17/S17 × DAS/NDAS) with old progress migrated; flashcards remember the answer they were learned with; realistic running counts in true-count questions; Enter/Space no longer override a focused button; Plan step 4 credits the two-card speed round and step 7 gets a Flashcards button; bet ramp starts at the table's break-even count everywhere, including the dealer count check at the table; Training opens from home without resuming a saved hand; content fixes (hard 8, never-split pairs, 16 vs 10); aria-live feedback and card labels; Start Lesson 1 card for new players; Learn/Speed switch (flashcards never auto-advance); bigger phone cards and 44 px fill-in squares. Files: index.html, tests/test_training.py, scripts/run_browser_tests.py, tests/README.md. Codex (Astra 6.3) wrote it on Justin's laptop; Claude reviewed and changed two things (table count check ramp, no flashcard auto-advance). Tests: 9/9 test_training in Chromium here and in Chromium and WebKit on the laptop, Node tests pass, browser inventory 121 validated. Next: merge, publish, then Release 2 (teaching pictures).
 
 ## TRAINING-REVIEW — review delivered by Claude, 2026-12-18T15:00Z, no code changed
 
