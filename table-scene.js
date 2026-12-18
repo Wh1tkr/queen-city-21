@@ -1817,14 +1817,18 @@
       const snow=kind==='snow',spark=kind==='spark',bug=kind==='firefly';
       shader.vertexShader='uniform float roomTime; varying float lightness;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
         #include <begin_vertex>
+        // Phase and speed must be independent, or the particles bunch
+        // together once per cycle. +Y is up in every room.
         float seed=fract(sin(position.x*34.3+position.z*17.)*153.13);
-        float t=roomTime*(.68+seed*.6);
-        float h=fract(seed+t*${snow?'.071':spark?'.27':'.084'});
-        transformed.x+=.44*sin(t*.95+seed*19.)+.21*sin(t*1.3);
-        transformed.z+=.34*cos(seed*57.+t*.83);
-        transformed.y+=${snow?'13.*h-5.4-position.y':spark?'4.5*h':bug?'.52*sin(seed*67.+t*1.4)':'8.*h-2.'};
+        float phase=fract(dot(position,vec3(2.43,5.17,1.79)));
+        float t=roomTime*(.74+seed*.53);
+        float h=fract(phase+t*${snow?'.048':spark?'.27':'.084'});
+        transformed.x+=${snow?'.36*sin(.56*roomTime)+.22*sin(.97*t+phase*6.28)':'.35*sin(t*.95+phase*6.28)+.16*sin(t*1.3)'};
+        transformed.z+=.21*cos(phase*6.28+t*.83);
+        ${snow?'transformed.y=19.6-25.*h;':spark?'transformed.y+=4.5*h;':bug?'transformed.y+=.52*sin(phase*6.28+t*1.4);':'transformed.y+=8.*h-2.;'}
         lightness=${bug?'.22+.78*pow(.5+.5*sin(3.*t+seed*103.),3.)':'smoothstep(0.,.13,h)*(1.-smoothstep(.69,1.,h))'};
       `);
+      if(snow)shader.vertexShader=shader.vertexShader.replace('gl_PointSize = size;', 'gl_PointSize = size*(.72+.66*seed);');
       shader.fragmentShader='varying float lightness;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
         float radius=length(gl_PointCoord-.5);
         diffuseColor.a*=lightness*${kind==='bubble'?'(.25+.6*smoothstep(.18,.35,radius))':'1.'}*(1.-smoothstep(.29,.5,radius));
@@ -1867,7 +1871,12 @@
         const a=group*2.1+dir*(.064*t+(j%5-2)*.106+.024*Math.sin(t*.75+i));
         const r=15.6+1.33*Math.sin(i*7)+.54*Math.sin(.56*t+i);
         pose.position.set(-r*Math.sin(a),-.56+1.24*Math.sin(i*4.4)+.46*Math.sin(t*.82+i)+group*.75,-r*Math.cos(a));
-        pose.rotation.set(.09*Math.sin(i+t),a+(dir<0?Math.PI:0)+.18*Math.cos(.56*t+i),-.23*Math.cos(t*.82+i),'YXZ');
+        // The nose is local -X. Orient it along the tangent of the actual
+        // path, including depth changes and the counter-swimming school.
+        const tangent=r*dir*(.064+.018*Math.cos(t*.75+i));
+        const radial=.54*.56*Math.cos(.56*t+i),rise=.46*.82*Math.cos(t*.82+i);
+        const heading=a+Math.atan2(-radial,tangent);
+        pose.rotation.set(.09*Math.sin(i+t),heading,-Math.atan2(rise,Math.hypot(tangent,radial)),'YXZ');
         pose.scale.setScalar(.69+.21*Math.cos(i*17));pose.updateMatrix();school.setMatrixAt(i,pose.matrix);
       }
       school.instanceMatrix.needsUpdate=true;
@@ -1901,8 +1910,12 @@
       streak.visible=f<1;
       if(!streak.visible)return;
       const offset=[0,-6,4,1][Math.floor(cycle)%4];
-      streak.position.set(-10+f*17+offset,-1.42-5.63*f,-23);
-      streak.scale.set(5.8*Math.sin(Math.PI*f),1.08,1);mat.uniforms.fade.value=Math.min(1,f*5,(1-f)*4);
+      // Keep the luminous head at UV .93 moving at constant speed as
+      // the tail grows behind it and burns away.
+      const length=5.8*Math.sin(Math.PI*f),tail=.43*length;
+      streak.position.set(-7.7+f*17+offset-tail*Math.cos(.32),-2.18-(17*f)*Math.tan(.32)+tail*Math.sin(.32),-23);
+      streak.scale.set(length,1.08,1);
+      mat.uniforms.fade.value=Math.min(1,f*5,(1-f)*4);
     });
   }
   function barCandles(){
@@ -2502,14 +2515,15 @@
       }
       scenery.add(trees);
     }
-    const flakes=[];
-    for(let i=0;i<1250;i++){
-      const a=random()*Math.PI*2,r=19.5+random()*10;
-      flakes.push(Math.sin(a)*r,random()*13-5.4,Math.cos(a)*r);
+    // Start above the roof so the top of the windows has no snow line.
+    const flakes=[],flakeRng=rng(41873);
+    for(let i=0;i<2600;i++){
+      const a=flakeRng()*Math.PI*2,r=19.5+flakeRng()*10;
+      flakes.push(Math.sin(a)*r,flakeRng()*25-5.4,Math.cos(a)*r);
     }
     const g=keep(new THREE.BufferGeometry());
     g.setAttribute('position',new THREE.Float32BufferAttribute(flakes,3));
-    drift(g,'snow','#dbeaff',.132);
+    drift(g,'snow','#dbeaff',.184);
   }
   function glowBatch(parent,spots){
     const [surface,x]=canvas(128),gradient=x.createRadialGradient(64,64,0,64,64,64);

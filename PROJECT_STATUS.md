@@ -1,6 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:35Z
+**Status snapshot:** 2026-12-18T04:42Z
+## WORLD-005 — tested by Codex, fix/world-physics from 218cbca, claimed 2026-12-18T04:39Z, updated 2026-12-18T04:42Z
+
+Build ae389862fbb9 from 218cbca0e1f9681681c263c725e91d41f057d84f. Snow falls from above the Lodge roof with varied speeds, sizes and light crosswind. Independent phase and speed for drifting particles. Fish follow the tangent to each path. Meteor heads travel steadily while their trails change length.
+
+Passed syntax, stable stamp and 73 Node tests. Browser inventory validated (112 tests discovered). New WebGL2 transform feedback regression reproduced 2023 upward snow samples on 1768da9cd5a7. Corrected renderer measured 2040 falling, zero rising and eight faded resets. Sparks and bubbles rise, fireflies drift both ways. Sampled six desktop worlds at two times on 11249c6c703a with an injected clock and rechecked Lodge after final tuning. Strongest window flake displacement was seven pixels down in 250 ms. Next finish phone motion run, merge and verify Pages. Physical iOS and full CI outstanding.
+
 ## WORLD-004 — published by Codex, feature/living-worlds from b6ea021, claimed 2026-12-18T04:24Z, updated 2026-12-18T04:35Z
 
 Verified live at 04:35Z. Pages run 50225378747 succeeded on bee21ee9f28ee2d968640f4de7bd0375f1d631fb. Public root, index.html and versioned table-scene.js match 1768da9cd5a7 byte for byte. Final phone Chromium --motion checks passed across all six rooms in two sessions. Claim released. Next review remaining CI and check battery usage and animation smoothness on physical iOS.

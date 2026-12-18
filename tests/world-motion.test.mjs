@@ -49,6 +49,32 @@ test('fish follow curved paths and meteors wait between crossings',()=>{
     assert.ok(Math.hypot(m[k]-before[k],m[k+2]-before[k+2])>1);
     assert.ok(Math.hypot(m[k],m[k+2])>13);
   }
+  // Local -X is the nose. Verify the tangent even in the reverse school.
+  for(const t of [0,1,6,23,86]){
+    run(t);
+    const start=school.instanceMatrix.array.slice();
+    run(t+.01);
+    for(let i=0;i<school.count;i++){
+      const k=i*16;
+      const nose=new THREE.Vector3().fromArray(start,k).normalize().negate();
+      const travel=new THREE.Vector3().fromArray(school.instanceMatrix.array,k+12)
+        .sub(new THREE.Vector3().fromArray(start,k+12)).normalize();
+      assert.ok(nose.dot(travel)>.999, 'fish '+i+' is sliding sideways');
+    }
+  }
+  // UV .93 is the head. The varying trail must not change its speed.
+  let last,step;
+  for(let i=0;i<11;i++){
+    run(i*.1);
+    const head=streak.localToWorld(new THREE.Vector3(.43,0,0));
+    if(last){
+      const delta=head.clone().sub(last);
+      assert.ok(delta.x>0 && delta.y<0);
+      if(step)assert.ok(step.distanceTo(delta)<1e-6);
+      step=delta;
+    }
+    last=head;
+  }
   run(7.3);
   assert.ok(streak.visible);
 });

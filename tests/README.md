@@ -312,3 +312,7 @@ Run `python scripts/check_world_tables.py --profile phone --hand --output /tmp/w
 ### Dealer reactions and neighboring tables
 
 Run `node --test tests/room.test.cjs` for streaks, main-wager settlement, stereo and mono playback, six crowd clips and shutdown. Run `python tests/check_dealer_room.py` with Playwright Chromium installed (or set CHROMIUM to the executable). The latter requires real WebGL rendering in the six worlds, decodes each of the 30 additional cues, and checks both dealers, volume reduction and restoration, and ambience shutdown. Original 2D uses the same audio code. The bundled iOS snd folder and the offline shell include the three new recordings. Listen on a phone for balance, pauses and pronunciation before signing off on subjective quality.
+
+### 3D environment motion
+
+Run `python scripts/check_particle_motion.py` with Playwright Chromium for a WebGL2 direction check. Pass `--executable /path/to/chromium` for a local browser. Transform feedback reads the renderer's particle shader at two times. Snow must fall, bubbles and sparks must rise, fireflies drift both ways and recycling must occur while faded. Use `node --test tests/world-motion.test.mjs` for heading, meteor speed and visibility checks, and `python scripts/check_world_tables.py --profile phone --motion --hand --output /tmp/world-motion` for six-room motion preference changes and a dealt hand.
