@@ -1474,3 +1474,41 @@ R3 and R4 were written by Codex (Astra 6.3) through Remote Control on Justin's l
 Choices made in review on the laptop: lessons and the guided hand always wait for Next, even in Speed, because the rule now sits in the answer; high-count shoes remove 3 low cards per deck, not 6 (6 made nearly every bet the maximum; 3 gives a true count of +2 or more about 80% of the time in a simulation; that test's threshold went from 75% to 60%). Rejected from Codex: an unrequested phone redesign of the hidden-answer chart, and code that could block the second tap of "New practice session" on iPhone. Codex findings tally across R3 and R4: all requested features accepted; 2 extras rejected; 9 small fixes made on review. test_journey_integration only changes the tab names it clicks.
 
 Still open: physical iPhone/iPad check; the deck drill is not in the daily workout.
+
+## 2026-12-18T19:10Z — TRAINING-R3/R4 published (Claude)
+
+PR #70 (guided hand, coached practice shoe, 60-hand test, ask-first lessons with Mastered checks, four tabs, decks-left drill, picture flashcards, laptop side chart) merged as 45bf5bbfa21b236369f2646b6cfdec508477608d. PR CI: all jobs passed except WebKit (core) test_viewport.PortraitViewportTests.test_dealer_tray_and_sprigs_clear_shoe_labels (78/79), which fails identically on main; commented on the PR. Diffed main against gh-pages first: index.html was the only runtime file differing. gh-pages d625900cd7e3117f17e8f67c9032ae176f1cea39 checks out index.html, PROJECT_STATUS.md and docs/WORK_LOG.md from main. Pages run 50366568710. Live build 68f70ae790c5. Public bytes not fetched (cloud proxy blocks github.io). Not tested: physical iPhone/iPad. All four Training releases from the Dec 18 review are now live.
+
+## 2026-12-18T19:40Z — REWARDS-REVIEW and DAILY-001 claimed (Claude)
+
+Justin: "The rewards are really boring and nothing draws a player back day after day. Think this through." Read-only review of main e59438d: Player Journey is 10 one-time goals (1,200 points) whose 4 rewards are recolors any player can pick in Tables & Worlds; 22 one-time badges; Today's shoe scores only privately; up to $5,000 free chips a day, so chips cannot be a reward. Shared-hand data Dec 8-18: 12 device ids, only one played on more than 2 days. Proposal: Daily Challenge with rankings, weekly challenges, Club levels unlocking new content; no free-chip wheels, mystery boxes, loss bonuses or chip sales. Sources checked by Claude: Duolingo streak posts; Australia's R18+ rating for simulated gambling since 2024-09-22. Perplexity (Gemini 4 Neon) research: 4 of 20 claims accepted, the rest unverified vendor figures.
+
+Justin chose "Daily Challenge first" (decision card 19:23Z). Claimed DAILY-001 on claude/project-thread-u68ghy from e59438d. Spec: docs/DAILY_CHALLENGE_SPEC.md. Intended files: daily.js (new shared engine), index.html, sw.js, scripts/stamp_build.py, ios resources, worker/src/index.js, worker/wrangler.toml, worker/test, tests. Implementation by Codex (Astra 6.3) on Justin's laptop, review by Claude. Next: build, test, PR, deploy the Worker, publish.
+
+## 2026-12-18T21:18Z — DAILY-001 built and tested on the laptop (Codex, Claude)
+
+Codex implemented docs/DAILY_CHALLENGE_SPEC.md on codex/daily-challenge from b80acc5; Claude reviewed the diff and reran the tests. Build 0b78baaea970 (stamped with LF files; second stamp changes nothing). Not merged, Worker not deployed, gh-pages untouched.
+
+Behavior: daily.js (shoe, replay, validation, friend codes) is shared by the page and the Worker. The challenge plays on the normal table with fixed rules and a separate $1,000 stack while P.stash holds the real bankroll, resumes after reload or session takeover, and ends at 20 hands, the cut card or under $10. Worker: Daily Durable Object, migration v2, RATE_DAILY, POST /daily/score and GET /daily/board.
+
+Differences from the spec: going Home between hands pauses the challenge and restores the real bankroll; friend codes are the first 30 bits of the random daily id itself, not of its SHA-256; scores older than the Worker's one-day window are dropped from the queue unranked; the Daily Challenge button is full width.
+
+Tests on the laptop, each test run alone: test_daily 7/7, test_table 13/13 and test_session_safety 13/13 in both Chromium and WebKit. WebKit only: test_training 33/33, test_shared_rounds 10/10, test_journey_integration 7/7, test_multiplayer_relay 6/6, test_viewport 6/6, test_round_collection 4/4, test_table_chat 4/4, test_coach_shared 3/3, test_ios_bridge 3/3, test_count_plays 2/2, test_trilux 2/2, test_home_lounge 1/1, test_now_playing 1/1, test_table_service 1/1 against a local Worker. Node 79/79, Worker API 9/9, wrangler deploy --dry-run bundles daily.js, inventory validates 152. Extra check by Claude: 160 more settlements on 8 other days matched replay, and two pages playing against the real local Worker got the right ranks, top 10 and friend result.
+
+Failing, also on unchanged b80acc5 on this laptop: test_sound 0/3 (this Windows WebKit has no Web Audio) and test_offline muted launch (3/4 pass). A first Chromium and WebKit run of test_table had 30-second timeouts because too many browsers ran at once; the rerun at a lighter load passed. Not run: test_cinematic_table, test_table_studio, the scripts/check_* acceptance jobs, native iOS build, physical iPhone or iPad.
+
+Existing assertions: the daily-shoe test in test_table.py now plays 20 real rounds instead of setting the hand counter to 19, with its checks kept; test_offline.py also requires daily.js.
+
+Open points: (1) an unfinished challenge from an earlier day must be finished before today's can start, and by then its score may be too old to rank while the result sheet still says rankings will appear when back online; (2) with codes taken straight from the id, someone can pick an id that copies a friend's code, so decide on the code format before launch because changing it later breaks saved codes; (3) daily results are no longer trimmed to 60 days, so the save grows slowly.
+
+## 2026-12-18T21:55Z — DAILY-001 review fixes (Claude)
+
+On claude/project-thread-u68ghy (Codex commit 21f9e74 plus Claude's fixes), build 4f8a4061c6bb. Codex tally: 3 findings from Claude's review on the laptop, all 3 fixed here, 0 of Codex's code rejected.
+
+1. Friend codes: the Worker now derives each code from HMAC-SHA256(SIGNING_SECRET, 'daily-code:'+id) and returns it as `code` from /daily/score and /daily/board; daily.js no longer exports friendCode. The page saves it in P.train.dly.code. Worker test: an id that copies another player's first 8 hex digits gets a different code.
+2. Old unfinished challenge: dropped once its day is more than one day before the UTC date (the Worker's ranking window), on load and when tapping Daily Challenge; the real bankroll returns with a toast, and the result sheet says "This day can no longer be ranked" instead of "back online" for such days. New browser test test_old_unfinished_challenge_expires.
+3. Saved daily results are capped at the latest 120 days.
+
+Also: the result sheet no longer shows a second "Review shoe"/"Close" button under Top 10.
+
+Tests here: test_daily 8/8 and test_session_safety 13/13 in Chromium (Playwright 1.63), Node 79/79, Worker 9/9 against wrangler dev (an immediate second run returns 429 from the daily rate limit, as designed), wrangler deploy --dry-run bundles 33 KiB, run_browser_tests.py --check validates 153. Phone and 1280x800 screenshots of home, start, table and result checked. WebKit and physical iPhone not run on this revision. Next: PR CI, merge, deploy the Worker from the laptop, then publish gh-pages.

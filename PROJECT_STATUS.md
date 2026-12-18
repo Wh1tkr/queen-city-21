@@ -1,6 +1,16 @@
-**Status snapshot:** 2026-12-18T18:35Z
+**Status snapshot:** 2026-12-18T21:55Z
 
-## TRAINING-R3/R4 — guided hand, practice shoe, test, four tabs; claimed by Claude on claude/project-thread-3m09pl from ef599a6, 2026-12-18T17:15Z, updated 18:35Z
+## DAILY-001 — Daily Challenge, claimed by Claude 2026-12-18T19:40Z
+
+Owner Claude (implementation by Codex Astra 6.3 on Justin's laptop), branch claude/project-thread-u68ghy from main e59438d. Justin chose this as the first part of the rewards rethink (decision card 19:23Z). Spec: [docs/DAILY_CHALLENGE_SPEC.md](docs/DAILY_CHALLENGE_SPEC.md): same shuffle and $1,000 for everyone, 20 hands, rankings for everyone and friends through the Worker (server replays every score with the shared daily.js engine), share text, streak with one free miss a week, real bankroll untouched. Intended files: daily.js, index.html, sw.js, scripts/stamp_build.py, ios resources, worker/, tests. Weekly challenges and Club levels are later releases. Build and laptop tests done 2026-12-18T21:18Z on branch codex/daily-challenge (from b80acc5), build 0b78baaea970; details in docs/WORK_LOG.md. Not merged, Worker not deployed, not published. Next: review the open points in the log, PR and CI, deploy the Worker (migration v2) before publishing the page, publish, then check on a physical iPhone.
+
+
+Update 21:55Z: Codex built it (21f9e74); Claude fixed three review findings (server-keyed friend codes, expired unfinished challenges, 120-day result cap) and the duplicate result-sheet button. Build 4f8a4061c6bb. test_daily 8/8, test_session_safety 13/13 (Chromium), Node 79/79, Worker 9/9. Rankings need the Worker deployed (migration v2, Daily class, RATE_DAILY) before gh-pages is published.
+## TRAINING-R3/R4 — published by Claude, 2026-12-18T19:10Z
+
+PR #70 merged as 45bf5bbfa21b236369f2646b6cfdec508477608d. gh-pages d625900cd7e3117f17e8f67c9032ae176f1cea39 overlays index.html, PROJECT_STATUS.md and docs/WORK_LOG.md from main; index.html was the only runtime file differing from gh-pages. Pages run 50366568710 started. Live build 68f70ae790c5. Public bytes not fetched (proxy blocks github.io). PR CI: everything passed except WebKit core test_viewport dealer tray, which fails on main too (commented on PR 70). All four training releases are now live. Claim released. Next: Justin tries it on his iPhone.
+
+### TRAINING-R3/R4 build notes (claimed 17:15Z from ef599a6)
 
 Releases 3 and 4 of 4, shipped together in one PR to save a CI cycle. Written by Codex (Astra 6.3) on Justin's laptop (branches codex/training-r3 e2b4db8 and codex/training-r4 11972d9, Codex weekly usage 10% to 12%); reviewed by Claude. Build 68f70ae790c5.
 
