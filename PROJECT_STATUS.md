@@ -1,4 +1,10 @@
-**Status snapshot:** 2026-12-18T06:20Z
+**Status snapshot:** 2026-12-18T13:25Z
+
+## SETTINGS-001 — in review by Claude, claude/project-thread-7ge7dl from ee02ce5, claimed 2026-12-18T13:05Z, updated 2026-12-18T13:25Z
+
+Justin asked for a cleaner, more logical Settings page and asked whether Sound, Dealer voice and ambience all need to exist. Build 58df5fc14ee8 (index.html, tests/room.test.cjs, tests/test_sound.py). Settings now has five headed groups: Sound, Playing, Coaching and practice, Privacy, Table and bankroll. Sound is the master switch; Dealer voice (Off / Jessica / Roger) and the background casino crowd (was "Table ambience") sit under it and hide when Sound is off. The separate Dealer voice switch and Hear dealer button are gone; Test sound now also plays the dealer when the voice is on. Short titles with one-line explanations replace the long labels. A Casino Maker button points to table look and rules. Saved settings keys and defaults are unchanged (dealerVoice/dealerName kept; hand sharing still on by default).
+
+74 Node tests pass. Chromium stand-in: sound, home lounge, round collection, offline 12/12 and now playing 1/1; iOS bridge 2 and coach-shared 2 errors fail identically on unchanged main ee02ce5 before reaching Settings. Phone and desktop screenshots checked. WebKit and physical iPhone untested. Not published: waiting for Justin to approve the layout.
 
 **Status snapshot:** 2026-12-18T06:16Z
 ## REVIEW-001 — published by Claude, claude/project-thread-n48h9w from b0c94b3, claimed 2026-12-18T05:40Z, updated 2026-12-18T06:16Z

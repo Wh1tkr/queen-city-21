@@ -131,16 +131,19 @@ class SoundTests(unittest.TestCase):
         for name, peak in second.items():
             self.assertGreater(peak, .01, name)
             self.assertLess(peak, .99, name)
-        page.locator('#bDealerTest').click()
+        page.locator('#bSndTest').click()
         page.wait_for_function("dealerProbe.talking()")
-        page.locator('#oDealerVoice').uncheck()
+        # One Dealer voice menu replaces the separate on/off switch.
+        choice.select_option('off')
         self.assertFalse(page.evaluate('dealerProbe.talking()'))
         self.assertTrue(page.locator('#oSound').is_checked())
-        page.locator('#oDealerVoice').check()
+        self.assertFalse(page.evaluate('__bj.P.set.dealerVoice'))
+        self.assertEqual(page.evaluate('__bj.P.set.dealerName'), 'roger')
+        choice.select_option('roger')
         page.wait_for_function("dealerProbe.talking()")
         page.locator('#oSound').uncheck()
         self.assertFalse(page.evaluate('dealerProbe.talking()'))
-        self.assertTrue(page.locator('#bDealerTest').is_disabled())
+        self.assertTrue(page.locator('#soundMore').is_hidden())
 
         page.reload()
         wait_for_game(page)

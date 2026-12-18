@@ -173,6 +173,8 @@ html[data-g=wait] #acc{display:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .grid div{background:#ffffff0c;border-radius:10px;padding:10px}.grid small{display:block;color:var(--mut);font-size:12px}.grid b{font-size:19px;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px}
+#m-set .setHead{font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:22px 0 2px}#m-set h2+.setHead{margin-top:4px}
+#m-set .opt>span small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:3px}#m-set .opt>span{min-width:0}#m-set .sub[hidden]{display:none}#m-set .opt select{flex:none;max-width:none}#m-set .opt .btn{flex:none;white-space:nowrap}
 /* ---------- training room ---------- */
 #train{min-height:var(--vh,100dvh);display:flex;flex-direction:column;max-width:920px;margin:0 auto;padding:var(--it) var(--ir) var(--ib) var(--il);--cw:calc(var(--cwb)*.92)}
 .tbar{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}
@@ -1382,7 +1384,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
   <button class="tile" data-open="m-look"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a3.5 3.5 0 003.5-3.5c0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.2" r="1.1"/><circle cx="14.5" cy="7.2" r="1.1"/></svg></i><b>Casino Maker</b><small>2D table, 3D world &amp; every detail</small></button>
   <button class="tile" data-open="m-rules"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg></i><b>Rules</b><small>And payouts</small></button>
   <button class="tile" data-open="m-stats"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx=".8"/><rect x="10.5" y="6.5" width="3" height="11" rx=".8"/><rect x="15.5" y="13.5" width="3" height="4" rx=".8"/></svg></i><b>Stats</b><small>How you're doing</small></button>
-  <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Sound, coach &amp; preferences</small></button>
+  <button class="tile" data-open="m-set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Settings</b><small>Sound, play, coaching &amp; privacy</small></button>
  </div>
  <button class="mfull" id="bJourney" type="button" data-open="m-journey">Player Journey · Goals &amp; earned designs</button>
  <button class="mfull" id="bExplore3D" type="button" aria-controls="sceneExploreControls" aria-expanded="false">Move and look around</button>
@@ -1503,30 +1505,35 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <h2 id="glanceTitle">Table status</h2><p id="glanceDetail"></p>
  <dl><dt>Table</dt><dd id="glanceLimits"></dd><dt>Dealer</dt><dd id="glanceRules"></dd><dt>Shoe</dt><dd id="glanceShoe"></dd><dt id="glanceCountLabel" hidden>Hi-Lo</dt><dd id="glanceCount" hidden></dd></dl>
  <div id="glanceTraining" hidden><p id="acc"></p><button type="button" id="drillMisses" hidden>Drill missed decisions</button></div>
- <div class="glanceActions"><button type="button" id="glanceSettings">Sound settings</button><button type="button" id="glanceJournal">Hand history</button><button type="button" data-close>Done</button></div>
+ <div class="glanceActions"><button type="button" id="glanceSettings">Settings</button><button type="button" id="glanceJournal">Hand history</button><button type="button" data-close>Done</button></div>
 </div></div>
 <div class="modal" id="m-rules"><div class="sheet"><h2>House rules</h2><div id="rulesBody"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
 <div class="modal" id="m-set"><div class="sheet"><h2>Settings</h2>
- <label class="opt">Share anonymous hand data<input type="checkbox" id="oShareHands" aria-describedby="shareHandNote"></label>
- <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
- <label class="opt">Sound<input type="checkbox" id="oSound"></label>
- <label class="opt">Dealer voice<input type="checkbox" id="oDealerVoice" aria-describedby="dealerNote"></label>
- <label class="opt">Your dealer<select id="oDealerName" aria-describedby="dealerNote"><option value="jessica">Jessica · Playful</option><option value="roger">Roger · Dry wit</option></select></label>
- <div class="opt"><span class="note" id="dealerNote">Your dealer reacts to streaks and close calls. Switch anytime.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
- <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
- <p class="note" id="ambienceNote">Hear nearby chatter, chips, distant cheers and sounds unique to each world. Follow your hand in Now Playing on supported devices.</p>
- <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
- <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
- <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach" aria-describedby="coachNote"></label>
- <p class="note" id="coachNote" hidden>Strategy coach is off at shared tables. Your solo preference is saved.</p>
- <label class="opt">Casino hand signals instead of buttons: tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split<input type="checkbox" id="oSig"></label>
- <label class="opt">Show Hi-Lo card count<input type="checkbox" id="oCount"></label>
- <label class="opt">Dealer checks my count every few hands (hides the count display)<input type="checkbox" id="oQuiz"></label>
- <label class="opt">Show hand totals (a real table doesn't)<input type="checkbox" id="oTotals"></label>
- <label class="opt">Leave the cards out until I tap (solo play)<input type="checkbox" id="oKeep"></label>
+ <h3 class="setHead">Sound</h3>
+ <label class="opt"><span>Sound<small>Cards, chips and your dealer. Turn off for a silent game.</small></span><input type="checkbox" id="oSound"></label>
+ <div class="sub" id="soundMore">
+  <label class="opt"><span>Dealer voice<small id="dealerNote">Calls your cards and reacts to streaks and close calls.</small></span><select id="oDealerName" aria-describedby="dealerNote"><option value="off">Off</option><option value="jessica">Jessica · Playful</option><option value="roger">Roger · Dry wit</option></select></label>
+  <label class="opt"><span>Casino crowd in the background<small id="ambienceNote">Chatter, chips and distant cheers, plus sounds unique to each world.</small></span><input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
+  <div class="opt"><span class="note">No sound? Tap Test, then check the media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
+ </div>
+ <h3 class="setHead">Playing</h3>
  <label class="opt">Deal speed<select id="oSpeed"><option value="0.7">Relaxed</option><option value="1">Casino</option><option value="1.8">Fast</option><option value="3">Quick play</option></select></label>
+ <label class="opt"><span>Show hand totals<small>A real table doesn’t show them.</small></span><input type="checkbox" id="oTotals"></label>
+ <label class="opt"><span>Leave the cards out until I tap<small>Solo play only.</small></span><input type="checkbox" id="oKeep"></label>
+ <label class="opt"><span>Hand signals instead of buttons<small>Tap the felt to hit, wave across it to stand, tap your bet to double, hold your bet to split.</small></span><input type="checkbox" id="oSig"></label>
+ <label class="opt"><span>Sideways mode<small>Use only if turning your phone doesn’t rotate the game.</small></span><input type="checkbox" id="oRot"></label>
+ <h3 class="setHead">Coaching and practice</h3>
+ <label class="opt"><span>Strategy coach<small>Flags mistakes as you play.</small></span><input type="checkbox" id="oCoach" aria-describedby="coachNote"></label>
+ <p class="note" id="coachNote" hidden>Strategy coach is off at shared tables. Your solo preference is saved.</p>
+ <label class="opt">Show the Hi-Lo card count<input type="checkbox" id="oCount"></label>
+ <label class="opt"><span>Dealer checks my count<small>Asks for the running count every few hands and hides the count display.</small></span><input type="checkbox" id="oQuiz"></label>
+ <h3 class="setHead">Privacy</h3>
+ <label class="opt"><span>Share anonymous hand data<small id="shareHandNote">On by default. Cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</small></span><input type="checkbox" id="oShareHands" aria-describedby="shareHandNote"></label>
+ <h3 class="setHead">Table and bankroll</h3>
+ <div class="opt"><span class="note">Table look, 3D world and house rules are in Casino Maker.</span><button class="btn" id="bSetMaker">Casino Maker</button></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button></div>
  <button type="button" id="diag">Version and screen info</button>
- <div class="row" style="margin-top:12px"><button class="btn" id="bShuf">Shuffle a new shoe</button><button class="btn" id="bReset">Reset bankroll and stats</button></div><div class="row"><button class="btn pri" data-close>Done</button></div>
+ <div class="row"><button class="btn pri" data-close>Done</button></div>
 </div></div>
 </div>
 <script src="chip-art.js?v=af94b6167520778d"></script>
@@ -1592,7 +1599,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 15f430a854f5';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 58df5fc14ee8';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -3730,7 +3737,7 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
 function openM(id){quietDealer();const m=$('#'+id);
  if(id==='m-journey')journeyRender();
  if(id==='m-set'){
-  for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oDealerVoice:'dealerVoice',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
+  for(const[i,k]of Object.entries({oSig:'sig',oCoach:'coach',oCount:'count',oTotals:'totals',oSound:'sound',oAmbience:'ambience',oRot:'rot',oQuiz:'quiz',oKeep:'keep'}))$('#'+i).checked=!!P.set[k];syncSoundSettings();$('#oSpeed').value=String(P.set.speed);
   $('#oCoach').disabled=NET.on;$('#coachNote').hidden=!NET.on;$('#bReset').textContent='Reset bankroll and stats'}
  if(id==='m-rules')$('#rulesBody').innerHTML=rulesHTML();
  if(id==='m-play')renderPlay();
@@ -4644,33 +4651,28 @@ $('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchan
 $('#oQuiz').onchange=e=>{P.set.quiz=e.target.checked;markTarget();ui();save()};
 $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGlance();save()};
 function syncSoundSettings(){
- $('#oDealerName').value=selectedDealer();
- $('#oDealerVoice').disabled=!P.set.sound;
- $('#bDealerTest').disabled=!P.set.sound||!P.set.dealerVoice;
- $('#oAmbience').disabled=!P.set.sound;
- $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
- if(nativeTable)$('#ambienceNote').textContent='Hear nearby chatter, chips, distant cheers and sounds unique to each world. The Dynamic Island follows your hand even with sound off.';
+ $('#oDealerName').value=P.set.dealerVoice?selectedDealer():'off';
+ $('#soundMore').hidden=!P.set.sound;
+ if(nativeTable)$('#ambienceNote').textContent='Chatter, chips and distant cheers, plus sounds unique to each world. The Dynamic Island follows your hand even with sound off.';
 }
 $('#oSound').onchange=e=>{
  P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
  if(P.set.sound){audioWake();snd('chips')}
 };
-$('#oDealerVoice').onchange=e=>{
- P.set.dealerVoice=e.target.checked;quietDealer();syncSoundSettings();save();
- if(P.set.dealerVoice){audioWake();dealerCall('test')}
-};
+// One control picks the voice or turns it off. Keep the last chosen dealer when muted.
 $('#oDealerName').onchange=e=>{
  quietDealer();
- P.set.dealerName=e.target.value;
- dealerAudio=dealerLoading=null;
- dealerCues=dealerPacks[selectedDealer()];
+ const pick=e.target.value;
+ P.set.dealerVoice=pick!=='off';
+ if(P.set.dealerVoice&&pick!==selectedDealer()){
+  P.set.dealerName=pick;
+  dealerAudio=dealerLoading=null;
+  dealerCues=dealerPacks[selectedDealer()];
+ }
  save();
  if(P.set.sound&&P.set.dealerVoice){audioWake();dealerCall('test')}
 };
-$('#bDealerTest').onclick=()=>{
- audioWake();quietDealer();
- dealerCall(alternateCall('ice','hot','back','twins','doubled','narrow','tied','fire'),true);
-};
+$('#bSetMaker').onclick=()=>{$('#m-set').classList.remove('open');openM('m-look')};
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
  if(trackFailed&&tableTrack){trackFailed=false;tableTrack.load()}
@@ -4680,6 +4682,7 @@ $('#oRot').onchange=e=>{P.set.rot=e.target.checked;layout();ui();save()};
 $('#bSndTest').onclick=()=>{
  P.set.sound=true;$('#oSound').checked=true;syncSoundSettings();save();audioWake();
  delayedSound('chips',60);delayedSound('deal',410);
+ if(P.set.dealerVoice)setTimeout(()=>dealerCall('test'),900);
  setTimeout(()=>{if(effectsEnabled())toast(!ac?'This browser has no audio engine for the game.':ac.state==='running'?'Playing chips and a card now. If you hear nothing, turn up the media volume.':'The phone is holding sound back ('+ac.state+'). Tap Test sound once more.')},60)
 };
 $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save();if(!P.set.keep&&phase==='done'&&napR)napR()};
