@@ -1366,3 +1366,11 @@ Build 5d24443273fd verified live at 04:21Z. gh-pages 396b2b36b83ce3d895853be1720
 Build 1768da9cd5a7 on feature/living-worlds from b6ea021abfa40dd85cd860c45e838382a697315f. Instanced swimming schools, bubbles, waterfall currents and mist, fireflies, a rotating planet and intermittent meteors, rising sparks, glowing lava, snow, hearth, candle flames and moving city lights. The active room has one capped clock. Visibility, preview and reduced motion pause it. Ambient renders bypass gameplay synchronization.
 
 Passed syntax, stable stamp, 73 Node tests and browser inventory (112 discovered). Checked six desktop Chromium scenes at two clock positions with a local time override on 1f3ccdd0eab3. Rechecked the brighter meteor and waterfall flow after tuning. Phone motion toggle checks passed for five worlds so far. Next check Casino, deal, merge and verify Pages. Physical iOS and full browser suite outstanding.
+
+## 2026-12-18T04:31Z — WORLD-004 merged
+
+PR #61 implementation cfc2c2518a6a7a458e6f5a2b91d16c6a6c84a97a merged as b9ce6ff94e3ecdacd58ae908634206f5a4e4772a. Tree matches tested files. Casino motion toggle and dealt hand with wallet passed on a fresh phone session on 1768da9cd5a7. Final desktop sampled meteor, waterfall and Casino without shader errors. Publishing over gh-pages 396b2b36b83ce3d895853be1720d466bb5434e20. Next verify public files.
+
+## 2026-12-18T04:35Z — WORLD-004 published
+
+Verified live at 04:35Z. Pages run 50225378747 succeeded on bee21ee9f28ee2d968640f4de7bd0375f1d631fb. Public root, index.html and versioned table-scene.js match 1768da9cd5a7 byte for byte. Final phone Chromium --motion checks passed across all six rooms in two sessions. Claim released. Next review remaining CI and check battery usage and animation smoothness on physical iOS.
