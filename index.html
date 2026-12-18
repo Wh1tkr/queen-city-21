@@ -913,6 +913,16 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
 .lobby-account summary{color:#faf0da}
 #hSettings{color:#fff9e9;text-shadow:0 1px 4px #000}
 #hFriends{background:#0c231feb}
+/* The table and world you play in: shown on the home screen with one tap to change it. */
+#home .lobby-world{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:60px;padding:7px 12px 7px 7px;border:1px solid #bfa57488;border-radius:14px;background:#0c231feb;text-align:left;color:#f6eedc}
+#home .lobby-world:hover{background:#163128}
+.lw-art{width:76px;height:46px;border-radius:9px;background:var(--lw-img,linear-gradient(145deg,var(--felt,#103e31),#0b1612)) center/cover no-repeat;box-shadow:inset 0 0 0 1px #e2c48a66}
+.lw-art.scene{background:url(img/studio-scenes.webp) var(--studio-art-pos)/200% 300% no-repeat}
+.lw-text{display:grid;gap:1px;min-width:0}.lw-text small{font:600 10.5px/1.2 Inter,system-ui;letter-spacing:.12em;text-transform:uppercase;color:#d8bd83}
+.lw-text b{font:700 16px/1.2 Inter,system-ui;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-go{display:flex;align-items:center;gap:6px;font:600 13px Inter,system-ui;color:#e6cf9a}.lw-go i{font:normal 22px/1 system-ui}
+.lobby-links{grid-template-columns:repeat(3,1fr)}
+#home .lobby-links button{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
 .lobby-links{margin-top:3px;padding-top:8px}
 @media(max-height:730px),(max-width:360px){
  .lobby-actions{gap:7px}
@@ -921,6 +931,7 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
  .lobby .lobby-play{padding:11px 14px}
  .lobby-play span{font-size:20px}
  #hFriends{min-height:46px}
+ #home .lobby-world{min-height:50px;padding-block:5px}.lw-art{width:64px;height:38px}
 }
 @media(min-aspect-ratio:11/10) and (min-width:620px){
  .lobby{align-items:flex-start;justify-content:center;padding-inline:calc(var(--il) + 6vw) calc(var(--ir) + 6vw);padding-block:calc(var(--it) + 16px) calc(var(--ib) + 16px)}
@@ -1285,8 +1296,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
    <div class="lobby-invite" id="homeInv" hidden><small>Table invitation</small><b id="homeCode"></b><button id="hJoin">Join table</button></div>
    <button class="lobby-play pri" id="hPlay"><span>Take a seat</span><small id="hTbl"></small><i aria-hidden="true">→</i></button>
     <button id="hFriends"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/></svg></i><b>Play with friends</b></button>
+   <button id="hStudio" class="lobby-world" aria-label="Casino Maker: change your table and world"><span class="lw-art" id="hStudioArt" aria-hidden="true"></span><span class="lw-text"><small id="hStudioKind">Your 3D world</small><b id="hStudioCurrent">Grand Casino</b></span><span class="lw-go">Change<i aria-hidden="true">›</i></span></button>
    <nav class="lobby-links" aria-label="More ways to play">
-    <button id="hStudio" aria-label="Casino Maker"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 2l3.1 10.9L38 16l-10.9 3.1L24 30l-3.1-10.9L10 16l10.9-3.1L24 2Z"/><path d="M9 26l1.8 6.2L17 34l-6.2 1.8L9 42l-1.8-6.2L1 34l6.2-1.8L9 26ZM37 25l2.2 7.8L47 35l-7.8 2.2L37 45l-2.2-7.8L27 35l7.8-2.2L37 25Z"/></svg><b>Casino Maker</b><small hidden id="hStudioCurrent"></small></button>
     <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small hidden id="hTrainSub"></small><progress hidden id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
     <button id="hDaily"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><b>Today’s shoe</b><small hidden id="hDailySub"></small></button>
    <button type="button" id="hJourney" aria-label="Open Player Journey"></button>
@@ -1599,7 +1610,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 58df5fc14ee8';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · ede239816597';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -4898,10 +4909,13 @@ function studioApply(){
  const theme=journeyAppliedReward()?.name||STUDIO_THEMES.find(t=>t[0]===L.theme)?.[1]||'Custom design';
  const world=STUDIO_WORLDS.find(w=>w[0]===L.world)?.[1]||'Grand Casino';
  $('#studioActive').textContent=makerView()==='classic'?theme:world+' · '+theme;
- $('#hStudio').title=$('#hStudioCurrent').textContent=makerView()==='classic'?'2D Table · '+theme:'3D World · '+world;
+ {const flat=makerView()==='classic',art=$('#hStudioArt'),scene=flat&&STUDIO_ART[L.theme];
+  $('#hStudioKind').textContent=flat?'Your 2D table':'Your 3D world';$('#hStudioCurrent').textContent=$('#hStudio').title=flat?theme:world;
+  art.classList.toggle('scene',!!scene);if(scene)art.style.setProperty('--studio-art-pos',STUDIO_ART[L.theme]);
+  if(flat)art.style.removeProperty('--lw-img');else art.style.setProperty('--lw-img','url(img/worlds/'+(STUDIO_WORLDS.some(w=>w[0]===L.world)?L.world:'casino')+'-preview.webp)')}
  $$('[data-studio-world]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.studioWorld===L.world)));
  if(worldChanged)xmasApply();
- const art=STUDIO_ART[L.theme];for(const el of [$('#hStudio'),$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
+ const art=STUDIO_ART[L.theme];for(const el of [$('#studioPreview')]){el.classList.toggle('has-scene',!!art);if(art)el.style.setProperty('--studio-art-pos',art);else el.style.removeProperty('--studio-art-pos')}
  $('#homeName').textContent=name;$('#homeName').classList.toggle('custom-name',name!=='Queen City 21');
  $('#studioIntensity').textContent=L.intensity+'%';makerRemember();makerModeUI();
 }
