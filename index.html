@@ -1414,12 +1414,12 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 .swb.club-locked{position:relative;opacity:.55;filter:saturate(.6)}
 .club-lock{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#1d120b;border:1px solid #e9c77a;color:#f0d488;font:700 10px/16px Inter,system-ui;font-style:normal}
 </style>
-<!-- Scene assets: 6fec98a10d9ec18a -->
+<!-- Scene assets: 47ccdc019d5fe264 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=dbe572fd33ff23ec" defer></script>
+<script src="table-scene.js?v=053202379b2b90a1" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1779,7 +1779,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 65910bc8c814';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 8cb65640cce7';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1810,6 +1810,7 @@ function restoreTable(){const t=savedGame.table;
    else hist=Object.entries(bets).filter(([,v])=>v).map(([k,v])=>({k,v}));
   }
   for(const b of t.bots||[])if(!PLS.some(p=>p.seat===b.seat||p.id===b.id))PLS.push(newPl({id:b.id,name:b.name,color:b.color,kind:'bot',seat:b.seat,bank:b.bank,chips:validBag(b.chips)?b.chips:null,st:STYLES[b.st]||STYLES[0]}));
+  if(t.hosted&&!RESUME){newShoe();setTimeout(()=>toast('Fresh shoe: your last one was dealt at the table you hosted.'),1200)}
   $('#shoe').classList.toggle('cutout',cutOut);trays();BACK_AT=pos>1||!!RESUME||sum(bets)>0;return true}catch(e){return false}}
 /* put the hand back on the felt, no animation, then play on from the saved point once the player is at the table */
 function prepResume(){const sn=RESUME;RESUME=null;if(!sn)return;
@@ -4722,6 +4723,9 @@ async function startHost(){
   room={...identity,code,owner,directory:true,lastPoll:Date.now()}
  }catch(e){NET.busy=false;return setPlay(describeRoomError(e))}
  NET.busy=false;lastResultId=null;$('#roundResult').hidden=true;
+ /* The host's own shoe deals the shared table, and shared hands never save the table. Mark the saved solo table so a
+    reload while hosting starts a fresh shoe instead of replaying cards everyone has already seen. */
+ try{const t=tableSnapshot();if(t&&gameSessionActive())window.QC21Save.commit({table:{...t,hosted:1}})}catch(e){}
  soloFloat=dealerFloat;dealerFloat=openingFloat();renderFloat();NET.left=new Map();dealerRounds.clear();
  Object.assign(NET,{on:true,host:true,client:false,peer:room,code:room.code,err:'',tick:Date.now(),
   stake:STAKES.includes(+P.set.stake)?+P.set.stake:2500});
@@ -5044,7 +5048,7 @@ function leaveNet(fromHost,why){tableChat.reset();if(!NET.on&&!NET.peer)return;c
  if(busy||phase!=='betting'||roundP){NET.leaveAfter=true;return}backToSolo()}
 function backToSolo(){lastResultId=null;$('#roundResult').hidden=true;const wc=NET.wasClient;NET.wasClient=false;if(soloFloat){dealerFloat=soloFloat;soloFloat=null;renderFloat()}ME.id='me';ME.seat=2;PLS=[ME];restoreOwn();
  if(wc){clearBet();TB=TABLES[P.set.table];R={...TB};last=null;newShoe()}
- seatBots();placeOpps();showBets();markTarget();ui();renderPlay()}
+ seatBots();placeOpps();showBets();markTarget();ui();renderPlay();if(!wc)save()}
 /* ---------- the Players sheet ---------- */
 const LOADERR='Playing with friends needs the web version of the game. Open wh1tkr.github.io/queen-city-21 in Safari or Chrome and try again from there.';
 function setPlay(t){NET.err=t;renderPlay();ui()}

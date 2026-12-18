@@ -1536,3 +1536,13 @@ Known limits: dealer looks appear only in the Training room (the table has no de
 ## 2026-12-18T23:25Z — CLUB-001 published (Claude)
 
 Standing approval (AGENTS.md). PR #74 merged as 2f620b1. PR CI: everything passed except WebKit core test_viewport dealer tray (fails on main as before); in WebKit, test_club 3/3 and test_table 13/13 passed, so the cloud Daily shoe timeout was environmental. gh-pages 1d9194e overlays index.html, club.js, chip-art.js, table-scene.js, sw.js, cards/back-{riverboat,peacock,celestial,botanical,koi,glass}.webp, img/club/dealer-*.webp and the status/log from main; runtime blobs match main and no main web asset is missing from gh-pages. Pages run 50409267575 succeeded. Live build 65910bc8c814; public bytes not fetched (proxy blocks github.io). Claim released.
+
+## 2026-12-19T00:30Z — POLISH-001 speed, battery and recovery (Claude)
+
+Branch claude/project-thread-eim34k from main 168bb0e, build 8cb65640cce7. Justin picked the Polish release.
+
+- Shoe rewind after a host reload: index.html startHost commits the solo table snapshot with `hosted:1` before the host's shoe starts dealing the shared table; restoreTable starts a fresh shoe for a marked table (unless a saved solo hand is resuming) and shows a toast; backToSolo saves after a host leaves. Reproduced on main with the reload test (saved shoe after reload identical to the one dealt at the table); passes with the fix in Chromium.
+- Battery: table-scene.js ambient clock (ambientPace slow 45 s, pause 180 s) slows to about 10 fps when idle and stops after 3 minutes; pointerdown, keydown, wheel or a phase change wake it with no jump in room time. New Node test in world-motion.test.mjs; real 3D check in cloud Chromium (0 frames while paused, painting again after a tap). Listeners moved out of listen() so the chip gesture harness still loads.
+- tests/test_viewport.py dealer tray: Stand wait 20 s for full-motion dealing on CI software rendering (measured 5.7 s for 4 cards in cloud Chromium, 0.47 s per card by design).
+- Not attempted: session-handoff double-passive and rotated Maker projection need instrumented WebKit runs (see docs/session-handoff-followup.md). No helper tools used (small diff, no laptop linked).
+- Tests: Node 87/87, test_shared_rounds reload test 1/1 (Chromium stand-in). WebKit and iPhone pending in CI / on device.
