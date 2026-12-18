@@ -1,6 +1,12 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T01:27Z
+**Status snapshot:** 2026-12-18T03:06Z
+
+## SOCIAL-001 — Codex on feature/social-seats from efc3a6d, claimed 2026-12-18T03:01Z, updated 03:06Z
+
+SOCIAL-001 build bc400385dbdb on feature/social-seats from efc3a6d. Six saved avatar choices before joining or hosting, seat icons, six shared chat reactions with timed seat feedback, active player name and steady turn highlights. The host supplies sender identity. No changes to rules or relay service.
+
+Passed 70 Node tests, Chromium three-player chat and reactions with seat expiry, mixed Original 2D and WebGL turn handoff, WebGL chat and camera, and five WebGL seat layouts. Used simulated relay and SwiftShader, no physical iPhone or production multiplayer session. Next merge and verify Pages. Prior PR 56 chip check timed out in Chromium cinematic phone sides.
 
 ## AUDIO-003 — dealer personalities and casino floor
 
