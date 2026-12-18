@@ -53,7 +53,7 @@ test('fast play drops superseded calls and mute cancels pending speech',async()=
   const node=()=>({connect(){return this},disconnect(){},gain:{setTargetAtTime(){}},playbackRate:{},
     start(when,offset){starts.push(Math.round(offset*1000))},stop(){}});
   const {say,stop,cues}=vm.runInNewContext(
-    section('const dealerCues=', 'function callTotal(')+
+    section('const dealerPacks=', 'function callTotal(')+
     ';dealerAudio={};({say:dealerCall,stop:quietDealer,cues:dealerCues})',
     {effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
      ac:{currentTime:0,createBufferSource:node,createGain:node},P:{set:{dealerVoice:true,speed:1}},
@@ -77,6 +77,14 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
        dBJ:()=>false,hv:x=>x,decC:x=>x});
     return {calls,bust:api.bust,result:(result,t)=>api.finish({hands:[{result,cards:{t}}]})};
   }
+  for (const [action,expected] of [
+    [r=>r.bust(22),'overJoke'],[r=>r.result('push',17),'tieJoke'],
+    [r=>r.result('win',18),'oneJoke'],[r=>r.result('win',20),'winJoke']
+  ]){
+    const r=room(17);
+    action(r);action(r);action(r);
+    assert.ok(r.calls.includes(expected));
+  }
   const table=room(20);
   table.result('win',21);
   table.result('push',20);
@@ -91,4 +99,24 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
   other.result('win',19);
   other.result('win',19);
   assert.deepEqual(other.calls,['break5','loss','win2','nice2']);
+});
+
+test('switching dealers while the first recording loads cannot replace the new voice',async()=>{
+ const pending=[],P={set:{sound:false,dealerName:'unknown'}},select={};
+ const code=section('const dealerPacks=', 'function canCall(')+
+   section("$('#oDealerName').onchange=", "$('#bDealerTest').onclick=")+
+   ';({load:loadDealer,active:selectedDealer,audio:()=>dealerAudio,points:()=>dealerCues})';
+ const voice=vm.runInNewContext(code,{P,$:()=>select,save:()=>{},
+  fetch:url=>new Promise(resolve=>pending.push(()=>resolve({ok:true,arrayBuffer:()=>url}))),
+  window:{OfflineAudioContext:class{decodeAudioData(data,ok){ok(data)}}}});
+ assert.equal(voice.active(),'jessica');
+ const old=voice.load(),oldPoints=voice.points();
+ select.onchange({target:{value:'roger'}});
+ const fresh=voice.load();
+ assert.notEqual(oldPoints,voice.points());
+ pending[1]();
+ assert.equal(await fresh,'snd/roger-v1.mp3');
+ pending[0]();
+ assert.equal(await old,null);
+ assert.equal(voice.audio(),'snd/roger-v1.mp3');
 });

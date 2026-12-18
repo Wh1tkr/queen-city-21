@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Queen City 21</title>
+<title>Queen City 21 · Voices by elevenlabs.io</title>
 <meta name="description" content="Queen City 21: casino blackjack with side bets, computer players, a table you can share with friends, and a dealer-led training room.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Queen City 21"><meta property="og:title" content="Queen City 21: casino blackjack">
 <meta property="og:description" content="Play blackjack solo or with friends. Practice basic strategy and card counting in the training room.">
@@ -1223,7 +1223,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: c09f2bdbf2184ac4 -->
+<!-- Scene assets: 2b058dafd845f5b2 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1489,7 +1489,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Dealer voice<input type="checkbox" id="oDealerVoice" aria-describedby="dealerNote"></label>
- <div class="opt"><span class="note" id="dealerNote">Hand totals, table calls and the occasional wisecrack. Tap to hear different lines.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
+ <label class="opt">Your dealer<select id="oDealerName" aria-describedby="dealerNote"><option value="jessica">Jessica · Female</option><option value="roger">Roger · Male</option></select></label>
+ <div class="opt"><span class="note" id="dealerNote">Switch anytime. Preview a line from your dealer.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
  <p class="note" id="ambienceNote">Stereo world sounds and quiet play at nearby tables. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
@@ -1543,7 +1544,7 @@ function sideCostSay(){const m=edgeOf(TB.edge),o=openingEdges[TB.decks],c=e=>'$'
 const BU=[['3 or 4 cards',2],['5 cards',4],['6 cards',15],['7 cards',50],['8 or more cards',250]];
 const BK={main:'Main bet',ll:'Lucky Lucky',tri:'TriLux',bu:'Buster Blackjack'};
 const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst:0,peak:START,dec:0,ok:0,buy:0,sideBets:0,sideNet:0,by:null},
- set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,dealerVoice:true,ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
+ set:{table:'floor',tableView:'cinematic',bots:0,sig:false,stake:2500,mpOwn:false,pname:'',side:true,coach:true,count:false,totals:true,speed:1,sound:true,dealerVoice:true,dealerName:'jessica',ambience:false,rot:false,quiz:false,xmas:false,name:'Queen City 21',look:{felt:'#114735',rail:'#603b29',back:'red',trim:'#d6b782',deck:'classic'},custom:{decks:5,h17:true,das:true,bj65:false,min:10}},
  train:{ps:0,shoes:0,cost:{},done:{},sd:{n:0,ok:0,streak:0,best:0},cd:{n:0,ok:0},cn:20,csp:1,cper:1,cells:{},fc:{},rows:{},cv:{},dk:{},tcb:{streak:0,best:0},dv:{streak:0,best:0},tq:{n:0,ok:0,streak:0,best:0},wk:{days:0,best:0,n:0,last:''}}};
 let P=savedGame.profile;
 // Fetch the renderer while the rest of the game initializes on touch devices.
@@ -1569,7 +1570,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 0ae98a4acd70';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 410675bff10c';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2132,10 +2133,11 @@ const TAKES={deal:['slide',8],flip:['place',4],collect:['shove',4],chip:['lay',3
 let shufH=null;
 /* With sound off nothing is fetched. With sound on, one take of each sound loads first and the rest follow when the phone is idle. */
 let soundsLoading=false;
-// Local recorded calls. Offsets and durations are milliseconds in dealer-v2.
+// Local recordings. Each voice has independent millisecond cue points.
 // No synthetic speech service, player names, network messages or game delays.
-const dealerCues={"welcome":[200,1704],"bets":[2104,945],"closed":[3250,921],"good":[4370,1205],"shuffle":[5775,1301],"insurance":[7276,1242],"even":[8718,834],"clear":[9753,1237],"natural":[11189,1439],"natural2":[12829,2222],"house":[15251,1097],"both":[16548,1957],"double":[18705,2005],"split":[20910,1267],"aces":[22377,1952],"bust":[24530,698],"bust2":[25427,1035],"twentyone":[26662,1522],"dbust":[28384,696],"dbust2":[29280,952],"push":[30432,828],"push2":[31460,790],"win":[32449,797],"win2":[33446,848],"win3":[34494,1023],"loss":[35717,985],"loss2":[36902,924],"ll":[38026,1201],"tri":[39427,1110],"bu":[40737,914],"first":[41852,890],"next":[42942,888],"test":[44029,2598],"casino":[46828,2122],"orbital":[49150,1912],"grove":[51262,1946],"abyss":[53408,2084],"volcanic":[55692,1801],"christmas":[57693,1590],"p4":[59484,601],"p5":[60284,642],"p6":[61127,655],"p7":[61982,627],"p8":[62809,584],"p9":[63593,613],"p10":[64406,558],"p11":[65164,670],"p12":[66034,660],"p13":[66894,763],"p14":[67857,770],"p15":[68827,726],"p16":[69754,776],"p17":[70730,882],"p18":[71812,678],"p19":[72690,784],"p20":[73674,706],"s12":[74580,936],"s13":[75716,977],"s14":[76893,1028],"s15":[78121,1011],"s16":[79332,1020],"s17":[80552,1063],"s18":[81815,955],"s19":[82970,1015],"s20":[84185,931],"d17":[85316,1430],"d18":[86946,1021],"d19":[88167,1010],"d20":[89377,969],"d21":[90547,1304],"break1":[92050,2134],"break2":[94385,2166],"break3":[96750,1753],"break4":[98703,2075],"break5":[100978,2576],"break6":[103754,2382],"byOne1":[106335,2262],"byOne2":[108797,2154],"byOne3":[111151,2194],"tie1":[113545,1493],"tie2":[115238,1809],"tie3":[117248,1825],"nice1":[119273,2171],"nice2":[121644,2000],"nice3":[123844,1941],"tie20":[125985,1839],"beat20":[128024,2339],"naturalJ":[130563,2215],"naturalK":[132978,2170],"exact22":[135348,2852],"exact22b":[138401,2749]};
-let dealerAudio=null,dealerLoading=null,callSerial=0,speaking=null;
+const dealerPacks={"jessica":{"welcome":[200,2399],"bets":[2779,1495],"closed":[4454,1249],"good":[5883,1697],"shuffle":[7760,1878],"insurance":[9818,1360],"even":[11358,849],"clear":[12387,1702],"natural":[14268,2421],"natural2":[16869,2480],"house":[19529,1263],"both":[20972,2383],"double":[23536,2441],"split":[26157,1616],"aces":[27952,2510],"bust":[30643,952],"bust2":[31774,1972],"twentyone":[33926,2244],"dbust":[36350,1170],"dbust2":[37700,1417],"push":[39297,1206],"push2":[40683,1055],"win":[41918,1171],"win2":[43269,906],"win3":[44355,1006],"loss":[45541,1096],"loss2":[46817,1049],"ll":[48046,1651],"tri":[49877,1474],"bu":[51531,1111],"first":[52822,1028],"next":[54029,952],"test":[55161,2874],"casino":[58215,3023],"orbital":[61418,3083],"grove":[64681,2740],"abyss":[67600,2925],"volcanic":[70705,2842],"christmas":[73728,2459],"p4":[76366,687],"p5":[77234,783],"p6":[78197,797],"p7":[79174,750],"p8":[80103,669],"p9":[80952,740],"p10":[81872,632],"p11":[82685,805],"p12":[83670,808],"p13":[84658,852],"p14":[85690,961],"p15":[86831,879],"p16":[87890,967],"p17":[89037,969],"p18":[90187,814],"p19":[91181,928],"p20":[92289,652],"s12":[93121,1391],"s13":[94691,1438],"s14":[96309,1451],"s15":[97940,1457],"s16":[99578,1452],"s17":[101210,1615],"s18":[103005,1386],"s19":[104570,1571],"s20":[106321,1237],"d17":[107738,1605],"d18":[109523,1356],"d19":[111059,1382],"d20":[112621,1150],"d21":[113952,1938],"break1":[116069,3353],"break2":[119602,3342],"break3":[123124,2781],"break4":[126085,4587],"break5":[130852,2662],"break6":[133694,3271],"byOne1":[137145,3597],"byOne2":[140922,3108],"byOne3":[144210,3272],"tie1":[147662,2480],"tie2":[150322,2317],"tie3":[152819,3176],"nice1":[156175,2847],"nice2":[159202,2781],"nice3":[162163,2653],"tie20":[164996,2575],"beat20":[167752,3261],"naturalJ":[171193,3093],"naturalK":[174466,3077],"exact22":[177723,3433],"exact22b":[181337,4483],"overJoke":[186000,5096],"tieJoke":[191276,3906],"oneJoke":[195361,4242],"winJoke":[199784,4534]},"roger":{"welcome":[200,2245],"bets":[2625,1080],"closed":[3884,1167],"good":[5232,1480],"shuffle":[6892,1830],"insurance":[8902,1296],"even":[10378,779],"clear":[11337,1677],"natural":[13194,2404],"natural2":[15778,2490],"house":[18448,1244],"both":[19873,2436],"double":[22489,2603],"split":[25272,1633],"aces":[27085,2552],"bust":[29817,804],"bust2":[30801,1874],"twentyone":[32855,2088],"dbust":[35123,1000],"dbust2":[36302,1252],"push":[37734,1191],"push2":[39105,945],"win":[40230,1147],"win2":[41558,865],"win3":[42602,935],"loss":[43717,1067],"loss2":[44964,1109],"ll":[46253,1658],"tri":[48090,1426],"bu":[49696,1082],"first":[50958,1031],"next":[52169,872],"test":[53221,2920],"casino":[56321,2941],"orbital":[59442,2965],"grove":[62587,2923],"abyss":[65690,3041],"volcanic":[68911,2743],"christmas":[71834,2477],"p4":[74492,683],"p5":[75355,693],"p6":[76228,729],"p7":[77137,661],"p8":[77978,554],"p9":[78712,705],"p10":[79596,617],"p11":[80393,718],"p12":[81291,731],"p13":[82202,840],"p14":[83223,909],"p15":[84312,828],"p16":[85320,932],"p17":[86432,997],"p18":[87609,843],"p19":[88632,919],"p20":[89731,598],"s12":[90509,1298],"s13":[91987,1435],"s14":[93601,1400],"s15":[95182,1379],"s16":[96741,1407],"s17":[98328,1507],"s18":[100015,1256],"s19":[101451,1452],"s20":[103082,1174],"d17":[104437,1649],"d18":[106266,1317],"d19":[107764,1284],"d20":[109228,1111],"d21":[110519,1781],"break1":[112479,3351],"break2":[116011,3377],"break3":[119568,2949],"break4":[122697,4410],"break5":[127287,2570],"break6":[130038,3039],"byOne1":[133257,3533],"byOne2":[136970,3014],"byOne3":[140164,3311],"tie1":[143655,2320],"tie2":[146155,2398],"tie3":[148733,3114],"nice1":[152027,2812],"nice2":[155019,2862],"nice3":[158061,2510],"tie20":[160751,2445],"beat20":[163377,3307],"naturalJ":[166863,3109],"naturalK":[170152,3200],"exact22":[173532,3564],"exact22b":[177275,4285],"overJoke":[181740,4522],"tieJoke":[186442,3888],"oneJoke":[190510,3902],"winJoke":[194592,4843]}};
+const selectedDealer=()=>P.set.dealerName==='roger'?'roger':'jessica';
+let dealerCues=dealerPacks[selectedDealer()],dealerAudio=null,dealerLoading=null,callSerial=0,speaking=null;
 const callCounts=new Map();
 function alternateCall(...choices){
  const n=callCounts.get(choices[0])||0;
@@ -2145,14 +2147,19 @@ function alternateCall(...choices){
 function loadDealer(){
  if(dealerAudio)return Promise.resolve(dealerAudio);
  if(!dealerLoading){
-  dealerLoading=fetch('snd/dealer-v2.mp3').then(r=>{
+  const name=selectedDealer();
+  const request=fetch(name==='roger'?'snd/roger-v1.mp3':'snd/jessica-v1.mp3').then(r=>{
    if(!r.ok)throw Error('Dealer audio unavailable');
    return r.arrayBuffer();
   }).then(bytes=>{
    const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext;
    const decoder=new Decoder(1,1,24000);
    return new Promise((ok,fail)=>decoder.decodeAudioData(bytes,ok,fail));
-  }).then(buffer=>dealerAudio=buffer).catch(()=>null).finally(()=>dealerLoading=null);
+  }).then(buffer=>{
+   if(dealerLoading!==request)return null;
+   return dealerAudio=buffer;
+  }).catch(()=>null).finally(()=>{if(dealerLoading===request)dealerLoading=null});
+  dealerLoading=request;
  }
  return dealerLoading;
 }
@@ -2212,7 +2219,7 @@ function tableLine(short,...remarks){
 }
 function callBust(total){
  const brief=alternateCall('dbust','dbust2');
- dealerCall(total===22?tableLine(brief,'exact22','exact22b','break3'):
+ dealerCall(total===22?tableLine(brief,'exact22','overJoke','exact22b','break3'):
   tableLine(brief,'break5','break1','break4','break2','break6','break3'));
 }
 function callResult(entry){
@@ -2220,13 +2227,13 @@ function callResult(entry){
  const hand=entry.hands[0],d=hv(dealer.cards).t;
  if(hand.result==='push'){
   const brief=alternateCall('push','push2');
-  dealerCall(d===20?tableLine(brief,'tie20','tie2','tie3'):tableLine(brief,'tie1','tie3','tie2'));
+  dealerCall(d===20?tableLine(brief,'tie20','tieJoke','tie2','tie3'):tableLine(brief,'tieJoke','tie1','tie3','tie2'));
  }else if(hand.result==='win'&&d<=21){
   const brief=alternateCall('win2','win','win3');
   const margin=hv(decC(hand.cards)).t-d;
   if(margin===1)dealerCall(d===20?tableLine(brief,'beat20','byOne3','byOne2'):
-   tableLine(brief,'byOne2','byOne1','byOne3'));
-  else dealerCall(tableLine(brief,'nice2','nice1','nice3'));
+   tableLine(brief,'byOne2','oneJoke','byOne1','byOne3'));
+  else dealerCall(tableLine(brief,'nice2','winJoke','nice1','nice3'));
  }else if(hand.result==='lose')dealerCall(alternateCall('loss','skip','loss2'));
 }
 
@@ -3576,7 +3583,7 @@ function rulesHTML(){const t=TB;return`<h3>${esc(t.name)}</h3><ul>
  <h3 id="r-ll">Lucky Lucky</h3><p class="note">Your first two cards plus the dealer's upcard. Aces count 1 or 11. Settled right after the deal. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*openingEdges[t.decks].lucky).toFixed(2)}%.</p>${pt(LL)}
  <h3 id="r-tri">TriLux Bonus</h3><p class="note">Your opening cards and the dealer’s upcard form a three-card poker hand. Only the highest award pays. Ace can be high or low. Lucky George pays the dealer tip pool $10, $5, $2 or $1 respectively. Fresh-shoe house edge ${(100*triEdge(t.decks)).toFixed(2)}%.</p>${pt(TRI)}
  <h3 id="r-bu">Buster Blackjack</h3><p class="note">Wins if the dealer busts, paid on the number of cards in the dealer's busted hand. The dealer always plays out the hand while a Buster bet is up, even if every player has busted or has blackjack. ${fm(SMIN)} – ${fm(t.smax)}, never more than your main bet. Simulator payout schedule. Fresh-shoe house edge ${(100*busterEdge(t)).toFixed(2)}%.</p>${pt(BU)}
- <p class="note">Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0). Dealer calls use the synthetic Kokoro Heart voice.</p>`}
+ <p class="note">Card faces are the public-domain Vector Playing Cards by Byron Knoll. Card, chip and shuffle sounds are recordings from Kenney's Casino Audio pack (CC0). Dealer calls use Jessica and Roger from elevenlabs.io.</p>`}
 function openM(id){quietDealer();const m=$('#'+id);
  if(id==='m-journey')journeyRender();
  if(id==='m-set'){
@@ -4460,6 +4467,7 @@ $('#oCoach').onchange=e=>{P.set.coach=e.target.checked;save()};$('#oSig').onchan
 $('#oQuiz').onchange=e=>{P.set.quiz=e.target.checked;markTarget();ui();save()};
 $('#oTotals').onchange=e=>{P.set.totals=e.target.checked;layout();renderTableGlance();save()};
 function syncSoundSettings(){
+ $('#oDealerName').value=selectedDealer();
  $('#oDealerVoice').disabled=!P.set.sound;
  $('#bDealerTest').disabled=!P.set.sound||!P.set.dealerVoice;
  $('#oAmbience').disabled=!P.set.sound;
@@ -4474,9 +4482,17 @@ $('#oDealerVoice').onchange=e=>{
  P.set.dealerVoice=e.target.checked;quietDealer();syncSoundSettings();save();
  if(P.set.dealerVoice){audioWake();dealerCall('test')}
 };
+$('#oDealerName').onchange=e=>{
+ quietDealer();
+ P.set.dealerName=e.target.value;
+ dealerAudio=dealerLoading=null;
+ dealerCues=dealerPacks[selectedDealer()];
+ save();
+ if(P.set.sound&&P.set.dealerVoice){audioWake();dealerCall('test')}
+};
 $('#bDealerTest').onclick=()=>{
  audioWake();quietDealer();
- dealerCall(alternateCall('break5','byOne2','tie1','d19','naturalJ','test'),true);
+ dealerCall(alternateCall('winJoke','overJoke','tieJoke','oneJoke','d19','naturalJ','test'),true);
 };
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
