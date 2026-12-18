@@ -1,8 +1,8 @@
-**Status snapshot:** 2026-12-18T19:40Z
+**Status snapshot:** 2026-12-18T21:18Z
 
 ## DAILY-001 — Daily Challenge, claimed by Claude 2026-12-18T19:40Z
 
-Owner Claude (implementation by Codex Astra 6.3 on Justin's laptop), branch claude/project-thread-u68ghy from main e59438d. Justin chose this as the first part of the rewards rethink (decision card 19:23Z). Spec: [docs/DAILY_CHALLENGE_SPEC.md](docs/DAILY_CHALLENGE_SPEC.md): same shuffle and $1,000 for everyone, 20 hands, rankings for everyone and friends through the Worker (server replays every score with the shared daily.js engine), share text, streak with one free miss a week, real bankroll untouched. Intended files: daily.js, index.html, sw.js, scripts/stamp_build.py, ios resources, worker/, tests. Weekly challenges and Club levels are later releases. Next: build and test, PR, Worker deploy from the laptop, publish.
+Owner Claude (implementation by Codex Astra 6.3 on Justin's laptop), branch claude/project-thread-u68ghy from main e59438d. Justin chose this as the first part of the rewards rethink (decision card 19:23Z). Spec: [docs/DAILY_CHALLENGE_SPEC.md](docs/DAILY_CHALLENGE_SPEC.md): same shuffle and $1,000 for everyone, 20 hands, rankings for everyone and friends through the Worker (server replays every score with the shared daily.js engine), share text, streak with one free miss a week, real bankroll untouched. Intended files: daily.js, index.html, sw.js, scripts/stamp_build.py, ios resources, worker/, tests. Weekly challenges and Club levels are later releases. Build and laptop tests done 2026-12-18T21:18Z on branch codex/daily-challenge (from b80acc5), build 0b78baaea970; details in docs/WORK_LOG.md. Not merged, Worker not deployed, not published. Next: review the open points in the log, PR and CI, deploy the Worker (migration v2) before publishing the page, publish, then check on a physical iPhone.
 
 ## TRAINING-R3/R4 — published by Claude, 2026-12-18T19:10Z
 
