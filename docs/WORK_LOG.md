@@ -1408,3 +1408,7 @@ Checks: 74 Node tests pass; stamp stable. check_hand_focus.py passed five sizes 
 ## 2026-12-18T06:20Z — REVIEW-001 published (Claude)
 
 PR #63 merged as b0dd440e590e98b545879330da7a8197a101b69e, tree identical to tested 8cfb742. Published gh-pages 27f64ea3336e3df5594988efd2a89f6ad2f3ea82 over e3ad610 with the 11 changed web files (ios/ and tests excluded); index.html, table-scene.js and sw.js blobs equal main. Pages run 50238682240 succeeded; the github-pages deployment records 27f64ea at 06:18:51Z. Live bytes were not fetched (cloud proxy blocks github.io); a live check on Justin's phone is pending. Claim released. Follow-ups: Codex lead #1 (hosted shoe rewind after host reload) and the other unfixed review leads, physical iPhone check of wallet placement and icon.
+
+## 2026-12-18T13:04Z — Home artwork restored on gh-pages (Claude)
+
+Justin reported a blank home screen on iPhone. gh-pages commit bee21ee (WORLD-004 publish) had removed img/terrace-tall.webp and img/terrace-wide.webp while main kept them, so the lounge background 404ed and the service worker precache list referenced missing files. Restored both from main in gh-pages 9da7d28a6d5ea86885dfcc82f43f016d278d0fed; Pages run 50300923722 succeeded. A full tree comparison found no other runtime differences between main and gh-pages. No runtime code changed, so the build stays 15f430a854f5. Live bytes not fetched from the cloud; Justin to confirm on the phone.

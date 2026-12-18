@@ -1,6 +1,9 @@
-**Status snapshot:** 2026-12-18T06:20Z
+**Status snapshot:** 2026-12-18T13:04Z
 
-**Status snapshot:** 2026-12-18T06:16Z
+## HOTFIX-HOME-ART — published by Claude, 2026-12-18T13:04Z
+
+Justin's iPhone home screen showed an empty lounge area. Cause: the WORLD-004 publish commit bee21ee on gh-pages deleted img/terrace-tall.webp and img/terrace-wide.webp, which the home lounge CSS and the sw.js precache list use (main still had them). gh-pages 9da7d28a6d5ea86885dfcc82f43f016d278d0fed restores both files from main byte for byte; Pages run 50300923722 succeeded. No other runtime file differs between main and gh-pages. Public bytes not fetched (proxy blocks github.io). Lesson: publish by checking out changed files from main, never by syncing a tree that lacks assets.
+
 ## REVIEW-001 — published by Claude, claude/project-thread-n48h9w from b0c94b3, claimed 2026-12-18T05:40Z, updated 2026-12-18T06:16Z
 
 Published 2026-12-18T06:20Z. PR #63 merged as b0dd440e590e98b545879330da7a8197a101b69e (tree identical to the tested branch). gh-pages 27f64ea3336e3df5594988efd2a89f6ad2f3ea82 overlays the 11 changed web files; index.html, table-scene.js and sw.js blobs match main. Pages run 50238682240 succeeded and the github-pages deployment records 27f64ea at 06:18:51Z. Public bytes not fetched: the cloud proxy blocks github.io. Justin to confirm Settings shows 15f430a854f5 and re-add the home-screen shortcut for the new icon. Claim released.
