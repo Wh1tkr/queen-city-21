@@ -1338,3 +1338,11 @@ Pages run 50217064155 succeeded for 65aded3. At 03:27Z both public entry points 
 TABLE-002 build 78582e95f66c on feature/world-craft from 5e3d5c9. Four reusable instanced batches dress the rails. Illustrated felt, world titles and six wager treatments preserve chip and card positions, hit areas and Maker finishes. No rule, save, 2D or camera changes.
 
 70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. Next merge and check Pages.
+
+## 2026-12-18T04:03Z — TABLE-002 merge
+
+PR #59 28622c8 merged as f026aa2, identical to tested tree 72f5772. Publishing index.html and table-scene.js onto 65aded3. Live checks pending.
+
+## 2026-12-18T04:06Z — TABLE-002 verified live and GitHub approval recorded
+
+Pages run 50221807880 succeeded for gh-pages 8abeaf8. At 04:06Z the live root, index.html and versioned table-scene.js matched build 78582e95f66c byte for byte. Released claim. Broader PR workflows still running. Physical device checks pending. Recorded Justin’s standing GitHub and publication approval for requested Queen City 21 updates in AGENTS.md.

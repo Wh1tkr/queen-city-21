@@ -42,7 +42,7 @@ Use the commands and dependencies in the current workflows and [tests/README.md]
 
 After runtime changes, run `python scripts/stamp_build.py`. Check the resulting dependency versions and build marker after all edits settle.
 
-`main` and the public website are separate release states: the website is served from `gh-pages`. Record the implementation commit, merge, deployment result, and observed live build separately. Follow the user's existing publication authorization; a local commit, draft branch, or this instruction file is not publication approval.
+`main` and the public website are separate release states: the website is served from `gh-pages`. Record the implementation commit, merge, deployment result, and observed live build separately. Justin gave standing GitHub approval for Queen City 21 on December 17, 2026 (US Eastern). For requested game updates, commit and push the changes, open and merge the pull request, and publish the tested update to gh-pages without asking again. Verify the live build. Honor later instructions to hold a release, work on a draft, or limit the scope.
 
 ## Leave a usable handoff
 

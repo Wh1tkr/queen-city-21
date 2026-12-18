@@ -1,11 +1,11 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-18T04:02Z
-## TABLE-002 — Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:02Z
+**Status snapshot:** 2026-12-18T04:06Z
+## TABLE-002 — published by Codex, feature/world-craft, from 5e3d5c9, claimed 2026-12-18T03:54Z, updated 04:06Z
 
 TABLE-002 build 78582e95f66c on feature/world-craft from 5e3d5c9. Four reusable instanced batches dress the rails. Illustrated felt, world titles and six wager treatments preserve chip and card positions, hit areas and Maker finishes. No rule, save, 2D or camera changes.
 
-70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. Next merge and check Pages.
+70 Node tests, syntax, stamp, browser inventory and Chromium SwiftShader checks passed. Inspected all six phone and desktop table captures. Desktop compared distinct central ink alpha masks. After a final fade behind the Astral Station name, reran its phone betting view and hand with card and wallet anchors. Existing close camera crops empty outer spots and the action bar partly covers the inactive chip row. Physical phone and WebKit untested. PR #59 28622c8 merged as f026aa2. Pages run 50221807880 succeeded for gh-pages 8abeaf8. At 04:06Z the live root, index.html and versioned table-scene.js matched build 78582e95f66c byte for byte. Released claim. Broader PR workflows still running. Physical device checks pending. Recorded Justin’s standing GitHub and publication approval for requested Queen City 21 updates in AGENTS.md.
 
 ## HOME-001 — published by Codex on feature/home-lounge from 053db54, claimed and updated 2026-12-18T03:27Z
 
