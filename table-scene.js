@@ -1763,21 +1763,24 @@
       },softwareGL?180:1000/24-8);
     }
   }
-  function flowingLandscape(shader){
-    shader.uniforms.roomTime=roomTime;shader.uniforms.roomKind=roomKind;
-    shader.fragmentShader=`
-      uniform float roomTime,roomKind;
-      float waterHash(vec2 p){
+  const flowNoise=`
+      float flowHash(vec2 p){
         vec3 q=fract(p.xyx*vec3(.1031,.1073,.0973));
         q+=dot(q,q.yzx+33.33);
         return fract((q.x+q.y)*q.z);
       }
-      float spray(vec2 p){
+      float flowField(vec2 p){
         vec2 cell=floor(p),f=fract(p);
         f=f*f*(3.-2.*f);
-        return mix(mix(waterHash(cell),waterHash(cell+vec2(1.,0.)),f.x),
-                   mix(waterHash(cell+vec2(0.,1.)),waterHash(cell+1.),f.x),f.y);
+        return mix(mix(flowHash(cell),flowHash(cell+vec2(1.,0.)),f.x),
+                   mix(flowHash(cell+vec2(0.,1.)),flowHash(cell+1.),f.x),f.y);
       }
+  `;
+  function flowingLandscape(shader){
+    shader.uniforms.roomTime=roomTime;shader.uniforms.roomKind=roomKind;
+    shader.fragmentShader=`
+      uniform float roomTime,roomKind;
+      ${flowNoise}
     `+shader.fragmentShader.replace('#include <map_fragment>',`
       #include <map_fragment>
       #ifdef USE_MAP
@@ -1793,17 +1796,20 @@
           // sqrt(distance) gives a fall time that accelerates down the cliff.
           float travel=32.*sqrt(max(.004,drop+.019))-6.8*t;
           vec2 sheet=vec2(487.*u,travel);
-          float ribbons=spray(sheet)+.57*spray(sheet*vec2(2.7,2.1))+.26*spray(sheet*4.3);
+          float ribbons=flowField(sheet)+.57*flowField(sheet*vec2(2.7,2.1))+.26*flowField(sheet*4.3);
           float foam=1.-smoothstep(.01,.076,length((p-vec2(.151,.555))*vec2(1.,2.6)));
-          float mist=spray(p*vec2(129.,148.)+vec2(-.6,1.8)*t);
+          float mist=flowField(p*vec2(129.,148.)+vec2(-.6,1.8)*t);
+          float billow=flowField(p*vec2(62.,94.)+vec2(-.44,.88)*t+mist);
+          diffuseColor.rgb=mix(c,vec3(.56,.67,.73),.36*foam*billow*billow);
           diffuseColor.rgb+=water*(mask*vec3(.23,.26,.28)*(ribbons-.69)+foam*vec3(.14,.17,.19)*mist);
         }else if(roomKind==3.){
           float glints=sin(148.*p.x+14.*p.y+t+sin(p.y*56.+t))*sin(p.y*84.-1.4*t+sin(86.*p.x));
           diffuseColor.rgb*=1.+.085*glints+.075*sin(58.*p.x+9.*p.y+.85*t);
         }else if(roomKind==4.){
           float hot=smoothstep(.14,.61,c.r-c.b)*smoothstep(.21,.57,p.y);
-          float flow=sin(97.*p.y-3.3*t+3.*sin(178.*p.x+1.2*t));
-          diffuseColor.rgb+=hot*vec3(.25,.12,.018)*(.45+.38*flow+.36*sin(15.*p.y-2.2*t));
+          float cooled=flowField(p*vec2(190.,78.)-vec2(0.,1.6*t));
+          float flow=2.*flowField(p*vec2(460.,177.)-vec2(0.,3.63*t)+cooled)-1.;
+          diffuseColor.rgb+=hot*vec3(.25,.12,.018)*(.12+.62*flow+.8*cooled);
         }
       #endif
     `);
@@ -1851,6 +1857,15 @@
         if(i)indices.push(k-sides,b-sides,k,b-sides,b,k);
       }
     }
+    // Dorsal, pelvic and paired pectoral fins flex with the same spine.
+    function fin(a,b,c){
+      const k=vertices.length/3;
+      vertices.push(...a,...b,...c);indices.push(k,k+1,k+2);
+      colors.push(.045,.19,.26,.17,.36,.43,.43,.55,.49);
+    }
+    fin([-.32,.17,0],[.27,.1,0],[.04,.327,0]);
+    fin([-.12,-.17,0],[.22,-.11,0],[.2,-.27,0]);
+    for(const d of [-1,1])fin([-.34,.05,d*.11],[-.19,-.06,d*.1],[.08,-.08,d*.23]);
     const geo=keep(new THREE.BufferGeometry());
     geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
     geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);
@@ -1860,7 +1875,15 @@
       shader.vertexShader='uniform float roomTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
         #include <begin_vertex>
         float bend=max(position.x+.26,0.);
-        transformed.z+=.21*bend*bend*sin(8.*roomTime-4.*position.x+float(gl_InstanceID)*1.7);
+        float id=float(gl_InstanceID);
+        float swimRate=7.3+.85*sin(id*2.37);
+        float kick=swimRate*roomTime+.75*sin(1.57*roomTime+id)-4.6*position.x+id*1.7;
+        float sweep=.21*bend*sin(kick);
+        transformed.z+=bend*sweep;
+        transformed.x-=bend*sweep*sweep*.5;
+        float light=.84+.18*sin(instanceMatrix[3].x*1.3+roomTime*1.1+position.x*3.);
+        vColor*=mix(vec3(.67,.88,1.),vec3(1.,.93,.72),.5+.5*sin(id*37.))*light;
+        vColor+=vec3(.25,.43,.49)*pow(max(0.,sin(kick*.5+id)+position.y-.18),9.)*.32;
       `);
     };
     const school=keep(new THREE.InstancedMesh(geo,mat,30)),pose=new THREE.Object3D();
@@ -1882,6 +1905,74 @@
       school.instanceMatrix.needsUpdate=true;
     }
     swim(0);motions.push(swim);
+  }
+  function reefRay(){
+    // Build both skins of a swept pectoral disc. Span runs along local Z,
+    // with the nose at -X, like the schooling fish. Tips lag the shoulders.
+    const positions=[],colors=[],faces=[],span=48,chord=22;
+    for(const side of [1,-1]){
+      const start=positions.length/3;
+      for(let i=0;i<=span;i++){
+        const z=i*2/span-1,r=Math.abs(z);
+        const front=-1.08+.97*r**1.7-.09*Math.exp(-((r-.28)**2)/.018);
+        const back=1.32-1.72*r+.42*r**3;
+        for(let j=0;j<=chord;j++){
+          const f=j/chord,x=front+(back-front)*f;
+          const thick=(.095*(1-r)+.245*Math.exp(-r*r*19))*Math.sin(Math.PI*f)**.62;
+          positions.push(x,side*thick-.11*f*r,2.58*z);
+          const shoulder=Math.exp(-(((r-.255-.13*f)/.087)**2+((f-.235)/.18)**2));
+          const tint=side>0?new THREE.Color('#11364b').lerp(new THREE.Color('#a6d4d8'),shoulder):
+            new THREE.Color('#86babe').lerp(new THREE.Color('#274f66'),r**3);
+          colors.push(tint.r,tint.g,tint.b);
+          const k=start+i*(chord+1)+j,b=k+chord+1;
+          if(i<span&&j<chord)faces.push(k,b,k+1,b,b+1,k+1);
+        }
+      }
+    }
+    // Paired rolled feeding fins, eyes, dorsal fin and a tapered whip tail.
+    function tube(points,tint){
+      const color=new THREE.Color(tint),start=positions.length/3;
+      points.forEach(([x,y,z,h,w],i)=>{
+        for(let j=0;j<10;j++){
+          const a=j*Math.PI/5,k=start+i*10+j,b=start+i*10+(j+1)%10;
+          positions.push(x,y+h*Math.sin(a),z+w*Math.cos(a));colors.push(color.r,color.g,color.b);
+          if(i)faces.push(k-10,b-10,k,b-10,b,k);
+        }
+      });
+    }
+    for(const s of [-1,1]){
+      tube([[-1.53,.06,s*.37,0,0],[-1.31,-.026,s*.46,.08,.073],[-1.04,0,s*.5,.124,.12],[-.69,0,s*.47,.08,.11]],'#20465a');
+      tube([[-1.115,.06,s*.63,0,0],[-1,.068,s*.63,.069,.074],[-.85,.064,s*.63,0,0]],'#071e2a');
+    }
+    tube([[.52,.1,0,.06,.073],[.96,.17,0,.173,.043],[1.11,.06,0,0,0]],'#183549');
+    tube(Array.from({length:23},(_,i)=>[1.02+i*.117,.016,0,.042*(1-i/22),.042*(1-i/22)]),'#153242');
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(faces);
+    const mat=keep(new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false}));
+    mat.onBeforeCompile=shader=>{
+      shader.uniforms.roomTime=roomTime;
+      shader.vertexShader='uniform float roomTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+        #include <begin_vertex>
+        float span=abs(position.z)/2.58;
+        float wing=max(0.,span-.17);
+        float beat=roomTime*1.86+.18*sin(.62*roomTime)-span*1.88-.78*position.x;
+        float angle=.77*sin(beat)*wing;
+        transformed.y+=2.58*wing*sin(angle);
+        transformed.z*=1.-wing*(1.-cos(angle));
+        float tail=max(0.,position.x-1.14);
+        transformed.z+=.046*tail*tail*sin(1.47*roomTime-1.9*tail);
+        transformed.y+=.027*tail*tail*sin(1.18*roomTime-1.25*tail);
+        vColor*=.89+.15*sin(7.*position.x+4.*position.z+1.6*roomTime)+.12*cos(beat);
+      `);
+    };
+    const ray=mesh(geo,mat,scenery);ray.frustumCulled=false;
+    function glide(t){
+      const a=.27-.076*t,bank=.17+.15*Math.sin(.51*t);
+      ray.position.set(-19.9*Math.sin(a),-3.12+.43*Math.sin(.51*t)+.095*Math.cos(1.86*t),-19.9*Math.cos(a));
+      ray.rotation.set(bank,a+Math.PI,-.14*Math.cos(.51*t),'YXZ');
+    }
+    glide(0);motions.push(glide);
   }
   function meteors(){
     const mat=keep(new THREE.ShaderMaterial({
@@ -1919,14 +2010,17 @@
     });
   }
   function barCandles(){
-    const holder=keep(new THREE.CylinderGeometry(.23,.2,.34,16)),wick=keep(new THREE.SphereGeometry(1,10,8));
+    const holder=keep(new THREE.CylinderGeometry(.23,.2,.34,16)),wick=keep(new THREE.LatheGeometry(
+      [[0,-1],[.78,-.78],[1,-.35],[.57,.34],[0,1.36]].map(([x,y])=>new THREE.Vector2(x,y)),12));
     const amber=keep(new THREE.MeshBasicMaterial({color:'#c47b38'})),gold=keep(new THREE.MeshBasicMaterial({color:'#fff3bb',toneMapped:false}));
-    for(const x of [-5.5,-2.1,2.1,5.5]){
+    const places=[-5.5,-2.1,2.1,5.5];
+    glowBatch(scenery,places.map(x=>[x,1.6,-15.89,1.33,1.55]));
+    for(const x of places){
       mesh(holder,amber,scenery).position.set(x,1.31,-16);
       const flame=mesh(wick,gold,scenery);
       function flicker(t){
-        const h=.146+.034*Math.sin(t*7+x*5)+.022*Math.sin(t*13+x);
-        flame.position.set(x+.033*Math.sin(6*t+x),1.48+h,-16);
+        const h=.128+.024*Math.sin(t*7+x*5+Math.sin(3*t+x))+.016*Math.sin(t*13+x);
+        flame.position.set(x-h*Math.sin(.23*Math.sin(6*t+x)),1.48+h,-16);
         flame.scale.set(.069,h,.069);flame.rotation.z=.23*Math.sin(t*6+x);
       }
       flicker(0);motions.push(flicker);
@@ -2443,26 +2537,111 @@
     }
     return map;
   }
-  function flameTexture(random){
-    const w=512,h=384,noise=turbulence(w,h,random);
-    const [surface,ctx]=canvas(w,h),out=ctx.createImageData(w,h);
-    const field=noise.getContext('2d').getImageData(0,0,w,h).data;
-    const sample=(x,y)=>field[4*(Math.min(h-1,Math.max(0,y|0))*w+Math.min(w-1,Math.max(0,x|0)))]/255;
-    // Convective noise breaks the outline and interior into uneven, merging
-    // plumes. Only isolated dense pockets reach the pale yellow core.
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const level=y/h,dx=x/w-.5,i=(y*w+x)*4,warp=sample(x,y)-.35;
-      const gas=sample(x*.91+warp*92,y*.72+warp*63),curl=sample(x*.43+warp*44,y*.58);
-      const density=level-.62+warp*.98+(gas-.32)*.72+(curl-.32)*.45-.95*dx*dx;
-      const heat=Math.max(0,Math.min(1,density*1.25*(.6+gas*.7)));
-      out.data[i]=215+heat*40;out.data[i+1]=60+Math.sqrt(heat)*180;out.data[i+2]=4+heat**5*170;
-      out.data[i+3]=Math.max(0,Math.min(235,(density+.12)*1020))*Math.min(1,(1-level)*24)*Math.min(1,(.49-Math.abs(dx))*14);
+  function hearthWood(){
+    // The hearth surface is at -2.39. Chunks of hot charcoal fill the
+    // gaps below split wood. Cracks follow each log's local grain.
+    const random=rng(87242),pose=new THREE.Object3D();
+    function charred(geometry,count,log){
+      const mat=keep(new THREE.MeshBasicMaterial({toneMapped:false}));
+      mat.customProgramCacheKey=()=>log?'split-bark':'banked-coal';
+      mat.onBeforeCompile=shader=>{
+        shader.uniforms.roomTime=roomTime;
+        shader.vertexShader='varying vec3 grain,localN; varying float piece;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          grain=position;localN=normal;piece=float(gl_InstanceID);
+        `);
+        shader.fragmentShader=`uniform float roomTime; varying vec3 grain,localN; varying float piece; ${flowNoise}\n`+
+          shader.fragmentShader.replace('#include <map_fragment>',`
+          vec2 p=vec2(grain.x+.63*grain.z,grain.y)+piece*2.71;
+          float rough=flowField(p*vec2(7.,4.));
+          float ash=flowField(p*vec2(30.,17.)+rough*3.);
+          float split=flowField(p*vec2(4.,8.)+ash*.5);
+          float seam=1.-smoothstep(.01,.066,abs(rough+.16*ash-.56));
+          float glow=.75+.25*sin(2.6*roomTime+4.3*piece+3.*rough);
+          float hot=${log?'seam*pow(split,2.)*(.5+.5*ash)+.08*ash*ash*abs(localN.x)':'smoothstep(.34,.77,split+ash*.23)*(.21+.82*seam)*(.64+.36*sin(piece*16.))'};
+          vec3 bark=vec3(.034,.017,.012)*(.23+ash*ash)*(.4+.6*abs(localN.z));
+          diffuseColor.rgb=bark+glow*vec3(1.65*hot,.24*hot*hot,.009*hot);
+        `);
+      };
+      const batch=keep(new THREE.InstancedMesh(keep(geometry),mat,count));
+      scenery.add(batch);return batch;
     }
-    ctx.putImageData(out,0,0);
-    for(let i=0;i<26;i++){
-      ctx.fillStyle=i%2?'#e9b068b0':'#c9772b85';ctx.fillRect((.19+random()*.62)*w,h*.92-random()**2*h*.75,.5+random(),1+random()*2);
+    const coals=charred(new THREE.DodecahedronGeometry(1),104,false);
+    for(let i=0;i<coals.count;i++){
+      pose.position.set((i%26-12.5)*.16,-2.37+random()*.106,-13.62+Math.floor(i/26)*.255);
+      pose.rotation.set(random(),random()*6,random());
+      pose.scale.set(.105+random()*.1,.082+random()*.094,.135);
+      pose.updateMatrix();coals.setMatrixAt(i,pose.matrix);
     }
-    return texture(surface);
+    const pile=[[-.93,-2.1,-13.44,2.27,.04,.13],[1.03,-2.12,-13.43,2.04,-.06,-.11],
+      [-1.02,-2.14,-12.99,1.86,.19,-.074],[.92,-2.14,-12.94,2.05,-.19,.1],
+      [-.64,-1.79,-13.19,1.87,-.29,.105],[.86,-1.85,-13.19,1.45,.39,.15]];
+    const logs=charred(new THREE.CylinderGeometry(.94,1,1,11),pile.length,true);
+    pile.forEach(([x,y,z,length,yaw,tilt],i)=>{
+      pose.position.set(x,y,z);pose.rotation.set(0,yaw,Math.PI/2+tilt,'YXZ');
+      pose.scale.set(.183,length,.18);pose.updateMatrix();logs.setMatrixAt(i,pose.matrix);
+    });
+    const ash=keep(new THREE.BufferGeometry()),seeds=[];
+    for(let i=0;i<41;i++)seeds.push((random()-.5)*3.35,random(),-13.42+random()*.74);
+    ash.setAttribute('position',new THREE.Float32BufferAttribute(seeds,3));
+    const sparks=keep(new THREE.PointsMaterial({color:'#ffad42',size:.048,transparent:true,depthWrite:false,toneMapped:false}));
+    sparks.onBeforeCompile=shader=>{
+      shader.uniforms.roomTime=roomTime;
+      shader.vertexShader='uniform float roomTime; varying float hot;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+        #include <begin_vertex>
+        float phase=fract(position.y+roomTime*(.55+.21*sin(position.x*11.)));
+        transformed.y=-2.07+phase*(1.8+.71*cos(position.x*32.));
+        transformed.x+=.13*phase*sin(roomTime*6.+position.y*81.);
+        hot=smoothstep(.04,.14,phase)*(1.-smoothstep(.42,.97,phase));
+      `);
+      shader.fragmentShader='varying float hot;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+        diffuseColor.a*=hot;
+        #include <opaque_fragment>
+      `);
+    };
+    const embers=new THREE.Points(ash,sparks);embers.renderOrder=4;scenery.add(embers);
+  }
+  function logFire(){
+    // Three fuel beds at different depths. Fast wisps rise through slower
+    // eddies, with the visible flame front narrowing as the gas cools.
+    for(const layer of [0,1,2]){
+      const mat=keep(new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
+      mat.onBeforeCompile=shader=>{
+        shader.uniforms.roomTime=roomTime;
+        shader.uniforms.bed={value:layer};
+        shader.vertexShader='varying vec2 hearth;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          hearth=uv;
+        `);
+        shader.fragmentShader=`uniform float roomTime,bed; varying vec2 hearth; ${flowNoise}
+`+
+          shader.fragmentShader.replace('#include <map_fragment>',`
+          vec2 p=hearth;
+          float t=roomTime*(1.84+.32*bed)+bed*37.;
+          float y=p.y*(1.+bed*.28);
+          vec2 q=vec2(p.x*15.,y*3.1-t);
+          float gust=flowField(q*.58+vec2(0.,-.25*t))-.5;
+          q.x+=gust*(.77+2.1*y)+.28*sin(y*9.-t*2.+p.x*11.);
+          float gas=flowField(q);
+          float curls=flowField(q*2.15+gas*1.93);
+          float fine=flowField(q*5.4+curls*2.1);
+          float wisp=flowField(q*vec2(9.,6.8)+fine*3.8+gas*4.);
+          float fringe=flowField(q*vec2(2.,1.1)+vec2(1.4*gas+.46*fine,t*.16));
+          float base=abs(p.x-.5);
+          float channel=sin(31.*p.x+bed*4.+gust*5.+y*2.);
+          float heat=-.013+.66*gas+.28*curls+.12*fine+.04*wisp+.16*fringe-y-2.13*base*base+.09*channel;
+          float fuel=smoothstep(.0,.115,heat)*smoothstep(.0,.07,p.y)*(1.-smoothstep(.61,.9,p.y))
+            *(1.-smoothstep(.28,.484,base));
+          vec3 fire=mix(vec3(.42,.017,.001),vec3(1.,.29,.006),smoothstep(.0,.19,heat));
+          fire=mix(fire,vec3(1.,.93,.45),smoothstep(.18,.64,heat));
+          fire+=vec3(.35,.21,.05)*exp(-abs(heat-.12)*23.);
+          diffuseColor=vec4(fire,fuel*(.96-.14*bed));
+        `);
+      };
+      const fire=mesh(new THREE.PlaneGeometry(4.86,2.92),mat,scenery);
+      fire.position.set(0,-.94,-13.61+layer*.24);
+      fire.renderOrder=layer;
+    }
   }
   function snowyPines(random){
     // Three separate silhouettes and uneven depth prevent a repeated cutout
@@ -2506,6 +2685,15 @@
         }
       }
       const mat=keep(new THREE.MeshBasicMaterial({map:texture(sheet),alphaTest:.33,side:THREE.DoubleSide,toneMapped:false}));
+      mat.onBeforeCompile=shader=>{
+        shader.uniforms.roomTime=roomTime;
+        shader.vertexShader='uniform float roomTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          float gust=.56*roomTime-.042*instanceMatrix[3].x;
+          float crown=uv.y*uv.y;
+          transformed.x+=crown*(.013*sin(gust)+.005*sin(gust*2.3+instanceMatrix[3].z));
+        `);
+      };
       const trees=keep(new THREE.InstancedMesh(keep(new THREE.PlaneGeometry()),mat,36));
       for(let i=0;i<trees.count;i++){
         const a=i*2.39996+variant*1.71,r=20+variant*4+random()*6,h=7.5+random()*9.5-variant*.65;
@@ -2693,20 +2881,7 @@
     raised('block','#66341c',0,-1.58,-13.75,11.52,.52,1.74,'wood');
     raised('block','#b38a56',0,-1.34,-12.86,11.44,.071,.075,'brass');
     // Layered tongues of fire, charred logs, and a warm pool on the hearth.
-    const fire=mesh(new THREE.PlaneGeometry(4.8,2.72),keep(new THREE.MeshBasicMaterial({map:flameTexture(random),transparent:true,depthWrite:false,toneMapped:false})),scenery);
-    fire.position.set(0,-1.02,-13.55);
-    fire.material.onBeforeCompile=shader=>{
-      shader.uniforms.roomTime=roomTime;
-      shader.fragmentShader='uniform float roomTime;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-        vec2 uvFire=vMapUv;
-        float flicker=sin(uvFire.x*33.+roomTime*7.)+.53*sin(uvFire.x*57.-roomTime*13.);
-        uvFire.y*=1.+.115*flicker;
-        uvFire.x+=.018*uvFire.y*sin(uvFire.y*11.-roomTime*6.+uvFire.x*20.);
-        diffuseColor*=texture2D(map,uvFire);
-        diffuseColor.rgb*=1.+.15*flicker;
-      `);
-    };
-    for(let k=0;k<7;k++)raised('column','#301c13',(k%3-1)*1.22,-4.82+k*.066,-13.18+(k%2)*.25,.23,2.1,.23,'wood',0,k*.36,1.47);
+    hearthWood();logFire();
     for(let i=0;i<44;i++){
       const px=i*.24-5.18,y=-1.25+.15*Math.cos(px*1.6);
       raised('rock','#173b2b',px,y,-12.85,.32,.21,.25,'matte',i);
@@ -2759,6 +2934,7 @@
     // banks and a grazing atmospheric rim. No planet on a second sky layer.
     observationFrame(false);
     const planet=mesh(new THREE.SphereGeometry(13.8,96,64),keep(new THREE.ShaderMaterial({
+      uniforms:{roomTime},
       vertexShader:`
         varying vec3 normalV;
         varying vec3 eye;
@@ -2774,6 +2950,7 @@
         varying vec3 normalV;
         varying vec3 eye;
         varying vec3 p;
+        uniform float roomTime;
         float hash(vec3 v){
           v=fract(v*.1031);v+=dot(v,v.yzx+33.33);
           return fract((v.x+v.y)*v.z);
@@ -2795,9 +2972,16 @@
           vec3 q=normalize(p);
           float h=fbm(q*6.);
           float land=smoothstep(.54,.57,h);
-          float cloud=fbm(q*vec3(15.,36.,15.)+4.*h);
+          // Differential cloud drift over the surface and a stationary sun.
+          float wind=roomTime*(.0025+.0014*cos(11.*q.y));
+          vec3 air=q;
+          air.xz=mat2(cos(wind),sin(wind),-sin(wind),cos(wind))*q.xz;
+          float cloud=fbm(air*vec3(15.,36.,15.)+4.*h);
           float rim=1.-max(0.,dot(normalize(normalV),normalize(eye)));
-          float sun=max(0.,dot(q,normalize(vec3(-.87,.56,.31))));
+          vec3 surface=q;
+          float spin=.009*roomTime;
+          surface.xz=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*q.xz;
+          float sun=max(0.,dot(surface,normalize(vec3(-.87,.56,.31))));
           vec3 ocean=mix(vec3(.004,.028,.16),vec3(.01,.36,.56),smoothstep(.38,.56,h));
           vec3 terrain=mix(vec3(.032,.105,.056),vec3(.39,.31,.16),smoothstep(.55,.76,h));
           vec3 col=mix(ocean,terrain,land);
@@ -3135,7 +3319,7 @@
       const bed=mesh(terrainGeometry(3),material({color:'#617e79',map:sand,bumpMap:sand,bumpScale:.065,roughness:.97}),scenery);
       bed.receiveShadow=true;bed.userData.keepFloor=true;
       observationFrame(true);
-      swimmingSchool();
+      swimmingSchool();reefRay();
     }
     if(!reef&&!lava){
       const glass=keep(new THREE.MeshPhysicalMaterial({color:'#73978a',metalness:.02,roughness:.32,clearcoat:.35,flatShading:true}));
@@ -3212,6 +3396,10 @@
         5:{color:'#ffbd79',power:45,position:[0,-.65,-13],reach:22}
       },p=practicals[index];
       const side=new THREE.PointLight(p.color,p.power,p.reach,2);side.position.set(...p.position);scenery.add(side);
+      if(index===5||index===4)motions.push(t=>{
+        const beat=index===5?5.77:1.36;
+        side.intensity=p.power*(1+.052*Math.sin(beat*t+Math.sin(1.43*t))+.024*Math.sin(beat*t*2.71));
+      });
     }
     worldResources=[...resources].filter(item=>!old.has(item));
     worldLighting(index);

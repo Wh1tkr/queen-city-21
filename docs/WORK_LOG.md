@@ -1380,3 +1380,9 @@ Verified live at 04:35Z. Pages run 50225378747 succeeded on bee21ee9f28ee2d96864
 Build ae389862fbb9 from 218cbca0e1f9681681c263c725e91d41f057d84f. Snow falls from above the Lodge roof with varied speeds, sizes and light crosswind. Independent phase and speed for drifting particles. Fish follow the tangent to each path. Meteor heads travel steadily while their trails change length.
 
 Passed syntax, stable stamp and 73 Node tests. Browser inventory validated (112 tests discovered). New WebGL2 transform feedback regression reproduced 2023 upward snow samples on 1768da9cd5a7. Corrected renderer measured 2040 falling, zero rising and eight faded resets. Sparks and bubbles rise, fireflies drift both ways. Sampled six desktop worlds at two times on 11249c6c703a with an injected clock and rechecked Lodge after final tuning. Strongest window flake displacement was seven pixels down in 250 ms. Next finish phone motion run, merge and verify Pages. Physical iOS and full CI outstanding.
+
+## 2026-12-18T04:49Z — WORLD-005 render review
+
+Following 03af96928a461ca9e9039201be6a232316aed4a6 on PR #62, build 1da7b4af8ebb replaces the warped fireplace texture with three overlapping procedural flame layers, six split logs with emissive cracks, 104 coals and rising sparks. Added a swimming ray with flexible wings and tail, fish fins and varied strokes, slow pine movement, cloud drift, moving mist, molten surface breakup and shaped candle flames.
+
+Passed 74 Node tests, WebGL2 direction checks and close-up hearth renders. Checked ray, Lodge and changing rooms in Chromium on 598de66c6de5. Final fire placement and fade adjusted after close inspection. Next complete browser checks and publish.

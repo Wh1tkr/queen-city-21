@@ -78,3 +78,37 @@ test('fish follow curved paths and meteors wait between crossings',()=>{
   run(7.3);
   assert.ok(streak.visible);
 });
+
+test('ray stays outside the observation glass and the fire straddles the wood',()=>{
+  const make=new Function('THREE',`
+    const keep=x=>x,scenery=new THREE.Group();
+    function mesh(g,m,parent){const model=new THREE.Mesh(g,m);parent.add(model);return model}
+    ${source.slice(source.indexOf('  function rng('),source.indexOf('  function fabric('))}
+    ${code}
+    ${source.slice(source.indexOf('  function hearthWood('),source.indexOf('  function snowyPines('))}
+    reefRay();hearthWood();logFire();
+    return {scenery,move:motions[0]};
+  `)(THREE);
+  const [ray,coals,logs,sparks,...layers]=make.scenery.children;
+  assert.ok(coals.isInstancedMesh && logs.isInstancedMesh && sparks.isPoints);
+  const wood=new THREE.Box3().setFromObject(logs);
+  assert.ok(layers.length>=2);
+  for(const layer of layers){
+    const bounds=new THREE.Box3().setFromObject(layer);
+    assert.ok(bounds.intersectsBox(wood) && bounds.max.y>wood.max.y);
+    assert.ok(layer.material.transparent && !layer.material.depthWrite);
+  }
+  for(let t=0;t<84;t+=.5){
+    make.move(t);
+    const centre=ray.position.clone();
+    const forward=new THREE.Vector3(-1,0,0).applyQuaternion(ray.quaternion);
+    make.move(t+.01);
+    assert.ok(ray.position.clone().sub(centre).normalize().dot(forward)>.98);
+    ray.updateMatrixWorld();
+    const pos=ray.geometry.attributes.position;
+    for(let i=0;i<pos.count;i+=11){
+      const v=new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(ray.matrixWorld);
+      assert.ok(Math.hypot(v.x,v.z)>16 && v.y>-7);
+    }
+  }
+});
