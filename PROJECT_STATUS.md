@@ -1,6 +1,15 @@
-**Status snapshot:** 2026-12-18T21:55Z
+**Status snapshot:** 2026-12-18T22:55Z
 
-## DAILY-001 — Daily Challenge, claimed by Claude 2026-12-18T19:40Z
+## CLUB-001 — Club levels, claimed by Claude 2026-12-18T22:20Z, updated 22:55Z
+
+Owner Claude, branch claude/project-thread-07ivsc from main 91de479. Justin chose Club levels as the second part of the rewards rethink. Build 65910bc8c814. Never-ending Club level (club.js, saved as profile.club) earned from finished rounds and real Training progress, unlocking 22 new items to level 40: 8 avatar frames, 6 card backs and 4 Training dealers (images by GPT Image 2.6 Sunburst, 10/10 accepted), two four-colour card faces and two chip collections (Art deco, Mother of pearl). Home Club button with progress ring; Club sheet; locks in Tables & Worlds; frames at shared tables. No effect on wagers, payouts or bankroll. Files: club.js, index.html, chip-art.js, table-scene.js, sw.js, scripts/stamp_build.py, scripts/run_browser_tests.py, cards/back-*.webp, img/club/, ios project, workflows, tests. Tests: test_club 3/3, Training 33/33, Daily 8/8, Journey 7/7, home 1/1, offline 4/4, Node 81/81 (Chromium in the cloud). Gemini 4 Neon review: 3 findings, 3 fixed. Not run: WebKit, iPhone, shared-table suites. Next: PR, merge, publish to gh-pages, Justin checks on his iPhone.
+
+
+## DAILY-001 — Daily Challenge published by Claude, 2026-12-18T22:10Z
+
+Justin said "Make it live" (22:00Z). PR #72 merged as 2d6341d00e84809d0e062f5ff3bdc2e4d711bb21. Worker deployed from Justin's laptop at main 2d6341d: version b6f9d30f-5c21-4f55-ae0e-105c8120c7f9 (DAILY durable object, RATE_DAILY 30/60 s). Live checks: GET / 200, POST /session 200, GET /daily/board 200 with a code, 401 without a token. No live score submitted (it would stay on the public board). gh-pages 9f9041c7cf4f116f31a8a8d2a55aaf5a5117444c overlays index.html, daily.js, sw.js and the status/log from main; Pages run 50397541337 succeeded. Live build 4f8a4061c6bb. Public bytes not fetched (proxy blocks github.io). PR CI: WebKit core test_viewport dealer tray fails as on main; build-and-launch failed once on an empty simulator accessibility tree (also failed on main ef599a6) and was re-run. Claim released. Next: Justin plays today's challenge on his iPhone; weekly challenges and Club levels are later releases.
+
+### DAILY-001 build notes (claimed 2026-12-18T19:40Z
 
 Owner Claude (implementation by Codex Astra 6.3 on Justin's laptop), branch claude/project-thread-u68ghy from main e59438d. Justin chose this as the first part of the rewards rethink (decision card 19:23Z). Spec: [docs/DAILY_CHALLENGE_SPEC.md](docs/DAILY_CHALLENGE_SPEC.md): same shuffle and $1,000 for everyone, 20 hands, rankings for everyone and friends through the Worker (server replays every score with the shared daily.js engine), share text, streak with one free miss a week, real bankroll untouched. Intended files: daily.js, index.html, sw.js, scripts/stamp_build.py, ios resources, worker/, tests. Weekly challenges and Club levels are later releases. Build and laptop tests done 2026-12-18T21:18Z on branch codex/daily-challenge (from b80acc5), build 0b78baaea970; details in docs/WORK_LOG.md. Not merged, Worker not deployed, not published. Next: review the open points in the log, PR and CI, deploy the Worker (migration v2) before publishing the page, publish, then check on a physical iPhone.
 

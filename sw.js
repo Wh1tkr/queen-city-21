@@ -3,8 +3,8 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v15-daily';
-const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js'];
+const CACHE = 'qc21-shell-v16-club';
+const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js'];
 const SHELL = [
   'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
@@ -23,7 +23,8 @@ const SHELL = [
   'img/c1.webp', 'img/c5.webp', 'img/c25.webp', 'img/c100.webp', 'img/c500.webp', 'img/c1000.webp', 'img/chip-inlays.webp', 'img/badge.webp', 'img/studio-scenes.webp',
   'cards/linen-back-bridge.webp', 'cards/linen-back-blue.webp', 'cards/linen-back-black.webp', 'cards/linen-back-green.webp',
   'cards/worn-back.webp', 'cards/worn-face.webp', 'cards/gold-back.webp', 'cards/modern-back.webp',
-  'img/train/lesson1.webp', 'img/train/lesson2.webp', 'img/train/lesson3.webp', 'img/train/lesson4.webp', 'img/train/lesson5.webp', 'img/train/lesson6.webp'
+  'img/train/lesson1.webp', 'img/train/lesson2.webp', 'img/train/lesson3.webp', 'img/train/lesson4.webp', 'img/train/lesson5.webp', 'img/train/lesson6.webp',
+  'cards/back-riverboat.webp', 'cards/back-peacock.webp', 'cards/back-celestial.webp', 'cards/back-botanical.webp', 'cards/back-koi.webp', 'cards/back-glass.webp', 'img/club/dealer-emerald.webp', 'img/club/dealer-tuxedo.webp', 'img/club/dealer-riverboat.webp', 'img/club/dealer-evening.webp'
 ];
 
 self.addEventListener('install', e => {
