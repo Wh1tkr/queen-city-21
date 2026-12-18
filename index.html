@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0c0604">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="QC 21">
-<link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="manifest" href="manifest.json?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3"><link rel="manifest" href="manifest.json?v=3">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* The two typefaces ship with the game (SIL Open Font License), so the Home Screen app looks right offline. */
@@ -1234,7 +1234,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #app #table .otag i[data-face]{background:#142125;box-shadow:0 0 0 1px var(--a);font-size:14px!important;line-height:1}
 #app #table .otag i[data-face]::before,#chatLog b[data-face]::before,#chatPops b[data-face]::before{content:attr(data-face)}
 #chatLog b::before,#chatPops b::before{margin-right:5px}
-#app #table .otag i[data-reaction]::before{content:attr(data-reaction);background:#fff3d0;border-radius:50%;box-shadow:0 0 0 2px #ffcd68;transform:scale(1.22)}
+#app #table .otag i{position:relative}#app #table .otag i[data-reaction]::after{content:attr(data-reaction);position:absolute;right:-11px;top:-13px;width:19px;height:19px;display:grid;place-items:center;font-size:13px;line-height:1;background:#fff3d0;border-radius:50%;box-shadow:0 0 0 2px #ffcd68,0 3px 6px #0008;animation:reactPop .32s cubic-bezier(.2,1.6,.4,1)}@keyframes reactPop{from{transform:scale(.2);opacity:0}}@media(prefers-reduced-motion:reduce){#app #table .otag i[data-reaction]::after{animation:none}}
 #chatPops div.reacted{font-size:24px;line-height:1.15}
 #chatPops div.reacted b{font-size:16px;vertical-align:middle}
 #app:has(#tableNav[data-shared=true]) #table .opp.turn .otag{background:#443218;box-shadow:0 0 0 2px #ffda81;color:#fff7e0}
@@ -1245,12 +1245,12 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  #chatPanel #chatLog{flex:none;max-height:50px}
 }
 </style>
-<!-- Scene assets: a06ceceb85f34aec -->
+<!-- Scene assets: e72fd4041e0d0b8d -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=9ac5cdc5e9406fcd" defer></script>
-<script src="table-scene.js?v=56f809ddc21b51c7" defer></script>
+<script src="table-scene.js?v=b36efd2416f6b1b9" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1592,7 +1592,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 1da7b4af8ebb';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 15f430a854f5';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1725,7 +1725,7 @@ function layout(){const cs=getComputedStyle($('#sa')),[st,sr,sb,sl]=window.__ins
   const usableH=tableH-it-ib,usableW=W-il-ir,short=usableH<compactHeight;
   if(LAND)CWB=Math.max(42,Math.min(60,(usableH-160)/2.8,(usableW-250)/5.6));
   else{
-   const cap=W<=600?(short?60:78):96;
+   const cap=W<=600?(short?60:78):Math.min(150,96+Math.max(0,usableH-740)*.25);
    const fixed=short?238:284;
    CWB=Math.max(44,Math.min(cap,usableW*(oo?.16:.22),(usableH-fh-fixed-(oo?50:0))/2.8));
   }
@@ -2307,6 +2307,7 @@ async function dealerCall(key,preview=false){
 }
 function callTotal(h){
  const {t,soft}=hv(h.cards);
+ if(t!==21&&!P.set.totals)return; // practising without totals: no spoken count
  dealerCall(t===21?'twentyone':(soft?'s':'p')+t);
 }
 // Humor follows only public outcomes. A quiet hand between remarks keeps
@@ -2780,7 +2781,7 @@ function buildSpec(ready){NET.early.clear();let shuffled=false;if(reshuffle||!sh
   if(pl===ME){if(bets.main>=TB.min&&!NET.sitOut)b={...bets}}
   else if(pl.kind==='bot'){if(!pl.bets.main)botBet(pl);b={...pl.bets}}
   else{const r=ready&&ready.get(pl.id);if(r&&!pl.gone&&!pl.away&&!pl.sitOut){b={...r.bets};pl.bank=r.bank;pl.usedReady=r.rid}}
-  if(b&&b.main)players.push({id:pl.id,ezOffer:pl===ME?!!(P.set.side&&P.set.ezBust):!!ready?.get(pl.id)?.ezOffer,bets:b,bank:pl.bank,chips:wallet(pl).slice(),stake:pl===ME?wagerBag('main',b.main):pl.betStack})}
+  if(b&&b.main)players.push({id:pl.id,ezOffer:pl===ME?!!P.set.ezBust:!!ready?.get(pl.id)?.ezOffer,bets:b,bank:pl.bank,chips:wallet(pl).slice(),stake:pl===ME?wagerBag('main',b.main):pl.betStack})}
  return{dealId:journalId(),float:dealerFloat.slice(),...shoeProgress(),rn:NET.host?++NET.rn:0,shuffled,tb:TB,roster:NET.host?roster():null,players}}
 /* The game's own table service (worker/ in this repo, deployed to the owner's Cloudflare account). */
 const SERVICE='https://queen-city-21.queen-city-21-worker.workers.dev';
@@ -3622,7 +3623,7 @@ function ui(wait){
  if(!$('#splitLabel').hidden)$('#splitLabel').textContent='Hand '+(active+1)+' of '+hands.length+' · '+fm(hands[active].bet);
  $('#bHint').hidden=phase!=='player'||P.set.sig||NET.on;$('#bHint2').hidden=NET.on;$('#journalLast').disabled=!journal.length;
 const purse=renderWallet($('#my-stack'),ME);$('#bank').textContent=fm(bankHold??P.bank);
- $('#betv').textContent=fm(phase==='betting'||!hands.length&&phase==='dealing'?sum(bets):(ME.ezStake||0)+hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+ins+side.ll+side.bu+side.tri);/* while the shuffle plays the wager is still staged, so the readout matches the felt */
+ $('#betv').textContent=fm(phase==='betting'||!hands.length&&phase==='dealing'?sum(bets):(ME.ezStake||0)+hands.reduce((a,h)=>a+(h.settled?0:h.bet),0)+(insSettled?0:ins)+side.ll+side.bu+side.tri);/* while the shuffle plays the wager is still staged, so the readout matches the felt */
  if(phase==='betting'&&!$('#roundResult').hidden)hideRoundResult();
  const g=phase==='betting'?'bet':phase==='player'?'play':phase==='insurance'?'ins':phase==='ez'?'ez':'wait';$$('.grp').forEach(e=>e.classList.toggle('on',e.id==='g-'+g));if(DE.dataset.g!==g)DE.dataset.g=g;
  if(wait!==undefined)$('#waitTxt').textContent=wait||' ';
@@ -4281,6 +4282,10 @@ function seatNet(p){const bot=PLS.find(x=>x.kind==='bot'&&x.seat===p.seat);if(bo
 function unReady(pl){
  const r=NET.ready.get(pl.id);
  if(!r&&(phase!=='betting'||busy))return;
+ /* A Ready queued during the last hand was never taken from the seat's chips
+    (showReady only applies it while betting). Cancelling it must not restore
+    the balance recorded before that hand settled. */
+ if(r&&pl.bets!==r.bets){NET.ready.delete(pl.id);return}
  pl.bank=r?r.bank+sum(r.bets):pl.bank+sum(pl.bets);
  NET.ready.delete(pl.id);pl.bets={main:0,ll:0,tri:0,bu:0};pl.betStack=null
 }
@@ -4451,7 +4456,7 @@ function sitUI(){const b=$('#bSit');if(!b)return;b.hidden=!(NET.on&&(NET.host||N
  const mid=phase!=='betting'||busy;b.textContent=NET.sitOut?'Deal me in':'Sit out';if(mid&&!NET.sitOut){const tail=document.createElement('span');tail.textContent=' next hand';b.append(tail)}b.title=b.textContent;b.setAttribute('aria-label',b.textContent);b.setAttribute('aria-pressed',NET.sitOut)}
 $('#bSit').onclick=()=>sitOut(!NET.sitOut);
 /* every send of the same Ready carries one id, so the dealer never books it for two hands */
-function sendReady(){NET.readySent=true;netSend({t:'ready',rid:NET.readyId,ezOffer:!!(P.set.ezBust&&P.set.side),bets,bank:P.bank,stake:wagerBag('main',bets.main)})}
+function sendReady(){NET.readySent=true;netSend({t:'ready',rid:NET.readyId,ezOffer:!!P.set.ezBust,bets,bank:P.bank,stake:wagerBag('main',bets.main)})}
 function netBets(){
  clearTimeout(NET.bt);
  const canShare=()=>NET.on&&phase==='betting'&&!busy&&!NET.readyMe&&!NET.sitOut;
@@ -4679,7 +4684,7 @@ $('#bSndTest').onclick=()=>{
 };
 $('#oSpeed').onchange=e=>{P.set.speed=+e.target.value;save()};$('#oKeep').onchange=e=>{P.set.keep=e.target.checked;save();if(!P.set.keep&&phase==='done'&&napR)napR()};
 $('#bReset').onclick=e=>{if(phase!=='betting')return toast('Finish this hand first.');if(e.target.textContent!=='Tap again to confirm'){e.target.textContent='Tap again to confirm';return}
- if(P.stash!=null)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
+ if(P.stash!=null||NET.on)return toast('Leave the shared table first.');if(NET.buyP)return toast('Wait for the dealer to answer your chip request first.');const give=Math.min(START,buyLeft());P.buy.amt+=give;
  lastResultId=null;P.bank=give;bets={main:0,ll:0,tri:0,bu:0};hist=[];last=null;P.stats=JSON.parse(JSON.stringify(DEF.stats));P.stats.by=newBy();newShoe();roundStart=P.bank;showBets();hideMsg();ui();save();$('#roundResult').hidden=true;if(!$('#home').hidden)showHome();$('#m-set').classList.remove('open');toast(give?`Fresh ${fm(give)} bankroll (from today’s chip allowance) and a newly shuffled shoe.`:'Stats cleared. You’ve used today’s chip allowance, so your bankroll starts empty until midnight.')};
 document.addEventListener('keydown',e=>{
  if($('#home').hidden&&$('#train').hidden&&!$$('.modal.open').length&&!e.target.closest('input,select,textarea')&&window.QC21Session.repeatedAction(e,phase)){e.preventDefault();return}

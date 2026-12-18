@@ -753,7 +753,10 @@
     const trim=cleanColor(state.look?.trim,'#ecd28e');
     const compactAmount=worldIndex===0||button.dataset.k==='main';
     const insetCaption=compactAmount&&width<=height*1.12&&!document.documentElement.classList.contains('land')&&['ll','tri'].includes(button.dataset.k);
-    const key=[worldIndex,button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption].join('/');
+    // Settled side bets read at a glance: wins in bright mint, losses in a
+    // muted rose, matching the 2D receipt colours.
+    const sa=button.querySelector?.('.sa'),outcome=sa?.classList.contains('w')?'win':sa?.classList.contains('l')?'loss':'';
+    const key=[worldIndex,button.dataset.k,amount,selected,hot,trim,compactAmount,insetCaption,outcome].join('/');
     if(key===item.key)return;
     item.key=key;
     x.clearRect(0,0,384,448);
@@ -803,16 +806,17 @@
         x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#07130fd9';x.strokeText(s,center,0,w);
         x.fillStyle=color;x.fillText(s,center,0,w);x.restore();
       };
+      const tone=outcome==='win'?'#8ff0b0':outcome==='loss'?'#f0a59c':accent;
       if(amount){
         // Cut a window in both ring strokes so the wager caption stays
         // legible even on the lower Casino viewing angle.
         x.clearRect(0,278,384,170);
         // In portrait, move the two outer captions inward without changing
         // their circles or hit targets. Keep the text stroke inside its map.
-        if(compactAmount)text(label+' '+amount,318,64,insetCaption?320:364,accent,insetCaption?(button.dataset.k==='ll'?220:164):192);
+        if(compactAmount)text(label+' '+amount,318,64,insetCaption?320:364,tone,insetCaption?(button.dataset.k==='ll'?220:164):192);
         else{
           text(label,342,59,button.dataset.k==='ll'?300:362,'#fff9e8');
-          text(amount,411,68,364,accent);
+          text(amount,411,68,364,tone);
         }
       }else if(button.dataset.k==='ll'){
         text('Lucky',140,66,239,'#fff9e8');text('Lucky',221,66,239,'#fff9e8');
@@ -863,7 +867,14 @@
       item.radius=r;item.height=top*r;
       item.hasAmount=!!amount;item.piles=[];
     }
-    for(const [button,{x,z,ring}] of spots)place(button,x,z,ring,false);
+    // In a portrait hand the closer camera crops the outer side-bet circles.
+    // Empty ones are inert until betting reopens, so they step aside rather
+    // than show as clipped fragments at the screen edges.
+    const portraitHand=phase!=='betting'&&phase!=='bet'&&width<=height*1.12&&!document.documentElement.classList.contains('land');
+    for(const [button,{x,z,ring}] of spots){
+      if(portraitHand&&button.classList.contains('sb')&&!button.classList.contains('has')&&!(button.dataset.amount||button.querySelector('.sa')?.textContent))continue;
+      place(button,x,z,ring,false);
+    }
     // Keep every denomination selector in place throughout a hand, including
     // empty stacks the dealer can exchange for when betting reopens.
     const buttons=[...document.querySelectorAll('#rack [data-v]')];
@@ -1153,8 +1164,8 @@
   // so they never jump, and Reset returns to the framing for the phase.
   // The closest framing is reduced until every card row and occupied
   // wager stays on screen, so narrow phones never lose a side bet.
-  let focus=0,focusFrom=0,focusStart=0,focusFit=1,framed=0,fitKey='',keepPoints=[];
-  const walletTuck=f=>1-.42*f,walletDraw=f=>.4*f,walletLow=.97;
+  let focus=0,focusFrom=0,focusStart=0,focusFit=1,framed=0,fitKey='',keepPoints=[],walletFloor=0;
+  const walletTuck=f=>1-.5*f,walletDraw=f=>1.05*f,walletLow=.97;
   const focusMs=520,FOCUS={near:.42,pitch:.15,z:-.2};
   function keepInView(layout,spots){
     const points=[];
@@ -1171,7 +1182,11 @@
     // inert chips may sit low, near the action bar, but never leave view.
     const rack=document.querySelectorAll('#rack [data-v]').length,gap=Math.min(1.08,width/height*1.53);
     for(let i=0;i<rack;i++){const x=(i-(rack-1)/2)*gap;points.push([x,4.68-.045*x*x,1],[x,4.68-.045*x*x+.45*gap,1])}
-    const key=width+'x'+height+':'+worldIndex+':'+points.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(';');
+    // The inert wallet stays above the action bar and its rail labels, so
+    // Bankroll, Coach hint and Table rules never print over the chips.
+    const bar=document.querySelector('footer')?.getBoundingClientRect(),stage=renderer?.domElement.getBoundingClientRect();
+    walletFloor=bar&&stage&&bar.width>width*.6&&bar.top>stage.top+height*.5?bar.top-stage.top-4:0;
+    const key=width+'x'+height+':'+worldIndex+':'+Math.round(walletFloor)+':'+points.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(';');
     if(key===fitKey)return;
     fitKey=key;keepPoints=points;
     focusFit=fitFocus();
@@ -1186,7 +1201,7 @@
     const at=f=>{place(f,0,0,0,0,homeDistance);const tuck=walletTuck(f);
       return keepPoints.map(([x,z,w])=>projectPoint(new THREE.Vector3(w?x*tuck:x,.03,w?z-walletDraw(f):z)))};
     const base=at(0);
-    const fits=f=>at(f).every((p,i)=>{const b=base[i],low=keepPoints[i][2]?height*walletLow:bottom;
+    const fits=f=>at(f).every((p,i)=>{const b=base[i],low=keepPoints[i][2]?(walletFloor?Math.min(walletFloor,height*walletLow):height*walletLow):bottom;
       return p.x>=Math.min(edge,b.x)-.5&&p.x<=Math.max(width-edge,b.x)+.5&&p.y>=Math.min(top,b.y)-.5&&p.y<=Math.max(low,b.y)+.5});
     let lo=0,hi=1;
     if(fits(1))lo=1;
