@@ -1320,3 +1320,11 @@ Local checks passed on Chromium with a simulated relay including a mixed 2D/WebG
 HOME-001 build b2b85406239f from 053db54 on feature/home-lounge. New wide and portrait riverfront artwork in img (already copied by native folder reference), offline shell and build stamp. Home Settings opens in place. Bankroll expands to show the latest session and remaining allowance. Speed and coaching stay in Settings. Added six people and six comic choices to the original animals.
 
 70 Node checks passed. Chromium verified five home sizes, Settings save and return, all 18 options with selection persistence, and three-player chat and reaction delivery via simulated relay. Build marker passed. No physical device test. Next merge, deploy and check both public URLs and artwork.
+
+## 2026-12-18T03:25Z — HOME-001 publication
+
+PR #58 5e7b384 merged as 30d0789 with the tested tree. Publishing the two images, index and service worker from main onto 4925dfb. Public checks pending.
+
+## 2026-12-18T03:26Z — HOME-001 browser test registration
+
+On main after 30d0789. Added test_home_lounge to the core group in scripts/run_browser_tests.py after missing assignment blocked CI. Inventory check now covers 112 tests exactly once. No change to released files. Pages run 50217064155 pending.

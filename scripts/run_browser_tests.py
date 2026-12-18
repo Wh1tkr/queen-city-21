@@ -14,7 +14,7 @@ GROUPS = {
     "core": (
         "test_table", "test_trilux", "test_count_plays", "test_round_collection",
         "test_viewport", "test_offline", "test_sound", "test_now_playing", "test_ios_bridge",
-        "test_journey_integration",
+        "test_journey_integration", "test_home_lounge",
     ),
     "shared": (
         "test_table_chat", "test_shared_rounds", "test_multiplayer_relay", "test_coach_shared", "test_table_service",
