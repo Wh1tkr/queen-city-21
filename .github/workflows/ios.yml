@@ -77,7 +77,7 @@ jobs:
           support = [Path("favicon-32.png"), Path("og.jpg"), *Path(".").glob("icon-*.png")]
           for file in support:
               assert (app / "Game" / file).stat().st_size > 0, f"Missing game artwork: {file}"
-          assets = [Path("index.html"), Path("manifest.json"), Path("chip-art.js"), Path("session-guard.js"), Path("journey.js"), Path("daily.js"), Path("journey-ui.js"), Path("journey-ui.css"), Path("casino-room.js"), Path("table-scene.js"), Path("table-scene.css"), Path("table-2d.css")]
+          assets = [Path("index.html"), Path("manifest.json"), Path("chip-art.js"), Path("session-guard.js"), Path("journey.js"), Path("daily.js"), Path("club.js"), Path("journey-ui.js"), Path("journey-ui.css"), Path("casino-room.js"), Path("table-scene.js"), Path("table-scene.css"), Path("table-2d.css")]
           for directory in ["cards", "img", "snd", "fonts", "vendor"]:
               assets.extend(file for file in Path(directory).rglob("*") if file.is_file())
           for file in assets:

@@ -24,6 +24,7 @@
 		0DFC5C9B1502C8BEEBA514A2 /* journey-ui.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 6080633482EEF0BF6C07C674 /* journey-ui.js */; };
 		2790105AAAE7604267845305 /* journey.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 525D6319F9AA9F27D3473D7E /* journey.js */; };
 		DA11015AAAE7604267845305 /* daily.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = DA115319F9AA9F27D3473D7E /* daily.js */; };
+		C1B1015AAAE7604267845305 /* club.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = C1B15319F9AA9F27D3473D7E /* club.js */; };
 		AB51CF9E671D39B22084CDE1 /* casino-room.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = E1635C74A2F089D612B9E340 /* casino-room.js */; };
 		B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = A218C71A431D4357B932B826 /* table-scene.js */; };
 		BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */ = {isa = PBXBuildFile; fileRef = ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */; };
@@ -86,6 +87,7 @@
 				0DFC5C9B1502C8BEEBA514A2 /* journey-ui.js in Copy Web Game */,
 				2790105AAAE7604267845305 /* journey.js in Copy Web Game */,
 				DA11015AAAE7604267845305 /* daily.js in Copy Web Game */,
+				C1B1015AAAE7604267845305 /* club.js in Copy Web Game */,
 				AB51CF9E671D39B22084CDE1 /* casino-room.js in Copy Web Game */,
 				B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */,
 				BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */,
@@ -140,6 +142,7 @@
 		6080633482EEF0BF6C07C674 /* journey-ui.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "journey-ui.js"; sourceTree = "<group>"; };
 		525D6319F9AA9F27D3473D7E /* journey.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "journey.js"; sourceTree = "<group>"; };
 		DA115319F9AA9F27D3473D7E /* daily.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "daily.js"; sourceTree = "<group>"; };
+		C1B15319F9AA9F27D3473D7E /* club.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "club.js"; sourceTree = "<group>"; };
 		E1635C74A2F089D612B9E340 /* casino-room.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "casino-room.js"; sourceTree = "<group>"; };
 		A218C71A431D4357B932B826 /* table-scene.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "table-scene.js"; sourceTree = "<group>"; };
 		ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "table-scene.css"; sourceTree = "<group>"; };
@@ -246,6 +249,7 @@
 				6080633482EEF0BF6C07C674 /* journey-ui.js */,
 				525D6319F9AA9F27D3473D7E /* journey.js */,
 				DA115319F9AA9F27D3473D7E /* daily.js */,
+				C1B15319F9AA9F27D3473D7E /* club.js */,
 				E1635C74A2F089D612B9E340 /* casino-room.js */,
 				A218C71A431D4357B932B826 /* table-scene.js */,
 				ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */,
