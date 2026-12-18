@@ -96,7 +96,7 @@ class SoundTests(unittest.TestCase):
 
     def test_recordings_decode_and_cues_have_headroom(self):
         page = self.open_table()
-        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {"table-ambience", "dealer-v1", "dealer-v2", "jessica-v1", "roger-v1"}}
+        files = {p.stem for p in (ROOT / "snd").glob("*.mp3") if p.stem not in {'jessica-reactions-v1', 'roger-reactions-v1', 'floor-v1', "table-ambience", "dealer-v1", "dealer-v2", "jessica-v1", "roger-v1"}}
         self.assertEqual(len(files), 36)
         page.wait_for_function("Object.keys(__bj.BUF).length >= 36")
         decoded = page.evaluate("""() => Object.keys(__bj.BUF).filter(key =>

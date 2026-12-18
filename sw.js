@@ -6,6 +6,7 @@
 const CACHE = 'qc21-shell-v12-journey';
 const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js'];
 const SHELL = [
+  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
   'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png',
   'img/worlds/casino-exterior-v2.webp',
