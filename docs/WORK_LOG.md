@@ -1328,3 +1328,7 @@ PR #58 5e7b384 merged as 30d0789 with the tested tree. Publishing the two images
 ## 2026-12-18T03:26Z — HOME-001 browser test registration
 
 On main after 30d0789. Added test_home_lounge to the core group in scripts/run_browser_tests.py after missing assignment blocked CI. Inventory check now covers 112 tests exactly once. No change to released files. Pages run 50217064155 pending.
+
+## 2026-12-18T03:27Z — HOME-001 verified live
+
+Pages run 50217064155 succeeded for 65aded3. At 03:27Z both public entry points matched b2b85406239f (SHA-256 bbb43fb55b4d23a13d1c4165f7c33b473d84c725352707280eacafcbc04f469b), and sw.js and both terrace images matched byte for byte. Test registration corrected in 613a943. Full CI and physical iPhone checks pending. Feature claim released.
