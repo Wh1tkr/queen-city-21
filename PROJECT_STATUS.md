@@ -1,6 +1,18 @@
-**Status snapshot:** 2026-12-18T17:15Z
+**Status snapshot:** 2026-12-18T18:35Z
 
-## TRAINING-R2 — teaching pictures, claimed by Claude on claude/project-thread-3m09pl from 01851e7, 2026-12-18T16:45Z, updated 17:15Z
+## TRAINING-R3/R4 — guided hand, practice shoe, test, four tabs; claimed by Claude on claude/project-thread-3m09pl from ef599a6, 2026-12-18T17:15Z, updated 18:35Z
+
+Releases 3 and 4 of 4, shipped together in one PR to save a CI cycle. Written by Codex (Astra 6.3) on Justin's laptop (branches codex/training-r3 e2b4db8 and codex/training-r4 11972d9, Codex weekly usage 10% to 12%); reviewed by Claude. Build 68f70ae790c5.
+
+R3: "Watch a full hand" card at the top of the lessons (a win, then a player bust that loses although the dealer busts; dealer draws per the table's soft 17 rule). Coached practice shoe inside the Training room (table's decks and rules, corrects each play with the book and Hi-Lo play, count check every 5 hands, optional high-count shoes with 3 low cards removed per deck); never touches bankroll, stats, history or the live table. Full shoe test: 60 hands without feedback, pass at 95% strategy and 90% count, dated Ready badge (P.train.testPassed); bet size scored but not part of the pass. Lessons ask first and explain in the answer; each lesson ends with a 3-question check, all right marks it Mastered (P.train.mastered) separate from Done. Lessons always wait for Next, also in Speed.
+
+R4: seven tabs become four (Learn, Practice, Chart, Counting) with old tab names mapped; "Decks left by eye" drill on the Counting tab (P.train.de); hand flashcards show the real cards (ids unchanged); at 1100 px and wider the strategy drill and practice shoe show the chart beside the hand, the asked row blank until answered; "New practice session" needs a second tap; the 60-hand test's count check shows a discard tray instead of the exact decks left.
+
+Tests: test_training 33/33 in Chromium (cloud) and Chromium plus WebKit (laptop); test_session_safety 13/13 WebKit, Journey 7/7 both engines (one Journey and one session test failed once on the busy laptop, then passed 3/3 alone and in a full rerun); Node tests pass; run_browser_tests.py --check validates 145. Phone and 1280x800 screenshots checked by Claude. Not done: physical iPhone/iPad. Next: PR CI, merge, publish.
+
+## TRAINING-R2 — published by Claude, 2026-12-18T18:30Z
+
+PR #69 merged as ef599a63cfc53f8fa1404478ebe014fc6e6b8e88. gh-pages fef89a1bd423c2392a4ed623ef59a28ae135ce99 overlays index.html, sw.js, img/train/lesson1-6.webp, PROJECT_STATUS.md and docs/WORK_LOG.md from main. Live build a7cb80df7f76. Public bytes not fetched (proxy blocks github.io). PR CI: WebKit core test_viewport dealer tray fails as on main; build-and-launch and WebKit shared passed on one re-run (first: native Take a seat window; shared hit the 30-minute job limit). Claim released.
 
 Release 2 of 4 (Justin's 15:19Z request: build and publish all four). Build a7cb80df7f76. Lesson list and each lesson's first step show a cover picture (img/train/lesson1-6.webp, 960x540, made with Perplexity GPT Image 2.6 Sunburst, card ranks and pips checked by Claude). Lesson steps now carry pictures drawn from the game's own cards: soft Ace (A+6 then a 9), doubling (bet doubles, exactly one card), splitting (one pair becomes two hands, same bet again), dealer bust chance by upcard computed for the current table's soft 17 rule (H17 36/38/40/42/44/26/24/23/23/20%, S17 Ace 17%), Hi-Lo groups, and a card-by-card running total revealed after the count questions. A missed Strategy question shows the whole chart row with the dealer's card outlined. New images added to sw.js (cache qc21-shell-v14-train) and the build fingerprints; img/ is already a native folder reference. Files: index.html, sw.js, scripts/stamp_build.py, img/train/, tests/test_training.py. Tests: test_training 12/12 in Chromium, Node tests pass, browser inventory 124. Phone screenshots checked at 390x844. Next: PR, merge, publish, then Release 3 (guided hand, coached shoe, test-out).
 
