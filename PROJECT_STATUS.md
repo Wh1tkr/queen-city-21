@@ -1,9 +1,14 @@
 # Queen City 21 — project status
 
-**Status snapshot:** 2026-12-17T18:45Z
-**Current public release:** STABILITY-002 build 0db42d380c2b (verified)
-**Active feature:** Published. No active claim.
-**Next:** Investigate software WebGL screenshot timeouts and simulator Settings automation. Physical iPhone pending. Accounts last.
+**Active audio work — AUDIO-003** Codex, feature/dealer-room, claimed 2026-12-18T01:03Z from f05a8c3. Dealer personality, session reactions and room audio in index.html, recordings, focused tests and handoff.
+
+**Status snapshot:** 2026-12-18T01:17Z
+**Candidate build:** d688fdac2693, branch feature/dealer-room. No Pages deployment for this work.
+**Next:** Review audio changes and listen on a physical iPhone. Accounts remain last.
+
+## AUDIO-003 — dealer personalities and casino floor
+
+12 distinct new remarks per dealer, six recorded room clips, world-specific spatial audio and speech ducking. Original 2D and all six rendered 3D worlds checked in Chromium. See docs/WORK_LOG.md for verification and limits. The last inspected Pages branch was 6b1ed03, build 410675bff10c.
 
 ## STABILITY-002 (published)
 

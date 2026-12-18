@@ -6,30 +6,32 @@ const html = require('node:fs').readFileSync(require('node:path').join(__dirname
 const section = (start,end) => html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
 const worlds = ['casino','orbital','grove','abyss','volcanic','christmas'];
 
-for(const stereo of [true,false])test('room activity alternates and shuts down on mute or world change, stereo='+stereo,()=>{
+for(const stereo of [true,false])test('room activity alternates and shuts down on mute or world change, stereo='+stereo,async()=>{
   const set={look:{},tableView:'cinematic',ambience:true};
   const timers=new Set(),live=new Set();
-  let starts=0,pans=0;
+  let starts=0,pans=0;const floor={},offsets=[];
   const param={setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}};
   const node=()=>({gain:{...param},frequency:{...param},Q:{},playbackRate:{},
-    connect(dest){return dest},disconnect(){},start(){starts++;live.add(this)},stop(end){if(!end)live.delete(this)}});
+    connect(dest){return dest},disconnect(){},start(t,offset){starts++;live.add(this);if(this.buffer===floor)offsets.push(offset)},stop(end){if(!end)live.delete(this)}});
   const ac={currentTime:1,createBuffer:()=>({getChannelData:()=>new Float32Array(10)}),
     createGain:node,createBiquadFilter:node,createOscillator:node,createBufferSource:node};
   if(stereo)ac.createStereoPanner=()=>({...node(),pan:{...param,linearRampToValueAtTime(){pans++}}});
-  const sync=vm.runInNewContext(section('let soundscape=null','function updateAmbience')+'syncSoundscape',{
-    ac,P:{set},effectBus:node(),soundUnlocked:true,wantsAmbience:()=>set.ambience,trackHeld:false,
+  const sync=vm.runInNewContext(section('const extraCues=', 'const extraTracks=')+section('let soundscape=null','function updateAmbience')+'syncSoundscape',{
+    ac,speaking:null,document:{hidden:false},extraTrack:async()=>floor,P:{set},effectBus:node(),soundUnlocked:true,wantsAmbience:()=>set.ambience,trackHeld:false,
     nativeTable:true,BUF:new Proxy({},{get:()=>({})}),setTimeout(fn){timers.add(fn);return fn},clearTimeout(fn){timers.delete(fn)}
   });
   for(const world of worlds){
-    set.look.world=world;sync();sync();
+    set.look.world=world;sync();sync();await Promise.resolve();
     assert.equal(live.size,2);
-    for(let i=0;i<2;i++){
+    for(let i=0;i<12;i++){
       assert.equal(timers.size,1);
       const [tick]=timers;timers.delete(tick);
       const before=starts;tick();assert.ok(starts>before,world);
     }
   }
-  assert.equal(pans,stereo?12:0);
+  assert.equal(pans,stereo?72:0);
+  assert.equal(offsets.length,72);
+  assert.equal(new Set(offsets).size,6);
   set.ambience=false;sync();
   assert.equal(timers.size,0);assert.equal(live.size,0);
 });
@@ -55,7 +57,7 @@ test('fast play drops superseded calls and mute cancels pending speech',async()=
   const {say,stop,cues}=vm.runInNewContext(
     section('const dealerPacks=', 'function callTotal(')+
     ';dealerAudio={};({say:dealerCall,stop:quietDealer,cues:dealerCues})',
-    {effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
+    {extraCues:{jessica:{}},soundscape:null,effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
      ac:{currentTime:0,createBufferSource:node,createGain:node},P:{set:{dealerVoice:true,speed:1}},
      performance:{now:()=>0},sleep:()=>new Promise(resolve=>pending.push(resolve))});
   await Promise.all([say('p14'),say('p19')]);
@@ -119,4 +121,28 @@ test('switching dealers while the first recording loads cannot replace the new v
  pending[0]();
  assert.equal(await old,null);
  assert.equal(voice.audio(),'snd/roger-v1.mp3');
+});
+
+test('settled main rounds drive streaks, comebacks and specific hand reactions',()=>{
+ const api=()=>vm.runInNewContext(section('const callCounts=', 'function loadDealer(')+
+  section('function callTotal(h)','function loadSounds()')+';sessionLine',
+  {hv:x=>x,decC:x=>x,dBJ:()=>false});
+ const win={result:'win',cards:{t:20}},loss={result:'lose',cards:{t:16}};
+ const won={main:25,hands:[win]},lost={main:-25,net:60,hands:[loss]},tie={main:0,hands:[{result:'push'}]};
+ const run=api();
+ assert.deepEqual([lost,lost,lost,lost,lost,won,won,won,won,won].map(e=>run(e,18)),
+  [undefined,undefined,'cold',undefined,'ice','back',undefined,'hot',undefined,'fire']);
+ assert.deepEqual([tie,lost,lost,lost,won].map(e=>run(e,18)),[undefined,undefined,undefined,'coldB','backB']);
+ const again=api();
+ assert.equal(again({...won,id:'a'},18,10),undefined);
+ assert.equal(again({...won,id:'a'},18,15),'skip');
+ assert.equal(again(won,18,20),undefined);
+ assert.equal(again(won,18,1800030),undefined);
+ assert.equal(api()({...won,hands:[win,win]},18),'twins');
+ assert.equal(api()({...won,hands:[{...win,doubled:true}]},18),'doubled');
+ assert.equal(api()(lost,17),'narrow');
+ const push=api();
+ push(tie,18);assert.equal(push(tie,18),'tied');
+ const split=api();
+ assert.deepEqual([won,won,{main:0,hands:[win,loss]},won].map(e=>split(e,18)),Array(4).fill(undefined));
 });

@@ -308,3 +308,7 @@ The rotated-tablet input capsule in run49551810673 reached its600-second limit d
 ## World table finishes (TABLE-001)
 
 Run `python scripts/check_world_tables.py --profile phone --hand --output /tmp/world-tables` to select all six world presets on the production page, capture each WebGL view and check a dealt hand in the last world. Use `--worlds orbital grove` to limit the selection or `--executable` for a local Chromium. Check the paired emblems at phone width, the border in wider views and the wager captions. The script checks bank, phase, denomination count, page errors and optional hand anchors. Visual comparison is manual.
+
+### Dealer reactions and neighboring tables
+
+Run `node --test tests/room.test.cjs` for streaks, main-wager settlement, stereo and mono playback, six crowd clips and shutdown. Run `python tests/check_dealer_room.py` with Playwright Chromium installed (or set CHROMIUM to the executable). The latter requires real WebGL rendering in the six worlds, decodes each of the 30 additional cues, and checks both dealers, volume reduction and restoration, and ambience shutdown. Original 2D uses the same audio code. The bundled iOS snd folder and the offline shell include the three new recordings. Listen on a phone for balance, pauses and pronunciation before signing off on subjective quality.

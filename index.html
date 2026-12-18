@@ -1223,7 +1223,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 #chatPanel #chatSend{background:#f2d191;color:#211907;font-weight:700}
 #chatError:empty{display:none}
 </style>
-<!-- Scene assets: 2b058dafd845f5b2 -->
+<!-- Scene assets: e9593706775209fb -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1489,10 +1489,10 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <p class="note" id="shareHandNote">On by default. When on, cards, wagers, decisions and results from completed hands go privately to the game owner with a random player ID. Turning it off clears pending uploads.</p>
  <label class="opt">Sound<input type="checkbox" id="oSound"></label>
  <label class="opt">Dealer voice<input type="checkbox" id="oDealerVoice" aria-describedby="dealerNote"></label>
- <label class="opt">Your dealer<select id="oDealerName" aria-describedby="dealerNote"><option value="jessica">Jessica · Female</option><option value="roger">Roger · Male</option></select></label>
- <div class="opt"><span class="note" id="dealerNote">Switch anytime. Preview a line from your dealer.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
+ <label class="opt">Your dealer<select id="oDealerName" aria-describedby="dealerNote"><option value="jessica">Jessica · Playful</option><option value="roger">Roger · Dry wit</option></select></label>
+ <div class="opt"><span class="note" id="dealerNote">Your dealer reacts to streaks and close calls. Switch anytime.</span><button class="btn" id="bDealerTest">Hear dealer</button></div>
  <label class="opt">Table ambience<input type="checkbox" id="oAmbience" aria-describedby="ambienceNote"></label>
- <p class="note" id="ambienceNote">Stereo world sounds and quiet play at nearby tables. Follow your hand in Now Playing on supported devices.</p>
+ <p class="note" id="ambienceNote">Hear nearby chatter, chips, distant cheers and sounds unique to each world. Follow your hand in Now Playing on supported devices.</p>
  <div class="opt"><span class="note">No sound? Tap the test, then check the phone's media volume.</span><button class="btn" id="bSndTest">Test sound</button></div>
  <label class="opt">Sideways mode. Use this only if turning your phone doesn't rotate the game<input type="checkbox" id="oRot"></label>
  <label class="opt">Strategy coach (flags mistakes as you play)<input type="checkbox" id="oCoach" aria-describedby="coachNote"></label>
@@ -1570,7 +1570,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 410675bff10c';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · d688fdac2693';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -1973,6 +1973,23 @@ function captureTableMedia(){
 }
 // A quiet, moving layer under the recorded room track. One graph per
 // active room, owned by the same interruptible bus as the short effects.
+const extraCues={"jessica":{"hot":[150,3745],"hotB":[4095,4054],"fire":[8348,3967],"cold":[12515,2817],"coldB":[15532,4233],"ice":[19965,4416],"back":[24582,3222],"backB":[28004,3013],"tied":[31216,3052],"doubled":[34469,3796],"twins":[38465,3999],"narrow":[42664,4184]},"roger":{"hot":[150,3228],"hotB":[3578,3359],"fire":[7137,3474],"cold":[10812,4354],"coldB":[15365,3603],"ice":[19169,4413],"back":[23782,2514],"backB":[26496,3924],"tied":[30620,4285],"doubled":[35105,3611],"twins":[38916,3814],"narrow":[42930,3174]},"floor":{"crowd0":[150,2000],"crowd1":[2350,2000],"crowd2":[4550,3000],"crowd3":[7750,2000],"cheer0":[9950,2000],"cheer1":[12150,2000]}};
+const extraTracks=new Map();
+function extraTrack(name){
+ if(!extraTracks.has(name)){
+  const file=name==='floor'?'floor':name+'-reactions';
+  const task=fetch('snd/'+file+'-v1.mp3').then(r=>{
+   if(!r.ok)throw Error('Audio unavailable');
+   return r.arrayBuffer();
+  }).then(bytes=>{
+   const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+   const decoder=new Decoder(1,1,24000);
+   return new Promise((resolve,reject)=>decoder.decodeAudioData(bytes,resolve,reject));
+  }).catch(()=>{extraTracks.delete(name);return null});
+  extraTracks.set(name,task);
+ }
+ return extraTracks.get(name);
+}
 let soundscape=null,roomNoise=null;
 function stopSoundscape(){
  const room=soundscape;if(!room)return;
@@ -1981,15 +1998,18 @@ function stopSoundscape(){
  for(const node of room.sources){try{node.stop()}catch{}}
 }
 function syncSoundscape(){
- const world=P.set.look?.world||'casino';
- if(!effectBus||!soundUnlocked||!wantsAmbience()||trackHeld||P.set.tableView==='classic'||
+ const world=P.set.tableView==='classic'?'classic':P.set.look?.world||'casino';
+ if(!effectBus||!soundUnlocked||!wantsAmbience()||trackHeld||
     (!nativeTable&&(!tableTrack||tableTrack.paused||trackFailed)))return stopSoundscape();
  if(soundscape?.world===world)return;
  stopSoundscape();
  try{
   const room=soundscape={world,out:ac.createGain(),sources:new Set()};
   const {out,sources}=room;
-  out.connect(effectBus);
+  const mix=room.mix=ac.createGain();
+  out.connect(mix).connect(effectBus);
+  mix.gain.value=speaking ? .28 : 1;
+  extraTrack('floor').then(buffer=>{if(room===soundscape)room.floor=buffer});
   const now=ac.currentTime;
   out.gain.setValueAtTime(0,now);out.gain.linearRampToValueAtTime(1,now+1.5);
   if(!roomNoise){
@@ -2030,6 +2050,35 @@ function syncSoundscape(){
    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+duration*.12);
    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);gain.connect(pass);play(voice,t,t+duration+.02);
   }
+  // Keep each neighboring group in one place, independent of moving scenery.
+  // Room size changes both distance and how much high end carries across.
+  const [levelScale,cutoff]=({
+   classic:[.86,2350],casino:[1,2800],orbital:[.57,1300],grove:[.66,2200],
+   abyss:[.5,990],volcanic:[.72,1620],christmas:[.88,2000]
+  })[world]||[.8,2000];
+  let visit=0,events=0;
+  function neighbor(side){
+   if(!room.floor||speaking||document.hidden)return;
+   const i=visit++,party=i%6===3,pan=ac.createStereoPanner?.(),wall=ac.createBiquadFilter();
+   wall.type='lowpass';wall.frequency.value=cutoff;
+   if(pan){pan.pan.value=side;wall.connect(pan).connect(out)}else wall.connect(out);
+   function seat(buffer,offset,duration,time,volume,rate){
+    if(!buffer)return;
+    const v=ac.createBufferSource(),gain=ac.createGain();
+    v.buffer=buffer;v.playbackRate.value=rate;
+    gain.gain.value=volume*levelScale;
+    v.connect(gain).connect(wall);sources.add(v);v.onended=()=>sources.delete(v);
+    if(duration)v.start(nowAt+time,offset/1000,duration/1000);
+    else v.start(nowAt+time);
+   }
+   const nowAt=ac.currentTime;
+   const key=party?'cheer'+(Math.floor(i/6)%2):'crowd'+(i%4);
+   seat(room.floor,...extraCues.floor[key],0,party ? .12 : .09,.94+Math.random()*.12);
+   const take=base=>BUF[base+(1+i%3)]||BUF[base+'1'];
+   seat(take('handle'),0,0,.35,.065,.92);
+   seat(take('stack'),0,0,party?1.8:.8,.085,.96);
+   if(party||i%3===1)seat(take('collide'),0,0,1.99,.06,.89);
+  }
   function activity(){
    if(room!==soundscape)return;
    const r=Math.random(),side=Math.random()<.5?-.68:.68;
@@ -2039,7 +2088,27 @@ function syncSoundscape(){
    }
    // Alternate ambient events so short visits and long sessions both vary.
    room.alternate=!room.alternate;
-   if(room.alternate)switch(world){
+   neighbor(-side);
+   if(world==='classic'){
+    if(!room.floor)nearby('stack1',0,.075,.97);
+   }else if(++events%3===0){
+    // A third, less frequent scene between the two regular room cues.
+    switch(world){
+     case 'orbital': // Pneumatic bay door, then the latch.
+      note(0,1.7,260,1250,.12,true);note(1.45,.19,182,65,.04);break;
+     case 'grove': // Drops hitting a still pool.
+      for(let i=0;i<4;i++)note(i*.44+r*i*.16,.18,750+i*120,1270+i*170,.014);break;
+     case 'abyss': // A distant sonar echo.
+      for(let i=0;i<3;i++)note(i*.73,1.1,725,718,.014/(1+i*2));break;
+     case 'volcanic': // Iron ringing across the hall.
+      for(const f of [284,623,951])note(0,2.7, f,f*.99,2.8/f);break;
+     case 'christmas': // A passing sleigh.
+      for(let i=0;i<6;i++)note(i*.21,.46,1780+(i%2)*490,1680,.006);break;
+     default:
+      nearby('handle2',0,.08,.94);nearby('stack2',.39,.085,.93);
+      nearby('stack1',.63,.07,.97);nearby('slide1',1.52,.065,.91);
+    }
+   }else if(room.alternate)switch(world){
     case 'grove': // Canopy rustle, then a distant answering bird.
      note(0,2.5,850,2500,.105,true);note(1.2,.26,2100,1490,.013);note(1.57,.2,1560,2240,.009);break;
     case 'abyss': // A low whale call and its softer harmonic.
@@ -2132,7 +2201,12 @@ function audioWake(){if(!effectsEnabled())return;loadSounds();try{
 const TAKES={deal:['slide',8],flip:['place',4],collect:['shove',4],chip:['lay',3],stack:['stack',6],take:['collide',4],handle:['handle',6],shuffle:['shuffle',0]},BUF={},lastTake={};
 let shufH=null;
 /* With sound off nothing is fetched. With sound on, one take of each sound loads first and the rest follow when the phone is idle. */
-let soundsLoading=false;
+// Cancel idle sample downloads before WebKit tears down this document.
+let soundsLoading=null;
+function cancelSamples(){soundsLoading?.abort();soundsLoading=null}
+addEventListener('beforeunload',cancelSamples);
+addEventListener('pagehide',cancelSamples);
+addEventListener('pageshow',e=>{if(e.persisted)loadSounds()});
 // Local recordings. Each voice has independent millisecond cue points.
 // No synthetic speech service, player names, network messages or game delays.
 const dealerPacks={"jessica":{"welcome":[200,2399],"bets":[2779,1495],"closed":[4454,1249],"good":[5883,1697],"shuffle":[7760,1878],"insurance":[9818,1360],"even":[11358,849],"clear":[12387,1702],"natural":[14268,2421],"natural2":[16869,2480],"house":[19529,1263],"both":[20972,2383],"double":[23536,2441],"split":[26157,1616],"aces":[27952,2510],"bust":[30643,952],"bust2":[31774,1972],"twentyone":[33926,2244],"dbust":[36350,1170],"dbust2":[37700,1417],"push":[39297,1206],"push2":[40683,1055],"win":[41918,1171],"win2":[43269,906],"win3":[44355,1006],"loss":[45541,1096],"loss2":[46817,1049],"ll":[48046,1651],"tri":[49877,1474],"bu":[51531,1111],"first":[52822,1028],"next":[54029,952],"test":[55161,2874],"casino":[58215,3023],"orbital":[61418,3083],"grove":[64681,2740],"abyss":[67600,2925],"volcanic":[70705,2842],"christmas":[73728,2459],"p4":[76366,687],"p5":[77234,783],"p6":[78197,797],"p7":[79174,750],"p8":[80103,669],"p9":[80952,740],"p10":[81872,632],"p11":[82685,805],"p12":[83670,808],"p13":[84658,852],"p14":[85690,961],"p15":[86831,879],"p16":[87890,967],"p17":[89037,969],"p18":[90187,814],"p19":[91181,928],"p20":[92289,652],"s12":[93121,1391],"s13":[94691,1438],"s14":[96309,1451],"s15":[97940,1457],"s16":[99578,1452],"s17":[101210,1615],"s18":[103005,1386],"s19":[104570,1571],"s20":[106321,1237],"d17":[107738,1605],"d18":[109523,1356],"d19":[111059,1382],"d20":[112621,1150],"d21":[113952,1938],"break1":[116069,3353],"break2":[119602,3342],"break3":[123124,2781],"break4":[126085,4587],"break5":[130852,2662],"break6":[133694,3271],"byOne1":[137145,3597],"byOne2":[140922,3108],"byOne3":[144210,3272],"tie1":[147662,2480],"tie2":[150322,2317],"tie3":[152819,3176],"nice1":[156175,2847],"nice2":[159202,2781],"nice3":[162163,2653],"tie20":[164996,2575],"beat20":[167752,3261],"naturalJ":[171193,3093],"naturalK":[174466,3077],"exact22":[177723,3433],"exact22b":[181337,4483],"overJoke":[186000,5096],"tieJoke":[191276,3906],"oneJoke":[195361,4242],"winJoke":[199784,4534]},"roger":{"welcome":[200,2245],"bets":[2625,1080],"closed":[3884,1167],"good":[5232,1480],"shuffle":[6892,1830],"insurance":[8902,1296],"even":[10378,779],"clear":[11337,1677],"natural":[13194,2404],"natural2":[15778,2490],"house":[18448,1244],"both":[19873,2436],"double":[22489,2603],"split":[25272,1633],"aces":[27085,2552],"bust":[29817,804],"bust2":[30801,1874],"twentyone":[32855,2088],"dbust":[35123,1000],"dbust2":[36302,1252],"push":[37734,1191],"push2":[39105,945],"win":[40230,1147],"win2":[41558,865],"win3":[42602,935],"loss":[43717,1067],"loss2":[44964,1109],"ll":[46253,1658],"tri":[48090,1426],"bu":[49696,1082],"first":[50958,1031],"next":[52169,872],"test":[53221,2920],"casino":[56321,2941],"orbital":[59442,2965],"grove":[62587,2923],"abyss":[65690,3041],"volcanic":[68911,2743],"christmas":[71834,2477],"p4":[74492,683],"p5":[75355,693],"p6":[76228,729],"p7":[77137,661],"p8":[77978,554],"p9":[78712,705],"p10":[79596,617],"p11":[80393,718],"p12":[81291,731],"p13":[82202,840],"p14":[83223,909],"p15":[84312,828],"p16":[85320,932],"p17":[86432,997],"p18":[87609,843],"p19":[88632,919],"p20":[89731,598],"s12":[90509,1298],"s13":[91987,1435],"s14":[93601,1400],"s15":[95182,1379],"s16":[96741,1407],"s17":[98328,1507],"s18":[100015,1256],"s19":[101451,1452],"s20":[103082,1174],"d17":[104437,1649],"d18":[106266,1317],"d19":[107764,1284],"d20":[109228,1111],"d21":[110519,1781],"break1":[112479,3351],"break2":[116011,3377],"break3":[119568,2949],"break4":[122697,4410],"break5":[127287,2570],"break6":[130038,3039],"byOne1":[133257,3533],"byOne2":[136970,3014],"byOne3":[140164,3311],"tie1":[143655,2320],"tie2":[146155,2398],"tie3":[148733,3114],"nice1":[152027,2812],"nice2":[155019,2862],"nice3":[158061,2510],"tie20":[160751,2445],"beat20":[163377,3307],"naturalJ":[166863,3109],"naturalK":[170152,3200],"exact22":[173532,3564],"exact22b":[177275,4285],"overJoke":[181740,4522],"tieJoke":[186442,3888],"oneJoke":[190510,3902],"winJoke":[194592,4843]}};
@@ -2140,8 +2214,9 @@ const selectedDealer=()=>P.set.dealerName==='roger'?'roger':'jessica';
 let dealerCues=dealerPacks[selectedDealer()],dealerAudio=null,dealerLoading=null,callSerial=0,speaking=null;
 const callCounts=new Map();
 function alternateCall(...choices){
- const n=callCounts.get(choices[0])||0;
- callCounts.set(choices[0],n+1);
+ const group=choices.join('|');
+ const n=callCounts.get(group)||0;
+ callCounts.set(group,n+1);
  return choices[n%choices.length];
 }
 function loadDealer(){
@@ -2163,10 +2238,13 @@ function loadDealer(){
  }
  return dealerLoading;
 }
+function duckRoom(talking){
+ if(soundscape)soundscape.mix.gain.setTargetAtTime(talking ? .28 : 1,ac.currentTime,talking ? .035 : .35);
+}
 function quietDealer(){
  callSerial++;
  if(!speaking)return;
- const {source,volume}=speaking;speaking=null;
+ const {source,volume}=speaking;speaking=null;duckRoom(false);
  try{
   volume.gain.setTargetAtTime(0,ac.currentTime,.008);
   source.stop(ac.currentTime+.04);
@@ -2180,10 +2258,11 @@ function canCall(key){
 // queuing outdated announcements behind a fast player's decisions.
 async function dealerCall(key,preview=false){
  const context=preview?'test':key;
- if(!Object.hasOwn(dealerCues,key)||!canCall(context))return;
+ const name=selectedDealer(),reaction=extraCues[name][key];
+ if((!reaction&&!Object.hasOwn(dealerCues,key))||!canCall(context))return;
  const serial=++callSerial,bus=effectBus,start=performance.now();
  try{
-  const buffer=await loadDealer();
+  const buffer=reaction?await extraTrack(name):await loadDealer();
   if(serial!==callSerial||bus!==effectBus||!canCall(context))return;
   if(!buffer){if(context==='test')toast('Dealer audio could not load. Try again.');return}
   if(key==='welcome'||key==='bets'){
@@ -2195,13 +2274,13 @@ async function dealerCall(key,preview=false){
    if(serial!==callSerial||bus!==effectBus||!canCall(context))return;
    if(speaking)quietDealer();
   }
-  const [offset,duration]=dealerCues[key],source=ac.createBufferSource(),volume=ac.createGain();
+  const [offset,duration]=reaction||dealerCues[key],source=ac.createBufferSource(),volume=ac.createGain();
   source.buffer=buffer;volume.gain.value=.86;source.connect(volume).connect(bus);
   const when=ac.currentTime+.045,rate=context==='test'?1:Math.min(1.12,1+.06*(P.set.speed-1));
   source.playbackRate.value=rate;
-  source.onended=()=>{if(speaking?.source===source)speaking=null;source.disconnect();volume.disconnect()};
+  source.onended=()=>{if(speaking?.source===source){speaking=null;duckRoom(false)}source.disconnect();volume.disconnect()};
   source.start(when,offset/1000,duration/1000);
-  speaking={source,volume,end:when+duration/1000/rate};
+  duckRoom(true);speaking={source,volume,end:when+duration/1000/rate};
  }catch{if(context==='test')toast('Dealer audio unavailable on this device.')}
 }
 function callTotal(h){
@@ -2222,7 +2301,36 @@ function callBust(total){
  dealerCall(total===22?tableLine(brief,'exact22','overJoke','exact22b','break3'):
   tableLine(brief,'break5','break1','break4','break2','break6','break3'));
 }
+// Only completed main wagers count. A split is one round, a push breaks a run.
+let run=0,ties=0,lastRound=null,lastPlayed=0,remarkRest=0;
+function sessionLine(entry,d,now=Date.now()){
+ if(!entry?.hands?.length||!Number.isFinite(entry.main))return;
+ if(now-lastPlayed>1800000){
+  run=ties=remarkRest=banterRest=0;lastRound=null;
+ }
+ if(entry.id&&entry.id===lastRound)return 'skip';
+ lastRound=entry.id;lastPlayed=now;
+ const old=run,sign=Math.sign(entry.main),hands=entry.hands,h=hands[0];
+ run=sign===0?0:old*sign>0?old+sign:sign;
+ ties=hands.length===1&&h.result==='push'?ties+1:0;
+ const rested=remarkRest===0;
+ if(!rested)remarkRest--;
+ let key;
+ if(run===5)key='fire';
+ else if(run===-5)key='ice';
+ else if(run===3)key=alternateCall('hot','hotB');
+ else if(run===-3)key=alternateCall('cold','coldB');
+ else if(old<=-3&&sign>0)key=alternateCall('back','backB');
+ else if(rested&&ties===2)key='tied';
+ else if(rested&&hands.length===2&&hands.every(x=>x.result==='win'))key='twins';
+ else if(rested&&hands.length===1&&h.doubled&&h.result==='win')key='doubled';
+ else if(rested&&hands.length===1&&h.result==='lose'&&!dBJ()&&d-hv(decC(h.cards)).t===1)key='narrow';
+ if(key){remarkRest=4;banterRest=1}
+ return key;
+}
 function callResult(entry){
+ const line=sessionLine(entry,hv(dealer.cards).t);
+ if(line){if(line!=='skip')dealerCall(line);return}
  if(entry?.hands?.length!==1||dBJ())return;
  const hand=entry.hands[0],d=hv(dealer.cards).t;
  if(hand.result==='push'){
@@ -2237,8 +2345,8 @@ function callResult(entry){
  }else if(hand.result==='lose')dealerCall(alternateCall('loss','skip','loss2'));
 }
 
-function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}soundsLoading=true;
- const one=name=>fetch(`snd/${name}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{});
+function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}const loader=soundsLoading=new AbortController();
+ const one=name=>BUF[name]||loader.signal.aborted?Promise.resolve():fetch(`snd/${name}.mp3`,{signal:loader.signal}).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const pr=dc.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)})).then(bf=>{BUF[name]=bf}).catch(()=>{});
  const first=[],rest=[];for(const[base,n]of Object.values(TAKES))for(let i=1;i<=Math.max(n,1);i++)(i===1?first:rest).push(n?base+i:base);
  const idle=window.requestIdleCallback||(f=>setTimeout(f,1500));
  if(navigator.connection?.saveData){first.forEach(one);return}
@@ -3129,7 +3237,7 @@ async function applyAction(pl,h,{a,automatic}){
  updSeat(h)}
 async function dealerDraw(){for(;;){const{t,soft}=hv(dealer.cards);if(t<17||(t===17&&soft&&R.h17)){await sleep(T(320));await dealDealer(false)}else break}
  const d=hv(dealer.cards).t;
- if(d>21){if(ME.side?.bu)dealerCall('dbust');else callBust(d)}else dealerCall('d'+d);
+ if(d>21){if(ME.side?.bu||run===2||run===4||run<=-3||ME.hands.some(h=>h.doubled)||ME.hands.length>1)dealerCall('dbust');else callBust(d)}else dealerCall('d'+d);
  if(d>21){msg('Dealer busts',`${d} on ${dealer.cards.length} cards`,T(1400));await sleep(T(500))}else{msg(`Dealer has ${d}`,'',T(1100));await sleep(T(400))}}
 async function dealerPlay(order){stillHere();phase='dealer';busy=true;markActive();$$('.opp').forEach(e=>e.classList.remove('turn'));ui('Dealer plays…');await sleep(T(300));await revealHole();
  const live=order.some(pl=>pl.hands.some(h=>!h.settled)),bu=order.some(pl=>pl.side.bu);
@@ -4472,7 +4580,7 @@ function syncSoundSettings(){
  $('#bDealerTest').disabled=!P.set.sound||!P.set.dealerVoice;
  $('#oAmbience').disabled=!P.set.sound;
  $('#bSndTest').textContent=P.set.sound?'Test sound':'Enable & test sound';
- if(nativeTable)$('#ambienceNote').textContent='Stereo world sounds and quiet play at nearby tables. The Dynamic Island follows your hand even with sound off.';
+ if(nativeTable)$('#ambienceNote').textContent='Hear nearby chatter, chips, distant cheers and sounds unique to each world. The Dynamic Island follows your hand even with sound off.';
 }
 $('#oSound').onchange=e=>{
  P.set.sound=e.target.checked;syncSoundSettings();syncEffects();updateAmbience();save();
@@ -4492,7 +4600,7 @@ $('#oDealerName').onchange=e=>{
 };
 $('#bDealerTest').onclick=()=>{
  audioWake();quietDealer();
- dealerCall(alternateCall('winJoke','overJoke','tieJoke','oneJoke','d19','naturalJ','test'),true);
+ dealerCall(alternateCall('ice','hot','back','twins','doubled','narrow','tied','fire'),true);
 };
 $('#oAmbience').onchange=e=>{
  P.set.ambience=e.target.checked;trackHeld=false;
