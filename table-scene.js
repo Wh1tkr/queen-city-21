@@ -18,6 +18,16 @@
   let shoePile, shoeLip, discardPile, discardTop, equipmentMats, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
   let softwareGL = false, hidden = false, epoch = 0, lastBack='', backLoad=0, backTexture=null;
+  // Ambient occlusion (N8AO) adds soft contact shadows where objects meet.
+  // It loads after the first frame and is off on software rasterizers
+  // unless a check turns it on; null follows that automatic choice.
+  const postURL = new URL('./vendor/qc21-post.js', scriptURL).href;
+  // Grove and Lodge trees are grown by EZ-Tree (MIT) in vendor/qc21-trees.js,
+  // fetched once when one of those worlds opens. Its own bark and leaf images
+  // are not shipped; the game supplies CC0 bark and drawn leaf sprays.
+  const treesURL = new URL('./vendor/qc21-trees.js', scriptURL).href;
+  let treeModule = null, treeLoading = null, lodgeSheetPines = null;
+  let post = null, postModule = null, aoWanted = null, postLoading = null, gpuKnown = false;
   const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp',riverboat:'cards/back-riverboat.webp',peacock:'cards/back-peacock.webp',celestial:'cards/back-celestial.webp',botanical:'cards/back-botanical.webp',koi:'cards/back-koi.webp',glass:'cards/back-glass.webp'};
   const resources = new Set();
   const keep = value => (resources.add(value), value);
@@ -1788,7 +1798,7 @@
           motionFrame=0;
           if(!roomActive()){stopMotion();return}
           if(frame)return;
-          try{advanceRoom();renderer.render(scene,camera);frames++}
+          try{advanceRoom();draw();frames++}
           catch(error){console.warn(error);fail()}
         });
       },softwareGL?180:idle>ambientPace.slow?1000/10-8:1000/24-8);
@@ -2790,6 +2800,7 @@
         `);
       };
       const trees=keep(new THREE.InstancedMesh(keep(new THREE.PlaneGeometry()),mat,36));
+      if(!variant)lodgeSheetPines=trees;
       for(let i=0;i<trees.count;i++){
         const a=i*2.39996+variant*1.71,r=20+variant*4+random()*6,h=7.5+random()*9.5-variant*.65;
         d.position.set(Math.sin(a)*r,h*.5-5.7,Math.cos(a)*r);d.rotation.y=a;
@@ -2867,7 +2878,7 @@
     // silhouettes, individual windows and snowflakes are geometry at depth.
     const wall=mesh(new THREE.CylinderGeometry(winter?40:24,winter?40:24,30,96,1,!winter),
       keep(new THREE.MeshBasicMaterial({color:winter?'#243d54':'#0f1b35',side:THREE.BackSide})),scenery);
-    if(winter){wall.material.userData.keepRoomShell=true;snowyPines(random)}
+    if(winter){wall.material.userData.keepRoomShell=true;snowyPines(random);grownTrees(5)}
     else for(let j=0;j<130;j++){
       const a=random()*Math.PI*2,r=20+random()*3.25;
       const px=Math.sin(a)*r,pz=Math.cos(a)*r,h=1+random()*9;
@@ -3230,7 +3241,99 @@
       }
       scenery.add(roots);
     }
-    woodlandForms(random);
+    woodlandForms(random);grownTrees(2);
+  }
+  // A drawn spray of needles or leaves on a transparent sheet. Quads from
+  // EZ-Tree grow upward from the twig at the bottom centre of the sheet.
+  function leafSpray(kind,random){
+    const [sheet,x]=canvas(256,256);x.lineCap='round';
+    if(kind==='broad'){
+      x.strokeStyle='#4a4027';x.lineWidth=5;x.beginPath();x.moveTo(128,256);x.quadraticCurveTo(122,150,134,40);x.stroke();
+      for(let i=0;i<13;i++){
+        const t=.18+i*.062,side=i%2?1:-1,px=128+side*(18+random()*26)*(1-t*.4),py=256-t*230;
+        x.save();x.translate(px,py);x.rotate(side*(.5+random()*.5)-.15);
+        const g=x.createLinearGradient(0,-34,0,34),hue=[['#5f7a2e','#2f4a1d'],['#6f8a35','#36531f'],['#4d6a28','#26401a']][i%3];
+        g.addColorStop(0,hue[0]);g.addColorStop(1,hue[1]);x.fillStyle=g;
+        x.beginPath();x.ellipse(0,0,15+random()*6,30+random()*8,0,0,Math.PI*2);x.fill();
+        x.strokeStyle='#2a3a1680';x.lineWidth=1.5;x.beginPath();x.moveTo(0,30);x.lineTo(0,-28);x.stroke();x.restore();
+      }
+    }else{
+      const snow=kind==='snow';
+      x.strokeStyle='#3b2f22';x.lineWidth=4;x.beginPath();x.moveTo(128,256);x.lineTo(128,18);x.stroke();
+      for(let i=0;i<150;i++){
+        const t=random(),y=250-t*228,side=random()<.5?-1:1,len=(46-t*28)*(.7+random()*.5);
+        x.strokeStyle=['#1f3a2c','#2a4a35','#183026','#33553c'][i%4];x.lineWidth=2+random()*1.6;
+        x.beginPath();x.moveTo(128,y);x.lineTo(128+side*len,y-len*(.35+random()*.3));x.stroke();
+      }
+      if(snow)for(let i=0;i<22;i++){
+        const t=random(),y=244-t*220,len=(40-t*24)*(.5+random()*.6),side=random()<.5?-1:1;
+        x.strokeStyle=i%3?'#e6eef2':'#c7d4dc';x.lineWidth=3+random()*3;
+        x.beginPath();x.moveTo(128+side*len*.15,y-4);x.lineTo(128+side*len*.85,y-len*.42-4);x.stroke();
+      }
+    }
+    const t=texture(sheet);t.generateMipmaps=true;return t;
+  }
+  function grownTrees(index){
+    const room=scenery;
+    const grow=()=>{
+      if(room!==scenery||disposed||worldIndex!==index||!treeModule)return;
+      const before=new Set(resources),{Tree,TreePreset}=treeModule,random=rng(7311+index),d=new THREE.Object3D();
+      const lodge=index===5,mats=[];
+      const bark=material({color:lodge?'#4a3a2c':'#7d7462',roughness:.95});
+      scanSurface(bark,'bark_brown_02',[1,1],{color:lodge?'#6a5a4a':'#a39c8c',normal:1,roughness:.95,ext:'webp'});
+      const leafMap=leafSpray(lodge?'snow':'broad',random);
+      const leaves=material({map:leafMap,alphaTest:.42,side:THREE.DoubleSide,roughness:.86,
+        // Night outside the Lodge: a little self light keeps the needles
+        // near the old painted forest instead of turning black.
+        emissive:lodge?'#203236':'#000000',emissiveMap:lodge?leafMap:null,emissiveIntensity:lodge?.55:0});
+      leaves.customProgramCacheKey=()=>'grown-leaves-v1';
+      leaves.onBeforeCompile=shader=>{
+        shader.uniforms.roomTime=roomTime;
+        shader.vertexShader='uniform float roomTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          float leafGust=roomTime*1.1+instanceMatrix[3].x*.31+position.y*.07;
+          transformed.xz+=uv.y*vec2(sin(leafGust),cos(leafGust*.8))*.16;
+        `);
+      };
+      mats.push(bark,leaves);
+      const shape=(name,seed,edit)=>{
+        const json=structuredClone(TreePreset[name]);json.seed=seed;json.bark.textured=false;edit(json);
+        const tree=new Tree();tree.loadFromJson(json);
+        tree.branchesMesh.material.dispose();tree.leavesMesh.material.dispose();
+        return [keep(tree.branchesMesh.geometry),keep(tree.leavesMesh.geometry)];
+      };
+      const lighter=j=>{j.branch.sections={0:10,1:6,2:4,3:3};j.branch.segments={0:7,1:4,2:3,3:3};
+        j.leaves.count=Math.round(j.leaves.count*.5);j.leaves.size*=1.45;};
+      const plant=(geos,spots,tint)=>{
+        const [wood,leaf]=geos,trunks=keep(new THREE.InstancedMesh(wood,bark,spots.length)),crowns=keep(new THREE.InstancedMesh(leaf,leaves,spots.length));
+        spots.forEach(([px,pz,scale,narrow=1],i)=>{
+          d.position.set(px,(lodge?-5.6:worldGroundHeight(2,px,pz)-.12),pz);d.rotation.set(0,random()*Math.PI*2,0);d.scale.set(scale*narrow,scale,scale*narrow);d.updateMatrix();
+          trunks.setMatrixAt(i,d.matrix);crowns.setMatrixAt(i,d.matrix);
+          crowns.setColorAt(i,new THREE.Color(tint).multiplyScalar(.82+random()*.3));
+        });
+        trunks.castShadow=crowns.castShadow=!lodge;trunks.receiveShadow=crowns.receiveShadow=true;
+        scenery.add(trunks,crowns);
+      };
+      if(lodge){
+        // Grown pines replace the nearest ring of painted sheets in place.
+        const pine=j=>{j.branch.sections={0:10,1:4,2:3,3:3};j.branch.segments={0:6,1:3,2:3,3:3};j.branch.children[0]=64;j.leaves.count=22;j.leaves.size=2.7;};
+        const sheets=lodgeSheetPines,m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),groups=[[],[],[]];
+        for(let i=0;sheets&&i<sheets.count;i++){sheets.getMatrixAt(i,m);m.decompose(p,q,sc);groups[i%3].push([p.x,p.z,sc.y/50,.5]);}
+        groups.forEach((spots,v)=>spots.length&&plant(shape('Pine Medium',13977+v*101,pine),spots,'#ffffff'));
+        if(sheets)sheets.visible=false;
+      }else{
+        plant(shape('Ash Medium',4100,lighter),[[-18.2,-2.5,.2],[4.8,-18.6,.19],[16.8,6.5,.18]],'#ffffff');
+        plant(shape('Oak Medium',5200,lighter),[[18.4,-5.2,.22],[-12.9,-16.1,.2],[-17.4,8.2,.21]],'#f2f6e6');
+        const bushes=[];for(let i=0;i<9;i++){const a=-2.2+i*.55+random()*.2,r=14.5+random()*3.5;bushes.push([Math.sin(a)*r,-Math.cos(a)*r,.065+random()*.03]);}
+        plant(shape('Bush 2',6300,j=>{j.leaves.size*=1.3;}),bushes,'#e8f0dc');
+      }
+      for(const mat of mats)mat.clippingPlanes=[roomCut];
+      worldResources.push(...[...resources].filter(r=>!before.has(r)));
+      shadowDirty=true;requestPaint();
+    };
+    if(treeModule)return void queueMicrotask(grow);
+    treeLoading??=import(treesURL).then(m=>treeModule=m);
+    treeLoading.then(grow,error=>{treeLoading=null;console.warn('QC21 trees',error)});
   }
   function woodlandForms(random){
     const [sheet,x]=canvas(256,512);x.fillStyle='#75644e';x.fillRect(0,0,256,512);
@@ -3513,7 +3616,7 @@
   }
   function paint() {
     frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
-    try { if(stepFocus(performance.now()))requestPaint();presentWorld();advanceRoom();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} renderer.render(scene,camera); frames++;
+    try { if(stepFocus(performance.now()))requestPaint();presentWorld();advanceRoom();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} draw(); frames++;
       if(!rendered){rendered=true;host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.2.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
@@ -3616,7 +3719,10 @@
     if(changed&&rendered){rendered=false;host.dataset.scene='resizing';}
     // Update size and density together to avoid allocating an intermediate
     // framebuffer when rotating a phone or switching into Maker.
-    if(changed||renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(w,h,dpr);
+    if(changed||renderer.getPixelRatio()!==dpr){
+      renderer.setDrawingBufferSize(w,h,dpr);
+      if(post){post.composer.setPixelRatio(dpr);post.composer.setSize(w,h);}
+    }
     width=w;height=h;camera.aspect=w/h;
 
     camera.clearViewOffset();
@@ -3695,6 +3801,56 @@
     });}
     requestPaint();
   }
+  function aoEnabled(){return aoWanted??(gpuKnown&&!softwareGL)}
+  function disposePost(){
+    if(!post)return;
+    for(const pass of post.composer.passes)pass.dispose?.();
+    post.composer.dispose();post=null;
+  }
+  function buildPost(){
+    disposePost();
+    if(!postModule||!renderer||!scene||!camera||disposed)return;
+    const {EffectComposer,N8AOPass,OutputPass,SMAAPass}=postModule;
+    const compact=matchMedia('(pointer:coarse)').matches||Math.min(width,height)<550;
+    const composer=new EffectComposer(renderer),dpr=renderer.getPixelRatio();
+    composer.setPixelRatio(dpr);
+    const ao=new N8AOPass(scene,camera,Math.max(1,width*dpr),Math.max(1,height*dpr));
+    // Tone mapping and sRGB happen once, in OutputPass. Phones use the
+    // author's mobile setting: few samples at half resolution.
+    ao.configuration.gammaCorrection=false;
+    ao.setQualityMode(compact?'Performance':'Medium');
+    ao.configuration.halfRes=compact;
+    ao.configuration.aoRadius=.9;ao.configuration.distanceFalloff=1;ao.configuration.intensity=2.2;
+    // Materials tone map themselves, as on screen, so toneMapped:false
+    // fire, lamps and lava keep their look; OutputPass then only converts
+    // to sRGB. Three applies per-material tone mapping to XR targets only.
+    const output=new OutputPass(),toScreen=output.render.bind(output);
+    output.render=(r,...rest)=>{const tone=r.toneMapping;r.toneMapping=THREE.NoToneMapping;try{toScreen(r,...rest)}finally{r.toneMapping=tone}};
+    composer.addPass(ao);composer.addPass(output);
+    // Hardware MSAA does not apply inside the composer; SMAA restores
+    // smooth edges on the final image.
+    composer.addPass(new SMAAPass(Math.max(1,width*dpr),Math.max(1,height*dpr)));
+    composer.setSize(Math.max(1,width),Math.max(1,height));
+    post={composer,ao};
+  }
+  function loadPost(){
+    if(!aoEnabled()||post||!renderer)return;
+    const generation=epoch;
+    postLoading=postLoading||import(postURL).then(m=>postModule=m);
+    postLoading.then(()=>{
+      if(disposed||generation!==epoch||!renderer||post||!aoEnabled())return;
+      try{buildPost();requestPaint();}catch(error){console.warn(error);disposePost();aoWanted=false;}
+    },error=>{console.warn(error);postLoading=null;});
+  }
+  function draw(){
+    if(post&&aoEnabled()){
+      const beauty=post.ao.beautyRenderTarget;
+      if(beauty){beauty.isXRRenderTarget=true;beauty.texture.colorSpace=THREE.LinearSRGBColorSpace;}
+      try{post.composer.render();return}
+      catch(error){console.warn(error);disposePost();aoWanted=false;}
+    }
+    renderer.render(scene,camera);
+  }
   function fail() {
     clearModels();clearHud();if(host)host.dataset.scene='fallback';document.documentElement.classList.remove('scene3d');
     if(frame)cancelAnimationFrame(frame);frame=0;mounted=false;rendered=false;
@@ -3734,25 +3890,29 @@
         THREE=await import(libraryURL);if(disposed||generation!==epoch)return false;
         renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
         const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
-        softwareGL=!!info&&/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+        const gpu=info?String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)||''):'';
+        softwareGL=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gpu);
+        // Ambient occlusion starts by itself only on a GPU that names itself;
+        // a hidden or generic renderer name (WebKit on Linux CI) keeps it off.
+        gpuKnown=!!gpu&&!/^(webkit webgl|unknown|)$/i.test(gpu.trim());
         renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
         renderer.domElement.addEventListener('webglcontextlost',e=>{
           e.preventDefault();if(disposed||generation!==epoch)return;
-          fail();releaseLostGraphics();
+          disposePost();fail();releaseLostGraphics();
         });
         renderer.domElement.addEventListener('webglcontextrestored',()=>{
           if(disposed||generation!==epoch)return;
           try{
             scene.environment=environment=environmentMap();
-            mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint();
+            mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint();loadPost();
           }catch(error){console.warn(error);fail()}
         });
         host.appendChild(renderer.domElement);makeScene();makeWorld();setupModels();listen(true);mounted=true;width=height=0;resize();update(state);
         if(frame)cancelAnimationFrame(frame);paint();
         if(!mounted)return false;
-        resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
+        resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);loadPost();
         visibleObserver=new IntersectionObserver(entries=>{hidden=!entries[0]?.isIntersecting;motionChange()});visibleObserver.observe(host);
         motionPreference.addEventListener('change',motionChange);
         for(const type of ambientInputs)window.addEventListener(type,ambientWake,{passive:true,capture:true});
@@ -3768,7 +3928,7 @@
     for(const type of ambientInputs)window.removeEventListener(type,ambientWake,{capture:true});
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
-    resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
+    disposePost();resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},
     get ready(){return mounted&&rendered&&!disposed},get version(){return '2.2.0'},
@@ -3776,6 +3936,9 @@
     // betting framing; check_hand_focus.py covers the close framing.
     get handFocus(){return handFocusOn},
     set handFocus(value){handFocusOn=!!value;focusStart=0;requestPaint()},
+    // Ambient occlusion: true or false forces it, null returns to automatic.
+    get ao(){return{enabled:aoEnabled(),active:!!post,quality:post?{samples:post.ao.configuration.aoSamples,halfRes:post.ao.configuration.halfRes}:null}},
+    set ao(value){aoWanted=value===null||value===undefined?null:!!value;if(aoEnabled())loadPost();requestPaint()},
     get ambient(){return{...ambientPace,idle:Math.round(performance.now()-lastActivity),running:!!(motionTimer||motionFrame)}},
     set ambient(value){for(const key of ['slow','pause'])if(Number.isFinite(value?.[key]))ambientPace[key]=Math.max(0,value[key]);ambientWake()},
     get stats(){return renderer?{models:models.size,frames,softwareGL,pixels:renderer.domElement.width*renderer.domElement.height,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,handFocus:focus,handFocusFit:focusFit}:null},

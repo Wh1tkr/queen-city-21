@@ -125,7 +125,7 @@ class OfflineAndLoadingTests(unittest.TestCase):
         # Session ownership is required at boot; both table stylesheets and
         # the on-demand 3D scene must be available after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js',
+            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js',
              ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
                  .map(el => el.getAttribute('src') || el.getAttribute('href'))
                  .filter(path => /(?:(?:chip-art|session-guard|journey|daily|club|journey-ui|casino-room)\\.js|table-scene\\.(?:js|css)|(?:table-2d|journey-ui)\\.css)(\\?|$)/.test(path)),
