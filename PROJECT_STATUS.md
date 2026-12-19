@@ -1,4 +1,11 @@
-**Status snapshot:** 2026-12-19T02:40Z
+**Status snapshot:** 2026-12-19T04:30Z
+
+## HD-002 — Casino window view and scanned outdoor ground, claimed by Claude 2026-12-19T04:30Z
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main c4a1b76. Justin said Yes (03:39Z) to the two look-and-feel items found after HD-001: the soft Casino window city view and the plain procedural ground and trunks in the outdoor worlds. Files: table-scene.js, img/materials/ (nine CC0 Poly Haven maps as WebP plus outdoor-sources.json and README), img/worlds/casino-exterior-v3.webp (in progress), sw.js (cache v18-hd2), scripts/stamp_build.py, tests/test_offline.py, status/log.
+
+Done so far: Grove ground uses Brown Mud Leaves 01, Volcanic ground uses Rock Ground, Grove trunks, forks and roots use Bark Brown 02 (all Rob Tuytel, CC0), with a broad grey mottle at terrain scale to hide the 4 m repeat. Lodge already used scanned wood floor and stone, so it is unchanged. Maps load only in their world and keep the old procedural surface until decoded. Node 87/87, test_offline 4/4 (Chromium). Build 051544bdc8c1 before the window image. Next: finish the 4x window upscale, cinematic tests, PR, CI, merge, publish.
+
 
 ## HD-001 — sharper 3D worlds, published by Claude 2026-12-19T02:40Z
 

@@ -135,7 +135,8 @@ class OfflineAndLoadingTests(unittest.TestCase):
              ...['stone_wall_diff_1k.jpg', 'stone_wall_nor_gl_1k.jpg', 'stone_wall_rough_1k.jpg',
                  'wooden_floor_01_diff_1k.jpg', 'wooden_floor_01_nor_gl_1k.jpg', 'wooden_floor_01_rough_1k.jpg',
                  'dark_wood_diff_1k.jpg', 'dark_wood_nor_gl_1k.jpg', 'dark_wood_rough_1k.jpg',
-                 'marble_01_diff_1k.jpg', 'marble_01_nor_gl_1k.jpg', 'marble_01_rough_1k.jpg']
+                 'marble_01_diff_1k.jpg', 'marble_01_nor_gl_1k.jpg', 'marble_01_rough_1k.jpg',
+                 'brown_mud_leaves_01_diff_1k.webp', 'brown_mud_leaves_01_nor_gl_1k.webp', 'brown_mud_leaves_01_rough_1k.webp', 'rock_ground_diff_1k.webp', 'rock_ground_nor_gl_1k.webp', 'rock_ground_rough_1k.webp', 'bark_brown_02_diff_1k.webp', 'bark_brown_02_nor_gl_1k.webp', 'bark_brown_02_rough_1k.webp']
                  .map(file => 'img/materials/' + file)].map(async path => {
                 const response = await fetch(path);
                 return {path, ok: response.ok, bytes: (await response.arrayBuffer()).byteLength};

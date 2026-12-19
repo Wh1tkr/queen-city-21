@@ -19,7 +19,10 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/flo
           "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",
           "img/materials/stone_wall_diff_1k.jpg", "img/materials/stone_wall_nor_gl_1k.jpg", "img/materials/stone_wall_rough_1k.jpg",
           "img/materials/dark_wood_diff_1k.jpg", "img/materials/dark_wood_nor_gl_1k.jpg", "img/materials/dark_wood_rough_1k.jpg",
-          "img/materials/marble_01_diff_1k.jpg", "img/materials/marble_01_nor_gl_1k.jpg", "img/materials/marble_01_rough_1k.jpg")
+          "img/materials/marble_01_diff_1k.jpg", "img/materials/marble_01_nor_gl_1k.jpg", "img/materials/marble_01_rough_1k.jpg",
+          "img/materials/brown_mud_leaves_01_diff_1k.webp", "img/materials/brown_mud_leaves_01_nor_gl_1k.webp", "img/materials/brown_mud_leaves_01_rough_1k.webp",
+          "img/materials/rock_ground_diff_1k.webp", "img/materials/rock_ground_nor_gl_1k.webp", "img/materials/rock_ground_rough_1k.webp",
+          "img/materials/bark_brown_02_diff_1k.webp", "img/materials/bark_brown_02_nor_gl_1k.webp", "img/materials/bark_brown_02_rough_1k.webp")
 fingerprint = hashlib.sha256()
 for name in assets:
     fingerprint.update(name.encode() + b"\0" + (root / name).read_bytes())
