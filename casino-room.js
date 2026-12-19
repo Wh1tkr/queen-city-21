@@ -13,6 +13,12 @@
     parent.add(group);
     const geometries = new Map(), batches = new Map(), lightAnchors = [], contacts = [];
     const transform = new THREE.Object3D();
+    // The modelled bottle cabinet stays as the fallback until the
+    // photographic back bar has decoded; the renderer swaps them.
+    const legacyBar = new THREE.Group();
+    legacyBar.name = 'casino-modelled-back-bar';
+    group.add(legacyBar);
+    let target = 'room';
     let seed = 41027;
     const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
     const mat = (name, values, physical = false) => materials[name] ||
@@ -31,6 +37,8 @@
       mirror: keep(new THREE.MeshStandardMaterial({color:'#aab4ac', roughness:.22, metalness:.93})),
       shade: keep(new THREE.MeshStandardMaterial({color:'#eee0c7', roughness:.73,
         emissive:'#ffe0b0', emissiveIntensity:.26})),
+      opal: keep(new THREE.MeshPhysicalMaterial({color:'#f3dcbc', roughness:.32, clearcoat:.6,
+        clearcoatRoughness:.2, emissive:'#ffc98a', emissiveIntensity:.55})),
       seam: keep(new THREE.MeshStandardMaterial({color:'#a79573', roughness:.84})),
       label: keep(new THREE.MeshStandardMaterial({color:'#d5c9a9', roughness:.9})),
       bottleGreen: keep(new THREE.MeshPhysicalMaterial({color:'#244a36', roughness:.2,
@@ -90,8 +98,8 @@
     const fineColumn = geometry('fine-column', () => new THREE.CylinderGeometry(1,1,1,12));
     function add(geo, style, position, rotation = [0,0,0], scale = [1,1,1], shadow = false) {
       const material = typeof style === 'string' ? finish[style] : style;
-      const key = `${geo.uuid}/${material.uuid}/${shadow}`;
-      if (!batches.has(key)) batches.set(key, {geo, material, items:[], shadow});
+      const key = `${geo.uuid}/${material.uuid}/${shadow}/${target}`;
+      if (!batches.has(key)) batches.set(key, {geo, material, items:[], shadow, target});
       transform.position.set(...position);transform.rotation.set(...rotation);
       transform.scale.set(...scale);transform.updateMatrix();
       batches.get(key).items.push(transform.matrix.clone());
@@ -145,6 +153,7 @@
     }
     finish.wallGlow=stampMaterial('#ffd5a3',.16,true);
     finish.crevice=stampMaterial('#080604',.38);
+    finish.shelfSpill=stampMaterial('#ffb466',.22,true);
 
     // Quiet exterior depth seen only through the glazed bays. The skyline is
     // layered outside the actual room; it never follows the play camera.
@@ -265,6 +274,7 @@
     // The back bar is full-height joinery. Tapered bottles, recessed shelves
     // and reflected recesses share an architectural rhythm with the room.
     box(16.6,12.9,.55,'walnut',0,.88,-20.35,0,false,.09);
+    target='legacy';
     box(16.12,12.35,.18,'recess',0,1.0,-19.99);
     for(const x of [-8.22,8.22])box(.43,13.27,.96,'walnutVertical',x,.99,-20.0);
     const shelfLevels=[.54,2.58,4.62];
@@ -305,15 +315,41 @@
       [17.03,.26,1.34,7.57,-20.04,'walnut'],[16.82,.062,1.38,7.75,-20.04,'brass'],
       [17.26,.27,1.52,7.93,-20.04,'walnut'],[16.93,.26,1.14,8.21,-20.11,'stone']])
       box(w,h,d,style,0,y,z,0,false,.03);
+    target='room';
     // A shallow bar ceiling gives the pendants an architectural attachment.
     // Its framed frieze closes the space above the cabinet without a blank wall.
     box(17.9,.39,6.8,'plaster',0,13.40,-18.2);
     box(17.46,.16,6.37,'walnut',0,13.13,-18.2);
+    target='legacy';
     for(let bay=-2;bay<=2;bay++) {
       box(2.91,2.73,.11,'walnut',bay*3.17,10.04,-20.54);
       box(2.68,2.49,.045,'plaster',bay*3.17,10.04,-20.45);
       for(const dx of [-1.31,1.31])box(.021,2.40,.016,'brass',bay*3.17+dx,10.04,-20.42,0,false,.002);
     }
+    // Photographic back bar: one high-resolution elevation of real glass,
+    // liquor and backlit onyx, framed by modelled walnut posts. It replaces
+    // the cabinet above once decoded; until then the cabinet stays.
+    target='photo';
+    const photoBar=new THREE.Group();
+    photoBar.name='casino-photo-back-bar';photoBar.visible=false;group.add(photoBar);
+    const photoW=16.12,photoH=photoW*.75,photoBottom=.9;
+    let photoPlane=null;
+    if(materials.backBar) {
+      photoPlane=new THREE.Mesh(geometry('photo-bar',()=>new THREE.PlaneGeometry(photoW,photoH)),materials.backBar);
+      photoPlane.position.set(0,photoBottom+photoH*.5,-19.3);
+      photoPlane.name='casino-photo-back-bar-image';photoPlane.raycast=()=>{};
+      photoBar.add(photoPlane);
+    }
+    for(const x of [-8.27,8.27]) {
+      box(.46,18.7,1.0,'walnutVertical',x,3.85,-19.25,0,true,.05);
+      box(.05,18.4,.03,'brass',x+(x<0?.2:-.2),3.85,-18.74,0,false,.004);
+    }
+    box(16.7,.34,1.1,'walnut',0,13.0,-19.2,0,false,.04);
+    box(16.4,.05,.06,'brass',0,12.8,-18.66,0,false,.006);
+    box(16.4,.08,.42,'walnut',0,photoBottom-.02,-19.1,0,false,.01);
+    // The lit shelves throw a warm band onto the back of the counter top.
+    add(stampGeometry,'shelfSpill',[0,1.15,-16.9],[-Math.PI/2,0,0],[15.2,1.5,1]);
+    target='room';
 
     // A stone counter with rounded arrises and a dark shadow gap, over a
     // continuous fluted front. The bar's proportions follow the table scale.
@@ -335,18 +371,15 @@
       rod(.16,.045,'brass',x,floorY+.84,-15.49,[Math.PI/2,0,0]);
     }
 
-    // Pendants are opaque opal glass enclosed in a fine brass cage. Their
-    // restrained visible emission is independent from the renderer's lights.
+    // Pendants are hand-blown opal globes on a fine stem and brass gallery,
+    // small enough that the bottles behind stay readable.
+    const globe=geometry('pendant-globe',()=>new THREE.SphereGeometry(1,40,24));
+    const gallery=profile('pendant-gallery',[[0,0],[.11,0],[.13,-.05],[.30,-.17],[.34,-.27],[.36,-.3],[0,-.3]],32);
     for(const x of [-5.05,0,5.05]) {
-      rod(.027,6.58,'dark',x,9.78,-15.75);
-      rod(.27,.11,'brass',x,13.08,-15.75);
-      rod(.74,1.49,'shade',x,5.69,-15.75);
-      for(const y of [4.93,6.45])ring(.77,.036,'brass',x,y,-15.75);
-      for(let rib=0;rib<12;rib++) {
-        const a=rib*Math.PI/6;
-        rod(.015,1.53,'brass',x+Math.sin(a)*.771,5.69,-15.75+Math.cos(a)*.771);
-      }
-      rod(.61,.08,'stone',x,4.89,-15.75);
+      rod(.018,6.95,'dark',x,9.6,-15.75);
+      rod(.24,.09,'brass',x,13.08,-15.75);
+      add(gallery,'brass',[x,6.13,-15.75]);
+      add(globe,'opal',[x,5.45,-15.75],[0,0,0],[.6,.56,.6]);
       lightAnchors.push({kind:'pendant',position:[x,4.65,-15.75],color:'#ffddba',intensity:24,distance:15});
     }
 
@@ -441,11 +474,11 @@
     }
 
     let instanceCount=0;
-    for(const {geo, material, items, shadow} of batches.values()) {
+    for(const {geo, material, items, shadow, target:owner} of batches.values()) {
       const object=keep(new THREE.InstancedMesh(geo,material,items.length));
       items.forEach((matrix,i)=>object.setMatrixAt(i,matrix));
       object.castShadow=shadow;object.receiveShadow=true;
-      object.name='casino-furnishing';group.add(object);instanceCount+=items.length;
+      object.name='casino-furnishing';(owner==='legacy'?legacyBar:owner==='photo'?photoBar:group).add(object);instanceCount+=items.length;
     }
 
     // One shared feathered texture grounds the furniture beyond the table's
@@ -469,6 +502,8 @@
     contactMesh.name='casino-contact-shading';contactMesh.userData.keepFloor=true;
     contactMesh.renderOrder=1;contactMesh.raycast=()=>{};group.add(contactMesh);
     return {group,lightAnchors,reflectionPosition:[0,2,-1],
+      backBar:{photo:photoBar,plane:photoPlane,modelled:legacyBar,
+        show(){if(!photoPlane)return;photoBar.visible=true;legacyBar.visible=false}},
       bounds:{min:[-21.5,floorY,-21.5],max:[21.5,13.8,21.5]},
       resourceInfo:{batches:batches.size+1,instances:instanceCount+contacts.length,geometries:geometries.size}};
   }
