@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-19T01:35Z
+**Status snapshot:** 2026-12-19T02:40Z
 
-## HD-001 — sharper 3D worlds, claimed by Claude 2026-12-19T00:40Z
+## HD-001 — sharper 3D worlds, published by Claude 2026-12-19T02:40Z
+
+Justin chose Publish now (decision card 02:34Z). PR #78 merged as 35c834b9837b276d7b467a524ef647be35ca6e22. gh-pages a4e2109bd816ea03966d105d7bb3e365159ce62b overlays index.html, table-scene.js, sw.js, img/worlds/{grove,abyss,volcanic}-front.webp and the status/log from main; the three runtime blobs match main. Pages run 50432468800 succeeded. Live build 751eb1790741. Public bytes not fetched (proxy blocks github.io). PR CI: 44 of 46 passed; Save reliability test_webgl_chat fails with the same numbers on main c71964f; WebKit shared test_no_coach_hints_at_a_shared_table failed twice (turn race, also failed in run 50409470057 before this PR; passed on head c84db1d). Claim released. Next: Justin checks Grove/Abyss/Volcanic on his iPhone and iPad; casino window upscale and CC0 ground/bark/rock materials are the next graphics steps.
+
+### HD-001 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main c71964f, build eaca4242a517. Justin asked what is next to make all graphics top quality and HD, then said keep working. Files: table-scene.js, img/worlds/{grove,abyss,volcanic}-front.webp, sw.js (cache v17-hd), scripts/stamp_build.py, status/log.
 
