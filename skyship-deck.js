@@ -431,58 +431,168 @@
     });
 
     // ---- Birds ----------------------------------------------------------
-    // A small flock crosses ahead of the bow every so often, wings beating
-    // in the vertex shader so each bird costs one instance.
+    // Gulls, not paper darts: a body, a tail and two-jointed wings with
+    // black tips. The vertex shader bends each wing at the shoulder and the
+    // wrist with the wrist lagging, and every bird keeps its own rhythm of
+    // a few beats then a glide. The flock is loose: each gull drifts, bobs
+    // and banks into the curve of the path on its own.
     {
-      const n = phone ? 7 : 11;
+      const pos = [], col = [], joint = [];
+      const light = [.80, .78, .75], grey = [.63, .64, .66], tip = [.13, .12, .12], belly = [.88, .86, .82];
+      const tri = (pts, c) => pts.forEach(([x, y, z, j]) => { pos.push(x, y, z); col.push(...c); joint.push(j); });
+      // Body: a small spindle, eight sides.
+      const ring = [[.46, 0], [.34, .045], [.16, .075], [-.08, .07], [-.3, .035], [-.4, .012]];
+      for (let r = 0; r < ring.length - 1; r++) for (let k = 0; k < 8; k++) {
+        const a0 = k / 8 * 6.2832, a1 = (k + 1) / 8 * 6.2832, [z0, r0] = ring[r], [z1, r1] = ring[r + 1];
+        const P = (zz, rr, a) => [Math.cos(a) * rr, Math.sin(a) * rr * .85, zz, 0];
+        const c = Math.sin(a0) > 0 ? light : belly;
+        tri([P(z0, r0, a0), P(z1, r1, a0), P(z1, r1, a1)], c); tri([P(z0, r0, a0), P(z1, r1, a1), P(z0, r0, a1)], c);
+      }
+      tri([[0, .01, -.28, 0], [-.11, .01, -.52, 0], [.11, .01, -.52, 0]], light);
+      // Wings: inner panel to the wrist (joint 1), outer hand to the tip (joint 2).
+      for (const sx of [1, -1]) {
+        const W = (x, z, j) => [sx * x, 0, z, j];
+        tri([W(.05, .13, 0), W(.05, -.13, 0), W(.44, .17, 1)], light);
+        tri([W(.05, -.13, 0), W(.44, -.07, 1), W(.44, .17, 1)], light);
+        tri([W(.44, .17, 1), W(.44, -.07, 1), W(.7, .04, 2)], grey);
+        tri([W(.44, -.07, 1), W(.68, -.14, 2), W(.7, .04, 2)], grey);
+        tri([W(.7, .04, 2), W(.68, -.14, 2), W(.98, -.22, 2)], tip);
+      }
       const bird = new THREE.BufferGeometry();
-      const v = [0, 0, .5, 0, 0, -.6, -1.6, .1, .1, 0, 0, .5, 0, 0, -.6, 1.6, .1, .1];
-      const wing = [0, 0, 1, 0, 0, 1];
-      bird.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-      bird.setAttribute('wing', new THREE.Float32BufferAttribute(wing, 1));
+      bird.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      bird.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      bird.setAttribute('joint', new THREE.Float32BufferAttribute(joint, 1));
       bird.computeVertexNormals();
-      const mat = keep(new THREE.MeshBasicMaterial({color:'#3b2f2b', side:THREE.DoubleSide, fog:false}));
+      const mat = keep(new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide}));
       mat.onBeforeCompile = shader => {
         shader.uniforms.roomTime = roomTime;
-        shader.vertexShader = 'uniform float roomTime;\nattribute float wing;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+        shader.vertexShader = 'uniform float roomTime;\nattribute float joint;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
           #include <begin_vertex>
-          float beat = roomTime * 9. + float(gl_InstanceID) * 1.7;
-          transformed.y += wing * 1.1 * sin(beat);
-          transformed.x *= 1. - wing * .25 * (.5 + .5 * cos(beat));
+          float id = float(gl_InstanceID);
+          float seed = fract(sin(id * 12.9898) * 43758.5453);
+          // A few beats, then a glide; each gull on its own clock.
+          float cyc = 3.4 + 1.6 * seed, ph = mod(roomTime + seed * 9.7, cyc);
+          float flap = smoothstep(0., .25, ph) * (1. - smoothstep(1.35, 1.75, ph));
+          float beat = roomTime * (16.5 + 2.5 * seed) + id * 2.1;
+          float amp = .58 * flap;
+          float side = sign(position.x), ax = abs(position.x);
+          float a1 = .1 + amp * sin(beat) + (1. - flap) * .03 * sin(roomTime * 1.7 + id);
+          float a2 = a1 + amp * .7 * sin(beat - .9) - .16 * (1. - flap);
+          if (joint > .5) {
+            float e = .44;
+            vec2 elbow = vec2(e * cos(a1), e * sin(a1));
+            vec2 hand = joint > 1.5 ? elbow + (ax - e) * vec2(cos(a2), sin(a2)) : vec2(ax * cos(a1), ax * sin(a1));
+            transformed.x = side * hand.x; transformed.y += hand.y;
+            transformed.z += joint > 1.5 ? -.05 * flap * cos(beat) : 0.;
+          }
+          // The body lifts a touch on each downstroke.
+          transformed.y -= .05 * amp * sin(beat);
         `);
       };
-      mat.customProgramCacheKey = () => 'skyship-bird-v1';
+      mat.customProgramCacheKey = () => 'skyship-gull-v2';
+      const n = phone ? 7 : 11;
       const flock = add(new THREE.InstancedMesh(geo(bird), mat, n));
       flock.frustumCulled = false; flock.name = 'skyship-birds';
-      const offsets = Array.from({length:n}, (_, i) => [(i % 2 ? 1 : -1) * Math.ceil(i / 2) * 2.4, (random() - .5) * 2, Math.ceil(i / 2) * 2.2]);
-      const m = new THREE.Object3D();
+      const birds = Array.from({length:n}, (_, i) => ({
+        lead: i === 0 ? 0 : 1.2 + 1.5 * Math.ceil(i / 2) + random() * 1.4,
+        lat: i === 0 ? 0 : (i % 2 ? 1 : -1) * (1.2 + 1.4 * Math.ceil(i / 2)) * (.7 + .6 * random()),
+        up: (random() - .5) * 2.4, f1: .3 + .4 * random(), f2: .5 + .5 * random(), ph: random() * 6.28, size: 1.15 + .3 * random()}));
+      const m = new THREE.Object3D(), here = new THREE.Vector3(), next = new THREE.Vector3();
+      // A gentle arc across the bow, a different line each pass.
+      const path = (u, pass, out) => {
+        const dir = pass % 2 ? 1 : -1, bend = 6 + 4 * Math.sin(pass * 1.9);
+        return out.set(dir * (-95 + 190 * u), floorY + 12 + 2.5 * Math.sin(pass * 2.7) + 1.5 * Math.sin(u * 3.1),
+          -58 + 5 * Math.sin(pass * 2.3) + bend * Math.sin(u * Math.PI));
+      };
       motions.push(t => {
-        const cycle = 46, k = t % cycle, pass = Math.floor(t / cycle);
-        const run = k / 16;
-        flock.visible = run < 1;
+        const cycle = 52, k = t % cycle, pass = Math.floor(t / cycle), span = 24;
+        flock.visible = k < span + 4;
         if (!flock.visible) return;
-        const dir = pass % 2 ? 1 : -1, x = dir * (-90 + 180 * run), z = -70 + 10 * Math.sin(pass * 2.3);
-        const y = floorY + 12 + 6 * Math.sin(run * 3.1 + pass);
-        offsets.forEach(([ox, oy, oz], i) => {
-          m.position.set(x - dir * oz, y + oy + .4 * Math.sin(t * 1.3 + i), z + ox);
-          m.rotation.set(0, dir > 0 ? -Math.PI / 2 : Math.PI / 2, 0);
-          m.scale.setScalar(1.4); m.updateMatrix(); flock.setMatrixAt(i, m.matrix);
-        });
+        for (let i = 0; i < n; i++) {
+          const b = birds[i], u = (k - b.lead * .55) / span;
+          if (u < -.02 || u > 1.02) { m.scale.setScalar(0); m.updateMatrix(); flock.setMatrixAt(i, m.matrix); continue; }
+          path(u, pass, here); path(u + .004, pass, next);
+          const fwd = next.sub(here).normalize(), yaw = Math.atan2(fwd.x, fwd.z);
+          const sideX = Math.cos(yaw), sideZ = -Math.sin(yaw);
+          const drift = Math.sin(t * b.f1 + b.ph) * .8, bob = Math.sin(t * b.f2 + b.ph * 2) * .5;
+          m.position.set(here.x + sideX * (b.lat + drift), here.y + b.up + bob, here.z + sideZ * (b.lat + drift));
+          // Bank into the curve and into each drift.
+          const turn = Math.cos(u * Math.PI) * (pass % 2 ? -1 : 1);
+          m.rotation.set(.05 * Math.sin(t * .9 + b.ph), yaw, .22 * turn + .18 * Math.cos(t * b.f1 + b.ph), 'YXZ');
+          m.scale.setScalar(b.size); m.updateMatrix(); flock.setMatrixAt(i, m.matrix);
+        }
         flock.instanceMatrix.needsUpdate = true;
       });
     }
 
     // ---- A distant airship ---------------------------------------------
+    // A sister ship on the same cigar lines as ours: gored canvas with
+    // hoops, cruciform tail fins, a long gondola with lit windows, two
+    // engine pods with turning propellers and running lights. The scene
+    // haze softens it with distance.
     {
-      const far = new THREE.Group(); add(far);
-      const hullMat = std({color:'#c9b28e', roughness:.8});
-      const env = mesh(new THREE.SphereGeometry(1, 24, 12), hullMat, far); env.scale.set(2.2, 2.2, 7);
-      const gondola = mesh(new THREE.BoxGeometry(1, .7, 3), std({color:'#4a3020', roughness:.7}), far); gondola.position.y = -2.6;
-      far.scale.setScalar(1.6);
+      const far = new THREE.Group(); far.name = 'skyship-distant'; far.scale.setScalar(.8); add(far);
+      const L = 9, R = 1.55;
+      const g = new THREE.SphereGeometry(1, 32, 20); g.rotateX(Math.PI / 2);
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r0 = Math.hypot(x, y), k = r0 > 1e-6 ? envR(z) / r0 : 0;
+        p.setXYZ(i, x * k * R, y * k * R, z * L);
+      }
+      g.computeVertexNormals();
+      const skin = std({color:'#eadbc2', roughness:.82});
+      skin.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `
+          #include <color_fragment>
+          {
+            float seam = smoothstep(.44, .5, abs(fract(vUvFar.x * 20.) - .5));
+            float hoop = smoothstep(.45, .5, abs(fract(vUvFar.y * 9.) - .5));
+            diffuseColor.rgb *= 1. - .14 * seam - .12 * hoop;
+            // Canvas sags darker toward the keel and warms along the sunlit crown.
+            diffuseColor.rgb *= mix(.58, 1., smoothstep(-.95, .45, vFarH));
+            diffuseColor.rgb += vec3(.09, .05, .0) * smoothstep(.55, .95, vFarH);
+          }
+        `).replace('#include <common>', '#include <common>\nvarying vec2 vUvFar;\nvarying float vFarH;');
+        shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvUvFar = uv;\nvFarH = position.y / ' + R.toFixed(2) + ';')
+          .replace('#include <common>', '#include <common>\nvarying vec2 vUvFar;\nvarying float vFarH;');
+      };
+      skin.customProgramCacheKey = () => 'skyship-distant-skin-v2';
+      mesh(g, skin, far);
+      // Tail fins: four tapered planes set in a cross at the fine end.
+      const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(2.6, 0); fin.lineTo(2.3, 1.15); fin.lineTo(.9, 1.05); fin.lineTo(0, 0);
+      const finGeo = new THREE.ExtrudeGeometry(fin, {depth:.06, bevelEnabled:false}); finGeo.translate(0, 0, -.03); finGeo.rotateY(-Math.PI / 2);
+      const finMat = std({color:'#c9b08a', roughness:.8});
+      for (let k = 0; k < 4; k++) {
+        const f = mesh(finGeo, finMat, far), a = k * Math.PI / 2;
+        f.position.set(Math.sin(a) * R * envR(.72) * .92, Math.cos(a) * R * envR(.72) * .92, L * .62);
+        f.rotation.z = -a;
+      }
+      // Gondola, struts, windows.
+      const wood = std({color:'#4b3322', roughness:.7}), brass = std({color:'#b08a4a', metalness:.7, roughness:.35});
+      const gon = mesh(new THREE.CapsuleGeometry(.36, 3.4, 4, 10), wood, far); gon.rotation.x = Math.PI / 2; gon.position.set(0, -R - .75, -.8);
+      const glass = keep(new THREE.MeshBasicMaterial({color:'#ffcf7a', fog:true}));
+      for (let i = 0; i < 7; i++) for (const sx of [1, -1]) {
+        const w = mesh(new THREE.PlaneGeometry(.22, .14), glass, far); w.position.set(sx * .365, -R - .7, -2.3 + i * .48); w.rotation.y = sx * Math.PI / 2;
+      }
+      for (const z of [-2.2, .6]) for (const sx of [1, -1]) {
+        const st = mesh(new THREE.CylinderGeometry(.03, .03, .8, 5), brass, far); st.position.set(sx * .22, -R - .3, z); st.rotation.z = sx * .3;
+      }
+      // Engine pods on outriggers, propellers turning.
+      const props = [];
+      for (const sx of [1, -1]) {
+        const pod = mesh(new THREE.CapsuleGeometry(.2, .7, 3, 8), wood, far); pod.rotation.x = Math.PI / 2; pod.position.set(sx * 1.45, -R - .35, 1.2);
+        const arm = mesh(new THREE.CylinderGeometry(.035, .035, 1.3, 5), brass, far); arm.rotation.z = Math.PI / 2; arm.position.set(sx * .8, -R - .4, 1.2);
+        const hub = new THREE.Group(); hub.position.set(sx * 1.45, -R - .35, 1.78); far.add(hub);
+        for (let k = 0; k < 3; k++) { const blade = mesh(new THREE.BoxGeometry(.06, .55, .02), wood, hub); blade.position.set(Math.sin(k * 2.094) * .27, Math.cos(k * 2.094) * .27, 0); blade.rotation.z = -k * 2.094; }
+        props.push(hub);
+        const nav = mesh(new THREE.SphereGeometry(.09, 8, 6), keep(new THREE.MeshBasicMaterial({color: sx > 0 ? '#4dff86' : '#ff4b3a'})), far);
+        nav.position.set(sx * 1.45, -R - .35, .7);
+      }
       motions.push(t => {
-        const cycle = 140, run = (t + 60) % cycle / cycle;
-        far.position.set(-95 + 190 * run, floorY + 6 + 3 * Math.sin(run * 6.28), -86);
-        far.rotation.y = Math.PI / 2 + .06 * Math.sin(t * .2);
+        const cycle = 150, run = (t + 64) % cycle / cycle;
+        far.position.set(-140 + 280 * run, floorY + 1 + 1.2 * Math.sin(run * 6.28), -118);
+        far.rotation.set(.015 * Math.sin(t * .23), -Math.PI / 2 + .05 * Math.sin(t * .11), .01 * Math.sin(t * .31));
+        for (const h of props) h.rotation.z = t * 11;
       });
     }
 

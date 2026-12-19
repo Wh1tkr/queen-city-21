@@ -3905,6 +3905,8 @@
     scene.background.set(index===1?'#020611':index===6?'#e0a679':'#070d11');
     // Open sky needs a warm, distant haze; every enclosed room keeps the dark one.
     scene.fog.color.set(index===6?'#e2ab84':'#070d11');scene.fog.near=index===6?75:43;scene.fog.far=index===6?175:82;
+    // The Skyship's distant sister ship cruises about 100 units out.
+    camera.far=index===6?230:100;camera.updateProjectionMatrix();
     globe.rotation.x=globe.rotation.z=0;skyship=null;
     if(index!==6)roomFloor(index,random);
     if(index===6){
