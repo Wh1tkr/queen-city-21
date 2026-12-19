@@ -1,4 +1,14 @@
-**Status snapshot:** 2026-12-19T16:40Z
+**Status snapshot:** 2026-12-19T17:00Z
+
+## HD-005 — world-matched chips and Ocean table fix, claimed by Claude 2026-12-19T16:45Z
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main after PR 87. Justin asked (16:41Z) that each world's default chips match the world style. Files: chip-art.js, index.html, table-scene.js, status/log. Build f852d3935c77.
+
+Four new chip collections drawn in chip-art.js and offered in Tables & Worlds: Everdawn leaf (laurel branches, birch rings; Grove), Sea glass (wave lines, bubbles; Ocean), Molten basalt (glowing cracks; Volcanic), Holly & snow (holly, berries, snowflakes; Lodge). The Grove, Ocean, Volcanic and Lodge presets now pick them; Casino keeps Gilded and Astral keeps Obsidian. One-time migration (look.worldChips): a saved look still on that world's old default (Grove/Volcanic/Lodge gilded, Ocean ceramic) moves to the new set; any other chosen collection is kept. Not club items, so never locked. No new asset files, so sw.js unchanged.
+
+Ocean table fix: since HD-004 the Ocean table, rail and chips rendered black in Chromium software GL (main 14522a6 too; HD-003 base was fine). Cause: the bump-mapped seabed disk gave a NaN normal in the reflection cube capture, and the blurred NaN turned every reflection black. A guard in three's normal_fragment_maps chunk falls back to the unbumped normal when the bumped one is not finite. Whether real iPhones showed it is unknown.
+
+Tests (cloud Chromium): Node 91/91, test_club + test_offline 7/7; phone renders of all six worlds plus migrated Grove/Volcanic/Lodge (gilded) and Ocean (ceramic) checked by eye. Not run: WebKit, physical iPhone. Next: PR, CI, merge, publish.
 
 ## HD-004 — scanned table materials, world reflections, glow and sharper backdrop sides, published by Claude 2026-12-19T16:40Z
 
