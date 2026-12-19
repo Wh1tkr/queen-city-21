@@ -1643,3 +1643,7 @@ Seven simulator runs on the fixes (9635765 x4, de8e590 x3): the app launched and
 ## 2026-12-19T18:35Z — iPhone UI test: tap and heartbeat logging (Claude)
 
 Run 50521956070 on c58b2d6 failed again after Take a seat, now after the 180 s Menu wait, so this is not a slow 3D load. The page log shows the home screen up and the game in betting 2.5 s before the tap, then nothing for over three minutes, with no navigation error and no web process termination. Either the tap never reached the page (state unchanged, so nothing logged) or the page hung inside the seat handler. The DEBUG-only page log now records every pointerdown and click with its target and a heartbeat every 15 s, so the next failure says which. The same page log also caught the chip grain error on de8e590 run 50520332731 ("Table look could not be applied ... InvalidStateError"), and the home screen opened anyway, confirming that fix on the simulator.
+
+## 2026-12-19T18:55Z — HD-005 ready to merge (Claude)
+
+All three simulator runs on c6cce76 passed, and every PR 88 CI job passed there (Chips chromium classic desktop failed once with 6 control-clipped measurements and passed on its one re-run; the only change since its previous pass was the DEBUG Swift log and this file). Across 13 simulator runs on the startup fixes the home screen opened every time; 11 passed the whole job and 2 found no Menu after Take a seat. That remaining failure is open: the new tap/heartbeat log will show whether the tap is lost or the page hangs the next time it happens.
