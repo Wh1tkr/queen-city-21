@@ -1683,3 +1683,7 @@ Tests (cloud Chromium): Node 91/91 (room.test.cjs now expects Skyship's extra wi
 ## 2026-12-19T21:15Z — SKY-001 tile fix by Claude
 
 PR #93 WebKit (worlds) failed test_each_maker_section_opens_its_options_without_changing_the_game: the seventh world thumbnail did not load because table-scene.css had no `[data-studio-world=skyship]` rule (the grid tile was blank). Added the rule, the test now expects 7 thumbnails, and the 3D World choice card says "Seven places to play" (was Six). Build 40d74663f0b3 (stamp idempotent). Test passes 1/1 in cloud Chromium; tile checked by eye at 390x844. Justin said Publish at 20:58Z; publishing after CI is green.
+
+## 2026-12-19T21:40Z — SKY-001 published by Claude
+
+Justin said "Publish" (20:58Z). PR #93 merged as 38a54bb after all 45 CI jobs passed on d7c6258 (the earlier Save reliability takeover timeout on 47a4ba4 passed on the re-run; commented on the PR). gh-pages 69b5144 overlays the 16 runtime/asset paths plus status/log from main; blobs match main and every sw.js precache path exists. The gh-pages push was not blocked this time. Pages run 50542812991 succeeded. Live build 40d74663f0b3. Public bytes not fetched (proxy blocks github.io). Next: Justin checks on his iPhone; SKY-002.
