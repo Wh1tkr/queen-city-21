@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-19T13:20Z
+**Status snapshot:** 2026-12-19T13:35Z
+
+## HD-003 — 3D add-ons: ambient occlusion and grown trees, built by Claude 2026-12-19T05:35Z
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main 2140ab8, build 13ed4b63c561. Justin said "Add the plugins" (04:54Z). N8AO ambient occlusion (CC0, vendor/qc21-post.js; half resolution on phones, off on software GL) and EZ-Tree trees (MIT, vendor/qc21-trees.js, its unlicensed images left out): six trees and nine bushes in the Grove, 36 snowy 3D pines outside the Lodge windows, CC0 bark. KTX2 measured and not added (sharpness or about 7x download per backdrop). Tests: Node 87/87, test_offline 4/4, test_cinematic_table 20/21 under load with the failing dealer peek test passing alone here and on main. Not run: WebKit, physical devices, real phone frame rates. HD-002's post-merge WebKit core job passed (28 min). PR #82: WebKit worlds panorama test samples the globe with AO off. Justin said "Push live" (13:23Z); merged with BAR-001 main 9a7bc2f, build e2ec5e38fd1e, Node 91/91 and offline+cinematic 25/25 in Chromium. Next: CI, merge, publish.
 
 ## BAR-001 — photoreal Grand Casino bar with a walking bartender, published by Claude 2026-12-19T13:20Z
 

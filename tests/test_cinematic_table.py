@@ -924,6 +924,10 @@ class CinematicTableTests(unittest.TestCase):
                               1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
                 rgb = Array.from(pixel.slice(0, 3));
             };
+            // Ambient occlusion renders the globe into an offscreen target
+            // first; read the plain on-screen draw instead. WebKit on Linux
+            // CI reports a GPU name that turns ambient occlusion on.
+            scene.ao = false;
             try {
                 scene.resetView();
                 for (const step of [0, 90, 80, 10, 10, 80, 90]) {
@@ -935,6 +939,7 @@ class CinematicTableTests(unittest.TestCase):
                 }
             } finally {
                 Mesh.prototype.onAfterRender = original;
+                scene.ao = null;
             }
             return samples;
         }""")

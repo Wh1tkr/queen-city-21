@@ -10,7 +10,7 @@ test('ambient animation yields to gameplay and pauses without accumulating elaps
   const check=new Function('assert',`
     let mounted=true,disposed=false,hidden=false,width=390,height=844,softwareGL=false;
     let tick=100,frame=0,frames=0,timer,raf;
-    const state={},document={},performance={now:()=>tick},scene={},camera={},renderer={render(){}};
+    const state={},document={},performance={now:()=>tick},scene={},camera={},renderer={render(){}},draw=()=>renderer.render(scene,camera);
     const setTimeout=f=>{assert.ok(!timer);timer=f;return 1},clearTimeout=()=>{timer=null};
     const requestAnimationFrame=f=>{raf=f;return 1},cancelAnimationFrame=()=>{raf=null};
     function fire(){const run=timer;timer=null;run();const draw=raf;raf=null;draw()}
@@ -35,7 +35,7 @@ test('ambient animation slows when idle, pauses after a long idle spell and wake
   const check=new Function('assert',`
     let mounted=true,disposed=false,hidden=false,width=390,height=844,softwareGL=false;
     let tick=100,frame=0,frames=0,timer,raf,delay;
-    const state={},document={},performance={now:()=>tick},scene={},camera={},renderer={render(){}};
+    const state={},document={},performance={now:()=>tick},scene={},camera={},renderer={render(){}},draw=()=>renderer.render(scene,camera);
     const setTimeout=(f,ms)=>{assert.ok(!timer);timer=f;delay=ms;return 1},clearTimeout=()=>{timer=null};
     const requestAnimationFrame=f=>{raf=f;return 1},cancelAnimationFrame=()=>{raf=null};
     function fire(){const run=timer;timer=null;run();const draw=raf;raf=null;draw()}
