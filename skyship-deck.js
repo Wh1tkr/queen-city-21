@@ -487,6 +487,10 @@
     }
 
     function update(cameraPosition) { camera.copy(cameraPosition); }
+    // Place every moving piece once now. The Tables & Worlds preview holds
+    // still and never advances the clock, so clouds, birds and the distant
+    // airship would otherwise sit at the origin, on top of the table.
+    for (const step of motions) step(0);
     return {group, motions, update, clouds:cloudGroup,
       lightAnchors: lanterns.map(({lamp}) => lamp.position.clone().add(new THREE.Vector3(0, -1.3, 0))),
       bounds:{min:[-BEAM - 16, floorY - 15, BOW - 20], max:[BEAM + 16, ENV.y + ENV.ry, STERN]}};

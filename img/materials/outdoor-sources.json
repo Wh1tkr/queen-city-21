@@ -2,7 +2,7 @@
  "license": "CC0 1.0 (https://polyhaven.com/license)",
  "added": "2026-12-19",
  "author": "Rob Tuytel (Poly Haven)",
- "note": "Downloaded 1k JPEGs, converted to WebP (diffuse q84, normal q88, roughness q80 greyscale) to cut offline cache size. Original JPEG size and SHA-256 recorded below.",
+ "note": "Downloaded 1k JPEGs, converted to WebP (diffuse q84, normal q88, roughness q80 greyscale) to cut offline cache size. Original JPEG size and SHA-256 recorded below. Files without their own author are by the top-level author; wood_planks (Skyship deck, added Dec 19) is by Amal Kumar, CC0, per polyhaven.com/a/wood_planks.",
  "files": [
   {
    "served": "img/materials/bark_brown_02_diff_1k.webp",
@@ -122,7 +122,8 @@
     1024,
     1024
    ],
-   "page": "https://polyhaven.com/a/wood_planks"
+   "page": "https://polyhaven.com/a/wood_planks",
+   "author": "Amal Kumar (Poly Haven)"
   },
   {
    "served": "img/materials/wood_planks_nor_gl_1k.webp",
@@ -134,7 +135,8 @@
     1024,
     1024
    ],
-   "page": "https://polyhaven.com/a/wood_planks"
+   "page": "https://polyhaven.com/a/wood_planks",
+   "author": "Amal Kumar (Poly Haven)"
   },
   {
    "served": "img/materials/wood_planks_rough_1k.webp",
@@ -146,7 +148,8 @@
     1024,
     1024
    ],
-   "page": "https://polyhaven.com/a/wood_planks"
+   "page": "https://polyhaven.com/a/wood_planks",
+   "author": "Amal Kumar (Poly Haven)"
   }
  ]
 }
