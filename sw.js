@@ -3,13 +3,14 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v16-club';
+const CACHE = 'qc21-shell-v17-hd';
 const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js'];
 const SHELL = [
   'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
   'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png',
   'img/worlds/casino-exterior-v2.webp',
+  'img/worlds/grove-front.webp', 'img/worlds/abyss-front.webp', 'img/worlds/volcanic-front.webp',
   'img/worlds/casino-preview.webp', 'img/worlds/orbital-preview.webp', 'img/worlds/grove-preview.webp',
   'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp',
   'img/materials/wooden_floor_01_diff_1k.jpg', 'img/materials/wooden_floor_01_nor_gl_1k.jpg', 'img/materials/wooden_floor_01_rough_1k.jpg',

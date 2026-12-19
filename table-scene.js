@@ -540,7 +540,7 @@
     makeInlays();
     makeEquipment();
     hemisphere=new THREE.HemisphereLight('#c4dbe3','#12201d',1.02);scene.add(hemisphere);
-    key=new THREE.DirectionalLight('#ffdfbe',2.7);key.position.set(-6,10,1);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.camera.near=1;key.shadow.camera.far=32;key.shadow.normalBias=.035;key.shadow.bias=-.0002;key.shadow.radius=3;scene.add(key);
+    key=new THREE.DirectionalLight('#ffdfbe',2.7);key.position.set(-6,10,1);key.castShadow=true;{const sm=softwareGL||matchMedia('(pointer:coarse)').matches?1024:2048;key.shadow.mapSize.set(sm,sm);}key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;key.shadow.camera.near=1;key.shadow.camera.far=32;key.shadow.normalBias=.035;key.shadow.bias=-.0002;key.shadow.radius=3;scene.add(key);
     rim=new THREE.DirectionalLight('#a2cbd9',1.24);rim.position.set(7,6,-8);scene.add(rim);
     glow=new THREE.PointLight('#e7b768',15,15,2);glow.position.set(-1.3,3.3,-.8);scene.add(glow);
     fill=new THREE.DirectionalLight('#d2e4e1',.65);fill.position.set(0,4,9);scene.add(fill);
@@ -1364,8 +1364,12 @@
     if(!on)inputHost=null;
   }
   const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
+  // Panorama area covered by each world's sharp front image: 144 degrees
+  // around the dealer's side (U .3-.7 of the seam-trimmed panorama) and rows
+  // 133-710 of the 887-pixel source, upscaled 4x.
+  const PLATE={u0:.3,du:.4,t0:133/887,t1:710/887};
   const worldLights=['#ffc576','#70ceff','#78ffbf','#40ebff','#ff671e','#ffe1b9'];
-  let festiveLights,globe,scenery,worldIndex=-1,worldResources,facade,brand,panorama;
+  let festiveLights,globe,frontPlate,scenery,worldIndex=-1,worldResources,facade,brand,panorama;
   // A single dye layer below the logo and wager planes. Units match the
   // physical table, including the half-unit offset of the oval's centre.
   let dye,railInlays;
@@ -1806,13 +1810,17 @@
   function flowingLandscape(shader){
     shader.uniforms.roomTime=roomTime;shader.uniforms.roomKind=roomKind;
     shader.fragmentShader=`
-      uniform float roomTime,roomKind;
+      uniform float roomTime,roomKind,plateFade;
+      uniform vec4 plateRect;
       ${flowNoise}
     `+shader.fragmentShader.replace('#include <map_fragment>',`
       #include <map_fragment>
       #ifdef USE_MAP
         // Work in original panorama coordinates before the rear seam blend.
-        vec2 p=vec2((vMapUv.x-.5)*.9865+.5,1.-vMapUv.y);
+        vec2 globeUv=plateRect.xy+vMapUv*plateRect.zw;
+        vec2 p=vec2((globeUv.x-.5)*.9865+.5,1.-globeUv.y);
+        vec2 rim=min(vMapUv,1.-vMapUv)/vec2(.07,.09);
+        diffuseColor.a*=mix(1.,smoothstep(0.,1.,min(rim.x,rim.y)),plateFade);
         float t=roomTime;
         vec3 c=diffuseColor.rgb;
         if(roomKind==2. && p.x<.24){
@@ -2053,16 +2061,12 @@
       flicker(0);motions.push(flicker);
     }
   }
-  function makeWorld(){
-    // One equirectangular image around the camera. Face its centre toward
-    // the dealer (-Z), with increasing longitude to the player's right.
-    globe=mesh(new THREE.SphereGeometry(61,96,48),keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false})));
-    globe.scale.x=-1;globe.rotation.y=-Math.PI/2;globe.renderOrder=-30;
-    globe.visible=false;
-    // A narrow phone would see only ~22 degrees of the distant landscape.
-    // Widen its perspective uniformly, leaving the play camera, foreground
-    // geometry and the panorama's one-to-one orbital angles untouched.
-    globe.material.onBeforeCompile=shader=>{
+  // The panorama globe and its sharp front plate share one shader. rect maps
+  // the mesh's own UVs back to the full panorama, so animated water, glints
+  // and lava stay registered across both.
+  function backdropShader(rect,fade){
+    return shader=>{
+      shader.uniforms.plateRect={value:new THREE.Vector4(...rect)};shader.uniforms.plateFade={value:fade};
       flowingLandscape(shader);
       shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
         #include <project_vertex>
@@ -2074,6 +2078,25 @@
         gl_Position.y -= wide * 0.42 * gl_Position.w;
       `);
     };
+  }
+  function makeWorld(){
+    // One equirectangular image around the camera. Face its centre toward
+    // the dealer (-Z), with increasing longitude to the player's right.
+    globe=mesh(new THREE.SphereGeometry(61,96,48),keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false})));
+    globe.scale.x=-1;globe.rotation.y=-Math.PI/2;globe.renderOrder=-30;
+    globe.visible=false;
+    // A narrow phone would see only ~22 degrees of the distant landscape.
+    // Widen its perspective uniformly, leaving the play camera, foreground
+    // geometry and the panorama's one-to-one orbital angles untouched.
+    globe.material.onBeforeCompile=backdropShader([0,0,1,1],0);
+    // A sharper copy of the part of the panorama in front of the seat. Each
+    // world's base image has about 5 pixels per degree, so the backdrop
+    // behind the dealer looked soft or blocky. This partial sphere sits just
+    // inside the globe on the same directions and fades out at its edges.
+    frontPlate=mesh(new THREE.SphereGeometry(60.8,72,48,PLATE.u0*2*Math.PI,PLATE.du*2*Math.PI,PLATE.t0*Math.PI,(PLATE.t1-PLATE.t0)*Math.PI),
+      keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,transparent:true,fog:false,toneMapped:false})),globe);
+    frontPlate.renderOrder=-29;frontPlate.visible=false;
+    frontPlate.material.onBeforeCompile=backdropShader([PLATE.u0,1-PLATE.t1,PLATE.du,PLATE.t1-PLATE.t0],1);
 
     facade=new THREE.Group();scene.add(facade);
     // Keep the gold stamp fixed to the felt as the camera moves.
@@ -2091,6 +2114,9 @@
     const mat=globe.material;
     if(mat.map){resources.delete(mat.map);mat.map.dispose();mat.map=null}
     globe.visible=false;
+    const sharp=frontPlate.material;
+    if(sharp.map){resources.delete(sharp.map);sharp.map.dispose();sharp.map=null}
+    frontPlate.visible=false;delete host.dataset.backdrop;
     delete host.dataset.panorama;
   }
   function panoramaMap(image){
@@ -2121,12 +2147,24 @@
       const map=panoramaMap(image);
       image.onload=image.onerror=null;
       image.removeAttribute('src');
-      globe.material.map=map;globe.material.needsUpdate=true;globe.visible=true;
+      globe.material.map=map;globe.material.needsUpdate=true;globe.visible=true;frontPlate.visible=!!frontPlate.material.map;
       host.dataset.panorama=world;
       requestPaint();
     };
     image.onerror=()=>{if(image===panorama)host.dataset.panorama='error'};
     image.src=new URL('img/worlds/'+world+'.png',scriptURL).href;
+    // The sharp front image is optional: the full panorama already covers
+    // these directions, so a failed or late load only keeps the softer view.
+    const front=new Image();front.decoding='async';
+    front.onload=()=>{
+      if(image!==panorama||disposed)return;
+      const map=keep(new THREE.Texture(front));
+      map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());map.needsUpdate=true;
+      frontPlate.material.map=map;frontPlate.material.needsUpdate=true;frontPlate.visible=globe.visible;
+      host.dataset.backdrop='sharp';
+      requestPaint();
+    };
+    front.src=new URL('img/worlds/'+world+'-front.webp',scriptURL).href;
   }
   // Room geometry is batched by material and primitive. Keep the full room
   // fixed in world space while cutting away only the wall behind the player.
@@ -3531,7 +3569,10 @@
     const compact=matchMedia('(pointer:coarse)').matches||Math.min(w,h)<550;
     // Bound fill cost on CPU rasterizers only. Keep physical GPUs at the
     // original phone/desktop density, including native Retina displays.
-    const budget=softwareGL?1000000:compact?2800000:8400000;
+    // Tablets are touch devices too, but a 2.8M budget drew an iPad Pro at
+    // about 1.4x instead of its native 2x. Phones keep their original budget.
+    const tablet=compact&&Math.min(w,h)>=600;
+    const budget=softwareGL?1000000:tablet?5600000:compact?2800000:8400000;
     // Browser zoom-out can expose more CSS pixels than the physical display.
     // Honour that density instead of supersampling a large virtual viewport.
     const density=window.devicePixelRatio||1;
