@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-19T21:40Z
+**Status snapshot:** 2026-12-19T22:15Z
+
+## SKY-003 — realistic distant airship and gulls, in progress by Claude 2026-12-19T22:15Z
+
+Justin said the blimp and birds look fake (21:46Z). Owner Claude, branch claude/project-thread-wtx9g1 from main 427a08c; files skyship-deck.js, table-scene.js (Skyship camera far plane 230), index.html stamp, status/log. Build ff17491028c2. Detailed sister ship (gored envelope, fins, lit gondola, engine pods, turning propellers, running lights) flying farther and smaller in the haze; 11 shaped gulls (7 on phones) with flapping, gliding, banking flight. Node 91/91, test_cinematic_table + test_offline + test_sound 28/28; renders checked by eye; frame time unchanged. Not run: WebKit, iPhone. Next: PR, CI, merge; publish on Justin's OK. SKY-002 (game reactions, dealer welcome lines, crew) still queued.
 
 ## SKY-001 — Skyship Deck world, published by Claude 2026-12-19T21:40Z
 
