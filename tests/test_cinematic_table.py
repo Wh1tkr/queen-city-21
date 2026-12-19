@@ -903,6 +903,9 @@ class CinematicTableTests(unittest.TestCase):
         </svg>"""
         page.route("**/img/worlds/grove.png", lambda route: route.fulfill(
             content_type="image/svg+xml", body=compass))
+        # Grove first asks for its 2x panorama; a failed load must fall back
+        # to the original image, which here is the compass.
+        page.route("**/img/worlds/grove-hd.webp", lambda route: route.fulfill(status=404))
         self.studio(page)
         page.locator('[data-studio-world="grove"]').click()
         page.locator("#studioDone").click()

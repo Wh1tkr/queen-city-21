@@ -1,4 +1,11 @@
-**Status snapshot:** 2026-12-19T14:40Z
+**Status snapshot:** 2026-12-19T15:55Z
+
+## HD-004 — scanned table materials, world reflections, glow and sharper backdrop sides (claimed by Claude 2026-12-19T15:00Z, updated 15:55Z)
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main 23389ac. Justin asked what other big graphics improvements were possible (14:36Z), then said "Let's do all of it" (14:57Z). Files: table-scene.js, vendor/qc21-post.js (adds UnrealBloomPass), img/materials/table/ (14 CC0 Poly Haven WebP maps, README, sources.json), img/worlds/{grove,abyss,volcanic}-hd.webp (+backdrop-hd.provenance.json), sw.js (cache qc21-shell-v21-hd4), scripts/stamp_build.py, index.html, tests/test_offline.py, tests/test_cinematic_table.py, status/log. Build 24309750cf08 (stamp idempotent).
+
+Changes: scanned felt (caban), velvet, linen, suede, leather and wood replace the 256 px noise textures; every world reflects its own scenery and sky (was Casino only); bloom glow on lava, candles, fire, sparks, fireflies and lamps (runs only where ambient occlusion runs, so not on software renderers); Grove, Ocean and Volcanic panoramas served at 2x (3548x1774) with the original as fallback. Tests (cloud Chromium): Node 91/91, test_offline 4/4, test_cinematic_table 24/25 then the failing panorama test fixed and 1/1. Software-renderer cost about +4% per frame plain, +10% with AO and bloom. Not run: WebKit, physical phones. Next: PR, CI, merge, publish.
+
 
 ## HD-003 — 3D add-ons: ambient occlusion and grown trees, published by Claude 2026-12-19T14:40Z
 

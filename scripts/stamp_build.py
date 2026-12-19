@@ -14,6 +14,7 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/flo
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
           "img/worlds/casino-exterior-v3.webp", "img/worlds/casino-back-bar-v1.webp", "img/worlds/casino-bartender-v1.mp4",
           "img/worlds/grove-front.webp", "img/worlds/abyss-front.webp", "img/worlds/volcanic-front.webp",
+          "img/worlds/grove-hd.webp", "img/worlds/abyss-hd.webp", "img/worlds/volcanic-hd.webp",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
           "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp",
           "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",
@@ -22,7 +23,8 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/flo
           "img/materials/marble_01_diff_1k.jpg", "img/materials/marble_01_nor_gl_1k.jpg", "img/materials/marble_01_rough_1k.jpg",
           "img/materials/brown_mud_leaves_01_diff_1k.webp", "img/materials/brown_mud_leaves_01_nor_gl_1k.webp", "img/materials/brown_mud_leaves_01_rough_1k.webp",
           "img/materials/rock_ground_diff_1k.webp", "img/materials/rock_ground_nor_gl_1k.webp", "img/materials/rock_ground_rough_1k.webp",
-          "img/materials/bark_brown_02_diff_1k.webp", "img/materials/bark_brown_02_nor_gl_1k.webp", "img/materials/bark_brown_02_rough_1k.webp")
+          "img/materials/bark_brown_02_diff_1k.webp", "img/materials/bark_brown_02_nor_gl_1k.webp", "img/materials/bark_brown_02_rough_1k.webp",
+          "img/materials/table/caban_grey_1k.webp", "img/materials/table/caban_nor_gl_1k.webp", "img/materials/table/leather_white_grey_1k.webp", "img/materials/table/leather_white_nor_gl_1k.webp", "img/materials/table/leather_white_rough_512.webp", "img/materials/table/rough_linen_grey_512.webp", "img/materials/table/rough_linen_nor_gl_1k.webp", "img/materials/table/scuba_suede_grey_512.webp", "img/materials/table/scuba_suede_nor_gl_1k.webp", "img/materials/table/velour_velvet_grey_512.webp", "img/materials/table/velour_velvet_nor_gl_1k.webp", "img/materials/table/wood_table_001_nor_gl_1k.webp", "img/materials/table/wood_table_001_rough_512.webp", "img/materials/table/wood_table_001_tint_1k.webp")
 fingerprint = hashlib.sha256()
 for name in assets:
     fingerprint.update(name.encode() + b"\0" + (root / name).read_bytes())
