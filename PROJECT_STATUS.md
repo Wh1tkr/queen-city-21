@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-19T00:30Z
+**Status snapshot:** 2026-12-19T00:35Z
 
-## POLISH-001 — speed, battery and recovery, claimed by Claude 2026-12-18T23:45Z
+## POLISH-001 — speed, battery and recovery, published by Claude 2026-12-19T00:30Z
+
+Justin chose Publish now (decision card 00:27Z). PR #76 merged as d2125cac247115ddf206360f940f3d806c307544; all 46 PR CI jobs passed, including WebKit core, shared, worlds and build-and-launch. gh-pages ffe2400dcc4ddc5431a537063d9bf6791fe0c84d overlays index.html, table-scene.js and the status/log from main; both runtime blobs match main and no other runtime file differs. Pages run 50418146503 succeeded. Live build 8cb65640cce7. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks battery on his iPhone; session-handoff double-passive and rotated Maker projection still need instrumented WebKit runs.
+
+### POLISH-001 build notes
 
 Owner Claude, branch claude/project-thread-eim34k from main 168bb0e. Justin chose the Polish release (decision card in the Club thread). Build 8cb65640cce7. Files: index.html, table-scene.js, tests/test_shared_rounds.py, tests/test_viewport.py, tests/world-motion.test.mjs.
 
