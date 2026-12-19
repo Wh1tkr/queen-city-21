@@ -1,6 +1,15 @@
-**Status snapshot:** 2026-12-19T03:50Z
+**Status snapshot:** 2026-12-19T06:40Z
 
-## HD-002 — Casino window view and scanned outdoor ground, claimed by Claude 2026-12-19T03:50Z
+## BAR-001 — photoreal Grand Casino bar with a walking bartender, built by Claude 2026-12-19T06:40Z
+
+Owner Claude, branch claude/project-thread-h433ke from main 2140ab8, build b901971f9520. Justin asked (04:53Z) to make the casino bar photorealistic with real-looking motion. Files: casino-room.js, table-scene.js, sw.js (cache v19-bar), scripts/stamp_build.py, img/worlds/casino-back-bar-v1.webp, img/worlds/casino-bartender-v1.mp4, img/worlds/casino-bar.provenance.json, tests/casino-bar.test.mjs, tests/test_offline.py, status/log. Photographic back bar (GPT Image 2.6 Sunburst, Real-ESRGAN 2x) with shader glints and candle flicker; Veo 3.1 bartender cut out with rembg and walking behind the counter every 28-52 s while the table is active; opal globe pendants; counter glow. Modelled cabinet kept as the fallback. Tests: Node 91/91, test_offline 4/4, test_cinematic_table 20/21 (dealer peek test is intermittent on unchanged main too) in Chromium. Not run: WebKit, iPhone. Next: PR, CI, merge, publish; Justin checks on his iPhone that the bartender plays.
+
+## HD-002 — Casino window view and scanned outdoor ground, published by Claude 2026-12-19T04:50Z
+
+Justin said "Push live" (04:28Z). PR #80 merged as cd82965b283ed651c1d2847f8205ffc90d9306ae. gh-pages 3d10260 overlays index.html, table-scene.js, sw.js, img/worlds/casino-exterior-v3.webp (+provenance), the nine img/materials/*.webp maps (+outdoor-sources.json, README) and the status/log from main; runtime blobs match main and no other runtime file differs. Pages run 50445291558 succeeded. Live build f4f3259cc0b4. Public bytes not fetched (proxy blocks github.io). PR CI: every job passed except WebKit (core), which was cancelled at the 30-minute job limit with 76 ok, 2 FAIL (test_side_bet_wins_settle_after_the_main_hand_busts, test_natural_announces_player_and_pays_three_to_two) and 1 ERROR (test_daily_shoe); the run was about 35% slower in every test than main c4a1b76 (22 min, all passed), and both failing tests pass in cloud Chromium. Follow-up: check the post-merge WebKit core job; if it is slow again, measure page start-up cost of the larger Casino window texture in WebKit. Claim released. Next: Justin checks the worlds on his iPhone/iPad; prototype N8AO ambient occlusion and EZ-Tree trees with before/after and phone frame rates.
+
+### HD-002 build notes
+
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main c4a1b76. Justin said Yes (03:39Z) to the two look-and-feel items found after HD-001: the soft Casino window city view and the plain procedural ground and trunks in the outdoor worlds. Files: table-scene.js, img/materials/ (nine CC0 Poly Haven maps as WebP plus outdoor-sources.json and README), img/worlds/casino-exterior-v3.webp (in progress), sw.js (cache v18-hd2), scripts/stamp_build.py, tests/test_offline.py, status/log.
 
