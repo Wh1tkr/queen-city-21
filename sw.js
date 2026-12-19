@@ -3,10 +3,10 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v21-hd4';
+const CACHE = 'qc21-shell-v22-jokes';
 const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js'];
 const SHELL = [
-  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3',
+  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
   'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png',
   'img/worlds/casino-exterior-v3.webp', 'img/worlds/casino-back-bar-v1.webp',
