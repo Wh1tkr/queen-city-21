@@ -149,7 +149,13 @@
       const v = n >>> 24; pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = v > 127 ? 255 : 0;
       pixels.data[i + 3] = Math.abs(v - 127) * strength;
     }
-    t.putImageData(pixels, 0, 0); x.fillStyle = x.createPattern(tile, 'repeat'); x.fillRect(-size / 2, -size / 2, size, size);
+    t.putImageData(pixels, 0, 0);
+    // Grain is decoration. WebKit can refuse a pattern when canvas memory runs short
+    // (seen on a busy iPhone simulator), and that must never stop the game starting.
+    let pattern = null;
+    try { pattern = x.createPattern(tile, 'repeat'); } catch (e) { pattern = null; }
+    if (!pattern) return;
+    x.fillStyle = pattern; x.fillRect(-size / 2, -size / 2, size, size);
   }
   function arcText(x, text, r, centre, spacing, bottom = false) {
     const a = centre - (text.length - 1) * spacing / 2;
