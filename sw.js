@@ -3,13 +3,13 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v18-hd2';
+const CACHE = 'qc21-shell-v19-bar';
 const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js'];
 const SHELL = [
   'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
   'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png',
-  'img/worlds/casino-exterior-v3.webp',
+  'img/worlds/casino-exterior-v3.webp', 'img/worlds/casino-back-bar-v1.webp',
   'img/worlds/grove-front.webp', 'img/worlds/abyss-front.webp', 'img/worlds/volcanic-front.webp',
   'img/worlds/casino-preview.webp', 'img/worlds/orbital-preview.webp', 'img/worlds/grove-preview.webp',
   'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp',
@@ -66,6 +66,9 @@ self.addEventListener('fetch', e => {
     }).catch(() => (game ? caches.match('./') : caches.match(req)).then(hit => hit || Response.error())));
     return;
   }
+  // Video is streamed with range requests, which a cached whole response
+  // cannot answer in Safari; the bar clip simply waits for a connection.
+  if (/\.mp4$/.test(url.pathname)) return;
   const key = assetKey(url);
   if (!key) return;
   if (/\.(?:m?js|css)$/.test(url.pathname)) {
