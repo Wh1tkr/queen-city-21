@@ -1596,3 +1596,7 @@ Claude, branch claude/project-thread-wtx9g1. WebKit (worlds) still failed test_p
 ## 2026-12-19T13:45Z — HD-003 merged with BAR-001 main
 
 Claude, branch claude/project-thread-wtx9g1. Justin said "Push live" (13:23Z). Main had moved to 9a7bc2f (BAR-001 casino bar and bartender). Merged main into the branch: index.html restamped (build e2ec5e38fd1e, stamp idempotent), sw.js cache qc21-shell-v20-hd3 with both vendor bundles and the back bar image, status/log sections kept from both. The bar's rendering goes through the same draw() path, so ambient occlusion covers it. Tests in cloud Chromium on the merge: Node 91/91, test_offline plus test_cinematic_table 25/25.
+
+## 2026-12-19T14:40Z — HD-003 published
+
+Claude. Justin said "Push live" (13:23Z). PR #82 merged as b65a42f (merge of a206253). CI on a206253: all jobs passed except Save reliability (chromium) test_webgl_chat (30.16 != 104.40, same as main; commented). gh-pages b3c489b checks out index.html, sw.js, table-scene.js, vendor/qc21-post.js, vendor/qc21-trees.js, vendor/ez-tree-LICENSE.txt and the status/log from main; runtime blobs verified equal to main. Pages run 50499377692 succeeded. Live build e2ec5e38fd1e. Public bytes not fetched (proxy blocks github.io).
