@@ -2175,20 +2175,23 @@
     const room=scenery,loader=new THREE.TextureLoader(),maps={};
     let pending=3;
     for(const [slot,suffix] of [['map','diff'],['normalMap','nor_gl'],['roughnessMap','rough']]){
-      const url=new URL('img/materials/'+name+'_'+suffix+'_1k.jpg',scriptURL);
+      const url=new URL('img/materials/'+name+'_'+suffix+'_1k.'+(finish.ext||'jpg'),scriptURL);
       const layer=keep(loader.load(url.href,t=>{
         if(room!==scenery||disposed||!resources.has(t))return;
         if(--pending)return;
         Object.assign(mat,maps);
         mat.color.set(finish.color||(name==='stone_wall'?'#dfc6af':'#926a55'));
         mat.normalScale.setScalar(finish.normal??(name==='stone_wall'?.76:.46));
-        mat.roughness=finish.roughness??.9;mat.bumpMap=null;mat.needsUpdate=true;
+        mat.roughness=finish.roughness??.9;mat.bumpMap=null;mat.bumpScale=1;mat.needsUpdate=true;
         finish.onReady?.(mat);
         if(room===scenery&&worldIndex===0)casinoProbeDirty=true;
         requestPaint();
       }));
       if(slot==='map')layer.colorSpace=THREE.SRGBColorSpace;
-      layer.wrapS=layer.wrapT=THREE.RepeatWrapping;layer.repeat.setScalar(repeat);
+      layer.wrapS=layer.wrapT=THREE.RepeatWrapping;
+      if(Array.isArray(repeat))layer.repeat.set(...repeat);else layer.repeat.setScalar(repeat);
+      // Tube UVs run along the length; a quarter turn sets bark upright.
+      if(finish.rotate){layer.center.set(.5,.5);layer.rotation=finish.rotate;}
       layer.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       maps[slot]=layer;
     }
@@ -2274,7 +2277,7 @@
         #endif
       `);
     };
-    const city=keep(new THREE.TextureLoader().load(new URL('img/worlds/casino-exterior-v2.webp',scriptURL).href,t=>{
+    const city=keep(new THREE.TextureLoader().load(new URL('img/worlds/casino-exterior-v3.webp',scriptURL).href,t=>{
       if(room!==scenery||disposed||!resources.has(t))return;
       sky.map=t;sky.color.set('#c5ccd6');sky.needsUpdate=true;casinoProbeDirty=true;requestPaint();
     }));
@@ -2559,6 +2562,33 @@
       };
       floor.material.customProgramCacheKey=()=>index===0?'satin-viewer-side-casino-floor-v1':'satin-viewer-side-lodge-floor-v1';
       scanSurface(floor.material,'wooden_floor_01',index===0?3:5,index===0?{color:'#b8aa95',normal:.2,roughness:.84}:{normal:.24,roughness:.88});
+    }
+    if(natural){
+      // Scanned soil or volcanic gravel repeats about every 4 m. A broad
+      // grey-centred mottle, read at the terrain's own UVs, breaks up the
+      // repeat so the ground has no visible tile pattern.
+      const [blot,b]=canvas(512),macro=rng(index*977+31);
+      b.fillStyle='#808080';b.fillRect(0,0,512,512);
+      for(let i=0;i<140;i++){
+        const x=macro()*512,y=macro()*512,r=18+macro()*90,patch=b.createRadialGradient(x,y,0,x,y,r);
+        patch.addColorStop(0,i%3?'#2a2a2a40':'#e0e0e038');patch.addColorStop(1,'#80808000');
+        b.fillStyle=patch;b.fillRect(x-r,y-r,r*2,r*2);
+      }
+      const mottle=keep(new THREE.CanvasTexture(blot));
+      floor.material.customProgramCacheKey=()=>'scanned-ground-v1';
+      floor.material.onBeforeCompile=shader=>{
+        shader.uniforms.groundMottle={value:mottle};
+        shader.vertexShader='varying vec2 groundUv;\n'+shader.vertexShader.replace('#include <uv_vertex>',`
+          #include <uv_vertex>
+          groundUv=uv;
+        `);
+        shader.fragmentShader='uniform sampler2D groundMottle;\nvarying vec2 groundUv;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+          #include <map_fragment>
+          diffuseColor.rgb*=.35+1.3*texture2D(groundMottle,groundUv).r;
+        `);
+      };
+      scanSurface(floor.material,index===2?'brown_mud_leaves_01':'rock_ground',17,
+        index===2?{color:'#7f8470',normal:.9,roughness:.96,ext:'webp'}:{color:'#4a4342',normal:1,roughness:.95,ext:'webp'});
     }
     floor.position.y=natural?0:-5.725;floor.receiveShadow=true;floor.userData.keepFloor=true;
     const [shade,s]=canvas(256),g=s.createRadialGradient(128,128,52,128,128,128);
@@ -3185,6 +3215,7 @@
     if(reef)return;
     // A few broad, partly buried roots connect the banks to the woodland.
     const bark=material({color:'#403c2c',roughness:.96,map:woodTexture});
+    scanSurface(bark,'bark_brown_02',[1,2],{color:'#6f6656',normal:1,roughness:.96,rotate:Math.PI/2,ext:'webp'});
     for(let variant=0;variant<2;variant++){
       const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-2.2,-.16,0),new THREE.Vector3(-.7,.42,.2),
         new THREE.Vector3(.6,.24,-.13),new THREE.Vector3(2.3,-.21,.32+variant*.3)]);
@@ -3209,6 +3240,8 @@
       x.bezierCurveTo(px+random()*7-3,y+length*.3,px+random()*10-5,y+length*.7,px+random()*7-3,y+length);x.stroke();
     }
     const bark=texture(sheet),wood=material({color:'#b0a58e',map:bark,bumpMap:bark,bumpScale:.13,roughness:.97});
+    // Photographed bark replaces the drawn sheet once its maps decode.
+    scanSurface(wood,'bark_brown_02',[2,4],{color:'#a39c8c',normal:1,roughness:.95,rotate:Math.PI/2,ext:'webp'});
     function tapered(curve,radius,segments){
       const source=new THREE.TubeGeometry(curve,segments,radius,10,false),p=source.attributes.position,uv=source.attributes.uv;
       const positions=Array.from(p.array),uvs=Array.from(uv.array),indices=Array.from(source.index.array),v=new THREE.Vector3();

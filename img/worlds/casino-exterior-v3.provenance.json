@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-12-19T04:15:00+00:00",
+  "derived_from": {
+    "path": "img/worlds/casino-exterior-v2.webp",
+    "sha256": "8377905f4d53798fcfdaafb5551e812572820f239948c6dcd45901b95dbc4a8c",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "provenance": "casino-exterior-v2.provenance.json"
+  },
+  "process": "Real-ESRGAN ncnn-vulkan v0.2.5.0, model realesrgan-x4plus (BSD-3-Clause), 4x upscale run locally; Lanczos down to 2x; tone matched to the original with an 8 px blurred gain map (clipped 0.6-1.6); WebP quality 86 method 6 (Pillow).",
+  "runtime_asset": {
+    "path": "img/worlds/casino-exterior-v3.webp",
+    "format": "WEBP",
+    "dimensions": [
+      3548,
+      1774
+    ],
+    "bytes": 547800,
+    "sha256": "4228d7625eb0c8e0fd59bc26793c85a9869ccd70b960a286fa769d1a10ab6b79"
+  },
+  "mean_rgb_check": {
+    "original": [
+      54.99,
+      59.99,
+      73.07
+    ],
+    "v3_downscaled": [
+      54.46,
+      59.57,
+      72.35
+    ]
+  }
+}
