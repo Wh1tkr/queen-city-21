@@ -1,4 +1,4 @@
-**Status snapshot:** 2026-12-19T01:15Z
+**Status snapshot:** 2026-12-19T01:35Z
 
 ## HD-001 — sharper 3D worlds, claimed by Claude 2026-12-19T00:40Z
 
@@ -9,6 +9,8 @@ Measured on main: the Grove, Abyss and Volcanic backdrops are 1774x887 panoramas
 Files also: img/worlds/abyss-front.webp, scripts/check_hd_backdrop.py, tests/README.md.
 
 Changes: a sharp front backdrop (the 144 degrees around the dealer, rows 133-710) upscaled 4x with Real-ESRGAN x4plus (BSD-3, run locally) and tone-matched to the original, drawn on a partial sphere just inside the globe with faded edges and the same animated water/glint/lava shader (plateRect maps its UVs back to the panorama); touch tablets get a 5.6M pixel budget; non-touch shadow map 2048. Casino window city view upscale still running (not in this build).
+
+Update 01:35Z: software renderers keep the 1024 shadow map (CI chip deadline follow-up); build 751eb1790741; test_cinematic_table 21/21 and classic desktop chip check 529 checks pass in Chromium.
 
 Tests: Node 87/87; check_hd_backdrop 6/6 (three worlds, phone and laptop; alignment difference under 1/255, detail gain 1.07-1.21); panorama orientation test 1/1 in Chromium. Not run: WebKit, physical devices. Next: PR, CI, merge, publish.
 
