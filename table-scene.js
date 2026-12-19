@@ -2277,7 +2277,7 @@
         #endif
       `);
     };
-    const city=keep(new THREE.TextureLoader().load(new URL('img/worlds/casino-exterior-v2.webp',scriptURL).href,t=>{
+    const city=keep(new THREE.TextureLoader().load(new URL('img/worlds/casino-exterior-v3.webp',scriptURL).href,t=>{
       if(room!==scenery||disposed||!resources.has(t))return;
       sky.map=t;sky.color.set('#c5ccd6');sky.needsUpdate=true;casinoProbeDirty=true;requestPaint();
     }));

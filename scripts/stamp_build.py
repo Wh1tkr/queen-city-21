@@ -12,7 +12,7 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/flo
           "cards/back-riverboat.webp", "cards/back-peacock.webp", "cards/back-celestial.webp", "cards/back-botanical.webp", "cards/back-koi.webp", "cards/back-glass.webp", "img/club/dealer-emerald.webp", "img/club/dealer-tuxedo.webp", "img/club/dealer-riverboat.webp", "img/club/dealer-evening.webp",
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
-          "img/worlds/casino-exterior-v2.webp",
+          "img/worlds/casino-exterior-v3.webp",
           "img/worlds/grove-front.webp", "img/worlds/abyss-front.webp", "img/worlds/volcanic-front.webp",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
           "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp",
