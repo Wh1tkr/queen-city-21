@@ -8,6 +8,9 @@ These are unmodified 1024 × 1024 JPEG texture maps downloaded from Poly Haven. 
 | Stone Wall | `stone_wall_diff_1k.jpg`, `stone_wall_nor_gl_1k.jpg`, `stone_wall_rough_1k.jpg` | https://polyhaven.com/a/stone_wall | Charlotte Baglioni (photography), Dario Barresi (processing) |
 | Dark Wood | `dark_wood_diff_1k.jpg`, `dark_wood_nor_gl_1k.jpg`, `dark_wood_rough_1k.jpg` | https://polyhaven.com/a/dark_wood | Dario Barresi (baking), Dimitrios Savva (photography), Rico Cilliers (tiling) |
 | Marble 01 | `marble_01_diff_1k.jpg`, `marble_01_nor_gl_1k.jpg`, `marble_01_rough_1k.jpg` | https://polyhaven.com/a/marble_01 | Rob Tuytel |
+| Brown Mud Leaves 01 (Grove ground) | `brown_mud_leaves_01_{diff,nor_gl,rough}_1k.webp` | https://polyhaven.com/a/brown_mud_leaves_01 | Rob Tuytel |
+| Rock Ground (Volcanic ground) | `rock_ground_{diff,nor_gl,rough}_1k.webp` | https://polyhaven.com/a/rock_ground | Rob Tuytel |
+| Bark Brown 02 (Grove trunks and roots) | `bark_brown_02_{diff,nor_gl,rough}_1k.webp` | https://polyhaven.com/a/bark_brown_02 | Rob Tuytel |
 
 These assets are published under **CC0**: https://polyhaven.com/license. Poly Haven's website text, logos and example renders are not included.
 
@@ -18,3 +21,5 @@ Official download URL format:
 `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/<asset>/<asset>_<diff|nor_gl|rough>_1k.jpg`
 
 The original six files total 3,971,950 bytes. The Grand Casino pilot adds six maps totaling 2,180,614 bytes; all twelve total 6,152,564 bytes. They were added on December 13, 2026. [Grand Casino source manifest](casino-sources.json) records the new maps' original URLs, sizes, dimensions and SHA-256 hashes.
+
+The three outdoor sets were added on December 19, 2026. Unlike the earlier JPEGs they are served as WebP conversions of the 1k JPEGs (nine files, 3,060,180 bytes instead of 8,119,807), so the offline cache grows less on phones. [Outdoor source manifest](outdoor-sources.json) records each original URL, size and SHA-256 and the served file's size.

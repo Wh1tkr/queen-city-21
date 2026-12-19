@@ -1,6 +1,19 @@
-**Status snapshot:** 2026-12-19T01:35Z
+**Status snapshot:** 2026-12-19T03:50Z
 
-## HD-001 — sharper 3D worlds, claimed by Claude 2026-12-19T00:40Z
+## HD-002 — Casino window view and scanned outdoor ground, claimed by Claude 2026-12-19T03:50Z
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main c4a1b76. Justin said Yes (03:39Z) to the two look-and-feel items found after HD-001: the soft Casino window city view and the plain procedural ground and trunks in the outdoor worlds. Files: table-scene.js, img/materials/ (nine CC0 Poly Haven maps as WebP plus outdoor-sources.json and README), img/worlds/casino-exterior-v3.webp (in progress), sw.js (cache v18-hd2), scripts/stamp_build.py, tests/test_offline.py, status/log.
+
+Changes: Grove ground uses Brown Mud Leaves 01, Volcanic ground uses Rock Ground, Grove trunks, forks and roots use Bark Brown 02 (all Rob Tuytel, CC0, served as WebP, 3,060,180 bytes for nine maps), with a broad grey mottle at terrain scale to hide the 4 m repeat. Maps load only in their world and keep the old procedural surface until decoded. Lodge already used scanned wood floor and stone, so it is unchanged. Casino window view is casino-exterior-v3.webp: v2 upscaled 4x with Real-ESRGAN x4plus, reduced to 3548x1774 and tone matched (mean RGB within 1 level). Build f4f3259cc0b4.
+
+Tests (Chromium in the cloud): Node 87/87, test_offline 4/4, test_cinematic_table 21/21 (on 198372b, before the window image). Before/after laptop renders of Grove, Volcanic and Casino checked. Not run: WebKit, physical devices. Next: PR, CI, merge, publish.
+
+
+## HD-001 — sharper 3D worlds, published by Claude 2026-12-19T02:40Z
+
+Justin chose Publish now (decision card 02:34Z). PR #78 merged as 35c834b9837b276d7b467a524ef647be35ca6e22. gh-pages a4e2109bd816ea03966d105d7bb3e365159ce62b overlays index.html, table-scene.js, sw.js, img/worlds/{grove,abyss,volcanic}-front.webp and the status/log from main; the three runtime blobs match main. Pages run 50432468800 succeeded. Live build 751eb1790741. Public bytes not fetched (proxy blocks github.io). PR CI: 44 of 46 passed; Save reliability test_webgl_chat fails with the same numbers on main c71964f; WebKit shared test_no_coach_hints_at_a_shared_table failed twice (turn race, also failed in run 50409470057 before this PR; passed on head c84db1d). Claim released. Next: Justin checks Grove/Abyss/Volcanic on his iPhone and iPad; casino window upscale and CC0 ground/bark/rock materials are the next graphics steps.
+
+### HD-001 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main c71964f, build eaca4242a517. Justin asked what is next to make all graphics top quality and HD, then said keep working. Files: table-scene.js, img/worlds/{grove,abyss,volcanic}-front.webp, sw.js (cache v17-hd), scripts/stamp_build.py, status/log.
 
