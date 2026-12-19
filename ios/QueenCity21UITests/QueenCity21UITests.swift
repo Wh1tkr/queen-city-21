@@ -35,9 +35,9 @@ final class QueenCity21UITests: XCTestCase {
         XCTAssertTrue(seat.waitForExistence(timeout: 20))
         seat.tap()
         let menu = button(startingWith: "Menu")
-        // The first 3D table keeps the simulator's web process busy for about half a minute in CI
-        // (software rendering), so give it time before the table controls can be read.
-        XCTAssertTrue(menu.waitForExistence(timeout: 60))
+        // The first 3D table keeps the simulator's web process busy in CI (software rendering): about
+        // half a minute in most runs, over a minute in some, so give it time before the controls can be read.
+        XCTAssertTrue(menu.waitForExistence(timeout: 180))
         menu.tap()
         tap(startingWith: "Settings")
 

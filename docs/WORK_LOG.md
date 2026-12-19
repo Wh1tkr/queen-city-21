@@ -1635,3 +1635,7 @@ Simulator run 50518093856 on a559492 failed the launch step with the table up an
 ## 2026-12-19T18:00Z — iPhone UI test: Settings wait (Claude)
 
 Run 50519078948 on 9635765: launch passed (home shown); the server logged a request that arrived 10 s after its connection opened, which the old 15 s cut would have come close to dropping. The UI test passed the new 60 s Menu wait (the page was blocked about 30 s after Take a seat) but failed waiting 10 s for Settings after tapping Menu, while the first 3D world was still loading. The sheet-button wait in QueenCity21UITests is now 30 s; no assertion removed.
+
+## 2026-12-19T18:15Z — iPhone UI test: longer Menu wait after the first 3D table (Claude)
+
+Seven simulator runs on the fixes (9635765 x4, de8e590 x3): the app launched and showed the home screen in all seven, with no page errors. Five passed the whole job. The two failures were both in the UI test after Take a seat, while the first 3D table loaded with software rendering: 50519078948 (10 s Settings wait, fixed in de8e590) and 50520357894 on de8e590, where the page log shows the web process gave no update for over 60 s after the tap and the accessibility tree was empty, so the 60 s Menu wait ran out. The Menu wait is now 180 s; no assertion removed. Real iPhones render with the GPU and were not measured here.
