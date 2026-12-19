@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-19T19:45Z
+**Status snapshot:** 2026-12-19T20:05Z
+
+## SKY-001/SKY-002 — Skyship Deck world, planned by Claude 2026-12-19T20:05Z (not started)
+
+Justin chose world option 2 of 5 (19:48Z: "Let's start with number 2. Plan it out. I want it perfect. HD visuals, moving graphics, everything."). Plan doc: https://claude.ai/artifact/6zSn86icJsb6S1e7kM1FzT. A seventh 3D world: an airship's open teak deck above a sunset cloud sea, with three cloud layers, propellers, pennants, rigging, floating islands with waterfalls, birds, recorded wind and creak loops, and game reactions (weather on a losing streak, clouds parting on big wins, a cloud bank on reshuffle). Steps: (1) look check, three AI sky panoramas plus a deck concept for Justin to pick, along with crew yes/no and fixed golden hour vs slow sunset-to-night; (2) SKY-001, the world, chips, table, sound and motion; (3) SKY-002, game reactions, dealer welcome lines and crew. Added at the end of the world list (index 6) so saved choices stay valid. Gate per release: renders on phone, tablet and laptop, frame time no worse than the heaviest current world, CI green, Justin's iPhone check. Nothing claimed yet. Next: step 1 art.
 
 ## JOKES-001 — new dealer jokes and funnier chat replies, published by Claude 2026-12-19T19:45Z
 

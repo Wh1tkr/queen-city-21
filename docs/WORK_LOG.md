@@ -1663,3 +1663,7 @@ Tests in cloud Chromium: Node 91/91; test_sound 3/3; test_table_chat 1 ran, 3 sk
 ## 2026-12-19T19:45Z — JOKES-001 published by Claude
 
 PR #90 merged as e4bac4e with every CI job green. Auto mode blocked the gh-pages push twice; Justin chose Publish now on the decision card (19:39Z). gh-pages 209d027 overlays index.html, sw.js, both jokes recordings and the status/log from main (blobs match main; all sw.js precache paths present). Pages run 50531034679 succeeded. Live build aa675fa75cbb. Public bytes not fetched (proxy blocks github.io). Claim released.
+
+## 2026-12-19T20:05Z — Claude: Skyship Deck world planned (SKY-001/SKY-002)
+
+Justin asked for five immersive 3D world ideas (19:47Z): Midnight Express, Skyship Deck, Neon Rooftop, Haunted Manor, Tiny Table. He chose Skyship Deck (19:48Z) and asked for a perfect plan. Plan doc: https://claude.ai/artifact/6zSn86icJsb6S1e7kM1FzT. Read before planning: buildWorld() in table-scene.js (worlds hard-coded by index in about 50 places), STUDIO_WORLDS in index.html, journey.js WORLD_IDS (goal is 3 worlds, unaffected). Tools checked: ElevenLabs offers looping Sound Effects v3, and its usage page needs a connector reconnect; Perplexity has 23,154 seat credits left, renewing Dec 21; api.polyhaven.com is blocked by the proxy (dl.polyhaven.org works). No code changed. Next: step 1 look check (three sky panoramas plus a deck concept).
