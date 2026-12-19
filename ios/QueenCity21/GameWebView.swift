@@ -106,8 +106,14 @@ struct GameWebView: UIViewRepresentable {
               session: window.QC21Session && window.QC21Session.state, game: !!window.__bj,
               phase: window.__bj && window.__bj.phase, w: innerWidth, h: innerHeight});
             if (state !== last) { last = state; post('state ' + state); }
-            if (++ticks > 240) clearInterval(timer);
+            else if (ticks % 15 === 0) post('alive');
+            if (++ticks > 600) clearInterval(timer);
           }, 1000);
+          // Shows whether a UI-test tap reached the page, and what it hit.
+          for (const type of ['pointerdown', 'click']) addEventListener(type, e => {
+            const t = e.target && e.target.closest ? (e.target.closest('button,[role=button],a,label') || e.target) : e.target;
+            post(type + ' ' + (t && (t.id || t.getAttribute && t.getAttribute('aria-label') || (t.textContent || '').trim().slice(0, 40) || t.tagName)));
+          }, true);
           addEventListener('pagehide', () => post('pagehide'));
         })();
         """#
