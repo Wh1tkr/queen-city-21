@@ -33,7 +33,9 @@ final class QueenCity21UITests: XCTestCase {
         XCTAssertTrue(seat.waitForExistence(timeout: 20))
         seat.tap()
         let menu = button(startingWith: "Menu")
-        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        // The first 3D table keeps the simulator's web process busy for about half a minute in CI
+        // (software rendering), so give it time before the table controls can be read.
+        XCTAssertTrue(menu.waitForExistence(timeout: 60))
         menu.tap()
         tap(startingWith: "Settings")
 
@@ -52,7 +54,7 @@ final class QueenCity21UITests: XCTestCase {
         seat.tap()
 
         let chip = button(startingWith: "Add $25 chip")
-        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        XCTAssertTrue(chip.waitForExistence(timeout: 30))
         chip.tap()
         let deal = button(startingWith: "Deal $25")
         XCTAssertTrue(deal.waitForExistence(timeout: 5), "The selected chip must become a $25 wager.")

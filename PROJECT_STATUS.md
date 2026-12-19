@@ -1,4 +1,4 @@
-**Status snapshot:** 2026-12-19T17:00Z
+**Status snapshot:** 2026-12-19T17:50Z
 
 ## HD-005 — world-matched chips and Ocean table fix, claimed by Claude 2026-12-19T16:45Z
 
@@ -7,6 +7,8 @@ Owner Claude, branch claude/project-thread-wtx9g1 from main after PR 87. Justin 
 Four new chip collections drawn in chip-art.js and offered in Tables & Worlds: Everdawn leaf (laurel branches, birch rings; Grove), Sea glass (wave lines, bubbles; Ocean), Molten basalt (glowing cracks; Volcanic), Holly & snow (holly, berries, snowflakes; Lodge). The Grove, Ocean, Volcanic and Lodge presets now pick them; Casino keeps Gilded and Astral keeps Obsidian. One-time migration (look.worldChips): a saved look still on that world's old default (Grove/Volcanic/Lodge gilded, Ocean ceramic) moves to the new set; any other chosen collection is kept. Not club items, so never locked. No new asset files, so sw.js unchanged.
 
 Ocean table fix: since HD-004 the Ocean table, rail and chips rendered black in Chromium software GL (main 14522a6 too; HD-003 base was fine). Cause: the bump-mapped seabed disk gave a NaN normal in the reflection cube capture, and the blurred NaN turned every reflection black. A guard in three's normal_fragment_maps chunk falls back to the unbumped normal when the bumped one is not finite. Whether real iPhones showed it is unknown.
+
+iPhone startup failure (Justin, 17:14Z: find and fix it): the simulator job failed about 1 run in 4 in two ways. Startup diagnostics (DEBUG-only page log, server log) showed (1) the local game server closed every connection after 15 s, even one WebKit had opened but not yet written its request on a busy simulator, and even a large file still being sent; in failing runs the page arrived about 44 s late or never ("Frame load interrupted"), or a cut-off script left the table up without the home screen; (2) after Take a seat the first 3D table keeps the simulator's web process busy for 20-30 s, longer than the UI test's 10 s wait for Menu. Fix: the server now closes only a connection with no complete request after 90 s and lets responses finish; the UI test waits 60 s for Menu and 30 s for the $25 chip. Proof pending: repeated simulator runs.
 
 Tests (cloud Chromium): Node 91/91, test_club + test_offline 7/7; phone renders of all six worlds plus migrated Grove/Volcanic/Lodge (gilded) and Ocean (ceramic) checked by eye. Not run: WebKit, physical iPhone. Next: PR, CI, merge, publish.
 

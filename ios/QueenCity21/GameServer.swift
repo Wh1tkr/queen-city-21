@@ -69,12 +69,14 @@ final class GameServer: ObservableObject {
 // All connection callbacks and access to the active connection list use this serial queue.
 private final class GameFiles {
     static let port: NWEndpoint.Port = 53921
+    static let requestDeadline: TimeInterval = 90
     static let authority = "127.0.0.1:" + String(port.rawValue)
     let queue = DispatchQueue(label: "QueenCity21.game-files")
     let prefix: String
     private let files: [String: URL]
     private var active = [ObjectIdentifier: NWConnection]()
     private var requested = [ObjectIdentifier: String]()
+    private var opened = [ObjectIdentifier: Date]()
     private let log = Logger(subsystem: "com.wh1tkr.queencity21", category: "GameServer")
     private let headerLimit = 16384
     private let endOfHeaders = Data("\r\n\r\n".utf8)
@@ -113,22 +115,26 @@ private final class GameFiles {
         guard active.count < 48 else { connection.cancel(); return }
         let key = ObjectIdentifier(connection)
         active[key] = connection
+        opened[key] = Date()
         connection.stateUpdateHandler = { [weak self, weak connection] state in
             switch state {
             case .failed: connection?.cancel()
             case .cancelled:
                 self?.active.removeValue(forKey: key)
                 self?.requested.removeValue(forKey: key)
+                self?.opened.removeValue(forKey: key)
             default: break
             }
         }
         connection.start(queue: queue)
-        queue.asyncAfter(deadline: .now() + 15) { [weak self, weak connection] in
-            guard let connection = connection else { return }
-            if let self = self, self.active[key] != nil {
-                let path = self.requested[key] ?? "no request yet"
-                self.log.notice("Closing a connection still open after 15 s: \(path, privacy: .public)")
-            }
+        // Only a connection that never sends a complete request is closed here. WebKit can open a
+        // connection well before it writes the request on a busy device, and closing it then, or
+        // cutting off a large file part way through, left the page blank or half loaded. Once a
+        // response starts, the connection closes when the send finishes or fails.
+        queue.asyncAfter(deadline: .now() + Self.requestDeadline) { [weak self, weak connection] in
+            guard let self = self, let connection = connection,
+                  self.active[key] != nil, self.requested[key] == nil else { return }
+            self.log.notice("Closing a connection with no request after \(Int(Self.requestDeadline)) s")
             connection.cancel()
         }
         read(connection, pending: Data())
@@ -172,6 +178,10 @@ private final class GameFiles {
         guard headers["host"] == Self.authority else { return send("400 Bad Request", over: connection) }
         let target = request[1].prefix { $0 != "?" }
         requested[ObjectIdentifier(connection)] = String(target.dropFirst(min(prefix.count, target.count)))
+        if let start = opened[ObjectIdentifier(connection)], -start.timeIntervalSinceNow > 10 {
+            let wait = Int(-start.timeIntervalSinceNow)
+            log.notice("Request arrived \(wait) s after its connection opened: \(String(target.dropFirst(min(self.prefix.count, target.count))), privacy: .public)")
+        }
         guard target.hasPrefix(prefix) else { return send("404 Not Found", over: connection) }
         let relative = String(target.dropFirst(prefix.count))
         // Request text is only a dictionary key. It never becomes a filesystem path.
