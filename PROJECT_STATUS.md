@@ -1,6 +1,18 @@
-**Status snapshot:** 2026-12-19T13:35Z
+**Status snapshot:** 2026-12-19T15:55Z
 
-## HD-003 — 3D add-ons: ambient occlusion and grown trees, built by Claude 2026-12-19T05:35Z
+## HD-004 — scanned table materials, world reflections, glow and sharper backdrop sides (claimed by Claude 2026-12-19T15:00Z, updated 15:55Z)
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main 23389ac. Justin asked what other big graphics improvements were possible (14:36Z), then said "Let's do all of it" (14:57Z). Files: table-scene.js, vendor/qc21-post.js (adds UnrealBloomPass), img/materials/table/ (14 CC0 Poly Haven WebP maps, README, sources.json), img/worlds/{grove,abyss,volcanic}-hd.webp (+backdrop-hd.provenance.json), sw.js (cache qc21-shell-v21-hd4), scripts/stamp_build.py, index.html, tests/test_offline.py, tests/test_cinematic_table.py, status/log. Build 24309750cf08 (stamp idempotent).
+
+Changes: scanned felt (caban), velvet, linen, suede, leather and wood replace the 256 px noise textures; every world reflects its own scenery and sky (was Casino only); bloom glow on lava, candles, fire, sparks, fireflies and lamps (runs only where ambient occlusion runs, so not on software renderers); Grove, Ocean and Volcanic panoramas served at 2x (3548x1774) with the original as fallback. Tests (cloud Chromium): Node 91/91, test_offline 4/4, test_cinematic_table 24/25 then the failing panorama test fixed and 1/1. Software-renderer cost about +4% per frame plain, +10% with AO and bloom. Not run: WebKit, physical phones. Next: PR, CI, merge, publish.
+
+
+## HD-003 — 3D add-ons: ambient occlusion and grown trees, published by Claude 2026-12-19T14:40Z
+
+Justin said "Push live" (13:23Z). PR #82 merged as b65a42f3f8f43532615d147cc51cac0c5b6e1b34 (merged with BAR-001 main 9a7bc2f). gh-pages b3c489b overlays index.html, table-scene.js, sw.js, vendor/qc21-post.js, vendor/qc21-trees.js, vendor/ez-tree-LICENSE.txt and the status/log from main; the five runtime blobs match main. Pages run 50499377692 succeeded. Live build e2ec5e38fd1e. Public bytes not fetched (proxy blocks github.io). PR CI on the merged head: every job passed, including WebKit core, worlds and shared and build-and-launch, except Save reliability test_webgl_chat (same numbers as main, commented on the PR). Claim released. Next: Justin checks Grove trees, Lodge pines and ambient occlusion on his iPhone; real phone frame rates still unmeasured.
+
+### HD-003 build notes
+
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main 2140ab8, build 13ed4b63c561. Justin said "Add the plugins" (04:54Z). N8AO ambient occlusion (CC0, vendor/qc21-post.js; half resolution on phones, off on software GL) and EZ-Tree trees (MIT, vendor/qc21-trees.js, its unlicensed images left out): six trees and nine bushes in the Grove, 36 snowy 3D pines outside the Lodge windows, CC0 bark. KTX2 measured and not added (sharpness or about 7x download per backdrop). Tests: Node 87/87, test_offline 4/4, test_cinematic_table 20/21 under load with the failing dealer peek test passing alone here and on main. Not run: WebKit, physical devices, real phone frame rates. HD-002's post-merge WebKit core job passed (28 min). PR #82: WebKit worlds panorama test samples the globe with AO off. Justin said "Push live" (13:23Z); merged with BAR-001 main 9a7bc2f, build e2ec5e38fd1e, Node 91/91 and offline+cinematic 25/25 in Chromium. Next: CI, merge, publish.
 

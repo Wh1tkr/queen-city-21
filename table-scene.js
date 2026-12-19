@@ -27,7 +27,7 @@
   // are not shipped; the game supplies CC0 bark and drawn leaf sprays.
   const treesURL = new URL('./vendor/qc21-trees.js', scriptURL).href;
   let treeModule = null, treeLoading = null, lodgeSheetPines = null;
-  let post = null, postModule = null, aoWanted = null, postLoading = null, gpuKnown = false;
+  let post = null, postModule = null, aoWanted = null, bloomWanted = true, postLoading = null, gpuKnown = false;
   const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp',riverboat:'cards/back-riverboat.webp',peacock:'cards/back-peacock.webp',celestial:'cards/back-celestial.webp',botanical:'cards/back-botanical.webp',koi:'cards/back-koi.webp',glass:'cards/back-glass.webp'};
   const resources = new Set();
   const keep = value => (resources.add(value), value);
@@ -42,14 +42,35 @@
     return t;
   }
   function rng(seed) { return () => ((seed = Math.imul(1664525, seed) + 1013904223 | 0) >>> 0) / 4294967296; }
-  function fabric(kind) {
-    const [c, x] = canvas(256), noise = rng(kind === 'leather' ? 103 : 41), leather = kind === 'leather';
-    x.fillStyle = leather ? '#999999' : '#b8b8b8'; x.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 19000; i++) {
-      const b = Math.floor(125 + noise() * 95); x.fillStyle = `rgba(${b},${b},${b},${leather ? .4 : kind === 'baize' ? .78 : .22})`;
-      x.fillRect(noise() * 256, noise() * 256, leather ? 1.8 : kind === 'baize' ? 1.4 : .8, leather ? 1.5 : 2.2);
+  // Light sources mark themselves for the bloom pass (buildPost) with an
+  // alpha above 1 in the half-float scene image. Every other surface keeps
+  // alpha 1, so white cards, chips and felt never bloom. Additive glows add
+  // to alpha already. Without the post chain the alpha is simply unused.
+  function emits(mat,amount=1){
+    mat.blending=THREE.CustomBlending;
+    if(mat.transparent){
+      // Colour blends exactly as before; the source alpha adds to the mask.
+      mat.blendSrc=THREE.SrcAlphaFactor;mat.blendDst=THREE.OneMinusSrcAlphaFactor;
+      mat.blendSrcAlpha=THREE.OneFactor;mat.blendDstAlpha=THREE.OneFactor;
+    }else{
+      mat.blendSrc=mat.blendSrcAlpha=THREE.OneFactor;mat.blendDst=mat.blendDstAlpha=THREE.ZeroFactor;
+      mat.opacity=1+amount;
     }
-    if(kind==='linen'){
+    return mat;
+  }
+  function fabric(kind, base) {
+    const [c, x] = canvas(base ? 1024 : 256), noise = rng(kind === 'leather' ? 103 : 41), leather = kind === 'leather';
+    if (base) { x.drawImage(base, 0, 0, 1024, 1024); x.scale(4, 4); }
+    else {
+      x.fillStyle = leather ? '#999999' : '#b8b8b8'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 19000; i++) {
+        const b = Math.floor(125 + noise() * 95); x.fillStyle = `rgba(${b},${b},${b},${leather ? .4 : kind === 'baize' ? .78 : .22})`;
+        x.fillRect(noise() * 256, noise() * 256, leather ? 1.8 : kind === 'baize' ? 1.4 : .8, leather ? 1.5 : 2.2);
+      }
+    }
+    if(base&&(kind==='linen'||kind==='velvet')){
+      // The photographed weave already carries these.
+    }else if(kind==='linen'){
       for(let i=0;i<256;i+=3){x.fillStyle=i%6?'#ffffff0b':'#0000000c';x.fillRect(i,0,1,256);x.fillRect(0,i,256,1);}
     }else if(kind==='diamond'){
       x.strokeStyle='#e9e9e929';x.lineWidth=.85;for(let i=-256;i<512;i+=48){x.beginPath();x.moveTo(i,0);x.lineTo(i+256,256);x.moveTo(i,0);x.lineTo(i-256,256);x.stroke();}
@@ -63,7 +84,76 @@
     }else if(kind==='marble'){
       x.strokeStyle='#f8f8f81b';for(let line=0;line<9;line++){x.lineWidth=line%3===0?3:1;x.beginPath();for(let i=0;i<=256;i+=4){const y=line*34+Math.sin(i/36+line)*18+Math.sin(i/13)*3;i?x.lineTo(i,y):x.moveTo(i,y);}x.stroke();}
     }
-    return texture(c, leather ? [8, 2] : ['diamond','hex','topography','marble'].includes(kind) ? [3,3] : kind==='baize' ? [4,4] : [12,12]);
+    return texture(c, base ? SCAN[kind][3] : leather ? [8, 2] : ['diamond','hex','topography','marble'].includes(kind) ? [3,3] : kind==='baize' ? [4,4] : [12,12]);
+  }
+  // Photographed cloth, leather and wood for the table (Poly Haven, CC0;
+  // img/materials/table/README.md). Greyscale albedo keeps the player's
+  // chosen colours; the procedural surfaces stay until the photographs decode.
+  // [file stem, albedo size, roughness map, repeat, normal strength]
+  const SCAN={baize:['caban','1k',false,[3,3],1.4],diamond:['caban','1k',false,[3,3],1.4],hex:['caban','1k',false,[3,3],1.4],
+    topography:['caban','1k',false,[3,3],1.4],velvet:['velour_velvet','512',false,[4,4],.8],linen:['rough_linen','512',false,[5,5],.9],
+    leather:['leather_white','1k',true,[10,2],.7],suede:['scuba_suede','512',false,[10,2],.6],wood:['wood_table_001','1k',true,[3,2],.6]};
+  const scanImages=new Map();
+  function scanImage(file){
+    if(!scanImages.has(file))scanImages.set(file,new Promise((done,fail)=>{
+      const image=new Image();image.onload=()=>done(image);image.onerror=fail;
+      image.src=new URL('img/materials/table/'+file,scriptURL).href;
+    }));
+    return scanImages.get(file);
+  }
+  function tableScan(kind){
+    const [name,size,rough]=SCAN[kind];
+    const files=[name+(kind==='wood'?'_tint_1k':'_grey_'+size)+'.webp',name+'_nor_gl_1k.webp'];
+    if(rough)files.push(name+'_rough_512.webp');
+    return Promise.all(files.map(scanImage));
+  }
+  function scanTexture(image,repeat,color,rotate){
+    const t=keep(new THREE.Texture(image));if(color)t.colorSpace=THREE.SRGBColorSpace;
+    t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...repeat);
+    // The wood photograph's grain runs vertically; the table's runs along u.
+    if(rotate){t.center.set(.5,.5);t.rotation=Math.PI/2;}
+    t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t;
+  }
+  const dropTexture=t=>{if(t){t.dispose();resources.delete(t);}};
+  let feltLoad=0,feltNormal=null,railLoad=0,railScan=null,tableWood=null;
+  let railScans={};
+  function scanFelt(kind){
+    const request=++feltLoad,generation=epoch;
+    if(feltNormal&&feltMat.normalMap!==feltNormal)feltNormal=null;
+    if(!SCAN[kind])return;
+    tableScan(kind).then(([grey,normal])=>{
+      if(disposed||request!==feltLoad||generation!==epoch||feltKind!==kind)return;
+      const next=fabric(kind,grey);dropTexture(feltTexture);dropTexture(feltNormal);
+      feltTexture=next;feltNormal=scanTexture(normal,SCAN[kind][3]);
+      feltMat.map=feltTexture;feltMat.bumpMap=null;feltMat.normalMap=feltNormal;
+      feltMat.normalScale.setScalar(SCAN[kind][4]);feltMat.needsUpdate=true;requestPaint();
+    },()=>{});
+  }
+  function railSet(kind){
+    if(railScans[kind])return Promise.resolve(railScans[kind]);
+    const generation=epoch,rotate=kind==='wood';
+    return tableScan(kind).then(([map,normal,rough])=>{
+      if(disposed||generation!==epoch)return null;
+      const repeat=SCAN[kind][3];
+      return railScans[kind]={map:scanTexture(map,repeat,true,rotate),normalMap:scanTexture(normal,repeat,false,rotate),
+        roughnessMap:rough?scanTexture(rough,repeat,false,rotate):null,normal:SCAN[kind][4]};
+    },()=>null);
+  }
+  function applyScan(mat,set){
+    mat.map=set.map;mat.bumpMap=null;mat.normalMap=set.normalMap;mat.roughnessMap=set.roughnessMap;
+    mat.normalScale.setScalar(set.normal);mat.needsUpdate=true;
+  }
+  function scanRail(material){
+    const kind=material==='wood'?'wood':material==='suede'?'suede':['carbon','stone','metal'].includes(material)?null:'leather';
+    const request=++railLoad;railScan=kind;
+    if(!kind){railMat.normalMap=railMat.roughnessMap=null;return;}
+    railSet(kind).then(set=>{
+      if(!set||request!==railLoad||railScan!==kind)return;
+      applyScan(railMat,set);requestPaint();
+    });
+  }
+  function scanWood(){
+    railSet('wood').then(set=>{if(set){applyScan(woodMat,set);tableWood=set;requestPaint();}});
   }
   function carbon(){
     const [c,x]=canvas(128);x.fillStyle='#767a7d';x.fillRect(0,0,128,128);
@@ -532,6 +622,7 @@
     feltMat = material({color:'#126047',map:feltTexture,bumpMap:feltTexture,bumpScale:.035,roughness:.96,metalness:0});
     railMat = material({color:'#172326',map:leatherTexture,bumpMap:leatherTexture,bumpScale:.05,roughness:.47,metalness:.04});
     woodMat = material({color:'#543728',map:woodTexture,roughness:.38,metalness:.08});
+    railScans={};feltNormal=null;tableWood=null;railScan=null;scanFelt('baize');scanWood();
     trimMat = material({color:'#c8a96a',roughness:.27,metalness:.76});
     edgeMat = material({color:'#d9bd82',emissive:'#b38940',emissiveIntensity:.32,roughness:.45,metalness:.5});
     // Perimeter occlusion and overlapping pools of light in felt space.
@@ -1862,6 +1953,7 @@
   // Each point follows its own wind/current, fading through the wrap.
   function drift(geometry,kind,color,size){
     const mat=keep(new THREE.PointsMaterial({size,color,transparent:true,depthWrite:false,toneMapped:false}));
+    if(kind==='spark'||kind==='firefly')emits(mat);
     mat.customProgramCacheKey=()=> 'drift-'+kind;
     mat.onBeforeCompile=shader=>{
       shader.uniforms.roomTime=roomTime;
@@ -2057,7 +2149,7 @@
   function barCandles(){
     const holder=keep(new THREE.CylinderGeometry(.23,.2,.34,16)),wick=keep(new THREE.LatheGeometry(
       [[0,-1],[.78,-.78],[1,-.35],[.57,.34],[0,1.36]].map(([x,y])=>new THREE.Vector2(x,y)),12));
-    const amber=keep(new THREE.MeshBasicMaterial({color:'#c47b38'})),gold=keep(new THREE.MeshBasicMaterial({color:'#fff3bb',toneMapped:false}));
+    const amber=keep(new THREE.MeshBasicMaterial({color:'#c47b38'})),gold=emits(keep(new THREE.MeshBasicMaterial({color:'#fff3bb',toneMapped:false})),1.2);
     const places=[-5.5,-2.1,2.1,5.5];
     glowBatch(scenery,places.map(x=>[x,1.6,-15.89,1.33,1.55]));
     for(const x of places){
@@ -2074,18 +2166,30 @@
   // The panorama globe and its sharp front plate share one shader. rect maps
   // the mesh's own UVs back to the full panorama, so animated water, glints
   // and lava stay registered across both.
+  // 1 while the reflection probe captures the panorama with a plain cube camera.
+  const backdropProbe={value:0};
   function backdropShader(rect,fade){
     return shader=>{
       shader.uniforms.plateRect={value:new THREE.Vector4(...rect)};shader.uniforms.plateFade={value:fade};
+      shader.uniforms.backdropProbe=backdropProbe;
       flowingLandscape(shader);
-      shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
+      // Bright warm parts of the painted backdrop (lava, sunset, fire) join
+      // the bloom mask; see emits(). The sharp front plate keeps the mask
+      // of the globe beneath it (its alpha blends by MAX).
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        #include <opaque_fragment>
+        if(plateFade<.5)gl_FragColor.a=1.+.9*smoothstep(.5,.95,gl_FragColor.r)*smoothstep(.12,.45,gl_FragColor.r-gl_FragColor.b);
+      `);
+      shader.vertexShader='uniform float backdropProbe;\n'+shader.vertexShader.replace('#include <project_vertex>',`
         #include <project_vertex>
+        if(backdropProbe < .5){
         float aspect = projectionMatrix[1][1] / projectionMatrix[0][0];
         // On a wide table the camera looks down toward the chips. Keep
         // the far horizon in the small strip of sky above the back rail.
         float wide = smoothstep(0.58, 1.55, aspect);
         gl_Position.xy *= mix(0.34, 0.56, wide);
         gl_Position.y -= wide * 0.42 * gl_Position.w;
+        }
       `);
     };
   }
@@ -2093,7 +2197,7 @@
     // One equirectangular image around the camera. Face its centre toward
     // the dealer (-Z), with increasing longitude to the player's right.
     globe=mesh(new THREE.SphereGeometry(61,96,48),keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false})));
-    globe.scale.x=-1;globe.rotation.y=-Math.PI/2;globe.renderOrder=-30;
+    globe.scale.x=-1;globe.rotation.y=-Math.PI/2;globe.renderOrder=-30;emits(globe.material,0);
     globe.visible=false;
     // A narrow phone would see only ~22 degrees of the distant landscape.
     // Widen its perspective uniformly, leaving the play camera, foreground
@@ -2106,6 +2210,8 @@
     frontPlate=mesh(new THREE.SphereGeometry(60.8,72,48,PLATE.u0*2*Math.PI,PLATE.du*2*Math.PI,PLATE.t0*Math.PI,(PLATE.t1-PLATE.t0)*Math.PI),
       keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,transparent:true,fog:false,toneMapped:false})),globe);
     frontPlate.renderOrder=-29;frontPlate.visible=false;
+    Object.assign(frontPlate.material,{blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+      blendEquationAlpha:THREE.MaxEquation});
     frontPlate.material.onBeforeCompile=backdropShader([PLATE.u0,1-PLATE.t1,PLATE.du,PLATE.t1-PLATE.t0],1);
 
     facade=new THREE.Group();scene.add(facade);
@@ -2158,11 +2264,19 @@
       image.onload=image.onerror=null;
       image.removeAttribute('src');
       globe.material.map=map;globe.material.needsUpdate=true;globe.visible=true;frontPlate.visible=!!frontPlate.material.map;
+      casinoProbeDirty=true;
       host.dataset.panorama=world;
       requestPaint();
     };
-    image.onerror=()=>{if(image===panorama)host.dataset.panorama='error'};
-    image.src=new URL('img/worlds/'+world+'.png',scriptURL).href;
+    // Grove, Ocean and Volcanic have a 2x panorama (img/worlds/<world>-hd.webp)
+    // so the sides and back stay sharp too; the original is the fallback.
+    const hd=['grove','abyss','volcanic'].includes(world),original=new URL('img/worlds/'+world+'.png',scriptURL).href;
+    image.onerror=()=>{
+      if(image!==panorama)return;
+      if(image.src!==original){image.src=original;return;}
+      host.dataset.panorama='error';
+    };
+    image.src=hd?new URL('img/worlds/'+world+'-hd.webp',scriptURL).href:original;
     // The sharp front image is optional: the full panorama already covers
     // these directions, so a failed or late load only keeps the softer view.
     const front=new Image();front.decoding='async';
@@ -2171,7 +2285,7 @@
       const map=keep(new THREE.Texture(front));
       map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());map.needsUpdate=true;
       frontPlate.material.map=map;frontPlate.material.needsUpdate=true;frontPlate.visible=globe.visible;
-      host.dataset.backdrop='sharp';
+      host.dataset.backdrop='sharp';casinoProbeDirty=true;
       requestPaint();
     };
     front.src=new URL('img/worlds/'+world+'-front.webp',scriptURL).href;
@@ -2194,7 +2308,7 @@
         mat.normalScale.setScalar(finish.normal??(name==='stone_wall'?.76:.46));
         mat.roughness=finish.roughness??.9;mat.bumpMap=null;mat.bumpScale=1;mat.needsUpdate=true;
         finish.onReady?.(mat);
-        if(room===scenery&&worldIndex===0)casinoProbeDirty=true;
+        if(room===scenery)casinoProbeDirty=true;
         requestPaint();
       }));
       if(slot==='map')layer.colorSpace=THREE.SRGBColorSpace;
@@ -2466,20 +2580,23 @@
     glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=7+strength*11;
     scene.environmentIntensity=p.env;renderer.toneMappingExposure=p.exposure;
     trimMat.roughness=index===0?.38:.34;woodMat.roughness=index===0?.52:.48;
-    if(index===0&&casinoRoom){
+    if(scenery){
       const rig=[hemisphere.color.getHex(),hemisphere.groundColor.getHex(),hemisphere.intensity,
         key.color.getHex(),key.intensity,...key.position.toArray(),rim.color.getHex(),rim.intensity,
         fill.color.getHex(),fill.intensity].join('/');
-      if(casinoRoom.reflectionRig!==rig){casinoRoom.reflectionRig=rig;casinoProbeDirty=true;}
+      if(scenery.userData.reflectionRig!==rig){scenery.userData.reflectionRig=rig;casinoProbeDirty=true;}
     }
     // Keep the one shadow map focused on the playable table. Room furniture
     // gets its own contact shading without another per-frame shadow render.
     shadowDirty=true;
   }
   function casinoProbe(){
-    if(!casinoProbeDirty||worldIndex!==0||!casinoRoom)return;
+    // Every world reflects its own stationary scenery and panorama (it was
+    // Casino only; the other five reflected one painted grey gradient).
+    if(!casinoProbeDirty||!scenery)return;
     casinoProbeDirty=false;
     const room=scenery,probe=new THREE.Scene(),pmrem=new THREE.PMREMGenerator(renderer);
+    const sky=globe.visible&&!!globe.material.map,skyAt=globe.position.clone();
     const cube= new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType,
       generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
     probe.background=new THREE.Color('#10151b');probe.environment=environment;probe.environmentIntensity=.5;
@@ -2494,6 +2611,7 @@
       // capture, so a hidden dealer card can never enter the reflection map.
       renderer.localClippingEnabled=false;renderer.shadowMap.enabled=false;
       probe.add(room);room.position.set(0,-.5,.5);room.updateMatrixWorld(true);
+      if(sky){probe.add(globe);globe.position.set(0,0,0);globe.updateMatrixWorld(true);backdropProbe.value=1;}
       // Capture six independent faces before filtering. Direct fromScene
       // atlas capture produced invalid radiance with the table supports on
       // the tested software WebGL driver; the cube capture stays finite.
@@ -2501,6 +2619,7 @@
       target=pmrem.fromCubemap(cube.texture);
     }finally{
       room.position.set(0,0,0);scene.add(room);room.updateMatrixWorld(true);
+      if(sky){scene.add(globe);globe.position.copy(skyAt);globe.updateMatrixWorld(true);backdropProbe.value=0;}
       renderer.localClippingEnabled=clipping;renderer.shadowMap.enabled=shadow;cube.dispose();pmrem.dispose();
     }
     if(casinoReflection){
@@ -2520,7 +2639,7 @@
       matte:material({roughness:.91}),brass:material({roughness:.4,metalness:.64}),
       wood:material({roughness:.57,map:woodTexture}),
       coated:material({roughness:.68,metalness:.12}),
-      lamp:keep(new THREE.MeshBasicMaterial({toneMapped:false})),
+      lamp:emits(keep(new THREE.MeshBasicMaterial({toneMapped:false})),.7),
       glass:material({roughness:.48,metalness:.02})
     };
     // Break up polished or carved surfaces with object-space grain.
@@ -2787,7 +2906,7 @@
     // gaps below split wood. Cracks follow each log's local grain.
     const random=rng(87242),pose=new THREE.Object3D();
     function charred(geometry,count,log){
-      const mat=keep(new THREE.MeshBasicMaterial({toneMapped:false}));
+      const mat=emits(keep(new THREE.MeshBasicMaterial({toneMapped:false})),.9);
       mat.customProgramCacheKey=()=>log?'split-bark':'banked-coal';
       mat.onBeforeCompile=shader=>{
         shader.uniforms.roomTime=roomTime;
@@ -2829,7 +2948,7 @@
     const ash=keep(new THREE.BufferGeometry()),seeds=[];
     for(let i=0;i<41;i++)seeds.push((random()-.5)*3.35,random(),-13.42+random()*.74);
     ash.setAttribute('position',new THREE.Float32BufferAttribute(seeds,3));
-    const sparks=keep(new THREE.PointsMaterial({color:'#ffad42',size:.048,transparent:true,depthWrite:false,toneMapped:false}));
+    const sparks=emits(keep(new THREE.PointsMaterial({color:'#ffad42',size:.048,transparent:true,depthWrite:false,toneMapped:false})));
     sparks.onBeforeCompile=shader=>{
       shader.uniforms.roomTime=roomTime;
       shader.vertexShader='uniform float roomTime; varying float hot;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
@@ -2850,7 +2969,7 @@
     // Three fuel beds at different depths. Fast wisps rise through slower
     // eddies, with the visible flame front narrowing as the gas cools.
     for(const layer of [0,1,2]){
-      const mat=keep(new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
+      const mat=emits(keep(new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false})));
       mat.onBeforeCompile=shader=>{
         shader.uniforms.roomTime=roomTime;
         shader.uniforms.bed={value:layer};
@@ -3309,7 +3428,7 @@
       part(panes,'#ffffff',x,(top-3.83)/2,z,width-.24,top+3.83-.22,1,b,from,to);
     }
     observationBatch('frame',new THREE.BoxGeometry(),material({roughness:.68,metalness:.12}),coated);
-    observationBatch('lamps',new THREE.BoxGeometry(),keep(new THREE.MeshBasicMaterial({toneMapped:false})),lamps);
+    observationBatch('lamps',new THREE.BoxGeometry(),emits(keep(new THREE.MeshBasicMaterial({toneMapped:false})),.7),lamps);
     // One transparent glazing batch follows the same complete-bay visibility.
     observationBatch('glass',new THREE.PlaneGeometry(),material({color:reef?'#9fbfc2':'#b8c7d0',roughness:.26,metalness:.1,
       transparent:true,opacity:reef?.045:.026,depthWrite:false,side:THREE.DoubleSide}),panes);
@@ -3591,7 +3710,7 @@
   }
   function lavaChannels(random){
     const crust=material({color:'#171619',roughness:.98}),heat=material({color:'#332321',roughness:.92,
-      emissive:'#ffffff',emissiveIntensity:.86,vertexColors:true});
+      emissive:'#ffffff',emissiveIntensity:.86,vertexColors:true});emits(heat,1);
     motions.push(t=>heat.emissiveIntensity=.88+.17*Math.sin(t*2.1));
     heat.customProgramCacheKey=()=> 'fractured-local-heat-v3';
     heat.onBeforeCompile=shader=>{
@@ -3744,7 +3863,7 @@
       });
     }
     worldResources=[...resources].filter(item=>!old.has(item));
-    worldLighting(index);
+    worldLighting(index);casinoProbeDirty=true;
     view();
     if(index>=2&&index<=4)loadPanorama(index);
     else host.dataset.panorama=worlds[index];
@@ -3882,13 +4001,13 @@
       lastLook=keyString;
       const felt=cleanColor(L.felt,'#14764a');feltMat.color.set(felt).multiplyScalar(1.08);
       const nextTexture=['baize','velvet','linen','diamond','hex','topography','marble'].includes(L.texture)?L.texture:'baize';
-      if(nextTexture!==feltKind){feltTexture.dispose();resources.delete(feltTexture);feltTexture=fabric(nextTexture);feltMat.map=feltMat.bumpMap=feltTexture;feltMat.needsUpdate=true;feltKind=nextTexture;}
+      if(nextTexture!==feltKind){dropTexture(feltTexture);dropTexture(feltNormal);feltNormal=null;feltTexture=fabric(nextTexture);feltMat.map=feltMat.bumpMap=feltTexture;feltMat.normalMap=null;feltMat.needsUpdate=true;feltKind=nextTexture;scanFelt(nextTexture);}
       feltMat.roughness=L.texture==='marble'?.58:L.texture==='velvet'?.91:.97;feltMat.bumpScale=L.texture==='velvet'?.013:.032;
       const rail=cleanColor(L.rail,'#6b3a1a');woodMat.color.set(rail);railMat.color.set(rail).multiplyScalar(L.railMaterial==='wood'?.48:.37);
       railMat.map=railMat.bumpMap=L.railMaterial==='wood'?woodTexture:L.railMaterial==='carbon'?carbonTexture:L.railMaterial==='stone'?stoneTexture:L.railMaterial==='metal'?null:leatherTexture;
       railMat.bumpScale=L.railMaterial==='wood'?.045:L.railMaterial==='carbon'?.018:.035;
       if(L.railMaterial==='metal'||L.railMaterial==='stone'){railMat.color.set(rail).multiplyScalar(.64);railMat.metalness=L.railMaterial==='metal'?.77:.12;railMat.roughness=.29;}else{railMat.metalness=L.railMaterial==='carbon'?.24:.04;railMat.roughness=L.railMaterial==='suede'?.88:L.railMaterial==='wood'?.36:.47;}
-      railMat.needsUpdate=true;
+      railMat.normalMap=railMat.roughnessMap=null;railMat.needsUpdate=true;scanRail(L.railMaterial);
       const trim=cleanColor(L.trim,'#ecd28e');trimMat.color.set(trim).lerp(new THREE.Color('#b59f7a'),.24);edgeMat.color.set(trim);edgeMat.emissive.set(cleanColor(L.lightColor,trim));
       const strength=Math.max(0,Math.min(100,+L.intensity||35))/100;edgeMat.emissiveIntensity=L.lighting==='off'?.15:.18+strength*.8;
       glow.color.set(cleanColor(L.lightColor,'#e7b768'));glow.intensity=10+strength*18;
@@ -3951,7 +4070,7 @@
   function buildPost(){
     disposePost();
     if(!postModule||!renderer||!scene||!camera||disposed)return;
-    const {EffectComposer,N8AOPass,OutputPass,SMAAPass}=postModule;
+    const {EffectComposer,N8AOPass,OutputPass,SMAAPass,UnrealBloomPass}=postModule;
     const compact=matchMedia('(pointer:coarse)').matches||Math.min(width,height)<550;
     const composer=new EffectComposer(renderer),dpr=renderer.getPixelRatio();
     composer.setPixelRatio(dpr);
@@ -3967,12 +4086,24 @@
     // to sRGB. Three applies per-material tone mapping to XR targets only.
     const output=new OutputPass(),toScreen=output.render.bind(output);
     output.render=(r,...rest)=>{const tone=r.toneMapping;r.toneMapping=THREE.NoToneMapping;try{toScreen(r,...rest)}finally{r.toneMapping=tone}};
-    composer.addPass(ao);composer.addPass(output);
+    composer.addPass(ao);
+    // Glow only where a light source marked the scene image (emits()):
+    // brightness alone would also bloom white cards and chips.
+    let bloom=null;
+    if(UnrealBloomPass){
+      bloom=new UnrealBloomPass(new THREE.Vector2(Math.max(1,width*dpr),Math.max(1,height*dpr)),.62,.55,0);
+      bloom.highPassUniforms.tBeauty={value:null};
+      bloom.materialHighPassFilter.fragmentShader=`uniform sampler2D tBeauty; varying vec2 vUv;
+        void main(){vec4 s=texture2D(tBeauty,vUv);gl_FragColor=vec4(s.rgb*clamp(s.a-1.,0.,2.),1.);}`;
+      bloom.materialHighPassFilter.needsUpdate=true;
+      bloom.enabled=bloomWanted;composer.addPass(bloom);
+    }
+    composer.addPass(output);
     // Hardware MSAA does not apply inside the composer; SMAA restores
     // smooth edges on the final image.
     composer.addPass(new SMAAPass(Math.max(1,width*dpr),Math.max(1,height*dpr)));
     composer.setSize(Math.max(1,width),Math.max(1,height));
-    post={composer,ao};
+    post={composer,ao,bloom};
   }
   function loadPost(){
     if(!aoEnabled()||post||!renderer)return;
@@ -3987,6 +4118,7 @@
     if(post&&aoEnabled()){
       const beauty=post.ao.beautyRenderTarget;
       if(beauty){beauty.isXRRenderTarget=true;beauty.texture.colorSpace=THREE.LinearSRGBColorSpace;}
+      if(post.bloom)post.bloom.highPassUniforms.tBeauty.value=beauty?.texture||null;
       try{post.composer.render();return}
       catch(error){console.warn(error);disposePost();aoWanted=false;}
     }
@@ -4078,7 +4210,9 @@
     get handFocus(){return handFocusOn},
     set handFocus(value){handFocusOn=!!value;focusStart=0;requestPaint()},
     // Ambient occlusion: true or false forces it, null returns to automatic.
-    get ao(){return{enabled:aoEnabled(),active:!!post,quality:post?{samples:post.ao.configuration.aoSamples,halfRes:post.ao.configuration.halfRes}:null}},
+    get ao(){return{enabled:aoEnabled(),active:!!post,bloom:!!post?.bloom,quality:post?{samples:post.ao.configuration.aoSamples,halfRes:post.ao.configuration.halfRes}:null}},
+    get bloom(){return{enabled:bloomWanted,active:!!post?.bloom?.enabled}},
+    set bloom(value){bloomWanted=value!==false;if(post?.bloom)post.bloom.enabled=bloomWanted;requestPaint()},
     set ao(value){aoWanted=value===null||value===undefined?null:!!value;if(aoEnabled())loadPost();requestPaint()},
     get ambient(){return{...ambientPace,idle:Math.round(performance.now()-lastActivity),running:!!(motionTimer||motionFrame)}},
     set ambient(value){for(const key of ['slow','pause'])if(Number.isFinite(value?.[key]))ambientPace[key]=Math.max(0,value[key]);ambientWake()},

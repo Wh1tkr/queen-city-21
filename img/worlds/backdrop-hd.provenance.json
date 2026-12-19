@@ -1,0 +1,40 @@
+{
+ "added": "2026-12-19",
+ "task": "HD-004",
+ "method": "The side and back of each panorama (U 0.7 to 1.3, all rows, 24 px wrap padding) upscaled 2x with Real-ESRGAN ncnn realesr-animevideov3-x2 (BSD-3, run locally), pasted over a Lanczos 2x of the original with a 32 px feather into the front, then tone-matched to the original with a 10 px blurred gain map. The front stays covered by the 4x <world>-front.webp plate.",
+ "files": [
+  {
+   "served": "img/worlds/grove-hd.webp",
+   "bytes": 972820,
+   "sha256": "e17192d398bd079ba75e4e32aadfb6200183fb74158af699202c46aa720cce09",
+   "size": [
+    3548,
+    1774
+   ],
+   "source": "img/worlds/grove.png",
+   "source_sha256": "2f787275785fdbfd278c7b5225f44e2c465f8072035fab6267a208ae6addb9ee"
+  },
+  {
+   "served": "img/worlds/abyss-hd.webp",
+   "bytes": 837884,
+   "sha256": "cc4d9dd945f15f9f127295a396fabedfc1251be427c88532fd115ddbcd3927c1",
+   "size": [
+    3548,
+    1774
+   ],
+   "source": "img/worlds/abyss.png",
+   "source_sha256": "74e7c3d989748a7fe410abdc69e423f6749f6741bdf008507e1c14fde575f7d0"
+  },
+  {
+   "served": "img/worlds/volcanic-hd.webp",
+   "bytes": 710254,
+   "sha256": "18718ccb50b4b6b3da44cef94c120ff40d2a4c6003f38f1c311179a346e39585",
+   "size": [
+    3548,
+    1774
+   ],
+   "source": "img/worlds/volcanic.png",
+   "source_sha256": "8faced65c90a74e0df4dbe9af0cece8958cedfb92355354266541d07dd3b3c6c"
+  }
+ ]
+}

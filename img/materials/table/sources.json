@@ -1,0 +1,134 @@
+{
+ "license": "CC0 1.0 (https://polyhaven.com/license)",
+ "added": "2026-12-19",
+ "source": "Poly Haven",
+ "processing": "grey: albedo converted to greyscale, mean set to the old procedural texture (176 cloth, 153 leather, 160 suede) and contrast raised so the player's colour still tints it; cloth albedo reduced to 512 px except caban. tint: wood luminance grain on the old tan base. rough: scaled to a mean of 0.9 and reduced to 512 px. nor_gl: unchanged apart from WebP. Script: see docs/WORK_LOG.md HD-004.",
+ "files": [
+  {
+   "served": "img/materials/table/caban_grey_1k.webp",
+   "served_bytes": 345986,
+   "served_sha256": "161caa19868ada77b60365b71485fb65ac0aadceba056a5f989b51761e931b9d",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/caban/caban_diff_1k.jpg",
+   "source_bytes": 715554,
+   "source_sha256": "e6502a2516772c3158d11fc447a4d0972900dc81347334465b99b18f3b09524c",
+   "page": "https://polyhaven.com/a/caban"
+  },
+  {
+   "served": "img/materials/table/caban_nor_gl_1k.webp",
+   "served_bytes": 65092,
+   "served_sha256": "3c8deaba57ee68bd17d504523ae1485456734490b527de0c8c8d5b6431fd3872",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/caban/caban_nor_gl_1k.jpg",
+   "source_bytes": 616486,
+   "source_sha256": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84",
+   "page": "https://polyhaven.com/a/caban"
+  },
+  {
+   "served": "img/materials/table/leather_white_grey_1k.webp",
+   "served_bytes": 279778,
+   "served_sha256": "3e904308dfb9a44fd804f319aede4d2153370f302d700f55242c254f2087125d",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_diff_1k.jpg",
+   "source_bytes": 728363,
+   "source_sha256": "4d916dfe89c9d2b88bf52e0c70c6a9798a5c29c8c2fcb6ba1ab7b7ded9ef3ed5",
+   "page": "https://polyhaven.com/a/leather_white"
+  },
+  {
+   "served": "img/materials/table/leather_white_nor_gl_1k.webp",
+   "served_bytes": 59974,
+   "served_sha256": "728610762fae92da43c8517505a45e83ee478469787d98ad730e71879428fcfe",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_nor_gl_1k.jpg",
+   "source_bytes": 670610,
+   "source_sha256": "51bdac4b76da70dc54c288cffea4ecaf837ebb6ed9264664bf5c9a1fc79aa074",
+   "page": "https://polyhaven.com/a/leather_white"
+  },
+  {
+   "served": "img/materials/table/leather_white_rough_512.webp",
+   "served_bytes": 31562,
+   "served_sha256": "e2f5dfcba65d43780758b2fc6eabfa96a5b645d787b1830b848698e4cad1d961",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_rough_1k.jpg",
+   "source_bytes": 675426,
+   "source_sha256": "dbae1aeb5f9a2a46f7fe758f38811beb6a109021848462032d9a3cd63f187a66",
+   "page": "https://polyhaven.com/a/leather_white"
+  },
+  {
+   "served": "img/materials/table/rough_linen_grey_512.webp",
+   "served_bytes": 18840,
+   "served_sha256": "f0c8d81208cee52ba193be6234876efd64b373ad5c3695dfc48277a6b89cddaa",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+   "source_bytes": 835801,
+   "source_sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57",
+   "page": "https://polyhaven.com/a/rough_linen"
+  },
+  {
+   "served": "img/materials/table/rough_linen_nor_gl_1k.webp",
+   "served_bytes": 260776,
+   "served_sha256": "cf00af4e9a770004653575cacaa320ea09afe2756b49313caa11d0efe5272540",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+   "source_bytes": 916843,
+   "source_sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53",
+   "page": "https://polyhaven.com/a/rough_linen"
+  },
+  {
+   "served": "img/materials/table/scuba_suede_grey_512.webp",
+   "served_bytes": 65606,
+   "served_sha256": "70e1d627f7006ead531530038fb68c4c429ba5c02660761c6f9122a5ecd6e6f5",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/scuba_suede/scuba_suede_diff_1k.jpg",
+   "source_bytes": 784559,
+   "source_sha256": "ec8af4e3cfa5a1ec30fd9fb116e1821bca1e847d7458ebd9a1ad49254a817c3f",
+   "page": "https://polyhaven.com/a/scuba_suede"
+  },
+  {
+   "served": "img/materials/table/scuba_suede_nor_gl_1k.webp",
+   "served_bytes": 239352,
+   "served_sha256": "3c092bcffee6fbe61fab4018e54a0745925751454c6cb14dd0db3f330dc18258",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/scuba_suede/scuba_suede_nor_gl_1k.jpg",
+   "source_bytes": 903089,
+   "source_sha256": "7b2a30665892b7e02d309487a5f7729adc8ddf46fe12086cb14a2917a4b7a68e",
+   "page": "https://polyhaven.com/a/scuba_suede"
+  },
+  {
+   "served": "img/materials/table/velour_velvet_grey_512.webp",
+   "served_bytes": 72952,
+   "served_sha256": "f3193182a5df84ddaf5cb73863c3b4c465c5ba39a890797632f36b5a0beed6af",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg",
+   "source_bytes": 735556,
+   "source_sha256": "e6e92d808b3456deb892ff17905f3b44717fcfbcbce9fcf03ad7abcabda799df",
+   "page": "https://polyhaven.com/a/velour_velvet"
+  },
+  {
+   "served": "img/materials/table/velour_velvet_nor_gl_1k.webp",
+   "served_bytes": 91290,
+   "served_sha256": "6ed1825f28e2e225ce96421b130939524dd7bcad6e5d83f9ae3032298539a1af",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+   "source_bytes": 695985,
+   "source_sha256": "046c92c48c1cb36656d394addf21dea9582f563479b73f2c0b16f356128e872b",
+   "page": "https://polyhaven.com/a/velour_velvet"
+  },
+  {
+   "served": "img/materials/table/wood_table_001_nor_gl_1k.webp",
+   "served_bytes": 17982,
+   "served_sha256": "b3d5e5c7003e6d78cd289e288440566d5c045762a9a5b1deff6bcf4dd1dc5d3b",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_nor_gl_1k.jpg",
+   "source_bytes": 51927,
+   "source_sha256": "9bf7ddf5721e225c20290f1772ae37f9bdfd49658f6d458259eb794e2149d3cf",
+   "page": "https://polyhaven.com/a/wood_table_001"
+  },
+  {
+   "served": "img/materials/table/wood_table_001_rough_512.webp",
+   "served_bytes": 79878,
+   "served_sha256": "14c6a6aef4b72c2d76336525321cb1ae53a628c538f47f5dd9af8abbaca052ff",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_rough_1k.jpg",
+   "source_bytes": 237261,
+   "source_sha256": "a2ca9ae89dfe7b8e2e5e92f0aa43467845417de8a50205b5852ef0d57c7624f9",
+   "page": "https://polyhaven.com/a/wood_table_001"
+  },
+  {
+   "served": "img/materials/table/wood_table_001_tint_1k.webp",
+   "served_bytes": 344630,
+   "served_sha256": "c6a068db7016ce7f8753ddbfd7cb424064bbdf4fc68deac263d9712e39ec99b1",
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg",
+   "source_bytes": 215573,
+   "source_sha256": "460dd08d240f4a1f02982415048c3c5c200f385db212da18dc7e2df68bf4d0be",
+   "page": "https://polyhaven.com/a/wood_table_001"
+  }
+ ]
+}
