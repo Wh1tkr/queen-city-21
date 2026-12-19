@@ -159,7 +159,9 @@ class PortraitViewportTests(unittest.TestCase):
             for phase in ['betting', 'player']:
                 if phase == 'player':
                     page.locator("#bDeal").tap()
-                    expect(page.locator('#acts [data-a="stand"]')).to_be_visible()
+                    # Full-motion dealing paints every card through the software renderer on CI
+                    # runners: four cards measured 5.7 s in cloud Chromium against 5 s by default.
+                    expect(page.locator('#acts [data-a="stand"]')).to_be_visible(timeout=20000)
                 for holiday in [False, True]:
                     with self.subTest(width=width, phase=phase, holiday=holiday):
                         conflicts = page.evaluate("""holiday => {

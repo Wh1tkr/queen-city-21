@@ -1,4 +1,15 @@
-**Status snapshot:** 2026-12-18T23:25Z
+**Status snapshot:** 2026-12-19T00:30Z
+
+## POLISH-001 — speed, battery and recovery, claimed by Claude 2026-12-18T23:45Z
+
+Owner Claude, branch claude/project-thread-eim34k from main 168bb0e. Justin chose the Polish release (decision card in the Club thread). Build 8cb65640cce7. Files: index.html, table-scene.js, tests/test_shared_rounds.py, tests/test_viewport.py, tests/world-motion.test.mjs.
+
+1. Host reload no longer replays the shoe (Codex review lead #1, reproduced on main 168bb0e): shared hands never save the table, so a host who reloaded went back to the solo snapshot from before hosting and was dealt the same cards the table had already seen. Starting to host now marks that saved table `hosted:1`; restoring a marked table starts a fresh shoe (wallet, bets and bankroll kept) and says so. Leaving the table as host saves the continued shoe. test_shared_payout_survives_reload_at_receipt now checks this; on unchanged main it fails with the identical shoe.
+2. Battery: living 3D worlds keep about 24 frames a second while someone plays, drop to about 10 after 45 s with no touch, key or game step, and hold still after 3 minutes until the next touch. Cloud Chromium 390x844: 13 frames in 4 s active, 0 idle, 7 in 2 s after a tap. QC21Scene.ambient reports and sets the timings for tests.
+3. WebKit core test_viewport dealer tray failure (on main since about 18:30Z): the Stand wait timed out while full-motion dealing was still painting through the CI software renderer (4 cards took 5.7 s in cloud Chromium, default wait 5 s). Wait raised to 20 s; the tray/label assertions are unchanged.
+
+Tests: Node 87/87; test_shared_rounds reload test 1/1 in Chromium. Not fixed, need instrumented WebKit runs: session-handoff double-passive, rotated Maker projection. Not done: physical iPhone battery measurement. Next: PR, CI, merge, publish.
+
 
 ## CLUB-001 — Club levels published by Claude, 2026-12-18T23:25Z
 

@@ -1,4 +1,5 @@
 import hashlib
+import json
 import re
 import unittest
 from pathlib import Path
@@ -101,12 +102,21 @@ class SharedRoundTests(unittest.TestCase):
         expect(receipt.locator('strong')).to_have_text('You won $25')
         host.locator('#oTotals').dispatch_event('change')
         self.assertEqual(host.evaluate("JSON.parse(localStorage.getItem('bj-cincy')).bank"), 1025)
-        self.assertEqual(host.evaluate("localStorage.getItem('bj-cincy-table')"), original_shoe)
+        # Shared hands never save the table. Hosting only marks the saved solo table as dealt from.
+        saved = host.evaluate("JSON.parse(localStorage.getItem('bj-cincy-table'))")
+        self.assertEqual(saved.pop('hosted'), 1)
+        self.assertEqual(saved, json.loads(original_shoe))
         host.reload()
         wait_for_game(host)
         host.locator('#hPlay').click()
         self.assertEqual(host.evaluate('__bj.P.bank + __bj.bets.main'), 1025)
         self.assertEqual(host.evaluate("JSON.parse(localStorage.getItem('qc21-history-v1')).map(h=>h.net)"), [25])
+        # A reload while hosting must not rewind the shoe to cards the table has already seen.
+        self.assertEqual(host.evaluate('__bj.pos'), 1)
+        host.locator('#oTotals').dispatch_event('change')
+        fresh = host.evaluate("JSON.parse(localStorage.getItem('bj-cincy-table'))")
+        self.assertNotIn('hosted', fresh)
+        self.assertNotEqual(fresh['shoe'], saved['shoe'])
 
     def test_deal_locked_until_connection_succeeds_or_fails(self):
         for host_request in [True, False]:

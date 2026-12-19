@@ -31,6 +31,28 @@ test('ambient animation yields to gameplay and pauses without accumulating elaps
   check(assert);
 });
 
+test('ambient animation slows when idle, pauses after a long idle spell and wakes on activity',()=>{
+  const check=new Function('assert',`
+    let mounted=true,disposed=false,hidden=false,width=390,height=844,softwareGL=false;
+    let tick=100,frame=0,frames=0,timer,raf,delay;
+    const state={},document={},performance={now:()=>tick},scene={},camera={},renderer={render(){}};
+    const setTimeout=(f,ms)=>{assert.ok(!timer);timer=f;delay=ms;return 1},clearTimeout=()=>{timer=null};
+    const requestAnimationFrame=f=>{raf=f;return 1},cancelAnimationFrame=()=>{raf=null};
+    function fire(){const run=timer;timer=null;run();const draw=raf;raf=null;draw()}
+    ${code}
+    motionPreference={matches:false};
+    advanceRoom();assert.ok(delay<1000/20);
+    tick+=ambientPace.slow+1;fire();assert.ok(timer);assert.ok(delay>1000/12&&delay<1000/8);
+    const before=frames;tick+=ambientPace.pause;fire();
+    assert.equal(frames,before+1);assert.ok(!timer&&!raf,'paused after the long idle spell');
+    const held=roomTime.value;tick+=60000;
+    ambientWake();assert.ok(timer,'activity restarts the room');assert.equal(roomTime.value,held,'no jump after a pause');
+    assert.ok(delay<1000/20,'full pace again');
+    stopMotion();
+  `);
+  check(assert);
+});
+
 test('fish follow curved paths and meteors wait between crossings',()=>{
   const run=new Function('THREE',`
     const keep=x=>x,scenery=new THREE.Group();
