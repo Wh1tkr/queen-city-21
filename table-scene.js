@@ -1750,6 +1750,16 @@
   // resync cards, or compete with the full-rate input/dealing paint queue.
   const roomTime={value:0},roomKind={value:-1},motions=[];
   let motionTimer=0,motionFrame=0,lastMotion=0,motionPreference;
+  // Battery: the room moves at full pace while someone is playing, slows
+  // after a quiet spell and holds still once the table has been left idle.
+  // Any touch, key or game step wakes it again.
+  const ambientPace={slow:45000,pause:180000},ambientInputs=['pointerdown','keydown','wheel'];
+  let lastActivity=performance.now();
+  function ambientWake(){
+    const slept=performance.now()-lastActivity>ambientPace.pause;
+    lastActivity=performance.now();
+    if(slept&&!motionTimer&&!motionFrame&&roomActive())advanceRoom();
+  }
   function stopMotion(){
     clearTimeout(motionTimer);cancelAnimationFrame(motionFrame);
     motionTimer=motionFrame=lastMotion=0;
@@ -1765,6 +1775,8 @@
     if(lastMotion)roomTime.value+=Math.min(.25,(now-lastMotion)/1000);
     lastMotion=now;
     for(const move of motions)move(roomTime.value);
+    const idle=now-lastActivity;
+    if(idle>ambientPace.pause){lastMotion=0;return}
     if(!motionTimer&&!motionFrame){
       motionTimer=setTimeout(()=>{
         motionTimer=0;
@@ -1775,7 +1787,7 @@
           try{advanceRoom();renderer.render(scene,camera);frames++}
           catch(error){console.warn(error);fail()}
         });
-      },softwareGL?180:1000/24-8);
+      },softwareGL?180:idle>ambientPace.slow?1000/10-8:1000/24-8);
     }
   }
   const flowNoise=`
@@ -3538,7 +3550,8 @@
     view();
   }
   function update(next={}) {
-    const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};phase=next.phase||phase;
+    const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};
+    if(next.phase&&next.phase!==phase)ambientWake();phase=next.phase||phase;
     if(!mounted||disposed)return;
     if(focusGoal()!==focus)requestPaint();
     if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;shadowDirty=true;resize()}
@@ -3668,6 +3681,7 @@
         resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
         visibleObserver=new IntersectionObserver(entries=>{hidden=!entries[0]?.isIntersecting;motionChange()});visibleObserver.observe(host);
         motionPreference.addEventListener('change',motionChange);
+        for(const type of ambientInputs)window.addEventListener(type,ambientWake,{passive:true,capture:true});
         motionChange();
         document.addEventListener('visibilitychange',visibility);window.addEventListener('resize',resize,{passive:true});
         return true;
@@ -3677,6 +3691,7 @@
   }
   function destroy(){
     stopMotion();motions.length=0;motionPreference?.removeEventListener('change',motionChange);motionPreference=null;
+    for(const type of ambientInputs)window.removeEventListener(type,ambientWake,{capture:true});
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
@@ -3687,6 +3702,8 @@
     // betting framing; check_hand_focus.py covers the close framing.
     get handFocus(){return handFocusOn},
     set handFocus(value){handFocusOn=!!value;focusStart=0;requestPaint()},
+    get ambient(){return{...ambientPace,idle:Math.round(performance.now()-lastActivity),running:!!(motionTimer||motionFrame)}},
+    set ambient(value){for(const key of ['slow','pause'])if(Number.isFinite(value?.[key]))ambientPace[key]=Math.max(0,value[key]);ambientWake()},
     get stats(){return renderer?{models:models.size,frames,softwareGL,pixels:renderer.domElement.width*renderer.domElement.height,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,handFocus:focus,handFocusFit:focusFit}:null},
     project(x,y,z){if(!camera||!THREE)return null;camera.updateMatrixWorld();const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)*50,y:(1-v.y)*50}},
     pick,

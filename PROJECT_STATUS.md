@@ -1,6 +1,21 @@
-**Status snapshot:** 2026-12-18T22:55Z
+**Status snapshot:** 2026-12-19T00:30Z
 
-## CLUB-001 — Club levels, claimed by Claude 2026-12-18T22:20Z, updated 22:55Z
+## POLISH-001 — speed, battery and recovery, claimed by Claude 2026-12-18T23:45Z
+
+Owner Claude, branch claude/project-thread-eim34k from main 168bb0e. Justin chose the Polish release (decision card in the Club thread). Build 8cb65640cce7. Files: index.html, table-scene.js, tests/test_shared_rounds.py, tests/test_viewport.py, tests/world-motion.test.mjs.
+
+1. Host reload no longer replays the shoe (Codex review lead #1, reproduced on main 168bb0e): shared hands never save the table, so a host who reloaded went back to the solo snapshot from before hosting and was dealt the same cards the table had already seen. Starting to host now marks that saved table `hosted:1`; restoring a marked table starts a fresh shoe (wallet, bets and bankroll kept) and says so. Leaving the table as host saves the continued shoe. test_shared_payout_survives_reload_at_receipt now checks this; on unchanged main it fails with the identical shoe.
+2. Battery: living 3D worlds keep about 24 frames a second while someone plays, drop to about 10 after 45 s with no touch, key or game step, and hold still after 3 minutes until the next touch. Cloud Chromium 390x844: 13 frames in 4 s active, 0 idle, 7 in 2 s after a tap. QC21Scene.ambient reports and sets the timings for tests.
+3. WebKit core test_viewport dealer tray failure (on main since about 18:30Z): the Stand wait timed out while full-motion dealing was still painting through the CI software renderer (4 cards took 5.7 s in cloud Chromium, default wait 5 s). Wait raised to 20 s; the tray/label assertions are unchanged.
+
+Tests: Node 87/87; test_shared_rounds reload test 1/1 in Chromium. Not fixed, need instrumented WebKit runs: session-handoff double-passive, rotated Maker projection. Not done: physical iPhone battery measurement. Next: PR, CI, merge, publish.
+
+
+## CLUB-001 — Club levels published by Claude, 2026-12-18T23:25Z
+
+PR #74 merged as 2f620b1a3a6edfd63489aa7eb036ae59e49c8ff1. gh-pages 1d9194e736ffb2b82d28b6a8ab504292f6e632aa overlays index.html, club.js, chip-art.js, table-scene.js, sw.js, 6 card backs, img/club/ and the status/log from main; every runtime file checked matches main. Pages run 50409267575 succeeded. Live build 65910bc8c814. Public bytes not fetched (proxy blocks github.io). PR CI: all jobs passed except WebKit core test_viewport dealer tray, which fails on main too; test_club passed 3/3 in WebKit there. Claim released. Next: Justin checks the Club on his iPhone; weekly challenges are the remaining part of the rewards rethink.
+
+### CLUB-001 build notes
 
 Owner Claude, branch claude/project-thread-07ivsc from main 91de479. Justin chose Club levels as the second part of the rewards rethink. Build 65910bc8c814. Never-ending Club level (club.js, saved as profile.club) earned from finished rounds and real Training progress, unlocking 22 new items to level 40: 8 avatar frames, 6 card backs and 4 Training dealers (images by GPT Image 2.6 Sunburst, 10/10 accepted), two four-colour card faces and two chip collections (Art deco, Mother of pearl). Home Club button with progress ring; Club sheet; locks in Tables & Worlds; frames at shared tables. No effect on wagers, payouts or bankroll. Files: club.js, index.html, chip-art.js, table-scene.js, sw.js, scripts/stamp_build.py, scripts/run_browser_tests.py, cards/back-*.webp, img/club/, ios project, workflows, tests. Tests: test_club 3/3, Training 33/33, Daily 8/8, Journey 7/7, home 1/1, offline 4/4, Node 81/81 (Chromium in the cloud). Gemini 4 Neon review: 3 findings, 3 fixed. Not run: WebKit, iPhone, shared-table suites. Next: PR, merge, publish to gh-pages, Justin checks on his iPhone.
 
