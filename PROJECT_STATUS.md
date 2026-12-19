@@ -1,6 +1,17 @@
-**Status snapshot:** 2026-12-19T18:55Z
+**Status snapshot:** 2026-12-19T19:40Z
 
-## HD-005 — world-matched chips and Ocean table fix, claimed by Claude 2026-12-19T16:45Z
+## JOKES-001 — new dealer jokes and funnier chat replies, Claude, claimed 2026-12-19T19:15Z
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main c0c6801. Justin asked for more Exploding Kittens style sayings (19:04Z), approved all 33 proposed dealer lines ("All.", 19:10Z) and asked for funnier multiplayer chat lines (19:10Z). Files: snd/jessica-jokes-v1.mp3, snd/roger-jokes-v1.mp3 (new), index.html, sw.js (cache qc21-shell-v22-jokes), scripts/stamp_build.py, tests/room.test.cjs, tests/test_sound.py, status/log. Build aa675fa75cbb.
+
+33 new spoken lines per dealer (ElevenLabs eleven_v4, premade Jessica and Roger voices, one take each, cut at silences, positions confirmed against an ElevenLabs Scribe transcript, loudness matched to the reaction clips at about -21.5 LUFS). They join the existing rotations: dealer busts (plus one line only on 25, two only on 22), pushes, wins, losing by one point (new: the plain loss call stays for bigger losses), blackjack, player bust, three and five win or loss streaks, comebacks, doubled wins, split wins, the reshuffle and insurance. The quiet-hand rule between jokes is unchanged. Chat: 6 new quick replies in each of Congrats, Roast, Ouch and Chaos (58 total). Tests (cloud Chromium): Node 91/91, test_sound 3/3, test_table_chat three-player 1/1, test_offline 4/4, all 66 joke cues decode with sound inside and silence after. Not run: WebKit, iPhone listening. Next: PR, CI, merge, publish.
+
+
+## HD-005 — world-matched chips and Ocean table fix, published by Claude 2026-12-19T19:05Z
+
+Auto mode blocked the gh-pages push; Justin chose Publish now on the decision card (18:59Z). PR #88 merged as 91c4bc43b46edd36ea64990cf67349d8de4b2a57 with every CI job passing. gh-pages bc830fa overlays index.html, chip-art.js, table-scene.js and the status/log from main; the four runtime blobs checked (with sw.js) match main. Pages run 50526938307 succeeded. Live build 07a573346e05. Public bytes not fetched (proxy blocks github.io). The iPhone app fixes (GameServer, UI test, DEBUG log) ship with the next app build, not gh-pages. Claim released. Open: 2 of 13 simulator runs found no Menu after Take a seat; the next failure's tap/heartbeat log will say whether the tap was lost or the page hung. Next: Justin checks the world chips on his iPhone.
+
+### HD-005 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main after PR 87. Justin asked (16:41Z) that each world's default chips match the world style. Files: chip-art.js, index.html, table-scene.js, status/log. Build f852d3935c77.
 

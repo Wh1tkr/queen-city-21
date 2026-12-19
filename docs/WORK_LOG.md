@@ -1647,3 +1647,15 @@ Run 50521956070 on c58b2d6 failed again after Take a seat, now after the 180 s M
 ## 2026-12-19T18:55Z — HD-005 ready to merge (Claude)
 
 All three simulator runs on c6cce76 passed, and every PR 88 CI job passed there (Chips chromium classic desktop failed once with 6 control-clipped measurements and passed on its one re-run; the only change since its previous pass was the DEBUG Swift log and this file). Across 13 simulator runs on the startup fixes the home screen opened every time; 11 passed the whole job and 2 found no Menu after Take a seat. That remaining failure is open: the new tap/heartbeat log will show whether the tap is lost or the page hangs the next time it happens.
+
+## 2026-12-19T19:05Z — HD-005 published (Claude)
+
+Justin chose Publish now on the decision card (18:59Z) after auto mode blocked the gh-pages push. PR #88 merged as 91c4bc4; gh-pages bc830fa overlays index.html, chip-art.js, table-scene.js and the status/log from main, with those blobs and sw.js matching main. Pages run 50526938307 succeeded. Live build 07a573346e05. Public bytes not fetched (proxy blocks github.io). iOS changes ship with the next app build. Open: the intermittent "no Menu after Take a seat" simulator failure (2 of 13 runs).
+
+## 2026-12-19T19:40Z — JOKES-001 built by Claude
+
+Justin asked for more Exploding Kittens style sayings, approved all 33 proposed dealer lines and asked for funnier multiplayer chat lines. Branch claude/project-thread-wtx9g1 from main c0c6801, build aa675fa75cbb.
+
+Recorded the 33 lines once per dealer with ElevenLabs eleven_v4 (premade Jessica cgSgspJ2msm6clMCkdW9 and Roger CwhRBWXzGAHq8TQ4Fs17, about 1,117 credits each), cut them at the silences between lines, confirmed every cut against an ElevenLabs Scribe word-timed transcript (all 33 texts matched, starts within 0.35 s), raised the gain 3 dB to match the reaction clips, and packed each voice as snd/<voice>-jokes-v1.mp3 (24 kHz mono 64 kbps, about 1 MB) with jokeCues in index.html. dealerCall plays a joke cue from that file; extraTrack loads it on first use. New lines join existing rotations (callBust, callResult, sessionLine streak/double/split keys, natural, player bust, shuffle, insurance). Losing by exactly one point now uses a banter turn (room.test.cjs expectation updated, and the 'coldB'/'backB' second rotation is now the new joke). Chat: 24 new quick replies, 6 per mood. sw.js precaches both files (cache v22-jokes); stamp_build fingerprints them; test_sound excludes them from the effects count like the reaction files.
+
+Tests in cloud Chromium: Node 91/91; test_sound 3/3; test_table_chat 1 ran, 3 skipped (need WebGL); test_offline 4/4; a decode check of all 66 joke cues (peak 0.05-0.99 inside, under 0.02 for 300 ms after). Not run: WebKit, physical iPhone listening.

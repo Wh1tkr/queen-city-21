@@ -1418,7 +1418,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 .swb.club-locked{position:relative;opacity:.55;filter:saturate(.6)}
 .club-lock{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#1d120b;border:1px solid #e9c77a;color:#f0d488;font:700 10px/16px Inter,system-ui;font-style:normal}
 </style>
-<!-- Scene assets: 57cccf11a8ffb61b -->
+<!-- Scene assets: 1252da75ca2490b2 -->
 <link rel="stylesheet" href="table-scene.css?v=0b558cb8ecff9287">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1783,7 +1783,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 07a573346e05';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · aa675fa75cbb';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2312,10 +2312,12 @@ function captureTableMedia(){
 // A quiet, moving layer under the recorded room track. One graph per
 // active room, owned by the same interruptible bus as the short effects.
 const extraCues={"jessica":{"hot":[150,3745],"hotB":[4095,4054],"fire":[8348,3967],"cold":[12515,2817],"coldB":[15532,4233],"ice":[19965,4416],"back":[24582,3222],"backB":[28004,3013],"tied":[31216,3052],"doubled":[34469,3796],"twins":[38465,3999],"narrow":[42664,4184]},"roger":{"hot":[150,3228],"hotB":[3578,3359],"fire":[7137,3474],"cold":[10812,4354],"coldB":[15365,3603],"ice":[19169,4413],"back":[23782,2514],"backB":[26496,3924],"tied":[30620,4285],"doubled":[35105,3611],"twins":[38916,3814],"narrow":[42930,3174]},"floor":{"crowd0":[150,2000],"crowd1":[2350,2000],"crowd2":[4550,3000],"crowd3":[7750,2000],"cheer0":[9950,2000],"cheer1":[12150,2000]}};
+// Joke lines (DEALER-JOKES): a third recording per dealer.
+const jokeCues={"jessica":{"jb1":[150,4337],"jb2":[4837,3878],"jb3":[9066,2918],"jb4":[12333,3174],"jb5":[15858,3428],"jb6":[19635,3039],"jb7":[23024,3908],"jb8":[27282,3725],"j22a":[31358,4517],"j22b":[36224,5542],"jp1":[42116,3340],"jp2":[45807,3831],"jp3":[49987,3351],"jo1":[53688,3694],"jo2":[57731,2706],"jo3":[60787,4409],"jw1":[65546,3369],"jw2":[69265,3688],"jw3":[73303,2829],"jbj1":[76482,3421],"jbj2":[80253,3830],"jov1":[84433,3828],"jov2":[88611,3107],"jhot":[92068,3340],"jfire":[95758,3509],"jcold":[99617,4259],"jice":[104226,3624],"jback":[108200,2702],"jdbl":[111252,4410],"jsplit":[116012,3134],"jshuf":[119496,3358],"jshoe":[123204,2313],"jins":[125867,3065]},"roger":{"jb1":[150,4216],"jb2":[4716,3768],"jb3":[8834,3082],"jb4":[12266,3100],"jb5":[15716,3420],"jb6":[19487,3114],"jb7":[22951,3798],"jb8":[27098,3930],"j22a":[31379,4518],"j22b":[36247,5402],"jp1":[41998,3457],"jp2":[45805,3990],"jp3":[50144,3435],"jo1":[53929,3616],"jo2":[57895,2689],"jo3":[60934,4462],"jw1":[65746,3525],"jw2":[69621,3652],"jw3":[73623,2866],"jbj1":[76839,3395],"jbj2":[80584,3694],"jov1":[84629,3843],"jov2":[88822,3137],"jhot":[92309,3421],"jfire":[96080,3430],"jcold":[99860,4356],"jice":[104566,3454],"jback":[108370,2618],"jdbl":[111338,4247],"jsplit":[115935,3183],"jshuf":[119468,3324],"jshoe":[123142,2272],"jins":[125764,2928]}};
 const extraTracks=new Map();
 function extraTrack(name){
  if(!extraTracks.has(name)){
-  const file=name==='floor'?'floor':name+'-reactions';
+  const file=name==='floor'||name.endsWith('-jokes')?name:name+'-reactions';
   const task=fetch('snd/'+file+'-v1.mp3').then(r=>{
    if(!r.ok)throw Error('Audio unavailable');
    return r.arrayBuffer();
@@ -2596,11 +2598,11 @@ function canCall(key){
 // queuing outdated announcements behind a fast player's decisions.
 async function dealerCall(key,preview=false){
  const context=preview?'test':key;
- const name=selectedDealer(),reaction=extraCues[name][key];
+ const name=selectedDealer(),joke=jokeCues[name][key],reaction=extraCues[name][key]||joke;
  if((!reaction&&!Object.hasOwn(dealerCues,key))||!canCall(context))return;
  const serial=++callSerial,bus=effectBus,start=performance.now();
  try{
-  const buffer=reaction?await extraTrack(name):await loadDealer();
+  const buffer=joke?await extraTrack(name+'-jokes'):reaction?await extraTrack(name):await loadDealer();
   if(serial!==callSerial||bus!==effectBus||!canCall(context))return;
   if(!buffer){if(context==='test')toast('Dealer audio could not load. Try again.');return}
   if(key==='welcome'||key==='bets'){
@@ -2637,8 +2639,9 @@ function tableLine(short,...remarks){
 }
 function callBust(total){
  const brief=alternateCall('dbust','dbust2');
- dealerCall(total===22?tableLine(brief,'exact22','overJoke','exact22b','break3'):
-  tableLine(brief,'break5','break1','break4','break2','break6','break3'));
+ dealerCall(total===22?tableLine(brief,'exact22','j22a','overJoke','j22b','exact22b','break3'):
+  total===25&&alternateCall('jb2',null)?tableLine(brief,'jb2'):
+  tableLine(brief,'break5','jb1','break1','jb3','break4','jb4','break2','jb5','break6','jb6','break3','jb7','jb8'));
 }
 // Only completed main wagers count. A split is one round, a push breaks a run.
 let run=0,ties=0,lastRound=null,lastPlayed=0,remarkRest=0;
@@ -2655,14 +2658,14 @@ function sessionLine(entry,d,now=Date.now()){
  const rested=remarkRest===0;
  if(!rested)remarkRest--;
  let key;
- if(run===5)key='fire';
- else if(run===-5)key='ice';
- else if(run===3)key=alternateCall('hot','hotB');
- else if(run===-3)key=alternateCall('cold','coldB');
- else if(old<=-3&&sign>0)key=alternateCall('back','backB');
+ if(run===5)key=alternateCall('fire','jfire');
+ else if(run===-5)key=alternateCall('ice','jice');
+ else if(run===3)key=alternateCall('hot','jhot','hotB');
+ else if(run===-3)key=alternateCall('cold','jcold','coldB');
+ else if(old<=-3&&sign>0)key=alternateCall('back','jback','backB');
  else if(rested&&ties===2)key='tied';
- else if(rested&&hands.length===2&&hands.every(x=>x.result==='win'))key='twins';
- else if(rested&&hands.length===1&&h.doubled&&h.result==='win')key='doubled';
+ else if(rested&&hands.length===2&&hands.every(x=>x.result==='win'))key=alternateCall('twins','jsplit');
+ else if(rested&&hands.length===1&&h.doubled&&h.result==='win')key=alternateCall('doubled','jdbl');
  else if(rested&&hands.length===1&&h.result==='lose'&&!dBJ()&&d-hv(decC(h.cards)).t===1)key='narrow';
  if(key){remarkRest=4;banterRest=1}
  return key;
@@ -2674,14 +2677,17 @@ function callResult(entry){
  const hand=entry.hands[0],d=hv(dealer.cards).t;
  if(hand.result==='push'){
   const brief=alternateCall('push','push2');
-  dealerCall(d===20?tableLine(brief,'tie20','tieJoke','tie2','tie3'):tableLine(brief,'tieJoke','tie1','tie3','tie2'));
+  dealerCall(d===20?tableLine(brief,'tie20','jp1','tieJoke','jp2','tie2','jp3','tie3'):tableLine(brief,'tieJoke','jp1','tie1','jp2','tie3','jp3','tie2'));
  }else if(hand.result==='win'&&d<=21){
   const brief=alternateCall('win2','win','win3');
   const margin=hv(decC(hand.cards)).t-d;
   if(margin===1)dealerCall(d===20?tableLine(brief,'beat20','byOne3','byOne2'):
    tableLine(brief,'byOne2','oneJoke','byOne1','byOne3'));
-  else dealerCall(tableLine(brief,'nice2','winJoke','nice1','nice3'));
- }else if(hand.result==='lose')dealerCall(alternateCall('loss','skip','loss2'));
+  else dealerCall(tableLine(brief,'nice2','jw1','winJoke','jw2','nice1','jw3','nice3'));
+ }else if(hand.result==='lose'){
+  const brief=alternateCall('loss','skip','loss2');
+  dealerCall(d<=21&&d-hv(decC(hand.cards)).t===1?tableLine(brief,'jo1','jo2','jo3'):brief);
+ }
 }
 
 function loadSounds(){if(soundsLoading||!P.set.sound)return;let dc;try{dc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100)}catch(e){return}const loader=soundsLoading=new AbortController();
@@ -3344,7 +3350,7 @@ async function playRound(spec){
  if(NET.client&&meIn&&NET.readyMe&&NET.readyId&&NET.unreadyOk)netSend({t:'unready',rid:NET.readyId});/* a Ready tapped after this hand was dealt (a canceled one, then a new bet) must not carry into the next hand; the dealer ignores this for a Ready it just used */
  if(NET.client&&!meIn&&sum(bets)>0&&!NET.readyMe)toast('The dealer started this hand without you. Tap Ready to be in the next one.');
  lastResultId=null;$('#roundResult').hidden=true;phase='dealing';markTarget();ui('Dealing…');hideMsg();
- if(meIn)dealerCall(spec.shuffled?'shuffle':alternateCall('closed','good','skip','skip'));
+ if(meIn)dealerCall(spec.shuffled?alternateCall('shuffle','jshuf','shuffle','jshoe'):alternateCall('closed','good','skip','skip'));
  if(spec.shuffled){ui('Shuffling…');msg('Shuffling',`${TB.decks} decks`,0);snd('shuffle');$('#shoe').classList.add('shuf');await sleep(T(shufH?2900:1600));stopShuffle();$('#shoe').classList.remove('shuf');msg('Burn card','',T(700));await ghostCard($('#shoe .box'),$('#discard .box'));hideMsg();await sleep(T(200))}
  for(const pl of order){const b=pl.rb;pl.ins=0;pl.even=false;pl.side={ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};
   if(pl===ME){const sb=b.main+(b.ll||0)+(b.bu||0)+(b.tri||0);P.bank+=sum(bets)-sb;roundStart=P.bank+sb;ledger={id:journalId(),contribution:roundSharing.enroll(spec),shoe:SH.journalId,when:Date.now(),table:TB.name,mode:NET.on?'shared':'solo',src:NET.on?{code:NET.code,host:NET.host?myName():NET.hostName||'',chips:P.stash!=null?'table':'own'}:undefined,rules:TB.decks+' decks · '+bjWords(TB)+' · '+(R.h17?'H17':'S17'),initial:sb,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0,decisions:[]};if(dailyOn())ledger.daily={bet:b.main,actions:[]};last={main:b.main,ll:b.ll||0,tri:b.tri||0,bu:b.bu||0};SH.hands++;SH.exp+=b.main*(-edgeOf(TB.edge)+.005*tcNow())-(b.ll||0)*openingEdges[TB.decks].lucky-(b.bu||0)*busterEdge(TB)-(b.tri||0)*triEdge(TB.decks);bets={main:0,ll:0,tri:0,bu:0};hist=[];statSnap={...P.stats};delete statSnap.by;SH.snap=statSnap;P.stats.hands++;const h=mkHand(b.main,seat0());h.stake=pl.betStack;hands=[h];ME.hands=hands;spot(h.seat,h.bet,0,h.stake);for(const k of SIDE)sideSpot(seat0(),k,pl.side[k])}
@@ -3416,7 +3422,7 @@ function settleEzBust(order){
  }
 }
 /* insurance: everyone at the table decides, then the dealer peeks */
-function askMeIns(){dealerCall(pBJ&&R.bjp===1.5?'even':'insurance');phase='insurance';busy=false;msg(pBJ&&R.bjp===1.5?'Blackjack. Even money?':'Insurance?','Insurance pays 2 to 1',0);ui();return new Promise(r=>meWait=r)}
+function askMeIns(){dealerCall(pBJ&&R.bjp===1.5?'even':alternateCall('insurance','insurance','jins'));phase='insurance';busy=false;msg(pBJ&&R.bjp===1.5?'Blackjack. Even money?':'Insurance?','Insurance pays 2 to 1',0);ui();return new Promise(r=>meWait=r)}
 async function collectIns(order){stillHere();const mine=order.includes(ME)?askMeIns():null;
  if(!mine)ui('Players decide on insurance…');
  /* at a shared table the host closes insurance for everyone at once. A phone that hasn't answered by then took none. */
@@ -3512,8 +3518,8 @@ async function announceNatural(players,house){
  call.querySelector('strong').textContent=who;call.querySelector('small').textContent=detail;
  call.classList.toggle('house',house);hideMsg();call.hidden=false;
  if(house)dealerCall(players.includes(ME)&&!ME.even?'both':'house');
- else if(players.includes(ME))dealerCall(tableLine(alternateCall('natural','natural2'),'naturalJ',
-  DE.classList.contains('scene3d')?P.set.look.world:'natural2','naturalK'));
+ else if(players.includes(ME))dealerCall(tableLine(alternateCall('natural','natural2'),'naturalJ','jbj1',
+  DE.classList.contains('scene3d')?P.set.look.world:'natural2','naturalK','jbj2'));
  $('#bj-live').textContent=who+'. Blackjack. '+detail;
  ui(house?'Dealer shows blackjack':'Paying blackjack…');
  DE.classList.toggle('house-bj',house);DE.classList.add('bjon');
@@ -3562,7 +3568,7 @@ async function getAction(pl,h){snapRound('turns');const hi=pl.hands.indexOf(h),n
   if(!a||!availFor(pl,h)[a]){a='stand';automatic=true}}
  if(NET.host)bcast({t:'act',pid:pl.id,a,automatic,hi,n,rn:NET.rn});return {a,automatic}}
 async function relayAct(pl,h){const m=await netNext('act');if(m.rn!==NET.rn||m.pid!==pl.id||m.hi!==pl.hands.indexOf(h)||m.n!==h.cards.length)throw new Error('desync');return m}
-function bustNow(pl,h){h.result='bust';h.done=true;h.settled=true;h.pay=0;if(pl===ME){P.stats.lost++;dealerCall(alternateCall('bust','bust2'));msg('Too many',''+hv(h.cards).t,T(900))}wagerTransfer(h.seat.querySelector('.spot'),-h.bet,h.stake);snd('take');updSeat(h)}
+function bustNow(pl,h){h.result='bust';h.done=true;h.settled=true;h.pay=0;if(pl===ME){P.stats.lost++;dealerCall(tableLine(alternateCall('bust','bust2'),'jov1','jov2'));msg('Too many',''+hv(h.cards).t,T(900))}wagerTransfer(h.seat.querySelector('.spot'),-h.bet,h.stake);snd('take');updSeat(h)}
 async function applyAction(pl,h,{a,automatic}){
  if(pl===ME&&dailyOn())ledger.daily.actions.push(a);
  if(pl===ME&&!automatic)gradeAction(h,a);
@@ -4427,7 +4433,13 @@ const tableChat=(()=>{
    'I’m so proud of you I could lay an egg.',
    'You magnificent bastard. Teach me your ways.',
    'My last chip wants your autograph.',
-   'BLACKJACK! Release the ceremonial hamsters.'
+   'BLACKJACK! Release the ceremonial hamsters.',
+   'Somebody check this person for a hidden flamingo. Nobody is that lucky.',
+   'That win was so clean my shoes untied themselves.',
+   'Congratulations. The dealer is now legally your butler.',
+   'I’m naming my next potato after you.',
+   'Your chips just had chips.',
+   'I would high-five you, but my hand is in witness protection.'
   ],
   Roast:[
    'That took guts. Or a raccoon operating your phone.',
@@ -4437,7 +4449,13 @@ const tableChat=(()=>{
    'Your strategy just bit a kid at the zoo.',
    'Did you mean to do that or did a nipple hit the screen?',
    'I’ve seen better decisions from a moth near a lamp.',
-   'Somewhere, a math teacher just woke up screaming.'
+   'Somewhere, a math teacher just woke up screaming.',
+   'Did you hit on 20 to see what would happen? Because now we know.',
+   'Your strategy card is in the trash. The trash sent it back.',
+   'I’ve seen smarter plays from a burrito.',
+   'You play blackjack like a pigeon plays chess.',
+   'Bold of you to split tens in this economy.',
+   'That move had big ‘my cat chose it’ energy.'
   ],
   Ouch:[
    'I have been financially pantsed.',
@@ -4447,7 +4465,13 @@ const tableChat=(()=>{
    'That bust was sponsored by my stupid little feelings.',
    'Dealer got 21 again. Check the sleeves. Then the armpits.',
    'My last two brain cells just filed for divorce.',
-   'Please respect my privacy during this extremely public loss.'
+   'Please respect my privacy during this extremely public loss.',
+   'I’m not crying. My chips are leaking out of my eyes.',
+   'The dealer took my chips and my will to wear pants.',
+   'I’d like to file a complaint with the moon.',
+   'My bankroll just left to find itself in Peru.',
+   'I have lost so much I’m now technically a goat.',
+   'Pour one out for my last $5. It was a good chip.'
   ],
   Chaos:[
    'I need a five. Nobody breathe or do long division.',
@@ -4457,7 +4481,13 @@ const tableChat=(()=>{
    'I licked this chip. It’s legally mine.',
    'One more hand. My parole officer is parking.',
    'The vibes say double. The vibes are drunk.',
-   'If I bust, delete my calculator history.'
+   'If I bust, delete my calculator history.',
+   'I’m hitting on 17. Hold my nachos.',
+   'Everyone shut up, my lucky llama is concentrating.',
+   'Dealer, if you bust I’ll name a pancake after you.',
+   'I put my whole snack budget on this hand.',
+   'Shuffle faster, I can hear the cards plotting.',
+   'I’m on a streak. Of what, nobody knows.'
   ]
  };
  const moods=$('#chatMood'),lines=$('#chatLines');
