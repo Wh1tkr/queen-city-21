@@ -29,7 +29,7 @@
   function options(value, input = {}) {
     const d = DEN.includes(+value) ? +value : 1;
     return { value: d, color: /^#[0-9a-f]{6}$/i.test(input.color) ? input.color.toLowerCase() : COLORS[DEN.indexOf(d)],
-      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian', 'deco', 'pearl'].includes(input.style) ? input.style : 'photo',
+      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian', 'deco', 'pearl', 'grove', 'tide', 'ember', 'lodge'].includes(input.style) ? input.style : 'photo',
       edge: ['classic', 'wide', 'fine', 'solid'].includes(input.edge) ? input.edge : 'classic', lighting: input.lighting !== false };
   }
   const keyOf = o => [o.value, o.color, o.style, o.edge, +o.lighting].join('|');
@@ -46,7 +46,82 @@
     const secondary = o.value === 1 ? '#264c75' : o.value === 1000 ? '#704d30' : mix(o.color, '#f2d49c', .53);
     const paper = dark ? '#171e25' : neon ? '#142329' : o.style === 'ceramic' || pearl ? '#f6f3e9' : o.style === 'deco' ? '#16191d' : '#eee8d9';
     const ink = dark || neon ? '#f1f0e5' : o.style === 'deco' ? '#e8cf8c' : '#222c32';
+    const world = WORLD[o.style];
+    if (world) return world(o);
     return { base, accent, secondary, paper, ink, line: gilt ? '#b99a54' : dark ? '#8396a2' : neon ? accent : pearl ? mix(o.color, '#8a7f86', .45) : mix(o.color, '#172329', .52) };
+  }
+  // World collections: each 3D world's own chips. The clay keeps its
+  // denomination colour; inserts, inlay and lettering follow the world.
+  const WORLD = {
+    // Everdawn Grove: clay over warm birch, a jade leaf wreath and brass lettering.
+    grove: o => ({ base: mix(o.color, '#3c4a2c', .18), accent: '#e4d7a6', secondary: '#7fb58a', paper: '#e8d6b0', ink: '#2d3a26', line: '#8e7a45' }),
+    // Ocean Observatory: sea-glass inlay, pale foam inserts and deep-water ink.
+    tide: o => ({ base: mix(o.color, '#0f4656', .2), accent: '#d6f3ee', secondary: '#58b9c4', paper: '#dff1ee', ink: '#123c4a', line: '#4f9aa6' }),
+    // Ember Citadel: basalt-dark clay, copper inserts and glowing fissures.
+    ember: o => ({ base: mix(o.color, '#1b1214', .42), accent: '#e1a06a', secondary: '#ff7a2e', paper: '#231a1b', ink: '#ffd7ad', line: '#c4733e' }),
+    // Christmas Lodge: cream inserts, pine green accents, holly and snow.
+    lodge: o => ({ base: o.color, accent: '#f6efdc', secondary: '#2f6b45', paper: '#f7f1e1', ink: '#3b2a22', line: '#b2873f' })
+  };
+  function leaf(x, a, r, len, w, color, tilt = 0) {
+    x.save(); x.rotate(a); x.translate(r, 0); x.rotate(tilt); x.fillStyle = color; x.beginPath();
+    x.moveTo(0, -len / 2); x.quadraticCurveTo(w, 0, 0, len / 2); x.quadraticCurveTo(-w, 0, 0, -len / 2); x.fill(); x.restore();
+  }
+  function worldInlay(x, o) {
+    if (o.style === 'grove') {
+      // Birch rings, with a leafy branch on each side clear of the lettering.
+      for (let i = 0; i < 5; i++) circle(x, 40 + i * 24, null, '#a0845244', 1.4);
+      for (const side of [0, Math.PI]) {
+        x.save(); x.rotate(side); x.strokeStyle = '#7a6a3e'; x.lineWidth = 2;
+        x.beginPath(); x.arc(0, 0, 134, -.62, .62); x.stroke();
+        for (let i = -4; i <= 4; i++) {
+          const a = i * .14, out = (i + 4) % 2;
+          leaf(x, a, out ? 142 : 126, 28, 10, out ? '#4f8a5e' : '#79b07a', out ? .55 : -.55);
+        }
+        x.restore();
+      }
+    } else if (o.style === 'tide') {
+      // Sea glass: a cool sheen, three wave lines and rising bubbles.
+      x.save(); circle(x, 149); x.clip();
+      const sheen = x.createLinearGradient(0, -150, 0, 150);
+      sheen.addColorStop(0, '#bfeee955'); sheen.addColorStop(1, '#5fb6c444'); circle(x, 150, sheen);
+      x.strokeStyle = '#4f9aa666'; x.lineWidth = 2;
+      x.lineWidth = 2.6; x.strokeStyle = '#3f8b98aa';
+      for (const y of [-96, 96, 114]) { x.beginPath(); for (let t = -150; t <= 150; t += 6) x.lineTo(t, y + Math.sin(t / 14) * 5); x.stroke(); }
+      x.fillStyle = '#ffffff66';
+      for (const [bx, by, br] of [[-96, -40, 6], [-108, -72, 4], [-88, -98, 3], [100, -30, 5], [112, -62, 3]]) { x.beginPath(); x.arc(bx, by, br, 0, TAU); x.fill(); }
+      x.restore();
+      circle(x, 143, null, '#9fd9d6', 1.8);
+    } else if (o.style === 'ember') {
+      // Basalt with molten cracks that glow from the rim toward the value.
+      x.save(); circle(x, 149); x.clip();
+      const glow = x.createRadialGradient(0, 0, 40, 0, 0, 150); glow.addColorStop(0, '#00000000'); glow.addColorStop(1, '#ff5a1a38'); circle(x, 150, glow);
+      let n = 977 + o.value;
+      const rand = () => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
+      for (let i = 0; i < 9; i++) {
+        let a = i * TAU / 9 + rand() * .3, r = 150;
+        x.beginPath(); x.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        while (r > 96) { r -= 10 + rand() * 9; a += (rand() - .5) * .22; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+        x.strokeStyle = '#ff8a3c'; x.lineWidth = 2.2; x.shadowColor = '#ff5a1a'; x.shadowBlur = 8; x.stroke();
+      }
+      x.restore();
+      circle(x, 143, null, '#c4733e', 1.6);
+    } else if (o.style === 'lodge') {
+      // Holly sprigs on each side, clear of the lettering, and four snowflakes.
+      for (const side of [0, Math.PI]) {
+        x.save(); x.rotate(side);
+        leaf(x, -.2, 130, 30, 11, '#2f6b45'); leaf(x, .2, 130, 30, 11, '#3d8256'); leaf(x, 0, 140, 26, 10, '#285c3b');
+        x.fillStyle = '#c0282d';
+        for (const [bx, by] of [[122, 0], [129, 7], [129, -7]]) { x.beginPath(); x.arc(bx, by, 5, 0, TAU); x.fill(); }
+        x.restore();
+      }
+      x.strokeStyle = '#7f9fb4'; x.lineWidth = 1.6;
+      for (const a of [-.62, .62, Math.PI - .62, Math.PI + .62]) {
+        x.save(); x.rotate(a); x.translate(104, 0);
+        for (let k = 0; k < 3; k++) { x.rotate(TAU / 6); x.beginPath(); x.moveTo(-8, 0); x.lineTo(8, 0); x.stroke(); }
+        x.restore();
+      }
+      circle(x, 143, null, '#b2873f', 1.4);
+    }
   }
   function segments(input = {}) {
     const o = options(input.value || 1, input), p = palette(o), out = [];
@@ -74,7 +149,13 @@
       const v = n >>> 24; pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = v > 127 ? 255 : 0;
       pixels.data[i + 3] = Math.abs(v - 127) * strength;
     }
-    t.putImageData(pixels, 0, 0); x.fillStyle = x.createPattern(tile, 'repeat'); x.fillRect(-size / 2, -size / 2, size, size);
+    t.putImageData(pixels, 0, 0);
+    // Grain is decoration. WebKit can refuse a pattern when canvas memory runs short
+    // (seen on a busy iPhone simulator), and that must never stop the game starting.
+    let pattern = null;
+    try { pattern = x.createPattern(tile, 'repeat'); } catch (e) { pattern = null; }
+    if (!pattern) return;
+    x.fillStyle = pattern; x.fillRect(-size / 2, -size / 2, size, size);
   }
   function arcText(x, text, r, centre, spacing, bottom = false) {
     const a = centre - (text.length - 1) * spacing / 2;
@@ -99,7 +180,7 @@
         x.save(); x.rotate(s.center); x.fillStyle = s.color;
         x.fillRect(173, -Math.tan(s.width / 2) * r, 85, Math.tan(s.width / 2) * r * 2); x.restore();
       }
-      grain(x, 512, 1781 + o.value, o.style === 'ceramic' || o.style === 'pearl' ? .055 : .13);
+      grain(x, 512, 1781 + o.value, o.style === 'ceramic' || o.style === 'pearl' || o.style === 'tide' || o.style === 'lodge' ? .055 : .13);
       x.restore();
       circle(x, 253, null, '#10182048', 2);
       circle(x, 248, null, '#fff7e932', 2);
@@ -137,6 +218,7 @@
         x.restore();
         circle(x, 143, null, mix(o.color, '#f7f1ea', .55), 2.2);
       }
+      worldInlay(x, o);
       if (o.style === 'neon') {
         x.strokeStyle = p.accent; x.lineWidth = 2;
         for (let i = 0; i < 8; i++) { x.save(); x.rotate(i * TAU / 8); x.beginPath(); x.moveTo(202, -8); x.lineTo(217, -8); x.lineTo(226, 0); x.lineTo(234, 0); x.stroke(); x.restore(); }

@@ -444,7 +444,7 @@
   }
   function finishChip(mats) {
     const style=state.look?.chipStyle||'photo';
-    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02]};
+    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02],grove:[.8,.66,.01],tide:[.55,.38,.02],ember:[.72,.58,.04],lodge:[.76,.64,.01]};
     const [edgeRoughness,faceRoughness,metalness]=finishes[style]||finishes.photo;
     mats.forEach((m,face)=>{
       m.roughness=face?faceRoughness:edgeRoughness;
@@ -4161,6 +4161,12 @@
     mountPromise=(async()=>{
       try {
         THREE=await import(libraryURL);if(disposed||generation!==epoch)return false;
+        // A bump-mapped surface seen edge-on can make a zero-length normal.
+        // normalize(0) is NaN, and one NaN texel in the reflection probe
+        // blurred the whole Ocean reflection to black. Fall back to the
+        // unbumped normal there.
+        const bumpFix='\n// qc21-normal-guard\nif(!(dot(normal,normal)>.25))normal=nonPerturbedNormal;';
+        if(!THREE.ShaderChunk.normal_fragment_maps.includes('qc21-normal-guard'))THREE.ShaderChunk.normal_fragment_maps+=bumpFix;
         renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
         const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
         const gpu=info?String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)||''):'';
