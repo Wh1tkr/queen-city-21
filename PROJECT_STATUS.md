@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-19T18:55Z
+**Status snapshot:** 2026-12-19T19:05Z
 
-## HD-005 — world-matched chips and Ocean table fix, claimed by Claude 2026-12-19T16:45Z
+## HD-005 — world-matched chips and Ocean table fix, published by Claude 2026-12-19T19:05Z
+
+Auto mode blocked the gh-pages push; Justin chose Publish now on the decision card (18:59Z). PR #88 merged as 91c4bc43b46edd36ea64990cf67349d8de4b2a57 with every CI job passing. gh-pages bc830fa overlays index.html, chip-art.js, table-scene.js and the status/log from main; the four runtime blobs checked (with sw.js) match main. Pages run 50526938307 succeeded. Live build 07a573346e05. Public bytes not fetched (proxy blocks github.io). The iPhone app fixes (GameServer, UI test, DEBUG log) ship with the next app build, not gh-pages. Claim released. Open: 2 of 13 simulator runs found no Menu after Take a seat; the next failure's tap/heartbeat log will say whether the tap was lost or the page hung. Next: Justin checks the world chips on his iPhone.
+
+### HD-005 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main after PR 87. Justin asked (16:41Z) that each world's default chips match the world style. Files: chip-art.js, index.html, table-scene.js, status/log. Build f852d3935c77.
 

@@ -1647,3 +1647,7 @@ Run 50521956070 on c58b2d6 failed again after Take a seat, now after the 180 s M
 ## 2026-12-19T18:55Z — HD-005 ready to merge (Claude)
 
 All three simulator runs on c6cce76 passed, and every PR 88 CI job passed there (Chips chromium classic desktop failed once with 6 control-clipped measurements and passed on its one re-run; the only change since its previous pass was the DEBUG Swift log and this file). Across 13 simulator runs on the startup fixes the home screen opened every time; 11 passed the whole job and 2 found no Menu after Take a seat. That remaining failure is open: the new tap/heartbeat log will show whether the tap is lost or the page hangs the next time it happens.
+
+## 2026-12-19T19:05Z — HD-005 published (Claude)
+
+Justin chose Publish now on the decision card (18:59Z) after auto mode blocked the gh-pages push. PR #88 merged as 91c4bc4; gh-pages bc830fa overlays index.html, chip-art.js, table-scene.js and the status/log from main, with those blobs and sw.js matching main. Pages run 50526938307 succeeded. Live build 07a573346e05. Public bytes not fetched (proxy blocks github.io). iOS changes ship with the next app build. Open: the intermittent "no Menu after Take a seat" simulator failure (2 of 13 runs).
