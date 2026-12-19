@@ -1546,3 +1546,7 @@ Branch claude/project-thread-eim34k from main 168bb0e, build 8cb65640cce7. Justi
 - tests/test_viewport.py dealer tray: Stand wait 20 s for full-motion dealing on CI software rendering (measured 5.7 s for 4 cards in cloud Chromium, 0.47 s per card by design).
 - Not attempted: session-handoff double-passive and rotated Maker projection need instrumented WebKit runs (see docs/session-handoff-followup.md). No helper tools used (small diff, no laptop linked).
 - Tests: Node 87/87, test_shared_rounds reload test 1/1 (Chromium stand-in). WebKit and iPhone pending in CI / on device.
+
+## 2026-12-19T00:30Z — POLISH-001 published (Claude)
+
+Justin chose Publish now on the decision card (auto mode had blocked the standing-approval publish). PR #76 merged as d2125ca with all 46 CI jobs green (the dealer tray test now passes in WebKit core). gh-pages ffe2400 overlays index.html, table-scene.js, PROJECT_STATUS.md and docs/WORK_LOG.md from main; index.html and table-scene.js blobs equal main. Pages run 50418146503 succeeded; live build 8cb65640cce7. Public bytes not fetched (cloud proxy blocks github.io). Claim released.
