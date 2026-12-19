@@ -3,17 +3,17 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v22-jokes';
-const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js'];
+const CACHE = 'qc21-shell-v23-skyship';
+const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js'];
 const SHELL = [
-  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3',
+  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', 'snd/skyship-wind-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
-  'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png',
+  'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png', 'img/worlds/skyship.png',
   'img/worlds/casino-exterior-v3.webp', 'img/worlds/casino-back-bar-v1.webp',
-  'img/worlds/grove-front.webp', 'img/worlds/abyss-front.webp', 'img/worlds/volcanic-front.webp',
-  'img/worlds/grove-hd.webp', 'img/worlds/abyss-hd.webp', 'img/worlds/volcanic-hd.webp',
+  'img/worlds/grove-front.webp', 'img/worlds/abyss-front.webp', 'img/worlds/volcanic-front.webp', 'img/worlds/skyship-front.webp',
+  'img/worlds/grove-hd.webp', 'img/worlds/abyss-hd.webp', 'img/worlds/volcanic-hd.webp', 'img/worlds/skyship-hd.webp',
   'img/worlds/casino-preview.webp', 'img/worlds/orbital-preview.webp', 'img/worlds/grove-preview.webp',
-  'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp',
+  'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp', 'img/worlds/skyship-preview.webp',
   'img/materials/wooden_floor_01_diff_1k.jpg', 'img/materials/wooden_floor_01_nor_gl_1k.jpg', 'img/materials/wooden_floor_01_rough_1k.jpg',
   'img/materials/stone_wall_diff_1k.jpg', 'img/materials/stone_wall_nor_gl_1k.jpg', 'img/materials/stone_wall_rough_1k.jpg',
   'img/materials/dark_wood_diff_1k.jpg', 'img/materials/dark_wood_nor_gl_1k.jpg', 'img/materials/dark_wood_rough_1k.jpg',
@@ -21,6 +21,7 @@ const SHELL = [
   'img/materials/brown_mud_leaves_01_diff_1k.webp', 'img/materials/brown_mud_leaves_01_nor_gl_1k.webp', 'img/materials/brown_mud_leaves_01_rough_1k.webp',
   'img/materials/rock_ground_diff_1k.webp', 'img/materials/rock_ground_nor_gl_1k.webp', 'img/materials/rock_ground_rough_1k.webp',
   'img/materials/bark_brown_02_diff_1k.webp', 'img/materials/bark_brown_02_nor_gl_1k.webp', 'img/materials/bark_brown_02_rough_1k.webp',
+  'img/materials/wood_planks_diff_1k.webp', 'img/materials/wood_planks_nor_gl_1k.webp', 'img/materials/wood_planks_rough_1k.webp',
   'img/materials/table/caban_grey_1k.webp', 'img/materials/table/caban_nor_gl_1k.webp', 'img/materials/table/leather_white_grey_1k.webp', 'img/materials/table/leather_white_nor_gl_1k.webp', 'img/materials/table/leather_white_rough_512.webp', 'img/materials/table/rough_linen_grey_512.webp', 'img/materials/table/rough_linen_nor_gl_1k.webp', 'img/materials/table/scuba_suede_grey_512.webp', 'img/materials/table/scuba_suede_nor_gl_1k.webp', 'img/materials/table/velour_velvet_grey_512.webp', 'img/materials/table/velour_velvet_nor_gl_1k.webp', 'img/materials/table/wood_table_001_nor_gl_1k.webp', 'img/materials/table/wood_table_001_rough_512.webp', 'img/materials/table/wood_table_001_tint_1k.webp',
   'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',

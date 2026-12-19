@@ -1,6 +1,14 @@
-**Status snapshot:** 2026-12-19T19:40Z
+**Status snapshot:** 2026-12-19T20:50Z
 
-## JOKES-001 — new dealer jokes and funnier chat replies, Claude, claimed 2026-12-19T19:15Z
+## SKY-001 — Skyship Deck world, built by Claude 2026-12-19T20:50Z (PR next, not published)
+
+Owner Claude, branch claude/project-thread-wtx9g1 from main d3ff0a0. Justin chose Skyship Deck (19:48Z), said "Start" (19:51Z) and picked the golden-hour sky (decision card 19:56Z); crew and fixed time of day are my defaults (SKY-002). Plan doc: https://claude.ai/artifact/6zSn86icJsb6S1e7kM1FzT. A seventh 3D world at index 6 (end of the list, so saved choices stay valid): skyship-deck.js builds an airship's teak deck (Poly Haven wood_planks, CC0, Amal Kumar), hull, bulwark opening to a brass rail at the bow, cigar envelope with gores and hoops, rigging, two spinning propellers, swaying lanterns, wheelhouse, fluttering bunting, drifting cloud banks, a bird flock and a distant airship. Golden-hour panorama (GPT Image 2.6 Sunburst) at 1x, 2x HD and 4x front plate; compass-rose felt, oval table with leather roll rail, Brass compass chips, preset and Tables & Worlds preview; recorded seamless 24 s wind/creak/propeller loop (ElevenLabs Sound Effects v3) under the procedural layer. Renderer fix for every world: the sharp front backdrop draws in the opaque pass so it no longer hides scenery beyond 61 units. Build 40d74663f0b3 (stamp idempotent; was 6f44b3d695ff before the 21:15Z tile fix). Tests (cloud Chromium): Node 91/91, test_offline + test_sound 7/7, test_cinematic_table 21/21, phone/tablet/laptop renders with a dealt hand checked by eye, frame time 246-273 ms vs 300-306 ms for Grove/Lodge/Casino (software GL, plain). PR #93 CI 21:08Z: WebKit worlds caught a real gap, the Skyship tile in Tables & Worlds had no thumbnail CSS rule; fixed in table-scene.css, test now expects 7 thumbnails, and the 3D World card says Seven places. Justin said Publish (20:58Z). Next: CI green, merge, publish; then SKY-002.
+
+## JOKES-001 — new dealer jokes and funnier chat replies, published by Claude 2026-12-19T19:45Z
+
+Auto mode blocked the gh-pages push; Justin chose Publish now on the decision card (19:39Z). PR #90 merged as e4bac4e1fbf14541735e02b8cb76ec12f8c931e4 with every CI job passing (including WebKit core, shared, worlds and build-and-launch). gh-pages 209d027 overlays index.html, sw.js, snd/jessica-jokes-v1.mp3, snd/roger-jokes-v1.mp3 and the status/log from main; those four runtime blobs match main and every sw.js precache path exists on gh-pages. Pages run 50531034679 succeeded. Live build aa675fa75cbb. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin listens to the new jokes on his iPhone.
+
+### JOKES-001 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main c0c6801. Justin asked for more Exploding Kittens style sayings (19:04Z), approved all 33 proposed dealer lines ("All.", 19:10Z) and asked for funnier multiplayer chat lines (19:10Z). Files: snd/jessica-jokes-v1.mp3, snd/roger-jokes-v1.mp3 (new), index.html, sw.js (cache qc21-shell-v22-jokes), scripts/stamp_build.py, tests/room.test.cjs, tests/test_sound.py, status/log. Build aa675fa75cbb.
 

@@ -13,7 +13,7 @@
   let THREE, renderer, scene, camera, host, table, railMat, woodMat, feltMat, trimMat, edgeMat;
   let feltTexture, leatherTexture, woodTexture, environment, environmentSource, environmentTarget, carbonTexture, stoneTexture, feltKind='baize';
   let key, rim, glow, hemisphere, fill, stitchLines, frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
-  let casinoRoom, casinoReflection, casinoProbeDirty = false;
+  let casinoRoom, casinoReflection, casinoProbeDirty = false, skyship = null;
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
   let shoePile, shoeLip, discardPile, discardTop, equipmentMats, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
@@ -236,6 +236,11 @@
       case 'christmas': // Wide farmhouse top with clipped timber corners.
         return half([[0,6.64],[5.24,6.64],[6.49,5.39],[6.49,-4.84],
           [5.24,-6],[0,-6]],1);
+      case 'skyship': // A navigator's chart table: a soft oval, fuller at the seats.
+        return wave(a=>{
+          const c=Math.cos(a),s=Math.sin(a),k=Math.pow(Math.abs(s),2.6);
+          return [7.55*Math.sign(s)*Math.pow(Math.abs(s),.86),6.3*c*(1+.035*Math.max(0,c))-.02*k];
+        });
     }
   }
 
@@ -318,8 +323,8 @@
     const beam=(w,h,mat)=>surface([[-w,.052],[-w+.08,h-.08],[-w+.16,h],[w-.12,h],
       [w,h-.09],[w,-.12],[-w,-.12],[-w,.052]],mat);
     // Solid apron and underside, with a different reveal for each construction.
-    const depth=[1.01,.64,1.26,.89,1.38,.96][index];
-    const outer=[.56,.63,.69,.51,.51,.55][index];
+    const depth=[1.01,.64,1.26,.89,1.38,.96,1.08][index];
+    const outer=[.56,.63,.69,.51,.51,.55,.6][index];
     surface([[-.48,.051],[outer-.06,.051],[outer,-.025],[outer,-depth+.1],
       [outer-.09,-depth],[-5.9,-depth],[-6.26,-depth]],woodMat);
     const bottom=surface([[.32,-depth],[0,-depth]],woodMat,true);
@@ -427,6 +432,23 @@
         }
         bar(0,-3.21,0,11.48,.61,.68,woodMat);
         break;
+      case 'skyship':
+        // Leather-padded rail over a riveted brass band, standing on a
+        // ship's binnacle: a brass column with a flared teak foot.
+        roll(0,.16,.39,.35,railMat);
+        band(.6,-.15,.12,.3,trimMat);band(.56,-.5,.14,.36,woodMat);band(.6,-.88,.08,.07,trimMat);
+        post(0,0,2.6,1.7,-.95,-1.45,woodMat,32);
+        post(0,0,1.72,1.72,-1.45,-1.62,trimMat,32);
+        post(0,0,1.18,1.32,-1.62,-4.72,trimMat,32);
+        for(const y of [-2.2,-3.3,-4.4])post(0,0,1.4,1.4,y,y-.14,trimMat,32);
+        post(0,0,1.55,3.35,-4.72,-5.3,woodMat,32);
+        post(0,0,3.45,3.45,-5.3,-5.5,trimMat,32);
+        for(let j=0;j<4;j++){
+          const a=Math.PI/4+j*Math.PI/2,s=Math.sin(a),c=Math.cos(a);
+          const brace=bar(2.05*s,-2.8,2.05*c,.16,3.1,.16,trimMat);
+          brace.rotation.set(-c*.52,0,s*.52);
+        }
+        break;
     }
     roll(-.47,.063,.033,.014,trimMat);
   }
@@ -444,7 +466,7 @@
   }
   function finishChip(mats) {
     const style=state.look?.chipStyle||'photo';
-    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02],grove:[.8,.66,.01],tide:[.55,.38,.02],ember:[.72,.58,.04],lodge:[.76,.64,.01]};
+    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02],grove:[.8,.66,.01],tide:[.55,.38,.02],skyship:[.74,.6,.03],ember:[.72,.58,.04],lodge:[.76,.64,.01]};
     const [edgeRoughness,faceRoughness,metalness]=finishes[style]||finishes.photo;
     mats.forEach((m,face)=>{
       m.roughness=face?faceRoughness:edgeRoughness;
@@ -876,7 +898,7 @@
       x.save();x.translate(192,182);x.lineJoin='round';
       const rim=(r)=>{
         x.beginPath();
-        const sides=[8,6,48,64,12,64][worldIndex];
+        const sides=[8,6,48,64,12,64,16][worldIndex];
         for(let j=0;j<sides;j++){
           const a=2*Math.PI*(j+(worldIndex===0?.5:0))/sides;
           const size=r*(worldIndex===2?1+.042*Math.cos(8*a):worldIndex===4&&j%2?.88:1);
@@ -1464,7 +1486,7 @@
     for(const type of ['pointerdown','pointerup','pointermove','pointercancel','lostpointercapture','wheel'])inputHost[on?'addEventListener':'removeEventListener'](type,touch,{passive:false,capture:true});
     if(!on)inputHost=null;
   }
-  const worlds=['casino','orbital','grove','abyss','volcanic','christmas'];
+  const worlds=['casino','orbital','grove','abyss','volcanic','christmas','skyship'];
   // Panorama area covered by each world's sharp front image: 144 degrees
   // around the dealer's side (U .3-.7 of the seam-trimmed panorama) and rows
   // 133-710 of the 887-pixel source, upscaled 4x.
@@ -1499,7 +1521,7 @@
   function fitRail(world,trim,light){
     const kit=railInlays,pose=new THREE.Object3D(),color=new THREE.Color();
     for(const batch of Object.values(kit))batch.count=0;
-    const count={casino:32,orbital:24,grove:40,abyss:28,volcanic:36,christmas:32}[world];
+    const count={casino:32,orbital:24,grove:40,abyss:28,volcanic:36,christmas:32,skyship:36}[world];
     for(let i=0;i<count;i++){
       const span=perimeter.total/count,t=i/count;
 
@@ -1551,6 +1573,12 @@
             set(kit.cut,k*.25,.545,0,.245,.042,.133,'#236143',k*.31);
           }
           for(const k of [-1,0,1])set(kit.lens,k*.094,.568,k?-.025:.063,.065,.064,.065,'#d1252d');
+          break;
+        case 'skyship':
+          // Domed brass rivets either side of a polished hull plate.
+          set(kit.strip,0,.512,0,span*.96,.018,.07,'#6b4a2c');
+          for(const k of [-1,1])set(kit.lens,k*span*.32,.53,0,.06,.05,.06,trim);
+          set(kit.lens,0,.536,0,.1,.05,.1,trim);
       }
     }
     for(const batch of Object.values(kit)){
@@ -1617,9 +1645,18 @@
             x.rotate(tau/6);line([[0,0],[0,-.48]],.044);
             line([[-.13,-.36],[0,-.23],[.13,-.36]],.04);
           }
+          break;
+        case 'skyship': // eight-point compass rose
+          ring(.17,.17,.026);
+          for(let j=0;j<8;j++){
+            const r=j%2?.3:.52;
+            x.save();x.rotate(j*tau/8);
+            x.beginPath();x.moveTo(0,-r);x.lineTo(.075,-.07);x.lineTo(0,0);x.closePath();x.fill();
+            line([[0,-r],[-.075,-.07],[0,0]],.02);x.restore();
+          }
       }
     }
-    const count={casino:40,orbital:24,grove:48,abyss:36,volcanic:32,christmas:40}[world];
+    const count={casino:40,orbital:24,grove:48,abyss:36,volcanic:32,christmas:40,skyship:32}[world];
     x.globalAlpha=.39;ring(7.54,5.65,.03);ring(6.87,5.04);
     x.strokeStyle=light;ring(6.96,5.12,.024);x.strokeStyle=trim;
     for(let i=0;i<count;i++){
@@ -1836,6 +1873,28 @@
           }
           break;
         }
+        case 'skyship': {
+          // Engraved cloud banks, a dotted flight course and a small airship
+          // under way, with a compass rose at the end of each flank.
+          for(const k of [-1,1]){
+            pigment(trim,.5);x.lineWidth=.024;
+            for(let j=0;j<5;j++){
+              const u=.75+j*1.08,v=k*(1.12+.1*Math.sin(j*1.7));
+              x.beginPath();
+              for(let b=-1;b<=1;b++){const r=.15+.05*(b===0);x.moveTo(u+b*.24+r,v);x.arc(u+b*.24,v,r,0,Math.PI,true);}
+              x.stroke();
+            }
+            pigment(light,.55);x.setLineDash([.06,.09]);line([[.3,k*.6],[2.1,k*.45],[3.3,k*.62],[5.5,k*.5]],.026);x.setLineDash([]);
+          }
+          x.save();x.translate(2.7,0);
+          pigment(trim,.78);x.beginPath();x.ellipse(0,-.08,.98,.33,0,0,tau);x.fill();
+          pigment('#2b1d14',.55);for(let j=-3;j<=3;j++)line([[j*.24,-.36+Math.abs(j)*.03],[j*.24,.2-Math.abs(j)*.03]],.014);
+          pigment(trim,.78);line([[-.38,.22],[-.3,.4],[.3,.4],[.38,.22]],.03);fill([[-.3,.4],[.3,.4],[.26,.52],[-.26,.52]]);
+          for(const k of [-1,1]){line([[k*.55,.18],[k*.75,.36]],.025);x.save();x.translate(k*.79,.39);x.rotate(.5);x.scale(1,.25);dot(0,0,.16);x.restore();}
+          x.restore();
+          x.save();x.translate(4.75,0);x.scale(1.35,1.35);pigment(light,.82);motif();x.restore();
+          break;
+        }
       }
       x.restore();
     }
@@ -1941,6 +2000,13 @@
         }else if(roomKind==3.){
           float glints=sin(148.*p.x+14.*p.y+t+sin(p.y*56.+t))*sin(p.y*84.-1.4*t+sin(86.*p.x));
           diffuseColor.rgb*=1.+.085*glints+.075*sin(58.*p.x+9.*p.y+.85*t);
+        }else if(roomKind==6.){
+          // Skyship: the cloud sea below the horizon drifts and its gold
+          // tops catch the light; the sky above stays still.
+          float sea=smoothstep(.5,.62,p.y);
+          float drift=flowField(p*vec2(70.,46.)+vec2(.035*t,.012*t));
+          float glow=smoothstep(.45,.9,c.r)*smoothstep(.05,.3,c.r-c.b);
+          diffuseColor.rgb*=1.+sea*(.07*(drift-.5)+.06*glow*sin(4.*drift*6.2832+.6*t));
         }else if(roomKind==4.){
           float hot=smoothstep(.14,.61,c.r-c.b)*smoothstep(.21,.57,p.y);
           float cooled=flowField(p*vec2(190.,78.)-vec2(0.,1.6*t));
@@ -2208,7 +2274,10 @@
     // behind the dealer looked soft or blocky. This partial sphere sits just
     // inside the globe on the same directions and fades out at its edges.
     frontPlate=mesh(new THREE.SphereGeometry(60.8,72,48,PLATE.u0*2*Math.PI,PLATE.du*2*Math.PI,PLATE.t0*Math.PI,(PLATE.t1-PLATE.t0)*Math.PI),
-      keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,transparent:true,fog:false,toneMapped:false})),globe);
+      keep(new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false})),globe);
+    // Drawn in the opaque pass straight after the globe, like the globe
+    // itself: as a transparent object it would be depth-tested over scenery
+    // farther than its radius (the Skyship bow and clouds).
     frontPlate.renderOrder=-29;frontPlate.visible=false;
     Object.assign(frontPlate.material,{blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
       blendEquationAlpha:THREE.MaxEquation});
@@ -2270,7 +2339,7 @@
     };
     // Grove, Ocean and Volcanic have a 2x panorama (img/worlds/<world>-hd.webp)
     // so the sides and back stay sharp too; the original is the fallback.
-    const hd=['grove','abyss','volcanic'].includes(world),original=new URL('img/worlds/'+world+'.png',scriptURL).href;
+    const hd=['grove','abyss','volcanic','skyship'].includes(world),original=new URL('img/worlds/'+world+'.png',scriptURL).href;
     image.onerror=()=>{
       if(image!==panorama)return;
       if(image.src!==original){image.src=original;return;}
@@ -2319,6 +2388,17 @@
       layer.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       maps[slot]=layer;
     }
+  }
+  function skyshipMaterials(){
+    // Teak deck planks, dark oiled hull, brass fittings and a linen envelope.
+    const teak=material({color:'#a8794f',roughness:.72}),hull=material({color:'#4a2e1f',roughness:.58});
+    scanSurface(teak,'wood_planks',.62,{color:'#cdb299',normal:.75,roughness:.86,ext:'webp'});
+    scanSurface(hull,'dark_wood',1,{color:'#9c7458',normal:.45,roughness:.55});
+    const linen=keep(new THREE.TextureLoader().load(new URL('img/materials/table/rough_linen_grey_512.webp',scriptURL).href,()=>{casinoProbeDirty=true;requestPaint()}));
+    linen.colorSpace=THREE.SRGBColorSpace;linen.wrapS=linen.wrapT=THREE.RepeatWrapping;linen.repeat.set(36,18);
+    const canvas=material({color:'#f1e2c6',roughness:.93,map:linen});
+    const brass=material({color:'#c99c58',roughness:.3,metalness:.9});
+    return {teak,hull,canvas,brass};
   }
   function casinoMaterials(){
     // Scanned albedo, surface normals and roughness remain separate. A
@@ -2570,7 +2650,10 @@
       {sky:'#dce4d7',ground:'#404333',ambient:1.08,key:'#ffe5bc',power:2.35,pos:[-7,13,-4],rim:'#b8cbbb',back:.72,fill:'#dde0d1',front:.8,env:.79,exposure:.98},
       {sky:'#c4dce5',ground:'#263d47',ambient:1.02,key:'#edf0e9',power:2.35,pos:[-4,12,1],rim:'#86baca',back:.8,fill:'#d9e5e5',front:.76,env:.76,exposure:.97},
       {sky:'#b6bdcf',ground:'#55403c',ambient:.96,key:'#ffe1c1',power:2.25,pos:[-5,11,2],rim:'#c99d86',back:.67,fill:'#d8d8dd',front:.74,env:.68,exposure:.97},
-      {sky:'#cad6e1',ground:'#615044',ambient:1.04,key:'#ffe1bb',power:2.25,pos:[-6,11,2],rim:'#b2c8df',back:.74,fill:'#e2d9ca',front:.74,env:.73,exposure:.99}
+      {sky:'#cad6e1',ground:'#615044',ambient:1.04,key:'#ffe1bb',power:2.25,pos:[-6,11,2],rim:'#b2c8df',back:.74,fill:'#e2d9ca',front:.74,env:.73,exposure:.99},
+      // Golden hour: the low sun stands off the starboard bow, the cloud
+      // sea below bounces a cool lilac back up under the envelope.
+      {sky:'#f3d6b6',ground:'#6d5a66',ambient:1.06,key:'#ffd09a',power:2.6,pos:[11,7,-4],rim:'#ffbf8c',back:.8,fill:'#e9dccb',front:.74,env:.84,exposure:1.0}
     ],p=profiles[index]||profiles[0];
     hemisphere.color.set(p.sky);hemisphere.groundColor.set(p.ground);hemisphere.intensity=p.ambient;
     key.color.set(p.key);key.intensity=p.power;key.position.set(...p.pos);
@@ -3819,9 +3902,21 @@
     buildFrame(index);
     scenery=new THREE.Group();scene.add(scenery);
     const random=rng(1951+index);
-    scene.background.set(index===1?'#020611':'#070d11');
-    roomFloor(index,random);
-    if(index===0){
+    scene.background.set(index===1?'#020611':index===6?'#e0a679':'#070d11');
+    // Open sky needs a warm, distant haze; every enclosed room keeps the dark one.
+    scene.fog.color.set(index===6?'#e2ab84':'#070d11');scene.fog.near=index===6?75:43;scene.fog.far=index===6?175:82;
+    globe.rotation.x=globe.rotation.z=0;skyship=null;
+    if(index!==6)roomFloor(index,random);
+    if(index===6){
+      skyship=window.QC21Skyship.build(THREE,{parent:scenery,keep,materials:skyshipMaterials(),roomTime,emits,
+        floorY:-5.5,phone:softwareGL||matchMedia('(pointer:coarse)').matches});
+      motions.push(...skyship.motions);
+      for(const anchor of skyship.lightAnchors.slice(0,2)){
+        const lamp=new THREE.PointLight('#ffc27a',14,16,2);lamp.position.copy(anchor);scenery.add(lamp);
+      }
+      // The ship rides a long, slow swell: the horizon sways, the deck stays put.
+      motions.push(t=>{globe.rotation.z=.0065*Math.sin(.19*t)+.002*Math.sin(.47*t);globe.rotation.x=.004*Math.sin(.13*t+1.2);});
+    }else if(index===0){
       barCandles();
       casinoRoom=window.QC21CasinoRoom.build(THREE,{parent:scenery,keep,materials:casinoMaterials(),texture,floorY:-5.5,requestPaint});
       barStaff();
@@ -3854,7 +3949,8 @@
         2:{color:'#d7d7a4',power:18,position:[-9,5,-7],reach:18},
         3:{color:'#a5cfdb',power:23,position:[5,5,-8],reach:19},
         4:{color:'#ff884e',power:32,position:[-9,-3,-7],reach:17},
-        5:{color:'#ffbd79',power:45,position:[0,-.65,-13],reach:22}
+        5:{color:'#ffbd79',power:45,position:[0,-.65,-13],reach:22},
+        6:{color:'#ffcf96',power:20,position:[10,6,-8],reach:22}
       },p=practicals[index];
       const side=new THREE.PointLight(p.color,p.power,p.reach,2);side.position.set(...p.position);scenery.add(side);
       if(index===5||index===4)motions.push(t=>{
@@ -3865,11 +3961,12 @@
     worldResources=[...resources].filter(item=>!old.has(item));
     worldLighting(index);casinoProbeDirty=true;
     view();
-    if(index>=2&&index<=4)loadPanorama(index);
+    if(index>=2&&index<=4||index===6)loadPanorama(index);
     else host.dataset.panorama=worlds[index];
   }
   function presentWorld(){
     globe.position.copy(camera.position);
+    skyship?.update(camera.position);
     roomCut.normal.set(-camera.position.x,0,-camera.position.z).normalize();
     const lights=festiveLights;
     if(lights)lights.visible=state.xmas!==false;
@@ -4045,10 +4142,10 @@
       ctx.clearRect(0,0,1024,256);
       ctx.fillStyle=cleanColor(L.trim,'#f8d79b');ctx.textAlign='center';
       ctx.font=['bold 96px Georgia','bold 98px monospace','italic bold 104px Georgia',
-        'bold 88px Arial','900 103px Georgia','italic bold 101px Georgia'][nextWorld];
+        'bold 88px Arial','900 103px Georgia','italic bold 101px Georgia','italic 900 98px Georgia'][nextWorld];
       ctx.fillText(String(state.name||'Queen City 21').toUpperCase(),512,137,910);
       ctx.font='bold 46px system-ui';
-      ctx.fillText(['GRAND CASINO','ASTRAL STATION','EVERDAWN GROVE','OCEAN OBSERVATORY','EMBER CITADEL','CHRISTMAS LODGE'][nextWorld].split('').join(' '),512,209,840);
+      ctx.fillText(['GRAND CASINO','ASTRAL STATION','EVERDAWN GROVE','OCEAN OBSERVATORY','EMBER CITADEL','CHRISTMAS LODGE','SKYSHIP DECK'][nextWorld].split('').join(' '),512,209,840);
       stamp.needsUpdate=true;stamp.userData.titleKey=titleKey;
     }
     const full=Math.max(1,Number(state.shoeTotal)||416);
@@ -4206,7 +4303,7 @@
     stopMotion();motions.length=0;motionPreference?.removeEventListener('change',motionChange);motionPreference=null;
     for(const type of ambientInputs)window.removeEventListener(type,ambientWake,{capture:true});
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;barVideoStop?.();frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
-    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
+    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;skyship=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     disposePost();resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},get barStaff(){return barStaffInfo?.()||null},
