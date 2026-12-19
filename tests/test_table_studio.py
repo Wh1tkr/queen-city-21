@@ -241,7 +241,7 @@ class TableStudioTests(unittest.TestCase):
                         image.onerror=()=>resolve(false);image.src=url;
                     });
                 }))""")
-                self.assertEqual(images, [True] * 6, "Every world thumbnail must load")
+                self.assertEqual(images, [True] * 7, "Every world thumbnail must load")
             if section_id == 'studioCards':
                 page.locator('#swBack [data-v="blue"]').click()
                 expect(visible).to_have_count(1)

@@ -125,20 +125,20 @@ class OfflineAndLoadingTests(unittest.TestCase):
         # Session ownership is required at boot; both table stylesheets and
         # the on-demand 3D scene must be available after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js',
+            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js',
              ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
                  .map(el => el.getAttribute('src') || el.getAttribute('href'))
-                 .filter(path => /(?:(?:chip-art|session-guard|journey|daily|club|journey-ui|casino-room)\\.js|table-scene\\.(?:js|css)|(?:table-2d|journey-ui)\\.css)(\\?|$)/.test(path)),
-             ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas']
+                 .filter(path => /(?:(?:chip-art|session-guard|journey|daily|club|journey-ui|casino-room|skyship-deck)\\.js|table-scene\\.(?:js|css)|(?:table-2d|journey-ui)\\.css)(\\?|$)/.test(path)),
+             ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas', 'skyship']
                  .flatMap(world => ['img/worlds/' + world + '.png',
                                     'img/worlds/' + world + '-preview.webp']),
              ...['stone_wall_diff_1k.jpg', 'stone_wall_nor_gl_1k.jpg', 'stone_wall_rough_1k.jpg',
                  'wooden_floor_01_diff_1k.jpg', 'wooden_floor_01_nor_gl_1k.jpg', 'wooden_floor_01_rough_1k.jpg',
                  'dark_wood_diff_1k.jpg', 'dark_wood_nor_gl_1k.jpg', 'dark_wood_rough_1k.jpg',
                  'marble_01_diff_1k.jpg', 'marble_01_nor_gl_1k.jpg', 'marble_01_rough_1k.jpg',
-                 'brown_mud_leaves_01_diff_1k.webp', 'brown_mud_leaves_01_nor_gl_1k.webp', 'brown_mud_leaves_01_rough_1k.webp', 'rock_ground_diff_1k.webp', 'rock_ground_nor_gl_1k.webp', 'rock_ground_rough_1k.webp', 'bark_brown_02_diff_1k.webp', 'bark_brown_02_nor_gl_1k.webp', 'bark_brown_02_rough_1k.webp']
+                 'brown_mud_leaves_01_diff_1k.webp', 'brown_mud_leaves_01_nor_gl_1k.webp', 'brown_mud_leaves_01_rough_1k.webp', 'rock_ground_diff_1k.webp', 'rock_ground_nor_gl_1k.webp', 'rock_ground_rough_1k.webp', 'bark_brown_02_diff_1k.webp', 'bark_brown_02_nor_gl_1k.webp', 'bark_brown_02_rough_1k.webp', 'wood_planks_diff_1k.webp', 'wood_planks_nor_gl_1k.webp', 'wood_planks_rough_1k.webp']
                  .map(file => 'img/materials/' + file),
-             ...['grove', 'abyss', 'volcanic'].map(world => 'img/worlds/' + world + '-hd.webp'),
+             ...['grove', 'abyss', 'volcanic', 'skyship'].flatMap(world => ['img/worlds/' + world + '-hd.webp', 'img/worlds/' + world + '-front.webp']),
              ...['caban_grey_1k.webp', 'caban_nor_gl_1k.webp', 'leather_white_grey_1k.webp', 'leather_white_nor_gl_1k.webp', 'leather_white_rough_512.webp', 'rough_linen_grey_512.webp', 'rough_linen_nor_gl_1k.webp', 'scuba_suede_grey_512.webp', 'scuba_suede_nor_gl_1k.webp', 'velour_velvet_grey_512.webp', 'velour_velvet_nor_gl_1k.webp', 'wood_table_001_nor_gl_1k.webp', 'wood_table_001_rough_512.webp', 'wood_table_001_tint_1k.webp']
                  .map(file => 'img/materials/table/' + file),
              'img/worlds/casino-back-bar-v1.webp'].map(async path => {
