@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-19T19:40Z
+**Status snapshot:** 2026-12-19T19:45Z
 
-## JOKES-001 — new dealer jokes and funnier chat replies, Claude, claimed 2026-12-19T19:15Z
+## JOKES-001 — new dealer jokes and funnier chat replies, published by Claude 2026-12-19T19:45Z
+
+Auto mode blocked the gh-pages push; Justin chose Publish now on the decision card (19:39Z). PR #90 merged as e4bac4e1fbf14541735e02b8cb76ec12f8c931e4 with every CI job passing (including WebKit core, shared, worlds and build-and-launch). gh-pages 209d027 overlays index.html, sw.js, snd/jessica-jokes-v1.mp3, snd/roger-jokes-v1.mp3 and the status/log from main; those four runtime blobs match main and every sw.js precache path exists on gh-pages. Pages run 50531034679 succeeded. Live build aa675fa75cbb. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin listens to the new jokes on his iPhone.
+
+### JOKES-001 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main c0c6801. Justin asked for more Exploding Kittens style sayings (19:04Z), approved all 33 proposed dealer lines ("All.", 19:10Z) and asked for funnier multiplayer chat lines (19:10Z). Files: snd/jessica-jokes-v1.mp3, snd/roger-jokes-v1.mp3 (new), index.html, sw.js (cache qc21-shell-v22-jokes), scripts/stamp_build.py, tests/room.test.cjs, tests/test_sound.py, status/log. Build aa675fa75cbb.
 
