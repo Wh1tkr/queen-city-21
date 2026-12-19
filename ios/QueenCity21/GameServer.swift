@@ -74,6 +74,8 @@ private final class GameFiles {
     let prefix: String
     private let files: [String: URL]
     private var active = [ObjectIdentifier: NWConnection]()
+    private var requested = [ObjectIdentifier: String]()
+    private let log = Logger(subsystem: "com.wh1tkr.queencity21", category: "GameServer")
     private let headerLimit = 16384
     private let endOfHeaders = Data("\r\n\r\n".utf8)
     private static let types = [
@@ -114,12 +116,21 @@ private final class GameFiles {
         connection.stateUpdateHandler = { [weak self, weak connection] state in
             switch state {
             case .failed: connection?.cancel()
-            case .cancelled: self?.active.removeValue(forKey: key)
+            case .cancelled:
+                self?.active.removeValue(forKey: key)
+                self?.requested.removeValue(forKey: key)
             default: break
             }
         }
         connection.start(queue: queue)
-        queue.asyncAfter(deadline: .now() + 15) { [weak connection] in connection?.cancel() }
+        queue.asyncAfter(deadline: .now() + 15) { [weak self, weak connection] in
+            guard let connection = connection else { return }
+            if let self = self, self.active[key] != nil {
+                let path = self.requested[key] ?? "no request yet"
+                self.log.notice("Closing a connection still open after 15 s: \(path, privacy: .public)")
+            }
+            connection.cancel()
+        }
         read(connection, pending: Data())
     }
 
@@ -160,6 +171,7 @@ private final class GameFiles {
         }
         guard headers["host"] == Self.authority else { return send("400 Bad Request", over: connection) }
         let target = request[1].prefix { $0 != "?" }
+        requested[ObjectIdentifier(connection)] = String(target.dropFirst(min(prefix.count, target.count)))
         guard target.hasPrefix(prefix) else { return send("404 Not Found", over: connection) }
         let relative = String(target.dropFirst(prefix.count))
         // Request text is only a dictionary key. It never becomes a filesystem path.

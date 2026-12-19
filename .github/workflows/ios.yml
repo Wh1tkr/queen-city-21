@@ -126,6 +126,13 @@ jobs:
           echo "The native app did not show the game's Take a seat button."
           exit 1
 
+      - name: Print page startup diagnostics
+        if: always() && env.SIMULATOR_ID != ''
+        continue-on-error: true
+        run: |
+          xcrun simctl spawn "$SIMULATOR_ID" log show --last 20m --style compact \
+            --predicate 'subsystem == "com.wh1tkr.queencity21" AND (category == "WebDiag" OR category == "GameServer")' | tail -n 120
+
       - name: Test a quiet wager and capture the Home Screen
         run: |
           date '+%Y-%m-%d %H:%M:%S' > "$RUNNER_TEMP/ui-test-start"
@@ -155,6 +162,8 @@ jobs:
             --predicate 'process == "QueenCity21" OR subsystem == "com.wh1tkr.queencity21"' \
             > "$RUNNER_TEMP/native-startup.log"
           tail -n 60 "$RUNNER_TEMP/native-startup.log"
+          echo "--- page startup diagnostics ---"
+          grep -E "WebDiag|GameServer" "$RUNNER_TEMP/native-startup.log" | tail -n 150 || true
 
       - name: Export native test screenshots
         if: always()
