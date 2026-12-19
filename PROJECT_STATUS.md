@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-19T15:55Z
+**Status snapshot:** 2026-12-19T16:40Z
 
-## HD-004 — scanned table materials, world reflections, glow and sharper backdrop sides (claimed by Claude 2026-12-19T15:00Z, updated 15:55Z)
+## HD-004 — scanned table materials, world reflections, glow and sharper backdrop sides, published by Claude 2026-12-19T16:40Z
+
+Justin said "Let's do all of it" (14:57Z); auto mode blocked the gh-pages push and Justin chose Publish now on the decision card (16:34Z). PR #86 merged as 14522a679609ee8023e21865c4254912c168b8b4 with every CI job passing (WebKit core passed on one re-run after test_daily test_broke_midnight_streak_reconnect_and_friends timed out waiting for Stand once; it passes in cloud Chromium on the branch and on main). gh-pages 0c3c164 overlays index.html, sw.js, table-scene.js, vendor/qc21-post.js, img/materials/table/, img/worlds/{grove,abyss,volcanic}-hd.webp, backdrop-hd.provenance.json and the status/log from main; runtime blobs match main. Pages run 50511829459 succeeded. Live build 24309750cf08. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks the felt, reflections, glow and backdrops on his iPhone; real phone frame rates still unmeasured.
+
+### HD-004 build notes
 
 Owner Claude, branch claude/project-thread-wtx9g1 from main 23389ac. Justin asked what other big graphics improvements were possible (14:36Z), then said "Let's do all of it" (14:57Z). Files: table-scene.js, vendor/qc21-post.js (adds UnrealBloomPass), img/materials/table/ (14 CC0 Poly Haven WebP maps, README, sources.json), img/worlds/{grove,abyss,volcanic}-hd.webp (+backdrop-hd.provenance.json), sw.js (cache qc21-shell-v21-hd4), scripts/stamp_build.py, index.html, tests/test_offline.py, tests/test_cinematic_table.py, status/log. Build 24309750cf08 (stamp idempotent).
 
