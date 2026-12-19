@@ -23,9 +23,11 @@ final class QueenCity21UITests: XCTestCase {
         }
 
         // Sheets slide in, so wait for a control before tapping it instead of relying on XCUITest's short retry.
+        // Just after the first 3D table opens, the simulator's web process can stall again for tens of
+        // seconds while the world finishes loading, so allow 30 s.
         func tap(startingWith text: String) {
             let target = button(startingWith: text)
-            XCTAssertTrue(target.waitForExistence(timeout: 10), "\(text) button should appear")
+            XCTAssertTrue(target.waitForExistence(timeout: 30), "\(text) button should appear")
             target.tap()
         }
 
@@ -33,7 +35,9 @@ final class QueenCity21UITests: XCTestCase {
         XCTAssertTrue(seat.waitForExistence(timeout: 20))
         seat.tap()
         let menu = button(startingWith: "Menu")
-        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        // The first 3D table keeps the simulator's web process busy in CI (software rendering): about
+        // half a minute in most runs, over a minute in some, so give it time before the controls can be read.
+        XCTAssertTrue(menu.waitForExistence(timeout: 180))
         menu.tap()
         tap(startingWith: "Settings")
 
@@ -52,7 +56,7 @@ final class QueenCity21UITests: XCTestCase {
         seat.tap()
 
         let chip = button(startingWith: "Add $25 chip")
-        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        XCTAssertTrue(chip.waitForExistence(timeout: 30))
         chip.tap()
         let deal = button(startingWith: "Deal $25")
         XCTAssertTrue(deal.waitForExistence(timeout: 5), "The selected chip must become a $25 wager.")

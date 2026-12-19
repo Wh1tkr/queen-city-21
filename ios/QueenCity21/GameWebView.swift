@@ -1,4 +1,5 @@
 import AVFoundation
+import OSLog
 import SwiftUI
 import UIKit
 import WebKit
@@ -42,7 +43,12 @@ struct GameWebView: UIViewRepresentable {
 
     @MainActor
     final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
+        #if DEBUG
+        static let channels = ["queenCityTable", "queenCityAmbience", "queenCityDiag"]
+        #else
         static let channels = ["queenCityTable", "queenCityAmbience"]
+        #endif
+        private let diagLog = Logger(subsystem: "com.wh1tkr.queencity21", category: "WebDiag")
         private let server: GameServer
         private let activity: TableActivityController
         private let onError: (String?) -> Void
@@ -59,14 +65,59 @@ struct GameWebView: UIViewRepresentable {
             guard server.isGameDocument(url) else { return }
             let scripts = view.configuration.userContentController
             scripts.removeAllUserScripts()
-            if activity.shouldRestoreTable {
+            let restore = activity.shouldRestoreTable
+            if restore {
                 scripts.addUserScript(WKUserScript(source: "window.__noHome = true;",
                                                    injectionTime: .atDocumentStart, forMainFrameOnly: true))
             }
+            #if DEBUG
+            // Simulator CI sometimes opens on the table instead of the home screen.
+            // Record which startup path the page takes and any script error.
+            diagLog.notice("load restore=\(restore, privacy: .public)")
+            scripts.addUserScript(WKUserScript(source: Self.diagnostics, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            #endif
             view.load(URLRequest(url: url))
         }
 
         func stop() { ambience.stop() }
+
+        #if DEBUG
+        static let diagnostics = #"""
+        (function(){
+          const post = m => { try { webkit.messageHandlers.queenCityDiag.postMessage(String(m).slice(0, 900)); } catch (e) {} };
+          const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+          post('start noHome=' + !!window.__noHome + ' nav=' + nav);
+          addEventListener('error', e => {
+            if (e.target && e.target !== window) post('resource failed ' + (e.target.src || e.target.href || e.target.tagName));
+            else post('error ' + e.message + ' @' + e.filename + ':' + e.lineno);
+          }, true);
+          addEventListener('unhandledrejection', e => post('rejection ' + (e.reason && (e.reason.stack || e.reason))));
+          const consoleError = console.error;
+          console.error = function (...args) { post('console.error ' + args.join(' ')); return consoleError.apply(this, args); };
+          const hidden = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'hidden');
+          Object.defineProperty(HTMLElement.prototype, 'hidden', {configurable: true, get: hidden.get, set(value) {
+            if (this.id === 'home') post('home.hidden=' + value + ' ' + (new Error().stack || '').split('\n').slice(1, 4).join(' | '));
+            hidden.set.call(this, value);
+          }});
+          let last = '', ticks = 0;
+          const timer = setInterval(() => {
+            const home = document.getElementById('home'), app = document.getElementById('app');
+            const state = JSON.stringify({home: home && home.hidden, app: app && app.hidden,
+              session: window.QC21Session && window.QC21Session.state, game: !!window.__bj,
+              phase: window.__bj && window.__bj.phase, w: innerWidth, h: innerHeight});
+            if (state !== last) { last = state; post('state ' + state); }
+            else if (ticks % 15 === 0) post('alive');
+            if (++ticks > 600) clearInterval(timer);
+          }, 1000);
+          // Shows whether a UI-test tap reached the page, and what it hit.
+          for (const type of ['pointerdown', 'click']) addEventListener(type, e => {
+            const t = e.target && e.target.closest ? (e.target.closest('button,[role=button],a,label') || e.target) : e.target;
+            post(type + ' ' + (t && (t.id || t.getAttribute && t.getAttribute('aria-label') || (t.textContent || '').trim().slice(0, 40) || t.tagName)));
+          }, true);
+          addEventListener('pagehide', () => post('pagehide'));
+        })();
+        """#
+        #endif
 
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.frameInfo.isMainFrame,
@@ -77,6 +128,8 @@ struct GameWebView: UIViewRepresentable {
                 activity.receive(message.body)
             case "queenCityAmbience":
                 if let active = message.body as? Bool { ambience.setWanted(active) }
+            case "queenCityDiag":
+                diagLog.notice("page \(String(describing: message.body), privacy: .public)")
             default:
                 break
             }
@@ -111,12 +164,18 @@ struct GameWebView: UIViewRepresentable {
 
         private func showError(_ error: Error) {
             let problem = error as NSError
+            #if DEBUG
+            diagLog.notice("navigation error \(problem.domain, privacy: .public) \(problem.code, privacy: .public)")
+            #endif
             if problem.domain == NSURLErrorDomain && problem.code == NSURLErrorCancelled { return }
             ambience.setWanted(false)
             onError(problem.localizedDescription)
         }
 
         func webViewWebContentProcessDidTerminate(_ view: WKWebView) {
+            #if DEBUG
+            diagLog.notice("web content process terminated; recovery=\(!self.attemptedRecovery, privacy: .public)")
+            #endif
             ambience.setWanted(false)
             if !attemptedRecovery, let url = server.url {
                 attemptedRecovery = true

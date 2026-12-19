@@ -1,6 +1,6 @@
 # Native loopback launch follow-up
 
-**Status:** Open; no cause or production correction established.  
+**Status:** Cause found and fix proposed 2026-12-19 (PR 88); see the last section.  
 **Observed build:** `a1724de36e19`, review commit `872877d326e4fac88f45848b8329ff31927e2c34`.  
 **Event date:** 2026-12-13; times below are UTC.
 
@@ -52,3 +52,8 @@ Native follow-up should trace the request and response through document commitme
 ## Later run, separate from the unresolved failure
 
 The [f702 native run](https://github.com/Wh1tkr/queen-city-21/actions/runs/49182464959), on review commit `54dc95cb8ad67cd59107100092a0dbabe2b659a8`, passed build, 118 asset/extension checks, launch, the quiet-wager/Live Activity XCTest and Activity-log verification. The single XCTest passed in 111.688 seconds with zero failures; artifact `16705127478` was 16,377,931 bytes. This is a later successful run of unchanged native sources, not a diagnosis or correction of the earlier `a172` document-load failure. The follow-up remains open.
+
+## 2026-12-19 diagnosis
+
+Startup logging (commit 426d244) caught the same pattern: a connection that WebKit opened was closed by the server's fixed 15 s timer before any request arrived, and the document came much later (44 s instead of 5 s) or not at all. The same timer also cut off any file still being sent after 15 s, which can leave a script half loaded. The server now closes only connections with no complete request after 90 s and lets responses finish. Separately, the UI test's 10 s wait for Menu after Take a seat was shorter than the 20-30 s the first 3D table takes in the CI simulator. Details in WORK_LOG 2026-12-19T17:50Z.
+

@@ -1615,3 +1615,35 @@ Branch claude/project-thread-wtx9g1 from main 23389ac, build 24309750cf08. Justi
 ## 2026-12-19T16:40Z — HD-004 published (Claude)
 
 PR #86 merged as 14522a6. CI: all jobs passed; WebKit (core) failed once on test_daily test_broke_midnight_streak_reconnect_and_friends (Stand button not visible within 30 s; passes in cloud Chromium on the branch, on main, and with AO forced on) and passed on its one re-run. Auto mode blocked the gh-pages push twice; Justin chose Publish now on the decision card (16:34Z). gh-pages 0c3c164 checks out index.html, sw.js, table-scene.js, vendor/qc21-post.js, img/materials/table/, img/worlds/{grove,abyss,volcanic}-hd.webp, backdrop-hd.provenance.json and the status/log from main; runtime blobs verified equal to main. Pages run 50511829459 succeeded. Live build 24309750cf08. Public bytes not fetched (proxy blocks github.io).
+
+## 2026-12-19T17:00Z — HD-005 world chips and Ocean table fix (Claude)
+
+Justin: "I want the default chips for each world to match the world style" (16:41Z). Found the presets used Gilded for Grove, Volcanic and Lodge and Ceramic for Ocean. Added four drawn collections in chip-art.js (grove, tide, ember, lodge; palettes plus worldInlay art), select options and CSS in index.html, 3D roughness/metalness in table-scene.js finishChip, presets switched, and a one-time migration in studioNormalize (worldChips flag) that moves looks still on the old world default. While checking renders found the Ocean table black since HD-004 in software GL: the seabed floor's bump map made a NaN normal inside the reflection probe capture; bisected to scenery child 0 and to bumpMap (removing it restored brightness 7.7 -> 29.9 in the test crop). Fixed with a NaN-safe guard appended to THREE.ShaderChunk.normal_fragment_maps at mount. Build f852d3935c77 (stamp idempotent). Tests: Node 91/91, test_club + test_offline 7/7 in Chromium; six-world phone renders checked. Not run: WebKit, iPhone. Next: PR, CI, merge, publish.
+
+## 2026-12-19T17:50Z — iPhone simulator startup failure (Claude)
+
+Justin asked (17:14Z) to find and fix the intermittent build-and-launch failure. Branch claude/project-thread-wtx9g1 (PR 88). Of the last 40 ios.yml runs, 10 failed: launch-step OCR never found Take a seat (spinner then "Frame load interrupted", or the table without home), or the UI test could not find Menu after Take a seat.
+
+Evidence: commit 426d244 added a DEBUG-only page diagnostic script (start, errors, resource failures, home.hidden changes, state every second) and server logging. Failing run 50516696859: the app loaded at 17:26:13, the server closed a connection with no request at 15 s, the page started only at 17:26:57 (44 s; 5 s in passing run 50516694733); showHome ran 2.6 s after start. The UI test then failed because Menu did not appear within 10 s of Take a seat; in the passing run the same wait took about 28 s, with accessibility queries blocking while the 3D table loaded. Earlier run 50514156391 ended in "Frame load interrupted"; 50511974527 showed the 2D table with no home for 90 s; docs/native-launch-followup.md recorded the same 15 s cut on Dec 13.
+
+Change: GameServer.swift closes only connections that send no complete request within 90 s (was: every connection at 15 s, including ones mid-response) and logs requests that arrive more than 10 s after their connection opened. QueenCity21UITests waits 60 s for Menu and 30 s for the $25 chip; no assertion removed. Swift not compiled here (no toolchain); CI builds it. Next: repeated simulator runs, then merge and publish HD-005.
+
+## 2026-12-19T17:55Z — iPhone startup: chip artwork exception (Claude)
+
+Simulator run 50518093856 on a559492 failed the launch step with the table up and no home screen. The page log showed an exception from CanvasRenderingContext2D.createPattern in chip-art.js grain(), called through QCChipArt.apply from the startup applyLook(), before showHome. WebKit throws there when it cannot back a canvas (memory pressure on a busy simulator). Fix: grain() skips the texture when createPattern throws or returns null; the startup applyLook() is wrapped so a look failure is logged and the home screen still opens. Chromium check with createPattern forced to throw: before the fix home stayed hidden with "The object is in an invalid state."; after, home shows with no page error. Node 91/91. Build 07a573346e05 (stamp idempotent). Branch claude/project-thread-wtx9g1 (PR 88).
+
+## 2026-12-19T18:00Z — iPhone UI test: Settings wait (Claude)
+
+Run 50519078948 on 9635765: launch passed (home shown); the server logged a request that arrived 10 s after its connection opened, which the old 15 s cut would have come close to dropping. The UI test passed the new 60 s Menu wait (the page was blocked about 30 s after Take a seat) but failed waiting 10 s for Settings after tapping Menu, while the first 3D world was still loading. The sheet-button wait in QueenCity21UITests is now 30 s; no assertion removed.
+
+## 2026-12-19T18:15Z — iPhone UI test: longer Menu wait after the first 3D table (Claude)
+
+Seven simulator runs on the fixes (9635765 x4, de8e590 x3): the app launched and showed the home screen in all seven, with no page errors. Five passed the whole job. The two failures were both in the UI test after Take a seat, while the first 3D table loaded with software rendering: 50519078948 (10 s Settings wait, fixed in de8e590) and 50520357894 on de8e590, where the page log shows the web process gave no update for over 60 s after the tap and the accessibility tree was empty, so the 60 s Menu wait ran out. The Menu wait is now 180 s; no assertion removed. Real iPhones render with the GPU and were not measured here.
+
+## 2026-12-19T18:35Z — iPhone UI test: tap and heartbeat logging (Claude)
+
+Run 50521956070 on c58b2d6 failed again after Take a seat, now after the 180 s Menu wait, so this is not a slow 3D load. The page log shows the home screen up and the game in betting 2.5 s before the tap, then nothing for over three minutes, with no navigation error and no web process termination. Either the tap never reached the page (state unchanged, so nothing logged) or the page hung inside the seat handler. The DEBUG-only page log now records every pointerdown and click with its target and a heartbeat every 15 s, so the next failure says which. The same page log also caught the chip grain error on de8e590 run 50520332731 ("Table look could not be applied ... InvalidStateError"), and the home screen opened anyway, confirming that fix on the simulator.
+
+## 2026-12-19T18:55Z — HD-005 ready to merge (Claude)
+
+All three simulator runs on c6cce76 passed, and every PR 88 CI job passed there (Chips chromium classic desktop failed once with 6 control-clipped measurements and passed on its one re-run; the only change since its previous pass was the DEBUG Swift log and this file). Across 13 simulator runs on the startup fixes the home screen opened every time; 11 passed the whole job and 2 found no Menu after Take a seat. That remaining failure is open: the new tap/heartbeat log will show whether the tap is lost or the page hangs the next time it happens.
