@@ -6,7 +6,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
-assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/floor-v1.mp3', "snd/jessica-v1.mp3", "snd/roger-v1.mp3", "chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "vendor/qc21-post.js", "vendor/qc21-trees.js", "sw.js",
+assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', "snd/jessica-v1.mp3", "snd/roger-v1.mp3", "chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "vendor/qc21-post.js", "vendor/qc21-trees.js", "sw.js",
           "img/terrace-wide.webp", "img/terrace-tall.webp",
           "img/train/lesson1.webp", "img/train/lesson2.webp", "img/train/lesson3.webp", "img/train/lesson4.webp", "img/train/lesson5.webp", "img/train/lesson6.webp",
           "cards/back-riverboat.webp", "cards/back-peacock.webp", "cards/back-celestial.webp", "cards/back-botanical.webp", "cards/back-koi.webp", "cards/back-glass.webp", "img/club/dealer-emerald.webp", "img/club/dealer-tuxedo.webp", "img/club/dealer-riverboat.webp", "img/club/dealer-evening.webp",

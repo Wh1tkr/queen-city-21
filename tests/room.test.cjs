@@ -62,7 +62,7 @@ test('fast play drops superseded calls and mute cancels pending speech',async()=
   const {say,stop,cues}=vm.runInNewContext(
     section('const dealerPacks=', 'function callTotal(')+
     ';dealerAudio={};({say:dealerCall,stop:quietDealer,cues:dealerCues})',
-    {extraCues:{jessica:{}},soundscape:null,effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
+    {extraCues:{jessica:{}},jokeCues:{jessica:{}},soundscape:null,effectBus:{},effectsEnabled:()=>true,gameSessionActive:()=>true,atTable:()=>true,$:()=>null,
      ac:{currentTime:0,createBufferSource:node,createGain:node},P:{set:{dealerVoice:true,speed:1}},
      performance:{now:()=>0},sleep:()=>new Promise(resolve=>pending.push(resolve))});
   await Promise.all([say('p14'),say('p19')]);
@@ -85,13 +85,25 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
     return {calls,bust:api.bust,result:(result,t)=>api.finish({hands:[{result,cards:{t}}]})};
   }
   for (const [action,expected] of [
-    [r=>r.bust(22),'overJoke'],[r=>r.result('push',17),'tieJoke'],
-    [r=>r.result('win',18),'oneJoke'],[r=>r.result('win',20),'winJoke']
+    [r=>r.bust(22),['overJoke','j22a','j22b']],[r=>r.result('push',17),['tieJoke','jp1','jp2','jp3']],
+    [r=>r.result('win',18),['oneJoke']],[r=>r.result('win',20),['winJoke','jw1','jw2','jw3']],
+    [r=>r.bust(24),['jb1','jb3','jb8']],[r=>r.result('lose',16),['jo1','jo2','jo3']]
   ]){
     const r=room(17);
-    action(r);action(r);action(r);
-    assert.ok(r.calls.includes(expected));
+    for(let i=0;i<45;i++)action(r);
+    for(const key of expected)assert.ok(r.calls.includes(key),key);
   }
+  // A 25 bust has its own line on alternate 25s; other totals never use it.
+  const busts=room(17);
+  for(let i=0;i<8;i++)busts.bust(25);
+  assert.ok(busts.calls.includes('jb2'));
+  const others=room(17);
+  for(let i=0;i<30;i++)others.bust(24);
+  assert.ok(!others.calls.includes('jb2'));
+  // Losing by two or more keeps the plain call.
+  const plain=room(17);
+  for(let i=0;i<9;i++)plain.result('lose',15);
+  assert.ok(plain.calls.every(k=>['loss','skip','loss2'].includes(k)));
   const table=room(20);
   table.result('win',21);
   table.result('push',20);
@@ -105,7 +117,8 @@ test('banter matches the outcome, rotates and leaves quiet hands between jokes',
   other.result('lose',16);
   other.result('win',19);
   other.result('win',19);
-  assert.deepEqual(other.calls,['break5','loss','win2','nice2']);
+  // Losing by one now takes a banter turn, so the next win gets the remark.
+  assert.deepEqual(other.calls,['break5','loss','nice2','win']);
 });
 
 test('switching dealers while the first recording loads cannot replace the new voice',async()=>{
@@ -137,7 +150,7 @@ test('settled main rounds drive streaks, comebacks and specific hand reactions',
  const run=api();
  assert.deepEqual([lost,lost,lost,lost,lost,won,won,won,won,won].map(e=>run(e,18)),
   [undefined,undefined,'cold',undefined,'ice','back',undefined,'hot',undefined,'fire']);
- assert.deepEqual([tie,lost,lost,lost,won].map(e=>run(e,18)),[undefined,undefined,undefined,'coldB','backB']);
+ assert.deepEqual([tie,lost,lost,lost,won].map(e=>run(e,18)),[undefined,undefined,undefined,'jcold','jback']);
  const again=api();
  assert.equal(again({...won,id:'a'},18,10),undefined);
  assert.equal(again({...won,id:'a'},18,15),'skip');
