@@ -111,6 +111,42 @@
     1024
    ],
    "page": "https://polyhaven.com/a/rock_ground"
+  },
+  {
+   "served": "img/materials/wood_planks_diff_1k.webp",
+   "served_bytes": 79088,
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+   "source_bytes": 609525,
+   "source_sha256": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec",
+   "dimensions": [
+    1024,
+    1024
+   ],
+   "page": "https://polyhaven.com/a/wood_planks"
+  },
+  {
+   "served": "img/materials/wood_planks_nor_gl_1k.webp",
+   "served_bytes": 88572,
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_nor_gl_1k.jpg",
+   "source_bytes": 652441,
+   "source_sha256": "d02abf113e17a8abe97e1be3e9d6d88add242e8c2291e2200d37aa8c68909f25",
+   "dimensions": [
+    1024,
+    1024
+   ],
+   "page": "https://polyhaven.com/a/wood_planks"
+  },
+  {
+   "served": "img/materials/wood_planks_rough_1k.webp",
+   "served_bytes": 9254,
+   "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_rough_1k.jpg",
+   "source_bytes": 299757,
+   "source_sha256": "1b7f115bfa25619b0a2db554eb1ab88a6fc5ef0b74ba4890611eae04d00b9829",
+   "dimensions": [
+    1024,
+    1024
+   ],
+   "page": "https://polyhaven.com/a/wood_planks"
   }
  ]
 }

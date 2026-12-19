@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const html = require('node:fs').readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
 const section = (start,end) => html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
-const worlds = ['casino','orbital','grove','abyss','volcanic','christmas'];
+const worlds = ['casino','orbital','grove','abyss','volcanic','christmas','skyship'];
 
 for(const stereo of [true,false])test('room activity alternates and shuts down on mute or world change, stereo='+stereo,async()=>{
   const set={look:{},tableView:'cinematic',ambience:true};
@@ -29,8 +29,8 @@ for(const stereo of [true,false])test('room activity alternates and shuts down o
       const before=starts;tick();assert.ok(starts>before,world);
     }
   }
-  assert.equal(pans,stereo?72:0);
-  assert.equal(offsets.length,72);
+  assert.equal(pans,stereo?worlds.length*12:0);
+  assert.equal(offsets.length,worlds.length*12);
   assert.equal(new Set(offsets).size,6);
   set.ambience=false;sync();
   assert.equal(timers.size,0);assert.equal(live.size,0);
