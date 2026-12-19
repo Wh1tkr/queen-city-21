@@ -1631,3 +1631,7 @@ Change: GameServer.swift closes only connections that send no complete request w
 ## 2026-12-19T17:55Z — iPhone startup: chip artwork exception (Claude)
 
 Simulator run 50518093856 on a559492 failed the launch step with the table up and no home screen. The page log showed an exception from CanvasRenderingContext2D.createPattern in chip-art.js grain(), called through QCChipArt.apply from the startup applyLook(), before showHome. WebKit throws there when it cannot back a canvas (memory pressure on a busy simulator). Fix: grain() skips the texture when createPattern throws or returns null; the startup applyLook() is wrapped so a look failure is logged and the home screen still opens. Chromium check with createPattern forced to throw: before the fix home stayed hidden with "The object is in an invalid state."; after, home shows with no page error. Node 91/91. Build 07a573346e05 (stamp idempotent). Branch claude/project-thread-wtx9g1 (PR 88).
+
+## 2026-12-19T18:00Z — iPhone UI test: Settings wait (Claude)
+
+Run 50519078948 on 9635765: launch passed (home shown); the server logged a request that arrived 10 s after its connection opened, which the old 15 s cut would have come close to dropping. The UI test passed the new 60 s Menu wait (the page was blocked about 30 s after Take a seat) but failed waiting 10 s for Settings after tapping Menu, while the first 3D world was still loading. The sheet-button wait in QueenCity21UITests is now 30 s; no assertion removed.

@@ -23,9 +23,11 @@ final class QueenCity21UITests: XCTestCase {
         }
 
         // Sheets slide in, so wait for a control before tapping it instead of relying on XCUITest's short retry.
+        // Just after the first 3D table opens, the simulator's web process can stall again for tens of
+        // seconds while the world finishes loading, so allow 30 s.
         func tap(startingWith text: String) {
             let target = button(startingWith: text)
-            XCTAssertTrue(target.waitForExistence(timeout: 10), "\(text) button should appear")
+            XCTAssertTrue(target.waitForExistence(timeout: 30), "\(text) button should appear")
             target.tap()
         }
 
