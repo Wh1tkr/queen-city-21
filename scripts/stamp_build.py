@@ -13,6 +13,7 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/flo
           "img/worlds/casino.png", "img/worlds/orbital.png", "img/worlds/grove.png",
           "img/worlds/abyss.png", "img/worlds/volcanic.png", "img/worlds/christmas.png",
           "img/worlds/casino-exterior-v2.webp",
+          "img/worlds/grove-front.webp", "img/worlds/abyss-front.webp", "img/worlds/volcanic-front.webp",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
           "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp",
           "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",

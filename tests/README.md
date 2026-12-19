@@ -335,4 +335,6 @@ Run `node --test tests/room.test.cjs` for streaks, main-wager settlement, stereo
 
 ### 3D environment motion
 
+Run `python scripts/check_hd_backdrop.py --executable /path/to/chromium` after changing a panorama world (Grove, Abyss, Volcanic) or its sharp front image (`img/worlds/<world>-front.webp`). It renders each world on a phone and a laptop size with the front image blocked and then served, and fails when the blurred pictures differ (the sharp layer is shifted, mirrored or recoloured) or the backdrop gains no fine detail. It lifts the software-renderer pixel budget in a temporary copy so the difference is visible; it is an image check, not a speed measurement.
+
 Run `python scripts/check_particle_motion.py` with Playwright Chromium for a WebGL2 direction check. Pass `--executable /path/to/chromium` for a local browser. Transform feedback reads the renderer's particle shader at two times. Snow must fall, bubbles and sparks must rise, fireflies drift both ways and recycling must occur while faded. Use `node --test tests/world-motion.test.mjs` for heading, meteor speed and visibility checks, and `python scripts/check_world_tables.py --profile phone --motion --hand --output /tmp/world-motion` for six-room motion preference changes and a dealt hand.
