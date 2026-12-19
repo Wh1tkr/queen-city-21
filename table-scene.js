@@ -2285,7 +2285,8 @@
     city.offset.x=.5; // The photographic join sits behind the solid back-bar wall.
     city.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     const textile=fabric('velvet'),hide=fabric('leather');
-    return {walnut,walnutFluted,walnutVertical,stone,slab,sky,
+    const backBar=casinoBackBar(room);
+    return {walnut,walnutFluted,walnutVertical,stone,slab,sky,backBar,
       plaster:material({color:'#c3b8a5',roughness:.96}),
       velvet:keep(new THREE.MeshPhysicalMaterial({color:'#4a5c4c',map:textile,bumpMap:textile,bumpScale:.012,
         roughness:.94,sheen:.42,sheenRoughness:.8,sheenColor:'#a3ac93'})),
@@ -2294,6 +2295,145 @@
       brass:material({color:'#b8a17a',metalness:.82,roughness:.39}),
       glass:keep(new THREE.MeshPhysicalMaterial({color:'#91a3ad',metalness:.05,roughness:.17,
         transparent:true,opacity:.09,depthWrite:false,clearcoat:.6,clearcoatRoughness:.16}))};
+  }
+  // The Grand Casino back bar is a photographic elevation (GPT Image 2.6,
+  // see img/worlds/casino-bar-sources.json). The image is already lit, so it
+  // uses an unlit material; the shader adds what a still cannot: highlights
+  // in the cut glass that catch the light as the view moves, and the bar
+  // candles' flicker on the glassware nearest the counter.
+  function casinoBackBar(room){
+    const material=keep(new THREE.MeshBasicMaterial({color:'#e2dbd2'}));
+    material.onBeforeCompile=shader=>{
+      shader.uniforms.roomTime=roomTime;
+      shader.vertexShader='varying vec3 vBarWorld;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+        #include <project_vertex>
+        vBarWorld=(modelMatrix*vec4(transformed,1.)).xyz;
+      `);
+      shader.fragmentShader='uniform float roomTime;\nvarying vec3 vBarWorld;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+        #include <map_fragment>
+        {
+          vec3 base=diffuseColor.rgb;
+          float lum=dot(base,vec3(.2126,.7152,.0722));
+          // Glints: only the brightest specular pixels, each small cell with
+          // its own phase, swept by time and by where the viewer sits.
+          vec2 cell=floor(vMapUv*vec2(240.,180.));
+          float phase=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
+          vec3 toEye=normalize(cameraPosition-vBarWorld);
+          float sweep=sin(roomTime*(.55+.5*phase)+phase*6.2832+toEye.x*9.+toEye.y*6.);
+          float glint=smoothstep(.34,.8,lum)*pow(max(sweep,0.),14.);
+          base+=base*glint*.85;
+          // Candle flicker, matching the counter candles' flame heights.
+          float flick=0.;
+          for(int i=0;i<4;i++){
+            float x=i==0?-5.5:i==1?-2.1:i==2?2.1:5.5;
+            float t=roomTime;
+            float h=.024*sin(t*7.+x*5.+sin(3.*t+x))+.016*sin(t*13.+x);
+            vec2 d=vBarWorld.xy-vec2(x,1.5);
+            flick+=exp(-dot(d,d)*.35)*(.55+h*9.);
+          }
+          base*=1.+flick*vec3(.22,.13,.05);
+          diffuseColor.rgb=base;
+        }
+      `);
+    };
+    material.customProgramCacheKey=()=>'casino-back-bar-v1';
+    const photo=keep(new THREE.TextureLoader().load(new URL('img/worlds/casino-back-bar-v1.webp',scriptURL).href,t=>{
+      if(room!==scenery||disposed||!resources.has(t)||!casinoRoom)return;
+      material.map=t;material.needsUpdate=true;casinoRoom.backBar?.show();
+      casinoProbeDirty=true;requestPaint();
+    }));
+    photo.colorSpace=THREE.SRGBColorSpace;
+    photo.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    return material;
+  }
+  // A bartender occasionally walks the length of the back bar. The clip is
+  // a Veo 3.1 shot of that same bar; the person was cut out (alpha packed
+  // under the colour), scaled to true human size and placed behind the
+  // counter, so only head and shoulders show above it. barTrack holds the
+  // person's centre in the 960 px source frame for each of its 24 fps frames.
+  function shadowBlot(){
+    const [c,x]=canvas(64,128),g=x.createRadialGradient(32,60,4,32,60,60);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
+    x.save();x.scale(1,1.9);x.fillStyle=g;x.fillRect(0,0,64,128);x.restore();
+    return c;
+  }
+  let barVideoStop=null,barStaffInfo=null;
+  const barTrack=[25,25,25,25,25,25,25,25,24,26,33,41,51,41,33,38,44,50,56,65,70,77,83,91,103,112,121,129,145,158,171,182,193,206,216,230,239,245,252,258,263,268,271,276,279,283,285,288,290,292,295,296,298,299,301,302,302,303,303,303,304,304,304,301,300,300,301,301,301,301,302,302,304,304,304,303,303,303,303,304,304,305,313,313,315,318,320,325,328,333,339,344,352,362,372,383,396,410,427,443,459,477,496,512,526,540,555,570,583,601,616,630,642,656,668,685,703,718,735,752,770,789,809,826,843,867,882,890,896,901,906,912,918,919,923,926,926,926,926,926,926,926,926,926,926,926,926,926,926,926,926];
+  function barStaff(){
+    const room=casinoRoom?.backBar;
+    if(!room?.plane||typeof document==='undefined')return;
+    const video=document.createElement('video');
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=false;
+    video.setAttribute('playsinline','');video.setAttribute('muted','');video.preload='auto';
+    video.src=new URL('img/worlds/casino-bartender-v1.mp4',scriptURL).href;
+    const clip=keep(new THREE.VideoTexture(video));
+    clip.colorSpace=THREE.NoColorSpace;clip.minFilter=clip.magFilter=THREE.LinearFilter;clip.generateMipmaps=false;
+    const material=keep(new THREE.MeshBasicMaterial({map:clip,transparent:true,depthWrite:false,color:'#f2d9bd'}));
+    material.onBeforeCompile=shader=>{
+      shader.vertexShader='varying float vStaffX;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+        #include <project_vertex>
+        vStaffX=(modelMatrix*vec4(transformed,1.)).x;
+      `);
+      shader.fragmentShader='varying float vStaffX;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+        vec3 staff=texture2D(map,vec2(vMapUv.x,.5+vMapUv.y*.5)).rgb;
+        float cover=texture2D(map,vec2(vMapUv.x,vMapUv.y*.5)).g;
+        cover*=1.-smoothstep(7.85,8.05,abs(vStaffX));
+        diffuseColor=vec4(pow(staff,vec3(2.2))*diffuse,cover*opacity);
+        if(diffuseColor.a<.01)discard;
+      `);
+    };
+    material.customProgramCacheKey=()=>'casino-bartender-v1';
+    // Source window 400x600 px of a 960x720 frame that spans the 16.12 wide
+    // photograph; 0.48 brings a 1.8 m person to scale with the counter.
+    const W=16.12,scale=.48,width=400/960*W*scale,height=600/720*W*.75*scale;
+    const person=new THREE.Mesh(keep(new THREE.PlaneGeometry(width,height)),material);
+    person.name='casino-bartender';person.visible=false;person.raycast=()=>{};person.renderOrder=2;
+    room.photo.add(person);
+    // He stands a hand's breadth in front of the shelves: a soft shadow on
+    // the glass behind him keeps him in the room rather than on it.
+    const shade=new THREE.Mesh(keep(new THREE.PlaneGeometry(width*.62,height*.92)),
+      keep(new THREE.MeshBasicMaterial({map:texture(shadowBlot()),color:'#000',transparent:true,opacity:.34,depthWrite:false})));
+    shade.name='casino-bartender-shadow';shade.raycast=()=>{};shade.renderOrder=1;person.add(shade);
+    shade.position.set(-.15,-.1,-.85);
+    let playing=false,nextAt=7,unlocked=false,held=false;
+    const unlock=()=>{
+      if(unlocked)return;unlocked=true;
+      video.play().then(()=>{if(!playing)video.pause()}).catch(()=>{unlocked=false});
+    };
+    window.addEventListener('pointerdown',unlock,{passive:true});
+    // Not a GPU resource: context loss must not end the clip, only leaving
+    // the world or the scene does.
+    barVideoStop=()=>{
+      window.removeEventListener('pointerdown',unlock);playing=false;barVideoStop=barStaffInfo=null;
+      video.pause();video.removeAttribute('src');video.load();
+    };
+    barStaffInfo=()=>({photo:room.photo.visible,playing,visible:person.visible,time:video.currentTime,
+      ready:video.readyState,nextAt,x:person.position.x,
+      // Inspection only: freeze the walk at a time in seconds.
+      hold(seconds){held=true;playing=true;person.visible=true;video.pause();video.currentTime=seconds;
+        video.addEventListener('seeked',()=>{place();clip.needsUpdate=true;requestPaint()},{once:true})}});
+    function place(){
+      const i=Math.max(0,Math.min(barTrack.length-1,Math.floor(video.currentTime*24)));
+      person.position.set((barTrack[i]/960-.5)*W,.45+height*.5,-18.4);
+    }
+    motions.push(t=>{
+      if(!room.photo.visible)return;
+      if(held)return;
+      if(playing){
+        if(video.ended||video.currentTime>=video.duration-.05){
+          playing=false;person.visible=false;nextAt=t+28+Math.random()*24;return;
+        }
+        if(video.paused)video.play().catch(()=>{});
+        place();return;
+      }
+      // Only while someone is at the table: a slowed, idle room would
+      // show the clip at ten frames a second.
+      if(t<nextAt||performance.now()-lastActivity>ambientPace.slow||video.readyState<2)return;
+      video.currentTime=0;place();
+      video.play().then(()=>{playing=true;person.visible=true;requestPaint()})
+        .catch(()=>{nextAt=t+20});
+      nextAt=t+20;
+    });
   }
   function worldLighting(index){
     const L=state.look||{},strength=Math.max(0,Math.min(100,Number.isFinite(+L.intensity)?+L.intensity:35))/100;
@@ -3445,7 +3585,7 @@
     drift(geo,reef?'bubble':'firefly',reef?'#abedf9':'#fff48c',reef?.135:.187);
   }
   function buildWorld(index){
-    stopMotion();motions.length=0;roomTime.value=0;roomKind.value=index;
+    stopMotion();barVideoStop?.();motions.length=0;roomTime.value=0;roomKind.value=index;
     festiveLights=null;worldIndex=index;
     scene.environment=environment;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;
     if(scenery){
@@ -3462,6 +3602,7 @@
     if(index===0){
       barCandles();
       casinoRoom=window.QC21CasinoRoom.build(THREE,{parent:scenery,keep,materials:casinoMaterials(),texture,floorY:-5.5,requestPaint});
+      barStaff();
       for(const anchor of casinoRoom.lightAnchors.filter(a=>a.kind==='pendant').slice(0,3)){
         const lamp=new THREE.PointLight(anchor.color,20,15,2);lamp.position.set(...anchor.position);scenery.add(lamp);
       }
@@ -3766,11 +3907,11 @@
   function destroy(){
     stopMotion();motions.length=0;motionPreference?.removeEventListener('change',motionChange);motionPreference=null;
     for(const type of ambientInputs)window.removeEventListener(type,ambientWake,{capture:true});
-    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
+    if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;barVideoStop?.();frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
     samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
-  window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},
+  window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},get barStaff(){return barStaffInfo?.()||null},
     get ready(){return mounted&&rendered&&!disposed},get version(){return '2.2.0'},
     // Geometry checks for the seated look/move contracts can hold the
     // betting framing; check_hand_focus.py covers the close framing.

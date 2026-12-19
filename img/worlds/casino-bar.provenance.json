@@ -1,0 +1,75 @@
+{
+  "recorded_at_utc": "2026-12-19T06:30:00+00:00",
+  "task": "BAR-001 photographic Grand Casino back bar with a walking bartender",
+  "back_bar": {
+    "generated_source": {
+      "filename": "barA.png",
+      "format": "PNG",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 2871932,
+      "sha256": "f1d59ca197948442c79c59bb390eae4be8f4fb9f1b39a2cf5ec3964a538ed093"
+    },
+    "generator": {
+      "tool": "Perplexity Computer (incognito), image model GPT Image 2.6 Sunburst",
+      "kind": "AI-generated bitmap",
+      "prompt_summary": "Straight-on frontal elevation of an art-deco hotel casino back bar at night: walnut cabinet with brass inlays, four backlit honey onyx panels on top, mirrored glass shelves of unbranded decanters and bottles with gold deco labels, glassware on the lowest shelf, warm practical lighting, photographic. No people, no text, logos or brand names. 4:3."
+    },
+    "processing": [
+      "Real-ESRGAN ncnn-vulkan realesrgan-x4plus (BSD-3) 4x upscale, run in the cloud container",
+      "Lanczos downscale to 2896x2172",
+      "tone matched to the source with a 20 px blurred gain map (mean RGB source 131.8/84.7/37.6, output 131.1/84.2/36.8)",
+      "Pillow WebP quality 82"
+    ],
+    "runtime_asset": {
+      "path": "img/worlds/casino-back-bar-v1.webp",
+      "format": "WEBP",
+      "dimensions": [
+        2896,
+        2172
+      ],
+      "bytes": 902508,
+      "sha256": "d56d45d56ba2d4848ce696bb6f7d011196d0175935f7049490d9e6387fc415c1"
+    },
+    "review": "Claude checked zoomed crops: no readable text, logos or brand names; bottle shapes and shelves consistent; no visible upscale artefacts at phone size."
+  },
+  "bartender": {
+    "generated_source": {
+      "filename": "clip.mp4",
+      "format": "H.264 MP4",
+      "dimensions": [
+        960,
+        720
+      ],
+      "frames": 192,
+      "bytes": 2365124,
+      "sha256": "dbeaf3e1e5c3fd3cd13e7956e37a7340283d62a31b6016474954b1e308d88ffa"
+    },
+    "generator": {
+      "tool": "Perplexity Computer (incognito), video model Veo 3.1 image-to-video from the back bar image",
+      "kind": "AI-generated video",
+      "prompt_summary": "Locked-off camera. A bartender in white shirt and black waistcoat walks slowly from left to right behind the bar, glancing at the shelves. Realistic natural motion, no camera movement, no other people, no text."
+    },
+    "processing": [
+      "frames 25-175 kept (151 frames, 24 fps)",
+      "person cut out per frame with rembg u2net_human_seg; frames 5 and 136 of the kept range blanked where the mask failed",
+      "packed colour (top half) and alpha (bottom half) into one 400x1200 H.264 stream; per-frame horizontal centre recorded as barTrack in table-scene.js"
+    ],
+    "runtime_asset": {
+      "path": "img/worlds/casino-bartender-v1.mp4",
+      "format": "H.264 MP4, colour over alpha",
+      "dimensions": [
+        400,
+        1200
+      ],
+      "frames": 151,
+      "fps": 24,
+      "bytes": 1375702,
+      "sha256": "e6319da1da2f9880d361a26f7aa75762855bf0eeadefcec6d08d0ba2f5779077"
+    },
+    "review": "Claude checked held frames in the 3D room on phone and laptop sizes: human scale behind the counter, no background halo, walk continuous."
+  },
+  "intended_use": "Photographic back bar plane behind the Grand Casino counter (unlit, with shader glints and candle flicker); the bartender walks across it every 28-52 s while the table is active. The modelled cabinet stays as the fallback until the image decodes."
+}
