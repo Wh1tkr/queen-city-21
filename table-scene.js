@@ -27,7 +27,7 @@
   // are not shipped; the game supplies CC0 bark and drawn leaf sprays.
   const treesURL = new URL('./vendor/qc21-trees.js', scriptURL).href;
   let treeModule = null, treeLoading = null, lodgeSheetPines = null;
-  let post = null, postModule = null, aoWanted = null, postLoading = null;
+  let post = null, postModule = null, aoWanted = null, postLoading = null, gpuKnown = false;
   const BACKS={red:'cards/linen-back-bridge.webp',classic:'cards/linen-back-classic.webp',blue:'cards/linen-back-blue.webp',black:'cards/linen-back-black.webp',green:'cards/linen-back-green.webp',worn:'cards/worn-back.webp',gold:'cards/gold-back.webp',modern:'cards/modern-back.webp',riverboat:'cards/back-riverboat.webp',peacock:'cards/back-peacock.webp',celestial:'cards/back-celestial.webp',botanical:'cards/back-botanical.webp',koi:'cards/back-koi.webp',glass:'cards/back-glass.webp'};
   const resources = new Set();
   const keep = value => (resources.add(value), value);
@@ -3801,7 +3801,7 @@
     });}
     requestPaint();
   }
-  function aoEnabled(){return aoWanted??!softwareGL}
+  function aoEnabled(){return aoWanted??(gpuKnown&&!softwareGL)}
   function disposePost(){
     if(!post)return;
     for(const pass of post.composer.passes)pass.dispose?.();
@@ -3890,7 +3890,11 @@
         THREE=await import(libraryURL);if(disposed||generation!==epoch)return false;
         renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false});
         const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
-        softwareGL=!!info&&/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+        const gpu=info?String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)||''):'';
+        softwareGL=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gpu);
+        // Ambient occlusion starts by itself only on a GPU that names itself;
+        // a hidden or generic renderer name (WebKit on Linux CI) keeps it off.
+        gpuKnown=!!gpu&&!/^(webkit webgl|unknown|)$/i.test(gpu.trim());
         renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
         renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
         renderer.domElement.style.cssText='display:block;width:100%;height:100%;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');
