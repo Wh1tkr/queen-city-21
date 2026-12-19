@@ -138,6 +138,9 @@ class OfflineAndLoadingTests(unittest.TestCase):
                  'marble_01_diff_1k.jpg', 'marble_01_nor_gl_1k.jpg', 'marble_01_rough_1k.jpg',
                  'brown_mud_leaves_01_diff_1k.webp', 'brown_mud_leaves_01_nor_gl_1k.webp', 'brown_mud_leaves_01_rough_1k.webp', 'rock_ground_diff_1k.webp', 'rock_ground_nor_gl_1k.webp', 'rock_ground_rough_1k.webp', 'bark_brown_02_diff_1k.webp', 'bark_brown_02_nor_gl_1k.webp', 'bark_brown_02_rough_1k.webp']
                  .map(file => 'img/materials/' + file),
+             ...['grove', 'abyss', 'volcanic'].map(world => 'img/worlds/' + world + '-hd.webp'),
+             ...['caban_grey_1k.webp', 'caban_nor_gl_1k.webp', 'leather_white_grey_1k.webp', 'leather_white_nor_gl_1k.webp', 'leather_white_rough_512.webp', 'rough_linen_grey_512.webp', 'rough_linen_nor_gl_1k.webp', 'scuba_suede_grey_512.webp', 'scuba_suede_nor_gl_1k.webp', 'velour_velvet_grey_512.webp', 'velour_velvet_nor_gl_1k.webp', 'wood_table_001_nor_gl_1k.webp', 'wood_table_001_rough_512.webp', 'wood_table_001_tint_1k.webp']
+                 .map(file => 'img/materials/table/' + file),
              'img/worlds/casino-back-bar-v1.webp'].map(async path => {
                 const response = await fetch(path);
                 return {path, ok: response.ok, bytes: (await response.arrayBuffer()).byteLength};
