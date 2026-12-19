@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-19T22:15Z
+**Status snapshot:** 2026-12-19T22:50Z
 
-## SKY-003 — realistic distant airship and gulls, in progress by Claude 2026-12-19T22:15Z
+## SKY-003 — realistic distant airship and gulls, published by Claude 2026-12-19T22:50Z
+
+Justin said Yes to publishing (22:20Z). PR #95 merged as a2362699324e2fae7716ee7c13a50431c7e519e1 with all 45 CI jobs passing on c4ce3ac. gh-pages c43fe56 overlays index.html, skyship-deck.js, table-scene.js and the status/log from main; those blobs and sw.js match main and every sw.js precache path exists. Pages run 50549456577 succeeded. Live build ff17491028c2. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin looks over the bow on his iPhone; SKY-002.
+
+### SKY-003 build notes
 
 Justin said the blimp and birds look fake (21:46Z). Owner Claude, branch claude/project-thread-wtx9g1 from main 427a08c; files skyship-deck.js, table-scene.js (Skyship camera far plane 230), index.html stamp, status/log. Build ff17491028c2. Detailed sister ship (gored envelope, fins, lit gondola, engine pods, turning propellers, running lights) flying farther and smaller in the haze; 11 shaped gulls (7 on phones) with flapping, gliding, banking flight. Node 91/91, test_cinematic_table + test_offline + test_sound 28/28; renders checked by eye; frame time unchanged. Not run: WebKit, iPhone. Next: PR, CI, merge; publish on Justin's OK. SKY-002 (game reactions, dealer welcome lines, crew) still queued.
 
