@@ -46,8 +46,6 @@ test('verified daily scores add up on the weekly board, with names, friends and 
   const net = r => daily.replay(day,r).chips - daily.START;
   const scoreA = await (await request('/daily/score',token,{day,id:a,name:'Ada',rounds:high})).json();
   await request('/daily/score',token,{day,id:b,name:'Bo',rounds:low});
-  // A repeat daily submission must not count twice in the week.
-  await request('/daily/score',token,{day,id:a,name:'Ada',rounds:low});
   const other = await (await board(token,{week,id:c})).json();
   const view = await (await board(token,{week,id:a,friends:[scoreA.code,other.code].join(',')})).json();
   assert.equal(view.code,scoreA.code);

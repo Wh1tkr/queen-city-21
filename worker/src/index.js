@@ -33,7 +33,7 @@ const ALARM_REFRESH_MS = 10 * 60_000;                 // move an idle alarm forw
 const TABLE_SAVE_MS = 60_000;                         // persist a host's "last seen" at most this often
 
 // Requests allowed per client address, per minute, when the RATE_* bindings exist (see wrangler.toml).
-const LIMITS = {daily: 'RATE_DAILY', open: 'RATE_OPEN', session: 'RATE_SESSION', rounds: 'RATE_ROUNDS', join: 'RATE_JOIN'};
+const LIMITS = {daily: 'RATE_DAILY', weekly: 'RATE_DAILY', open: 'RATE_OPEN', session: 'RATE_SESSION', rounds: 'RATE_ROUNDS', join: 'RATE_JOIN'};
 
 // The fields a shared round may carry. Anything else is dropped before storage.
 const ROUND_FIELDS = new Set(['version', 'id', 'player', 'deal', 'day', 'table', 'mode', 'decks', 'h17', 'das', 'ls', 'bjRatio',
@@ -187,7 +187,8 @@ async function route(request, env) {
   if ((request.method === 'POST' && path === '/daily/score') ||
       (request.method === 'GET' && path === '/daily/board') ||
       (request.method === 'GET' && path === '/weekly/board')) {
-    if (!await allowed(request, env, 'daily')) return slowDown();
+    // Weekly reads share the Daily limit binding but count under their own key.
+    if (!await allowed(request, env, path === '/weekly/board' ? 'weekly' : 'daily')) return slowDown();
     if (!await verify(env, 'hands1', bearer(request))) return fail(401, 'bad token');
     return path === '/weekly/board' ? weeklyBoard(env, url) : dailyRequest(request, env, url);
   }

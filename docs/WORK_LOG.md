@@ -1775,3 +1775,5 @@ Justin picked "Weekly challenges" as the next rewards release (decision card, 22
 
 Tests (cloud Chromium): Node 100/100 (new daily.test.cjs week and goal checks); test_weekly 2/2 (round goal pays once and survives reload; Daily goal, sheet, best-five total, new week and last-week line); test_daily 8/8; test_club 3/3; test_home_lounge 1/1 at five sizes; Worker (wrangler dev) daily 2/2, weekly 2/2, api 7/7; wrangler deploy --dry-run bundles with the WEEKLY binding. Screens checked: home at 390x844, 320x568, 844x390; Weekly sheet at 390x844 with a mocked board. Not run: WebKit, iPhone, live Worker. Next: PR, CI, Justin's OK, Worker deploy from the laptop (wrangler deploy, migration v3), then gh-pages overlay of index.html, daily.js, club.js and status/log.
 
+
+Update 23:40Z: PR #105 CI, WebKit (shared): the Worker test run (`npm test`, all files in one minute) hit 429 in daily.test.js because the new weekly test's board reads shared the Daily per-address limit (30 a minute). Weekly reads now count under their own key on the same binding, and the weekly test drops one repeat submission. Full `npm test` 11/11 under wrangler dev.
