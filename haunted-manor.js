@@ -46,10 +46,23 @@
     // A slow, shared "storm" signal for the lightning, set in the strike motion.
     const flash = {value: 0};
     const time = roomTime || {value: 0};
+    // How hard it is raining (0..1), the wind's slant and where the last
+    // bolt struck, shared by the rain, the glass, the tree and the curtains.
+    const weather = {amount: {value: .7}, wind: {value: .1}, flashX: {value: 0}};
+    motions.push(t => {
+      // Slow swells over half a minute or so, and short gusts that lean the
+      // rain over and thicken it for a second or two.
+      const swell = .6 + .2 * Math.sin(t * .13) + .12 * Math.sin(t * .051 + 1.3);
+      const gust = Math.max(0, Math.sin(t * .37 + 2 * Math.sin(t * .11))) ** 8;
+      weather.amount.value = Math.min(1, swell + .3 * gust);
+      weather.wind.value = .1 + .45 * gust + .05 * Math.sin(t * .7);
+    });
 
     const ROOM = {back: -16, side: 17, front: 18, ceil: 14.5};
     const WIN = {x: 0, w: 8.4, sill: -3.3, spring: 5.6, apex: 10.6};
     const DOOR = {x: 12.2, w: 3.3, top: 3.4, spring: 1.75};
+    // The chimney breast on the wall behind the player.
+    const CHIM = {w: 9.4, d: 1.3};
 
     const finish = {
       mahogany: materials.mahogany || std({color: '#3a1a10', roughness: .5}),
@@ -148,30 +161,38 @@
       [[WIN.x + WIN.w / 2 + .9, ROOM.back], [DOOR.x - DOOR.w / 2 - .5, ROOM.back]],
       [[DOOR.x + DOOR.w / 2 + .5, ROOM.back], [ROOM.side, ROOM.back]],
       [[ROOM.side, ROOM.back], [ROOM.side, ROOM.front]],
-      [[-ROOM.side, ROOM.front], [-ROOM.side, ROOM.back]]
+      [[ROOM.side, ROOM.front], [CHIM.w / 2, ROOM.front]],
+      [[-CHIM.w / 2, ROOM.front], [-ROOM.side, ROOM.front]],
+      [[-ROOM.side, ROOM.front], [-ROOM.side, ROOM.back]],
+      // The three exposed faces of the chimney breast.
+      [[CHIM.w / 2, ROOM.front], [CHIM.w / 2, ROOM.front - CHIM.d]],
+      [[CHIM.w / 2, ROOM.front - CHIM.d], [-CHIM.w / 2, ROOM.front - CHIM.d], 'upper'],
+      [[-CHIM.w / 2, ROOM.front - CHIM.d], [-CHIM.w / 2, ROOM.front]]
     ];
     const strip = (run, y, h, d, mat, inset = 0) => {
       const [[x0, z0], [x1, z1]] = run, len = Math.hypot(x1 - x0, z1 - z0);
       const m = mesh(new THREE.BoxGeometry(len, h, d), mat);
-      const nx = (z1 - z0) / len, nz = -(x1 - x0) / len; // inward normal for this winding
+      const nx = -(z1 - z0) / len, nz = (x1 - x0) / len; // into the room for this winding
       m.position.set((x0 + x1) / 2 + nx * (d / 2 + inset), y, (z0 + z1) / 2 + nz * (d / 2 + inset));
       m.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
       return m;
     };
     const DADO = -1.7;
     for (const run of runs) {
-      strip(run, (floorY + DADO) / 2, DADO - floorY, .16, finish.mahogany);
-      strip(run, DADO + .08, .22, .3, finish.darkWood);
-      strip(run, floorY + .3, .6, .26, finish.darkWood);
       strip(run, 9.2, .12, .14, finish.gilt);
       strip(run, ROOM.ceil - .45, .9, .5, finish.darkWood);
       strip(run, ROOM.ceil - 1.0, .22, .7, finish.gilt);
+      // The fireplace face takes only the picture rail and cornice.
+      if (run[2] === 'upper') continue;
+      strip(run, (floorY + DADO) / 2, DADO - floorY, .16, finish.mahogany);
+      strip(run, DADO + .08, .22, .3, finish.darkWood);
+      strip(run, floorY + .3, .6, .26, finish.darkWood);
       // Raised fielded panels along the dado.
       const [[x0, z0], [x1, z1]] = run, len = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(len / 2.3));
       for (let i = 0; i < n; i++) {
         const t = (i + .5) / n, px = x0 + (x1 - x0) * t, pz = z0 + (z1 - z0) * t;
         const p = mesh(new THREE.BoxGeometry(len / n - .45, 2.2, .1), finish.darkWood);
-        const nx = (z1 - z0) / len, nz = -(x1 - x0) / len;
+        const nx = -(z1 - z0) / len, nz = (x1 - x0) / len;
         p.position.set(px + nx * .2, (floorY + DADO) / 2 + .1, pz + nz * .2); p.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
       }
     }
@@ -197,7 +218,7 @@
           // Moonlit night, lifted and cooled by each lightning flash; the
           // sky (upper half) catches more of the flash than the garden.
           float sky = smoothstep(.42, .7, vMapUv.y);
-          vec3 base = diffuseColor.rgb * .9;
+          vec3 base = diffuseColor.rgb * vec3(.8, .84, .92);
           vec3 lit = diffuseColor.rgb * (1.4 + 1.6 * sky) + vec3(.06, .08, .14) * sky;
           diffuseColor.rgb = mix(base, lit, clamp(stormFlash, 0., 1.));
           // Drifting ground mist across the lower third.
@@ -207,15 +228,18 @@
         }
       `);
     };
-    gardenMat.customProgramCacheKey = () => 'manor-garden-v1';
+    gardenMat.customProgramCacheKey = () => 'manor-garden-v2';
     const GW = 92, GH = 46;
     const gardenPlane = mesh(new THREE.PlaneGeometry(GW, GH), gardenMat, outside);
     gardenPlane.position.set(0, 3.2, -46);
-    // A dark sill-level bank so the view never shows a gap below the plane.
-    mesh(new THREE.PlaneGeometry(GW, 30), basic({color: '#06080b', fog: false}), outside).position.set(0, -20, -46);
+    // A dark bank below the picture so a steep view never shows a gap. It
+    // sits just under the picture and a little behind it: at the same depth
+    // the two fought and the bank blacked out the lower garden.
+    mesh(new THREE.PlaneGeometry(GW, 30), basic({color: '#06080b', fog: false}), outside).position.set(0, 3.2 - GH / 2 - 14.9, -46.3);
 
-    // Lightning bolt: a branching stroke drawn once, re-placed per strike.
-    const bolt = (() => {
+    // Lightning bolts: three branching strokes drawn once; each strike
+    // picks one and is placed at its own point on the horizon.
+    const boltMaps = [0, 1, 2].map(() => {
       const [c, x] = canvas(256, 1024);
       const stroke = (px, py, angle, len, width, depth) => {
         let cx = px, cy = py;
@@ -224,37 +248,177 @@
           for (const [w, col] of [[width * 6, '#4060ff22'], [width * 2.5, '#a0b8ff66'], [width, '#ffffff']]) {
             x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx, cy); x.lineTo(nx, ny); x.stroke();
           }
-          if (depth < 2 && random() < .22) stroke(nx, ny, angle + (random() < .5 ? -1 : 1) * (.5 + random() * .6), len * .5, width * .6, depth + 1);
+          if (depth < 2 && random() < .26) stroke(nx, ny, angle + (random() < .5 ? -1 : 1) * (.5 + random() * .6), len * .5, width * .6, depth + 1);
           cx = nx; cy = ny;
         }
       };
-      stroke(128, 0, 0, 1024, 3.2, 0);
-      const m = basic({map: tex(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, opacity: 0});
+      stroke(128 + (random() - .5) * 60, 0, (random() - .5) * .3, 1024, 3.2, 0);
+      return tex(c);
+    });
+    const bolt = (() => {
+      const m = basic({map: boltMaps[0], transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, opacity: 0});
       const b = mesh(new THREE.PlaneGeometry(4.5, 18), m, outside); b.position.set(-8, 11, -45);
       return b;
     })();
 
-    // Falling rain between the glass and the garden.
-    const rainMat = keep(new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
-      uniforms: {roomTime: time, stormFlash: flash},
-      vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `uniform float roomTime,stormFlash;varying vec2 vUv;
-        float h(float n){return fract(sin(n)*43758.5453);}
-        void main(){
-          float a=0.;
-          for(int l=0;l<3;l++){
-            float fl=float(l),cols=90.+fl*70.;
-            vec2 p=vec2(vUv.x*cols+vUv.y*(2.+fl),vUv.y*(5.+fl*2.)+roomTime*(2.6+fl*.8));
-            float id=floor(p.x),r=h(id*1.7+fl*9.);
-            float y=fract(p.y+r*7.);
-            float streak=smoothstep(.0,.06,y)*(1.-smoothstep(.06,.35,y));
-            a+=streak*smoothstep(.5,.45,abs(fract(p.x)-.5)*2.-.4)*(.2+.25*r);
-          }
-          gl_FragColor=vec4(vec3(.62,.7,.85)*(1.+3.*stormFlash),a*.18);
-        }`
-    }));
-    mesh(new THREE.PlaneGeometry(26, 24), rainMat, outside).position.set(0, 3, -24);
+    // ---- Rain -----------------------------------------------------------
+    // Night rain is nearly invisible until something lights it from
+    // behind, so every layer is faint by default and flares silver with
+    // the lightning, most strongly on the side of the sky the bolt is in.
+    // Three depths fall at their own scale: two fine sheets far out and a
+    // near layer of individual streaks that shift against them as the
+    // camera moves. Wind and the amount of rain swell and gust together.
+    const rainUniforms = {roomTime: time, stormFlash: flash, rainAmount: weather.amount, rainWind: weather.wind, flashX: weather.flashX};
+    const rainHead = `uniform float roomTime,stormFlash,rainAmount,rainWind,flashX;
+      float h1(float n){return fract(sin(n)*43758.5453);}
+      float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float lit(float wx){return .16+.14*rainAmount+stormFlash*(1.3+2.2*exp(-abs(wx-flashX)/12.));}`;
+    const sheet = (z, w, h, cols, rows, speed, width, length, alpha) => {
+      const m = keep(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, fog: false, uniforms: rainUniforms,
+        vertexShader: 'varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+        fragmentShader: rainHead + `varying vec2 vUv;varying vec3 vW;
+          void main(){
+            float a=0.;
+            for(int l=0;l<2;l++){
+              float fl=float(l);
+              // Slant with the wind: x shifts with height.
+              float x=vUv.x*${cols.toFixed(1)}*(1.+fl*.37)+(1.-vUv.y)*rainWind*${(cols * h / w * .35).toFixed(2)}+fl*.5;
+              float col=floor(x),rc=h1(col*1.37+fl*17.);
+              float y=vUv.y*${rows.toFixed(1)}+roomTime*${speed.toFixed(3)}*(.8+.45*rc)+rc*13.;
+              float row=floor(y),r=h2(vec2(col,row+fl*31.));
+              // Gaps: only some cells hold a drop, more when it rains harder.
+              float on=step(r,.25+.6*rainAmount);
+              float cx=fract(x)-(.15+.7*h2(vec2(row,col*.71)));
+              float len=${length.toFixed(3)}*(.6+.8*fract(r*7.3));
+              float ly=fract(y);
+              float streak=exp(-cx*cx/${(width * width).toFixed(5)})*smoothstep(0.,.04,ly)*(1.-smoothstep(.04,len,ly));
+              a+=on*streak*(.45+.55*fract(r*3.7));
+            }
+            // A faint veil of spray that the lightning lights up.
+            float veil=.025*rainAmount*(1.+3.*stormFlash);
+            float edge=smoothstep(0.,.08,vUv.x)*(1.-smoothstep(.92,1.,vUv.x))*smoothstep(0.,.08,vUv.y)*(1.-smoothstep(.92,1.,vUv.y));
+            gl_FragColor=vec4(vec3(.74,.8,.9),clamp((a*${alpha.toFixed(3)}*lit(vW.x)+veil)*edge,0.,1.));
+          }`
+      }));
+      m.userData.keepRoomShell = true;
+      const s = mesh(new THREE.PlaneGeometry(w, h), m, outside); s.position.set(0, 3, z);
+      return s;
+    };
+    sheet(-40, 60, 40, 150, 5, 1.05, .05, .2, .55);
+    sheet(-29, 40, 30, 95, 4, 1.15, .06, .24, .7);
+    // Near streaks: thin camera-facing quads stretched along the fall.
+    {
+      const count = phone ? 230 : 380, seeds = new Float32Array(count * 4);
+      for (let i = 0; i < count; i++) seeds.set([-13 + 26 * random(), -17.1 - 12 * random(), 20 + 14 * random(), random()], i * 4);
+      const g = geo(new THREE.PlaneGeometry(1, 1)); g.setAttribute('seed', new THREE.InstancedBufferAttribute(seeds, 4));
+      const m = keep(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, fog: false, uniforms: rainUniforms,
+        vertexShader: `uniform float roomTime,rainWind,rainAmount;attribute vec4 seed;varying vec2 vUv;varying float vA;varying float vX;
+          void main(){
+            vUv=uv;
+            float top=15.,span=24.;
+            float fall=mod(seed.w*span*7.+roomTime*seed.z,span);
+            vec3 dir=normalize(vec3(rainWind*.45,-1.,0.));
+            vec3 c=vec3(seed.x,top,seed.y)+dir*fall/abs(dir.y);
+            vec4 w=modelMatrix*vec4(c,1.);
+            vec3 view=normalize(cameraPosition-w.xyz),right=normalize(cross(dir,view));
+            float len=.7+.9*fract(seed.w*13.7);
+            vec3 p=w.xyz+dir*position.y*len+right*position.x*.05;
+            vA=step(fract(seed.w*91.3),.35+.6*rainAmount)*(.5+.5*fract(seed.w*5.1));
+            vX=w.x;
+            gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+          }`,
+        fragmentShader: rainHead + `varying vec2 vUv;varying float vA;varying float vX;
+          void main(){
+            float across=1.-abs(vUv.x-.5)*2.;
+            float a=across*across*smoothstep(0.,.35,vUv.y)*(1.-smoothstep(.85,1.,vUv.y))*vA;
+            gl_FragColor=vec4(vec3(.78,.84,.94),clamp(a*.32*lit(vX),0.,1.));
+          }`
+      }));
+      m.userData.keepRoomShell = true;
+      const drops = add(new THREE.InstancedMesh(g, m, count), outside); drops.frustumCulled = false;
+    }
+
+    // ---- What stands outside -------------------------------------------
+    // Silhouettes in front of the garden picture give the view depth: an
+    // old tree reaching across the top of the window and, further out, a
+    // row of headstones and railings. They read as black shapes until the
+    // lightning catches them.
+    const silhouette = (w, h, draw, size, pos, sway, lift) => {
+      const [c, x] = canvas(w, h); x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineCap = 'round'; draw(x);
+      const m = basic({color: '#05070b', alphaMap: tex(c, null, false), alphaTest: .45, fog: false, side: THREE.DoubleSide});
+      m.onBeforeCompile = shader => {
+        shader.uniforms.stormFlash = flash; shader.uniforms.roomTime = time; shader.uniforms.rainWind = weather.wind;
+        shader.vertexShader = 'uniform float roomTime,rainWind;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+          #include <begin_vertex>
+          transformed.x += ${sway.toFixed(2)} * uv.y * uv.y * (rainWind * 1.4 + .25 * sin(roomTime * .9 + uv.x * 4.));
+        `);
+        shader.fragmentShader = 'uniform float stormFlash;\n' + shader.fragmentShader.replace('#include <map_fragment>', `
+          #include <map_fragment>
+          diffuseColor.rgb += vec3(.32, .36, .46) * stormFlash * ${lift.toFixed(2)};
+        `);
+      };
+      m.customProgramCacheKey = () => 'manor-silhouette-' + w + '-' + sway;
+      const s = mesh(new THREE.PlaneGeometry(...size, sway ? 24 : 1, sway ? 12 : 1), m, outside); s.position.set(...pos);
+      return s;
+    };
+    silhouette(1024, 512, x => {
+      const limb = (px, py, a, len, wd, d) => {
+        const nx = px + Math.cos(a) * len, ny = py + Math.sin(a) * len;
+        x.lineWidth = wd; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo((px + nx) / 2 + (random() - .5) * len * .3, (py + ny) / 2 + (random() - .5) * len * .3, nx, ny); x.stroke();
+        if (d < 6) for (let k = 0; k < 2 + (random() < .4); k++) limb(nx, ny, a + (random() - .5) * 1.3, len * (.6 + random() * .2), wd * .62, d + 1);
+      };
+      // Trunk off the left edge, the crown crossing the top of the glass.
+      x.lineWidth = 46; x.beginPath(); x.moveTo(-20, 512); x.quadraticCurveTo(60, 300, 120, 120); x.stroke();
+      limb(120, 120, -.25, 190, 26, 1); limb(110, 160, .2, 160, 20, 2); limb(118, 125, -1.1, 120, 18, 2);
+      limb(1030, 40, Math.PI + .25, 170, 22, 2); limb(1030, 110, Math.PI - .15, 140, 16, 3);
+    }, [34, 17], [-2, 9.8, -21.5], .6, .12);
+    silhouette(1024, 256, x => {
+      // Iron railings along the bottom, headstones behind them.
+      const stone = (cx, w, h, kind) => {
+        x.beginPath();
+        if (kind === 0) { x.moveTo(cx - w / 2, 256); x.lineTo(cx - w / 2, 256 - h + w / 2); x.arc(cx, 256 - h + w / 2, w / 2, Math.PI, 0); x.lineTo(cx + w / 2, 256); }
+        else if (kind === 1) { x.rect(cx - w * .12, 256 - h, w * .24, h); x.rect(cx - w * .45, 256 - h * .78, w * .9, w * .22); }
+        else { x.moveTo(cx - w / 2, 256); x.lineTo(cx - w * .3, 256 - h * .8); x.lineTo(cx, 256 - h); x.lineTo(cx + w * .3, 256 - h * .8); x.lineTo(cx + w / 2, 256); }
+        x.fill();
+      };
+      for (let i = 0; i < 9; i++) stone(60 + i * 112 + random() * 40, 34 + random() * 26, 70 + random() * 70, random() < .55 ? 0 : random() < .6 ? 1 : 2);
+      x.fillRect(0, 196, 1024, 5); x.fillRect(0, 236, 1024, 5);
+      for (let px = 4; px < 1024; px += 15) { x.fillRect(px, 178, 4, 78); x.beginPath(); x.moveTo(px - 3, 180); x.lineTo(px + 2, 166); x.lineTo(px + 7, 180); x.fill(); }
+    }, [44, 11], [0, -4.6, -31], 0, .18);
+
+    // Wet stone ledge outside the glass, with splashes.
+    const ledge = mesh(new THREE.BoxGeometry(WIN.w + .6, .3, 1.1), std({color: '#3d3a35', roughness: .22, metalness: .1}));
+    ledge.position.set(WIN.x, WIN.sill - .2, ROOM.back - 1.35);
+    {
+      const count = 26, seeds = new Float32Array(count * 2);
+      for (let i = 0; i < count; i++) seeds.set([WIN.x + (random() - .5) * (WIN.w - .4), random()], i * 2);
+      const g = geo(new THREE.PlaneGeometry(.5, .32)); g.setAttribute('seed', new THREE.InstancedBufferAttribute(seeds, 2));
+      const m = keep(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, fog: false, uniforms: rainUniforms,
+        vertexShader: `uniform float roomTime,rainAmount;attribute vec2 seed;varying vec2 vUv;varying float vAge;varying float vOn;
+          void main(){
+            vUv=uv;float cyc=roomTime*(1.6+fract(seed.y*7.)*1.2)+seed.y*20.;
+            vAge=fract(cyc);vOn=step(fract(sin(floor(cyc)*12.9+seed.y*78.)*437.5),.3+.6*rainAmount);
+            vec3 p=position+vec3(seed.x+.3*(fract(floor(cyc)*.618+seed.y)-.5),${(WIN.sill + .16).toFixed(2)},${(ROOM.back - 1.25).toFixed(2)});
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+          }`,
+        fragmentShader: rainHead + `varying vec2 vUv;varying float vAge;varying float vOn;
+          void main(){
+            // A crown that rises and opens, then two thrown droplets.
+            vec2 q=(vUv-vec2(.5,0.))*vec2(2.,3.);
+            float r=.15+.75*vAge;
+            float crown=smoothstep(.12,0.,abs(length(q*vec2(1.,1.6))-r))*step(q.y,.55*(1.-vAge));
+            vec2 d1=q-vec2(-.6*vAge,2.2*vAge-2.4*vAge*vAge),d2=q-vec2(.55*vAge,1.9*vAge-2.2*vAge*vAge);
+            float drops=smoothstep(.09,0.,length(d1))+smoothstep(.08,0.,length(d2));
+            float a=(crown+drops)*(1.-vAge)*vOn;
+            gl_FragColor=vec4(vec3(.8,.85,.95),clamp(a*.55*lit(0.),0.,1.));
+          }`
+      }));
+      m.userData.keepRoomShell = true;
+      add(new THREE.InstancedMesh(g, m, count)).frustumCulled = false;
+    }
 
     // ---- The window -----------------------------------------------------
     // Stone surround, three lancets under tracery, leaded glass with rain
@@ -280,39 +444,112 @@
       const f = mesh(new THREE.TorusGeometry(.44, .09, 6, 24), finish.stone);
       f.position.set(WIN.x + Math.cos(i * Math.PI / 2) * .5, WIN.spring + 3.2 + Math.sin(i * Math.PI / 2) * .5, ROOM.back - .3);
     }
-    // Leaded glass: lead cames as a diamond lattice, rain on the panes, and
-    // a faint reflection of the candles until lightning blows it out.
+    // Wet leaded glass. Drops cling, gather and run down in fits and
+    // starts, leaving a trail of beads and a clear stripe through the
+    // condensation. Each drop is a little lens: it shows the garden behind
+    // it shifted and flipped, sampled straight from the garden picture
+    // along the view ray, so it costs no extra render pass. A warm glint of
+    // the candles sits on the drops until the lightning washes it out.
     const glassMat = keep(new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      uniforms: {roomTime: time, stormFlash: flash},
-      vertexShader: 'varying vec2 vUv;varying vec3 vP;void main(){vUv=uv;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `uniform float roomTime,stormFlash;varying vec2 vUv;varying vec3 vP;
+      uniforms: {roomTime: time, stormFlash: flash, rainAmount: weather.amount, garden: {value: garden},
+        gardenPlane: {value: new THREE.Vector4(GW, GH, 3.2, -46)}},
+      vertexShader: 'varying vec3 vP;varying vec3 vW;void main(){vP=position;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+      fragmentShader: `uniform float roomTime,stormFlash,rainAmount;uniform sampler2D garden;uniform vec4 gardenPlane;varying vec3 vP;varying vec3 vW;
         float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        // One layer of running drops: returns lens offset (xy), drop mask (z) and trail mask (w).
+        vec4 runs(vec2 p,float scale,float t,float seed){
+          vec2 g=p*vec2(1.7,.42)*scale;
+          float col=floor(g.x),rc=h(vec2(col,seed));
+          // Stick-slip descent: long pauses, then a quick run.
+          float s=fract(t*(.035+.05*rc)+rc*7.);
+          float slide=s+.11*sin(s*25.1)+.05*sin(s*61.);
+          float dropY=1.-slide;
+          float lane=fract(g.y);
+          vec2 q=vec2(fract(g.x)-.5-.18*sin(g.y*2.3+rc*6.),(fract(g.y*.25+rc)-dropY)*4.);
+          q.x+=.06*sin(q.y*9.+rc*3.);
+          vec2 e=q*vec2(1.,1.25);
+          float r=.16+.08*rc;
+          float d=length(e);
+          float drop=smoothstep(r,r*.7,d)*step(.25,rc);
+          vec2 lens=(e/r)*drop;
+          // Beads left behind above the drop, fading with distance.
+          float above=q.y;
+          float trailLane=smoothstep(.07,0.,abs(q.x));
+          float beads=smoothstep(.07,.02,length(vec2(q.x,fract(above*3.)-.5)*vec2(1.,.6)))*step(0.,above)*exp(-above*.9);
+          float trail=trailLane*step(0.,above)*exp(-above*.7)*step(.25,rc);
+          return vec4(lens,drop+beads*.7*step(.25,rc),trail);
+        }
         void main(){
           vec2 p=vP.xy;
           // Diamond leading.
-          vec2 d=vec2(p.x*1.6+p.y*.95,p.x*1.6-p.y*.95);
-          vec2 f=abs(fract(d)-.5);
+          vec2 dd=vec2(p.x*1.6+p.y*.95,p.x*1.6-p.y*.95);
+          vec2 f=abs(fract(dd)-.5);
           float lead=1.-smoothstep(.0,.022,min(.5-f.x,.5-f.y));
-          // Static beads on the glass.
-          vec2 g=p*vec2(5.,4.);vec2 id=floor(g);vec2 q=fract(g)-.5;
-          float r=h(id);
-          float bead=smoothstep(.12,.0,length(q-vec2(r-.5,fract(r*7.)-.5)*.5))*step(.55,r);
-          // Running drops: each column has a drop sliding down with a trail.
-          vec2 c=vec2(p.x*3.2,p.y*.9);float col=floor(c.x),rc=h(vec2(col,3.));
-          float y=fract(c.y*.35+roomTime*(.08+.12*rc)+rc*9.);
-          float x=abs(fract(c.x)-.5-.25*sin(c.y*4.+rc*6.)*.3);
-          float drop=smoothstep(.09,.0,x)*smoothstep(.0,.02,1.-y)*(1.-smoothstep(.02,.07,1.-y));
-          float trail=smoothstep(.04,.0,x)*smoothstep(.0,.5,1.-y)*.35*step(.4,rc);
-          float wet=bead+drop+trail;
-          vec3 glass=vec3(.18,.22,.3)*(.25+wet)+vec3(.55,.65,.9)*wet*stormFlash*1.5;
-          float a=.06+.35*wet+.12*stormFlash;
-          vec3 colr=mix(glass,vec3(.05,.045,.04),lead);
-          gl_FragColor=vec4(colr,max(a,lead*.95));
+          // Fine static beads that come and go.
+          vec2 g=p*vec2(9.,7.);vec2 id=floor(g);vec2 cq=fract(g)-.5;
+          float rb=h(id);
+          vec2 bc=cq-vec2(rb-.5,fract(rb*7.)-.5)*.5;
+          float br=.1+.08*fract(rb*13.);
+          float life=sin(roomTime*.07+rb*30.)*.5+.5;
+          float bead=smoothstep(br,br*.5,length(bc))*step(.45-.25*rainAmount,rb)*life;
+          vec2 lens=bc/br*bead*.4;
+          vec4 a1=runs(p,1.7,roomTime,3.),a2=runs(p+vec2(.37,1.3),2.4,roomTime*1.2,11.);
+          float drop=max(a1.z,a2.z),trail=max(a1.w,a2.w);
+          lens+=a1.xy+a2.xy;
+          float wet=clamp(drop+bead,0.,1.);
+          // Garden behind this point of glass, along the view ray, bent by the drop.
+          vec3 ray=normalize(vW-cameraPosition);
+          // A drop is a tiny lens: it flips and shrinks what lies behind it.
+          ray.xy+=lens*.35;
+          float tt=(gardenPlane.w-vW.z)/ray.z;
+          vec3 hit=vW+ray*tt;
+          // The picture is decoded to linear light; this material writes
+          // display values, so encode it back (gamma 2.2 is close enough).
+          vec3 behind=pow(texture2D(garden,vec2(hit.x/gardenPlane.x+.5,(hit.y-gardenPlane.z)/gardenPlane.y+.5)).rgb,vec3(1./2.2))*vec3(.8,.84,.92);
+          behind=behind*(.95+1.6*stormFlash)+vec3(.05,.06,.09)*stormFlash;
+          // Condensation thicker toward the bottom, wiped clear along trails.
+          float mist=(.12+.1*smoothstep(4.,-3.,p.y))*(1.-.85*trail)*(.8+.2*sin(p.x*3.1+p.y*1.7));
+          vec3 col=vec3(.16,.19,.25)*(1.+stormFlash*2.)*mist;
+          float alpha=mist*.55;
+          // Bright, flipped view inside each drop, a dark meniscus at its edge.
+          float rim=smoothstep(.55,1.,length(lens));
+          col=mix(col,behind*1.25*(1.-.75*rim),wet*.92);
+          alpha=mix(alpha,.95,wet);
+          // Candle glint on the near side of each drop, a cool rim from the sky.
+          vec3 n=normalize(vec3(lens,1.));
+          float warm=pow(max(dot(n,normalize(vec3(-.35,-.45,.82))),0.),60.)+.7*pow(max(dot(n,normalize(vec3(.4,-.4,.82))),0.),60.);
+          col+=vec3(1.,.74,.42)*warm*wet*.8*(1.-stormFlash);
+          col+=vec3(.6,.7,.95)*rim*wet*stormFlash*.9;
+          col=mix(col,vec3(.05,.045,.04),lead);
+          gl_FragColor=vec4(col,max(alpha,lead*.95));
         }`
     }));
     const paneShape = arch(new THREE.Shape(), WIN.x, WIN.w, WIN.sill, WIN.spring, WIN.apex);
     mesh(new THREE.ShapeGeometry(paneShape, 16), glassMat).position.z = ROOM.back - .35;
+
+    // Lightning through the window: the leaded shape of the glass thrown
+    // across the floor toward the table for the length of each flash.
+    {
+      const [c, x] = canvas(256, 512);
+      x.fillStyle = '#000'; x.fillRect(0, 0, 256, 512);
+      x.fillStyle = '#fff';
+      const s = 256 / WIN.w, oy = WIN.apex;
+      const lit = new Path2D();
+      const pts = [];
+      arch({moveTo: (a, b) => pts.push([a, b]), lineTo: (a, b) => pts.push([a, b]), closePath() {}}, WIN.x, WIN.w, WIN.sill, WIN.spring, WIN.apex);
+      pts.forEach(([a, b], i) => lit[i ? 'lineTo' : 'moveTo']((a - WIN.x + WIN.w / 2) * s, (oy - b) * 512 / (WIN.apex - WIN.sill)));
+      x.fill(lit);
+      x.strokeStyle = '#000'; x.lineWidth = 3;
+      for (let k = -20; k < 20; k++) { x.beginPath(); x.moveTo(k * 30, 0); x.lineTo(k * 30 + 300, 512); x.stroke(); x.beginPath(); x.moveTo(k * 30, 0); x.lineTo(k * 30 - 300, 512); x.stroke(); }
+      x.lineWidth = 12; for (const u of [1 / 3, 2 / 3]) { x.beginPath(); x.moveTo(256 * u, 120); x.lineTo(256 * u, 512); x.stroke(); }
+      x.beginPath(); x.moveTo(0, (oy - 1.4) * 512 / (WIN.apex - WIN.sill)); x.lineTo(256, (oy - 1.4) * 512 / (WIN.apex - WIN.sill)); x.stroke();
+      const m = basic({map: tex(c, null), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, color: '#9fb6ff', opacity: 0, fog: false});
+      const pool = mesh(new THREE.PlaneGeometry(7.5, 11), m); pool.rotation.set(-Math.PI / 2, 0, Math.PI);
+      pool.position.set(WIN.x, floorY + .03, ROOM.back + 6.2);
+      pool.userData.keepFloor = true;
+      motions.push(() => { m.opacity = Math.min(.55, flash.value * .5); pool.visible = flash.value > .02; });
+    }
 
     // Curtains: heavy velvet with deep pleats, a ragged hem and moth holes.
     // A vertex shader breathes them in a draught that is not there.
@@ -328,8 +565,8 @@
     const curtainMat = finish.velvet.clone(); keep(curtainMat);
     curtainMat.alphaMap = curtainAlpha; curtainMat.alphaTest = .5; curtainMat.side = THREE.DoubleSide;
     curtainMat.onBeforeCompile = shader => {
-      shader.uniforms.roomTime = time;
-      shader.vertexShader = 'uniform float roomTime;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+      shader.uniforms.roomTime = time; shader.uniforms.rainWind = weather.wind;
+      shader.vertexShader = 'uniform float roomTime,rainWind;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
         #include <begin_vertex>
         {
           float hang = clamp(1. - uv.y, 0., 1.);
@@ -337,13 +574,15 @@
           float breathe = sin(roomTime * .55 + uv.x * 2.1) * .5 + sin(roomTime * .23 + 1.3) * .5;
           transformed.z += pleat + hang * hang * (.65 * breathe + .18 * sin(roomTime * 1.7 + uv.x * 9. + uv.y * 6.));
           transformed.x += hang * hang * .25 * sin(roomTime * .41 + uv.y * 3.);
+          // A draught through the old frame when the wind gusts.
+          transformed.z += hang * hang * rainWind * .9 * (.6 + .4 * sin(roomTime * 3.1 + uv.x * 5.));
         }
       `).replace('#include <beginnormal_vertex>', `
         #include <beginnormal_vertex>
         objectNormal = normalize(vec3(-cos(uv.x * 34.) * 7.48 * .22 * 0.12, 0., 1.));
       `);
     };
-    curtainMat.customProgramCacheKey = () => 'manor-curtain-v1';
+    curtainMat.customProgramCacheKey = () => 'manor-curtain-v2';
     const curtainGeo = new THREE.PlaneGeometry(3, ROOM.ceil - 1.2 - floorY, phone ? 40 : 64, phone ? 24 : 40);
     for (const side of [-1, 1]) {
       const c = mesh(curtainGeo, curtainMat);
@@ -595,6 +834,13 @@
     // Each ghost is an additive card that walks a path on its own schedule.
     // They are staggered so that something stirs every half minute or so.
     const ghostMats = {};
+    // Material.clone() does not copy onBeforeCompile, so each copy is given
+    // the ripple and shimmer again.
+    const ghostCopy = file => {
+      const src = ghostMat(file), m = keep(src.clone());
+      m.onBeforeCompile = src.onBeforeCompile; m.customProgramCacheKey = src.customProgramCacheKey;
+      return m;
+    };
     const ghostMat = file => ghostMats[file] || (ghostMats[file] = (() => {
       const m = basic({map: image('img/worlds/' + file), transparent: true, blending: THREE.AdditiveBlending,
         depthWrite: false, toneMapped: false, fog: false, opacity: 0, side: THREE.DoubleSide});
@@ -621,7 +867,7 @@
     const ghosts = [];
     // faces: +1 when the source picture walks to the right, -1 to the left.
     const ghost = (name, w, h, faces, path, period, offset, walk, peak = 1) => {
-      const m = mesh(new THREE.PlaneGeometry(w, h), ghostMat('manor-ghost-' + name + '.webp').clone()); keep(m.material);
+      const m = mesh(new THREE.PlaneGeometry(w, h), ghostCopy('manor-ghost-' + name + '.webp'));
       m.renderOrder = 3; m.visible = false; m.userData.keepRoomShell = true;
       ghosts.push({m, path, period, offset, walk, peak, faces});
       return m;
@@ -637,7 +883,7 @@
     // A hooded wraith drifts high across the room behind the dealer.
     ghost('wraith', 6, 6, 1, t => [-16 + 32 * t, 5.2 + .8 * Math.sin(t * 6.28), -10 + 2 * Math.sin(t * 3.14)], 131, 88, 20, .55);
     // A face at the glass, shown by the lightning motion after some strikes.
-    const face = mesh(new THREE.PlaneGeometry(3.4, 3.4), ghostMat('manor-ghost-face.webp').clone()); keep(face.material);
+    const face = mesh(new THREE.PlaneGeometry(3.4, 3.4), ghostCopy('manor-ghost-face.webp'));
     face.position.set(WIN.x - 1.9, 3, ROOM.back - .5); face.visible = false; face.renderOrder = 3;
     const extra = {face};
     const ghostStep = t => {
@@ -656,6 +902,254 @@
       }
     };
     motions.push(ghostStep);
+
+    // ---- The fireplace wall, behind the player -------------------------
+    // A papered chimney breast with a carved stone surround, a low dying
+    // fire, a mantel with a clock and candlesticks and a tarnished mirror
+    // above; bookcases either side. Turning around from the seat shows the
+    // wall from the floor to about mantel height, so the fire and mantel
+    // carry it and the mirror is the reward for looking up.
+    const hearth = new THREE.Group(); hearth.name = 'manor-hearth'; add(hearth);
+    const FZ = ROOM.front - CHIM.d; // front face of the chimney breast
+    const fireTop = floorY + 3.3, fireW = 3.4;
+    {
+      // Breast faces, papered to match the room, with the firebox cut out.
+      const hole = arch(new THREE.Path(), 0, fireW, floorY, fireTop - .9, fireTop);
+      const face = wallPiece(CHIM.w, [hole], wallMat); face.rotation.y = Math.PI; face.position.z = FZ;
+      for (const side of [-1, 1]) {
+        const s2 = wallPiece(CHIM.d, [], wallMat); s2.rotation.y = side * Math.PI / 2; s2.position.set(side * CHIM.w / 2, 0, ROOM.front - CHIM.d / 2);
+      }
+      // Sooty firebox: back, sides and a sloping throat.
+      const soot = std({color: '#140d0a', roughness: 1});
+      const back = mesh(new THREE.PlaneGeometry(fireW, fireTop - floorY), soot, hearth); back.rotation.y = Math.PI; back.position.set(0, (fireTop + floorY) / 2, ROOM.front - .25);
+      for (const side of [-1, 1]) {
+        const w2 = mesh(new THREE.PlaneGeometry(CHIM.d - .25, fireTop - floorY), soot, hearth);
+        w2.rotation.y = side * Math.PI / 2; w2.position.set(-side * fireW / 2, (fireTop + floorY) / 2, ROOM.front - .25 - (CHIM.d - .25) / 2);
+      }
+      const throat = mesh(new THREE.PlaneGeometry(fireW, CHIM.d), soot, hearth); throat.rotation.x = Math.PI / 2; throat.position.set(0, fireTop - .45, ROOM.front - CHIM.d / 2);
+      // Carved surround: a flat stone frame with an arched opening,
+      // pilasters with capitals, and a mahogany mantel shelf on corbels.
+      const outer = new THREE.Shape();
+      outer.moveTo(-3.1, floorY); outer.lineTo(3.1, floorY); outer.lineTo(3.1, floorY + 4.6); outer.lineTo(-3.1, floorY + 4.6); outer.closePath();
+      outer.holes.push(arch(new THREE.Path(), 0, fireW, floorY, fireTop - .9, fireTop, true));
+      const surround = mesh(new THREE.ExtrudeGeometry(outer, {depth: .3, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 2, curveSegments: 6}), finish.stone, hearth);
+      surround.rotation.y = Math.PI; surround.position.z = FZ - .02;
+      for (const side of [-1, 1]) {
+        const pil = mesh(new THREE.BoxGeometry(.55, 4.2, .28), finish.stone, hearth); pil.position.set(side * 2.75, floorY + 2.1, FZ - .42);
+        const cap = mesh(new THREE.BoxGeometry(.8, .3, .42), finish.stone, hearth); cap.position.set(side * 2.75, floorY + 4.3, FZ - .45);
+        const cor = mesh(new THREE.BoxGeometry(.4, .5, .5), finish.mahogany, hearth); cor.position.set(side * 2.75, floorY + 4.62, FZ - .5);
+      }
+      const shelf = mesh(new THREE.BoxGeometry(7.2, .24, 1.1), finish.mahogany, hearth); shelf.position.set(0, floorY + 4.98, FZ - .45);
+      const lip = mesh(new THREE.BoxGeometry(7.3, .1, .1), finish.gilt, hearth); lip.position.set(0, floorY + 4.86, FZ - 1.02);
+      // Keystone and a carved frieze panel above the opening.
+      const key = mesh(new THREE.BoxGeometry(.55, .7, .3), finish.stone, hearth); key.position.set(0, fireTop + .2, FZ - .4);
+      // Hearth slab in front.
+      const slab = mesh(new THREE.BoxGeometry(7.4, .14, 2), finish.stone, hearth); slab.position.set(0, floorY + .07, FZ - 1);
+      slab.userData.keepFloor = true;
+      // Fender and fire irons in black iron.
+      const iron = std({color: '#16130f', roughness: .45, metalness: .8});
+      const fender = mesh(new THREE.BoxGeometry(4.6, .28, .08), iron, hearth); fender.position.set(0, floorY + .28, FZ - 1.75);
+      for (const side of [-1, 1]) { const e = mesh(new THREE.BoxGeometry(.08, .28, 1.3), iron, hearth); e.position.set(side * 2.3, floorY + .28, FZ - 1.12); }
+      const stand = new THREE.Group(); stand.position.set(-3.6, floorY + .14, FZ - 1.2); hearth.add(stand);
+      mesh(new THREE.CylinderGeometry(.03, .03, 2.1, 6), iron, stand).position.y = 1.05;
+      mesh(new THREE.CylinderGeometry(.22, .26, .06, 12), iron, stand).position.y = .03;
+      for (const a of [-.25, 0, .25]) { const tool = mesh(new THREE.CylinderGeometry(.018, .018, 1.8, 5), iron, stand); tool.position.set(Math.sin(a) * .2, 1.05, Math.cos(a) * .08); tool.rotation.z = a * .3; }
+      mesh(new THREE.TorusGeometry(.12, .02, 5, 12), finish.brass, stand).position.y = 2.12;
+
+      // Iron grate, three charred logs and a bed of coals.
+      const grate = new THREE.Group(); grate.position.set(0, floorY, ROOM.front - .85); hearth.add(grate);
+      const bars = add(new THREE.InstancedMesh(geo(new THREE.BoxGeometry(.05, .7, .05)), iron, 9), grate);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-1.2 + i * .3, .65, -.45); d.updateMatrix(); bars.setMatrixAt(i, d.matrix); }
+      mesh(new THREE.BoxGeometry(2.7, .06, .9), iron, grate).position.y = .32;
+      mesh(new THREE.BoxGeometry(2.7, .06, .06), iron, grate).position.set(0, 1, -.45);
+      const charred = std({color: '#1b0f09', roughness: .95, emissive: '#5a1a04', emissiveIntensity: .25});
+      for (const [x, y, z, rz, ry, len] of [[-.4, .55, .05, .08, .25, 2.1], [.45, .58, -.1, -.1, -.3, 2], [0, .85, -.05, .02, .05, 1.8]]) {
+        const log = mesh(new THREE.CylinderGeometry(.16, .19, len, 9), charred, grate); log.position.set(x, y, z); log.rotation.set(0, ry, Math.PI / 2 + rz);
+      }
+      const coalMat = keep(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: {roomTime: time},
+        vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader: `uniform float roomTime;varying vec2 vUv;
+          float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}
+          void main(){
+            vec2 g=vUv*vec2(16.,6.);vec2 id=floor(g),q=fract(g)-.5;
+            float r=h(id),lump=smoothstep(.5,.15,length(q+vec2(r-.5,fract(r*9.)-.5)*.3));
+            float pulse=.55+.45*sin(roomTime*(.7+r*1.3)+r*40.);
+            float edge=smoothstep(0.,.2,vUv.x)*(1.-smoothstep(.8,1.,vUv.x))*smoothstep(0.,.25,vUv.y)*(1.-smoothstep(.75,1.,vUv.y));
+            float a=lump*pulse*edge;
+            gl_FragColor=vec4(mix(vec3(.55,.08,0.),vec3(1.,.45,.08),pulse*lump)*a*1.4,a);
+          }`
+      }));
+      coalMat.userData.keepRoomShell = true;
+      const coals = mesh(new THREE.PlaneGeometry(2.6, .9), coalMat, grate); coals.rotation.x = -Math.PI / 2; coals.position.y = .4;
+      // Low flames licking up from the logs: crossed cards, one draw call.
+      const flameCount = 5, seeds = new Float32Array(flameCount);
+      for (let i = 0; i < flameCount; i++) seeds[i] = random() * 10;
+      const fg = geo(new THREE.PlaneGeometry(1, 1)); fg.setAttribute('seed', new THREE.InstancedBufferAttribute(seeds, 1));
+      const fireMat = keep(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: {roomTime: time},
+        vertexShader: 'attribute float seed;varying vec2 vUv;varying float vS;void main(){vUv=uv;vS=seed;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',
+        fragmentShader: `uniform float roomTime;varying vec2 vUv;varying float vS;
+          void main(){
+            float t=roomTime,y=vUv.y,x=(vUv.x-.5)*2.;
+            float wob=(.16*sin(y*6.-t*5.3+vS)+.08*sin(y*13.-t*8.7+vS*2.))*y;
+            float wdt=(1.-y)*(.55+.15*sin(t*4.1+vS*3.));
+            float body=1.-smoothstep(wdt*.35,wdt,abs(x-wob));
+            float lick=.6+.4*sin(y*9.-t*10.+vS*5.)*sin(x*4.+t*2.7+vS);
+            float a=body*smoothstep(0.,.1,y)*(1.-smoothstep(.25,.95,y))*lick;
+            vec3 c=mix(vec3(.9,.25,.03),vec3(1.,.78,.38),(1.-y)*(1.-abs(x-wob)/max(wdt,.01)));
+            gl_FragColor=vec4(c*a*1.5,a);
+          }`
+      }));
+      fireMat.userData.keepRoomShell = true;
+      const fire = add(new THREE.InstancedMesh(fg, fireMat, flameCount), grate); fire.frustumCulled = false;
+      for (let i = 0; i < flameCount; i++) {
+        d.position.set(-.9 + i * .45, 1.35, -.05); d.rotation.set(0, (i % 2 ? .6 : -.6), 0); d.scale.set(1.1, 1.7 + random() * .6, 1); d.updateMatrix(); fire.setMatrixAt(i, d.matrix);
+      }
+      d.rotation.set(0, 0, 0);
+      // The fire's own warm light, low and flickering, and its glow.
+      const fireLight = new THREE.PointLight('#ff7a30', 24, 17, 2); fireLight.position.set(0, floorY + 1.3, FZ - 1.4); hearth.add(fireLight);
+      motions.push(t => { fireLight.intensity = 24 * (.85 + .1 * Math.sin(t * 9.1) + .07 * Math.sin(t * 15.7 + 1) + .05 * Math.sin(t * 3.3)); });
+      halos.push([0, floorY + 1.2, FZ - .3, 4.2, 2.6]);
+
+      // Mantel: a bracket clock, two candlesticks, a pair of vases.
+      const top = floorY + 5.1;
+      const clock = new THREE.Group(); clock.position.set(0, top, FZ - .45); hearth.add(clock);
+      mesh(new THREE.BoxGeometry(1, 1.25, .5), finish.mahogany, clock).position.y = .62;
+      const dome = mesh(new THREE.SphereGeometry(.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), finish.mahogany, clock); dome.position.y = 1.25; dome.scale.set(1, .5, .5);
+      const dial = mesh(new THREE.CircleGeometry(.34, 28), std({color: '#ddd2b4', roughness: .5}), clock); dial.position.set(0, .75, -.26); dial.rotation.y = Math.PI;
+      mesh(new THREE.TorusGeometry(.36, .03, 6, 28), finish.brass, clock).position.set(0, .75, -.26);
+      for (const [len, a] of [[.22, -.42], [.3, -2.6]]) {
+        const hand = new THREE.Group(); hand.position.set(0, .75, -.28); hand.rotation.z = a; clock.add(hand);
+        mesh(new THREE.BoxGeometry(.025, len, .01), basic({color: '#100b06'}), hand).position.y = len / 2;
+      }
+      for (const side of [-1, 1]) {
+        candelabra(side * 2.55, top, FZ - .45, 3, .62);
+        const vase = mesh(new THREE.LatheGeometry([[0, 0], [.16, .02], [.12, .18], [.2, .45], [.09, .7], [.12, .78]].map(([a, b]) => new THREE.Vector2(a, b)), 14), std({color: '#2a3b3a', roughness: .3, metalness: .15}), hearth);
+        vase.position.set(side * 1.35, top, FZ - .4); vase.scale.setScalar(1.1);
+      }
+
+      // Overmantel mirror in a heavy gilt frame. The old silvering holds a
+      // dim reflection of the room opposite: the storm window, a ring of
+      // chandelier lights, candle points, all blurred and foxed with age.
+      const MW = 4.2, MH = 5.4, MY = top + .4 + MH / 2;
+      const [mc, mx] = canvas(256, 512);
+      const base = mx.createLinearGradient(0, 0, 0, 512);
+      base.addColorStop(0, '#16141a'); base.addColorStop(.55, '#231a17'); base.addColorStop(1, '#120d0b');
+      mx.fillStyle = base; mx.fillRect(0, 0, 256, 512);
+      mx.filter = 'blur(6px)';
+      mx.fillStyle = '#4e5d74'; mx.beginPath(); mx.moveTo(78, 330); mx.lineTo(78, 190); mx.quadraticCurveTo(128, 120, 178, 190); mx.lineTo(178, 330); mx.fill();
+      mx.fillStyle = '#20252f'; for (const x of [110, 146]) mx.fillRect(x, 160, 4, 170); mx.fillRect(78, 250, 100, 4);
+      mx.filter = 'blur(3px)';
+      for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; mx.fillStyle = '#ffe3b0'; mx.beginPath(); mx.arc(128 + Math.cos(a) * 60, 70 + Math.sin(a) * 9, 3, 0, 6.283); mx.fill(); }
+      for (const [x, y] of [[30, 300], [40, 292], [50, 300], [206, 300], [216, 292], [226, 300]]) {
+        const g3 = mx.createRadialGradient(x, y, 0, x, y, 16); g3.addColorStop(0, '#ffd28acc'); g3.addColorStop(1, '#ffd28a00');
+        mx.fillStyle = g3; mx.fillRect(x - 16, y - 16, 32, 32);
+      }
+      mx.filter = 'none';
+      for (let i = 0; i < 60; i++) {
+        const g2 = mx.createRadialGradient(0, 0, 0, 0, 0, 1); g2.addColorStop(0, '#4a3e3266'); g2.addColorStop(1, '#4a3e3200');
+        const r = 4 + random() * (random() < .2 ? 40 : 12), px = random() < .5 ? random() * 40 + (random() < .5 ? 0 : 216) : random() * 256, py = random() * 512;
+        mx.save(); mx.translate(px, py); mx.scale(r, r); mx.fillStyle = g2; mx.beginPath(); mx.arc(0, 0, 1, 0, 6.283); mx.fill(); mx.restore();
+      }
+      const mirrorTex = tex(mc);
+      const silver = std({color: '#9aa0a8', map: mirrorTex, emissive: '#ffffff', emissiveMap: mirrorTex, emissiveIntensity: .55, metalness: .2, roughness: .12});
+      const glass = mesh(new THREE.PlaneGeometry(MW, MH), silver, hearth); glass.rotation.y = Math.PI; glass.position.set(0, MY, FZ - .06);
+      for (const [fx, fy, fw, fh] of [[0, MH / 2 + .28, MW + 1, .56], [0, -MH / 2 - .28, MW + 1, .56], [-MW / 2 - .28, 0, .56, MH], [MW / 2 + .28, 0, .56, MH]]) {
+        mesh(new THREE.BoxGeometry(fw, fh, .3), finish.gilt, hearth).position.set(fx, MY + fy, FZ - .15);
+      }
+      const crest = mesh(new THREE.TorusGeometry(.6, .1, 6, 20, Math.PI), finish.gilt, hearth); crest.position.set(0, MY + MH / 2 + .55, FZ - .15);
+      const urn = mesh(new THREE.SphereGeometry(.22, 10, 8), finish.gilt, hearth); urn.position.set(0, MY + MH / 2 + 1.25, FZ - .15);
+      // Now and then the lady stands in the mirror, though not in the room.
+      const inMirror = mesh(new THREE.PlaneGeometry(1.7, 3.4), ghostCopy('manor-ghost-lady.webp'), hearth);
+      inMirror.position.set(.7, MY - .5, FZ - .09); inMirror.rotation.y = Math.PI; inMirror.renderOrder = 3; inMirror.visible = false;
+      motions.push(t => {
+        const k = ((t + 23) % 71) / 9;
+        const show = k < 1, fade = Math.min(1, k * 5, (1 - k) * 5);
+        inMirror.visible = show;
+        if (show) { inMirror.material.opacity = .5 * fade * (.8 + .2 * Math.sin(t * 2.3)); inMirror.position.x = .7 - .5 * k; }
+      });
+
+      // Bookcases either side of the breast, books in one draw call.
+      const caseW = 6, caseH = 12.4, caseD = 1.3, shelves = [0, 1.95, 3.9, 5.85, 7.8, 9.75];
+      const carcass = [];
+      for (const side of [-1, 1]) {
+        const cx = side * (CHIM.w / 2 + .25 + caseW / 2), cz = ROOM.front - caseD / 2;
+        carcass.push([cx - caseW / 2, floorY + caseH / 2, cz, .22, caseH, caseD], [cx + caseW / 2, floorY + caseH / 2, cz, .22, caseH, caseD]);
+        carcass.push([cx, floorY + .3, cz - .05, caseW + .1, .6, caseD + .1], [cx, floorY + caseH - .2, cz - .1, caseW + .5, .4, caseD + .3], [cx, floorY + caseH + .1, cz - .15, caseW + .7, .2, caseD + .4]);
+        for (const y of shelves.slice(1)) carcass.push([cx, floorY + .6 + y, cz, caseW, .12, caseD]);
+        const backboard = mesh(new THREE.PlaneGeometry(caseW, caseH), finish.darkWood); backboard.rotation.y = Math.PI; backboard.position.set(cx, floorY + caseH / 2, ROOM.front - .03);
+      }
+      const box = geo(new THREE.BoxGeometry(1, 1, 1));
+      const parts = add(new THREE.InstancedMesh(box, finish.mahogany, carcass.length));
+      carcass.forEach(([x, y, z, w, hh, dd], i) => { d.position.set(x, y, z); d.scale.set(w, hh, dd); d.updateMatrix(); parts.setMatrixAt(i, d.matrix); });
+      // Spines: dark leathers with gilt bands, drawn once and tinted per book.
+      const [bc, bx] = canvas(64, 256);
+      bx.fillStyle = '#d8d0c4'; bx.fillRect(0, 0, 64, 256);
+      bx.fillStyle = '#ffe3a0'; for (const y of [22, 30, 214, 222]) bx.fillRect(0, y, 64, 4);
+      bx.fillRect(18, 90, 28, 40);
+      for (let i = 0; i < 400; i++) { bx.fillStyle = random() < .5 ? '#00000018' : '#ffffff10'; bx.fillRect(random() * 64, random() * 256, 2, 3); }
+      const bookMat = std({map: tex(bc, null), roughness: .75});
+      const books = [], palette = ['#5a1a1a', '#1e3a2a', '#1c2745', '#4a3020', '#2a1c14', '#6b5236', '#3b1530', '#141414', '#56442a'];
+      for (const side of [-1, 1]) {
+        const cx = side * (CHIM.w / 2 + .25 + caseW / 2);
+        shelves.forEach(y => {
+          let x = cx - caseW / 2 + .2;
+          const end = cx + caseW / 2 - .2;
+          let gapAt = random() < .4 ? cx + (random() - .5) * 3 : 99;
+          while (x < end - .12) {
+            const w = .1 + random() * .13, hh = 1.05 + random() * .6, dd = .7 + random() * .3;
+            if (Math.abs(x - gapAt) < .7) {
+              // The gap holds a short stack of books lying flat.
+              if (gapAt < 98) for (let k = 0; k < 3; k++) books.push([gapAt + (random() - .5) * .15, floorY + .72 + y + k * .13, ROOM.front - .65, .95 - k * .08, .12, .7, 0, palette[Math.floor(random() * palette.length)], true]);
+              gapAt = 99; x += .2; continue;
+            }
+            if (x + w > end) break;
+            const lean = x + w > end - .4 && random() < .5 ? -.28 : 0;
+            books.push([x + w / 2, floorY + .66 + y + hh / 2, ROOM.front - .2 - dd / 2, w, hh, dd, lean, palette[Math.floor(random() * palette.length)]]);
+            x += w + .01;
+          }
+        });
+      }
+      const bookInst = add(new THREE.InstancedMesh(box, bookMat, books.length));
+      const color = new THREE.Color();
+      books.forEach(([x, y, z, w, hh, dd, lean, col, flat], i) => {
+        d.position.set(x, y, z); d.rotation.set(0, flat ? .1 * (random() - .5) : 0, lean); d.scale.set(w, hh, dd); d.updateMatrix(); bookInst.setMatrixAt(i, d.matrix);
+        bookInst.setColorAt(i, color.set(col));
+      });
+      d.rotation.set(0, 0, 0);
+      // A library ladder leaning on the right-hand case.
+      const ladder = new THREE.Group(); ladder.position.set(CHIM.w / 2 + 4.4, floorY, ROOM.front - CHIM.d - 1.32); ladder.rotation.x = .12; hearth.add(ladder);
+      for (const lx of [-.45, .45]) mesh(new THREE.BoxGeometry(.1, 11, .14), finish.darkWood, ladder).position.set(lx, 5.5, 0);
+      const rungs = add(new THREE.InstancedMesh(box, finish.brass, 10), ladder);
+      for (let i = 0; i < 10; i++) { d.position.set(0, .8 + i * 1.05, 0); d.scale.set(.9, .05, .05); d.updateMatrix(); rungs.setMatrixAt(i, d.matrix); }
+      d.scale.set(1, 1, 1);
+    }
+
+    // ---- Sconces down the side walls ------------------------------------
+    // Two brass candle sconces on each long wall, each throwing a pool of
+    // warm light on the paper, so the walls stop falling to black.
+    {
+      const spots = [];
+      for (const side of [-1, 1]) for (const z of [1.5, 11]) spots.push([side, z]);
+      const d = new THREE.Object3D();
+      const plate = add(new THREE.InstancedMesh(geo(new THREE.CylinderGeometry(.32, .32, .08, 16)), finish.brass, spots.length));
+      const arm = add(new THREE.InstancedMesh(geo(new THREE.CylinderGeometry(.04, .04, .7, 8)), finish.brass, spots.length));
+      const cup = add(new THREE.InstancedMesh(geo(new THREE.CylinderGeometry(.16, .07, .16, 12)), finish.brass, spots.length));
+      const [wc, wx] = canvas(128), gr = wx.createRadialGradient(64, 54, 0, 64, 64, 64);
+      for (const [t, col] of [[0, '#ffd8a070'], [.3, '#ff9a4030'], [1, '#ff700000']]) gr.addColorStop(t, col);
+      wx.fillStyle = gr; wx.fillRect(0, 0, 128, 128);
+      const wash = add(new THREE.InstancedMesh(geo(new THREE.PlaneGeometry(1, 1)), basic({map: tex(wc, null), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .8}), spots.length));
+      spots.forEach(([side, z], i) => {
+        const wx0 = side * ROOM.side;
+        d.rotation.set(0, 0, Math.PI / 2); d.position.set(wx0 - side * .04, 2.6, z); d.scale.set(1, 1, 1); d.updateMatrix(); plate.setMatrixAt(i, d.matrix);
+        d.position.set(wx0 - side * .38, 2.55, z); d.updateMatrix(); arm.setMatrixAt(i, d.matrix);
+        d.rotation.set(0, 0, 0); d.position.set(wx0 - side * .72, 2.62, z); d.updateMatrix(); cup.setMatrixAt(i, d.matrix);
+        d.rotation.set(0, -side * Math.PI / 2, 0); d.position.set(wx0 - side * .03, 3.2, z); d.scale.set(6, 6, 1); d.updateMatrix(); wash.setMatrixAt(i, d.matrix);
+        candle(wx0 - side * .72, 2.7, z, .75, .07);
+      });
+    }
 
     // ---- Lightning ----------------------------------------------------------
     // Strikes on an irregular but repeatable schedule from the room clock.
@@ -685,6 +1179,9 @@
       bolt.material.opacity = f > .25 ? f : 0;
       if (hit >= 0) {
         bolt.position.x = strikes[hit].x; bolt.scale.x = strikes[hit].pulses === 3 ? -1 : 1;
+        bolt.material.map = boltMaps[hit % boltMaps.length];
+        weather.flashX.value = strikes[hit].x;
+        stormLight.position.x = strikes[hit].x * .6;
         if (hit !== lastStrike) { lastStrike = hit; onStrike(strikes[hit]); }
       }
       // A face at the glass for a beat after every fourth strike.
@@ -717,7 +1214,7 @@
       const [c, x] = canvas(128), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
       for (const [t, col] of [[0, '#fff3d0b0'], [.15, '#ffc47060'], [.45, '#f7902026'], [1, '#ff750000']]) gr.addColorStop(t, col);
       x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
-      const m = basic({map: tex(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .5});
+      const m = basic({map: tex(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .5, side: THREE.DoubleSide});
       const inst = keep(new THREE.InstancedMesh(geo(new THREE.PlaneGeometry()), m, halos.length));
       const d = new THREE.Object3D(), world = new THREE.Vector3();
       group.updateMatrixWorld(true);
@@ -767,7 +1264,7 @@
           void main(){
             vec2 p=vUv*vec2(9.,5.);
             float m=.5+.25*n(p+vec2(roomTime*.13,roomTime*.05))+.25*n(p*1.9-vec2(roomTime*.09,0.));
-            float edge=smoothstep(0.,.25,vUv.x)*smoothstep(1.,.75,vUv.x)*smoothstep(0.,.3,vUv.y)*smoothstep(1.,.6,vUv.y);
+            float edge=smoothstep(0.,.25,vUv.x)*(1.-smoothstep(.75,1.,vUv.x))*smoothstep(0.,.3,vUv.y)*(1.-smoothstep(.6,1.,vUv.y));
             gl_FragColor=vec4(vec3(.55,.6,.72)*(1.+2.*stormFlash),m*edge*.1);
           }`
       }));
