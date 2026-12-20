@@ -199,6 +199,7 @@ html.cinematic.opps #app #table .oside{z-index:4}
 [data-studio-world=volcanic]{--world-art:url(img/worlds/volcanic-preview.webp)}
 [data-studio-world=christmas]{--world-art:url(img/worlds/christmas-preview.webp)}
 [data-studio-world=skyship]{--world-art:url(img/worlds/skyship-preview.webp)}
+[data-studio-world=manor]{--world-art:url(img/worlds/manor-preview.webp)}
 /* Camera adjustments live in Menu. */
 #bExplore3D,#sceneExploreControls{display:none}
 html.cinematic{--world-metal:#f3cc88;--world-ink:#221b14}

@@ -1,6 +1,19 @@
-**Status snapshot:** 2026-12-19T23:45Z
+**Status snapshot:** 2026-12-20T06:05Z
 
-## TILES-001 — cinematic world tiles, built by Claude 2026-12-19T23:45Z
+## HAUNT-001 — Haunted Manor, an eighth 3D world, built by Claude 2026-12-20T06:05Z (not published)
+
+Justin asked to build the haunted house world (05:19Z), then for HD, realistic ghosts (05:25Z) that float and move (05:32Z). Owner Claude, branch claude/project-thread-hs6mcb from main 4657cc5. Files: haunted-manor.js (new, QC21Manor.build), table-scene.js, index.html, chip-art.js, journey.js, table-scene.css, sw.js (cache qc21-shell-v25-manor), scripts/stamp_build.py, ios project (haunted-manor.js resource), img/worlds/manor-*.webp (portraits, eye atlas, garden, five ghosts, preview), snd/manor-storm-v1.mp3, snd/manor-thunder-v1.mp3, tests (room, table-forms, test_sound, test_table_studio, test_offline), status/log. Build 11326a1bb2e9. World index 7 (end of list, saved choices stay valid).
+
+A candlelit Victorian parlour in a thunderstorm: gothic leaded window with rain on the glass onto a misty graveyard (HD 3548x1774), lightning with a storm flash, breathing moth-eaten velvet curtains, guttering candles and candelabras, a crystal chandelier, three portraits whose eyes follow the camera, a grand piano, a grandfather clock stopped at 11:47 with a swinging pendulum, a hall beyond the door. Five photographic ghosts glide, hover, sway and ripple on their own paths: a lady in the garden and in the hall, a butler, a girl with a doll by the piano, a hooded wraith; a face at the window after some lightning strikes. Serpentine mahogany table on cabriole legs, oxblood velvet felt with skeleton-key art, Candlelit bone chips. Recorded storm loop and thunder timed to each strike. Not yet: game reactions (candles gutter on a dealer bust, piano plays on a win streak), planned as HAUNT-002.
+
+Tests (cloud Chromium): Node 91/91; test_offline + test_table_studio + test_sound 15/15; test_cinematic_table 20/21 under load, the failing dealer peek test (known intermittent) passed alone. Phone and laptop with a dealt hand and look-around renders checked by eye. Not run: WebKit, iPhone, real phone frame rate. Next: PR, CI, merge; publish on Justin's OK.
+
+## TILES-001 — cinematic world tiles, published by Claude 2026-12-20T00:15Z
+
+Justin said Yes to publishing (23:28Z). PR #97 merged as 0b4013ff8e5de5b85d28835b6a198b8fcc894119; all 45 CI jobs passed on deb7a7b, and on the docs-only head 4ca0ef1 after one re-run of three takeover/badge timing failures (same runtime). gh-pages 769d3f5 overlays index.html, sw.js, table-scene.css, the seven img/worlds/*-preview.webp and the status/log from main; those blobs match main, table-scene.js matches main, and every sw.js precache path exists. Pages run 50558003984 succeeded. Live build b44200f470ac. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin looks at Tables & Worlds on his iPhone.
+
+### TILES-001 build notes
+
 
 Justin asked for "way cooler" world preview icons (23:01Z). Owner Claude, branch claude/project-thread-wtx9g1 from main 9e724b0; files img/worlds/*-preview.webp (all seven), table-scene.css, sw.js (cache qc21-shell-v24-tiles), index.html stamp, status/log. Build b44200f470ac. The old tiles all showed the same table from the same seat with a sliver of world; the new ones are in-game renders (Chromium software GL, each world's own preset look) from a low cinematic camera aimed at each world's signature feature: bar and bartender, the planet, the giant tree, the manta and reef, the citadel, the fireplace and tree, the bunting and sunset. 1280x800 WebP (was 640x400), 667 KB for seven (was 354 KB). CSS: soft vignette, the shot eases 6% closer on hover or when chosen (no looping motion, none with reduced motion), gold inner edge on the chosen world. The home world card uses the same images. Tests (cloud Chromium): test_table_studio + test_offline 12/12, Node 91/91; phone, tablet and desktop screenshots checked by eye. Not run: WebKit, iPhone. Next: PR, CI, merge, publish.
 

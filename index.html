@@ -1147,6 +1147,7 @@ html[data-studio-buttons]:not([data-studio-buttons=classic]) footer .btn:disable
 [data-studio-chips=ember]{--studio-chip-accent:#e1a06a;--studio-chip-rim:#1b1214}
 [data-studio-chips=lodge]{--studio-chip-accent:#f6efdc;--studio-chip-rim:#3b2a22}
 [data-studio-chips=skyship]{--studio-chip-accent:#e8c98a;--studio-chip-rim:#2a2f45}
+[data-studio-chips=manor]{--studio-chip-accent:#e6dcc6;--studio-chip-rim:#2a1418}
 
 /* Distinct metal edge finishes, with the selected trim color retained for lettering. */
 [data-studio-metal=brass]{--studio-metal-line:#e9bd73;--studio-metal-sheen:#f5e1a1}
@@ -1419,13 +1420,14 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 .swb.club-locked{position:relative;opacity:.55;filter:saturate(.6)}
 .club-lock{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#1d120b;border:1px solid #e9c77a;color:#f0d488;font:700 10px/16px Inter,system-ui;font-style:normal}
 </style>
-<!-- Scene assets: 9a09d683fc3e2daa -->
-<link rel="stylesheet" href="table-scene.css?v=9493eb34e31e6f43">
+<!-- Scene assets: 99de778a71527e8f -->
+<link rel="stylesheet" href="table-scene.css?v=9f80b6b58571b9eb">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=923c90e6ffedf601" defer></script>
 <script src="skyship-deck.js?v=52c7f03b9394b3f1" defer></script>
-<script src="table-scene.js?v=9543850ca4f8560f" defer></script>
+<script src="haunted-manor.js?v=a9d9c39e1e44f06a" defer></script>
+<script src="table-scene.js?v=fdd71b663e443b47" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1588,7 +1590,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
    </button>
    <button type="button" class="maker-choice" data-maker-view="cinematic" aria-pressed="false">
     <span class="maker-art maker-art-3d" aria-hidden="true"><span class="maker-current">Current view</span></span>
-    <span class="maker-choice-copy"><b>3D World <span aria-hidden="true">→</span></b><small>Seven places to play and explore. Build your world, then customize the entire table.</small></span>
+    <span class="maker-choice-copy"><b>3D World <span aria-hidden="true">→</span></b><small>Eight places to play and explore. Build your world, then customize the entire table.</small></span>
    </button>
   </div>
   <p class="maker-choose-note">Your 2D and 3D designs are saved separately.</p>
@@ -1606,7 +1608,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
    <p id="sceneViewNote">Changes are saved as you make them.</p>
   </div>
   <div class="studio-controls" id="studioControls" role="region" aria-label="Design settings">
-   <section class="studio-section" id="studioWorlds"><h3>Choose your world</h3><p>Seven surroundings, each with its own full 360° view.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
+   <section class="studio-section" id="studioWorlds"><h3>Choose your world</h3><p>Eight surroundings, each with its own full 360° view.</p><div class="studio-world-grid" id="studioWorldsGrid"></div></section>
    <section class="studio-section" id="studioThemes"><h3>Table styles</h3><p>Start with a preset, then adjust the materials, cards and lighting.</p><div class="studio-theme-grid" id="studioThemesGrid"></div><div id="journeyMakerRewards"></div></section>
    <section class="studio-section" id="studioSurface"><h3>Felt &amp; armrest</h3><p>Combine the texture, color, rail and stitching of your table. Very light felt colors are shaded slightly so gameplay remains readable.</p>
     <div class="optc"><span>Felt color</span><div class="sw" id="swFelt"></div></div>
@@ -1618,7 +1620,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
     <p class="note" id="xRailNote" hidden>Christmas table decorations are on. Adjust them under Lighting here in Tables &amp; Worlds.</p>
    </section>
    <section class="studio-section" id="studioChips"><h3>Chips &amp; materials</h3><p>Detailed clay, ceramic and metal collections with matching inlays and edges. Denominations never change.</p>
-    <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option><option value="deco">Art deco</option><option value="pearl">Mother of pearl</option><option value="grove">Everdawn leaf</option><option value="tide">Sea glass</option><option value="ember">Molten basalt</option><option value="lodge">Holly &amp; snow</option><option value="skyship">Brass compass</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
+    <div class="studio-fields"><label class="studio-field">Chip collection<select data-studio="chipStyle"><option value="photo">Original casino</option><option value="ceramic">Inlaid ceramic</option><option value="gilded">Gilded clay</option><option value="neon">Neon circuit</option><option value="obsidian">Obsidian alloy</option><option value="deco">Art deco</option><option value="pearl">Mother of pearl</option><option value="grove">Everdawn leaf</option><option value="tide">Sea glass</option><option value="ember">Molten basalt</option><option value="lodge">Holly &amp; snow</option><option value="skyship">Brass compass</option><option value="manor">Candlelit bone</option></select></label><label class="studio-field">Chip edge pattern<select data-studio="chipEdge"><option value="classic">Classic inserts</option><option value="wide">Wide inlays</option><option value="fine">Fine accents</option><option value="solid">Solid rim</option></select></label><label class="studio-field">Equipment finish<select data-studio="equipment"><option value="classic">Original</option><option value="brass">Warm brass</option><option value="chrome">Silver chrome</option><option value="smoke">Smoked steel</option></select></label></div>
     <div class="studio-chip-colors" id="studioChipColors"></div><p class="note" style="margin-top:9px">Changing a chip color or edge pattern switches Original casino to custom ceramic. Chip values and game rules never change.</p>
    </section>
    <section class="studio-section" id="studioCards"><h3>Playing cards</h3><p>Choose a face design and an independent back.</p>
@@ -1720,9 +1722,9 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
  <div class="row"><button class="btn pri" data-close>Done</button></div>
 </div></div>
 </div>
-<script src="chip-art.js?v=df18ee7202276d01"></script>
+<script src="chip-art.js?v=c4a23aaf05a1e751"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
-<script src="journey.js?v=a30d7333d6ab1e9c"></script>
+<script src="journey.js?v=35293610f47cee7c"></script>
 <script src="club.js?v=36f779b21889cc27"></script>
 <script src="daily.js?v=16c513da20279051"></script>
 <script src="journey-ui.js?v=72129748ac677fdc"></script>
@@ -1785,7 +1787,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · b44200f470ac';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · 11326a1bb2e9';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2319,7 +2321,7 @@ const jokeCues={"jessica":{"jb1":[150,4337],"jb2":[4837,3878],"jb3":[9066,2918],
 const extraTracks=new Map();
 function extraTrack(name){
  if(!extraTracks.has(name)){
-  const file=name==='floor'||name==='skyship-wind'||name.endsWith('-jokes')?name:name+'-reactions';
+  const file=name==='floor'||name==='skyship-wind'||name==='manor-storm'||name==='manor-thunder'||name.endsWith('-jokes')?name:name+'-reactions';
   const task=fetch('snd/'+file+'-v1.mp3').then(r=>{
    if(!r.ok)throw Error('Audio unavailable');
    return r.arrayBuffer();
@@ -2335,7 +2337,7 @@ function extraTrack(name){
 let soundscape=null,roomNoise=null;
 function stopSoundscape(){
  const room=soundscape;if(!room)return;
- soundscape=null;clearTimeout(room.timer);
+ soundscape=null;clearTimeout(room.timer);room.cleanup?.();
  room.out.disconnect();
  for(const node of room.sources){try{node.stop()}catch{}}
 }
@@ -2365,7 +2367,7 @@ function syncSoundscape(){
   }
   const [hz,level,period]=({
    casino:[540,.055,8],orbital:[145,.13,13],grove:[1600,.045,7],
-   abyss:[310,.16,5],volcanic:[115,.24,9],christmas:[830,.05,4],skyship:[420,.12,11]
+   abyss:[310,.16,5],volcanic:[115,.24,9],christmas:[830,.05,4],skyship:[420,.12,11],manor:[260,.1,9]
   })[world]||[540,.055,8];
   const wind=ac.createBufferSource(),filter=ac.createBiquadFilter(),swell=ac.createOscillator(),depth=ac.createGain(),bed=ac.createGain();
   wind.buffer=roomNoise;wind.loop=true;
@@ -2384,6 +2386,28 @@ function syncSoundscape(){
    bed.gain.setValueAtTime(level,at);bed.gain.linearRampToValueAtTime(level*.35,at+2);
    loop.connect(gain).connect(out);sources.add(loop);loop.onended=()=>sources.delete(loop);loop.start(at,3);
   });
+  // Haunted Manor: a recorded seamless storm (rain, wind, creaks, a clock)
+  // carries the bed, and each lightning strike in the 3D room is followed
+  // by its thunder, later and softer the farther off it struck.
+  if(world==='manor'){
+   extraTrack('manor-storm').then(buffer=>{
+    if(room!==soundscape||!buffer)return;
+    const loop=ac.createBufferSource(),gain=ac.createGain(),at=ac.currentTime;
+    loop.buffer=buffer;loop.loop=true;loop.loopStart=3;loop.loopEnd=27;gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.32,at+2);
+    bed.gain.setValueAtTime(level,at);bed.gain.linearRampToValueAtTime(level*.3,at+2);
+    loop.connect(gain).connect(out);sources.add(loop);loop.onended=()=>sources.delete(loop);loop.start(at,3);
+   });
+   extraTrack('manor-thunder').then(buffer=>{if(room===soundscape)room.thunder=buffer});
+   const strike=e=>{
+    if(room!==soundscape||!room.thunder||document.hidden)return;
+    const big=!!e.detail?.big,v=ac.createBufferSource(),gain=ac.createGain(),wall=ac.createBiquadFilter();
+    v.buffer=room.thunder;v.playbackRate.value=big?.97:.88+Math.random()*.08;
+    wall.type='lowpass';wall.frequency.value=big?5200:2400;gain.gain.value=big?.5:.3;
+    v.connect(wall).connect(gain).connect(out);play(v,ac.currentTime+(big?.35:1.2+Math.random()*1.4));
+   };
+   document.addEventListener('qc21-thunder',strike);
+   room.cleanup=()=>document.removeEventListener('qc21-thunder',strike);
+  }
   // Short envelopes keep distant activity separate from player feedback.
   // One spatial bus per room. The noise floor stays centered while a
   // passing sound travels independently of the player's own card effects.
@@ -2407,7 +2431,7 @@ function syncSoundscape(){
   // Room size changes both distance and how much high end carries across.
   const [levelScale,cutoff]=({
    classic:[.86,2350],casino:[1,2800],orbital:[.57,1300],grove:[.66,2200],
-   abyss:[.5,990],volcanic:[.72,1620],christmas:[.88,2000],skyship:[.5,1400]
+   abyss:[.5,990],volcanic:[.72,1620],christmas:[.88,2000],skyship:[.5,1400],manor:[.42,1100]
   })[world]||[.8,2000];
   let visit=0,events=0;
   function neighbor(side){
@@ -2457,6 +2481,8 @@ function syncSoundscape(){
       for(const f of [284,623,951])note(0,2.7, f,f*.99,2.8/f);break;
      case 'christmas': // A passing sleigh.
       for(let i=0;i<6;i++)note(i*.21,.46,1780+(i%2)*490,1680,.006);break;
+     case 'manor': // The grandfather clock strikes, far off down the hall.
+      for(let i=0;i<3;i++)for(const f of [196,392,589])note(i*1.4,2.2,f,f*.997,1.4/f);break;
      case 'skyship': // The ship's bell, two strokes, ringing out over the clouds.
       for(const d of [0,.62])for(const f of [523,1307,2093])note(d,2.6,f,f*.995,2.2/f);break;
      default:
@@ -2473,6 +2499,8 @@ function syncSoundscape(){
      for(let i=0;i<4;i++)note(.5+Math.random()*1.5,.12,1900,380,.09,true);break;
     case 'orbital': // A shuttle passes the observation window.
      note(0,3.2,330,85,.19,true);note(.1,3.3,185,92,.022);break;
+    case 'manor': // A door creaks slowly open somewhere upstairs.
+     note(0,2.4,320,180,.045,true);note(.2,2,410,260,.012);break;
     case 'skyship': // Rigging creaks as the ship rolls, then a gust through the lines.
      for(let i=0;i<3;i++)note(i*.38+r*.2,.32,190+i*35,140,.05,true);
      note(1.2,2.6,700,1500,.09,true);break;
@@ -2489,6 +2517,8 @@ function syncSoundscape(){
     case 'abyss': for(let i=0;i<4;i++)note(i*.14,.15,320+i*65,610+r*240,.017);break;
     case 'volcanic': note(0,1.8,110,90,.33,true);note(.24,.7,420,300,.06,true);break;
     case 'orbital': note(0,3.2,105,103,.026);note(.3,2.7,157,158,.012);break;
+    case 'manor': // Wind moans around the chimney.
+     note(0,3.6,240,420+r*160,.05,true);break;
     case 'skyship': // Gulls far off, and the propellers' steady drone.
      for(let i=0;i<2+(r>.5);i++)note(i*.31,.28,1650+r*300,1150,.009);
      note(0,3.4,82,82,.02);note(0,3.4,164,163,.008);break;
@@ -5379,7 +5409,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DE.classL
 const STUDIO_DEN=[1,5,25,100,500,1000];
 const STUDIO_COLORS={1:'#ece8de',5:'#c62828',25:'#1f7a3a',100:'#24252a',500:'#5b2a86',1000:'#dfa225'};
 const STUDIO_DEFAULT={world:'casino',texture:'baize',railMaterial:'wood',lighting:'off',room:'classic',lightColor:'#e8c580',intensity:35,motion:false,reaction:false,stitch:false,stitchColor:'#bd9864',chipStyle:'photo',chipEdge:'classic',cardEdge:'classic',equipment:'classic',metal:'classic',font:'classic',mark:'bridge',buttons:'classic',chipColors:{...STUDIO_COLORS},theme:'classic'};
-const STUDIO_ENUM={world:['casino','orbital','grove','abyss','volcanic','christmas','skyship'],texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian','deco','pearl','grove','tide','ember','lodge','skyship'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
+const STUDIO_ENUM={world:['casino','orbital','grove','abyss','volcanic','christmas','skyship','manor'],texture:['baize','velvet','linen','diamond','topography','hex','marble'],railMaterial:['wood','leather','suede','carbon','metal','stone'],lighting:['off','edge','spot','orbit'],room:['classic','midnight','amber','aurora','ocean','embers','gallery'],chipStyle:['photo','ceramic','gilded','neon','obsidian','deco','pearl','grove','tide','ember','lodge','skyship','manor'],chipEdge:['classic','wide','fine','solid'],cardEdge:['classic','ivory','gold','ink'],equipment:['classic','brass','chrome','smoke'],metal:['classic','brass','chrome','copper','black','neon'],font:['classic','royal','modern','italic'],mark:['bridge','spade','diamond','crown','star','none'],buttons:['classic','metal','wood','glass']};
 const STUDIO_WORLDS=[
  ['casino','Grand Casino','Walnut, leather & champagne light','♠',{felt:'#103e31',rail:'#262522',trim:'#e2c48a',texture:'baize',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#f0c681',intensity:45,stitch:true,stitchColor:'#c3a16e',chipStyle:'gilded',equipment:'brass',metal:'brass',buttons:'wood'}],
  ['orbital','Astral Station','A seat above an alien horizon','✦',{felt:'#122c3b',rail:'#17202b',trim:'#9eddeb',texture:'baize',railMaterial:'metal',lighting:'edge',room:'midnight',lightColor:'#75d8ff',intensity:60,stitch:false,chipStyle:'obsidian',equipment:'chrome',metal:'chrome',buttons:'glass'}],
@@ -5387,7 +5417,8 @@ const STUDIO_WORLDS=[
  ['abyss','Ocean Observatory','Glass, coral & deep blue light','◈',{felt:'#103746',rail:'#18323d',trim:'#bae8e7',texture:'baize',railMaterial:'metal',lighting:'orbit',room:'ocean',lightColor:'#68cfe4',intensity:55,stitch:false,chipStyle:'tide',equipment:'chrome',metal:'chrome',buttons:'glass'}],
  ['volcanic','Ember Citadel','Obsidian, copper & molten horizons','♦',{felt:'#39252a',rail:'#231b1d',trim:'#e2b085',texture:'velvet',railMaterial:'stone',lighting:'edge',room:'embers',lightColor:'#ff9c60',intensity:55,stitch:false,chipStyle:'ember',equipment:'brass',metal:'copper',buttons:'metal'}],
  ['christmas','Christmas Lodge','Evergreen, snow & festive lights','✧',{felt:'#173f31',rail:'#573827',trim:'#ecd299',texture:'velvet',railMaterial:'wood',lighting:'spot',room:'amber',lightColor:'#f2c57b',intensity:45,stitch:true,stitchColor:'#cfa867',chipStyle:'lodge',equipment:'brass',metal:'brass',buttons:'wood'}],
- ['skyship','Skyship Deck','Brass, canvas & a sea of clouds','✈',{felt:'#1d3550',rail:'#5b3520',trim:'#e6c27f',texture:'linen',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#ffc786',intensity:50,stitch:true,stitchColor:'#d2a868',chipStyle:'skyship',equipment:'brass',metal:'brass',buttons:'wood'}]
+ ['skyship','Skyship Deck','Brass, canvas & a sea of clouds','✈',{felt:'#1d3550',rail:'#5b3520',trim:'#e6c27f',texture:'linen',railMaterial:'leather',lighting:'spot',room:'amber',lightColor:'#ffc786',intensity:50,stitch:true,stitchColor:'#d2a868',chipStyle:'skyship',equipment:'brass',metal:'brass',buttons:'wood'}],
+ ['manor','Haunted Manor','Candlelight, a storm & restless ghosts','☾',{felt:'#5a1826',rail:'#3a1a10',trim:'#c9a46a',texture:'velvet',railMaterial:'wood',lighting:'spot',room:'amber',lightColor:'#ffb26b',intensity:40,stitch:true,stitchColor:'#a8844a',chipStyle:'manor',equipment:'brass',metal:'brass',buttons:'wood'}]
 ];
 const STUDIO_ART={noir:'0% 0%',winter:'100% 0%',aurora:'0% 50%',private:'100% 50%',emerald:'0% 100%',ember:'100% 100%'};
 const STUDIO_MARK={bridge:'',spade:'♠',diamond:'♦',crown:'♛',star:'✦',none:''};
@@ -5405,7 +5436,7 @@ const STUDIO_THEMES=[
  ['eclipse','Total Eclipse','Carbon & electric blue','♠',{felt:'#182432',rail:'#1b2026',trim:'#83b9ef',texture:'hex',railMaterial:'carbon',lighting:'edge',room:'midnight',lightColor:'#448bff',intensity:65,chipStyle:'obsidian',equipment:'smoke',metal:'black',font:'modern',mark:'spade',buttons:'glass',deck:'modern',back:'black'}],
  ['christmas','Christmas Table','Evergreen & warm holiday lights','✧',{world:'christmas',felt:'#173f31',rail:'#573827',trim:'#ecd299',texture:'velvet',railMaterial:'wood',lighting:'spot',room:'amber',lightColor:'#f2c57b',intensity:45,stitch:true,stitchColor:'#cfa867',chipStyle:'gilded',equipment:'brass',metal:'brass',buttons:'wood'}]
 ];
-const WORLD_CHIPS={grove:'grove',abyss:'tide',volcanic:'ember',christmas:'lodge',skyship:'skyship'},WORLD_CHIPS_OLD={grove:'gilded',abyss:'ceramic',volcanic:'gilded',christmas:'gilded'};
+const WORLD_CHIPS={grove:'grove',abyss:'tide',volcanic:'ember',christmas:'lodge',skyship:'skyship',manor:'manor'},WORLD_CHIPS_OLD={grove:'gilded',abyss:'ceramic',volcanic:'gilded',christmas:'gilded'};
 function studioNormalize(value){
  const input=value&&typeof value==='object'?value:{},L={...DEF.set.look,...STUDIO_DEFAULT},color=(v,d)=>typeof v==='string'?hexOK(v,d).toLowerCase():d;
  for(const k of ['felt','rail','trim','lightColor','stitchColor'])L[k]=color(input[k],L[k]);

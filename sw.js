@@ -3,17 +3,18 @@
    the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
    Pictures, sounds and fonts come from the cache at once and are
    refreshed in the background. Requests to the table service and other sites are left alone. */
-const CACHE = 'qc21-shell-v24-tiles';
-const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js'];
+const CACHE = 'qc21-shell-v25-manor';
+const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'haunted-manor.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js'];
 const SHELL = [
-  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', 'snd/skyship-wind-v1.mp3',
+  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', 'snd/skyship-wind-v1.mp3', 'snd/manor-storm-v1.mp3', 'snd/manor-thunder-v1.mp3',
   'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
   'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png', 'img/worlds/skyship.png',
   'img/worlds/casino-exterior-v3.webp', 'img/worlds/casino-back-bar-v1.webp',
   'img/worlds/grove-front.webp', 'img/worlds/abyss-front.webp', 'img/worlds/volcanic-front.webp', 'img/worlds/skyship-front.webp',
   'img/worlds/grove-hd.webp', 'img/worlds/abyss-hd.webp', 'img/worlds/volcanic-hd.webp', 'img/worlds/skyship-hd.webp',
   'img/worlds/casino-preview.webp', 'img/worlds/orbital-preview.webp', 'img/worlds/grove-preview.webp',
-  'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp', 'img/worlds/skyship-preview.webp',
+  'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp', 'img/worlds/skyship-preview.webp', 'img/worlds/manor-preview.webp',
+  'img/worlds/manor-garden.webp', 'img/worlds/manor-eyes.webp', 'img/worlds/manor-portrait-lady.webp', 'img/worlds/manor-portrait-gentleman.webp', 'img/worlds/manor-portrait-child.webp', 'img/worlds/manor-ghost-lady.webp', 'img/worlds/manor-ghost-child.webp', 'img/worlds/manor-ghost-butler.webp', 'img/worlds/manor-ghost-wraith.webp', 'img/worlds/manor-ghost-face.webp',
   'img/materials/wooden_floor_01_diff_1k.jpg', 'img/materials/wooden_floor_01_nor_gl_1k.jpg', 'img/materials/wooden_floor_01_rough_1k.jpg',
   'img/materials/stone_wall_diff_1k.jpg', 'img/materials/stone_wall_nor_gl_1k.jpg', 'img/materials/stone_wall_rough_1k.jpg',
   'img/materials/dark_wood_diff_1k.jpg', 'img/materials/dark_wood_nor_gl_1k.jpg', 'img/materials/dark_wood_rough_1k.jpg',
