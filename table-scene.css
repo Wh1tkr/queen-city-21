@@ -184,6 +184,14 @@ html.cinematic.opps #app #table .oside{z-index:4}
 .world-art{isolation:isolate;position:relative;display:block;overflow:hidden;border-bottom:1px solid #ffffff16}
 .world-art i{display:none}
 [data-studio-world] .world-art{height:auto;aspect-ratio:2;background:var(--world-art) center / cover no-repeat}
+/* Cinematic world tiles: the shot sits on its own layer so hovering or
+   choosing a world eases it slightly closer; a soft vignette and a gold
+   edge on the chosen world. No looping motion. */
+[data-studio-world] .world-art::before{content:"";position:absolute;inset:0;background:var(--world-art) center / cover no-repeat;transform:scale(1.001);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-studio-world] .world-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0000 58%,#0008),radial-gradient(130% 95% at 50% 42%,#0000 62%,#0005);transition:box-shadow .2s}
+.studio-world:hover .world-art::before,.studio-world[aria-pressed=true] .world-art::before{transform:scale(1.06)}
+.studio-world[aria-pressed=true] .world-art::after{box-shadow:inset 0 0 0 1px #f1d29599,inset 0 -18px 30px -18px #f1d29555}
+@media (prefers-reduced-motion:reduce){[data-studio-world] .world-art::before{transition:none}}
 [data-studio-world=casino]{--world-art:url(img/worlds/casino-preview.webp)}
 [data-studio-world=orbital]{--world-art:url(img/worlds/orbital-preview.webp)}
 [data-studio-world=grove]{--world-art:url(img/worlds/grove-preview.webp)}
