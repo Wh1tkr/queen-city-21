@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-20T06:05Z
+**Status snapshot:** 2026-12-20T06:35Z
 
-## HAUNT-001 — Haunted Manor, an eighth 3D world, built by Claude 2026-12-20T06:05Z (not published)
+## HAUNT-001 — Haunted Manor world, published by Claude 2026-12-20T06:35Z
+
+Justin said "Go" (06:29Z). PR #99 merged as e1423d6e5aff6b166ba0f2645c5759719c557c25 with all 45 CI jobs passing on 6ed2e36. gh-pages 76afac2 overlays index.html, sw.js, table-scene.js, table-scene.css, chip-art.js, journey.js, haunted-manor.js, the 11 img/worlds/manor-*.webp, snd/manor-storm-v1.mp3, snd/manor-thunder-v1.mp3 and the status/log from main; every overlaid blob matches main and every sw.js precache path exists. Pages run 50591379841 succeeded. Live build 11326a1bb2e9. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks Haunted Manor on his iPhone; HAUNT-002 game reactions (candles gutter on a dealer bust, piano on a win streak).
+
+### HAUNT-001 build notes
 
 Justin asked to build the haunted house world (05:19Z), then for HD, realistic ghosts (05:25Z) that float and move (05:32Z). Owner Claude, branch claude/project-thread-hs6mcb from main 4657cc5. Files: haunted-manor.js (new, QC21Manor.build), table-scene.js, index.html, chip-art.js, journey.js, table-scene.css, sw.js (cache qc21-shell-v25-manor), scripts/stamp_build.py, ios project (haunted-manor.js resource), img/worlds/manor-*.webp (portraits, eye atlas, garden, five ghosts, preview), snd/manor-storm-v1.mp3, snd/manor-thunder-v1.mp3, tests (room, table-forms, test_sound, test_table_studio, test_offline), status/log. Build 11326a1bb2e9. World index 7 (end of list, saved choices stay valid).
 
