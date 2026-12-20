@@ -58,3 +58,62 @@ test('manor has a furnished wall behind the player', () => {
   hearth.traverse(o => { if (o.isMesh) meshes++; });
   assert.ok(meshes > 30, 'hearth meshes ' + meshes);
 });
+
+test('manor rain on the glass only ever runs downward', () => {
+  // Pull the drop's slide curve out of the glass shader and step through one
+  // cycle: it must never decrease (a drop never creeps back up the pane).
+  const src = readFileSync(new URL('../haunted-manor.js', import.meta.url), 'utf8');
+  const lines = src.match(/float sk=([^;]+);\s*float slide=([^;]+);/);
+  assert.ok(lines, 'slide curve found');
+  const glsl = {floor: Math.floor, fract: x => x - Math.floor(x), sin: Math.sin,
+    smoothstep: (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }};
+  const num = e => e.replace(/(\d)\.(?!\d)/g, '$1.0');
+  const slide = new Function(...Object.keys(glsl), 's', `const sk=${num(lines[1])};return ${num(lines[2])};`).bind(null, ...Object.values(glsl));
+  let prev = slide(0);
+  for (let i = 1; i <= 2000; i++) { const v = slide(i / 2000); assert.ok(v >= prev - 1e-9, `moves up at s=${i / 2000}`); prev = v; }
+  assert.ok(Math.abs(slide(.99999) - 1) < .01 && slide(0) === 0, 'covers the pane top to bottom');
+});
+
+test('manor far rain leans the same way as the near streaks', () => {
+  const src = readFileSync(new URL('../haunted-manor.js', import.meta.url), 'utf8');
+  // Near streaks fall along +x for positive wind, so the far sheets' column
+  // coordinate must decrease toward the bottom of the sheet.
+  assert.match(src, /vec3 dir=normalize\(vec3\(rainWind\*/);
+  assert.match(src, /-\(1\.-vUv\.y\)\*rainWind\*/);
+});
+
+test('manor has more ghosts, some down the side walls and behind the player', () => {
+  const {scene, manor} = build();
+  const ghosts = [];
+  scene.traverse(o => { if (o.isMesh && /manor-ghost/.test(o.material?.map?.name || '')) ghosts.push(o); });
+  // Five in the hall and garden, six more in the room, the face at the
+  // window and three that only the mirror shows.
+  assert.ok(ghosts.length >= 15, 'ghost meshes ' + ghosts.length);
+  // Walk the room clock through ten minutes and see where figures appear.
+  const seen = {left: false, right: false, behind: false};
+  for (let t = 0; t < 600; t += .5) {
+    for (const step of manor.motions) step(t);
+    for (const g of ghosts) {
+      if (!g.visible || manor.mirror.only.includes(g)) continue;
+      const p = g.getWorldPosition(new THREE.Vector3());
+      if (p.x < -13) seen.left = true;
+      if (p.x > 13) seen.right = true;
+      if (p.z > 10) seen.behind = true;
+    }
+  }
+  assert.deepEqual(seen, {left: true, right: true, behind: true});
+  assert.equal(manor.mirror.only.length, 3, 'mirror-only figures');
+  // Mirror-only figures stay hidden in the room itself.
+  assert.ok(manor.mirror.only.every(g => !g.visible));
+});
+
+test('manor mirror reflects the live room and sconce light moves', () => {
+  const {manor} = build();
+  assert.equal(typeof manor.mirror.glass.onBeforeRender, 'function');
+  assert.ok(manor.mirror.material.uniforms.tReflect.value, 'reflection texture');
+  // The painted-in reflection used ctx.filter, which iPhone Safari ignores.
+  assert.doesNotMatch(readFileSync(new URL('../haunted-manor.js', import.meta.url), 'utf8'), /\.filter\s*=/);
+  const src = readFileSync(new URL('../haunted-manor.js', import.meta.url), 'utf8');
+  assert.match(src, /float sway=.*roomTime|float t=roomTime/, 'wash animated by room time');
+  assert.match(src, /fireLight\.position\.set\(/, 'fire light moves');
+});
