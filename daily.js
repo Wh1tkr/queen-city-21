@@ -133,5 +133,64 @@
     }
     return {ok:true, error:null, chips, rounds:results, pos, ended};
   }
-  return {START,HANDS,MIN,MAX,RULES,seed,shoe,replay,validDay,validRounds,validCode,CODE_ALPHABET:alphabet};
+  /* ---------- Weekly challenge ----------
+     A week runs Monday to Sunday by the date of each Daily Challenge, so every player's week
+     (and the rankings service's) agrees from the day string alone. */
+  const DAY_MS = 86400000, WEEK_BEST = 5, EPOCH = Date.parse('2026-01-05'); // a Monday
+  const plusDays = (day, n) => new Date(Date.parse(day) + n*DAY_MS).toISOString().slice(0,10);
+  function weekOf(day) {
+    if (!validDay(day)) return null;
+    return plusDays(day, -((new Date(Date.parse(day)).getUTCDay()+6) % 7));
+  }
+  const validWeek = week => validDay(week) && new Date(Date.parse(week)).getUTCDay() === 1;
+  const weekDays = week => Array.from({length:7}, (_, i) => plusDays(week, i));
+  // One goal a week, in a fixed rotation. kind 'round' goals count finished rounds at any table,
+  // including Daily Challenge rounds; kind 'daily' goals count finished Daily Challenges dated in the week.
+  const GOALS = Object.freeze([
+    {id:'bj', kind:'round', target:3, title:'Get 3 blackjacks', detail:'Any table counts, Daily Challenge too.'},
+    {id:'rounds', kind:'round', target:50, title:'Play 50 rounds', detail:'Solo, with friends or in the Daily Challenge.'},
+    {id:'daily', kind:'daily', target:4, title:'Finish 4 Daily Challenges', detail:'Any four days from Monday to Sunday.'},
+    {id:'doubles', kind:'round', target:3, title:'Win 3 doubled hands', detail:'Double down and win the hand.'},
+    {id:'perfect', kind:'round', target:20, title:'Play 20 rounds by the book', detail:'Every decision in the round matches basic strategy.'},
+    {id:'dailyUp', kind:'daily', target:2, title:'Beat $1,000 in 2 Daily Challenges', detail:'Finish with more than the $1,000 you start with.'},
+    {id:'run', kind:'round', target:4, title:'Win 4 rounds in a row', detail:'A push keeps your run going. A loss starts it over.'},
+    {id:'splits', kind:'round', target:2, title:'Win 2 split hands', detail:'Split a pair and win either hand.'}
+  ].map(Object.freeze));
+  function goalFor(week) {
+    if (!validWeek(week)) return null;
+    const n = Math.round((Date.parse(week) - EPOCH) / (7*DAY_MS));
+    return GOALS[((n % GOALS.length) + GOALS.length) % GOALS.length];
+  }
+  const won = h => h && (h.result === 'win' || h.result === 'bj' || h.result === 'even');
+  // How much one finished round (a hand-history entry) adds to a 'round' goal. 'run' is handled by the caller
+  // through runStep, because it depends on the rounds before it.
+  function roundCredit(goal, entry) {
+    if (!goal || goal.kind !== 'round' || !entry || !Array.isArray(entry.hands)) return 0;
+    const hands = entry.hands;
+    switch (goal.id) {
+      case 'rounds': return 1;
+      case 'bj': return hands.filter(h => h && (h.result === 'bj' || h.result === 'even')).length;
+      case 'doubles': return hands.filter(h => h && h.doubled && won(h)).length;
+      case 'splits': return hands.length > 1 ? hands.filter(won).length : 0;
+      case 'perfect': return Array.isArray(entry.decisions) && entry.decisions.length > 0 &&
+        entry.decisions.every(d => d && typeof d.action === 'string' && d.action === d.best) ? 1 : 0;
+      default: return 0;
+    }
+  }
+  // Winning run: a round ahead adds one, a round that breaks even keeps the run, a round behind ends it.
+  const runStep = (run, net) => net > 0 ? run + 1 : net < 0 ? 0 : run;
+  // days: {day: {chips, ...}} finished Daily Challenges. Counts those dated in the week.
+  function dailyCredit(goal, week, days) {
+    if (!goal || goal.kind !== 'daily' || !validWeek(week) || !days || typeof days !== 'object') return 0;
+    const inWeek = weekDays(week).map(d => days[d]).filter(r => r && Number.isFinite(r.chips));
+    return goal.id === 'dailyUp' ? inWeek.filter(r => r.chips > START).length : inWeek.length;
+  }
+  // The weekly ranking adds a player's best five Daily Challenge results of the week, as chips won or lost.
+  function weekScore(nets) {
+    const list = (Array.isArray(nets) ? nets : []).filter(Number.isFinite).sort((a, b) => b - a);
+    return {total: list.slice(0, WEEK_BEST).reduce((a, b) => a + b, 0), days: list.length, counted: Math.min(WEEK_BEST, list.length)};
+  }
+
+  return {START,HANDS,MIN,MAX,RULES,seed,shoe,replay,validDay,validRounds,validCode,CODE_ALPHABET:alphabet,
+    WEEK_BEST,GOALS,weekOf,validWeek,weekDays,goalFor,roundCredit,runStep,dailyCredit,weekScore};
 });

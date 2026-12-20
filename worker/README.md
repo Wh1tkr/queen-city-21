@@ -5,6 +5,7 @@ A small Cloudflare Worker that the game uses for three things:
 - **Shared tables.** The host's phone gets a six-character table code. A guest who enters the code is introduced to the host, and the two phones then pass messages through the service. The phones encrypt every message end to end (ECDH key exchange, then AES-GCM), so the service only relays sealed packets. This works on any network, including cell data, because it is plain HTTPS.
 - **Hand sharing.** Players with **Share anonymous hand data** on in Settings (on by default; a player can turn it off) send completed hands here. Only a fixed list of round fields is kept. They are kept in the Worker's own SQLite database.
 - **Daily Challenge.** The game submits a separate random player ID, a display name or “Player”, and the wagers and decisions from a finished challenge. The service replays the rounds with the shared `daily.js` and keeps the first valid score per player and day. Rankings are public to players. Friend lists stay on the device.
+- **Weekly ranking.** Each verified Daily Challenge score is copied to a per-week board (Monday to Sunday by the challenge's date). A player's weekly total is their best five daily results, as chips won or lost. Days scored before the weekly board existed are copied from the daily boards when the week is first read.
 
 It replaces the ChatGPT-hosted server the game used briefly in December 2026. It runs on Cloudflare's free Workers plan.
 
@@ -71,4 +72,5 @@ QC21_SERVICE=http://127.0.0.1:8787 python -m unittest tests.test_table_service -
 | `POST /session`, `POST /rounds` | players sharing hands | Shared hands |
 | `POST /daily/score` + session token | Daily players | Replay a finished challenge and return chips, rank and player count |
 | `GET /daily/board?day=…&id=…&friends=…` + session token | Daily players | Top ten, personal rank and up to 50 friend codes |
+| `GET /weekly/board?week=…&id=…&friends=…` + session token | Daily players | This week's or last week's best-five totals: top ten, personal rank, friends |
 | `GET /rounds/export` + admin token | you | Download shared hands |

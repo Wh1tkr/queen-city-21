@@ -25,6 +25,10 @@ class_name = "Hands"
 name = "DAILY"
 class_name = "Daily"
 
+[[durable_objects.bindings]]
+name = "WEEKLY"
+class_name = "Weekly"
+
 [[ratelimits]]
 name = "RATE_DAILY"
 namespace_id = "2105"
@@ -70,3 +74,7 @@ new_sqlite_classes = ["Table", "Mailbox", "Hands"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Daily"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Weekly"]

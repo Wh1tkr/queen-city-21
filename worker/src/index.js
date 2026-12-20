@@ -5,6 +5,7 @@
 //      messages between the host's phone and each guest's phone.
 //   2. Hand sharing (opt-in): stores completed hands that players chose to share.
 //   3. Daily Challenge: replays submitted choices and ranks finished scores.
+//   4. Weekly ranking: adds each player's best five verified Daily Challenge results of the week.
 // The phones encrypt every table message end to end (ECDH + AES-GCM), so this
 // service only ever sees opaque packets.
 
@@ -25,6 +26,7 @@ const MAX_QUEUED = 512;
 const MAILBOX_IDLE_MS = 3600_000;
 const SESSION_TTL = 900;                              // hand-sharing session, seconds
 const MAX_ROUNDS = 16;
+const WEEK_BEST = daily.WEEK_BEST;                   // daily results counted in a weekly total
 const MAX_ROUND_BYTES = 24_000;
 const MAX_QUEUED_BYTES = 4_000_000;                   // per direction of one mailbox
 const ALARM_REFRESH_MS = 10 * 60_000;                 // move an idle alarm forward at most this often
@@ -183,10 +185,11 @@ async function route(request, env) {
   if (request.method === 'GET' && path === '/') return json({ok: true, service: 'queen-city-21'});
   if (request.method === 'GET' && path === '/rounds/export') return exportRounds(request, env, url);
   if ((request.method === 'POST' && path === '/daily/score') ||
-      (request.method === 'GET' && path === '/daily/board')) {
+      (request.method === 'GET' && path === '/daily/board') ||
+      (request.method === 'GET' && path === '/weekly/board')) {
     if (!await allowed(request, env, 'daily')) return slowDown();
     if (!await verify(env, 'hands1', bearer(request))) return fail(401, 'bad token');
-    return dailyRequest(request, env, url);
+    return path === '/weekly/board' ? weeklyBoard(env, url) : dailyRequest(request, env, url);
   }
   if (request.method !== 'POST') return fail(405, 'method not allowed');
 
@@ -218,7 +221,13 @@ async function dailyRequest(request, env, url) {
         name.length > 16 || /[\x00-\x1f\x7f]/.test(name) || !daily.validRounds(rounds)) return fail(400, 'bad score');
     const result = daily.replay(day, rounds);
     if (!result.ok || !result.ended) return fail(400, 'invalid challenge');
-    return json({...await board.submit(id, code, name.trim(), result.chips), code});
+    const standing = await board.submit(id, code, name.trim(), result.chips);
+    // The weekly ranking is a copy of verified daily scores. A failure here must not cost the daily score.
+    if (env.WEEKLY) {
+      try { await weeklyStub(env, daily.weekOf(day)).add([{day, id, code, name: name.trim(), net: result.chips - daily.START}]); }
+      catch (error) { console.error('weekly copy failed', error); }
+    }
+    return json({...standing, code});
   }
   const friends = data.friends ? data.friends.split(',') : [];
   if (friends.length > 50 || !friends.every(daily.validCode)) return fail(400, 'bad friends');
@@ -229,6 +238,77 @@ async function dailyRequest(request, env, url) {
 async function dailyCode(env, id) {
   const bits = parseInt((await hmac(env.SIGNING_SECRET, 'daily-code:' + id)).slice(0, 8), 16) >>> 2;
   return [25, 20, 15, 10, 5, 0].map(n => daily.CODE_ALPHABET[(bits >>> n) & 31]).join('');
+}
+
+const weeklyStub = (env, week) => env.WEEKLY.get(env.WEEKLY.idFromName(week));
+
+// GET /weekly/board?week=YYYY-MM-DD (a Monday)&id=…&friends=… : this week or last week only.
+async function weeklyBoard(env, url) {
+  if (!env.WEEKLY) return fail(404, 'not found');
+  if (url.search.length > 1200) return fail(400, 'bad query');
+  const {week, id, friends: list} = Object.fromEntries(url.searchParams);
+  const thisWeek = daily.weekOf(new Date().toISOString().slice(0, 10));
+  // A player's local date can run a day ahead of or behind the service's UTC date.
+  const allowed = new Set([daily.weekOf(new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10)), thisWeek,
+    daily.weekOf(new Date(Date.now() + 86400000).toISOString().slice(0, 10)),
+    daily.weekOf(new Date(Date.parse(thisWeek) - 86400000).toISOString().slice(0, 10))]);
+  if (!daily.validWeek(week) || !allowed.has(week)) return fail(400, 'bad week');
+  if (typeof id !== 'string' || !HEX32.test(id)) return fail(400, 'bad id');
+  const friends = list ? list.split(',') : [];
+  if (friends.length > 50 || !friends.every(daily.validCode)) return fail(400, 'bad friends');
+  const stub = weeklyStub(env, week);
+  // Days scored before the weekly ranking existed are copied from the daily boards. A day still taking scores
+  // (within one day of the service's date) is copied again on each read, in case a live copy failed;
+  // a closed day is copied once and marked filled.
+  const lastDay = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const closedBefore = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  for (const day of await stub.unfilled(daily.weekDays(week).filter(d => d <= lastDay)))
+    await stub.add(await env.DAILY.get(env.DAILY.idFromName(day)).all(day), day < closedBefore ? day : null);
+  return json({week, best: daily.WEEK_BEST, code: await dailyCode(env, id), ...await stub.read(id, friends)});
+}
+
+// One object per week: one row per player and day, copied from verified Daily Challenge scores.
+export class Weekly extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS results (seq INTEGER PRIMARY KEY, day TEXT, id TEXT, code TEXT, name TEXT, net REAL, UNIQUE(day, id))');
+    this.sql.exec('CREATE INDEX IF NOT EXISTS players ON results(id)');
+    this.sql.exec('CREATE INDEX IF NOT EXISTS codes ON results(code)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS filled (day TEXT PRIMARY KEY)');
+  }
+
+  unfilled(days) {
+    const done = new Set(this.sql.exec('SELECT day FROM filled').toArray().map(r => r.day));
+    return days.filter(d => !done.has(d));
+  }
+
+  // rows: [{day, id, code, name, net}] in the order they were scored. filledDay marks a completed copy of one day.
+  add(rows, filledDay) {
+    for (const r of rows) this.sql.exec('INSERT OR IGNORE INTO results(day,id,code,name,net) VALUES (?,?,?,?,?)', r.day, r.id, r.code, r.name, r.net);
+    if (filledDay) this.sql.exec('INSERT OR IGNORE INTO filled(day) VALUES (?)', filledDay);
+  }
+
+  // Each player's best five days, ranked by total; ties go to whoever reached the week's board first.
+  standings() {
+    return this.sql.exec(`SELECT id, sum(net) AS total, max(days) AS days, min(first) AS first,
+        (SELECT name FROM results n WHERE n.id = b.id ORDER BY day DESC, seq DESC LIMIT 1) AS name,
+        (SELECT code FROM results c WHERE c.id = b.id ORDER BY seq LIMIT 1) AS code
+      FROM (SELECT id, net, count(*) OVER (PARTITION BY id) AS days, min(seq) OVER (PARTITION BY id) AS first,
+              row_number() OVER (PARTITION BY id ORDER BY net DESC, seq) AS pick FROM results) b
+      WHERE pick <= ${WEEK_BEST} GROUP BY id ORDER BY total DESC, first`).toArray()
+      .map((row, i) => ({rank: i + 1, ...row}));
+  }
+
+  read(id, codes) {
+    const all = this.standings(), show = r => ({rank: r.rank, name: r.name, total: r.total, days: r.days});
+    const mine = all.find(r => r.id === id);
+    const friends = codes.map(code => {
+      const row = all.find(r => r.code === code);
+      return row ? {code, ...show(row)} : {code, played: false};
+    });
+    return {of: all.length, top: all.slice(0, 10).map(show), me: mine ? show(mine) : null, friends};
+  }
 }
 
 // One object per day. SQLite row order breaks ties even within one millisecond.
@@ -256,6 +336,12 @@ export class Daily extends DurableObject {
   submit(id, code, name, chips) {
     this.sql.exec('INSERT OR IGNORE INTO scores(id,code,name,chips) VALUES (?,?,?,?)', id, code, name, chips);
     return {...this.standing(id), of: this.count()};
+  }
+
+  // Every score of the day in the order it was made, for the weekly ranking.
+  all(day) {
+    return this.sql.exec('SELECT id, code, name, chips FROM scores ORDER BY seq').toArray()
+      .map(r => ({day, id: r.id, code: r.code, name: r.name, net: r.chips - daily.START}));
   }
 
   read(id, codes) {

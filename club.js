@@ -40,9 +40,10 @@
     workout: 40,        // each Training workout finished
     shoe: 30,           // each coached practice shoe finished
     test: 250,          // the 60-hand shoe test passed
-    daily: 100          // each Daily Challenge finished
+    daily: 100,         // each Daily Challenge finished
+    weekly: 250         // each weekly goal completed
   });
-  const COUNTERS = ['strategy', 'drill', 'flashcard', 'lesson', 'mastered', 'watched', 'workout', 'shoe', 'test', 'daily'];
+  const COUNTERS = ['strategy', 'drill', 'flashcard', 'lesson', 'mastered', 'watched', 'workout', 'shoe', 'test', 'daily', 'weekly'];
 
   // Points needed to go from level n to n + 1: rises by 50 a level, then holds
   // at 1,000 from level 19 so the level keeps climbing at a steady pace.
@@ -140,7 +141,7 @@
   }
 
   // facts: {history:[entries newest first], strategy, drill, flashcard, lesson,
-  // mastered, watched, workout, shoe, test, daily} — all running totals.
+  // mastered, watched, workout, shoe, test, daily, weekly} — all running totals.
   function reconcile(raw, facts) {
     const state = normalize(raw);
     if (future(state)) return state;

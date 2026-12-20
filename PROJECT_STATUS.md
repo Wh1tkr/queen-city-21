@@ -1,4 +1,10 @@
-**Status snapshot:** 2026-12-20T18:20Z
+**Status snapshot:** 2026-12-20T23:50Z
+
+## WEEKLY-001 — weekly challenge and friends' weekly ranking, built by Claude 2026-12-20T23:50Z, not published
+
+Justin picked "Weekly challenges" (decision card in the Build Club levels thread, 22:50Z). Owner Claude, branch claude/project-thread-7r5fef from main e7af413. Files: daily.js (week helpers, 8 rotating goals, best-five weekly score), club.js (weekly counter, 250 points), index.html (home button, Weekly sheet, goal progress, badge Goal getter), worker/src/index.js + wrangler.toml (Weekly durable object, migration v3, GET /weekly/board), worker/README.md, tests (daily.test.cjs, test_weekly.py, worker/test/weekly.test.js, run_browser_tests.py), status/log. Build d95f354b4481. No new asset files, so sw.js and the iOS resource list are unchanged.
+
+One goal a week (Monday to Sunday by local date), rotating: 3 blackjacks, 50 rounds, 4 Daily Challenges, 3 doubled wins, 20 rounds by the book, 2 Daily Challenges above $1,000, 4 wins in a row, 2 split hands won. Rounds at any table count once by round id. Completing it pays 250 Club points once (Club counter, so a reload cannot pay twice). Weekly ranking: best five Daily Challenge results of the week as chips won or lost, built on the Worker only from replay-verified daily scores; friends use the existing Daily friend codes. Tests (cloud Chromium): Node 100/100, test_weekly 2/2, test_daily 8/8, test_club + test_home_lounge pass, Worker daily 2/2, weekly 2/2, api 7/7. Gemini 4 Neon review: 7 findings, 5 fixed, 2 rejected. Not run: WebKit, iPhone. Next: PR and CI; then, on Justin's OK, deploy the Worker from his laptop (migration v3) before publishing gh-pages.
 
 ## HAUNT-004 — manor rain direction, moving candlelight, live mirror, more ghosts published by Claude 2026-12-20T18:15Z
 
