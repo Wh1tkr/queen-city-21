@@ -1,6 +1,21 @@
-**Status snapshot:** 2026-12-20T06:05Z
+**Status snapshot:** 2026-12-20T17:20Z
 
-## HAUNT-001 — Haunted Manor, an eighth 3D world, built by Claude 2026-12-20T06:05Z (not published)
+## HAUNT-003 — Haunted Manor rain and room, published by Claude 2026-12-20T17:20Z
+
+Justin said "Go" (16:30Z). PR #101 merged as 41fd16b474fa240adf8b22d821ca74997c1ce4d7; all CI jobs passed on f491006 (WebKit shared passed on one re-run of the known coach-hint turn race). gh-pages 6034a4c overlays index.html and haunted-manor.js from main; blobs match main, sw.js and table-scene.js unchanged. Pages run 50654037622 succeeded. Live build 368f66bfdb34. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks the manor on his iPhone; HAUNT-002 game reactions.
+
+### HAUNT-003 build notes
+
+
+Justin: "The rain isn't realistic. Looking behind me, there isn't really anything I can see." Multi-AI review (Codex Astra 6.3, Grok 4.7, GPT-6.3 Astra, Gemini 4 Neon; 62 findings, 51 accepted, 6 partly, 3 rejected, 2 deferred): https://claude.ai/artifact/N5MYGngQVtAwtoTgAd4DAF. Justin said "Build it" (15:30Z) for the whole plan. Owner Claude, branch claude/project-thread-b2hgae from main 6341827. Intended files: haunted-manor.js, table-scene.js (manor mount only), index.html stamp, sw.js if assets change, tests, status/log. Scope: fix wall-run trim built outside the walls and ghost material clones that drop their ripple shader; rebuild the rain (depth bands, instanced near streaks, lit by lightning, gusts, refracting glass drops, sill splashes, outside silhouettes); fireplace, mirror and bookcases on the wall behind the player; side-wall sconces. Not published until Justin approves.
+
+Update 16:40Z: built on the branch, build 368f66bfdb34. Fixed three real bugs (trim outside the walls, ghost clones without their shader, a dark plane z-fighting the lower garden view); new rain, glass drops, outside silhouettes, fireplace wall with mirror and bookcases, side sconces. Node 94/94 (new tests/manor-room.test.mjs fails 3/3 on main), offline+studio+sound 15/15, cinematic 21/21 in cloud Chromium. Software-GL frame cost about +4% seated, +35% looking behind. Not run: WebKit, iPhone. Next: PR, CI, merge; publish on Justin's OK.
+
+## HAUNT-001 — Haunted Manor world, published by Claude 2026-12-20T06:35Z
+
+Justin said "Go" (06:29Z). PR #99 merged as e1423d6e5aff6b166ba0f2645c5759719c557c25 with all 45 CI jobs passing on 6ed2e36. gh-pages 76afac2 overlays index.html, sw.js, table-scene.js, table-scene.css, chip-art.js, journey.js, haunted-manor.js, the 11 img/worlds/manor-*.webp, snd/manor-storm-v1.mp3, snd/manor-thunder-v1.mp3 and the status/log from main; every overlaid blob matches main and every sw.js precache path exists. Pages run 50591379841 succeeded. Live build 11326a1bb2e9. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks Haunted Manor on his iPhone; HAUNT-002 game reactions (candles gutter on a dealer bust, piano on a win streak).
+
+### HAUNT-001 build notes
 
 Justin asked to build the haunted house world (05:19Z), then for HD, realistic ghosts (05:25Z) that float and move (05:32Z). Owner Claude, branch claude/project-thread-hs6mcb from main 4657cc5. Files: haunted-manor.js (new, QC21Manor.build), table-scene.js, index.html, chip-art.js, journey.js, table-scene.css, sw.js (cache qc21-shell-v25-manor), scripts/stamp_build.py, ios project (haunted-manor.js resource), img/worlds/manor-*.webp (portraits, eye atlas, garden, five ghosts, preview), snd/manor-storm-v1.mp3, snd/manor-thunder-v1.mp3, tests (room, table-forms, test_sound, test_table_studio, test_offline), status/log. Build 11326a1bb2e9. World index 7 (end of list, saved choices stay valid).
 
