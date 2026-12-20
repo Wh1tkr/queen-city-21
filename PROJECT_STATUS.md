@@ -1,6 +1,15 @@
-**Status snapshot:** 2026-12-19T22:15Z
+**Status snapshot:** 2026-12-19T23:45Z
 
-## SKY-003 — realistic distant airship and gulls, in progress by Claude 2026-12-19T22:15Z
+## TILES-001 — cinematic world tiles, built by Claude 2026-12-19T23:45Z
+
+Justin asked for "way cooler" world preview icons (23:01Z). Owner Claude, branch claude/project-thread-wtx9g1 from main 9e724b0; files img/worlds/*-preview.webp (all seven), table-scene.css, sw.js (cache qc21-shell-v24-tiles), index.html stamp, status/log. Build b44200f470ac. The old tiles all showed the same table from the same seat with a sliver of world; the new ones are in-game renders (Chromium software GL, each world's own preset look) from a low cinematic camera aimed at each world's signature feature: bar and bartender, the planet, the giant tree, the manta and reef, the citadel, the fireplace and tree, the bunting and sunset. 1280x800 WebP (was 640x400), 667 KB for seven (was 354 KB). CSS: soft vignette, the shot eases 6% closer on hover or when chosen (no looping motion, none with reduced motion), gold inner edge on the chosen world. The home world card uses the same images. Tests (cloud Chromium): test_table_studio + test_offline 12/12, Node 91/91; phone, tablet and desktop screenshots checked by eye. Not run: WebKit, iPhone. Next: PR, CI, merge, publish.
+
+
+## SKY-003 — realistic distant airship and gulls, published by Claude 2026-12-19T22:50Z
+
+Justin said Yes to publishing (22:20Z). PR #95 merged as a2362699324e2fae7716ee7c13a50431c7e519e1 with all 45 CI jobs passing on c4ce3ac. gh-pages c43fe56 overlays index.html, skyship-deck.js, table-scene.js and the status/log from main; those blobs and sw.js match main and every sw.js precache path exists. Pages run 50549456577 succeeded. Live build ff17491028c2. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin looks over the bow on his iPhone; SKY-002.
+
+### SKY-003 build notes
 
 Justin said the blimp and birds look fake (21:46Z). Owner Claude, branch claude/project-thread-wtx9g1 from main 427a08c; files skyship-deck.js, table-scene.js (Skyship camera far plane 230), index.html stamp, status/log. Build ff17491028c2. Detailed sister ship (gored envelope, fins, lit gondola, engine pods, turning propellers, running lights) flying farther and smaller in the haze; 11 shaped gulls (7 on phones) with flapping, gliding, banking flight. Node 91/91, test_cinematic_table + test_offline + test_sound 28/28; renders checked by eye; frame time unchanged. Not run: WebKit, iPhone. Next: PR, CI, merge; publish on Justin's OK. SKY-002 (game reactions, dealer welcome lines, crew) still queued.
 
