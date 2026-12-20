@@ -1,6 +1,11 @@
-**Status snapshot:** 2026-12-20T16:40Z
+**Status snapshot:** 2026-12-20T17:20Z
 
-## HAUNT-003 — Haunted Manor rain and room, claimed by Claude 2026-12-20T15:35Z
+## HAUNT-003 — Haunted Manor rain and room, published by Claude 2026-12-20T17:20Z
+
+Justin said "Go" (16:30Z). PR #101 merged as 41fd16b474fa240adf8b22d821ca74997c1ce4d7; all CI jobs passed on f491006 (WebKit shared passed on one re-run of the known coach-hint turn race). gh-pages 6034a4c overlays index.html and haunted-manor.js from main; blobs match main, sw.js and table-scene.js unchanged. Pages run 50654037622 succeeded. Live build 368f66bfdb34. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks the manor on his iPhone; HAUNT-002 game reactions.
+
+### HAUNT-003 build notes
+
 
 Justin: "The rain isn't realistic. Looking behind me, there isn't really anything I can see." Multi-AI review (Codex Astra 6.3, Grok 4.7, GPT-6.3 Astra, Gemini 4 Neon; 62 findings, 51 accepted, 6 partly, 3 rejected, 2 deferred): https://claude.ai/artifact/N5MYGngQVtAwtoTgAd4DAF. Justin said "Build it" (15:30Z) for the whole plan. Owner Claude, branch claude/project-thread-b2hgae from main 6341827. Intended files: haunted-manor.js, table-scene.js (manor mount only), index.html stamp, sw.js if assets change, tests, status/log. Scope: fix wall-run trim built outside the walls and ghost material clones that drop their ripple shader; rebuild the rain (depth bands, instanced near streaks, lit by lightning, gusts, refracting glass drops, sill splashes, outside silhouettes); fireplace, mirror and bookcases on the wall behind the player; side-wall sconces. Not published until Justin approves.
 
