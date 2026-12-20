@@ -58,6 +58,8 @@ class WeeklyTests(unittest.TestCase):
                 break
             if not state[1] and state[0] == "insurance":
                 page.locator("#bInsN").click()
+            elif not state[1] and state[0] == "ez":
+                page.locator("#ezNo").click()
             elif not state[1] and state[0] == "player":
                 page.locator('#acts [data-a="stand"]').click()
             page.wait_for_timeout(100)

@@ -1777,3 +1777,5 @@ Tests (cloud Chromium): Node 100/100 (new daily.test.cjs week and goal checks); 
 
 
 Update 23:40Z: PR #105 CI, WebKit (shared): the Worker test run (`npm test`, all files in one minute) hit 429 in daily.test.js because the new weekly test's board reads shared the Daily per-address limit (30 a minute). Weekly reads now count under their own key on the same binding, and the weekly test drops one repeat submission. Full `npm test` 11/11 under wrangler dev.
+
+Update 23:45Z: WebKit (core) failed test_round_goal_pays_club_points_once when the dealt hand offered EZ Bust (phase ez), which the test loop did not answer. The loop now declines it (#ezNo), as test_coach_shared does. No game change.
