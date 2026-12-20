@@ -1,4 +1,8 @@
-**Status snapshot:** 2026-12-20T17:20Z
+**Status snapshot:** 2026-12-20T18:05Z
+
+## HAUNT-004 — manor rain direction, moving candlelight, live mirror, more ghosts (Claude, in progress)
+
+Justin (17:06Z, 17:07Z): rain runs the wrong way on the pane; light shadows should move; the mirror reflection isn't good; more ghosts. Owner Claude, branch claude/haunt-rain-dir-1797786383 from main de10177. Files: haunted-manor.js, table-scene.js (manor lamps sway), index.html stamp, tests/manor-room.test.mjs, status/log. Build 759252616585. Drops only run down and far rain leans with the wind; sconce light is a breathing, swaying pool with a swinging shadow fan; fire and candle lights move; live planar mirror (replaces a painted canvas that used ctx.filter, unsupported on iPhone); ghosts now life size against the table (were about half size); six more room ghosts (side walls, behind the player, rising from the hearth, over the table, garden) and three seen only in the mirror. Node 98/98, offline+studio+sound 15/15; renders checked; frame time unchanged seated, +13% phone / +27% laptop with the mirror on screen (software GL). Not run: WebKit, iPhone. Next: PR, CI, merge, publish under the standing approval.
 
 ## HAUNT-003 — Haunted Manor rain and room, published by Claude 2026-12-20T17:20Z
 

@@ -27,6 +27,7 @@
     group.name = 'haunted-manor';
     parent.add(group);
     const motions = [];
+    let mirror = null;
     let seed = 40213;
     const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
     const geo = g => keep(g);
@@ -282,8 +283,9 @@
             float a=0.;
             for(int l=0;l<2;l++){
               float fl=float(l);
-              // Slant with the wind: x shifts with height.
-              float x=vUv.x*${cols.toFixed(1)}*(1.+fl*.37)+(1.-vUv.y)*rainWind*${(cols * h / w * .35).toFixed(2)}+fl*.5;
+              // Slant with the wind: lower down a streak sits further downwind,
+              // the same way the near streaks lean.
+              float x=vUv.x*${cols.toFixed(1)}*(1.+fl*.37)-(1.-vUv.y)*rainWind*${(cols * h / w * .35).toFixed(2)}+fl*.5;
               float col=floor(x),rc=h1(col*1.37+fl*17.);
               float y=vUv.y*${rows.toFixed(1)}+roomTime*${speed.toFixed(3)}*(.8+.45*rc)+rc*13.;
               float row=floor(y),r=h2(vec2(col,row+fl*31.));
@@ -461,9 +463,12 @@
         vec4 runs(vec2 p,float scale,float t,float seed){
           vec2 g=p*vec2(1.7,.42)*scale;
           float col=floor(g.x),rc=h(vec2(col,seed));
-          // Stick-slip descent: long pauses, then a quick run.
+          // Stick-slip descent: the drop clings, then runs a short way, five
+          // times on its way down. Always downward: the old wobble term
+          // made drops creep back up the glass between runs.
           float s=fract(t*(.035+.05*rc)+rc*7.);
-          float slide=s+.11*sin(s*25.1)+.05*sin(s*61.);
+          float sk=s*5.;
+          float slide=(floor(sk)+smoothstep(.55,1.,fract(sk)))/5.;
           float dropY=1.-slide;
           float lane=fract(g.y);
           vec2 q=vec2(fract(g.x)-.5-.18*sin(g.y*2.3+rc*6.),(fract(g.y*.25+rc)-dropY)*4.);
@@ -820,7 +825,7 @@
       const z0 = ROOM.back - .3, depth = 12;
       const hf = mesh(new THREE.PlaneGeometry(14, depth), std({color: '#140c08', roughness: .35}), hall); hf.rotation.x = -Math.PI / 2; hf.position.set(DOOR.x, floorY + .01, z0 - depth / 2);
       const hb = mesh(new THREE.PlaneGeometry(14, 12), hallMat, hall); hb.position.set(DOOR.x, floorY + 6, z0 - depth);
-      const hc = mesh(new THREE.PlaneGeometry(14, depth), finish.plaster, hall); hc.rotation.x = Math.PI / 2; hc.position.set(DOOR.x, floorY + 9, z0 - depth / 2);
+      const hc = mesh(new THREE.PlaneGeometry(14, depth), finish.plaster, hall); hc.rotation.x = Math.PI / 2; hc.position.set(DOOR.x, floorY + 12, z0 - depth / 2);
       for (const side of [-1, 1]) { const w = mesh(new THREE.PlaneGeometry(depth, 12), hallMat, hall); w.rotation.y = -side * Math.PI / 2; w.position.set(DOOR.x + side * 7, floorY + 6, z0 - depth / 2); }
       // A cold sconce at the far end of the hall.
       const sconce = mesh(new THREE.SphereGeometry(.18, 10, 8), basic({color: '#a9c4ff', toneMapped: false}), hall); sconce.position.set(DOOR.x + .5, floorY + 5, z0 - depth + .3);
@@ -832,6 +837,10 @@
 
     // ---- Ghosts ------------------------------------------------------------
     // Each ghost is an additive card that walks a path on its own schedule.
+    // Sizes are life size against the card table (felt about 0.9 m above
+    // the floor, so about 5.5 units a metre). The figure fills about 73% of
+    // its picture and its feet sit 86% of the way down, so the lady's
+    // 12.4-unit card is a 1.65 m woman, the butler 1.78 m, the girl 1.2 m.
     // They are staggered so that something stirs every half minute or so.
     const ghostMats = {};
     // Material.clone() does not copy onBeforeCompile, so each copy is given
@@ -839,6 +848,9 @@
     const ghostCopy = file => {
       const src = ghostMat(file), m = keep(src.clone());
       m.onBeforeCompile = src.onBeforeCompile; m.customProgramCacheKey = src.customProgramCacheKey;
+      // Ghosts are never cut away with the near walls: one drifting along
+      // a side wall would otherwise vanish as the view turns toward it.
+      m.userData.keepRoomShell = true;
       return m;
     };
     const ghostMat = file => ghostMats[file] || (ghostMats[file] = (() => {
@@ -873,15 +885,31 @@
       return m;
     };
     // The lady in the garden, small and far, crossing behind the gravestones.
-    ghost('lady', 2.4, 4.8, -1, t => [7 - 15 * t, -1.4, -34], 74, 20, 26, .8);
+    ghost('lady', 6.2, 12.4, -1, t => [7 - 15 * t, 1.3, -34], 74, 20, 26, .8);
     // The lady again, crossing the hall beyond the door, life size.
-    ghost('lady', 3.2, 6.4, -1, t => [DOOR.x + 4.5 - 9 * t, floorY + 3.6, ROOM.back - 4.5], 74, 58, 9, 1.1);
+    ghost('lady', 6.2, 12.4, -1, t => [DOOR.x + 4.5 - 9 * t, floorY + 4.8, ROOM.back - 4.5], 74, 58, 9, 1.1);
     // The butler carries his candelabra the other way down the hall.
-    ghost('butler', 3, 6, -1, t => [DOOR.x - 4.5 + 9 * t, floorY + 3.5, ROOM.back - 6.5], 113, 12, 12, 1);
+    ghost('butler', 6.7, 13.4, -1, t => [DOOR.x - 4.5 + 9 * t, floorY + 5.1, ROOM.back - 6.5], 113, 12, 12, 1);
     // A little girl with her doll wanders along the back wall, past the piano.
-    ghost('child', 1.9, 3.8, 1, t => [-14 + 10 * t, floorY + 2.3, -13.2], 97, 37, 12, .85);
+    ghost('child', 4.6, 9.1, 1, t => [-14 + 10 * t, floorY + 3.6, -13.2], 97, 37, 12, .85);
     // A hooded wraith drifts high across the room behind the dealer.
-    ghost('wraith', 6, 6, 1, t => [-16 + 32 * t, 5.2 + .8 * Math.sin(t * 6.28), -10 + 2 * Math.sin(t * 3.14)], 131, 88, 20, .55);
+    ghost('wraith', 9, 9, 1, t => [-16 + 32 * t, 5.2 + .8 * Math.sin(t * 6.28), -10 + 2 * Math.sin(t * 3.14)], 131, 88, 20, .55);
+    // Inside the room, around and behind the player. Offsets are staggered
+    // so that a figure is about somewhere most of the time.
+    // The butler walks the length of the left wall, past the sconces.
+    ghost('butler', 6.7, 13.4, -1, t => [-14.6, floorY + 5.1, 14 - 24 * t], 89, 30, 16, .8);
+    // The lady glides down the right wall toward the fireplace.
+    ghost('lady', 6.2, 12.4, -1, t => [14.6, floorY + 4.8, -9 + 23 * t], 83, 66, 17, .8);
+    // The girl skips along the bookcases behind the player.
+    ghost('child', 4.6, 9.1, 1, t => [-11 + 22 * t, floorY + 3.6, 15.6], 67, 44, 11, .75);
+    // A wraith rises out of the hearth rug and fades into the ceiling.
+    ghost('wraith', 9, 9, 1, t => [1.5 * Math.sin(t * 4), floorY + 3 + 12 * t, 12.5], 101, 15, 12, .5);
+    if (!phone) {
+      // One more drifts slowly over the table, high under the chandelier.
+      ghost('wraith', 8, 8, -1, t => [13 - 26 * t, 9.5 + .6 * Math.sin(t * 9), 3 + 3 * Math.sin(t * 2)], 109, 60, 24, .4);
+      // And the butler, far off among the gravestones.
+      ghost('butler', 6.7, 13.4, 1, t => [-9 + 17 * t, 1.9, -37], 97, 5, 30, .7);
+    }
     // A face at the glass, shown by the lightning motion after some strikes.
     const face = mesh(new THREE.PlaneGeometry(3.4, 3.4), ghostCopy('manor-ghost-face.webp'));
     face.position.set(WIN.x - 1.9, 3, ROOM.back - .5); face.visible = false; face.renderOrder = 3;
@@ -890,7 +918,13 @@
       for (const s of ghosts) {
         const cycle = (t + s.offset) % s.period, k = cycle / s.walk;
         if (k > 1) { s.m.visible = false; continue; }
-        const [x, y, z] = s.path(k), dir = Math.sign(s.path(Math.min(1, k + .01))[0] - s.path(Math.max(0, k - .01))[0]) || 1;
+        const [x, y, z] = s.path(k), a = s.path(Math.min(1, k + .01)), b = s.path(Math.max(0, k - .01));
+        // Each figure turns to face the viewer, so the ones down the side
+        // walls are not seen edge-on, and faces the way it is moving
+        // across the view.
+        const turn = Math.atan2(camera.x - x, camera.z - z);
+        s.m.rotation.y = turn;
+        const dir = Math.sign((a[0] - b[0]) * Math.cos(turn) - (a[2] - b[2]) * Math.sin(turn)) || 1;
         // Hover: a slow rise and fall, a lean into the drift and a sway.
         const bob = .32 * Math.sin(t * 1.25 + s.offset) + .12 * Math.sin(t * 2.7 + s.offset * 2);
         s.m.position.set(x + .15 * Math.sin(t * .9 + s.offset), y + bob, z);
@@ -1010,7 +1044,12 @@
       d.rotation.set(0, 0, 0);
       // The fire's own warm light, low and flickering, and its glow.
       const fireLight = new THREE.PointLight('#ff7a30', 24, 17, 2); fireLight.position.set(0, floorY + 1.3, FZ - 1.4); hearth.add(fireLight);
-      motions.push(t => { fireLight.intensity = 24 * (.85 + .1 * Math.sin(t * 9.1) + .07 * Math.sin(t * 15.7 + 1) + .05 * Math.sin(t * 3.3)); });
+      // The light dances with the flames, so the shadows of the fire irons,
+      // the fender and the mantel ornaments move on the hearth and walls.
+      motions.push(t => {
+        fireLight.intensity = 24 * (.85 + .1 * Math.sin(t * 9.1) + .07 * Math.sin(t * 15.7 + 1) + .05 * Math.sin(t * 3.3));
+        fireLight.position.set(.45 * Math.sin(t * 2.3) + .2 * Math.sin(t * 6.1 + 1), floorY + 1.3 + .25 * Math.sin(t * 4.7) + .1 * Math.sin(t * 11.3), FZ - 1.4 + .15 * Math.sin(t * 3.1));
+      });
       halos.push([0, floorY + 1.2, FZ - .3, 4.2, 2.6]);
 
       // Mantel: a bracket clock, two candlesticks, a pair of vases.
@@ -1030,46 +1069,125 @@
         vase.position.set(side * 1.35, top, FZ - .4); vase.scale.setScalar(1.1);
       }
 
-      // Overmantel mirror in a heavy gilt frame. The old silvering holds a
-      // dim reflection of the room opposite: the storm window, a ring of
-      // chandelier lights, candle points, all blurred and foxed with age.
+      // Overmantel mirror in a heavy gilt frame: a live mirror. Whenever
+      // the glass is on screen the room is drawn again from the reflected
+      // viewpoint (the same way a still pond or a shop window works in a
+      // film), so the reflection moves with the viewer and shows the
+      // candles, the storm and the ghosts as they happen. Old silvering:
+      // a little soft and dim, foxed at the edges.
       const MW = 4.2, MH = 5.4, MY = top + .4 + MH / 2;
       const [mc, mx] = canvas(256, 512);
-      const base = mx.createLinearGradient(0, 0, 0, 512);
-      base.addColorStop(0, '#16141a'); base.addColorStop(.55, '#231a17'); base.addColorStop(1, '#120d0b');
-      mx.fillStyle = base; mx.fillRect(0, 0, 256, 512);
-      mx.filter = 'blur(6px)';
-      mx.fillStyle = '#4e5d74'; mx.beginPath(); mx.moveTo(78, 330); mx.lineTo(78, 190); mx.quadraticCurveTo(128, 120, 178, 190); mx.lineTo(178, 330); mx.fill();
-      mx.fillStyle = '#20252f'; for (const x of [110, 146]) mx.fillRect(x, 160, 4, 170); mx.fillRect(78, 250, 100, 4);
-      mx.filter = 'blur(3px)';
-      for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; mx.fillStyle = '#ffe3b0'; mx.beginPath(); mx.arc(128 + Math.cos(a) * 60, 70 + Math.sin(a) * 9, 3, 0, 6.283); mx.fill(); }
-      for (const [x, y] of [[30, 300], [40, 292], [50, 300], [206, 300], [216, 292], [226, 300]]) {
-        const g3 = mx.createRadialGradient(x, y, 0, x, y, 16); g3.addColorStop(0, '#ffd28acc'); g3.addColorStop(1, '#ffd28a00');
-        mx.fillStyle = g3; mx.fillRect(x - 16, y - 16, 32, 32);
+      mx.fillStyle = '#000'; mx.fillRect(0, 0, 256, 512);
+      for (let i = 0; i < 90; i++) {
+        const edge = random() < .7, r = 4 + random() * (random() < .2 ? 36 : 12);
+        const px = edge ? (random() < .5 ? random() * 46 : 210 + random() * 46) : random() * 256;
+        const py = edge && random() < .4 ? (random() < .5 ? random() * 40 : 472 + random() * 40) : random() * 512;
+        const g2 = mx.createRadialGradient(px, py, 0, px, py, r); g2.addColorStop(0, '#ffffffaa'); g2.addColorStop(1, '#ffffff00');
+        mx.fillStyle = g2; mx.fillRect(px - r, py - r, r * 2, r * 2);
       }
-      mx.filter = 'none';
-      for (let i = 0; i < 60; i++) {
-        const g2 = mx.createRadialGradient(0, 0, 0, 0, 0, 1); g2.addColorStop(0, '#4a3e3266'); g2.addColorStop(1, '#4a3e3200');
-        const r = 4 + random() * (random() < .2 ? 40 : 12), px = random() < .5 ? random() * 40 + (random() < .5 ? 0 : 216) : random() * 256, py = random() * 512;
-        mx.save(); mx.translate(px, py); mx.scale(r, r); mx.fillStyle = g2; mx.beginPath(); mx.arc(0, 0, 1, 0, 6.283); mx.fill(); mx.restore();
-      }
-      const mirrorTex = tex(mc);
-      const silver = std({color: '#9aa0a8', map: mirrorTex, emissive: '#ffffff', emissiveMap: mirrorTex, emissiveIntensity: .55, metalness: .2, roughness: .12});
+      const RW = phone ? 384 : 640, RH = Math.round(RW * MH / MW);
+      const reflection = keep(new THREE.WebGLRenderTarget(RW, RH, {type: THREE.HalfFloatType}));
+      const silver = keep(new THREE.ShaderMaterial({
+        uniforms: {tReflect: {value: reflection.texture}, textureMatrix: {value: new THREE.Matrix4()}, live: {value: 0},
+          texel: {value: new THREE.Vector2(1 / RW, 1 / RH)}, foxing: {value: tex(mc, null, false)}, roomTime: time},
+        vertexShader: `uniform mat4 textureMatrix;varying vec4 vProj;varying vec2 vUv;
+          void main(){vUv=uv;vProj=textureMatrix*vec4(position,1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader: `uniform sampler2D tReflect,foxing;uniform float live,roomTime;uniform vec2 texel;varying vec4 vProj;varying vec2 vUv;
+          void main(){
+            vec2 st=vProj.xy/vProj.w;
+            // Old plate glass is not quite flat.
+            st+=.0012*vec2(sin(vUv.y*21.+sin(vUv.x*7.)),sin(vUv.x*15.+vUv.y*4.));
+            vec3 col=vec3(.02,.018,.02);
+            if(live>.5){
+              col=texture2D(tReflect,st).rgb*.52;
+              col+=(texture2D(tReflect,st+texel*vec2(1.2,.6)).rgb+texture2D(tReflect,st-texel*vec2(1.2,.6)).rgb
+                +texture2D(tReflect,st+texel*vec2(-.6,1.2)).rgb+texture2D(tReflect,st-texel*vec2(-.6,1.2)).rgb)*.12;
+            }
+            float fox=texture2D(foxing,vUv).r;
+            col=col*vec3(.84,.81,.75)*(1.-.75*fox)+vec3(.03,.026,.022)*fox;
+            vec2 e=min(vUv,1.-vUv);
+            col*=smoothstep(0.,.08,min(e.x,e.y*1.3))*.3+.7;
+            gl_FragColor=vec4(col,1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`
+      }));
       const glass = mesh(new THREE.PlaneGeometry(MW, MH), silver, hearth); glass.rotation.y = Math.PI; glass.position.set(0, MY, FZ - .06);
+      mirror = {glass, material: silver, only: []};
+      {
+        // Reflected camera with an oblique near plane on the glass, after
+        // the three.js Reflector example.
+        const plane = new THREE.Plane(), normal = new THREE.Vector3(), at = new THREE.Vector3(), eye = new THREE.Vector3();
+        const turn = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), aim = new THREE.Vector3();
+        const clip = new THREE.Vector4(), q = new THREE.Vector4(), virtual = new THREE.PerspectiveCamera();
+        const bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1);
+        let last = -1;
+        glass.onBeforeRender = (renderer, scene, camera) => {
+          // Not while a cube probe, a shadow or an effect pass is drawing.
+          const current = renderer.getRenderTarget();
+          if (scene.overrideMaterial || current?.isWebGLCubeRenderTarget || !camera.isPerspectiveCamera) return;
+          // At most every other room frame on phones, every frame otherwise.
+          const now = performance.now();
+          if (now - last < (phone ? 70 : 30)) return;
+          at.setFromMatrixPosition(glass.matrixWorld); eye.setFromMatrixPosition(camera.matrixWorld);
+          turn.extractRotation(glass.matrixWorld); normal.set(0, 0, 1).applyMatrix4(turn);
+          view.subVectors(at, eye);
+          if (view.dot(normal) > 0) return;
+          last = now;
+          view.reflect(normal).negate().add(at);
+          turn.extractRotation(camera.matrixWorld);
+          look.set(0, 0, -1).applyMatrix4(turn).add(eye);
+          aim.subVectors(at, look).reflect(normal).negate().add(at);
+          virtual.position.copy(view);
+          virtual.up.set(0, 1, 0).applyMatrix4(turn).reflect(normal);
+          virtual.lookAt(aim); virtual.far = camera.far;
+          virtual.updateMatrixWorld(); virtual.projectionMatrix.copy(camera.projectionMatrix);
+          silver.uniforms.textureMatrix.value.copy(bias).multiply(virtual.projectionMatrix).multiply(virtual.matrixWorldInverse).multiply(glass.matrixWorld);
+          plane.setFromNormalAndCoplanarPoint(normal, at).applyMatrix4(virtual.matrixWorldInverse);
+          clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+          const p = virtual.projectionMatrix.elements;
+          q.set((Math.sign(clip.x) + p[8]) / p[0], (Math.sign(clip.y) + p[9]) / p[5], -1, (1 + p[10]) / p[14]);
+          clip.multiplyScalar(2 / clip.dot(q));
+          p[2] = clip.x; p[6] = clip.y; p[10] = clip.z + 1; p[14] = clip.w;
+          const clipping = renderer.localClippingEnabled, shadows = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+          glass.visible = false; for (const g of mirror.only) g.visible = g.userData.want;
+          renderer.localClippingEnabled = false; renderer.shadowMap.autoUpdate = false; renderer.xr.enabled = false;
+          try {
+            renderer.setRenderTarget(reflection);
+            renderer.state.buffers.depth.setMask(true);
+            if (renderer.autoClear === false) renderer.clear();
+            renderer.render(scene, virtual);
+          } finally {
+            renderer.localClippingEnabled = clipping; renderer.shadowMap.autoUpdate = shadows; renderer.xr.enabled = xr;
+            renderer.setRenderTarget(current);
+            if (camera.viewport) renderer.state.viewport(camera.viewport);
+            glass.visible = true; for (const g of mirror.only) g.visible = false;
+          }
+          silver.uniforms.live.value = 1;
+        };
+      }
       for (const [fx, fy, fw, fh] of [[0, MH / 2 + .28, MW + 1, .56], [0, -MH / 2 - .28, MW + 1, .56], [-MW / 2 - .28, 0, .56, MH], [MW / 2 + .28, 0, .56, MH]]) {
         mesh(new THREE.BoxGeometry(fw, fh, .3), finish.gilt, hearth).position.set(fx, MY + fy, FZ - .15);
       }
       const crest = mesh(new THREE.TorusGeometry(.6, .1, 6, 20, Math.PI), finish.gilt, hearth); crest.position.set(0, MY + MH / 2 + .55, FZ - .15);
       const urn = mesh(new THREE.SphereGeometry(.22, 10, 8), finish.gilt, hearth); urn.position.set(0, MY + MH / 2 + 1.25, FZ - .15);
-      // Now and then the lady stands in the mirror, though not in the room.
-      const inMirror = mesh(new THREE.PlaneGeometry(1.7, 3.4), ghostCopy('manor-ghost-lady.webp'), hearth);
-      inMirror.position.set(.7, MY - .5, FZ - .09); inMirror.rotation.y = Math.PI; inMirror.renderOrder = 3; inMirror.visible = false;
-      motions.push(t => {
-        const k = ((t + 23) % 71) / 9;
-        const show = k < 1, fade = Math.min(1, k * 5, (1 - k) * 5);
-        inMirror.visible = show;
-        if (show) { inMirror.material.opacity = .5 * fade * (.8 + .2 * Math.sin(t * 2.3)); inMirror.position.x = .7 - .5 * k; }
-      });
+      // Now and then someone stands across the room, behind the table,
+      // though only the mirror shows them: these figures are drawn in the
+      // reflection alone.
+      for (const [name, w, h, every, offset, x0, z0, lift] of [['lady', 6.2, 12.4, 71, 23, 3, -9, -1.4], ['butler', 6.7, 13.4, 83, 51, -3.5, -10, -1.6], ['child', 4.6, 9.1, 97, 7, 1.5, -8, -.95]]) {
+        const g = mesh(new THREE.PlaneGeometry(w, h), ghostCopy('manor-ghost-' + name + '.webp'), hearth);
+        g.renderOrder = 3; g.visible = false; g.userData.want = false;
+        mirror.only.push(g);
+        motions.push(t => {
+          const k = ((t + offset) % every) / 10;
+          g.userData.want = k < 1;
+          if (k < 1) {
+            const fade = Math.min(1, k * 5, (1 - k) * 5);
+            g.material.opacity = .95 * fade * (.8 + .2 * Math.sin(t * 2.3));
+            g.position.set(x0 - Math.sign(x0) * .8 * k, floorY + h / 2 + lift + .15 * Math.sin(t * 1.3 + offset), z0);
+          }
+        });
+      }
 
       // Bookcases either side of the breast, books in one draw call.
       const caseW = 6, caseH = 12.4, caseD = 1.3, shelves = [0, 1.95, 3.9, 5.85, 7.8, 9.75];
@@ -1127,6 +1245,7 @@
       d.scale.set(1, 1, 1);
     }
 
+    const sconceGutter = {value: 0};
     // ---- Sconces down the side walls ------------------------------------
     // Two brass candle sconces on each long wall, each throwing a pool of
     // warm light on the paper, so the walls stop falling to black.
@@ -1137,17 +1256,63 @@
       const plate = add(new THREE.InstancedMesh(geo(new THREE.CylinderGeometry(.32, .32, .08, 16)), finish.brass, spots.length));
       const arm = add(new THREE.InstancedMesh(geo(new THREE.CylinderGeometry(.04, .04, .7, 8)), finish.brass, spots.length));
       const cup = add(new THREE.InstancedMesh(geo(new THREE.CylinderGeometry(.16, .07, .16, 12)), finish.brass, spots.length));
-      const [wc, wx] = canvas(128), gr = wx.createRadialGradient(64, 54, 0, 64, 64, 64);
-      for (const [t, col] of [[0, '#ffd8a070'], [.3, '#ff9a4030'], [1, '#ff700000']]) gr.addColorStop(t, col);
-      wx.fillStyle = gr; wx.fillRect(0, 0, 128, 128);
-      const wash = add(new THREE.InstancedMesh(geo(new THREE.PlaneGeometry(1, 1)), basic({map: tex(wc, null), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .8}), spots.length));
+      // The wash is drawn by a shader, not a painted disc: a soft pool that
+      // breathes with the flame, drifts as the flame sways, and the cup and
+      // arm throw a fan of shadow down the paper that swings the other way.
+      const washMat = keep(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: {roomTime: time, stormFlash: flash, gutterNow: sconceGutter},
+        vertexShader: `varying vec2 vWall;varying float vPhase;
+          void main(){
+            // Wall metres from the flame (the plane is 7 wide, 8 tall and
+            // centred .4 below the flame).
+            vWall=vec2(position.x*7.,position.y*8.-.4);
+            #ifdef USE_INSTANCING_COLOR
+            vPhase=instanceColor.r*6.283;
+            #else
+            vPhase=0.;
+            #endif
+            vec4 p=vec4(position,1.);
+            #ifdef USE_INSTANCING
+            p=instanceMatrix*p;
+            #endif
+            gl_Position=projectionMatrix*modelViewMatrix*p;
+          }`,
+        fragmentShader: `uniform float roomTime,stormFlash,gutterNow;varying vec2 vWall;varying float vPhase;
+          void main(){
+            float t=roomTime,p=vPhase;
+            // Same rhythm as the candle flames: height flicker and lean.
+            float h=.14+.028*sin(t*7.+p*5.+sin(3.*t+p))+.018*sin(t*13.+p);
+            float sway=.16*sin(t*1.9+p)+.07*sin(t*4.3+p*2.)+.04*sin(t*9.1+p*3.);
+            float glow=(h/.14)*(1.-.6*gutterNow);
+            vec2 f=vWall-vec2(sway*.35,0.);
+            // A wide soft pool, taller than wide, brighter above the flame.
+            float pool=exp(-dot(f*vec2(.62,.48),f*vec2(.62,.48))*1.6);
+            pool+=.55*exp(-dot(f*vec2(1.7,1.4),f*vec2(1.7,1.4)));
+            pool*=1.+.25*smoothstep(-.2,1.2,f.y);
+            // Shadow fan below the cup: it widens with depth and swings
+            // opposite the flame, further the lower it falls.
+            float below=-vWall.y-.95;
+            float w=.22+.42*max(below,0.);
+            float cx=-sway*(1.2+1.6*max(below,0.));
+            float fan=smoothstep(w,w*.45,abs(vWall.x-cx))*smoothstep(0.,.35,below)*exp(-max(below,0.)*.35);
+            // The backplate's own small shadow just above the arm.
+            float plate=smoothstep(.55,.25,length((vWall-vec2(-sway*.5,-.85))*vec2(1.,1.6)));
+            float lit=pool*(1.-.82*fan)*(1.-.5*plate)*glow;
+            float edge=smoothstep(3.5,2.4,abs(vWall.x))*smoothstep(4.4,3.,abs(vWall.y+.4));
+            vec3 warm=mix(vec3(1.,.55,.22),vec3(1.,.8,.55),smoothstep(.3,1.,pool));
+            gl_FragColor=vec4(warm*lit*edge*.42*(1.-.5*stormFlash),1.);
+          }`
+      }));
+      const wash = add(new THREE.InstancedMesh(geo(new THREE.PlaneGeometry(1, 1)), washMat, spots.length));
       spots.forEach(([side, z], i) => {
         const wx0 = side * ROOM.side;
         d.rotation.set(0, 0, Math.PI / 2); d.position.set(wx0 - side * .04, 2.6, z); d.scale.set(1, 1, 1); d.updateMatrix(); plate.setMatrixAt(i, d.matrix);
         d.position.set(wx0 - side * .38, 2.55, z); d.updateMatrix(); arm.setMatrixAt(i, d.matrix);
         d.rotation.set(0, 0, 0); d.position.set(wx0 - side * .72, 2.62, z); d.updateMatrix(); cup.setMatrixAt(i, d.matrix);
-        d.rotation.set(0, -side * Math.PI / 2, 0); d.position.set(wx0 - side * .03, 3.2, z); d.scale.set(6, 6, 1); d.updateMatrix(); wash.setMatrixAt(i, d.matrix);
+        d.rotation.set(0, -side * Math.PI / 2, 0); d.position.set(wx0 - side * .03, 2.7 + .75 + .14 - .4, z); d.scale.set(7, 8, 1); d.updateMatrix(); wash.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
         candle(wx0 - side * .72, 2.7, z, .75, .07);
+        wash.setColorAt(i, new THREE.Color(flames.at(-1).p / 6.283, 0, 0));
       });
     }
 
@@ -1200,6 +1365,7 @@
       // gutter (0..1) leans every flame over and shrinks it, as if a door
       // opened somewhere. Set by the renderer on a dealer bust.
       const g = Math.max(0, gutter - Math.max(0, t - gutterAt) * .6);
+      sconceGutter.value = g;
       for (const c of flames) {
         const h = (.14 + .028 * Math.sin(t * 7 + c.p * 5 + Math.sin(3 * t + c.p)) + .018 * Math.sin(t * 13 + c.p)) * (1 - .75 * g);
         const lean = .2 * Math.sin(t * 5.5 + c.p) + g * .9;
@@ -1215,6 +1381,20 @@
       for (const [t, col] of [[0, '#fff3d0b0'], [.15, '#ffc47060'], [.45, '#f7902026'], [1, '#ff750000']]) gr.addColorStop(t, col);
       x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
       const m = basic({map: tex(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .5, side: THREE.DoubleSide});
+      // Each glow turns to face the viewer (so a sconce on a side wall is
+      // not seen edge-on) and breathes with its own flame.
+      m.onBeforeCompile = shader => {
+        shader.uniforms.roomTime = time;
+        shader.vertexShader = 'uniform float roomTime;\nvarying float vBreath;\n' + shader.vertexShader.replace('#include <project_vertex>', `
+          vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(0., 0., 0., 1.);
+          mvPosition.xy += transformed.xy * vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
+          gl_Position = projectionMatrix * mvPosition;
+          float seed = dot(instanceMatrix[3].xyz, vec3(1.7, 3.1, 2.3));
+          vBreath = .82 + .12 * sin(roomTime * 7. + seed) + .07 * sin(roomTime * 13. + seed * 1.7);
+        `);
+        shader.fragmentShader = 'varying float vBreath;\n' + shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= vBreath;');
+      };
+      m.customProgramCacheKey = () => 'manor-halo-v2';
       const inst = keep(new THREE.InstancedMesh(geo(new THREE.PlaneGeometry()), m, halos.length));
       const d = new THREE.Object3D(), world = new THREE.Vector3();
       group.updateMatrixWorld(true);
@@ -1289,7 +1469,7 @@
     }
     for (const step of motions) step(0);
     update(camera);
-    return {group, motions, update, flash,
+    return {group, motions, update, flash, mirror,
       gutter(at) { gutter = 1; gutterAt = at; },
       playPiano(at) { piano.play(at); },
       lightAnchors: [new THREE.Vector3(-8.3, .9, ROOM.back + 2.2), new THREE.Vector3(6.5, .6, ROOM.back + 2.2), new THREE.Vector3(0, ROOM.ceil - 3.6, -5.5)],
