@@ -4018,7 +4018,10 @@
       // Two candlelit consoles and the chandelier flicker independently.
       manor.lightAnchors.forEach((anchor,i)=>{
         const lamp=new THREE.PointLight('#ffb066',i===2?16:12,i===2?20:14,2);lamp.position.copy(anchor);scenery.add(lamp);
-        motions.push(t=>{lamp.intensity=(i===2?16:12)*(1+.09*Math.sin(7.3*t+i*2)+.05*Math.sin(13.1*t+i)+.04*Math.sin(2.1*t+i*4));});
+        // The light sways with the flames, so shading in the room shifts.
+        const home=lamp.position.clone();
+        motions.push(t=>{lamp.intensity=(i===2?16:12)*(1+.09*Math.sin(7.3*t+i*2)+.05*Math.sin(13.1*t+i)+.04*Math.sin(2.1*t+i*4));
+          lamp.position.set(home.x+.22*Math.sin(1.9*t+i*3)+.08*Math.sin(5.3*t+i),home.y+.1*Math.sin(4.1*t+i*2),home.z+.18*Math.sin(2.6*t+i*5));});
       });
     }else if(index===0){
       barCandles();
