@@ -1,6 +1,10 @@
-**Status snapshot:** 2026-12-20T18:05Z
+**Status snapshot:** 2026-12-20T18:20Z
 
-## HAUNT-004 — manor rain direction, moving candlelight, live mirror, more ghosts (Claude, in progress)
+## HAUNT-004 — manor rain direction, moving candlelight, live mirror, more ghosts published by Claude 2026-12-20T18:15Z
+
+Justin said "Push live when completed" (17:43Z). PR #103 merged as d389ddd8727fcbd4812b1d26475bd5f7c14c8ee8; every CI job passed on 2071905 (WebKit core, shared, worlds, Save reliability, chips, 2D and build-and-launch), no re-runs. gh-pages 3011c6e overlays index.html, haunted-manor.js, table-scene.js and the status/log from main; those blobs match main, sw.js unchanged (no new assets). Pages run 50661569714 succeeded. Live build 759252616585. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks the manor on his iPhone; HAUNT-002 game reactions.
+
+### HAUNT-004 build notes
 
 Justin (17:06Z, 17:07Z): rain runs the wrong way on the pane; light shadows should move; the mirror reflection isn't good; more ghosts. Owner Claude, branch claude/haunt-rain-dir-1797786383 from main de10177. Files: haunted-manor.js, table-scene.js (manor lamps sway), index.html stamp, tests/manor-room.test.mjs, status/log. Build 759252616585. Drops only run down and far rain leans with the wind; sconce light is a breathing, swaying pool with a swinging shadow fan; fire and candle lights move; live planar mirror (replaces a painted canvas that used ctx.filter, unsupported on iPhone); ghosts now life size against the table (were about half size); six more room ghosts (side walls, behind the player, rising from the hearth, over the table, garden) and three seen only in the mirror. Node 98/98, offline+studio+sound 15/15; renders checked; frame time unchanged seated, +13% phone / +27% laptop with the mirror on screen (software GL). Not run: WebKit, iPhone. Next: PR, CI, merge, publish under the standing approval.
 
