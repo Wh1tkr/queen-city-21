@@ -27,6 +27,7 @@
 		C1B1015AAAE7604267845305 /* club.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = C1B15319F9AA9F27D3473D7E /* club.js */; };
 		AB51CF9E671D39B22084CDE1 /* casino-room.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = E1635C74A2F089D612B9E340 /* casino-room.js */; };
 		5C1A7E2B9D3F48A6B0E4C711 /* skyship-deck.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 5C1A7E2B9D3F48A6B0E4C712 /* skyship-deck.js */; };
+		6D2B8F3C0E4A59B7C1F5D821 /* haunted-manor.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 6D2B8F3C0E4A59B7C1F5D822 /* haunted-manor.js */; };
 		B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */ = {isa = PBXBuildFile; fileRef = A218C71A431D4357B932B826 /* table-scene.js */; };
 		BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */ = {isa = PBXBuildFile; fileRef = ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */; };
 		CFE73ED081049AE7C127219D /* table-2d.css in Copy Web Game */ = {isa = PBXBuildFile; fileRef = 86B23DD5192EA33C91AB70F3 /* table-2d.css */; };
@@ -91,6 +92,7 @@
 				C1B1015AAAE7604267845305 /* club.js in Copy Web Game */,
 				AB51CF9E671D39B22084CDE1 /* casino-room.js in Copy Web Game */,
 				5C1A7E2B9D3F48A6B0E4C711 /* skyship-deck.js in Copy Web Game */,
+				6D2B8F3C0E4A59B7C1F5D821 /* haunted-manor.js in Copy Web Game */,
 				B831AEBCB8A149CAB2D7658A /* table-scene.js in Copy Web Game */,
 				BB19F46D019D4C89AC63F729 /* table-scene.css in Copy Web Game */,
 				CFE73ED081049AE7C127219D /* table-2d.css in Copy Web Game */,
@@ -147,6 +149,7 @@
 		C1B15319F9AA9F27D3473D7E /* club.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "club.js"; sourceTree = "<group>"; };
 		E1635C74A2F089D612B9E340 /* casino-room.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "casino-room.js"; sourceTree = "<group>"; };
 		5C1A7E2B9D3F48A6B0E4C712 /* skyship-deck.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "skyship-deck.js"; sourceTree = "<group>"; };
+		6D2B8F3C0E4A59B7C1F5D822 /* haunted-manor.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "haunted-manor.js"; sourceTree = "<group>"; };
 		A218C71A431D4357B932B826 /* table-scene.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "table-scene.js"; sourceTree = "<group>"; };
 		ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "table-scene.css"; sourceTree = "<group>"; };
 		86B23DD5192EA33C91AB70F3 /* table-2d.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "table-2d.css"; sourceTree = "<group>"; };
@@ -255,6 +258,7 @@
 				C1B15319F9AA9F27D3473D7E /* club.js */,
 				E1635C74A2F089D612B9E340 /* casino-room.js */,
 				5C1A7E2B9D3F48A6B0E4C712 /* skyship-deck.js */,
+				6D2B8F3C0E4A59B7C1F5D822 /* haunted-manor.js */,
 				A218C71A431D4357B932B826 /* table-scene.js */,
 				ED4F1E58B08C49FCAFCE9FB8 /* table-scene.css */,
 				86B23DD5192EA33C91AB70F3 /* table-2d.css */,

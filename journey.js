@@ -11,7 +11,7 @@
   const ROUND_LIMIT = 25;
   const HISTORY_LIMIT = 150;
   const MAX_TIME = 8640000000000000;
-  const WORLD_IDS = ['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas', 'skyship'];
+  const WORLD_IDS = ['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas', 'skyship', 'manor'];
   const LIMITS = {lessons:3, strategyCorrect:50, flashcardsLearned:5, workouts:1, savedDesigns:1};
   const RESULTS = ['win', 'lose', 'bust', 'push', 'bj', 'even'];
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);

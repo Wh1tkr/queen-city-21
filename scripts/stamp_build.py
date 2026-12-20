@@ -6,7 +6,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / "index.html"
 source = page.read_bytes().replace(b"\r\n", b"\n")
-assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', 'snd/skyship-wind-v1.mp3', "snd/jessica-v1.mp3", "snd/roger-v1.mp3", "chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "skyship-deck.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "vendor/qc21-post.js", "vendor/qc21-trees.js", "sw.js",
+assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', 'snd/skyship-wind-v1.mp3', 'snd/manor-storm-v1.mp3', 'snd/manor-thunder-v1.mp3', "snd/jessica-v1.mp3", "snd/roger-v1.mp3", "chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "skyship-deck.js", "haunted-manor.js", "table-scene.js", "table-scene.css", "table-2d.css", "vendor/three.module.min.js", "vendor/qc21-post.js", "vendor/qc21-trees.js", "sw.js",
           "img/terrace-wide.webp", "img/terrace-tall.webp",
           "img/train/lesson1.webp", "img/train/lesson2.webp", "img/train/lesson3.webp", "img/train/lesson4.webp", "img/train/lesson5.webp", "img/train/lesson6.webp",
           "cards/back-riverboat.webp", "cards/back-peacock.webp", "cards/back-celestial.webp", "cards/back-botanical.webp", "cards/back-koi.webp", "cards/back-glass.webp", "img/club/dealer-emerald.webp", "img/club/dealer-tuxedo.webp", "img/club/dealer-riverboat.webp", "img/club/dealer-evening.webp",
@@ -16,7 +16,8 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jes
           "img/worlds/grove-front.webp", "img/worlds/abyss-front.webp", "img/worlds/volcanic-front.webp", "img/worlds/skyship-front.webp",
           "img/worlds/grove-hd.webp", "img/worlds/abyss-hd.webp", "img/worlds/volcanic-hd.webp", "img/worlds/skyship-hd.webp",
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
-          "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp", "img/worlds/skyship-preview.webp",
+          "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp", "img/worlds/skyship-preview.webp", "img/worlds/manor-preview.webp",
+          "img/worlds/manor-garden.webp", "img/worlds/manor-eyes.webp", "img/worlds/manor-portrait-lady.webp", "img/worlds/manor-portrait-gentleman.webp", "img/worlds/manor-portrait-child.webp", "img/worlds/manor-ghost-lady.webp", "img/worlds/manor-ghost-child.webp", "img/worlds/manor-ghost-butler.webp", "img/worlds/manor-ghost-wraith.webp", "img/worlds/manor-ghost-face.webp",
           "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",
           "img/materials/stone_wall_diff_1k.jpg", "img/materials/stone_wall_nor_gl_1k.jpg", "img/materials/stone_wall_rough_1k.jpg",
           "img/materials/dark_wood_diff_1k.jpg", "img/materials/dark_wood_nor_gl_1k.jpg", "img/materials/dark_wood_rough_1k.jpg",
@@ -37,7 +38,7 @@ else:
                     lambda match: stamp + b"\n" + match[1], source, count=1)
 # A fresh page must also request its matching session guard, room builder, renderer and stylesheets when an
 # older browser HTTP cache exists before the offline helper takes control.
-for name in ("chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "skyship-deck.js", "table-scene.js", "table-scene.css", "table-2d.css"):
+for name in ("chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css", "casino-room.js", "skyship-deck.js", "haunted-manor.js", "table-scene.js", "table-scene.css", "table-2d.css"):
     version = hashlib.sha256((root / name).read_bytes()).hexdigest()[:16].encode()
     pattern = rb'((?:src|href)="' + re.escape(name.encode()) + rb')(?:\?v=[0-9a-f]+)?(")'
     source, count = re.subn(pattern, lambda match: match[1] + b"?v=" + version + match[2], source)
