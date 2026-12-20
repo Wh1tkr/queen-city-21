@@ -29,7 +29,7 @@
   function options(value, input = {}) {
     const d = DEN.includes(+value) ? +value : 1;
     return { value: d, color: /^#[0-9a-f]{6}$/i.test(input.color) ? input.color.toLowerCase() : COLORS[DEN.indexOf(d)],
-      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian', 'deco', 'pearl', 'grove', 'tide', 'ember', 'lodge', 'skyship'].includes(input.style) ? input.style : 'photo',
+      style: ['photo', 'ceramic', 'gilded', 'neon', 'obsidian', 'deco', 'pearl', 'grove', 'tide', 'ember', 'lodge', 'skyship', 'manor'].includes(input.style) ? input.style : 'photo',
       edge: ['classic', 'wide', 'fine', 'solid'].includes(input.edge) ? input.edge : 'classic', lighting: input.lighting !== false };
   }
   const keyOf = o => [o.value, o.color, o.style, o.edge, +o.lighting].join('|');
@@ -62,7 +62,10 @@
     // Christmas Lodge: cream inserts, pine green accents, holly and snow.
     lodge: o => ({ base: o.color, accent: '#f6efdc', secondary: '#2f6b45', paper: '#f7f1e1', ink: '#3b2a22', line: '#b2873f' }),
     // Skyship Deck: sun-warmed clay, brass inserts, a sky-blue chart paper and a compass rose.
-    skyship: o => ({ base: mix(o.color, '#5a3a22', .12), accent: '#e8c98a', secondary: '#2d4f73', paper: '#efe3c8', ink: '#2a2f45', line: '#a77b3c' })
+    skyship: o => ({ base: mix(o.color, '#5a3a22', .12), accent: '#e8c98a', secondary: '#2d4f73', paper: '#efe3c8', ink: '#2a2f45', line: '#a77b3c' }),
+    // Haunted Manor: smoke-darkened clay, bone inserts, tarnished gilt, a
+    // candle flames beside the value.
+    manor: o => ({ base: mix(o.color, '#1a1016', .34), accent: '#e6dcc6', secondary: '#6a1424', paper: '#ece3cf', ink: '#2a1418', line: '#a8844a' })
   };
   function leaf(x, a, r, len, w, color, tilt = 0) {
     x.save(); x.rotate(a); x.translate(r, 0); x.rotate(tilt); x.fillStyle = color; x.beginPath();
@@ -123,6 +126,23 @@
         x.restore();
       }
       circle(x, 143, null, '#b2873f', 1.4);
+    } else if (o.style === 'manor') {
+      // A gothic quatrefoil frame and two candle flames beside the value.
+      x.save(); circle(x, 149); x.clip();
+      const dusk = x.createRadialGradient(0, 0, 40, 0, 0, 150);
+      dusk.addColorStop(0, '#6a142400'); dusk.addColorStop(1, '#6a142438'); circle(x, 150, dusk);
+      x.strokeStyle = '#a8844a90'; x.lineWidth = 2.2;
+      for (let i = 0; i < 4; i++) { const a = i * TAU / 4; x.beginPath(); x.arc(Math.cos(a) * 34, Math.sin(a) * 34, 96, a - .9, a + .9); x.stroke(); }
+      x.restore();
+      for (const side of [-1, 1]) {
+        x.save(); x.translate(side * 112, 40);
+        x.fillStyle = '#e6dcc6'; x.fillRect(-5, -8, 10, 26);
+        const f = x.createRadialGradient(0, -18, 0, 0, -18, 14); f.addColorStop(0, '#fff2c0'); f.addColorStop(.6, '#f0a640c0'); f.addColorStop(1, '#f0a64000');
+        x.fillStyle = f; x.beginPath(); x.ellipse(0, -18, 7, 13, 0, 0, TAU); x.fill(); x.restore();
+      }
+      x.fillStyle = '#a8844a';
+      for (let i = 0; i < 24; i++) { const a = i * TAU / 24; x.beginPath(); x.arc(Math.cos(a) * 143, Math.sin(a) * 143, 2.2, 0, TAU); x.fill(); }
+      circle(x, 135, null, '#a8844a', 1.4);
     } else if (o.style === 'skyship') {
       // A navigator's compass rose behind the value, a riveted brass ring
       // and two small clouds either side, clear of the lettering.
@@ -202,7 +222,7 @@
         x.save(); x.rotate(s.center); x.fillStyle = s.color;
         x.fillRect(173, -Math.tan(s.width / 2) * r, 85, Math.tan(s.width / 2) * r * 2); x.restore();
       }
-      grain(x, 512, 1781 + o.value, o.style === 'ceramic' || o.style === 'pearl' || o.style === 'tide' || o.style === 'lodge' || o.style === 'skyship' ? .055 : .13);
+      grain(x, 512, 1781 + o.value, o.style === 'ceramic' || o.style === 'pearl' || o.style === 'tide' || o.style === 'lodge' || o.style === 'skyship' || o.style === 'manor' ? .055 : .13);
       x.restore();
       circle(x, 253, null, '#10182048', 2);
       circle(x, 248, null, '#fff7e932', 2);

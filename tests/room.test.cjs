@@ -4,26 +4,28 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const html = require('node:fs').readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
 const section = (start,end) => html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
-const worlds = ['casino','orbital','grove','abyss','volcanic','christmas','skyship'];
+const worlds = ['casino','orbital','grove','abyss','volcanic','christmas','skyship','manor'];
 
 for(const stereo of [true,false])test('room activity alternates and shuts down on mute or world change, stereo='+stereo,async()=>{
   const set={look:{},tableView:'cinematic',ambience:true};
   const timers=new Set(),live=new Set();
-  let starts=0,pans=0;const floor={},wind={},offsets=[],windLoops=[];
+  let starts=0,pans=0,listeners=0;const floor={},wind={},storm={},thunder={},offsets=[],windLoops=[],stormLoops=[];
   const param={setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}};
   const node=()=>({gain:{...param},frequency:{...param},Q:{},playbackRate:{},
-    connect(dest){return dest},disconnect(){},start(t,offset){starts++;live.add(this);if(this.buffer===floor)offsets.push(offset);if(this.buffer===wind)windLoops.push([this.loop,this.loopStart,this.loopEnd,offset])},stop(end){if(!end)live.delete(this)}});
+    connect(dest){return dest},disconnect(){},start(t,offset){starts++;live.add(this);if(this.buffer===floor)offsets.push(offset);if(this.buffer===wind)windLoops.push([this.loop,this.loopStart,this.loopEnd,offset]);if(this.buffer===storm)stormLoops.push([this.loop,this.loopStart,this.loopEnd,offset])},stop(end){if(!end)live.delete(this)}});
   const ac={currentTime:1,createBuffer:()=>({getChannelData:()=>new Float32Array(10)}),
     createGain:node,createBiquadFilter:node,createOscillator:node,createBufferSource:node};
   if(stereo)ac.createStereoPanner=()=>({...node(),pan:{...param,linearRampToValueAtTime(){pans++}}});
   const sync=vm.runInNewContext(section('const extraCues=', 'const extraTracks=')+section('let soundscape=null','function updateAmbience')+'syncSoundscape',{
-    ac,speaking:null,document:{hidden:false},extraTrack:async name=>name==='skyship-wind'?wind:floor,P:{set},effectBus:node(),soundUnlocked:true,wantsAmbience:()=>set.ambience,trackHeld:false,
+    ac,speaking:null,document:{hidden:false,addEventListener(){listeners++},removeEventListener(){listeners--}},extraTrack:async name=>({'skyship-wind':wind,'manor-storm':storm,'manor-thunder':thunder})[name]||floor,P:{set},effectBus:node(),soundUnlocked:true,wantsAmbience:()=>set.ambience,trackHeld:false,
     nativeTable:true,BUF:new Proxy({},{get:()=>({})}),setTimeout(fn){timers.add(fn);return fn},clearTimeout(fn){timers.delete(fn)}
   });
   for(const world of worlds){
     set.look.world=world;sync();sync();await Promise.resolve();
-    // Skyship adds its recorded wind loop to the synthetic bed and swell.
-    assert.equal(live.size,world==='skyship'?3:2,world);
+    // Skyship and the Manor add a recorded loop to the synthetic bed and swell.
+    assert.equal(live.size,world==='skyship'||world==='manor'?3:2,world);
+    // Only the Manor listens for lightning strikes, and only while it is open.
+    assert.equal(listeners,world==='manor'?1:0,world);
     for(let i=0;i<12;i++){
       assert.equal(timers.size,1);
       const [tick]=timers;timers.delete(tick);
@@ -35,8 +37,9 @@ for(const stereo of [true,false])test('room activity alternates and shuts down o
   assert.equal(new Set(offsets).size,6);
   // One seamless 24 s period, read from inside the 30 s file.
   assert.deepEqual(windLoops,[[true,3,27,3]]);
+  assert.deepEqual(stormLoops,[[true,3,27,3]]);
   set.ambience=false;sync();
-  assert.equal(timers.size,0);assert.equal(live.size,0);
+  assert.equal(timers.size,0);assert.equal(live.size,0);assert.equal(listeners,0);
 });
 
 test('the dealer calls soft totals and outcomes without describing a hidden card',()=>{

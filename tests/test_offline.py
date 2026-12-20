@@ -125,10 +125,10 @@ class OfflineAndLoadingTests(unittest.TestCase):
         # Session ownership is required at boot; both table stylesheets and
         # the on-demand 3D scene must be available after losing the connection.
         assets = page.evaluate("""async () => Promise.all(
-            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js',
+            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'haunted-manor.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js',
              ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
                  .map(el => el.getAttribute('src') || el.getAttribute('href'))
-                 .filter(path => /(?:(?:chip-art|session-guard|journey|daily|club|journey-ui|casino-room|skyship-deck)\\.js|table-scene\\.(?:js|css)|(?:table-2d|journey-ui)\\.css)(\\?|$)/.test(path)),
+                 .filter(path => /(?:(?:chip-art|session-guard|journey|daily|club|journey-ui|casino-room|skyship-deck|haunted-manor)\\.js|table-scene\\.(?:js|css)|(?:table-2d|journey-ui)\\.css)(\\?|$)/.test(path)),
              ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas', 'skyship']
                  .flatMap(world => ['img/worlds/' + world + '.png',
                                     'img/worlds/' + world + '-preview.webp']),
@@ -139,6 +139,9 @@ class OfflineAndLoadingTests(unittest.TestCase):
                  'brown_mud_leaves_01_diff_1k.webp', 'brown_mud_leaves_01_nor_gl_1k.webp', 'brown_mud_leaves_01_rough_1k.webp', 'rock_ground_diff_1k.webp', 'rock_ground_nor_gl_1k.webp', 'rock_ground_rough_1k.webp', 'bark_brown_02_diff_1k.webp', 'bark_brown_02_nor_gl_1k.webp', 'bark_brown_02_rough_1k.webp', 'wood_planks_diff_1k.webp', 'wood_planks_nor_gl_1k.webp', 'wood_planks_rough_1k.webp']
                  .map(file => 'img/materials/' + file),
              ...['grove', 'abyss', 'volcanic', 'skyship'].flatMap(world => ['img/worlds/' + world + '-hd.webp', 'img/worlds/' + world + '-front.webp']),
+             ...['manor-preview', 'manor-garden', 'manor-eyes', 'manor-portrait-lady', 'manor-portrait-gentleman', 'manor-portrait-child',
+                 'manor-ghost-lady', 'manor-ghost-child', 'manor-ghost-butler', 'manor-ghost-wraith', 'manor-ghost-face'].map(name => 'img/worlds/' + name + '.webp'),
+             'snd/manor-storm-v1.mp3', 'snd/manor-thunder-v1.mp3',
              ...['caban_grey_1k.webp', 'caban_nor_gl_1k.webp', 'leather_white_grey_1k.webp', 'leather_white_nor_gl_1k.webp', 'leather_white_rough_512.webp', 'rough_linen_grey_512.webp', 'rough_linen_nor_gl_1k.webp', 'scuba_suede_grey_512.webp', 'scuba_suede_nor_gl_1k.webp', 'velour_velvet_grey_512.webp', 'velour_velvet_nor_gl_1k.webp', 'wood_table_001_nor_gl_1k.webp', 'wood_table_001_rough_512.webp', 'wood_table_001_tint_1k.webp']
                  .map(file => 'img/materials/table/' + file),
              'img/worlds/casino-back-bar-v1.webp'].map(async path => {

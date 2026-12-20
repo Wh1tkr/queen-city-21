@@ -13,7 +13,7 @@
   let THREE, renderer, scene, camera, host, table, railMat, woodMat, feltMat, trimMat, edgeMat;
   let feltTexture, leatherTexture, woodTexture, environment, environmentSource, environmentTarget, carbonTexture, stoneTexture, feltKind='baize';
   let key, rim, glow, hemisphere, fill, stitchLines, frame = 0, resizeObserver, visibleObserver, mounted = false, disposed = false;
-  let casinoRoom, casinoReflection, casinoProbeDirty = false, skyship = null;
+  let casinoRoom, casinoReflection, casinoProbeDirty = false, skyship = null, manor = null;
   let width = 0, height = 0, lastLook = '', phase = 'bet', mountPromise, rendered = false, frames = 0;
   let shoePile, shoeLip, discardPile, discardTop, equipmentMats, rolls = [], looseStacks = [];
   let state = { look: {} }, chipMats = [], chipTextures = [], shadowDirty = true;
@@ -241,6 +241,11 @@
           const c=Math.cos(a),s=Math.sin(a),k=Math.pow(Math.abs(s),2.6);
           return [7.55*Math.sign(s)*Math.pow(Math.abs(s),.86),6.3*c*(1+.035*Math.max(0,c))-.02*k];
         });
+      case 'manor': // A Victorian card table: a serpentine oval with carved lobes.
+        return wave(a=>{
+          const s=Math.sin(a),c=Math.cos(a),r=1+.03*Math.cos(6*a)+.012*Math.cos(12*a);
+          return [7.42*s*r,6.32*c*r];
+        });
     }
   }
 
@@ -323,8 +328,8 @@
     const beam=(w,h,mat)=>surface([[-w,.052],[-w+.08,h-.08],[-w+.16,h],[w-.12,h],
       [w,h-.09],[w,-.12],[-w,-.12],[-w,.052]],mat);
     // Solid apron and underside, with a different reveal for each construction.
-    const depth=[1.01,.64,1.26,.89,1.38,.96,1.08][index];
-    const outer=[.56,.63,.69,.51,.51,.55,.6][index];
+    const depth=[1.01,.64,1.26,.89,1.38,.96,1.08,1.12][index];
+    const outer=[.56,.63,.69,.51,.51,.55,.6,.6][index];
     surface([[-.48,.051],[outer-.06,.051],[outer,-.025],[outer,-depth+.1],
       [outer-.09,-depth],[-5.9,-depth],[-6.26,-depth]],woodMat);
     const bottom=surface([[.32,-depth],[0,-depth]],woodMat,true);
@@ -449,6 +454,37 @@
           brace.rotation.set(-c*.52,0,s*.52);
         }
         break;
+      case 'manor': {
+        // Mahogany rail over a carved, gilt-beaded apron, standing on four
+        // cabriole legs that end in ball-and-claw feet.
+        roll(0,.15,.4,.36,railMat);
+        roll(.43,.02,.05,.05,trimMat);
+        band(.6,-.1,.14,.5,woodMat);band(.62,-.62,.1,.06,trimMat);band(.58,-.72,.14,.3,woodMat);
+        for(let j=0;j<4;j++){
+          const a=Math.PI/4+j*Math.PI/2,s=Math.sin(a),c=Math.cos(a);
+          // Knee swells out, ankle tucks in, foot steps out again.
+          const leg=new THREE.CatmullRomCurve3([[4.3,-.9],[4.95,-1.9],[4.55,-3.2],[3.95,-4.5],[4.15,-5.15]]
+            .map(([r,y])=>new THREE.Vector3(r*s*1.12,y,r*c*.92-.5)));
+          const tube=new THREE.TubeGeometry(leg,24,.4,12);
+          const pos=tube.attributes.position,v=new THREE.Vector3();
+          for(let ring=0;ring<=24;ring++){
+            const t=ring/24,center=leg.getPointAt(t),radius=1.25-.55*t+.35*Math.exp(-Math.pow((t-.22)/.12,2));
+            for(let k=0;k<=12;k++){const i=ring*13+k;v.fromBufferAttribute(pos,i).sub(center).multiplyScalar(radius).add(center);pos.setXYZ(i,v.x,v.y,v.z);}
+          }
+          tube.computeVertexNormals();
+          mesh(tube,woodMat,body).castShadow=true;
+          const foot=mesh(new THREE.SphereGeometry(.42,16,12),trimMat,body);foot.position.set(4.15*s*1.12,-5.17,4.15*c*.92-.5);foot.scale.y=.8;foot.castShadow=true;
+          for(let k=0;k<3;k++){
+            const claw=mesh(new THREE.ConeGeometry(.12,.55,8),woodMat,body),b=a+(k-1)*.7;
+            claw.position.set(4.15*s*1.12+.3*Math.sin(b),-5.3,4.15*c*.92-.5+.3*Math.cos(b));claw.rotation.set(Math.cos(b)*1.1,0,-Math.sin(b)*1.1);
+          }
+        }
+        // A turned central pedestal with a gilt collar steadies the top.
+        post(0,0,1.6,.9,-.95,-1.6,woodMat,24);
+        post(0,0,.95,.95,-1.6,-1.75,trimMat,24);
+        post(0,0,.7,1.1,-1.75,-3.4,woodMat,24);
+        break;
+      }
     }
     roll(-.47,.063,.033,.014,trimMat);
   }
@@ -466,7 +502,7 @@
   }
   function finishChip(mats) {
     const style=state.look?.chipStyle||'photo';
-    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02],grove:[.8,.66,.01],tide:[.55,.38,.02],skyship:[.74,.6,.03],ember:[.72,.58,.04],lodge:[.76,.64,.01]};
+    const finishes={photo:[.82,.69,.01],ceramic:[.74,.63,0],gilded:[.78,.54,.045],obsidian:[.68,.51,.025],neon:[.78,.63,.01],deco:[.76,.52,.05],pearl:[.6,.42,.02],grove:[.8,.66,.01],tide:[.55,.38,.02],skyship:[.74,.6,.03],manor:[.7,.58,.035],ember:[.72,.58,.04],lodge:[.76,.64,.01]};
     const [edgeRoughness,faceRoughness,metalness]=finishes[style]||finishes.photo;
     mats.forEach((m,face)=>{
       m.roughness=face?faceRoughness:edgeRoughness;
@@ -898,7 +934,7 @@
       x.save();x.translate(192,182);x.lineJoin='round';
       const rim=(r)=>{
         x.beginPath();
-        const sides=[8,6,48,64,12,64,16][worldIndex];
+        const sides=[8,6,48,64,12,64,16,12][worldIndex];
         for(let j=0;j<sides;j++){
           const a=2*Math.PI*(j+(worldIndex===0?.5:0))/sides;
           const size=r*(worldIndex===2?1+.042*Math.cos(8*a):worldIndex===4&&j%2?.88:1);
@@ -1486,7 +1522,7 @@
     for(const type of ['pointerdown','pointerup','pointermove','pointercancel','lostpointercapture','wheel'])inputHost[on?'addEventListener':'removeEventListener'](type,touch,{passive:false,capture:true});
     if(!on)inputHost=null;
   }
-  const worlds=['casino','orbital','grove','abyss','volcanic','christmas','skyship'];
+  const worlds=['casino','orbital','grove','abyss','volcanic','christmas','skyship','manor'];
   // Panorama area covered by each world's sharp front image: 144 degrees
   // around the dealer's side (U .3-.7 of the seam-trimmed panorama) and rows
   // 133-710 of the 887-pixel source, upscaled 4x.
@@ -1521,7 +1557,7 @@
   function fitRail(world,trim,light){
     const kit=railInlays,pose=new THREE.Object3D(),color=new THREE.Color();
     for(const batch of Object.values(kit))batch.count=0;
-    const count={casino:32,orbital:24,grove:40,abyss:28,volcanic:36,christmas:32,skyship:36}[world];
+    const count={casino:32,orbital:24,grove:40,abyss:28,volcanic:36,christmas:32,skyship:36,manor:30}[world];
     for(let i=0;i<count;i++){
       const span=perimeter.total/count,t=i/count;
 
@@ -1579,6 +1615,12 @@
           set(kit.strip,0,.512,0,span*.96,.018,.07,'#6b4a2c');
           for(const k of [-1,1])set(kit.lens,k*span*.32,.53,0,.06,.05,.06,trim);
           set(kit.lens,0,.536,0,.1,.05,.1,trim);
+          break;
+        case 'manor':
+          // Gilt beading with a carved rosette at each panel.
+          set(kit.strip,0,.512,0,span*.94,.016,.05,trim);
+          set(kit.cut,0,.53,0,.11,.05,.11,trim,Math.PI/4);
+          set(kit.lens,0,.556,0,.05,.04,.05,'#5a1220');
       }
     }
     for(const batch of Object.values(kit)){
@@ -1654,9 +1696,14 @@
             x.beginPath();x.moveTo(0,-r);x.lineTo(.075,-.07);x.lineTo(0,0);x.closePath();x.fill();
             line([[0,-r],[-.075,-.07],[0,0]],.02);x.restore();
           }
+          break;
+        case 'manor': // a skeleton key under a gothic arch
+          line([[-.3,.42],[-.3,-.1],[-.17,-.36],[0,-.5],[.17,-.36],[.3,-.1],[.3,.42]],.026);
+          ring(.09,.09,.03);x.save();x.translate(0,-.18);ring(.07,.07,.024);x.restore();
+          line([[0,-.09],[0,.34]],.034);line([[0,.24],[.1,.24]],.03);line([[0,.32],[.08,.32]],.03);
       }
     }
-    const count={casino:40,orbital:24,grove:48,abyss:36,volcanic:32,christmas:40,skyship:32}[world];
+    const count={casino:40,orbital:24,grove:48,abyss:36,volcanic:32,christmas:40,skyship:32,manor:30}[world];
     x.globalAlpha=.39;ring(7.54,5.65,.03);ring(6.87,5.04);
     x.strokeStyle=light;ring(6.96,5.12,.024);x.strokeStyle=trim;
     for(let i=0;i<count;i++){
@@ -1893,6 +1940,29 @@
           for(const k of [-1,1]){line([[k*.55,.18],[k*.75,.36]],.025);x.save();x.translate(k*.79,.39);x.rotate(.5);x.scale(1,.25);dot(0,0,.16);x.restore();}
           x.restore();
           x.save();x.translate(4.75,0);x.scale(1.35,1.35);pigment(light,.82);motif();x.restore();
+          break;
+        }
+        case 'manor': {
+          // Engraved gothic tracery, a candle in a holder, bats under a
+          // crescent moon and a raven perched on a skull at the end.
+          pigment(trim,.55);x.lineWidth=.022;
+          for(let j=0;j<4;j++){
+            const u=.9+j*.95;
+            x.beginPath();x.moveTo(u-.32,.55);x.lineTo(u-.32,-.2);x.quadraticCurveTo(u-.3,-.52,u,-.68);x.quadraticCurveTo(u+.3,-.52,u+.32,-.2);x.lineTo(u+.32,.55);x.stroke();
+            x.beginPath();x.arc(u,-.18,.14,0,tau);x.stroke();
+          }
+          pigment(light,.75);x.save();x.translate(2.35,.05);
+          x.fillRect(-.07,-.3,.14,.5);fill([[-.22,.2],[.22,.2],[.15,.3],[-.15,.3]]);
+          x.beginPath();x.moveTo(0,-.62);x.quadraticCurveTo(.1,-.42,0,-.34);x.quadraticCurveTo(-.1,-.42,0,-.62);x.fill();x.restore();
+          pigment(trim,.8);x.beginPath();x.arc(3.4,-.35,.24,0,tau);x.fill();pigment('#000',.0);
+          x.save();x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.beginPath();x.arc(3.49,-.4,.22,0,tau);x.fill();x.restore();
+          pigment(trim,.75);
+          for(const [u,v,k] of [[3.0,.25,.8],[3.65,.15,.6],[3.35,.45,.5]]){
+            x.save();x.translate(u,v);x.scale(k,k);
+            x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-.12,-.12,-.3,-.05);x.quadraticCurveTo(-.22,0,-.24,.06);x.quadraticCurveTo(-.12,.0,0,.06);
+            x.quadraticCurveTo(.12,0,.24,.06);x.quadraticCurveTo(.22,0,.3,-.05);x.quadraticCurveTo(.12,-.12,0,0);x.fill();x.restore();
+          }
+          x.save();x.translate(4.75,0);x.scale(1.3,1.3);pigment(trim,.82);motif();x.restore();
           break;
         }
       }
@@ -2400,6 +2470,25 @@
     const brass=material({color:'#c99c58',roughness:.3,metalness:.9});
     return {teak,hull,canvas,brass};
   }
+  function manorImage(path){
+    const room=scenery,t=keep(new THREE.TextureLoader().load(new URL(path,scriptURL).href,()=>{
+      if(room===scenery&&!disposed){casinoProbeDirty=true;requestPaint();}
+    }));
+    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    return t;
+  }
+  function manorMaterials(){
+    // Scanned mahogany and stone; the velvet is the table's own scan, dyed oxblood.
+    const mahogany=material({color:'#5a2414',roughness:.48}),darkWood=material({color:'#2c140b',roughness:.55});
+    scanSurface(mahogany,'dark_wood',1.4,{color:'#a05a3c',normal:.45,roughness:.5});
+    scanSurface(darkWood,'dark_wood',1,{color:'#5e3424',normal:.4,roughness:.6});
+    const stone=material({color:'#7f796f',roughness:.8});
+    scanSurface(stone,'stone_wall',1.6,{color:'#9a9284',normal:.7,roughness:.92});
+    const nap=keep(new THREE.TextureLoader().load(new URL('img/materials/table/velour_velvet_grey_512.webp',scriptURL).href,()=>requestPaint()));
+    nap.colorSpace=THREE.SRGBColorSpace;nap.wrapS=nap.wrapT=THREE.RepeatWrapping;nap.repeat.set(3,6);
+    const velvet=keep(new THREE.MeshPhysicalMaterial({color:'#6a1220',roughness:.9,map:nap,sheen:1,sheenRoughness:.45,sheenColor:new THREE.Color('#d0607a')}));
+    return {mahogany,darkWood,stone,velvet};
+  }
   function casinoMaterials(){
     // Scanned albedo, surface normals and roughness remain separate. A
     // metre-scale projection keeps grain from stretching with the joinery.
@@ -2653,7 +2742,10 @@
       {sky:'#cad6e1',ground:'#615044',ambient:1.04,key:'#ffe1bb',power:2.25,pos:[-6,11,2],rim:'#b2c8df',back:.74,fill:'#e2d9ca',front:.74,env:.73,exposure:.99},
       // Golden hour: the low sun stands off the starboard bow, the cloud
       // sea below bounces a cool lilac back up under the envelope.
-      {sky:'#f3d6b6',ground:'#6d5a66',ambient:1.06,key:'#ffd09a',power:2.6,pos:[11,7,-4],rim:'#ffbf8c',back:.8,fill:'#e9dccb',front:.74,env:.84,exposure:1.0}
+      {sky:'#f3d6b6',ground:'#6d5a66',ambient:1.06,key:'#ffd09a',power:2.6,pos:[11,7,-4],rim:'#ffbf8c',back:.8,fill:'#e9dccb',front:.74,env:.84,exposure:1.0},
+      // Haunted Manor: candlelight overhead, cold storm light at the window
+      // behind the dealer; the front fill keeps cards readable.
+      {sky:'#a7a6c4',ground:'#4a2a26',ambient:1.05,key:'#ffcf9a',power:2.05,pos:[-3,12,2],rim:'#8ea4d8',back:.85,fill:'#e2d6c8',front:.74,env:.58,exposure:.96}
     ],p=profiles[index]||profiles[0];
     hemisphere.color.set(p.sky);hemisphere.groundColor.set(p.ground);hemisphere.intensity=p.ambient;
     key.color.set(p.key);key.intensity=p.power;key.position.set(...p.pos);
@@ -2804,9 +2896,9 @@
     return geo;
   }
   function roomFloor(index,random){
-    const indoors=index===0||index===5,natural=index===2||index===4;
+    const indoors=index===0||index===5||index===7,natural=index===2||index===4;
     const [surface,ctx]=canvas(1024);
-    const palette=['#36241b','#48515a','#353c2d','#727b7c','#303136','#513224'];
+    const palette=['#36241b','#48515a','#353c2d','#727b7c','#303136','#513224','#000','#2a1712'];
     ctx.fillStyle=palette[index];ctx.fillRect(0,0,1024,1024);
     if(indoors){
       // Offset tongue-and-groove joints and individual heartwood streaks.
@@ -2853,7 +2945,7 @@
     for(let i=0;i<45000;i++){
       ctx.fillStyle=random()<.5?'#ffd9ab0e':'#0002';ctx.fillRect(random()*1024,random()*1024,2,2);
     }
-    const radius=index===0?25:index===1||index===3||index===5?35:11.4;
+    const radius=index===0?25:index===1||index===3||index===5||index===7?35:11.4;
     const ground=texture(surface,natural?undefined:indoors?[5,5]:[2,2]);
     if(index===1||index===3){
       // Cover the near-down view at maximum zoom without enlarging or
@@ -2949,7 +3041,7 @@
     const shadow=mesh(new THREE.PlaneGeometry(23,19),keep(new THREE.MeshBasicMaterial({map:texture(shade),transparent:true,depthWrite:false})),scenery);
     shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-5.48,-.35);shadow.userData.keepFloor=true;
     if(indoors){
-      const [rug,x]=canvas(1536),rose=index===5;
+      const [rug,x]=canvas(1536),rose=index===5||index===7;
       x.translate(768,768);x.fillStyle=rose?'#5b1b1e':'#122b28';x.fillRect(-768,-768,1536,1536);
       for(const [r,w] of [[756,6],[741,3],[716,1],[683,4],[658,2],[605,1],[593,4]]){
         x.strokeStyle=rose?'#daae76':'#766c51';x.lineWidth=w;x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();
@@ -3902,12 +3994,12 @@
     buildFrame(index);
     scenery=new THREE.Group();scene.add(scenery);
     const random=rng(1951+index);
-    scene.background.set(index===1?'#020611':index===6?'#e0a679':'#070d11');
+    scene.background.set(index===1?'#020611':index===6?'#e0a679':index===7?'#05070b':'#070d11');
     // Open sky needs a warm, distant haze; every enclosed room keeps the dark one.
     scene.fog.color.set(index===6?'#e2ab84':'#070d11');scene.fog.near=index===6?75:43;scene.fog.far=index===6?175:82;
     // The Skyship's distant sister ship cruises about 100 units out.
-    camera.far=index===6?230:100;camera.updateProjectionMatrix();
-    globe.rotation.x=globe.rotation.z=0;skyship=null;
+    camera.far=index===6?230:index===7?130:100;camera.updateProjectionMatrix();
+    globe.rotation.x=globe.rotation.z=0;skyship=null;manor=null;
     if(index!==6)roomFloor(index,random);
     if(index===6){
       skyship=window.QC21Skyship.build(THREE,{parent:scenery,keep,materials:skyshipMaterials(),roomTime,emits,
@@ -3918,6 +4010,16 @@
       }
       // The ship rides a long, slow swell: the horizon sways, the deck stays put.
       motions.push(t=>{globe.rotation.z=.0065*Math.sin(.19*t)+.002*Math.sin(.47*t);globe.rotation.x=.004*Math.sin(.13*t+1.2);});
+    }else if(index===7){
+      manor=window.QC21Manor.build(THREE,{parent:scenery,keep,materials:manorMaterials(),roomTime,emits,floorY:-5.5,
+        phone:softwareGL||matchMedia('(pointer:coarse)').matches,load:manorImage,
+        onStrike:strike=>host.dispatchEvent(new CustomEvent('qc21-thunder',{bubbles:true,detail:{at:strike.at,big:strike.pulses>2}}))});
+      motions.push(...manor.motions);
+      // Two candlelit consoles and the chandelier flicker independently.
+      manor.lightAnchors.forEach((anchor,i)=>{
+        const lamp=new THREE.PointLight('#ffb066',i===2?16:12,i===2?20:14,2);lamp.position.copy(anchor);scenery.add(lamp);
+        motions.push(t=>{lamp.intensity=(i===2?16:12)*(1+.09*Math.sin(7.3*t+i*2)+.05*Math.sin(13.1*t+i)+.04*Math.sin(2.1*t+i*4));});
+      });
     }else if(index===0){
       barCandles();
       casinoRoom=window.QC21CasinoRoom.build(THREE,{parent:scenery,keep,materials:casinoMaterials(),texture,floorY:-5.5,requestPaint});
@@ -3952,11 +4054,12 @@
         3:{color:'#a5cfdb',power:23,position:[5,5,-8],reach:19},
         4:{color:'#ff884e',power:32,position:[-9,-3,-7],reach:17},
         5:{color:'#ffbd79',power:45,position:[0,-.65,-13],reach:22},
-        6:{color:'#ffcf96',power:20,position:[10,6,-8],reach:22}
+        6:{color:'#ffcf96',power:20,position:[10,6,-8],reach:22},
+        7:{color:'#ffb066',power:22,position:[-6,0,-11],reach:18}
       },p=practicals[index];
       const side=new THREE.PointLight(p.color,p.power,p.reach,2);side.position.set(...p.position);scenery.add(side);
-      if(index===5||index===4)motions.push(t=>{
-        const beat=index===5?5.77:1.36;
+      if(index===5||index===4||index===7)motions.push(t=>{
+        const beat=index===5?5.77:index===7?6.4:1.36;
         side.intensity=p.power*(1+.052*Math.sin(beat*t+Math.sin(1.43*t))+.024*Math.sin(beat*t*2.71));
       });
     }
@@ -3969,6 +4072,7 @@
   function presentWorld(){
     globe.position.copy(camera.position);
     skyship?.update(camera.position);
+    manor?.update(camera.position);
     roomCut.normal.set(-camera.position.x,0,-camera.position.z).normalize();
     const lights=festiveLights;
     if(lights)lights.visible=state.xmas!==false;
@@ -4144,10 +4248,10 @@
       ctx.clearRect(0,0,1024,256);
       ctx.fillStyle=cleanColor(L.trim,'#f8d79b');ctx.textAlign='center';
       ctx.font=['bold 96px Georgia','bold 98px monospace','italic bold 104px Georgia',
-        'bold 88px Arial','900 103px Georgia','italic bold 101px Georgia','italic 900 98px Georgia'][nextWorld];
+        'bold 88px Arial','900 103px Georgia','italic bold 101px Georgia','italic 900 98px Georgia','italic bold 100px Georgia'];
       ctx.fillText(String(state.name||'Queen City 21').toUpperCase(),512,137,910);
       ctx.font='bold 46px system-ui';
-      ctx.fillText(['GRAND CASINO','ASTRAL STATION','EVERDAWN GROVE','OCEAN OBSERVATORY','EMBER CITADEL','CHRISTMAS LODGE','SKYSHIP DECK'][nextWorld].split('').join(' '),512,209,840);
+      ctx.fillText(['GRAND CASINO','ASTRAL STATION','EVERDAWN GROVE','OCEAN OBSERVATORY','EMBER CITADEL','CHRISTMAS LODGE','SKYSHIP DECK','HAUNTED MANOR'][nextWorld].split('').join(' '),512,209,840);
       stamp.needsUpdate=true;stamp.userData.titleKey=titleKey;
     }
     const full=Math.max(1,Number(state.shoeTotal)||416);
@@ -4305,7 +4409,7 @@
     stopMotion();motions.length=0;motionPreference?.removeEventListener('change',motionChange);motionPreference=null;
     for(const type of ambientInputs)window.removeEventListener(type,ambientWake,{capture:true});
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;barVideoStop?.();frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
-    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;skyship=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
+    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;skyship=null;manor=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     disposePost();resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},get barStaff(){return barStaffInfo?.()||null},

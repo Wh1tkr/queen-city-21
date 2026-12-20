@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three.module.min.js';
 
 const src=readFileSync(new URL('../table-scene.js',import.meta.url),'utf8');
-const worlds=['casino','orbital','grove','abyss','volcanic','christmas','skyship'];
+const worlds=['casino','orbital','grove','abyss','volcanic','christmas','skyship','manor'];
 // Use the real geometry without room art, shaders, or a browser GPU.
 const make=new Function('THREE','worlds',`
   const table=new THREE.Group(),keep=x=>x;
@@ -15,7 +15,7 @@ const make=new Function('THREE','worlds',`
   return i=>{buildFrame(i);return {table,frameGroup,perimeter}};
 `)(THREE,worlds);
 
-test('seven distinct physical tops and supports with no leftover frames',()=>{
+test('eight distinct physical tops and supports with no leftover frames',()=>{
   const contours=new Set(),bases=new Set();
   for(const [i,world] of worlds.entries()){
     const {table,frameGroup,perimeter}=make(i);
