@@ -1,8 +1,10 @@
-**Status snapshot:** 2026-12-20T15:35Z
+**Status snapshot:** 2026-12-20T16:40Z
 
 ## HAUNT-003 — Haunted Manor rain and room, claimed by Claude 2026-12-20T15:35Z
 
 Justin: "The rain isn't realistic. Looking behind me, there isn't really anything I can see." Multi-AI review (Codex Astra 6.3, Grok 4.7, GPT-6.3 Astra, Gemini 4 Neon; 62 findings, 51 accepted, 6 partly, 3 rejected, 2 deferred): https://claude.ai/artifact/N5MYGngQVtAwtoTgAd4DAF. Justin said "Build it" (15:30Z) for the whole plan. Owner Claude, branch claude/project-thread-b2hgae from main 6341827. Intended files: haunted-manor.js, table-scene.js (manor mount only), index.html stamp, sw.js if assets change, tests, status/log. Scope: fix wall-run trim built outside the walls and ghost material clones that drop their ripple shader; rebuild the rain (depth bands, instanced near streaks, lit by lightning, gusts, refracting glass drops, sill splashes, outside silhouettes); fireplace, mirror and bookcases on the wall behind the player; side-wall sconces. Not published until Justin approves.
+
+Update 16:40Z: built on the branch, build 368f66bfdb34. Fixed three real bugs (trim outside the walls, ghost clones without their shader, a dark plane z-fighting the lower garden view); new rain, glass drops, outside silhouettes, fireplace wall with mirror and bookcases, side sconces. Node 94/94 (new tests/manor-room.test.mjs fails 3/3 on main), offline+studio+sound 15/15, cinematic 21/21 in cloud Chromium. Software-GL frame cost about +4% seated, +35% looking behind. Not run: WebKit, iPhone. Next: PR, CI, merge; publish on Justin's OK.
 
 ## HAUNT-001 — Haunted Manor world, published by Claude 2026-12-20T06:35Z
 
