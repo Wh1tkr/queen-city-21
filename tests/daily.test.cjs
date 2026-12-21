@@ -88,3 +88,44 @@ test('reject malformed records, extra choices and illegal wagers or actions',()=
   assert.equal(daily.validCode('ZZZZZI'),false);
   assert.equal('friendCode' in daily,false);
 });
+
+test('weeks run Monday to Sunday and each week has one rotating goal', () => {
+  assert.equal(daily.weekOf('2026-12-21'), '2026-12-21');
+  assert.equal(daily.weekOf('2026-12-27'), '2026-12-21');
+  assert.equal(daily.weekOf('2026-12-28'), '2026-12-28');
+  assert.equal(daily.weekOf('2027-01-01'), '2026-12-28');
+  assert.equal(daily.weekOf('nope'), null);
+  assert.ok(daily.validWeek('2026-12-21') && !daily.validWeek('2026-12-22'));
+  assert.deepEqual(daily.weekDays('2026-12-28'), ['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']);
+  const ids = [];
+  for (let i = 0, w = '2026-12-21'; i < daily.GOALS.length; i++, w = daily.weekDays(w)[6]) {
+    ids.push(daily.goalFor(w).id);
+    w = new Date(Date.parse(w) + 86400000).toISOString().slice(0, 10);
+  }
+  assert.equal(new Set(ids).size, daily.GOALS.length);
+  assert.equal(daily.goalFor('2026-12-22'), null);
+  assert.ok(daily.GOALS.every(g => ['round','daily'].includes(g.kind) && Number.isInteger(g.target) && g.target > 0));
+});
+
+test('weekly goal credits come from recorded rounds and finished challenges', () => {
+  const goal = id => daily.GOALS.find(g => g.id === id);
+  const entry = (hands, decisions = []) => ({id:'r1', net:0, hands, decisions});
+  assert.equal(daily.roundCredit(goal('rounds'), entry([{result:'lose'}])), 1);
+  assert.equal(daily.roundCredit(goal('bj'), entry([{result:'bj'}])), 1);
+  assert.equal(daily.roundCredit(goal('bj'), entry([{result:'even'}])), 1);
+  assert.equal(daily.roundCredit(goal('doubles'), entry([{result:'win', doubled:true}, {result:'lose', doubled:true}])), 1);
+  assert.equal(daily.roundCredit(goal('splits'), entry([{result:'win'}, {result:'win'}])), 2);
+  assert.equal(daily.roundCredit(goal('splits'), entry([{result:'win'}])), 0);
+  assert.equal(daily.roundCredit(goal('perfect'), entry([{result:'win'}], [{action:'hit', best:'hit'}])), 1);
+  assert.equal(daily.roundCredit(goal('perfect'), entry([{result:'win'}], [{action:'hit', best:'stand'}])), 0);
+  assert.equal(daily.roundCredit(goal('perfect'), entry([{result:'bj'}], [])), 0);
+  assert.equal(daily.roundCredit(goal('daily'), entry([{result:'win'}])), 0);
+  let run = 0;
+  for (const net of [10, 5, 0, 20, -5, 10]) run = daily.runStep(run, net);
+  assert.equal(run, 1);
+  const days = {'2026-12-21':{chips:1200}, '2026-12-23':{chips:900}, '2026-12-24':{chips:1001}, '2026-12-28':{chips:2000}, '2026-12-22':{ok:3}};
+  assert.equal(daily.dailyCredit(goal('daily'), '2026-12-21', days), 3);
+  assert.equal(daily.dailyCredit(goal('dailyUp'), '2026-12-21', days), 2);
+  assert.deepEqual(daily.weekScore([300, -200, 50, 10, 0, -5, 40]), {total:400, days:7, counted:5});
+  assert.deepEqual(daily.weekScore([]), {total:0, days:0, counted:0});
+});

@@ -1045,22 +1045,26 @@ html:is(.narrow,.land)[data-g=bet] #seats .spot[aria-pressed=true]{
 }
 #home .lobby-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 #home .lobby-links button{flex-direction:row;min-width:0;min-height:44px;gap:7px}
-#home #hDaily{grid-column:1/-1;display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 9px;text-align:left;padding:7px 12px;border:1px solid #dbc18455;background:#0c231feb}
-#home #hDaily:hover{background:#163128}
-#home #hDaily svg{grid-row:1/3;color:#f6d191}
-#hDailySub{font:500 12px/1.25 Inter,system-ui;color:#ead8b1;overflow-wrap:anywhere}
-@media(max-height:600px){#home #hDaily{padding:4px 8px}#hDailySub{font-size:11px}}
-#dailyBody{width:min(100%,440px);overflow-wrap:anywhere}
-#dailyBody :is(button,input),#oDailyName{min-height:44px;min-width:44px}
-#dailyBody .dailyTotal{font-size:26px;color:#ffe0a0;font-weight:700}
-#dailyBody .dailyTotal small{font-size:16px}
+#home :is(#hDaily,#hWeekly){grid-column:1/-1;display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 9px;text-align:left;padding:7px 12px;border:1px solid #dbc18455;background:#0c231feb}
+#home :is(#hDaily,#hWeekly):hover{background:#163128}
+#home :is(#hDaily,#hWeekly) svg{grid-row:1/3;color:#f6d191}
+#hDailySub,#hWeeklySub{font:500 12px/1.25 Inter,system-ui;color:#ead8b1;overflow-wrap:anywhere}
+@media(max-height:600px){#home :is(#hDaily,#hWeekly){padding:4px 8px}:is(#hDailySub,#hWeeklySub){font-size:11px}}
+#home #hWeekly.done svg{color:#9fd8a8}
+/* Short landscape screens: Daily and Weekly share one row so the links below stay on screen. */
+@media(max-height:500px){#home :is(#hDaily,#hWeekly){grid-column:auto;grid-template-columns:minmax(0,1fr)}#home :is(#hDaily,#hWeekly) svg{display:none}}
+#dailyBody,#weeklyBody{width:min(100%,440px);overflow-wrap:anywhere}
+#dailyBody :is(button,input),#weeklyBody :is(button,input),#oDailyName{min-height:44px;min-width:44px}
+#dailyBody .dailyTotal,#weeklyBody .dailyTotal{font-size:26px;color:#ffe0a0;font-weight:700}
+#dailyBody .dailyTotal small,#weeklyBody .dailyTotal small{font-size:16px}
 #dailyBody .dailySquares{font-size:15px;line-height:1.6}
-#dailyAdd{display:flex;gap:8px;margin-bottom:12px}
-#dailyAdd input{flex:1;width:0;font-size:16px;text-transform:uppercase;border-radius:9px;padding:6px 10px}
-#dailyBody :is(#dailyTop,#dailyFriends)>div{padding:10px 0;border-top:1px solid #ffffff24}
-#dailyBody strong{float:right}#dailyCode{letter-spacing:.15em;color:#ffe0a0}
+#dailyAdd,#weeklyAdd{display:flex;gap:8px;margin-bottom:12px}
+#dailyAdd input,#weeklyAdd input{flex:1;width:0;font-size:16px;text-transform:uppercase;border-radius:9px;padding:6px 10px}
+#dailyBody :is(#dailyTop,#dailyFriends)>div,#weeklyBody :is(#weeklyTop,#weeklyFriends)>div{padding:10px 0;border-top:1px solid #ffffff24}
+#dailyBody strong,#weeklyBody strong{float:right}#dailyCode,#weeklyCode{letter-spacing:.15em;color:#ffe0a0}
 #dailyRank{margin:12px 0;color:#ffe0a0}
-#dailyBody>button{width:100%;margin-top:12px}
+#weeklyBody .weeklyGoal small{display:block;color:#d8ccb0;font-size:13px}#weeklyBody .club-bar{height:10px}#weeklyToDaily{width:100%;margin-top:12px}
+#dailyBody>button,#weeklyBody>button{width:100%;margin-top:12px}
 /* Review fixes, Dec 11: the felt print keeps its size when cards are out, side-bet names stay with their circles,
    the dealer's chip float keeps one size, and chips you can't add right now stay readable. */
 html.land .table-imprint{height:84px;max-height:none;top:50%;bottom:auto;transform:translateY(-50%)}
@@ -1420,7 +1424,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 .swb.club-locked{position:relative;opacity:.55;filter:saturate(.6)}
 .club-lock{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#1d120b;border:1px solid #e9c77a;color:#f0d488;font:700 10px/16px Inter,system-ui;font-style:normal}
 </style>
-<!-- Scene assets: a8617da625a1f939 -->
+<!-- Scene assets: 63902f87d7ed0569 -->
 <link rel="stylesheet" href="table-scene.css?v=9f80b6b58571b9eb">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
@@ -1464,6 +1468,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
    <button id="hStudio" class="lobby-world" aria-label="Tables &amp; Worlds: change your table and world"><span class="lw-art" id="hStudioArt" aria-hidden="true"></span><span class="lw-text"><small id="hStudioKind">Your 3D world</small><b id="hStudioCurrent">Grand Casino</b></span><span class="lw-go">Change<i aria-hidden="true">›</i></span></button>
    <nav class="lobby-links" aria-label="More ways to play">
     <button id="hDaily"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><b>Daily Challenge</b><small id="hDailySub"></small></button>
+    <button id="hWeekly"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4M12 13v4m-4 3h8m-6-3h4"/></svg><b>Weekly challenge</b><small id="hWeeklySub"></small></button>
     <button id="hTrain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5v4.2c0 1.6 2.7 3.3 6 3.3s6-1.7 6-3.3v-4.2M22 9v6"/></svg></i><b>Training room</b><small hidden id="hTrainSub"></small><progress hidden id="hMastery" max="280" value="0" aria-hidden="true"></progress></button>
    <button type="button" id="hJourney" aria-label="Open Player Journey"></button>
    </nav>
@@ -1683,6 +1688,7 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 </div></div>
 <div class="modal" id="m-shoe"><div class="sheet" id="shoeBody"></div></div>
 <div class="modal" id="m-daily"><div class="sheet" id="dailyBody"></div></div>
+<div class="modal" id="m-weekly"><div class="sheet" id="weeklyBody"></div></div>
 <div class="modal" id="m-cq" aria-label="Running count check"><div class="sheet" id="cqBody"></div></div>
 <div class="modal" id="m-journal"><div class="sheet"><h2>Hand history</h2><label>Show <select id="journalFilter"><option>All rounds</option><option>Splits</option><option>Doubles</option><option>My blackjacks</option><option>Dealer blackjacks</option><option>Any blackjack</option><option>Side bets</option><option>Practice misses</option><option>Solo rounds</option><option>Shared-table rounds</option></select></label><div id="replayBox" hidden></div><div id="journalRows"></div><div class="row"><button class="btn" id="journalExport">Export hand history</button><button class="btn" data-close>Back to table</button></div></div></div>
 <div class="modal" id="m-stats"><div class="sheet"><h2>Session stats</h2><label>Show <select id="statView"><option value="all">All play</option><option value="solo">Solo</option><option value="shared">Shared tables</option></select></label><div class="row"><button class="btn" id="journalAll">Hand history</button><button class="btn" id="lastShoe" hidden>Last shoe report</button></div><div class="grid" id="statGrid"></div><div id="badgeBox"></div><div class="row"><button class="btn" data-close>Close</button></div></div></div>
@@ -1725,8 +1731,8 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 <script src="chip-art.js?v=c4a23aaf05a1e751"></script>
 <script src="session-guard.js?v=43479568a1d36002"></script>
 <script src="journey.js?v=35293610f47cee7c"></script>
-<script src="club.js?v=36f779b21889cc27"></script>
-<script src="daily.js?v=16c513da20279051"></script>
+<script src="club.js?v=dbbef880a130190b"></script>
+<script src="daily.js?v=43d04371b087ce6f"></script>
 <script src="journey-ui.js?v=72129748ac677fdc"></script>
 <script>
 (async()=>{
@@ -1787,7 +1793,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 759252616585';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · d95f354b4481';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -2109,7 +2115,8 @@ function clubFacts(profile){
   workout:ok(train.wk?.n),
   shoe:ok(train.shoes),
   test:train.testPassed?1:0,
-  daily:ok(train.dly?.n)
+  daily:ok(train.dly?.n),
+  weekly:ok(train.wkly?.won)
  };
 }
 function clubReconcile(profile,history,stored){
@@ -2119,14 +2126,15 @@ function clubReconcile(profile,history,stored){
  try{P.club=C.reconcile(base,{...clubFacts(profile),history})}catch(e){}
 }
 /* A level-up is told once, quietly, the next time the game saves. */
+let weeklyNote=null;/* set by weeklyCheck, so a level-up message that follows still says the weekly goal was done */
 function clubAfterSave(){
  if(!clubReady)return;clubHome();
- const due=window.QC21Club.pending(P.club);
+ const due=window.QC21Club.pending(P.club),note=weeklyNote?weeklyNote+' ':'';weeklyNote=null;
  if(due.to<=due.from)return;
  P.club=window.QC21Club.markShown(P.club);
  const names=due.items.map(u=>u.name);
  const intro=due.from===1&&due.to>2?`Welcome to the Club: your play and practice so far puts you at level ${due.to}.`:`Club level ${due.to}!`;
- toast(names.length?`${intro} Unlocked: ${andJoin(names)}. Open Club on the home screen to use ${names.length>1?'them':'it'}.`:`${intro} Keep playing and practising to reach the next unlock.`,'badge');
+ toast(names.length?`${note}${intro} Unlocked: ${andJoin(names)}. Open Club on the home screen to use ${names.length>1?'them':'it'}.`:`${note}${intro} Keep playing and practising to reach the next unlock.`,'badge');
  if(window.QC21Save)try{window.QC21Save.commit({profile:{...window.QC21Save.load().profile,club:P.club}})}catch(e){}
 }
 function clubHome(){
@@ -2139,7 +2147,7 @@ function clubHome(){
  b.title=`Club level ${v.level} · ${v.title}`;
 }
 function clubFresh(v){if(v.unsupported)return false;const seen=+P.set.clubSeen||1;return v.unlocks.some(u=>u.unlocked&&u.level>seen)}
-const CLUB_EARN=[['Finish a round','round',' each'],['Every decision by the book','perfect',' bonus a round'],['Finish a Daily Challenge','daily',' each'],['Finish a lesson','lesson',' each'],['Pass a lesson check','mastered',' each'],['Finish a workout','workout',' each'],['Learn a flashcard','flashcard',' each'],['Right strategy drill answer','strategy',' each'],['Right counting answer','drill',' each'],['Finish a shoe at the table','shoe',' each'],['Pass the 60-hand shoe test','test',' once']];
+const CLUB_EARN=[['Finish a round','round',' each'],['Every decision by the book','perfect',' bonus a round'],['Finish a Daily Challenge','daily',' each'],['Complete a weekly goal','weekly',' each'],['Finish a lesson','lesson',' each'],['Pass a lesson check','mastered',' each'],['Finish a workout','workout',' each'],['Learn a flashcard','flashcard',' each'],['Right strategy drill answer','strategy',' each'],['Right counting answer','drill',' each'],['Finish a shoe at the table','shoe',' each'],['Pass the 60-hand shoe test','test',' once']];
 function clubRender(){
  const root=$('#clubRoot');if(!root||!clubReady)return;
  const v=window.QC21Club.view(P.club),E=window.QC21Club.EARN,frame=myFrame(),dl=dealerLookId();
@@ -3768,6 +3776,7 @@ function recordRound(){if(!gameSessionActive())return null;const net=cash(P.bank
  lastResultId=ledger?.id||null;
  if(journeyReady&&ledger)P.journey=window.QC21Journey.recordRound(P.journey,ledger,Date.now());
  if(clubReady&&ledger)P.club=window.QC21Club.recordRound(P.club,ledger);
+ if(ledger){weeklyRound(ledger);weeklyCheck()}
  if(!snapRound('settled'))return null;
  if(ledger)roundSharing.settled(ledger,ME.hands,ins);
  return net}
@@ -4052,6 +4061,119 @@ async function dailySync(day=visibleDaily()){
 window.addEventListener('online',()=>dailySync());
 setInterval(()=>{if(!$('#home').hidden)dailyHome();if(dailyLog().queue.length||visibleDaily())dailySync()},60000);
 $('#oDailyName').onchange=e=>{P.set.dailyName=e.target.checked;save()};
+/* ---------- Weekly challenge: one goal a week, and a ranking of each player's best five Daily Challenges ---------- */
+const weeklyLog=()=>P.train.wkly;
+const roundIdOk=id=>typeof id==='string'&&/^[A-Za-z0-9._:-]{1,128}$/.test(id);
+function repairWeekly(raw){
+ const W={week:daily.validWeek(raw?.week)?raw.week:'',n:dailyCount(raw?.n),run:dailyCount(raw?.run),done:raw?.done===true,won:dailyCount(raw?.won),ids:[],last:null};
+ if(Array.isArray(raw?.ids))W.ids=[...new Set(raw.ids.filter(roundIdOk))].slice(0,300);
+ const l=raw?.last;
+ if(daily.validWeek(l?.week)&&l.week<W.week)W.last={week:l.week,n:dailyCount(l.n),done:l.done===true};
+ return W
+}
+const weekNow=()=>daily.weekOf(dayStr());
+/* A new week starts its goal from zero and keeps a line about the week before. */
+function weeklyRoll(){
+ const W=weeklyLog(),week=weekNow();
+ if(W.week&&W.week>=week)return W;/* never roll back: a clock or time zone change must not reopen a week's goal */
+ if(W.week)W.last={week:W.week,n:weeklyProgress(W,W.week),done:W.done};
+ Object.assign(W,{week,n:0,run:0,done:false,ids:[]});
+ return W
+}
+function weeklyProgress(W=weeklyLog(),week=W.week){
+ const g=daily.goalFor(week);if(!g)return 0;
+ return g.kind==='daily'?daily.dailyCredit(g,week,dailyLog().days):W.n
+}
+/* Called once for each round as it is booked, at any table. A round id counts once. */
+function weeklyRound(entry){
+ if(!roundIdOk(entry?.id))return;
+ const W=weeklyRoll();if(W.ids.includes(entry.id))return;
+ W.ids.unshift(entry.id);if(W.ids.length>300)W.ids.length=300;
+ const g=daily.goalFor(W.week);if(g?.kind!=='round')return;
+ if(g.id==='run'){W.run=daily.runStep(W.run,entry.net);W.n=Math.max(W.n,W.run)}
+ else W.n+=daily.roundCredit(g,entry)
+}
+/* The goal pays its Club points once, through the Club's own counter of goals done. */
+function weeklyCheck(){
+ const W=weeklyRoll(),g=daily.goalFor(W.week);
+ if(!g||W.done||weeklyProgress(W)<g.target)return;
+ W.done=true;W.won++;
+ clubReconcile(P,journal);
+ weeklyNote=`Weekly goal done: ${g.title}.`;
+ toast(weeklyNote+(clubReady?` +${window.QC21Club.EARN.weekly} Club points.`:''),'badge')
+}
+const weeklyMoney=v=>(v>=0?'+':'−')+fm(Math.abs(v));
+function weeklyLeft(week){const n=7-dayGap(dayStr(),week);return n<=1?'ends tonight':n+' days left'}
+function weeklyMine(week){
+ const days=dailyLog().days;
+ return daily.weekScore(daily.weekDays(week).map(d=>days[d]).filter(r=>r&&Number.isFinite(r.chips)).map(r=>r.chips-daily.START))
+}
+function weeklyHome(){
+ const b=$('#hWeekly');if(!b||!P.train.wkly)return;
+ const W=weeklyRoll(),g=daily.goalFor(W.week),n=Math.min(weeklyProgress(W),g.target);
+ b.classList.toggle('done',W.done);
+ $('#hWeeklySub').textContent=(W.done?'Goal done: '+g.title:g.title+' · '+n+' of '+g.target)+' · '+weeklyLeft(W.week);
+ b.title=$('#hWeeklySub').textContent
+}
+function openWeekly(){
+ $('#hWeekly').focus({preventScroll:true});
+ const W=weeklyRoll(),L=dailyLog(),g=daily.goalFor(W.week),n=weeklyProgress(W),mine=weeklyMine(W.week);
+ const pts=clubReady?window.QC21Club.EARN.weekly:0,pct=Math.round(Math.min(1,n/g.target)*100);
+ const lastGoal=W.last&&daily.goalFor(W.last.week);
+ const playedToday=!!L.days[dayStr()]&&!L.cur;
+ $('#weeklyBody').innerHTML=`<h2>Weekly challenge</h2>
+ <p class="note">Week of ${prettyDay(W.week)} · ${weeklyLeft(W.week)}. A new goal every Monday.</p>
+ <h3>This week’s goal</h3>
+ <p class="weeklyGoal"><b>${esc(g.title)}</b><small>${esc(g.detail)}</small></p>
+ <div class="club-bar" role="progressbar" aria-label="Weekly goal progress" aria-valuemin="0" aria-valuemax="${g.target}" aria-valuenow="${Math.min(n,g.target)}"><i style="width:${pct}%"></i></div>
+ <p>${W.done?`Done! ${pts?`You earned ${pts} Club points.`:''}`:`${Math.min(n,g.target)} of ${g.target}${pts?` · Reward: ${pts} Club points`:''}`}</p>
+ <h3>Weekly ranking</h3>
+ <p class="note">Your best ${daily.WEEK_BEST} Daily Challenges from Monday to Sunday, added up as chips won or lost.</p>
+ <p class="dailyTotal">${mine.days?weeklyMoney(mine.total):'No score yet'} <small>${mine.days} of 7 days played</small></p>
+ <div id="weeklyRank" role="status" aria-live="polite">Checking rankings…</div>
+ ${playedToday?'':`<button class="btn pri" id="weeklyToDaily">${L.cur?'Finish today’s Daily Challenge':'Play today’s Daily Challenge'}</button>`}
+ <h3>Friends</h3><p id="weeklyCodeLine">${L.code?`Your friend code <b id="weeklyCode">${L.code}</b>`:'Your friend code appears when you’re online.'}</p>
+ <form id="weeklyAdd"><input id="weeklyFriend" aria-label="Add a friend" maxlength="6" placeholder="Friend code" autocomplete="off" autocapitalize="characters"><button class="btn">Add a friend</button></form>
+ <div id="weeklyFriends"></div><h3>Top 10 this week</h3><div id="weeklyTop"></div>
+ ${lastGoal?`<p class="note">Last week: ${esc(lastGoal.title)} · ${W.last.done?'done':Math.min(W.last.n,lastGoal.target)+' of '+lastGoal.target}</p>`:''}
+ <button class="btn" data-close>Close</button>`;
+ $('#weeklyBody').dataset.week=W.week;$('#weeklyBody').scrollTop=0;
+ const go=$('#weeklyToDaily');if(go)go.onclick=()=>{$('#m-weekly').classList.remove('open');openDaily()};
+ $('#weeklyAdd').onsubmit=e=>{
+  e.preventDefault();const input=$('#weeklyFriend'),code=input.value.trim().toUpperCase();
+  if(!daily.validCode(code)||code===L.code)return toast('Enter a friend’s six-character code.');
+  if(L.friends.includes(code))return toast('You already added that friend.');
+  if(L.friends.length>=50)return toast('You can add up to 50 friends.');
+  L.friends.push(code);input.value='';savePractice();weeklySync()
+ };
+ openM('m-weekly');weeklySync()
+}
+const visibleWeekly=()=>$('#m-weekly').classList.contains('open')&&$('#weeklyRank')?$('#weeklyBody').dataset.week:null;
+function weeklyBoard(board){
+ const rank=$('#weeklyRank'),me=board?.me;
+ rank.textContent=me?`#${dailyCount(me.rank)} of ${dailyCount(board.of)} this week`:board?'Finish a Daily Challenge to join this week’s ranking.':'Weekly rankings will appear when you’re back online.';
+ const line=p=>`<div><b>#${dailyCount(p.rank)}</b> ${esc(String(p.name))} <small>· ${dailyCount(p.days)} day${p.days===1?'':'s'}</small> <strong>${weeklyMoney(+p.total||0)}</strong></div>`;
+ $('#weeklyTop').innerHTML=board?board.top.map(line).join(''):'';
+ $('#weeklyFriends').innerHTML=board?board.friends.map(f=>f.played===false?'<p>'+esc(String(f.code))+' · No Daily Challenge yet this week</p>':line(f)).join('')||'<p class="note">Add a friend’s code to see how you compare.</p>':dailyLog().friends.join(' · ')
+}
+let weeklyFetching=false,weeklyAgain=false;
+async function weeklySync(){
+ const week=visibleWeekly();
+ if(!week||!gameSessionActive())return;
+ if(weeklyFetching){weeklyAgain=true;return}
+ weeklyFetching=true;weeklyAgain=false;
+ const L=dailyLog();
+ try{
+  if(!navigator.onLine)throw new Error('offline');
+  if(L.queue.length)await dailySync();/* send any finished challenge first, so it counts in the week */
+  const board=await dailyRequest('/weekly/board?'+new URLSearchParams({week,id:L.id,friends:L.friends.join(',')}));
+  if(visibleWeekly()!==week)return;
+  dailySetCode(board.code);
+  const line=$('#weeklyCodeLine');if(line&&L.code)line.innerHTML=`Your friend code <b id="weeklyCode">${L.code}</b>`;
+  weeklyBoard(board)
+ }catch(e){if(visibleWeekly()===week)weeklyBoard(null)}
+ finally{weeklyFetching=false;if(weeklyAgain&&visibleWeekly())weeklySync()}
+}
 /* ---------- badges: skills earned on this phone ---------- */
 const BADGES=[
  ['first','A','First hand','Play your first round',()=>P.stats.hands>=1],
@@ -4075,6 +4197,7 @@ const BADGES=[
  ['daily1','☀','Daily debut','Finish a Daily Challenge',()=>(P.train.dly?.n||0)>=1],
  ['daily7','7☀','Daily week','Reach a 7-day Daily Challenge streak',()=>(P.train.dly?.best||0)>=7],
  ['dailyP','★','Flawless daily','Finish a Daily Challenge with every decision right',()=>(P.train.dly?.flawless||0)>=1],
+ ['weekly1','W','Goal getter','Complete a weekly goal',()=>(P.train.wkly?.won||0)>=1],
  ['shared10','♥','Good company','Play 10 rounds at a shared table',()=>(P.stats.by?.shared?.hands||0)>=10]];
 let badgesOn=false;
 function checkBadges(quiet){if(!badgesOn)return;const B=P.train.badges||(P.train.badges={}),fresh=[];
@@ -6736,19 +6859,19 @@ function showHome(){quietDealer();if(DE.classList.contains('scene-explore'))scen
  $('#hPlay span').textContent=PEND?'Finish your hand':returning?'Back to your table':'Take a seat';
  $('#hTbl').textContent=PEND?`${TB.name} · your hand is waiting`:returning?`${TB.name} · ${(Math.max(0,shoeSize()-pos)/52).toFixed(1)} decks left`:TB.name;
  const mastered=masteredN();$('#hMastery').value=mastered;
- dailyHome();
+ dailyHome();weeklyHome();
  {  const ss=P.train.sess;$('#hLast').hidden=!ss;if(ss){$('#hLastTxt').textContent=moneyChange(ss.net);$('#hLastSub').textContent=`${ss.hands} round${ss.hands===1?'':'s'} · ${new Date(ss.end).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${ss.shared?' · shared table':''}`}}
  $('#hTrainSub').textContent=fresh?'Learn basic strategy':`${mastered} of 280 squares mastered`;
  $('#hBank').textContent=fm(dailyOn()?P.stash:P.bank+sum(bets));$('#hBuy').textContent=fm(left);
  const inv=!!(NET.joinCode&&!NET.on);$('#homeInv').hidden=!inv;if(inv)$('#homeCode').textContent=NET.joinCode;$('#hPlay').classList.toggle('pri',!inv);
  /* Sharing preference is available in Settings; it does not occupy the home screen. */
- $('#hTrain').title=$('#hTrainSub').textContent;$('#hDaily').title=$('#hDailySub').textContent;
+ $('#hTrain').title=$('#hTrainSub').textContent;$('#hDaily').title=$('#hDailySub').textContent;$('#hWeekly').title=$('#hWeeklySub').textContent;
  $('#home').hidden=false;DE.classList.add('athome');sceneSync();journeyRender()}
 function hideHome(resume=true){$('#home').hidden=true;DE.classList.remove('athome');sceneSync();return resume===false?false:startResume()}
 $('#hPlay').onclick=()=>{
  const resuming=hideHome();
  if(!resuming&&phase==='betting'&&!busy)dealerCall(alternateCall('welcome','bets'));
-};$('#hDaily').onclick=openDaily;
+};$('#hDaily').onclick=openDaily;$('#hWeekly').onclick=openWeekly;
 $('#hSettings').onclick=()=>{$('#hSettings').focus({preventScroll:true});openM('m-set');$('#m-set .sheet').scrollTop=0};
 $('#home').addEventListener('click',e=>{if(!e.target.closest('#hBalance'))$('#hBalance').open=false});
 $('#hTrain').onclick=()=>openTraining(true);
@@ -6849,7 +6972,7 @@ for(const ms of[150,600,1500])setTimeout(()=>{layout();ui()},ms);addEventListene
 migrateTraining();
 journeyInit();
 clubInit();
-P.train.dly=repairDaily(P.train.dly);P.set.dailyName=P.set.dailyName!==false;
+P.train.dly=repairDaily(P.train.dly);P.set.dailyName=P.set.dailyName!==false;P.train.wkly=repairWeekly(P.train.wkly);weeklyCheck();
 badgesOn=true;checkBadges(!P.train.badges);const firstVisit=!P.stats.hands;/* A failed look (artwork) must not stop the home screen opening */try{applyLook()}catch(e){console.error('Table look could not be applied',e)}layout();xmasApply();if(P.set.sound&&P.set.dealerVoice)loadDealer();preload();loadSounds();if(!restoreTable())newShoe();$('#seats').append(mkSeat(true));seatsClass();showBets();ui();
 const JOIN=(new URLSearchParams(location.search).get('join')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);seatBots();placeOpps();layout();prepResume();
 // Finish importing a legacy save before this page accepts any new actions.
