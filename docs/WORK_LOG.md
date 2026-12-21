@@ -1779,3 +1779,11 @@ Tests (cloud Chromium): Node 100/100 (new daily.test.cjs week and goal checks); 
 Update 23:40Z: PR #105 CI, WebKit (shared): the Worker test run (`npm test`, all files in one minute) hit 429 in daily.test.js because the new weekly test's board reads shared the Daily per-address limit (30 a minute). Weekly reads now count under their own key on the same binding, and the weekly test drops one repeat submission. Full `npm test` 11/11 under wrangler dev.
 
 Update 23:45Z: WebKit (core) failed test_round_goal_pays_club_points_once when the dealt hand offered EZ Bust (phase ez), which the test loop did not answer. The loop now declines it (#ezNo), as test_coach_shared does. No game change.
+
+## 2026-12-21T14:20Z — WEEKLY-001 published (Claude)
+
+Justin chose "Make it live after CI" (decision card 02:42Z) and replied "Deploy it" (14:02Z). PR #105 merged as 3321119d37dd2fb0597a498e55126db9692efbb7. CI on head 7b719a6: every job passed except Save reliability (chromium) test_webgl_chat (camera reset span 30.16 != 104.40), which also fails on main 6341827, 4657cc5 and a236269; Original 2D (chromium, wide) passed on a re-run after a browser-install 403. Fixes during CI: Worker weekly reads use their own rate-limit key (200f63c); test_weekly declines an EZ Bust offer (7b719a6).
+
+Worker deployed from Justin's laptop at main 3321119 (`npx wrangler deploy`): version 44e606ec-7a90-4181-b489-b92c27e6a47c, 100% of traffic, bindings TABLES, MAILBOXES, HANDS, DAILY, WEEKLY; replaces b6f9d30f. Local Worker tests 11/11 on the laptop before the deploy. Live: GET / 200, POST /session 200, GET /weekly/board?week=2026-12-21 200 with a token (`of:0`, empty), 401 without. No score submitted; a real score reaching the live weekly board is untested.
+
+gh-pages 1d08de7 overlays index.html, daily.js, club.js, PROJECT_STATUS.md and docs/WORK_LOG.md from main; the three runtime blobs match main and sw.js is unchanged (no new files). Pages run 50817512799 succeeded. Live build d95f354b4481. Public bytes not fetched (proxy blocks github.io). Next: Justin checks the Weekly challenge on his iPhone.
