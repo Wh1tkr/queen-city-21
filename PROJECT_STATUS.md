@@ -1,6 +1,11 @@
-**Status snapshot:** 2026-12-20T23:50Z
+**Status snapshot:** 2026-12-21T14:20Z
 
-## WEEKLY-001 — weekly challenge and friends' weekly ranking, built by Claude 2026-12-20T23:50Z, not published
+## WEEKLY-001 — weekly challenge and friends' weekly ranking, published by Claude 2026-12-21T14:20Z
+
+Justin chose "Make it live after CI" (decision card 02:42Z) and replied "Deploy it" (14:02Z). PR #105 merged as 3321119d37dd2fb0597a498e55126db9692efbb7; CI on 7b719a6 all green except Save reliability (chromium) test_webgl_chat, which fails the same way on main (6341827, 4657cc5, a236269). Worker deployed from Justin's laptop at main 3321119: version 44e606ec-7a90-4181-b489-b92c27e6a47c (WEEKLY durable object, migration v3), replacing b6f9d30f. Live checks: GET / 200, POST /session 200, GET /weekly/board 200 with a token (empty board), 401 without. No live score submitted. gh-pages 1d08de7 overlays index.html, daily.js, club.js and the status/log from main; those blobs match main, sw.js unchanged. Pages run 50817512799 succeeded. Live build d95f354b4481. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks the Weekly challenge on his iPhone; a real score reaching the live weekly board is untested.
+
+### WEEKLY-001 build notes
+
 
 Justin picked "Weekly challenges" (decision card in the Build Club levels thread, 22:50Z). Owner Claude, branch claude/project-thread-7r5fef from main e7af413. Files: daily.js (week helpers, 8 rotating goals, best-five weekly score), club.js (weekly counter, 250 points), index.html (home button, Weekly sheet, goal progress, badge Goal getter), worker/src/index.js + wrangler.toml (Weekly durable object, migration v3, GET /weekly/board), worker/README.md, tests (daily.test.cjs, test_weekly.py, worker/test/weekly.test.js, run_browser_tests.py), status/log. Build d95f354b4481. No new asset files, so sw.js and the iOS resource list are unchanged.
 
