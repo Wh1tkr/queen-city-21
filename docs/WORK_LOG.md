@@ -1849,3 +1849,11 @@ Measured with a local server and the page's own helper registration (cloud Chrom
 Tests completed (cloud Chromium, software WebGL): Node 100/100; test_offline 6/6 (three new or rewritten: no signal, only what is used is saved, a new version replaces the old one whole); test_load_speed 2/2, test_table_studio 8/8, test_home_lounge 1/1, test_sound 3/3, test_club 3/3, test_daily 8/8, test_weekly 2/2, test_trilux 2/2. Casino and Christmas pictures against main cc1cad3: mean difference 0.02 and 0.05 of 255. test_session_safety 13/13, test_training 33/33, test_shared_rounds 10/10. test_cinematic_table 21/21, four of them (dealer peek, reduced-motion reveal, rest rendering, insurance from Maker) only on a second run alone after failing in a run that shared four cores with other suites.
 
 Not run: WebKit (CI), physical iPhone. Next: PR, CI, merge, publish `index.html`, `sw.js`, `table-scene.js` and the twelve WebP maps together; the old JPEGs stay on `gh-pages` for tabs still running the previous version.
+
+## 2026-12-22T16:57Z — LOAD-002 published
+
+**Owner:** Claude
+
+PR #108 merged as a2a89b664c9d6f2628071e5bb7d50dcc60322778; every CI job passed on ee0bd70 (three browser-install timeouts passed on one re-run). gh-pages df7bd55 overlays index.html, sw.js, table-scene.js, README.md, img/materials (twelve WebP maps, README, sources) and the status/log from main; every runtime file matches main, and the twelve old JPEGs stay for tabs on the previous version. Pages run 51115523709 succeeded. Live build b7836e7b6f1b: the public page, sw.js, all 16 versioned code files and the twelve maps match by SHA-256. Checked in Chrome on Justin's laptop, which had an earlier version saved: the new helper took over, the save was kept, and opening again downloaded nothing (first paint 0.4 s, home screen 0.9 s, 3D table ready 5.5 s in the background). Claim released. Next: Justin reads the load times in Settings on his iPhone; no iPhone timing exists yet.
+
+CI note: the "Install isolated browser" step hit its 5-minute limit in eight jobs today because the Ubuntu package mirror was slow (font packages at under 100 KB/s). The seven on the two merged heads passed on one re-run; the limit is unchanged.

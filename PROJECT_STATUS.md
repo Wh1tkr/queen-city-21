@@ -1,10 +1,14 @@
-**Status snapshot:** 2026-12-22T16:26Z
+**Status snapshot:** 2026-12-22T16:57Z
 
-## LOAD-002 — faster loading, update 2 of 2, in review by Claude 2026-12-22T16:26Z
+## LOAD-002 — faster loading, update 2 of 2, published by Claude 2026-12-22T16:56Z
+
+PR #108 merged as a2a89b664c9d6f2628071e5bb7d50dcc60322778; every CI job passed on ee0bd70 (three browser-install timeouts passed on one re-run). gh-pages df7bd55 overlays index.html, sw.js, table-scene.js, README.md, img/materials (twelve WebP maps, README, sources) and the status/log from main; every runtime file matches main, and the twelve old JPEGs stay for tabs on the previous version. Pages run 51115523709 succeeded. Live build b7836e7b6f1b: the public page, sw.js, all 16 versioned code files and the twelve maps match by SHA-256. Checked in Chrome on Justin's laptop, which had an earlier version saved: the new helper took over, the save was kept, and opening again downloaded nothing (first paint 0.4 s, home screen 0.9 s, 3D table ready 5.5 s in the background). Claim released. Next: Justin reads the load times in Settings on his iPhone; no iPhone timing exists yet.
+
+### LOAD-002 build notes
 
 Second half of Justin's "Build both updates" approval (14:34Z). Owner Claude, branch claude/project-thread-0yg85v restarted from main f67f2dd. Files: sw.js, index.html, table-scene.js, scripts/stamp_build.py, scripts/capture_world.py, img/materials (twelve room maps as WebP, JPEGs removed), tests (test_offline, tests/README), README, AGENTS.md, status/log. Build b7836e7b6f1b.
 
-The game opens from its saved copy at once and updates that copy in the background; a new version replaces the old one only when all of its code is saved and matches its hash. Only the world in use is downloaded; the others are saved the first time they are opened, so a never-opened world needs a connection once. First visit 6.8 MB instead of 51.5 MB, opening again downloads nothing (was 3.7 MB). Shrinking the code itself was measured and left out (92 KB, about 0.1 s). Next: PR, CI, merge, publish index.html, sw.js, table-scene.js and the twelve WebP maps together, old JPEGs left on gh-pages; then Justin reads the load times in Settings on his iPhone.
+The game opens from its saved copy at once and updates that copy in the background; a new version replaces the old one only when all of its code is saved and matches its hash. Only the world in use is downloaded; the others are saved the first time they are opened, so a never-opened world needs a connection once. First visit 6.8 MB instead of 51.5 MB, opening again downloads nothing (was 3.7 MB). Shrinking the code itself was measured and left out (92 KB, about 0.1 s).
 
 ## LOAD-001 — faster loading, update 1 of 2, published by Claude 2026-12-22T16:27Z
 
