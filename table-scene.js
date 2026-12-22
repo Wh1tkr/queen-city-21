@@ -2451,7 +2451,7 @@
     const room=scenery,loader=new THREE.TextureLoader(),maps={};
     let pending=3;
     for(const [slot,suffix] of [['map','diff'],['normalMap','nor_gl'],['roughnessMap','rough']]){
-      const url=new URL('img/materials/'+name+'_'+suffix+'_1k.'+(finish.ext||'jpg'),scriptURL);
+      const url=new URL('img/materials/'+name+'_'+suffix+'_1k.webp',scriptURL);
       const layer=keep(loader.load(url.href,t=>{
         if(room!==scenery||disposed||!resources.has(t))return;
         if(--pending)return;
@@ -2475,7 +2475,7 @@
   function skyshipMaterials(){
     // Teak deck planks, dark oiled hull, brass fittings and a linen envelope.
     const teak=material({color:'#a8794f',roughness:.72}),hull=material({color:'#4a2e1f',roughness:.58});
-    scanSurface(teak,'wood_planks',.62,{color:'#cdb299',normal:.75,roughness:.86,ext:'webp'});
+    scanSurface(teak,'wood_planks',.62,{color:'#cdb299',normal:.75,roughness:.86});
     scanSurface(hull,'dark_wood',1,{color:'#9c7458',normal:.45,roughness:.55});
     const linen=keep(new THREE.TextureLoader().load(new URL('img/materials/table/rough_linen_grey_512.webp',scriptURL).href,()=>{casinoProbeDirty=true;requestPaint()}));
     linen.colorSpace=THREE.SRGBColorSpace;linen.wrapS=linen.wrapT=THREE.RepeatWrapping;linen.repeat.set(36,18);
@@ -3057,7 +3057,7 @@
         `);
       };
       scanSurface(floor.material,index===2?'brown_mud_leaves_01':'rock_ground',17,
-        index===2?{color:'#7f8470',normal:.9,roughness:.96,ext:'webp'}:{color:'#4a4342',normal:1,roughness:.95,ext:'webp'});
+        index===2?{color:'#7f8470',normal:.9,roughness:.96}:{color:'#4a4342',normal:1,roughness:.95});
     }
     floor.position.y=natural?0:-5.725;floor.receiveShadow=true;floor.userData.keepFloor=true;
     const [shade,s]=canvas(256),g=s.createRadialGradient(128,128,52,128,128,128);
@@ -3685,7 +3685,7 @@
     if(reef)return;
     // A few broad, partly buried roots connect the banks to the woodland.
     const bark=material({color:'#403c2c',roughness:.96,map:woodTexture});
-    scanSurface(bark,'bark_brown_02',[1,2],{color:'#6f6656',normal:1,roughness:.96,rotate:Math.PI/2,ext:'webp'});
+    scanSurface(bark,'bark_brown_02',[1,2],{color:'#6f6656',normal:1,roughness:.96,rotate:Math.PI/2});
     for(let variant=0;variant<2;variant++){
       const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-2.2,-.16,0),new THREE.Vector3(-.7,.42,.2),
         new THREE.Vector3(.6,.24,-.13),new THREE.Vector3(2.3,-.21,.32+variant*.3)]);
@@ -3739,7 +3739,7 @@
       const before=new Set(resources),{Tree,TreePreset}=treeModule,random=rng(7311+index),d=new THREE.Object3D();
       const lodge=index===5,mats=[];
       const bark=material({color:lodge?'#4a3a2c':'#7d7462',roughness:.95});
-      scanSurface(bark,'bark_brown_02',[1,1],{color:lodge?'#6a5a4a':'#a39c8c',normal:1,roughness:.95,ext:'webp'});
+      scanSurface(bark,'bark_brown_02',[1,1],{color:lodge?'#6a5a4a':'#a39c8c',normal:1,roughness:.95});
       const leafMap=leafSpray(lodge?'snow':'broad',random);
       const leaves=material({map:leafMap,alphaTest:.42,side:THREE.DoubleSide,roughness:.86,
         // Night outside the Lodge: a little self light keeps the needles
@@ -3803,7 +3803,7 @@
     }
     const bark=texture(sheet),wood=material({color:'#b0a58e',map:bark,bumpMap:bark,bumpScale:.13,roughness:.97});
     // Photographed bark replaces the drawn sheet once its maps decode.
-    scanSurface(wood,'bark_brown_02',[2,4],{color:'#a39c8c',normal:1,roughness:.95,rotate:Math.PI/2,ext:'webp'});
+    scanSurface(wood,'bark_brown_02',[2,4],{color:'#a39c8c',normal:1,roughness:.95,rotate:Math.PI/2});
     function tapered(curve,radius,segments){
       const source=new THREE.TubeGeometry(curve,segments,radius,10,false),p=source.attributes.position,uv=source.attributes.uv;
       const positions=Array.from(p.array),uvs=Array.from(uv.array),indices=Array.from(source.index.array),v=new THREE.Vector3();

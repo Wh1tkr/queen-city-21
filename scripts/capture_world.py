@@ -27,7 +27,7 @@ PROFILES = {
 def source_hashes(root):
     paths = [root / "index.html", root / "vendor/three.module.min.js", root / "img/worlds/casino-preview.webp"]
     paths += sorted(root.glob("*.js")) + sorted(root.glob("*.css"))
-    paths += sorted((root / "img/materials").glob("*.jpg"))
+    paths += sorted((root / "img/materials").glob("*.webp"))
     return {str(path.relative_to(root)):hashlib.sha256(path.read_bytes()).hexdigest()
             for path in paths if path.is_file()}
 

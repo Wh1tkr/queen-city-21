@@ -126,7 +126,7 @@ python scripts/check_journey.py --scope scene --browser chromium --timeout 360 -
 python scripts/check_journey.py --scope offline --browser webkit --timeout 180 --output /path/to/journey-offline
 ```
 
-Journey's model, UI and stylesheet must all be included in content versions, the build fingerprint, service-worker core caching, the public release and native copy resources. The existing offline reload test fetches both plain and page-versioned Journey assets with the network disabled. Native resource validation compares copied bytes with source.
+Journey's model, UI and stylesheet must all be included in content versions (which is how the offline helper finds its core files), the build fingerprint, the public release and native copy resources. The existing offline reload test fetches both plain and page-versioned Journey assets with the network disabled. Native resource validation compares copied bytes with source.
 
 ## Parallel CI groups
 
