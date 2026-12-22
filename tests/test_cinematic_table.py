@@ -935,8 +935,12 @@ class CinematicTableTests(unittest.TestCase):
                 scene.resetView();
                 for (const step of [0, 90, 80, 10, 10, 80, 90]) {
                     rgb = null;
+                    const drawn = scene.stats.frames, limit = performance.now() + 30000;
                     scene.orbitBy(step, 0);
-                    await new Promise(requestAnimationFrame);
+                    // While a late picture is being prepared the table draws a
+                    // moment later; read the frame that shows this step.
+                    do await new Promise(requestAnimationFrame);
+                    while (scene.stats.frames === drawn && performance.now() < limit);
                     if (!rgb) throw Error('No panorama draw for orbit step ' + step);
                     samples.push({rgb, cards: cards.map(card => scene.anchor(card))});
                 }

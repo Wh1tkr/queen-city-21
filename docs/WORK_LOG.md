@@ -1810,6 +1810,10 @@ Tests completed (cloud Chromium, software WebGL):
 - Node 100/100. test_load_speed 2/2 (new), test_offline 4/4, test_sound 3/3, test_table_studio 8/8, test_home_lounge 1/1, test_daily 8/8, test_weekly 2/2, test_trilux 2/2, test_training 33/33, test_club 3/3 (one earlier run saw an aborted update check during a reload; passes 2/2 alone since), test_table pending in CI. test_cinematic_table 20/21; the failing dealer peek test is the known intermittent one and passed twice alone.
 - test_viewport: 5/6 here against 4/6 on main in the same setup; the remaining one is a 30 s wait with two software-rendered tables at once. The setup wait is now 60 s; assertions are unchanged.
 
-Not run: WebKit (CI), physical iPhone. Earlier prototype timings on Justin's laptop, not this build: Take a seat 10.6 s to 0.34 s, Haunted Manor 12.8 s to 4.5 s.
+Checked on Justin's Windows laptop (this build on the live site's page, real Intel graphics, ambient occlusion on, cold shader cache): Take a seat 0.04 s (10.6 s before), Haunted Manor 5.8 s with no pause above 0.35 s (12.8 s before, frozen), table ready 7.0 s after launch, both pictures correct.
 
-Next: PR, CI, a check of this build on the laptop, merge and publish; then LOAD-002.
+PR 107 CI on ecd4dd3: every job passed, including WebKit core and shared, Save reliability in both browsers and build-and-launch, except WebKit worlds 30/31. `test_panorama_runs_once_around_the_table_without_mirroring` read a pixel one animation frame after each camera step; a table that is still preparing a late picture now draws a moment later. The test waits for the drawn frame (`stats.frames`); its colour and position assertions are unchanged. Original 2D (webkit, phone-gameplay) was re-run once because installing the browser timed out.
+
+Not run: physical iPhone.
+
+Next: WebKit worlds on the test fix, merge and publish; then LOAD-002.

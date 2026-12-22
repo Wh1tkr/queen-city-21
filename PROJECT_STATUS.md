@@ -6,7 +6,7 @@ Justin asked for much faster loading in all respects and chose "Build both updat
 
 Cause: a room needs about 60 to 100 shader programs, all built inside the first visible frame, because nothing was painted while the home screen showed. On Justin's Windows laptop that froze Take a seat for about 10 s and a world change for 11 to 14 s. Now the table gets ready in short steps behind the home screen and before a world change, including stand-ins for bets, chips and cards. The home picture downloads first; voices, sounds and card art wait for the table (or the first tap); the bartender clip waits until the room has been on screen. The update check reads headers only. The Settings version line shows this device's real waiting times.
 
-Next: PR and CI, laptop check, merge, publish; then update 2 (LOAD-002): sw.js keeps only the core and the chosen world, JPG maps to WebP, minified code, saved copy opens first.
+PR #107. On Justin's laptop this build took 0.04 s for Take a seat (10.6 s before) and 5.8 s without freezing for Haunted Manor (12.8 s before). Next: WebKit worlds on a test timing fix, merge, publish; then update 2 (LOAD-002): sw.js keeps only the core and the chosen world, room maps to WebP, saved copy opens first.
 
 ## WEEKLY-001 — weekly challenge and friends' weekly ranking, published by Claude 2026-12-21T14:20Z
 
