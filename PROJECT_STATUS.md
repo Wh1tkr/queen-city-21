@@ -1,4 +1,12 @@
-**Status snapshot:** 2026-12-21T14:20Z
+**Status snapshot:** 2026-12-22T15:36Z
+
+## LOAD-001 — faster loading, update 1 of 2, in review by Claude 2026-12-22T15:36Z
+
+Justin asked for much faster loading in all respects and chose "Build both updates" (decision card, 14:34Z), which covers building and publishing both once tests pass. Owner Claude, branch claude/project-thread-0yg85v from main cc1cad3, claimed 2026-12-22T14:35Z. Files: vendor/three.module.min.js (small documented hook), table-scene.js, table-scene.css, index.html, tests (test_load_speed.py new, test_offline, test_table, test_viewport), scripts/run_browser_tests.py, status/log. Build 0fc6cefa36fa. No new runtime assets, so sw.js, the stamp list and iOS resources are unchanged.
+
+Cause: a room needs about 60 to 100 shader programs, all built inside the first visible frame, because nothing was painted while the home screen showed. On Justin's Windows laptop that froze Take a seat for about 10 s and a world change for 11 to 14 s. Now the table gets ready in short steps behind the home screen and before a world change, including stand-ins for bets, chips and cards. The home picture downloads first; voices, sounds and card art wait for the table (or the first tap); the bartender clip waits until the room has been on screen. The update check reads headers only. The Settings version line shows this device's real waiting times.
+
+Next: PR and CI, laptop check, merge, publish; then update 2 (LOAD-002): sw.js keeps only the core and the chosen world, JPG maps to WebP, minified code, saved copy opens first.
 
 ## WEEKLY-001 — weekly challenge and friends' weekly ranking, published by Claude 2026-12-21T14:20Z
 

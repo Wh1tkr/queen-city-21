@@ -773,6 +773,18 @@
     coinShape=keep(chipGeometry(.5,CHIP_THICKNESS));
     const [c,x]=canvas(128);x.shadowBlur=9;x.shadowColor='#000';x.fillStyle='#000';x.fillRect(13,13,102,102);
     soft=keep(new THREE.MeshBasicMaterial({map:texture(c),opacity:.63,transparent:true,depthWrite:false}));
+    // One of each playing piece, shown only while the player is away from the
+    // table, keeps the shaders for bets, chips and cards built and ready. The
+    // real pieces come and go, and take their shaders with them.
+    standIns=new THREE.Group();standIns.name='stand-ins';standIns.visible=false;scene.add(standIns);
+    const print=texture(canvas(4)[0]);
+    mesh(cardShape,keep(new THREE.MeshBasicMaterial({map:print,toneMapped:false})),standIns);
+    mesh(cardShape,keep(new THREE.MeshBasicMaterial({toneMapped:false})),standIns);
+    mesh(controlPlane,keep(new THREE.MeshBasicMaterial({map:print,transparent:true,depthWrite:false,toneMapped:false})),standIns);
+    mesh(cardBody,cardEdge,standIns);mesh(cardShape,backMat,standIns);mesh(shadowGeo,soft,standIns);
+    mesh(controlShade,disabledInk,standIns);mesh(controlShade,restingInk,standIns);
+    mesh(coinShape,chipMats[0],standIns).receiveShadow=true;
+    standIns.position.y=.5;
     const load=file=>{const img=new Image();img.onload=requestPaint;img.src=new URL('cards/'+file+'.webp',scriptURL).href;return img};
     plate=load('court-engraving');linen=load('linen-stock');worn=load('worn-face');
     const root=document.getElementById('root'),field=document.getElementById('table');
@@ -809,6 +821,7 @@
   // Table coordinates are independent of the lens. The dealer, split hands,
   // shoe and bets stay put during orbit, zoom and camera toolbar changes.
   const hud=new Set();
+  let standIns=null;
   function clearHud(){
     for(const el of hud)for(const key of ['--qc-x','--qc-y','--qc-vis'])el.style.removeProperty(key);
     hud.clear();
@@ -2658,7 +2671,16 @@
     const video=document.createElement('video');
     video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=false;
     video.setAttribute('playsinline','');video.setAttribute('muted','');video.preload='auto';
-    video.src=new URL('img/worlds/casino-bartender-v1.mp4',scriptURL).href;
+    // The clip waits until the room has been on screen for a few seconds, so
+    // it never competes with the pictures the table itself needs.
+    let clipTimer=0;
+    const loadClip=()=>{
+      clipTimer=setTimeout(()=>{
+        if(state.visible===false||!rendered||warming)return loadClip();
+        video.src=new URL('img/worlds/casino-bartender-v1.mp4',scriptURL).href;
+      },4000);
+    };
+    loadClip();
     const clip=keep(new THREE.VideoTexture(video));
     clip.colorSpace=THREE.NoColorSpace;clip.minFilter=clip.magFilter=THREE.LinearFilter;clip.generateMipmaps=false;
     const material=keep(new THREE.MeshBasicMaterial({map:clip,transparent:true,depthWrite:false,color:'#f2d9bd'}));
@@ -2690,14 +2712,14 @@
     shade.position.set(-.15,-.1,-.85);
     let playing=false,nextAt=7,unlocked=false,held=false;
     const unlock=()=>{
-      if(unlocked)return;unlocked=true;
+      if(unlocked||!video.src)return;unlocked=true;
       video.play().then(()=>{if(!playing)video.pause()}).catch(()=>{unlocked=false});
     };
     window.addEventListener('pointerdown',unlock,{passive:true});
     // Not a GPU resource: context loss must not end the clip, only leaving
     // the world or the scene does.
     barVideoStop=()=>{
-      window.removeEventListener('pointerdown',unlock);playing=false;barVideoStop=barStaffInfo=null;
+      clearTimeout(clipTimer);window.removeEventListener('pointerdown',unlock);playing=false;barVideoStop=barStaffInfo=null;
       video.pause();video.removeAttribute('src');video.load();
     };
     barStaffInfo=()=>({photo:room.photo.visible,playing,visible:person.visible,time:video.currentTime,
@@ -2765,7 +2787,8 @@
     // gets its own contact shading without another per-frame shadow render.
     shadowDirty=true;
   }
-  function casinoProbe(){
+  // plan: only start the capture's shaders; the capture itself comes later.
+  function casinoProbe(plan){
     // Every world reflects its own stationary scenery and panorama (it was
     // Casino only; the other five reflected one painted grey gradient).
     if(!casinoProbeDirty||!scenery)return;
@@ -2791,12 +2814,14 @@
       // atlas capture produced invalid radiance with the table supports on
       // the tested software WebGL driver; the cube capture stays finite.
       new THREE.CubeCamera(.1,100,cube).update(renderer,probe);
-      target=pmrem.fromCubemap(cube.texture);
+      if(plan)casinoProbeDirty=true;
+      else target=pmrem.fromCubemap(cube.texture);
     }finally{
       room.position.set(0,0,0);scene.add(room);room.updateMatrixWorld(true);
       if(sky){scene.add(globe);globe.position.copy(skyAt);globe.updateMatrixWorld(true);backdropProbe.value=0;}
       renderer.localClippingEnabled=clipping;renderer.shadowMap.enabled=shadow;cube.dispose();pmrem.dispose();
     }
+    if(!target)return;
     if(casinoReflection){
       resources.delete(casinoReflection);worldResources=worldResources.filter(r=>r!==casinoReflection);casinoReflection.dispose();
     }
@@ -3982,6 +4007,7 @@
     drift(geo,reef?'bubble':'firefly',reef?'#abedf9':'#fff48c',reef?.135:.187);
   }
   function buildWorld(index){
+    warming=drawDue=true;textureQueue=null;worldAsked=performance.now();
     stopMotion();barVideoStop?.();motions.length=0;roomTime.value=0;roomKind.value=index;
     festiveLights=null;worldIndex=index;
     scene.environment=environment;casinoRoom=null;casinoReflection=null;casinoProbeDirty=false;
@@ -4081,13 +4107,98 @@
     if(lights)lights.visible=state.xmas!==false;
   }
   function paint() {
-    frame = 0; if (!mounted || disposed || hidden || state.visible === false || document.hidden || !width || !height) return;
-    try { if(stepFocus(performance.now()))requestPaint();presentWorld();advanceRoom();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} draw(); frames++;
+    frame = 0; if (!mounted || disposed || document.hidden || !width || !height) return;
+    const away=hidden||state.visible===false;
+    try {
+      standIns.visible=away;
+      // The composer has its own shader variants; prepare those, not the plain ones.
+      if(away&&aoEnabled()&&!post&&postLoading)return;
+      if(post!==warmedPost){warmedPost=post;warming=drawDue=true;}
+      if((away||!rendered||warming||casinoProbeDirty)&&!prepare(away))return;
+      if(away&&!drawDue)return settled();
+      if(stepFocus(performance.now()))requestPaint();presentWorld();advanceRoom();casinoProbe();const moving=syncPieces();if(moving)requestPaint();if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false;} draw(); frames++;drawDue=false;settled();if(away)return;
       if(!rendered){rendered=true;host.dataset.scene='ready';document.documentElement.classList.add('scene3d');host.dispatchEvent(new CustomEvent('qc21scene',{bubbles:true,detail:{ready:true,version:'2.2.0'}}));}
     }
     catch (error) {console.warn(error);fail(); }
   }
-  function requestPaint() { if(!frame && mounted && !disposed && state.visible !== false && !document.hidden) frame=requestAnimationFrame(paint); }
+  function requestPaint() { if(!frame && mounted && !disposed && !document.hidden) frame=requestAnimationFrame(paint); }
+  // ---- Getting ready without freezing ----
+  // The first frame of a room needs about a hundred shader programs and its
+  // textures. Built inside one frame they stopped the page for seconds, and
+  // only once the player had tapped Take a seat. prepare() does the same work
+  // in short steps, on the home screen where there is time for it, and says
+  // true when a full frame can be drawn without waiting.
+  let warming=true,drawDue=true,textureQueue=null,warmedPost=null,warmSince=0,prepared=false,worldAsked=0,seatAsked=0;
+  let warmedTextures=new WeakMap();
+  const timing={home:0,seat:0,world:0};
+  function prepare(away){
+    // Home stays smooth; a waiting player gets bigger steps. At the table a
+    // software renderer gains nothing from small ones and only finishes later.
+    const start=performance.now(),slice=away?10:softwareGL?1500:48;
+    warmSince=warmSince||start;
+    const again=()=>{
+      if(!frame)frame=requestAnimationFrame(paint);
+      // A world change keeps the old picture up; say why after a moment.
+      if(!away&&rendered&&start-warmSince>350)host.dataset.preparing='true';
+      return false;
+    };
+    // Never hold the table back for good: after 20 s on screen draw anyway.
+    if(!away&&start-warmSince>20000){warming=false;warmSince=0;textureQueue=null;return true}
+    const gl=renderer.getContext(),parallel=!!gl.getExtension('KHR_parallel_shader_compile');
+    let waiting=0,started=0;
+    const spent=()=>started>0&&performance.now()-start>slice;
+    const hold=program=>{
+      if(program?.qc21Ready)return true;
+      if(spent()){waiting++;return true}
+      if(!program){started++;drawDue=true;return false}
+      if(!program.isReady()){waiting++;return true}
+      // Without parallel compiling, asking for the link status is what makes
+      // the browser finish this one program, so it counts against the step.
+      if(!parallel){gl.getProgramParameter(program.program,gl.LINK_STATUS);started++}
+      program.qc21Ready=true;return true;
+    };
+    // Walks a render without drawing or clearing, so the last picture stays.
+    const rehearse=render=>{
+      const clear=renderer.clear;
+      renderer.qc21Hold=hold;renderer.clear=()=>{};
+      try{render()}finally{renderer.qc21Hold=null;renderer.clear=clear}
+      return waiting>0;
+    };
+    if(casinoProbeDirty){
+      warming=true;
+      if(rehearse(()=>casinoProbe(true)))return again();
+    }
+    if(!textureQueue){
+      const seen=new Set();textureQueue=[];
+      scene.traverse(object=>{
+        for(const material of [].concat(object.material||[]))for(const key in material){
+          const map=material[key];
+          if(!map?.isTexture||!map.image||map.isRenderTargetTexture||map.isVideoTexture||seen.has(map)||warmedTextures.get(map)===map.version)continue;
+          seen.add(map);textureQueue.push(map);
+        }
+      });
+    }
+    while(textureQueue.length){
+      const map=textureQueue.pop();warmedTextures.set(map,map.version);renderer.initTexture(map);
+      if(performance.now()-start>slice)return again();
+    }
+    textureQueue=null;
+    if(casinoProbeDirty){casinoProbe();return again()}
+    presentWorld();syncPieces();renderer.shadowMap.needsUpdate=true;
+    if(rehearse(draw))return again();
+    warming=false;warmSince=0;shadowDirty=true;return true;
+  }
+  // Records how long the player waited, for the Settings version line.
+  function settled(){
+    const now=performance.now(),away=hidden||state.visible===false;
+    let changed=!prepared;
+    if(!prepared)timing.home=Math.round(now);
+    prepared=true;
+    if(!away&&seatAsked){timing.seat=Math.max(1,Math.round(now-seatAsked));seatAsked=0;changed=true}
+    if(!away&&worldAsked&&rendered){timing.world=Math.max(1,Math.round(now-worldAsked));changed=true}
+    worldAsked=0;delete host.dataset.preparing;
+    if(changed)host.dispatchEvent(new CustomEvent('qc21prepared',{bubbles:true,detail:{...timing}}));
+  }
   // Maker uses the same live materials on a separate set of display
   // pieces. It never reveals or moves a card from the current round.
   let samples,previewYaw=0,previewPitch=.61,previewDrag;
@@ -4196,15 +4307,16 @@
     view();
   }
   function update(next={}) {
-    const wasPreview=!!state.preview;state={...state,...next};if(next.look)state.look={...next.look};
+    const wasPreview=!!state.preview,wasAway=state.visible===false;state={...state,...next};if(next.look)state.look={...next.look};
     if(next.phase&&next.phase!==phase)ambientWake();phase=next.phase||phase;
+    if(state.visible===false)seatAsked=0;else if(wasAway&&!state.preview)seatAsked=performance.now();
     if(!mounted||disposed)return;
     if(focusGoal()!==focus)requestPaint();
-    if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;shadowDirty=true;resize()}
+    if(wasPreview!==!!state.preview){previewDrag=null;previewYaw=0;previewPitch=.61;shadowDirty=warming=true;resize()}
     if(state.visible===false||state.preview){stopMotion();cancelGrab();pointers.clear();gesture=null;clearHud()}
     const L=state.look||{},keyString=JSON.stringify(L),lookChanged=keyString!==lastLook;
     if(lookChanged){
-      lastLook=keyString;
+      lastLook=keyString;warming=true;
       const felt=cleanColor(L.felt,'#14764a');feltMat.color.set(felt).multiplyScalar(1.08);
       const nextTexture=['baize','velvet','linen','diamond','hex','topography','marble'].includes(L.texture)?L.texture:'baize';
       if(nextTexture!==feltKind){dropTexture(feltTexture);dropTexture(feltNormal);feltNormal=null;feltTexture=fabric(nextTexture);feltMat.map=feltMat.bumpMap=feltTexture;feltMat.normalMap=null;feltMat.needsUpdate=true;feltKind=nextTexture;scanFelt(nextTexture);}
@@ -4391,6 +4503,7 @@
           if(disposed||generation!==epoch)return;
           try{
             scene.environment=environment=environmentMap();
+            warmedTextures=new WeakMap();textureQueue=null;warming=drawDue=true;
             mounted=true;shadowDirty=true;casinoProbeDirty=worldIndex===0;rendered=false;paint();loadPost();
           }catch(error){console.warn(error);fail()}
         });
@@ -4412,11 +4525,11 @@
     stopMotion();motions.length=0;motionPreference?.removeEventListener('change',motionChange);motionPreference=null;
     for(const type of ambientInputs)window.removeEventListener(type,ambientWake,{capture:true});
     if(host)listen(false);observer?.disconnect();layoutObserver?.disconnect();document.querySelector('#table')?.removeEventListener('scroll',requestPaint);clearModels();clearHud();controls.clear();cancelGrab();pointers.clear();gesture=null;exploring=false;yaw=0;lookTilt=0;slideX=slideZ=0;distance=homeDistance=15;worldIndex=-1;barVideoStop?.();frameGroup=perimeter=null;festiveLights=null;scenery=null;worldResources=null;releasePanorama();
-    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;skyship=null;manor=null;casinoReflection=null;casinoProbeDirty=false;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
+    samples=null;previewDrag=null;equipmentMats=null;casinoRoom=null;skyship=null;manor=null;casinoReflection=null;casinoProbeDirty=false;prepared=false;warming=drawDue=true;textureQueue=null;warmedPost=null;warmSince=seatAsked=worldAsked=0;environment=null;environmentSource=null;environmentTarget=null;epoch++;disposed=true;mounted=false;rendered=false;lastLook='';lastBack='';backTexture=null;rolls=[];looseStacks=[];chipMats=[];chipTextures=[];if(frame)cancelAnimationFrame(frame);frame=0;resizeObserver?.disconnect();visibleObserver?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);
     disposePost();resources.forEach(r=>r.dispose?.());resources.clear();renderer?.dispose();renderer?.domElement.remove();document.documentElement.classList.remove('scene3d');if(host)host.dataset.scene='off';mountPromise=null;
   }
   window.QC21Scene={mount,update,resize,destroy,setExplore,resetView,orbitBy,moveBy,zoomBy,get exploring(){return exploring},get barStaff(){return barStaffInfo?.()||null},
-    get ready(){return mounted&&rendered&&!disposed},get version(){return '2.2.0'},
+    get ready(){return mounted&&rendered&&!disposed},get prepared(){return mounted&&prepared&&!disposed},get timing(){return {...timing}},get version(){return '2.2.0'},
     // Geometry checks for the seated look/move contracts can hold the
     // betting framing; check_hand_focus.py covers the close framing.
     get handFocus(){return handFocusOn},
