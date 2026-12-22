@@ -1817,3 +1817,35 @@ PR 107 CI on ecd4dd3: every job passed, including WebKit core and shared, Save r
 Not run: physical iPhone.
 
 Next: WebKit worlds on the test fix, merge and publish; then LOAD-002.
+
+## 2026-12-22T16:28Z — LOAD-001 published
+
+**Owner:** Claude
+
+PR #107 merged as f67f2dd1b5b35b4bd3f196cad42d7f832420e354; every CI job passed on e603405 (four browser-install timeouts passed on one re-run). gh-pages bbfb55c overlays index.html, table-scene.js, table-scene.css, vendor/three.module.min.js and the status/log from main; those blobs and sw.js match main. Pages run 51109387181 succeeded. Live build 0fc6cefa36fa: the public page, both table-scene files, three.js and sw.js fetched on Justin's laptop match by SHA-256, and Back to your table took 0.04 s there. Next: Justin reads the load times on his iPhone.
+
+The laptop check ran in a background browser pane, which slows timers and does not allow the offline helper, so its launch time is not a measurement of a normal visit.
+
+## 2026-12-22T16:28Z — Faster loading, update 2 (LOAD-002)
+
+**Owner:** Claude\
+**Branch:** `claude/project-thread-0yg85v` from main after PR 107\
+**Build:** `b7836e7b6f1b` (stamp idempotent)
+
+Second half of the "Build both updates" approval (2026-12-22T14:34Z).
+
+What changed:
+- `sw.js`: the game opens from its saved copy at once and brings that copy up to date in the background. A new version replaces the old page only after every code file it names is saved, and each file is checked against the SHA-256 in its address, so half a release can never be opened. Installing saves the page, its code, the typefaces and the portrait home picture; world pictures and sounds are saved the first time they are used. The code list comes from the page, so the helper needs no list or new cache name per release. The cache keeps its name so current players keep the files they already have. Invitation links ask the network first, so a guest meets the host's version. Saved pictures are looked at again only when a newer version has arrived since they were saved.
+- `index.html`: import map with content versions for the three `vendor/` modules (written by `scripts/stamp_build.py`); the update check has the helper save the new version before the page reloads into it; on a first visit the page hands the helper the pictures and sounds that arrived before it was running; the helper is checked for updates on every open.
+- `img/materials/`: the twelve room maps (floor, stone, dark wood, marble) are WebP at quality 86 instead of JPEG: 1,277,046 bytes instead of 6,152,564. Sources and hashes in `casino-sources.json`.
+- Trade-off: a world that was never opened on a device now needs a connection the first time. Before, all eight were downloaded up front.
+- Not done: shrinking the game's own code. Measured with terser and esbuild it saves 92 KB of 747 KB compressed (about 0.1 s at 9 Mbps, and only on a first visit or a new version) and would publish code that differs from the tested source.
+
+Measured with a local server and the page's own helper registration (cloud Chromium, 390x844, Casino):
+- First visit, 9 s after the table is ready: 6.79 MB in 93 files, was 51.45 MB in 206.
+- Opening again: nothing downloaded and the home screen up in 0.9 s, was 3.74 MB and 2.0 s (software renderer, both running at once).
+- From the live version d95f354b4481 to this build to a later release: the player keeps the saved pictures, the twelve old JPEGs are removed, the saved copy opens in 0.2 s and the newer version replaces it by itself about 4 s later.
+
+Tests completed (cloud Chromium, software WebGL): Node 100/100; test_offline 6/6 (three new or rewritten: no signal, only what is used is saved, a new version replaces the old one whole); test_load_speed 2/2, test_table_studio 8/8, test_home_lounge 1/1, test_sound 3/3, test_club 3/3, test_daily 8/8, test_weekly 2/2, test_trilux 2/2. Casino and Christmas pictures against main cc1cad3: mean difference 0.02 and 0.05 of 255. test_session_safety 13/13, test_training 33/33, test_shared_rounds 10/10. test_cinematic_table 21/21, four of them (dealer peek, reduced-motion reveal, rest rendering, insurance from Maker) only on a second run alone after failing in a run that shared four cores with other suites.
+
+Not run: WebKit (CI), physical iPhone. Next: PR, CI, merge, publish `index.html`, `sw.js`, `table-scene.js` and the twelve WebP maps together; the old JPEGs stay on `gh-pages` for tabs still running the previous version.

@@ -15,6 +15,8 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3"><link rel="manifest" href="manifest.json?v=3">
 <!-- The home picture is the first thing a player sees, so it downloads ahead of everything else; the two media rules match .lobby::before. -->
 <link rel="preload" href="img/terrace-tall.webp" as="image" fetchpriority="high" media="not all and (min-aspect-ratio:11/10) and (min-width:620px)"><link rel="preload" href="img/terrace-wide.webp" as="image" fetchpriority="high" media="(min-aspect-ratio:11/10) and (min-width:620px)">
+<!-- The renderer's own modules by content version (scripts/stamp_build.py), so a saved copy is never mixed with another version's. -->
+<script type="importmap">{"imports":{"./vendor/three.module.min.js":"./vendor/three.module.min.js?v=cf46ff1ca7bbcca5","./vendor/qc21-post.js":"./vendor/qc21-post.js?v=ca179979aec6ae74","./vendor/qc21-trees.js":"./vendor/qc21-trees.js?v=f41e9a26d41817fb"}}</script>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* The two typefaces ship with the game (SIL Open Font License), so the Home Screen app looks right offline. */
@@ -1426,14 +1428,14 @@ html:not(.cinematic) #app #tableNav[data-shared=true] #bMenu{margin-right:48px}
 .swb.club-locked{position:relative;opacity:.55;filter:saturate(.6)}
 .club-lock{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#1d120b;border:1px solid #e9c77a;color:#f0d488;font:700 10px/16px Inter,system-ui;font-style:normal}
 </style>
-<!-- Scene assets: 680405fd25c628bb -->
+<!-- Scene assets: 08d9f154719b4f7d -->
 <link rel="stylesheet" href="table-scene.css?v=72a06fd4d785ac37">
 <link rel="stylesheet" href="table-2d.css?v=9745628ce219e064">
 <link rel="stylesheet" href="journey-ui.css?v=b5fe54f2f6934497">
 <script src="casino-room.js?v=923c90e6ffedf601" defer></script>
 <script src="skyship-deck.js?v=52c7f03b9394b3f1" defer></script>
 <script src="haunted-manor.js?v=52dfd6fee42a04fd" defer></script>
-<script src="table-scene.js?v=4292e71d65779f22" defer></script>
+<script src="table-scene.js?v=d3d7f1844c281573" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1774,7 +1776,8 @@ const DEF={bank:START,stats:{hands:0,won:0,lost:0,push:0,bj:0,net:0,best:0,worst
 let P=savedGame.profile;
 // Fetch the renderer while the rest of the game initializes on touch devices.
 if(P?.set?.tableView!=='classic'&&matchMedia('(pointer:coarse)').matches&&!navigator.connection?.saveData){
- const link=document.createElement('link');link.rel='modulepreload';link.href='vendor/three.module.min.js';document.head.append(link);
+ const link=document.createElement('link');link.rel='modulepreload';const three='./vendor/three.module.min.js';
+ link.href=HTMLScriptElement.supports?.('importmap')?JSON.parse(document.querySelector('script[type=importmap]').textContent).imports[three]:three;document.head.append(link);
 }
 if(!P||typeof P.bank!=='number')P=JSON.parse(JSON.stringify(DEF));
 let journeyReady=false,journeyUI=null,clubReady=false;
@@ -1795,7 +1798,7 @@ let TB=TABLES[P.set.table],R={...TB};
 const bjWords=t=>t.bjp===1.5?'3 to 2':'6 to 5';
 let phase='betting',busy=false,bets={main:0,ll:0,tri:0,bu:0},hist=[],last=null,target='main',side={ll:0,tri:0,bu:0},pBJ=false,hands=[],active=0,dealer={cards:[]},ins=0,insSettled=false,even=false,roundStart=P.bank;
 let shoe=[],netShoeLen=0,pos=0,cut=0,reshuffle=false,cutOut=false,rc=0,tensSeen=0,discN=0,holeOut=false;
-const BUILD='Queen City 21 · 0fc6cefa36fa';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
+const BUILD='Queen City 21 · b7836e7b6f1b';const UPD={ready:false,at:0,busy:false,told:false,tag:''};let ROT=false,LAND=false,CWB=60,U=1;const SESS={dec:0,ok:0,cost:0};
 const journalId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 const newSH=()=>({journalId:journalId(),scoringVersion:2,hands:0,dec:0,ok:0,cost:0,net:0,exp:0,miss:[]});let SH=newSH();
 /* ---------- the table stays as you left it: shoe, count, bets, players, even a hand in play ---------- */
@@ -6909,9 +6912,15 @@ async function checkUpdate(force){if(nativeTable)return;if(UPD.ready)return tryU
  const tag=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
  try{const u=location.pathname+'?v='+Date.now(),h=await fetch(u,{method:'HEAD',cache:'no-store'}),dated=Date.parse(h.headers.get('last-modified')||'');
   if(h.ok&&(UPD.tag?tag(h)===UPD.tag:dated===Date.parse(document.lastModified))){UPD.tag=tag(h);UPD.busy=false;return}
-  const r=await fetch(u,{cache:'no-store'});if(r.ok){UPD.tag=tag(r);const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
-/* the offline helper keeps a copy of the game for when there is no signal; the Home Screen app also asks to keep its saved chips */
-if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!nativeTable&&!navigator.webdriver){const installOffline=()=>navigator.serviceWorker.register('sw.js').catch(()=>{});if(document.readyState==='complete')installOffline();else addEventListener('load',installOffline)}
+  const r=await fetch(u,{cache:'no-store'});if(r.ok){UPD.tag=tag(r);const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){await saveNewVersion();UPD.ready=m[1];tryUpdate()}}}catch(e){}UPD.busy=false}
+/* the offline helper opens the game from its saved copy, so it must hold the new version before the page reloads into it */
+const saveNewVersion=()=>new Promise(done=>{const helper=navigator.serviceWorker?.controller;if(!helper)return done();
+ const line=new MessageChannel();line.port1.onmessage=done;setTimeout(done,20000);helper.postMessage({type:'refresh'},[line.port2])});
+/* the offline helper keeps a copy of the game; the Home Screen app also asks to keep its saved chips. On the very first visit
+   the pictures and sounds came in before the helper was there, so hand it the list once they have settled. */
+if('serviceWorker'in navigator&&!navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{
+ for(const wait of [5000,30000])setTimeout(()=>navigator.serviceWorker.controller?.postMessage({type:'keep',urls:performance.getEntriesByType('resource').map(r=>r.name)}),wait)},{once:true});
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!nativeTable&&!navigator.webdriver){const installOffline=()=>navigator.serviceWorker.register('sw.js').then(helper=>helper.update()).catch(()=>{});if(document.readyState==='complete')installOffline();else addEventListener('load',installOffline)}
 if(isStandaloneWindow()&&!nativeTable)try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 function tryUpdate(){if(!UPD.ready)return;let tried='',tried2='';try{tried=sessionStorage.getItem('qc21-upd')||'';tried2=sessionStorage.getItem('qc21-upd2')||''}catch(e){}if(tried===UPD.ready&&tried2===UPD.ready)return;
  if(NET.on){if(!UPD.told){UPD.told=true;toast('A newer version of the game is ready. It loads when you leave this table.')}return}
