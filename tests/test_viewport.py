@@ -2,7 +2,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from test_table import ORIGIN, edit_saved_game, serve_checkout, table_tap
+from test_table import ORIGIN, edit_saved_game, serve_checkout, table_settled, table_tap
 
 
 class PortraitViewportTests(unittest.TestCase):
@@ -75,6 +75,7 @@ class PortraitViewportTests(unittest.TestCase):
         }""")
         self.page.reload()
         self.page.locator("#hPlay").tap()
+        table_settled(self.page)
         self.page.locator("#bDeal").tap()
         expect(self.page.locator('#acts [data-a="hit"]')).to_be_visible()
         self.set_view(956)
@@ -155,6 +156,7 @@ class PortraitViewportTests(unittest.TestCase):
             }""")
             page.reload()
             page.locator("#hPlay").tap()
+            table_settled(page)
             expect(page.locator("#discTxt")).to_contain_text("133")
             for phase in ['betting', 'player']:
                 if phase == 'player':

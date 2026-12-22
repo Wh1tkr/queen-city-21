@@ -54,10 +54,16 @@ def edit_saved_game(page, change_js, arg=None):
     }""", arg)
 
 
+def table_settled(page):
+    # The 3D table now gets ready in steps while the page stays usable, so a
+    # tap can land before its first (software-rendered, seconds long) frame.
+    page.wait_for_function("""() => !document.documentElement.classList.contains('cinematic') ||
+        ['ready', 'fallback'].includes(document.querySelector('#tableScene')?.dataset.scene)""", timeout=60000)
+
+
 def table_tap(page, selector, touch=False):
     """Tap a real 3D table target, or its original 2D control when applicable."""
-    page.wait_for_function("""() => !document.documentElement.classList.contains('cinematic') ||
-        ['ready', 'fallback'].includes(document.querySelector('#tableScene')?.dataset.scene)""")
+    table_settled(page)
     target = page.locator(selector).first
     physical = target.evaluate("""el => document.documentElement.classList.contains('scene3d') &&
         el.matches('#rack .chip, #seats .spot, #seats .sb')""")

@@ -69,19 +69,31 @@ class OfflineAndLoadingTests(unittest.TestCase):
         self.assertTrue(page.locator("#hPlay").is_visible())
         self.assertFalse(note.is_visible())
 
-    def test_the_update_check_asks_for_headers_after_its_first_look(self):
+    def test_the_update_check_downloads_the_page_only_when_it_changed(self):
         # A real web server, like GitHub Pages, sends Last-Modified with the page and answers HEAD.
-        probes = []
+        probes, changed = [], []
 
         class Recording(QuietServer):
             def do_GET(self):
                 if update_probe("http://x" + self.path):
                     probes.append("GET")
+                    if changed:
+                        page = b"const BUILD='newer'"
+                        self.send_response(200)
+                        self.send_header("Content-Length", str(len(page)))
+                        self.end_headers()
+                        self.wfile.write(page)
+                        return
                 super().do_GET()
 
             def do_HEAD(self):
                 if update_probe("http://x" + self.path):
                     probes.append("HEAD")
+                    if changed:
+                        self.send_response(200)
+                        self.send_header("Last-Modified", "Fri, 01 Jan 2100 00:00:00 GMT")
+                        self.end_headers()
+                        return
                 super().do_HEAD()
 
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Recording, directory=str(ROOT)))
@@ -99,7 +111,11 @@ class OfflineAndLoadingTests(unittest.TestCase):
         self.assertTrue(page.evaluate("__bj.UPD.tag"), "the page's validator was not read")
         page.evaluate("__bj.UPD.at = 0; __bj.checkUpdate(true)")
         page.wait_for_function("!__bj.UPD.busy")
-        self.assertEqual(probes, ["GET", "HEAD"])  # unchanged headers: no second download
+        self.assertEqual(probes, ["HEAD", "HEAD"])  # unchanged page: never downloaded a second time
+        changed.append(True)
+        found = page.evaluate("(async () => {__bj.UPD.at = 0; await __bj.checkUpdate(true); return __bj.UPD.ready})()")
+        self.assertEqual(found, "newer")
+        self.assertEqual(probes, ["HEAD", "HEAD", "HEAD", "GET"])
 
     def test_the_game_opens_again_with_no_signal(self):
         handler = functools.partial(QuietServer, directory=str(ROOT))
