@@ -1,6 +1,19 @@
-**Status snapshot:** 2026-12-20T23:50Z
+**Status snapshot:** 2026-12-22T15:36Z
 
-## WEEKLY-001 — weekly challenge and friends' weekly ranking, built by Claude 2026-12-20T23:50Z, not published
+## LOAD-001 — faster loading, update 1 of 2, in review by Claude 2026-12-22T15:36Z
+
+Justin asked for much faster loading in all respects and chose "Build both updates" (decision card, 14:34Z), which covers building and publishing both once tests pass. Owner Claude, branch claude/project-thread-0yg85v from main cc1cad3, claimed 2026-12-22T14:35Z. Files: vendor/three.module.min.js (small documented hook), table-scene.js, table-scene.css, index.html, tests (test_load_speed.py new, test_offline, test_table, test_viewport), scripts/run_browser_tests.py, status/log. Build 0fc6cefa36fa. No new runtime assets, so sw.js, the stamp list and iOS resources are unchanged.
+
+Cause: a room needs about 60 to 100 shader programs, all built inside the first visible frame, because nothing was painted while the home screen showed. On Justin's Windows laptop that froze Take a seat for about 10 s and a world change for 11 to 14 s. Now the table gets ready in short steps behind the home screen and before a world change, including stand-ins for bets, chips and cards. The home picture downloads first; voices, sounds and card art wait for the table (or the first tap); the bartender clip waits until the room has been on screen. The update check reads headers only. The Settings version line shows this device's real waiting times.
+
+PR #107. On Justin's laptop this build took 0.04 s for Take a seat (10.6 s before) and 5.8 s without freezing for Haunted Manor (12.8 s before). Next: WebKit worlds on a test timing fix, merge, publish; then update 2 (LOAD-002): sw.js keeps only the core and the chosen world, room maps to WebP, saved copy opens first.
+
+## WEEKLY-001 — weekly challenge and friends' weekly ranking, published by Claude 2026-12-21T14:20Z
+
+Justin chose "Make it live after CI" (decision card 02:42Z) and replied "Deploy it" (14:02Z). PR #105 merged as 3321119d37dd2fb0597a498e55126db9692efbb7; CI on 7b719a6 all green except Save reliability (chromium) test_webgl_chat, which fails the same way on main (6341827, 4657cc5, a236269). Worker deployed from Justin's laptop at main 3321119: version 44e606ec-7a90-4181-b489-b92c27e6a47c (WEEKLY durable object, migration v3), replacing b6f9d30f. Live checks: GET / 200, POST /session 200, GET /weekly/board 200 with a token (empty board), 401 without. No live score submitted. gh-pages 1d08de7 overlays index.html, daily.js, club.js and the status/log from main; those blobs match main, sw.js unchanged. Pages run 50817512799 succeeded. Live build d95f354b4481. Public bytes not fetched (proxy blocks github.io). Claim released. Next: Justin checks the Weekly challenge on his iPhone; a real score reaching the live weekly board is untested.
+
+### WEEKLY-001 build notes
+
 
 Justin picked "Weekly challenges" (decision card in the Build Club levels thread, 22:50Z). Owner Claude, branch claude/project-thread-7r5fef from main e7af413. Files: daily.js (week helpers, 8 rotating goals, best-five weekly score), club.js (weekly counter, 250 points), index.html (home button, Weekly sheet, goal progress, badge Goal getter), worker/src/index.js + wrangler.toml (Weekly durable object, migration v3, GET /weekly/board), worker/README.md, tests (daily.test.cjs, test_weekly.py, worker/test/weekly.test.js, run_browser_tests.py), status/log. Build d95f354b4481. No new asset files, so sw.js and the iOS resource list are unchanged.
 

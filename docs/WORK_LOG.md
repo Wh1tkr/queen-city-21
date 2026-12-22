@@ -1779,3 +1779,41 @@ Tests (cloud Chromium): Node 100/100 (new daily.test.cjs week and goal checks); 
 Update 23:40Z: PR #105 CI, WebKit (shared): the Worker test run (`npm test`, all files in one minute) hit 429 in daily.test.js because the new weekly test's board reads shared the Daily per-address limit (30 a minute). Weekly reads now count under their own key on the same binding, and the weekly test drops one repeat submission. Full `npm test` 11/11 under wrangler dev.
 
 Update 23:45Z: WebKit (core) failed test_round_goal_pays_club_points_once when the dealt hand offered EZ Bust (phase ez), which the test loop did not answer. The loop now declines it (#ezNo), as test_coach_shared does. No game change.
+
+## 2026-12-21T14:20Z — WEEKLY-001 published (Claude)
+
+Justin chose "Make it live after CI" (decision card 02:42Z) and replied "Deploy it" (14:02Z). PR #105 merged as 3321119d37dd2fb0597a498e55126db9692efbb7. CI on head 7b719a6: every job passed except Save reliability (chromium) test_webgl_chat (camera reset span 30.16 != 104.40), which also fails on main 6341827, 4657cc5 and a236269; Original 2D (chromium, wide) passed on a re-run after a browser-install 403. Fixes during CI: Worker weekly reads use their own rate-limit key (200f63c); test_weekly declines an EZ Bust offer (7b719a6).
+
+Worker deployed from Justin's laptop at main 3321119 (`npx wrangler deploy`): version 44e606ec-7a90-4181-b489-b92c27e6a47c, 100% of traffic, bindings TABLES, MAILBOXES, HANDS, DAILY, WEEKLY; replaces b6f9d30f. Local Worker tests 11/11 on the laptop before the deploy. Live: GET / 200, POST /session 200, GET /weekly/board?week=2026-12-21 200 with a token (`of:0`, empty), 401 without. No score submitted; a real score reaching the live weekly board is untested.
+
+gh-pages 1d08de7 overlays index.html, daily.js, club.js, PROJECT_STATUS.md and docs/WORK_LOG.md from main; the three runtime blobs match main and sw.js is unchanged (no new files). Pages run 50817512799 succeeded. Live build d95f354b4481. Public bytes not fetched (proxy blocks github.io). Next: Justin checks the Weekly challenge on his iPhone.
+
+
+## 2026-12-22T15:36Z — Faster loading, update 1 (LOAD-001)
+
+**Owner:** Claude\
+**Branch:** `claude/project-thread-0yg85v` from main `cc1cad3`\
+**Build:** `0fc6cefa36fa` (stamp idempotent)
+
+Justin asked for vast improvements in loading speed (2026-12-22T02:58Z) and approved building and publishing two updates once tests pass (14:34Z).
+
+What was wrong: the 3D table painted nothing while the home screen showed, so the first frame after Take a seat built every shader program and uploaded every texture at once. A world change did the same.
+
+What changed:
+- `vendor/three.module.min.js`: one hook, `renderer.qc21Hold`, noted in the file header. When it is set, `setProgram` asks before building or using a program and `renderBufferDirect` skips that draw. Unset, three.js behaves as released.
+- `table-scene.js`: `prepare()` rehearses a frame without drawing or clearing, in steps of about 10 ms on the home screen and 48 ms at the table, then does one hidden full draw. Order matters: shaders of the reflection capture, textures, the capture, then shaders of the real view. Without `KHR_parallel_shader_compile` (Safari builds one program at a time) each program's link counts against the step. After 20 s at the table it draws regardless. During a world change the old picture stays up with "Getting this world ready…". Stand-in pieces keep the bet, chip and card shaders built while the player is away. `QC21Scene.prepared` and `QC21Scene.timing` are new.
+- `index.html`: home picture preloaded at high priority; `loadExtras()` holds voices, sounds and card art until the table is ready, 1.5 s after the first tap, or 9 s at most; bartender clip after about 4 s on screen; the first update check compares the page's own date with a HEAD request instead of downloading the page again; load times in the Settings version line.
+
+Tests completed (cloud Chromium, software WebGL):
+- Pictures against main cc1cad3, all eight worlds at 390x720, reduced motion, seated from home and after switching away and back: identical, except Christmas Lodge at a mean difference of 0.002 of 255 (largest 2).
+- Shader programs built after the home screen: 0 on sitting down, betting and dealing in the Casino (was all of them).
+- Node 100/100. test_load_speed 2/2 (new), test_offline 4/4, test_sound 3/3, test_table_studio 8/8, test_home_lounge 1/1, test_daily 8/8, test_weekly 2/2, test_trilux 2/2, test_training 33/33, test_club 3/3 (one earlier run saw an aborted update check during a reload; passes 2/2 alone since), test_table pending in CI. test_cinematic_table 20/21; the failing dealer peek test is the known intermittent one and passed twice alone.
+- test_viewport: 5/6 here against 4/6 on main in the same setup; the remaining one is a 30 s wait with two software-rendered tables at once. The setup wait is now 60 s; assertions are unchanged.
+
+Checked on Justin's Windows laptop (this build on the live site's page, real Intel graphics, ambient occlusion on, cold shader cache): Take a seat 0.04 s (10.6 s before), Haunted Manor 5.8 s with no pause above 0.35 s (12.8 s before, frozen), table ready 7.0 s after launch, both pictures correct.
+
+PR 107 CI on ecd4dd3: every job passed, including WebKit core and shared, Save reliability in both browsers and build-and-launch, except WebKit worlds 30/31. `test_panorama_runs_once_around_the_table_without_mirroring` read a pixel one animation frame after each camera step; a table that is still preparing a late picture now draws a moment later. The test waits for the drawn frame (`stats.frames`); its colour and position assertions are unchanged. Original 2D (webkit, phone-gameplay) was re-run once because installing the browser timed out.
+
+Not run: physical iPhone.
+
+Next: WebKit worlds on the test fix, merge and publish; then LOAD-002.
