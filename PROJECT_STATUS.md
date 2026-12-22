@@ -1,12 +1,22 @@
-**Status snapshot:** 2026-12-22T15:36Z
+**Status snapshot:** 2026-12-22T16:26Z
 
-## LOAD-001 — faster loading, update 1 of 2, in review by Claude 2026-12-22T15:36Z
+## LOAD-002 — faster loading, update 2 of 2, in review by Claude 2026-12-22T16:26Z
+
+Second half of Justin's "Build both updates" approval (14:34Z). Owner Claude, branch claude/project-thread-0yg85v restarted from main f67f2dd. Files: sw.js, index.html, table-scene.js, scripts/stamp_build.py, scripts/capture_world.py, img/materials (twelve room maps as WebP, JPEGs removed), tests (test_offline, tests/README), README, AGENTS.md, status/log. Build b7836e7b6f1b.
+
+The game opens from its saved copy at once and updates that copy in the background; a new version replaces the old one only when all of its code is saved and matches its hash. Only the world in use is downloaded; the others are saved the first time they are opened, so a never-opened world needs a connection once. First visit 6.8 MB instead of 51.5 MB, opening again downloads nothing (was 3.7 MB). Shrinking the code itself was measured and left out (92 KB, about 0.1 s). Next: PR, CI, merge, publish index.html, sw.js, table-scene.js and the twelve WebP maps together, old JPEGs left on gh-pages; then Justin reads the load times in Settings on his iPhone.
+
+## LOAD-001 — faster loading, update 1 of 2, published by Claude 2026-12-22T16:27Z
+
+PR #107 merged as f67f2dd1b5b35b4bd3f196cad42d7f832420e354; every CI job passed on e603405 (four browser-install timeouts passed on one re-run). gh-pages bbfb55c overlays index.html, table-scene.js, table-scene.css, vendor/three.module.min.js and the status/log from main; those blobs and sw.js match main. Pages run 51109387181 succeeded. Live build 0fc6cefa36fa: the public page, both table-scene files, three.js and sw.js fetched on Justin's laptop match by SHA-256, and Back to your table took 0.04 s there. Next: Justin reads the load times on his iPhone.
+
+### LOAD-001 build notes
 
 Justin asked for much faster loading in all respects and chose "Build both updates" (decision card, 14:34Z), which covers building and publishing both once tests pass. Owner Claude, branch claude/project-thread-0yg85v from main cc1cad3, claimed 2026-12-22T14:35Z. Files: vendor/three.module.min.js (small documented hook), table-scene.js, table-scene.css, index.html, tests (test_load_speed.py new, test_offline, test_table, test_viewport), scripts/run_browser_tests.py, status/log. Build 0fc6cefa36fa. No new runtime assets, so sw.js, the stamp list and iOS resources are unchanged.
 
 Cause: a room needs about 60 to 100 shader programs, all built inside the first visible frame, because nothing was painted while the home screen showed. On Justin's Windows laptop that froze Take a seat for about 10 s and a world change for 11 to 14 s. Now the table gets ready in short steps behind the home screen and before a world change, including stand-ins for bets, chips and cards. The home picture downloads first; voices, sounds and card art wait for the table (or the first tap); the bartender clip waits until the room has been on screen. The update check reads headers only. The Settings version line shows this device's real waiting times.
 
-PR #107. On Justin's laptop this build took 0.04 s for Take a seat (10.6 s before) and 5.8 s without freezing for Haunted Manor (12.8 s before). Next: WebKit worlds on a test timing fix, merge, publish; then update 2 (LOAD-002): sw.js keeps only the core and the chosen world, room maps to WebP, saved copy opens first.
+PR #107. On Justin's laptop this build took 0.04 s for Take a seat (10.6 s before) and 5.8 s without freezing for Haunted Manor (12.8 s before).
 
 ## WEEKLY-001 — weekly challenge and friends' weekly ranking, published by Claude 2026-12-21T14:20Z
 

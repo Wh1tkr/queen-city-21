@@ -1,6 +1,9 @@
 import functools
+import hashlib
 import http.server
+import re
 import threading
+import time
 import unittest
 from urllib.parse import urlsplit
 
@@ -117,19 +120,33 @@ class OfflineAndLoadingTests(unittest.TestCase):
         self.assertEqual(found, "newer")
         self.assertEqual(probes, ["HEAD", "HEAD", "HEAD", "GET"])
 
-    def test_the_game_opens_again_with_no_signal(self):
-        handler = functools.partial(QuietServer, directory=str(ROOT))
-        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    def helped_page(self, handler=QuietServer):
+        """A page opened from a real web server with the offline helper in charge."""
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(handler, directory=str(ROOT)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.shutdown)
-        base = f"http://127.0.0.1:{server.server_address[1]}/"
         context = self.browser.new_context()
         self.addCleanup(context.close)
         page = context.new_page()
-        page.goto(base)
+        page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
         # Automated browsers skip the helper on purpose, so register it here the way the game does.
         page.evaluate("navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)")
         page.wait_for_function("!!navigator.serviceWorker.controller")
+        return context, page
+
+    def saved(self, page):
+        return page.evaluate("""async () => {
+            const keys = await Promise.all((await caches.keys()).map(async name => (await (await caches.open(name)).keys()).map(r => r.url)));
+            return keys.flat().map(url => url.slice(location.origin.length + 1));
+        }""")
+
+    def fetched(self, page, paths):
+        return page.evaluate("""paths => Promise.all(paths.map(async path => {
+            try { const r = await fetch(path); return r.ok && (await r.arrayBuffer()).byteLength > 100; } catch (e) { return false; }
+        }))""", paths)
+
+    def test_the_game_opens_again_with_no_signal(self):
+        context, page = self.helped_page()
         page.reload()
         page.wait_for_function("!!navigator.serviceWorker.controller")
         page.wait_for_timeout(500)
@@ -138,36 +155,94 @@ class OfflineAndLoadingTests(unittest.TestCase):
         wait_for_game(page)
         self.assertTrue(page.evaluate("!!window.__bj && document.querySelector('#diag').textContent.includes('Queen City 21')"))
         self.assertTrue(page.locator("#hPlay").is_visible())
-        # Session ownership is required at boot; both table stylesheets and
-        # the on-demand 3D scene must be available after losing the connection.
-        assets = page.evaluate("""async () => Promise.all(
-            ['chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'haunted-manor.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js',
-             ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
-                 .map(el => el.getAttribute('src') || el.getAttribute('href'))
-                 .filter(path => /(?:(?:chip-art|session-guard|journey|daily|club|journey-ui|casino-room|skyship-deck|haunted-manor)\\.js|table-scene\\.(?:js|css)|(?:table-2d|journey-ui)\\.css)(\\?|$)/.test(path)),
-             ...['casino', 'orbital', 'grove', 'abyss', 'volcanic', 'christmas', 'skyship']
-                 .flatMap(world => ['img/worlds/' + world + '.png',
-                                    'img/worlds/' + world + '-preview.webp']),
-             ...['stone_wall_diff_1k.jpg', 'stone_wall_nor_gl_1k.jpg', 'stone_wall_rough_1k.jpg',
-                 'wooden_floor_01_diff_1k.jpg', 'wooden_floor_01_nor_gl_1k.jpg', 'wooden_floor_01_rough_1k.jpg',
-                 'dark_wood_diff_1k.jpg', 'dark_wood_nor_gl_1k.jpg', 'dark_wood_rough_1k.jpg',
-                 'marble_01_diff_1k.jpg', 'marble_01_nor_gl_1k.jpg', 'marble_01_rough_1k.jpg',
-                 'brown_mud_leaves_01_diff_1k.webp', 'brown_mud_leaves_01_nor_gl_1k.webp', 'brown_mud_leaves_01_rough_1k.webp', 'rock_ground_diff_1k.webp', 'rock_ground_nor_gl_1k.webp', 'rock_ground_rough_1k.webp', 'bark_brown_02_diff_1k.webp', 'bark_brown_02_nor_gl_1k.webp', 'bark_brown_02_rough_1k.webp', 'wood_planks_diff_1k.webp', 'wood_planks_nor_gl_1k.webp', 'wood_planks_rough_1k.webp']
-                 .map(file => 'img/materials/' + file),
-             ...['grove', 'abyss', 'volcanic', 'skyship'].flatMap(world => ['img/worlds/' + world + '-hd.webp', 'img/worlds/' + world + '-front.webp']),
-             ...['manor-preview', 'manor-garden', 'manor-eyes', 'manor-portrait-lady', 'manor-portrait-gentleman', 'manor-portrait-child',
-                 'manor-ghost-lady', 'manor-ghost-child', 'manor-ghost-butler', 'manor-ghost-wraith', 'manor-ghost-face'].map(name => 'img/worlds/' + name + '.webp'),
-             'snd/manor-storm-v1.mp3', 'snd/manor-thunder-v1.mp3',
-             ...['caban_grey_1k.webp', 'caban_nor_gl_1k.webp', 'leather_white_grey_1k.webp', 'leather_white_nor_gl_1k.webp', 'leather_white_rough_512.webp', 'rough_linen_grey_512.webp', 'rough_linen_nor_gl_1k.webp', 'scuba_suede_grey_512.webp', 'scuba_suede_nor_gl_1k.webp', 'velour_velvet_grey_512.webp', 'velour_velvet_nor_gl_1k.webp', 'wood_table_001_nor_gl_1k.webp', 'wood_table_001_rough_512.webp', 'wood_table_001_tint_1k.webp']
-                 .map(file => 'img/materials/table/' + file),
-             'img/worlds/casino-back-bar-v1.webp'].map(async path => {
-                const response = await fetch(path);
-                return {path, ok: response.ok, bytes: (await response.arrayBuffer()).byteLength};
-            })
-        )""")
-        for asset in assets:
-            self.assertTrue(asset["ok"], asset)
-            self.assertGreater(asset["bytes"], 100, asset)
+        # Session ownership is required at boot; the table stylesheets, the room builders and
+        # the on-demand 3D modules must be available after losing the connection, under the
+        # versioned addresses the page uses and under their plain names.
+        plain = ["chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.js", "journey-ui.js", "journey-ui.css",
+                 "casino-room.js", "skyship-deck.js", "haunted-manor.js", "table-scene.js", "table-scene.css", "table-2d.css",
+                 "vendor/three.module.min.js", "vendor/qc21-post.js", "vendor/qc21-trees.js"]
+        versioned = page.evaluate("""() => [
+            ...[...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')].map(el => el.getAttribute('src') || el.getAttribute('href')),
+            ...Object.values(JSON.parse(document.querySelector('script[type=importmap]').textContent).imports)]""")
+        self.assertEqual({p.split("?")[0].removeprefix("./") for p in versioned if "?v=" in p}, set(plain))
+        assets = plain + versioned + ["fonts/inter-latin.woff2", "fonts/cinzel-latin.woff2", "img/terrace-tall.webp"]
+        self.assertEqual([p for p, ok in zip(assets, self.fetched(page, assets)) if not ok], [])
+
+    def test_only_what_is_used_is_saved_and_it_stays_for_no_signal(self):
+        context, page = self.helped_page()
+        first = self.saved(page)
+        self.assertFalse([p for p in first if p.startswith(("img/worlds/", "img/materials/", "snd/"))], "a world was downloaded before anyone chose it")
+        # What the first visit loaded before the helper took charge is handed over.
+        page.evaluate("navigator.serviceWorker.controller.postMessage({type: 'keep', urls: ['img/worlds/casino-back-bar-v1.webp', 'img/worlds/casino-bartender-v1.mp4', 'https://example.com/x.png']})")
+        manor = ["img/worlds/manor-garden.webp", "img/worlds/manor-ghost-lady.webp", "snd/manor-storm-v1.mp3",
+                 "img/materials/dark_wood_diff_1k.webp", "img/materials/table/velour_velvet_grey_512.webp"]
+        self.assertTrue(all(self.fetched(page, manor)))
+        for _ in range(50):
+            now = self.saved(page)
+            if set(manor + ["img/worlds/casino-back-bar-v1.webp"]) <= set(now):
+                break
+            page.wait_for_timeout(100)
+        self.assertLessEqual(set(manor + ["img/worlds/casino-back-bar-v1.webp"]), set(now))
+        self.assertFalse([p for p in now if p.endswith(".mp4") or "example.com" in p])
+        context.set_offline(True)
+        self.assertTrue(all(self.fetched(page, manor)))
+        self.assertEqual(self.fetched(page, ["img/worlds/grove-hd.webp"]), [False])
+
+    def test_the_saved_copy_opens_first_and_a_new_version_replaces_it_whole(self):
+        page_now = (ROOT / "index.html").read_bytes()
+        style = (ROOT / "table-2d.css").read_bytes()
+        build = re.search(rb"const BUILD='([^']+)'", page_now)[1]
+        new_style = style + b"\n/* newer */\n"
+        old_v, new_v = (hashlib.sha256(s).hexdigest()[:16].encode() for s in (style, new_style))
+        self.assertEqual(page_now.count(old_v), 1)
+        new_page = page_now.replace(build, b"Queen City 21 \xc2\xb7 newer").replace(old_v, new_v)
+        site = {"page": page_now, "style": style, "delay": 0}
+
+        class Releasing(QuietServer):
+            def do_GET(self):
+                path = urlsplit(self.path).path
+                body = {"/": site["page"], "/table-2d.css": site["style"]}.get(path)
+                if body is None:
+                    return super().do_GET()
+                if path == "/":
+                    time.sleep(site["delay"])
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8" if path == "/" else "text/css")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        running = "document.querySelector('#diag').textContent"
+        refresh = """() => new Promise(done => {const line = new MessageChannel(); line.port1.onmessage = done;
+            navigator.serviceWorker.controller.postMessage({type: 'refresh'}, [line.port2])}).then(() => true)"""
+        _, page = self.helped_page(Releasing)
+        # A server that takes 20 s to answer does not keep the player waiting.
+        site["delay"] = 20
+        started = time.monotonic()
+        page.reload(wait_until="commit")
+        wait_for_game(page)
+        self.assertLess(time.monotonic() - started, 15)
+        site["delay"] = 0
+        page.evaluate(refresh)
+        self.assertNotIn("newer", page.evaluate(running))
+        # Half a release: the page is new but the server still hands out the old stylesheet. Keep the old version.
+        site["page"] = new_page
+        page.evaluate(refresh)
+        page.reload()
+        wait_for_game(page)
+        self.assertNotIn("newer", page.evaluate(running))
+        # The release is complete: the next look saves all of it, and the page after that is the new one.
+        site["style"] = new_style
+        page.goto(page.url.split("?")[0] + "?u=1")  # the updater's second try and invitations ask the network first
+        wait_for_game(page)
+        self.assertIn("newer", page.evaluate(running))
+        page.goto(page.url.split("?")[0])
+        page.evaluate(refresh)
+        page.reload()
+        wait_for_game(page)
+        self.assertIn("newer", page.evaluate(running))
+        self.assertIn("table-2d.css?v=" + new_v.decode(), self.saved(page))
+        self.assertIn("newer", page.evaluate("fetch(document.querySelector('link[href^=\"table-2d.css\"]').href).then(r => r.text())"))
 
 
 if __name__ == "__main__":

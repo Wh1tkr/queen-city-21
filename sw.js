@@ -1,94 +1,153 @@
 /* Queen City 21 offline helper.
-   The game page always comes from the network when there is one, so a new version shows up right away;
-   the cached copy is only used offline. Code follows the same policy so it stays in step with the page.
-   Pictures, sounds and fonts come from the cache at once and are
-   refreshed in the background. Requests to the table service and other sites are left alone. */
+   The game opens from its saved copy at once, and that copy is brought up to date in the background. A new version is
+   saved completely before it replaces the old page, so a page never meets another version's code. Only the page, its
+   code, the typefaces and the home picture are saved up front; a world's pictures and sounds are saved the first time
+   they are used, so nobody downloads eight worlds to play in one.
+   The page itself names its code, as file?v=<first 16 digits of its SHA-256> (scripts/stamp_build.py writes them), so
+   this file needs no list to maintain and no new name for each release. Keep CACHE as it is: another name would make
+   every player download the game again. Requests to the table service and other sites are left alone. */
 const CACHE = 'qc21-shell-v25-manor';
-const CORE = ['./', 'chip-art.js', 'session-guard.js', 'journey.js', 'daily.js', 'club.js', 'journey-ui.js', 'journey-ui.css', 'casino-room.js', 'skyship-deck.js', 'haunted-manor.js', 'table-scene.js', 'table-scene.css', 'table-2d.css', 'vendor/three.module.min.js', 'vendor/qc21-post.js', 'vendor/qc21-trees.js'];
-const SHELL = [
-  'snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jessica-jokes-v1.mp3', 'snd/roger-jokes-v1.mp3', 'snd/floor-v1.mp3', 'snd/skyship-wind-v1.mp3', 'snd/manor-storm-v1.mp3', 'snd/manor-thunder-v1.mp3',
-  'img/worlds/casino.png', 'img/worlds/orbital.png', 'img/worlds/grove.png',
-  'img/worlds/abyss.png', 'img/worlds/volcanic.png', 'img/worlds/christmas.png', 'img/worlds/skyship.png',
-  'img/worlds/casino-exterior-v3.webp', 'img/worlds/casino-back-bar-v1.webp',
-  'img/worlds/grove-front.webp', 'img/worlds/abyss-front.webp', 'img/worlds/volcanic-front.webp', 'img/worlds/skyship-front.webp',
-  'img/worlds/grove-hd.webp', 'img/worlds/abyss-hd.webp', 'img/worlds/volcanic-hd.webp', 'img/worlds/skyship-hd.webp',
-  'img/worlds/casino-preview.webp', 'img/worlds/orbital-preview.webp', 'img/worlds/grove-preview.webp',
-  'img/worlds/abyss-preview.webp', 'img/worlds/volcanic-preview.webp', 'img/worlds/christmas-preview.webp', 'img/worlds/skyship-preview.webp', 'img/worlds/manor-preview.webp',
-  'img/worlds/manor-garden.webp', 'img/worlds/manor-eyes.webp', 'img/worlds/manor-portrait-lady.webp', 'img/worlds/manor-portrait-gentleman.webp', 'img/worlds/manor-portrait-child.webp', 'img/worlds/manor-ghost-lady.webp', 'img/worlds/manor-ghost-child.webp', 'img/worlds/manor-ghost-butler.webp', 'img/worlds/manor-ghost-wraith.webp', 'img/worlds/manor-ghost-face.webp',
-  'img/materials/wooden_floor_01_diff_1k.jpg', 'img/materials/wooden_floor_01_nor_gl_1k.jpg', 'img/materials/wooden_floor_01_rough_1k.jpg',
-  'img/materials/stone_wall_diff_1k.jpg', 'img/materials/stone_wall_nor_gl_1k.jpg', 'img/materials/stone_wall_rough_1k.jpg',
-  'img/materials/dark_wood_diff_1k.jpg', 'img/materials/dark_wood_nor_gl_1k.jpg', 'img/materials/dark_wood_rough_1k.jpg',
-  'img/materials/marble_01_diff_1k.jpg', 'img/materials/marble_01_nor_gl_1k.jpg', 'img/materials/marble_01_rough_1k.jpg',
-  'img/materials/brown_mud_leaves_01_diff_1k.webp', 'img/materials/brown_mud_leaves_01_nor_gl_1k.webp', 'img/materials/brown_mud_leaves_01_rough_1k.webp',
-  'img/materials/rock_ground_diff_1k.webp', 'img/materials/rock_ground_nor_gl_1k.webp', 'img/materials/rock_ground_rough_1k.webp',
-  'img/materials/bark_brown_02_diff_1k.webp', 'img/materials/bark_brown_02_nor_gl_1k.webp', 'img/materials/bark_brown_02_rough_1k.webp',
-  'img/materials/wood_planks_diff_1k.webp', 'img/materials/wood_planks_nor_gl_1k.webp', 'img/materials/wood_planks_rough_1k.webp',
-  'img/materials/table/caban_grey_1k.webp', 'img/materials/table/caban_nor_gl_1k.webp', 'img/materials/table/leather_white_grey_1k.webp', 'img/materials/table/leather_white_nor_gl_1k.webp', 'img/materials/table/leather_white_rough_512.webp', 'img/materials/table/rough_linen_grey_512.webp', 'img/materials/table/rough_linen_nor_gl_1k.webp', 'img/materials/table/scuba_suede_grey_512.webp', 'img/materials/table/scuba_suede_nor_gl_1k.webp', 'img/materials/table/velour_velvet_grey_512.webp', 'img/materials/table/velour_velvet_nor_gl_1k.webp', 'img/materials/table/wood_table_001_nor_gl_1k.webp', 'img/materials/table/wood_table_001_rough_512.webp', 'img/materials/table/wood_table_001_tint_1k.webp',
-  'manifest.json', 'favicon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
-  'fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2',
-  'cards/court-engraving.webp', 'cards/linen-stock.webp', 'cards/linen-back-classic.webp',
-  'img/baize.webp', 'img/felt-n.webp', 'img/wood-n.webp', 'img/shoe.webp', 'img/discard.webp', 'img/rack.webp', 'img/terrace-wide.webp', 'img/terrace-tall.webp',
-  'img/c1.webp', 'img/c5.webp', 'img/c25.webp', 'img/c100.webp', 'img/c500.webp', 'img/c1000.webp', 'img/chip-inlays.webp', 'img/badge.webp', 'img/studio-scenes.webp',
-  'cards/linen-back-bridge.webp', 'cards/linen-back-blue.webp', 'cards/linen-back-black.webp', 'cards/linen-back-green.webp',
-  'cards/worn-back.webp', 'cards/worn-face.webp', 'cards/gold-back.webp', 'cards/modern-back.webp',
-  'img/train/lesson1.webp', 'img/train/lesson2.webp', 'img/train/lesson3.webp', 'img/train/lesson4.webp', 'img/train/lesson5.webp', 'img/train/lesson6.webp',
-  'cards/back-riverboat.webp', 'cards/back-peacock.webp', 'cards/back-celestial.webp', 'cards/back-botanical.webp', 'cards/back-koi.webp', 'cards/back-glass.webp', 'img/club/dealer-emerald.webp', 'img/club/dealer-tuxedo.webp', 'img/club/dealer-riverboat.webp', 'img/club/dealer-evening.webp'
-];
+const ALWAYS = ['fonts/inter-latin.woff2', 'fonts/cinzel-latin.woff2', 'img/terrace-tall.webp', 'manifest.json'];
+// Files earlier versions saved and no version uses any more.
+const RETIRED = /\/img\/materials\/[a-z0-9_]+\.jpg$/;
 
-self.addEventListener('install', e => {
-  // Install a complete game shell; decorative assets are best effort.
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))
-    .then(() => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))))
-    .then(() => self.skipWaiting()));
-});
+const scope = () => new URL(self.registration.scope);
+const home = () => scope().href;
+const isGame = url => url.pathname === scope().pathname || url.pathname === scope().pathname + 'index.html';
+const isCode = url => /\.(?:m?js|css)$/.test(url.pathname);
+const version = url => (/^\?v=([0-9a-f]{16})$/.exec(url.search) || [])[1];
+// Icons and the manifest are linked as name?v=2; the version only defeats old browser caches, so store them by plain name.
+const assetKey = url => [...url.searchParams.keys()].every(k => k === 'v') ? url.origin + url.pathname : null;
+const buildOf = html => (html.match(/const BUILD='([^']+)'/) || [])[1];
+const codeOf = html => new Set([...html.matchAll(/"(?:\.\/)?([a-z0-9/._-]+\.(?:js|css)\?v=[0-9a-f]{16})"/g)].map(m => new URL(m[1], home()).href));
+const dated = res => Date.parse(res && res.headers.get('date') || '');
+
+// The address of a code file says what must be in it. A copy that does not match, such as an older one still held by a
+// server while a release goes out, is never saved.
+async function matches(res, wanted) {
+  const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer()));
+  return [...sum.slice(0, 8)].map(b => b.toString(16).padStart(2, '0')).join('') === wanted;
+}
+async function fetchCode(href) {
+  for (const cache of ['default', 'reload']) {
+    const res = await fetch(href, {cache});
+    if (res.status === 200 && await matches(res, version(new URL(href)))) return res;
+  }
+  throw Error('Not the expected version: ' + href);
+}
+
+let refreshing = null;
+function refresh() {
+  return refreshing = refreshing || update().finally(() => { refreshing = null; });
+}
+async function update() {
+  const cache = await caches.open(CACHE);
+  const res = await fetch(home(), {cache: 'no-cache'});
+  const html = res.status === 200 ? await res.clone().text() : '';
+  const build = buildOf(html);
+  if (!build) throw Error('No game page');
+  const saved = await cache.match(home());
+  const before = saved ? await saved.text() : '';
+  const code = codeOf(html);
+  await Promise.all([...code].map(async href => {
+    if (!await cache.match(href)) await cache.put(href, await fetchCode(href));
+  }));
+  await Promise.all(ALWAYS.map(async name => {
+    const href = new URL(name, home()).href;
+    if (!await cache.match(href)) await cache.add(href).catch(() => {});
+  }));
+  // Everything the new page needs is here; only now does it take over.
+  if (build !== buildOf(before)) await cache.put(home(), res);
+  // A tab still running the previous version may ask for its code once more, so keep one version back.
+  const keep = new Set([...code, ...codeOf(before)]);
+  for (const req of await cache.keys()) {
+    const url = new URL(req.url);
+    if (RETIRED.test(url.pathname) || isCode(url) && !keep.has(url.href)) await cache.delete(req);
+  }
+}
+
+// Pictures and sounds that arrived before this helper took charge.
+async function keepFiles(urls) {
+  const cache = await caches.open(CACHE);
+  for (const href of urls) {
+    const url = new URL(href, home());
+    if (url.origin !== location.origin || !url.pathname.startsWith(scope().pathname) || isGame(url) || isCode(url) || /\.mp4$/.test(url.pathname)) continue;
+    const key = assetKey(url);
+    if (!key || await cache.match(key)) continue;
+    const res = await fetch(url.href, {cache: 'force-cache'}).catch(() => null);
+    if (res && res.status === 200) await cache.put(key, res);
+  }
+}
+
+self.addEventListener('install', e => e.waitUntil(refresh().then(() => self.skipWaiting())));
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('qc21-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
-const scope = () => new URL(self.registration.scope);
-const isGame = url => url.pathname === scope().pathname || url.pathname === scope().pathname + 'index.html';
-// Icons and the manifest are linked as name?v=2; the version only defeats old browser caches, so store them by plain name.
-const assetKey = url => [...url.searchParams.keys()].every(k => k === 'v') ? url.origin + url.pathname : null;
+self.addEventListener('message', e => {
+  const {type, urls} = e.data || {};
+  if (type === 'keep') e.waitUntil(keepFiles(urls));
+  // The page found a newer version: save it, then answer so the page can reload into it.
+  if (type === 'refresh') e.waitUntil(refresh().catch(() => {}).then(() => e.ports[0].postMessage('done')));
+});
+
+async function openGame(e, url) {
+  const cache = await caches.open(CACHE), saved = await cache.match(home());
+  const updated = refresh().catch(() => {});
+  e.waitUntil(updated);
+  // The updater reloads as ?u=… when a plain reload still brought the old version, and an invitation (?join=…) should
+  // meet the host's version, so those ask the network first.
+  if (saved && !url.searchParams.has('u') && !url.searchParams.has('join')) return saved;
+  return fetch(e.request).catch(() => saved || Response.error());
+}
+async function openCode(e, url) {
+  const cache = await caches.open(CACHE);
+  if (version(url)) {
+    const saved = await cache.match(url.href);
+    if (saved) return saved;
+    const res = await fetch(e.request);
+    if (res.status === 200) { const copy = res.clone(); e.waitUntil(matches(copy, version(url)).then(ok => ok && cache.put(url.href, copy)).catch(() => {})); }
+    return res;
+  }
+  // Without a version in the address (a browser without import maps) the network decides, then the saved page's version.
+  return fetch(e.request, {cache: 'no-cache'}).catch(async () => {
+    const page = await cache.match(home());
+    const same = [...codeOf(page ? await page.text() : '')].find(href => new URL(href).pathname === url.pathname);
+    return same && await cache.match(same) || Response.error();
+  });
+}
+async function openAsset(e, key) {
+  const cache = await caches.open(CACHE), saved = await cache.match(key);
+  if (saved) {
+    // Files only change with a release, so look again only at those saved before this version of the game.
+    e.waitUntil((async () => {
+      if (dated(saved) >= dated(await cache.match(home()))) return;
+      const res = await fetch(key, {cache: 'no-cache'});
+      if (res.status === 200) await cache.put(key, res);
+    })().catch(() => {}));
+    return saved;
+  }
+  const res = await fetch(e.request);
+  if (res.status === 200) e.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin || !url.pathname.startsWith(scope().pathname)) return;
-  if (req.mode === 'navigate' || isGame(url)) {
+  if (isGame(url)) {
     // The update check asks for the page with ?v=…; let it go straight to the network.
-    if (req.mode !== 'navigate' && url.search) return;
-    const game = isGame(url);
-    e.respondWith(fetch(req).then(res => {
-      if (game && res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
-        const copy = res.clone();
-        e.waitUntil(caches.open(CACHE).then(c => c.put('./', copy)));
-      }
-      return res;
-    }).catch(() => (game ? caches.match('./') : caches.match(req)).then(hit => hit || Response.error())));
+    if (req.mode === 'navigate') e.respondWith(openGame(e, url));
     return;
   }
   // Video is streamed with range requests, which a cached whole response
   // cannot answer in Safari; the bar clip simply waits for a connection.
-  if (/\.mp4$/.test(url.pathname)) return;
+  if (req.mode === 'navigate' || /\.mp4$/.test(url.pathname)) return;
+  if (isCode(url)) return e.respondWith(openCode(e, url));
   const key = assetKey(url);
-  if (!key) return;
-  if (/\.(?:m?js|css)$/.test(url.pathname)) {
-    e.respondWith(caches.open(CACHE).then(c => fetch(req, {cache: 'no-cache'}).then(res => {
-      if (res.ok) e.waitUntil(c.put(key, res.clone()));
-      return res;
-    }).catch(() => c.match(key).then(hit => hit || Response.error()))));
-    return;
-  }
-  e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(key);
-    const fresh = fetch(req).then(async res => {
-      if (res.ok && res.status === 200) await c.put(key, res.clone());
-      return res;
-    });
-    if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
-    return fresh;
-  }));
+  if (key) e.respondWith(openAsset(e, key));
 });

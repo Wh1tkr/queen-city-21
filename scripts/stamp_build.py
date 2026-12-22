@@ -18,10 +18,10 @@ assets = ('snd/jessica-reactions-v1.mp3', 'snd/roger-reactions-v1.mp3', 'snd/jes
           "img/worlds/casino-preview.webp", "img/worlds/orbital-preview.webp", "img/worlds/grove-preview.webp",
           "img/worlds/abyss-preview.webp", "img/worlds/volcanic-preview.webp", "img/worlds/christmas-preview.webp", "img/worlds/skyship-preview.webp", "img/worlds/manor-preview.webp",
           "img/worlds/manor-garden.webp", "img/worlds/manor-eyes.webp", "img/worlds/manor-portrait-lady.webp", "img/worlds/manor-portrait-gentleman.webp", "img/worlds/manor-portrait-child.webp", "img/worlds/manor-ghost-lady.webp", "img/worlds/manor-ghost-child.webp", "img/worlds/manor-ghost-butler.webp", "img/worlds/manor-ghost-wraith.webp", "img/worlds/manor-ghost-face.webp",
-          "img/materials/wooden_floor_01_diff_1k.jpg", "img/materials/wooden_floor_01_nor_gl_1k.jpg", "img/materials/wooden_floor_01_rough_1k.jpg",
-          "img/materials/stone_wall_diff_1k.jpg", "img/materials/stone_wall_nor_gl_1k.jpg", "img/materials/stone_wall_rough_1k.jpg",
-          "img/materials/dark_wood_diff_1k.jpg", "img/materials/dark_wood_nor_gl_1k.jpg", "img/materials/dark_wood_rough_1k.jpg",
-          "img/materials/marble_01_diff_1k.jpg", "img/materials/marble_01_nor_gl_1k.jpg", "img/materials/marble_01_rough_1k.jpg",
+          "img/materials/wooden_floor_01_diff_1k.webp", "img/materials/wooden_floor_01_nor_gl_1k.webp", "img/materials/wooden_floor_01_rough_1k.webp",
+          "img/materials/stone_wall_diff_1k.webp", "img/materials/stone_wall_nor_gl_1k.webp", "img/materials/stone_wall_rough_1k.webp",
+          "img/materials/dark_wood_diff_1k.webp", "img/materials/dark_wood_nor_gl_1k.webp", "img/materials/dark_wood_rough_1k.webp",
+          "img/materials/marble_01_diff_1k.webp", "img/materials/marble_01_nor_gl_1k.webp", "img/materials/marble_01_rough_1k.webp",
           "img/materials/brown_mud_leaves_01_diff_1k.webp", "img/materials/brown_mud_leaves_01_nor_gl_1k.webp", "img/materials/brown_mud_leaves_01_rough_1k.webp",
           "img/materials/rock_ground_diff_1k.webp", "img/materials/rock_ground_nor_gl_1k.webp", "img/materials/rock_ground_rough_1k.webp",
           "img/materials/bark_brown_02_diff_1k.webp", "img/materials/bark_brown_02_nor_gl_1k.webp", "img/materials/bark_brown_02_rough_1k.webp",
@@ -44,6 +44,14 @@ for name in ("chip-art.js", "session-guard.js", "journey.js", "daily.js", "club.
     source, count = re.subn(pattern, lambda match: match[1] + b"?v=" + version + match[2], source)
     if count != 1:
         raise SystemExit(f"Expected one page dependency: {name}")
+# The renderer imports its modules by plain name; the page's import map sends
+# those names to the exact version, for every module that asks.
+for name in ("vendor/three.module.min.js", "vendor/qc21-post.js", "vendor/qc21-trees.js"):
+    version = hashlib.sha256((root / name).read_bytes()).hexdigest()[:16].encode()
+    pattern = rb'("\./' + re.escape(name.encode()) + rb'":"\./' + re.escape(name.encode()) + rb')(?:\?v=[0-9a-f]+)?(")'
+    source, count = re.subn(pattern, lambda match: match[1] + b"?v=" + version + match[2], source)
+    if count != 1:
+        raise SystemExit(f"Expected one import map entry: {name}")
 marker = re.search(rb"const BUILD='([^']+)'", source)
 if marker is None:
     raise SystemExit("Missing BUILD marker")

@@ -34,7 +34,7 @@ The game is a static frontend, principally `index.html`, with `table-scene.js`, 
 
 `worker/` is an existing Cloudflare backend using Durable Objects for shared-table relay and anonymous completed-hand collection. Its anonymous `/session` token is not account login. Current browser/native saves are separate; cross-device accounts are planned.
 
-`ios/` bundles the same web assets. New runtime dependencies must be included in offline caching, build fingerprints, release assets, native copy resources, and the corresponding resource checks.
+`ios/` bundles the same web assets. New code files must be named by the page with a content version (`scripts/stamp_build.py`), which is also how the offline helper finds them; pictures and sounds are saved when first used. New runtime dependencies must be included in build fingerprints, release assets, native copy resources, and the corresponding resource checks.
 
 ## Verification and releases
 
